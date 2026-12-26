@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+ <title>Morphisms of Varieties</title>
+ <rect x="1" y="1" width="46" height="46" rx="11" fill="#153f42"/>
+ <g stroke="#fffaf1" stroke-width="2.6" stroke-linecap="round">
+  <path d="M8 21c1.2-10.7 16.8-10.7 18 0-1.2 10.7-16.8 10.7-18 0ZM40 9c-14.5 11.5-13.4 12.4 0 23M8 36h30"/>
+ </g>
+ <path stroke="#f1c76d" stroke-width="1.75" d="M16 13v23"/>
+ <g fill="#f1c76d"><circle cx="16" cy="13" r="2.65"/><circle cx="16" cy="29" r="2.65"/><circle cx="16" cy="36" r="2.65"/></g>
+</svg>
