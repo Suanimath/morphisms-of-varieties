@@ -1,0 +1,505 @@
+\section{What does the differential of the period map miss?}\label{tor:local}
+\roadmap{If the periods distinguish infinitesimal deformations of the source, can an entire morphism still move with constant periods?}
+{Compute the tangent space of the diagram with both endpoints allowed to move. A trace splits off the target deformation. The remaining kernel is a quotient of the vector fields along the map by the changes of coordinates on the two endpoints.}
+
+Work with a surjective morphism $f:X\to Y$ of smooth connected
+complex projective varieties. Let $n=\dim Y>0$ and let $d$ be the
+Stein degree. For a smooth projective $M$ write
+$\partial_M$ for the differential of a specified period map at $M$.
+For example, for the periods of top forms on an $m$-fold it is
+the contraction map
+\[
+       H^1(M,T_M)\longrightarrow
+       \operatorname{Hom}\big(H^0(M,K_M),H^1(M,\Omega_M^{m-1})\big).
+\]
+One may also take the collection of all Hodge filtration differentials.
+We assume injectivity on \emph{all} of $H^1(M,T_M)$ when we say that
+$M$ satisfies infinitesimal Torelli for the given periods. Injectivity
+on a specified polarized tangent space suffices if the whole
+argument is restricted to geometric deformations preserving the
+polarization class. If a particular line bundle is to deform as
+part of the object, one must also account for its possible
+deformations in the Picard variety.
+
+\subsection{Three meanings of a local assertion}
+Which neighbourhood is being studied? On a simply connected analytic
+base choose local markings of the cohomology of the endpoints.
+In a family of morphisms the pullback is a morphism of local systems.
+It is constant in these markings. The variation of the marked Hodge
+arrow is consequently measured by the variations of the two endpoint
+filtrations, with compatibility imposed by the existence of the map.
+
+We call injectivity on the space $T_{\rm arr}(f)$ of first-order
+deformations of the diagram \emph{infinitesimal Torelli for the
+arrow}. Isomorphisms of deformations must induce the identity on
+the special fibre. By a \emph{local embedding} we mean a holomorphic
+embedding of a marked deformation germ in the local space of
+filtrations. Infinitesimal injectivity implies this assertion on
+any analytic family with injective Kodaira--Spencer map to
+$T_{\rm arr}(f)$. Indeed a morphism of analytic germs inducing a
+surjection on cotangent spaces is a closed immersion of germs.
+To see this, choose a minimal ambient embedding of the source, lift suitable
+coordinate functions and apply the analytic inverse function theorem.
+This argument also deals with nilpotents in the analytic germ.
+
+A third assertion concerns local injectivity on a \emph{coarse}
+moduli space after forgetting markings. Finite stabilizers can
+change that question. Even the map $z\mapsto z^2$ has zero derivative
+at zero and induces an isomorphism from the quotient by $z\mapsto-z$
+to its image. We do not pass from one of these assertions to another
+without specifying the deformation space.
+
+\begin{proposition}[The invisible tangent directions]\label{tor:kernel}
+There is an exact sequence
+\[
+\begin{aligned}
+ H^0(T_X)\oplus H^0(T_Y)&\xrightarrow{\,df-f^*\,} H^0(f^*T_Y)
+       \longrightarrow T_{\rm arr}(f)\\
+ &\longrightarrow H^1(T_X)\oplus H^1(T_Y)
+       \xrightarrow{\,df-f^*\,}H^1(f^*T_Y).
+\end{aligned}
+\]
+If $\partial_X$ is injective, the kernels for the source periods
+alone and for the marked period arrow are equal. Both are canonically
+\[
+       E(f)=
+       \frac{H^0(X,f^*T_Y)}
+       {df\,H^0(X,T_X)+f^*H^0(Y,T_Y)} .
+\]
+\end{proposition}
+\begin{proof}
+Use local trivializations of the endpoints over the dual numbers.
+The changes of trivialization on overlaps give cocycles for $T_X$
+and $T_Y$. The first-order corrections to the map are local sections
+of $f^*T_Y$. Their differences are $df$ of the source cocycle
+minus the pullback of the target cocycle, up to the common choice of
+sign for the corrections. Thus the last difference in the sequence
+must be a coboundary, and any primitives give compatible local maps.
+With trivial endpoint cocycles the corrections glue to a global
+section. Changing the endpoint trivializations changes this section
+by the indicated vector fields. This proves exactness. Equivalently,
+take degree one of the homotopy fibre of
+\[
+ R\Gamma(T_X)\oplus R\Gamma(T_Y)\longrightarrow R\Gamma(f^*T_Y).
+\]
+Compare the fixed-endpoint complex in Chapter~\ref{chap:families}.
+
+Now $f^*:H^1(T_Y)\to H^1(f^*T_Y)$ is injective. In fact
+$\mathcal O_Y\to f_*\mathcal O_X$ is split by the field trace on
+the finite Stein factor divided by $d$. Normality of $Y$ makes
+this trace regular even over the branch locus. Tensor with $T_Y$
+and use the first Leray edge injection. A vector killing the source
+periods therefore has zero source class, then zero target class by
+exactness. Conversely all changes of $f$ with trivial endpoints
+kill both period derivatives. The first half of the sequence
+identifies the claimed quotient.
+\end{proof}
+
+\begin{example}[An essential quotient]
+For the identity of an abelian variety the numerator is the Lie
+algebra of all translations. Each vector field is already a change
+of coordinates on the target, so $E(f)=0$. If one fixes the endpoints
+and their coordinates, every one of those fields is a genuine
+deformation of the map. Confusing the two problems would give
+opposite answers in this example.
+\end{example}
+
+\section{A degree criterion for local Torelli}\label{tor:primes}
+\roadmap{Can one test the vanishing of $E(f)$ from the dimension, Kodaira dimension and Stein degree alone?}
+{The theorem of Hwang, Kebekus and Peternell puts all vector fields along the map on an intermediate étale cover. Lift to a Galois cover and inspect the integral action on the first homology of its connected automorphism group. The size of a cyclotomic representation gives a restriction on prime divisors.}
+
+Suppose $Y$ is not uniruled. Set
+\[
+       b(Y)=
+       \begin{cases}
+          \min\{n-1,n-\kappa(Y)\},&\kappa(Y)\ge0,\\
+          n-1,&\kappa(Y)=-\infty .
+       \end{cases}
+\]
+The second line avoids assuming any conjectural converse to the
+uniruledness criterion. For positive $d$ denote its least prime
+factor by $p(d)$, with $p(1)=+\infty$.
+
+\begin{theorem}[A uniform test]\label{tor:prime}
+For any such surjection, if
+\[
+                          p(d)>2b(Y)+1 ,
+\]
+then $H^0(X,f^*T_Y)=f^*H^0(Y,T_Y)$ and $E(f)=0$.
+For a \emph{finite} map of prime degree $E(f)=0$ without any
+inequality. In either case, infinitesimal Torelli on $X$ implies
+infinitesimal Torelli for the arrow, using just the source periods.
+In particular the source period map embeds every marked analytic
+deformation germ whose Kodaira--Spencer map to $T_{\rm arr}(f)$
+is injective.
+\end{theorem}
+\begin{proof}
+By Hwang, Kebekus and Peternell
+\cite[Theorem~1.2 and Corollary~1.3]{cor:hkp}, $f$ factors as
+$X\to Z\to Y$ with $Z\to Y$ connected finite \'etale, and the
+tangent space of the component of $f$ is obtained by pulling back
+the global vector fields on $Z$. This is the differential of their
+description of the component as a quotient of
+$\operatorname{Aut}^0(Z)$ by a finite group. In particular
+$[Z:Y]$ divides $d$. If $f$ is finite of prime degree, either
+$Z=Y$ or $X\to Z$ is finite birational and hence an isomorphism.
+In the latter case $df$ already accounts for the whole numerator
+of $E(f)$.
+
+For the numerical assertion take the connected Galois closure
+$W\to Y$ of $Z\to Y$, with group $G$ and subgroup $H$ fixing $Z$.
+Write $A=\operatorname{Aut}^0(W)$. The cover $W$ is again
+non-uniruled, so $A$ is an abelian variety by the same theorem
+applied to the identity. Put $r=\dim A$. Applying the cited
+corollary to $W\to Y$ gives $r\le n-\kappa(Y)$ for $\kappa(Y)\ge0$.
+In all cases $r\le n$, as is also seen directly below.
+Conjugation gives an action of $G$ on $A$ by group automorphisms.
+
+A vector field upstairs arising from $Z$ is an $H$-fixed vector $v$
+in $\operatorname{Lie} A$. If it fails to descend to $Y$ then
+$[G:\operatorname{Stab}(v)]>1$. This number divides both $[G:H]$
+and the order of the image of $G$ on $\operatorname{Lie} A$.
+Choose a prime $p$ dividing it. By Cauchy's theorem the image
+has an element of order $p$. The actions on the Lie algebra and on
+$H_1(A,\mathbb Z)$ have the same kernel by the analytic uniformization
+of $A$. A nonidentity rational representation of a cyclic group of
+order $p$ contains the cyclotomic factor of degree $p-1$. Hence
+$p-1\le2r$. This proves the stated bound when $r<n$.
+
+To handle $r=n$ we give the dimension argument. A faithful action
+of an abelian variety on an irreducible projective variety has finite
+stabilizer at a very general point. Otherwise the fixed loci of
+the positive-dimensional abelian subvarieties would cover the variety.
+There are only countably many such subvarieties by their rational
+homology subspaces, and each fixed locus is proper by faithfulness.
+Thus $r\le n$, and at equality a full-dimensional orbit is closed
+and all of $W$. Its stabilizer acts trivially everywhere because $A$
+is abelian. This identifies $W$ with $A$ after a choice of origin.
+
+Each deck transformation is then affine, with linear part the
+action by conjugation. A nonidentity deck transformation has no
+fixed point. Its linear part $L$ must have eigenvalue one, for
+otherwise $1-L$ would be a surjective isogeny and the affine fixed
+point equation would have a solution. Lift the element of order $p$
+in the linear image to a deck transformation. The fixed space in
+rational first homology has dimension at least two, by the complex
+structure. Consequently $p-1\le2n-2$. In this case $\kappa(Y)=0$
+by the \'etale cover by $A$. In either case a failure of descent
+has produced a prime divisor $p\le2b(Y)+1$ of $d$. This and
+Proposition~\ref{tor:kernel} prove the theorem.
+\end{proof}
+
+For curves of positive genus and for targets of general type
+$b(Y)=0$, so every degree passes the test. For surfaces with
+$\kappa=0,1$ only $2$ and $3$ can cause trouble. A finite triple
+cover still passes by the prime-degree clause. The first possible
+finite failures occur at composite degrees.
+
+\section{Sharpness in every dimension}\label{tor:local-sharp}
+\roadmap{If a small prime divides the degree, can a failure of infinitesimal Torelli for the arrow actually occur with a source satisfying infinitesimal Torelli?}
+{Construct a free cyclic action with a nontrivial linear part on an abelian factor. A sufficiently positive cyclic cover supplies a source with ample canonical bundle and injective period differential. Translating the intermediate cover gives an actual family realizing the kernel.}
+
+We first record exactly which positivity result is needed. This
+step prevents a misleading shortcut. A rigid automorphism group
+on a variety need not imply infinitesimal Torelli for its periods.
+
+\begin{lemma}[Positive cyclic covers]\label{tor:high-cover}
+Let $M$ be smooth projective of dimension $m\ge2$ and let $e\ge2$.
+For a very ample bundle $H$ and all large $k$, a cyclic cover
+$\rho:X\to M$ defined by an $e$th root of a general section of
+$H^{ke}$ is smooth and connected, has ample canonical bundle, and
+satisfies infinitesimal Torelli for its top forms.
+\end{lemma}
+\begin{proof}
+The branch system is very ample and $\dim M\ge2$, so Bertini
+gives a smooth irreducible general branch divisor. Its local
+parameter proves irreducibility of the covering polynomial
+by Eisenstein. Smoothness follows from the local equation. We have
+$K_X=\rho^*(K_M\otimes H^{k(e-1)})$ in line bundle notation.
+Apply Pardini's infinitesimal Torelli theorem for abelian covers
+\cite[Theorem~4.1]{tor:pardini}. We check its hypotheses for
+this application.
+
+The nontrivial character bundles and branch bundle are
+$H^{ki}$, $1\le i\le e$. They and their adjoints are ample for
+large $k$, as required in Assumption~1.1 there. All nonzero
+elements of the semigroup of building bundles are positive
+powers $H^a$ with $a\ge k$. For condition (A) in Definition~3.1
+there, apply Serre vanishing to the finitely many sheaves
+$\Omega_M^j$ and $\Omega_M^j\otimes K_M$. For condition (B) one
+needs surjectivity of multiplication of sections of $K_M\otimes H^a$
+and $K_M\otimes H^b$ for all $a,b\ge k$. On $M\times M$ it
+suffices to kill $H^1$ of
+\[
+     \mathcal I_\Delta\otimes(K_M\boxtimes K_M)
+                                \otimes(H^a\boxtimes H^b).
+\]
+Resolve the first two factors, viewed as one coherent sheaf,
+for $2m$ steps by finite sums of negative powers of
+$H\boxtimes H$. This is possible by repeated global generation
+after twisting. After the final twist every term used has no
+higher cohomology by K\"unneth and Serre for $a,b$ sufficiently
+large independently. Dimension shifting leaves a group above
+degree $2m$, which vanishes. This proves (B), so the cited
+theorem applies.
+\end{proof}
+
+\begin{theorem}[The universal range for fixed dimension and Kodaira dimension]\label{tor:exact-local}
+Fix $m\ge n\ge1$, $0\le\kappa\le n$ and $d\ge1$. Put
+$b=\min(n-1,n-\kappa)$. Assume that the source satisfies
+infinitesimal Torelli for its top forms.
+\begin{enumerate}
+\item For finite maps of $n$-folds of degree $d$ to smooth
+targets of Kodaira dimension $\kappa$, the source period
+differential detects every first-order deformation of the arrow
+for \emph{all} such maps exactly when
+\[
+                   d\ \text{is prime}\quad\text{or}\quad
+                   p(d)>2b+1 .
+\]
+\item For surjections from $m$-folds to $n$-folds with $m>n$
+and Stein degree $d$ the corresponding universal condition is
+$p(d)>2b+1$.
+\end{enumerate}
+In every excluded case there is an example with $K_X$ ample and
+a positive-dimensional family of maps with fixed endpoints,
+constant pullback on integral cohomology and only finitely many
+members in each isomorphism class of arrows.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{tor:prime} proves sufficiency. For necessity take a
+prime $p\mid d$ with $p\le2b+1$. We have $b\ge1$, so $n\ge2$.
+Set $j=(p-1)/2$ for odd $p$ and $j=1$ for $p=2$.
+Choose an abelian variety $A$ of dimension $j$ with an automorphism
+$\sigma$ of order $p$ fixing the origin and having no invariant
+tangent vectors. For $p=2$ use inversion on an elliptic curve.
+For $p$ odd use the Jacobian of the smooth model of
+$y^2=x^p-1$ with $x\mapsto\zeta_p x$. The forms $x^i\,dx/y$,
+$0\le i<j$, display the nontrivial eigenvalues.
+
+\emph{Building the intermediate cover.}
+We require a product $W$ of dimension $n$ and Kodaira dimension
+$\kappa$ on which an order-$p$ automorphism acts freely and
+acts on the $A$ factor by $\sigma$. When $\kappa=0$ take
+$W=A\times B$ with $B$ an abelian variety of dimension $n-j\ge1$,
+and on $B$ translate by a point of exact order $p$. When
+$\kappa\ge1$ take
+\[
+                 W=A\times B\times C\times F .
+\]
+Here $\dim B=n-\kappa-j\ge0$, $B$ is abelian,
+$C$ is a connected \'etale cyclic cover of degree $p$ of a
+curve of genus at least two, and $F$ is a product of $\kappa-1$
+curves of genus at least two. Use a deck generator on $C$ and
+the identity on $B$ and $F$. Zero-dimensional factors are points.
+Let $\beta:W\to Y$ be the quotient. The action is free, so
+$\beta$ is finite \'etale and $\kappa(Y)=\kappa(W)=\kappa$.
+No nonzero translation vector from $A$ descends to $Y$.
+
+\emph{Choosing the source.}
+When $m=n$ and the condition fails, $d$ is composite.
+Apply Lemma~\ref{tor:high-cover} to obtain a cover $u:X\to W$
+of degree $d/p\ge2$. When $m>n$ first take a connected smooth
+cover $W'\to W$ of degree $d/p$, using the identity for degree one
+and a positive cyclic cover otherwise. On
+$W'\times\mathbb P^{m-n}$ take a sufficiently positive double
+cover $X$ by the lemma. Compose its projection to $W'$ with the
+map to $W$ to obtain $u$. The general fibre over $W'$ is a
+double cover of positive-dimensional projective space branched
+along a smooth nonempty hypersurface. Indeed choose a sufficiently
+ample exterior product, so that the sections restrict surjectively
+on a fixed fibre, and use openness. This fibre is connected.
+Consequently $X\to W'$ has connected fibres by Stein factorization
+and normality, so $\beta u$ has Stein degree $d$. In both cases
+$H^0(X,T_X)=0$ since $K_X$ is ample.
+
+\emph{Seeing the entire family.}
+For $z\in A$ write $\tau_z$ for translation on the $A$ factor.
+Consider
+\[
+                        f_z=\beta\tau_z u .
+\]
+All pullbacks agree since the parameter space is connected.
+A nonzero translation vector yields a nonzero class in $E(f_z)$,
+since the vector fields pulled back from $Y$ are invariant under
+the deck group and the source has no vector fields.
+
+We also verify the assertion about actual isomorphisms.
+Fix $z$. The automorphism group of $X$ is finite. For a fixed
+source automorphism suppose $f_{z'}$ and $f_{z''}$ are both
+obtained from $f_z$ using that automorphism and possibly different
+target automorphisms. Then
+$\beta\tau_{z''-z'}=\gamma\beta$ for some
+$\gamma\in\operatorname{Aut}(Y)$ by surjectivity. The translation
+must normalize the deck group. Comparing linear parts on $A$
+shows that it commutes with the chosen generator. Hence
+$z''-z'\in\ker(1-\sigma)$, a finite group. This proves the
+last assertion and necessity.
+\end{proof}
+
+\begin{example}[Degree three and degree six]
+For $n=2$ and $\kappa=1$ take the product of an elliptic curve
+with an automorphism of order three and a curve with a free
+action of that order. The quotient map has degree three.
+The vector along the elliptic factor comes from a coordinate
+change on the source of this quotient. Precompose with a positive
+double cover. The same vector now yields a period-invisible direction
+at degree six. The quotient by source vector fields in
+Proposition~\ref{tor:kernel} accounts for the difference.
+\end{example}
+
+\section{A stronger test from symmetric differentials}\label{tor:symmetric-local}
+\roadmap{Which small primes still matter if one symmetric power of the cotangent bundle is generated at a general point?}
+{Contract the generating differentials with a vector field on an étale cover. The contractions are constant and detect its symmetric power. Every deck transformation must therefore act by a scalar. An integral scalar action on an abelian variety has very few possible orders.}
+
+Assume that $\operatorname{Sym}^k\Omega_Y^1$ is generated by global
+sections at a general point, for some $k>0$. This is the hypothesis
+of asymptotic generic generation studied, for instance, in
+\cite{tor:mistretta}. The determinant of this symmetric power is a
+positive power of $K_Y$ and has a nonzero section. Thus
+$\kappa(Y)\ge0$ and the preceding results apply.
+
+\begin{proposition}\label{tor:six}
+If $H^0(X,f^*T_Y)\ne f^*H^0(Y,T_Y)$, then $f$ factors through a
+connected cyclic \'etale cover of order $e>1$ of $Y$, where
+\[
+                         e\mid\gcd(d,k),\qquad e\in\{2,3,4,6\}.
+\]
+In particular $\gcd(d,k,6)=1$ suffices for $E(f)=0$ in every
+dimension. The possible orders in the assertion all occur as the
+orders of the scalar actions in the proof.
+\end{proposition}
+\begin{proof}
+Use $W,G,H,A$ in the proof of Theorem~\ref{tor:prime}, and put
+$V=H^0(W,T_W)$. For any $v\in V$ and any section $\omega$ of
+$\operatorname{Sym}^k\Omega_Y^1$ the contraction of the pullback
+with $v^k$ is a regular function on $W$, hence constant.
+For $\gamma\in G$ the same constant is obtained from
+$(\gamma_*v)^k$. Generation on a dense open gives
+$(\gamma_*v)^k=v^k$ everywhere. For nonzero $v$ this implies
+$\gamma_*v=\zeta v$ for a $k$th root of unity, by evaluation at
+the generic point. Linearity, applied also to sums of independent
+vectors, makes $\zeta$ independent of $v$.
+
+Thus the image of $G$ on $V$ is cyclic of order $e\mid k$.
+A nonzero $H$-fixed vector that fails to descend forces $e>1$
+and $H$ lies in the kernel. The quotient of $W$ by this kernel
+is the asserted intermediate cover and $e\mid d$. On first
+homology of $A$ a generator has just the scalar and its conjugate
+as possible complex eigenvalues. Its integral characteristic
+polynomial contains the entire cyclotomic factor, so
+$\varphi(e)\le2$. This gives the list.
+\end{proof}
+
+\begin{example}[All four orders]
+Choose an elliptic curve $A$ with a linear automorphism of order
+$e=2,3,4$ or $6$, and a connected cyclic \'etale cover $C\to D$
+of that order with $g(D)\ge2$. Divide $A\times C$ by the diagonal
+cyclic action. The quotient $Y$ has the required generic generation
+for $k=e$. Indeed the $i$th summand of the pulled-back symmetric
+power is generated at a general point by a product of $i$ copies of
+an invariant differential for the translations of $A$ and an
+$(e-i)$-canonical form on $C$ of the compensating deck character.
+For $i=e$ use the constant on $C$. For $i<e$ the required eigenspace
+consists of sections of $K_D^{e-i}$ twisted by a degree-zero torsion
+bundle and is nonzero by Riemann--Roch. The resulting invariant
+sections descend and span at a general point. Translations of $A$
+give the scalar representation of order $e$. Precomposing this
+quotient with a positive cyclic cover as in Lemma~\ref{tor:high-cover}
+makes the corresponding vector survive also in $E(f)$.
+\end{example}
+
+\section{From an infinitesimal statement to finite ambiguity}\label{tor:bounded-local}
+\roadmap{What can a local calculation say about a global Torelli problem when the target varies?}
+{Keep the source fixed and lift isomorphisms across small extensions. A vanishing quotient of vector fields makes an isomorphism class open. Bounding a single mixed intersection number puts all relevant graphs in a finite type family, so only finitely many such classes remain.}
+
+Translating an infinitesimal theorem directly into global uniqueness
+would be unsafe. Distinct isolated points can have the same period.
+There is nevertheless a way to obtain a global finiteness statement.
+
+\begin{lemma}[Openness for a fixed source]\label{tor:open}
+Let $S$ be of finite type over $\mathbb C$, let $\mathcal Y\to S$
+be smooth projective and let $F:X\times S\to\mathcal Y$ be a family
+of surjections. If $E(f_s)=0$ for one closed point $s$, then on a
+Zariski open neighbourhood of $s$ every geometric fibre of the arrow
+is isomorphic to $f_s$, allowing elements of $\operatorname{Aut}^0(X)$
+on the source. If all vector fields along $f_s$ come from the target,
+one may keep $X$ identified.
+\end{lemma}
+\begin{proof}
+Use the scheme of pairs $(\alpha,\beta)$ consisting of a connected
+source automorphism and an isomorphism of the constant target $Y_s$
+to the variable target, satisfying $F\alpha=\beta f_s$.
+It is locally of finite type by the graph construction for Isom
+and the closed equality condition for morphisms. We show smoothness
+over $S$ at the identity pair.
+
+Take a small extension of local Artin algebras with residue field
+$\mathbb C$ and kernel $I$ annihilated by the maximal ideal.
+Lift the given $\alpha$ first, using smoothness of the automorphism
+group in characteristic zero. The obstruction to extending the
+target trivialization relative to the one already given is the
+difference of its gluing maps from the constant gluing maps, in
+$H^1(T_{Y_s})\otimes I$. Its pullback is zero because $F\alpha$
+lifts the given map, by the cocycle argument of
+Proposition~\ref{tor:kernel}. Trace injectivity kills the original
+class. Having extended $\beta$, the difference between the two
+maps is now a section in $H^0(f_s^*T_{Y_s})\otimes I$. The
+vanishing of $E(f_s)$ lets us correct the two lifts by vector
+fields so the maps coincide. If all corrections can be made on the
+target, start with the source fixed throughout. The infinitesimal
+criterion for smoothness and openness of smooth maps finish
+the proof.
+\end{proof}
+
+\begin{theorem}[A finite version of global Torelli]\label{tor:finite-global}
+Let $(X,A)$ range in a bounded family of smooth polarized projective
+$m$-folds, with $A$ very ample. Fix a bound $B$. For each given
+$(X,A)$ there are uniformly finitely many isomorphism classes of
+surjections to smooth projective targets with $E(f)=0$ admitting
+a very ample bundle $H$ on the target such that
+\[
+                           A^{m-1}\cdot f^*H\le B .
+\]
+Here arbitrary target isomorphisms and connected source automorphisms
+are allowed. In particular if the polarized source is recovered by
+a period invariant, that invariant has uniformly finite ambiguity
+on the corresponding isomorphism classes of arrows. In the cases
+of Theorem~\ref{tor:prime} satisfying its numerical inequality
+one can keep the source identified.
+\end{theorem}
+\begin{proof}
+Write $L=f^*H$. Log concavity of the mixed intersections of the
+nef classes $A,L$ gives
+\[
+                A^{m-i}L^i
+                     \le (A^{m-1}L)^i/(A^m)^{i-1},\quad 1\le i\le m.
+\]
+One may first use an ample perturbation and then pass to the limit.
+For $i=n=\dim Y$ the left side is at least $H^n$ by projection to
+$Y$. The degree $(A+L)^m$ of the graph in the Segre embedding is
+bounded as well. By general linear projections one can embed the
+targets in $\mathbb P^{2n+1}$ with the same hyperplane bundle,
+and likewise use a bounded ambient space for the sources.
+Reduced integral subvarieties of bounded degree in a fixed projective
+space are bounded. Thus targets and graphs occur in finitely many
+incidence families. Restrict to the loci of smooth targets and
+graphs of surjections and stratify to obtain families as in the
+lemma over each fixed source. These spaces of parameters have
+uniformly bounded numbers of irreducible components in the fibres
+over the bounded family of sources, by finite type and stratification.
+
+Each class under consideration contains an open neighbourhood
+of each of its points in this parameter space, by
+Lemma~\ref{tor:open}. Distinct classes give disjoint open sets,
+so their number is at most the number of irreducible components.
+Forgetting embeddings only decreases the number. The assertion
+for a source reconstructed from periods follows by choosing an
+identification with one representative.
+\end{proof}
+
+The bound $B$ is an input, and the theorem counts isomorphism
+classes. It gives neither a uniform bound on the degrees of
+all possible polarizations nor uniqueness. The exact calculation
+for curves in Chapter~\ref{chap:torcount} uses the stronger
+information that one knows a subspace on the source.

@@ -1,0 +1,269 @@
+\section{A complete intersection containing a given scheme}
+\label{pl:section}
+\roadmap{Can a singular target be replaced by a smooth one
+without changing its spaces of nonconstant maps?}
+{The normal directions along the old target must admit no
+infinitesimal motion. Away from it we must exclude new curves
+of bounded genus. We impose both conditions on one set of
+equations. The first uses their classes modulo the square of
+an ideal, the second their differentials.}
+
+Let $k$ be algebraically closed, of arbitrary characteristic.
+Fix a nonempty projective scheme $Z\subset\mathbb P^m$, $m\ge1$.
+Write $Z_a$ for its locally closed stratum of points of tangent
+dimension $a$, and set
+\[
+             \tau(Z)=\max_{Z_a\ne\varnothing}
+                             (a+\dim Z_a).
+\]
+For example $\tau(Z)=2\dim Z$ for a smooth equidimensional
+scheme. For a reduced curve with planar singularities it is two.
+This is the dimension condition familiar from Bertini theorems
+with a prescribed subscheme \cite{pl:bertini}.
+
+\begin{theorem}[Prescribing the locus of low genus curves]\label{pl:main}
+Given $n\ge\max(2,\tau(Z))$ and a positive integer $b$, there is a
+smooth connected complete intersection $V\subset\mathbb P^N$
+of dimension $n$ with ample canonical bundle, containing $Z$
+in the given linear $\mathbb P^m$. Write $H=\mathcal O_V(1)$
+and $\mathcal J=\mathcal I_{Z/V}$. For every nonconstant map
+$u:B\to V$ from a smooth projective connected curve put
+$L=u^*H$. The following assertions hold.
+\begin{enumerate}
+\item If $u(B)\not\subset |Z|$, every line bundle quotient
+$Q$ of $u^*\Omega^1_V$ satisfies $\deg Q\ge b\deg L$.
+In particular the normalization of every integral curve $D$
+not contained in $Z$ has genus satisfying
+\[
+                       2g(\widetilde D)-2\ge b(H\cdot D).
+\]
+\item If $u$ factors through $Z$, every line bundle quotient
+$Q$ of $u^*(\mathcal J/\mathcal J^2)$ satisfies
+$\deg Q\ge b\deg L$. In particular the conormal sheaf of
+$Z$ in $V$ is ample.
+\end{enumerate}
+Both assertions hold after any extension of algebraically
+closed fields. No separability assumption on $u$ is needed.
+\end{theorem}
+
+The distinction between the two sheaves matters. On $Z$ a
+quotient of $\Omega^1_Z$ might have negative degree. Moreover,
+at singular points a homomorphism out of the conormal sheaf
+need not arise from a tangent vector of the ambient space.
+
+The determinant argument adapts Brotbek's proof of
+\cite[Theorem~4.1]{pl:brotbek}. In particular the restriction
+$r>3n-2$ below is his codimension range. See also
+\cite[Theorem~1.3 and Section~6]{pl:xie} for the method over
+arbitrary infinite fields in a wider range of codimensions. The question here
+requires a prescribed base scheme, possibly nonreduced, and
+bounds on a second sheaf along that scheme. For unrestricted
+complete intersections see also \cite{pl:coskun}. We allow
+large codimension and will use only a rank count and the
+formula for the kernel of a matrix by maximal minors.
+
+\subsection{The equations}
+
+Put $\mathcal I_0=\mathcal I_{Z/\mathbb P^m}$. Write
+$\mu(z)=\dim_k(\mathcal I_0\otimes k(z))$ at closed points.
+Let $Z(\mu)$ be the corresponding constant-rank strata and set
+\[
+        \beta=\max_{Z(\mu)\ne\varnothing}(\mu+\dim Z(\mu)).
+\]
+Choose an integer $r$ with
+\[
+            r\ge\max\{m,\,3n-1,\,\beta+n-1\},
+                    \qquad N=n+r .
+\]
+These bounds are sufficient. We make no assertion of
+optimality. Give $\mathbb P^N$ coordinates $X_0,\ldots,X_N$
+so that $X_{m+1}=\cdots=X_N=0$ cuts out the given space.
+Write $\mathcal I=\mathcal I_{Z/\mathbb P^N}$. Let $g\ge1$
+bound the degrees of homogeneous equations generating
+$\mathcal I_0$ as an ideal sheaf. Generation is local on
+projective space throughout. The same bound works for
+$\mathcal I$. Take
+\[
+     e=2g+1,\qquad
+     \delta\ge\max\{N(e+1)+1+nb,\ m(e+b)\}.
+\]
+For $1\le i\le r$ use the equations
+\begin{equation}\label{pl:equations}
+      F_i=\sum_{j=0}^N A_{ij}X_j^\delta=0,\qquad
+      A_{ij}\in
+      \begin{cases}
+           H^0(\mathbb P^N,\mathcal I(e)), & j\le m,\\
+           H^0(\mathbb P^N,\mathcal I^2(e)), & j>m .
+      \end{cases}
+\end{equation}
+All coefficients are chosen independently. Outside $Z$ each
+coefficient admits arbitrary first jets. Indeed at the point
+in question square a generator not vanishing there and multiply
+by forms of the residual degree, which is at least one. At
+$z\in Z$ the first $m+1$ coefficients in each row take arbitrary
+values in the fibre of $\mathcal I(e)$, of dimension
+$\mu(z)+N-m$. The extra coordinates contribute $N-m$ independent
+generators modulo the maximal ideal times $\mathcal I$.
+
+\begin{lemma}\label{pl:smooth}
+For general coefficients the intersection $V$ is smooth of
+dimension $n$.
+\end{lemma}
+\begin{proof}
+At a point outside $Z$ each $F_i$ has arbitrary first jet.
+Vanishing and failure of independence of the differentials have
+total codimension $r+(N-r+1)=N+1$ in the parameter space.
+At a point $z\in Z_a$ the values vanish automatically.
+Some $X_j(z)$ with $j\le m$ is nonzero. Thus the differentials
+are independent choices in the annihilator of $T_z Z$, of
+dimension $N-a$. Dependence costs $N-a-r+1=n-a+1>\dim Z_a$
+conditions. The incidence projections therefore miss a dense
+open of the parameter space. The intersection is nonempty
+and smooth of the asserted dimension. It is connected by
+the connectedness of positive-dimensional complete
+intersections, and $K_V$ is ample by adjunction.
+\end{proof}
+
+\subsection{Two rank calculations}
+
+For $x$ outside $Z$ let $S$ be the set of indices with
+$X_j(x)\ne0$, and put $s=|S|-1$. In a local frame of
+$\mathcal O(1)$ use its coordinate functions $x_j$ and the
+corresponding functions $a_{ij}$ for $A_{ij}$. Form the
+$r$-row matrices, with columns indexed by $S$,
+\[
+ R_{ij}=a_{ij}x_j,\qquad
+ D_{ij}=x_j\,d a_{ij}+\delta a_{ij}\,d x_j .
+\]
+In a different frame, if $x_j$ is replaced by $t x_j$,
+the two matrices become
+\begin{equation}\label{pl:frames}
+ t^{e+1}R,\qquad
+ t^{e+1}D+(e+\delta)t^e R\,dt.
+\end{equation}
+In particular the span of the rows of $R,D(v)$ at a given
+tangent vector $v$ is well defined.
+
+\begin{lemma}\label{pl:rank}
+For general coefficients the following hold simultaneously.
+\begin{enumerate}
+\item At every $x\in V\setminus Z$ one has $s\ge r$ and
+$\operatorname{rank}R=r$. For every nonzero $v\in T_xV$ the
+stacked matrix of $R,D(v)$ has rank $s$.
+\item At every $z\in Z$, for every nonzero functional
+$\lambda$ on the fibre of $\mathcal J/\mathcal J^2$, the
+$r$ by $m+1$ matrix
+\[
+                      (\lambda(A_{ij}))_{1\le i\le r,\ 0\le j\le m}
+\]
+has rank $m$. Here we take classes in the conormal fibre,
+using a local frame for the twist.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For fixed support $S$ the points $x$ vary in dimension $s$.
+At a fixed point the $r$ equations $F_i(x)=0$ are independent
+conditions. Hence $s<r$ does not occur. Subject to these
+conditions, the rows of $R$ are arbitrary in the hyperplane
+orthogonal to $(x_j^{\delta-1})_{j\in S}$. A further
+$s-r+1$ conditions would be needed for rank less than $r$.
+This excludes every such point.
+
+Now choose also a direction $[v]$ in the full projective
+tangent space at $x$, allowing directions transverse to the
+coordinate stratum. The $2r$ rows of $R,D(v)$ are independent
+choices of vectors before imposing the equations. Indeed for
+$j\in S$ both the value and the derivative of $a_{ij}$ in
+the given direction can be set arbitrarily. The conditions
+$F_i(x)=dF_i(v)=0$ say that all rows belong to the same
+hyperplane as above. Terms beyond $S$ drop out even from
+$dF_i$ because $\delta\ge2$. Rank less than $s$ costs another
+$2r-s+1$ conditions. The dimension of the incidence minus
+the dimension of the coefficient space is at most
+\[
+ s+N-1-2r-(2r-s+1)
+       =2s+N-4r-2\le 3n-r-2<0 .
+\]
+This proves the first assertion in every characteristic.
+
+For the second assertion, choose $z$ and a projective functional
+on the fibre of $\mathcal I$ before imposing the equations.
+This fibre is also the fibre of $\mathcal I/\mathcal I^2$.
+The functional descends to $\mathcal J/\mathcal J^2$ precisely
+when it kills the $r$ classes of the equations. The terms
+with $j>m$ disappear here by the square in
+\eqref{pl:equations}. Thus the rows are independent choices
+in $k^{m+1}$ subject to annihilating the nonzero column
+$(x_j^\delta)_{0\le j\le m}$. These are $r$ conditions and
+rank less than $m$ costs another $r-m+1$. On each stratum
+the excess dimension is bounded by
+\[
+ \dim Z(\mu)+\mu+N-m-1-r-(r-m+1)
+                       \le\beta+n-r-2<0.
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{Degrees on curves}
+
+\begin{proof}[Proof of Theorem~\ref{pl:main}]
+Choose coefficients satisfying both lemmas. Suppose first
+that $u(B)$ is not contained in $Z$. Take $S$ at the generic
+point of $B$. Pull the matrices back to $B$, evaluating the
+differentials in the specified quotient $Q$ of $u^*\Omega^1_V$.
+This is evaluation in a tangent direction on $V$ along $u$.
+In particular no differentiation of $u$ is involved.
+
+Select all $r$ rows of $R$ and $s-r$ rows of $D$ independent
+at the generic point, by Lemma~\ref{pl:rank}. By
+\eqref{pl:frames} their signed maximal minors are sections of
+\[
+                         L^{s(e+1)}\otimes Q^{s-r}.
+\]
+Indeed the extra term from changing frame is a multiple of a
+row already present. The omitted coordinates vanish identically
+on $B$. Thus the column of signed minors is proportional to
+$(x_j^{\delta-1})_{j\in S}$, since both span the kernel at
+the generic point. The latter entries have no common zero,
+including above $Z$. Division on the open sets where each
+entry is invertible gives a nonzero global section of
+\[
+                         L^{s(e+1)-\delta+1}\otimes Q^{s-r}.
+\]
+It follows that
+\[
+          (s-r)\deg Q\ge(\delta-1-s(e+1))\deg L
+                           \ge nb\deg L.
+\]
+As $\deg L>0$, this excludes $s=r$ and gives the assertion
+since $s-r\le n$. For the genus inequality take the image of
+the differential on the normalization of an integral curve.
+It is a line bundle contained in the canonical bundle, since
+normalization is an isomorphism on the smooth open of the curve.
+
+For $u$ factoring through $Z$ apply the second rank calculation
+to the given quotient $Q$. The entries of the resulting matrix
+are sections of $Q\otimes L^e$. Choose $m$ rows independent
+at the generic point. Their signed maximal minors are now
+proportional to $(x_0^\delta,\ldots,x_m^\delta)$. Division
+as above gives
+\[
+                   m\deg Q\ge(\delta-me)\deg L
+                              \ge mb\deg L.
+\]
+On the projective scheme of line quotients of
+$\mathcal J/\mathcal J^2$ the tautological class minus $bH$
+is consequently nef, writing $H$ also for its pullback.
+On vertical curves this follows from relative ampleness.
+The tautological class plus a sufficiently large multiple of
+$H$ is ample, so a positive convex combination shows that the
+tautological class itself is ample. This argument also works
+over a nonreduced base. All the rank conditions were imposed on
+geometric points and persist under extension of the field.
+\end{proof}
+
+For $Z$ of dimension zero the conormal inequality has no
+nonconstant curves to test. In the other direction, once
+$Z$ contains a rational curve, $V$ necessarily does. More
+generally all curves of geometric genus at most $h$ in $V$
+are contained in $Z$ if $b>2h-2$.

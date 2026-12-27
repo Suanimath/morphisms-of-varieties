@@ -1,0 +1,205 @@
+% Separate candidate from the audit of ia:q1.
+% References to ia:q1, ia:restriction, ia:base, ia:four, ia:three
+% and ia:twotests refer to the research manuscript.
+\subsection{The equality case among surfaces isogenous to a product}
+\label{st:q1-equality}
+
+\begin{lemma}[Odd prime torsion]\label{st:odd-torsion}
+Let a cyclic group $P=\langle h\rangle$ of odd prime order $p$
+act smoothly and orientation preservingly on a closed connected
+oriented four-manifold $M$, with finite nonempty fixed set.
+Suppose $h$ acts trivially on $H^*(M,\mathbb Z)$.
+Write $B=M/P$ and put
+\[
+ t=\dim_{\mathbb F_p}H_1(M,\mathbb Z)[p],\qquad
+ t'=\dim_{\mathbb F_p}H_1(B,\mathbb Z)[p].
+\]
+Then $t\le 2t'$. In particular, if $H_1(B,\mathbb Z)$ has no
+$p$-torsion then neither does $H_1(M,\mathbb Z)$.
+\end{lemma}
+\begin{proof}
+Use $\mathbb F_p$ coefficients unless specified. Put
+$b=b_1(M,\mathbb Q)$ and $b_2=b_2(M,\mathbb Q)$.
+The action on $H^1(M)$ is trivial by integral Poincar\'e
+duality and universal coefficients, and so is that on $H^3(M)$.
+On $V=H^2(M)$ write $N=h^*-1$ and $r=\operatorname{rank}N$.
+In
+\[
+ 0\longrightarrow H^2(M,\mathbb Z)/p\longrightarrow V
+    \longrightarrow H^3(M,\mathbb Z)[p]\longrightarrow 0
+\]
+both ends have trivial action. Thus $N^2=0$ and $r\le t$.
+In particular the norm $N^{p-1}$ vanishes. The fixed points all
+have index one, so their number is $2-2b+b_2$.
+
+Consider the Borel spectral sequence in large positive columns.
+Multiplication by the polynomial generator of $H^*(P)$ gives
+period two. For each row the even columns are invariants and the
+odd columns coinvariants, by the cyclic resolution and vanishing
+of the norm. The five row dimensions are therefore
+\[
+               1,\quad b+t,\quad b_2+2t-r,\quad b+t,\quad 1.
+\]
+The endpoint rows survive by a fixed point and its equivariant
+Gysin class. As in Lemma~\ref{ia:restriction}, the restriction in
+degree one to the fixed set has rank
+$1+(b+t)-(b+t')$. Here $b_1(B,\mathbb Q)=b$ by averaging.
+Multiplying by powers of the degree-two generator preserves the
+independence on the fixed set. Hence in every sufficiently large
+\emph{even} column, row one has limiting dimension at least
+$t-t'$. We make no such assertion in odd columns.
+
+Denote by $a_i$ the rank of $d_2$ from row two to row one in a
+large source column of parity $i$, and by $c_i$ the rank of
+$d_3$ from row three to row one in that parity.
+The rank of $d_2$ from row three to row two in parity $i$ is
+$a_{1-i}$. Indeed, in complementary rows the product between
+opposite column parities is perfect. In the periodic resolution
+the product of an even invariant with an odd coinvariant is the
+ordinary cup pairing on their representatives, with value in
+the odd column of the top row. This also follows by multiplying
+a column-zero invariant by the degree-two generator, and pairing
+with a one-cocycle. The annihilator of the invariants on one
+side is the image of $h^*-1$ on the dual side. The derivation
+rule on a product in rows three and two now gives the rank
+equality.
+
+The limiting dimension in each sufficiently high total degree is
+the number of fixed points by excision on the free complement.
+Adding incoming and outgoing losses on any such diagonal gives
+\[
+     4b+4t-r=2(a_0+a_1)+c_0+c_1 .
+\]
+The even-column estimate in row one and nonnegativity in the odd
+columns give
+\[
+              a_0+c_1\le b+t',\qquad a_1+c_0\le b+t .
+\]
+Consequently $4b+4t-r\le 4b+2t+2t'$. Since $r\le t$, this is
+the desired inequality.
+\end{proof}
+
+\begin{theorem}\label{st:three-classification}
+Let $S$ be a smooth complex projective surface isogenous to a
+product of curves with $q(S)=1$. The integral cohomology kernel
+has order three if and only if the presentation is unmixed and
+the following data hold, after ordering the factors.
+\begin{enumerate}
+\item $G=\langle h\rangle\times S_3$ with $h$ of order three.
+\item $C/G$ is rational, the branch orders are $(2,2,3,3)$,
+      and neither of its order-three inertia groups is central.
+\item $D/G$ is elliptic, with one branch point of order three.
+\end{enumerate}
+Here the presentation is minimal and its diagonal action is free.
+The kernel acts through $h$ on $C$, and necessarily
+$p_g(S)=1$, $K_S^2=8$ and $H_1(S,\mathbb Z)=\mathbb Z^2$.
+\end{theorem}
+\begin{proof}
+First suppose $S$ is mixed. The factor preserving subgroup gives
+a canonical \'etale double cover $X=(C\times C)/G^0$. Indeed it
+comes from the subgroup of the deck group of the bidisc preserving
+its two factors. An automorphism of order three lifts uniquely
+to a factor preserving automorphism of $X$ of order three, since
+the lifts differing by the covering involution have opposite
+permutation types. On the two quotient curves of $X$ these
+lifts act separately, by the bidisc normalizer argument.
+The cohomology $H^1(X,\mathbb Q)$ is the sum of the two copies
+of $H^1(C/G^0,\mathbb Q)$. The covering involution exchanges
+them, so the invariant part projects isomorphically onto each.
+Thus a rationally trivial automorphism of order three on $S$
+would lift to one trivial on $H^1(X,\mathbb Q)$, and $q(X)=2$.
+Its lift fixes both points above every fixed point, since a
+permutation of two letters killed by three is trivial.
+Hence its Lefschetz number is $2e(S)=e(X)$ by the fixed set
+Euler formula for finite order maps. The trace on $H^2(X,\mathbb Q)$
+is now $b_2(X)$ by duality. A finite order action with this trace
+is trivial. This contradicts the bound of two in irregularity
+two \cite[Theorem 1.1]{srf:CLZ}.
+
+We are therefore in the unmixed case. Suppose there is an
+integrally trivial automorphism of order three. By the argument
+over the elliptic base in Proposition~\ref{ia:four} it acts on
+$C$ through an element $h$ of order three centralizing $G$.
+The meridian argument of Lemma~\ref{ia:base} allows at most a
+single transposition on the spherical base. Since $h$ has odd
+order, it acts over that base and $h\in Z(G)$.
+
+Put $g=g(C)$, $b=g(C/\langle h\rangle)$, and let $I$ be any
+nontrivial inertia subgroup on $D$, of order $m$.
+The same character computation as for Proposition~\ref{ia:four}
+shows that $I$ fixes the sum $W$ of the nontrivial $h$-eigenspaces
+of $H^1(C,\mathbb C)$. Thus
+\[
+   \frac23(g-1)\le g-b\le 1+\frac{g-1}{m},\qquad m\mid(g-1).
+\]
+As $m\ge2$, this gives $g\le7$. The possible pairs $(g,m)$ are
+$(3,2),(4,3),(5,2),(7,2)$, and in each the upper bound is an
+equality by integrality. In particular $W=H^1(C,\mathbb C)^I$.
+If $m=2$ with generator $s$, the identity
+$(1-h^*)(1-s^*)=0$ and the Lefschetz formula give
+$F_{hs}=2g-2+F_h$ for the numbers of fixed points. But
+$(hs)^2=h^2$ forces $F_{hs}\le F_h$.
+
+We conclude $g=4$, $m=3$, $b=2$ and $h$ acts freely on $C$.
+The subgroup generated by the inertia groups on $D$ fixes $W$,
+so its quotient of $C$ has genus at least two. Riemann--Hurwitz
+bounds its order by three. Thus all inertia groups are the same
+normal subgroup $\langle t\rangle$ of order three, independent of
+$\langle h\rangle$ since $h$ does not fix $W$. The group
+$J=\langle h,t\rangle$ has order nine and $C/J$ has genus zero,
+as the joint invariants vanish.
+
+Write $n$ for the number of branch points of $D\to E$.
+The fixed set on $S$ of the automorphism induced by $(h,1)$
+is finite. Indeed any equality up to an element of $G$ requires
+the second coordinate to be a ramification point, since $h$ is
+free on $C$, and then the first lies in the finite fixed set of
+a nonidentity element $ht^i$. The fixed set is nonempty by
+Lefschetz. Put $B=S/\langle(h,1)\rangle$. The map $B\to E$
+over the punctured base is a fibre bundle with fibre
+$C'=C/\langle h\rangle$. Over a small disc at any branch point
+it has model $(C'\times\Delta)/\langle t\rangle$ and retracts
+onto $C'/\langle t\rangle=\mathbb P^1$ by contraction in the
+disc. By van Kampen $\pi_1(B)=\pi_1(E)$. Indeed the first disc
+kills the fibre group and a lift of its meridian, and the other
+discs kill the remaining meridians. In contrast, $H_1(S,\mathbb Z)$
+surjects onto the abelianization of the elliptic orbifold group,
+namely $\mathbb Z^2\oplus(\mathbb Z/3)^{n-1}$. Since the free
+rank of $H_1(S,\mathbb Z)$ is two, Lemma~\ref{st:odd-torsion}
+forces $n=1$.
+
+It remains to identify $G$. The quotient $C\to C/J$ has four
+branch points of order three by Riemann--Hurwitz. The positive
+generators lie in the two lines $\langle ht\rangle$ and
+$\langle ht^{-1}\rangle$, since $h$ and $t$ act freely. They
+generate $J$ and their product is one, so each line occurs twice,
+once with each possible generator. Thus all four labels are
+distinct. An element of $G$ centralizing $t$ also centralizes $h$
+and fixes all four labels. It fixes the base pointwise and
+therefore belongs to $J$. Consequently $G/J$ embeds into
+$\operatorname{Aut}\langle t\rangle=C_2$. Since one nontrivial
+elliptic meridian cannot occur for an abelian deck group by the
+product relation, this embedding is onto. An involution of $G$
+outside $J$ exists by Cauchy's theorem. It fixes $h$ and inverts
+$t$, giving $G=C_3\times S_3$. On $C/J$ this involution switches
+the two lines of labels, so neither of its two fixed points is
+among the four branch points. This gives the signature
+$(2,2,3,3)$ over $C/G$ and the required noncentrality.
+
+Conversely the elliptic meridian is in the derived group
+$\langle t\rangle$ of $S_3$. By freeness and noncentrality,
+both $h$ and $t$ act freely on $C$. The argument of
+Example~\ref{ia:three} proves rational triviality for $h$
+regardless of the generating vectors. To compute the first
+homology uniformly, let $N=\ker(\Pi_C\to G)$.
+The map $(\Pi_C)_{\rm ab}\to G_{\rm ab}$ is an isomorphism,
+since both have order six and the map is onto. Also
+$H_2(G,\mathbb Z)=0$. Indeed the cyclic factors have trivial
+second homology, and $H_2(S_3,\mathbb Z)=0$ by restriction
+to Sylow subgroups and transfer, since both Sylow subgroups
+are cyclic. The cross term in the product formula vanishes
+by coprimality. The five-term homology sequence now gives
+$N/[\Pi_C,N]=0$. As in Example~\ref{ia:three}, this implies
+$H_1(S,\mathbb Z)=\mathbb Z^2$ and integral triviality follows.
+The bound of Theorem~\ref{ia:q1} gives equality.
+\end{proof}

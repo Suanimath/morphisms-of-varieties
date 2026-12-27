@@ -1,0 +1,172 @@
+\section{When effectivity suffices for realization}
+\label{cor:effective}
+
+There are two independent obstacles to replacing an integral graph
+by an effective cycle. Components over proper subsets of the source
+can carry away some of the degree. Even when all the degree stays
+on one component, a rational map can acquire a base locus. A
+condition on differential forms addresses the first problem. A
+single nef class addresses the second.
+
+\subsection{Forms on the possible images}
+
+For a projective variety $V$, write
+\[
+   D^j(V)=P^j(V)^{j,0}\ \subseteq H^0(\widetilde V,\Omega^j)
+\]
+using the complexification of $P$ and a smooth projective
+resolution. Pullback to common models makes the notation
+independent of the resolution. When a map lands entirely
+in the singular locus, use the action on $P$, followed by passage
+to the resolution of its source.
+
+\begin{definition}\label{cor:dettest}
+Say that the forms on $Y$ \emph{detect an $r$-fold} $T\subset Y$
+if, on a resolution of $T$, some polynomial in restrictions
+of the $D^j(Y)$ gives a nonzero section of $K_{\widetilde T}^m$
+for some $m>0$. The polynomials allowed are equivariant polynomial
+maps from a sum of spaces of alternating forms on an $r$-space
+to the $m$th power of its determinant of covectors. A nonzero
+restriction of an $r$-form suffices.
+\end{definition}
+
+The equivariance identity for an invertible matrix extends by
+polynomiality to every square matrix. Thus a polynomial as above
+commutes with pullback between spaces of dimension $r$, including
+at points where the differential drops rank. Evaluated on forms
+factoring through a space of dimension less than $r$, it vanishes.
+Indeed these forms are unchanged by pulling back by a projection
+of deficient rank. The determinant polynomial has then been
+multiplied by zero.
+
+For $r=\dim Y$ a nonzero canonical form on a resolution of $Y$
+suffices, by the relative cohomology argument of
+Lemma~\ref{gen:top-forms}. More generally see
+Section~\ref{gen:quasi-volume}. If $Y$ admits a finite morphism
+to an abelian variety, every positive-dimensional subvariety is
+detected. At a general point the differential on the subvariety is
+injective, and invariant one-forms span the cotangent space on the
+abelian variety.
+
+\begin{lemma}[Componentwise equality of forms]\label{cor:posforms}
+Let $X,Y$ be integral projective varieties, $\dim X=n$, and
+$\phi:H^*(Y)\to H^*(X)$ a unital graded ring map inducing a map of
+Hodge structures on $P$. Suppose an effective real $n$-cycle
+$Z=\sum_i t_i W_i$ with $t_i>0$ on $X\times Y$ has homology
+class $c C_\phi$ for some $c>0$. Write $p_i,q_i$ for the two
+projections on $W_i$. Then on every component
+\[
+            P(p_i)\phi(\theta)=P(q_i)\theta
+                   \qquad(\theta\in D^j(Y)).
+\]
+Here and below the induced action on $P$ is also denoted by $\phi$.
+\end{lemma}
+\begin{proof}
+Take $j\le n$, choose an ordinary lift of $\theta$ and let
+$u=p^*\phi(\theta)-q^*\theta$ on the product. For any ample
+class $\ell=p^*a+q^*h$ the integral
+\[
+             (\sqrt{-1})^{j^2}\int_Z u\bar u\,\ell^{n-j}
+\]
+vanishes. Indeed the evaluation defining $C_\phi$ substitutes
+$\phi$ for the second factor, and $\phi$ preserves products.
+On a resolution of $W_i$ the difference is a holomorphic form.
+The pullback of a projective K\"ahler form for $\ell$ is semipositive
+there and positive on a dense open set. Thus each summand is
+nonnegative, and vanishing forces the holomorphic form to be
+zero. For $j>n$ both sides vanish by dimension.
+\end{proof}
+
+\begin{theorem}[Realization by an effective cycle]\label{cor:realize}
+Let $X$ be smooth connected projective of dimension $n$, let
+$Y$ be integral projective, and let $\phi:H^*(Y)\to H^*(X)$
+be a unital graded rational algebra homomorphism.
+For very ample classes $a,h$ on $X,Y$ put
+\[
+       M=\phi(h),\qquad r=\max\{j:0\le j\le n,\
+                         \textstyle\int_X a^{n-j}M^j\ne0\}.
+\]
+Suppose $r=0$ or every integral $r$-fold in $Y$ is detected by
+the forms on $Y$. The following conditions are equivalent.
+\begin{enumerate}
+\item A morphism realizes $\phi$.
+\item $M$ is a nef divisor class and $C_\phi$ is represented by
+an effective cycle with nonnegative \emph{integer} multiplicities.
+\end{enumerate}
+Under the second condition every such cycle is the graph of a
+realizing morphism. The map need not be dominant or generically
+finite. Neither a Hodge hypothesis on $\phi$ nor a Hilbert
+polynomial is needed.
+\end{theorem}
+\begin{proof}
+Necessity is immediate. For sufficiency write $Z$ for the cycle.
+Its action on cohomology is $\phi$, by duality on $X$. In
+particular this action factors through $P(Y)$ and is a Hodge
+map. Explicitly it is the sum over resolutions of the components
+of pullback on the second factor followed by the Gysin map to
+$X$ on the first, with the specified multiplicities. The smooth
+resolutions and $X$ have the same dimension. This proves the
+claim on Hodge structures and allows Lemma~\ref{cor:posforms}.
+
+Pairing against $p^*a^n$ gives a unique component $W$ dominating
+$X$, birational and of multiplicity one. For any component $V$
+put $s=\dim q(V)$. On $V$ one has
+$\int_V p^*a^{n-s}q^*h^s>0$ since $p$ embeds each fibre of $q$.
+All other components contribute nonnegatively. Hence $s\le r$.
+For $r=0$ all components dominate $X$ and the assertion follows
+from Theorem~\ref{gen:integral}.
+
+Suppose $s=r>0$ for a component $V$ not dominating $X$. On a
+resolution of $V$ cut by $n-r$ general pullbacks of $a$.
+There is an $r$-dimensional component of the cut still dominating
+$q(V)$, by the strict positivity just proved. Its image in $X$
+has dimension less than $r$ by generality of the hyperplanes.
+On its resolution the restrictions of the forms from $Y$ factor
+through that smaller image by Lemma~\ref{cor:posforms} and
+functoriality of $P$. Indeed one may pass to a common model
+mapping to a resolution of the smaller image. Every determinant
+polynomial from Definition~\ref{cor:dettest} must vanish. This
+contradicts detection of $q(V)$ and generic separability. Thus
+only $W$ contributes to the top mixed degree with $r$ factors
+from $Y$.
+
+On a resolution of $W$ put $A=p^*a$, $L=p^*M$, $N=q^*h$.
+On a general smooth complete intersection $T$ of $n-r$ members
+of the system from $a$, these classes satisfy
+\[
+ \int_T N^r=\int_T L^r=\int_X a^{n-r}M^r>0,\qquad
+ \int_T L^{r-1}N\le\int_T L^r .
+\]
+The inequality follows by discarding the other components from
+the pairing against $p^*(a^{n-r}M^{r-1})q^*h$, using nefness.
+The cut is irreducible by Bertini applied successively to the
+birational linear systems, stopping in positive dimension.
+For $r\ge2$ equality in the Khovanskii--Teissier inequality
+forces $N|_T\equiv L|_T$ \cite[Theorem D]{gen:bfj}. For $r=1$
+this follows by degree. Thus
+$\int_W p^*a^{n-j}q^*h^j=\int_X a^{n-j}M^j$ for every $0\le j\le r$,
+by intersecting on $T$ with $A^{r-j}$. Any additional component
+would contribute a positive term for its value of $s$. We have
+$Z=W$, and Theorem~\ref{gen:integral} applies.
+\end{proof}
+
+\begin{remark}
+The same argument works on a normal projective $X$ for a map
+inducing a Hodge map on $P$ and a nef Cartier class up to rational
+multiples, with the conclusion about the action taken modulo $J_X$.
+The cut may instead be made on a resolution of $W$ throughout.
+If $X$ has nondegenerate top pairing on $P$, this recovers the
+action on $P$.
+\end{remark}
+
+\begin{example}[Independence of the two tests]\label{cor:reflection}
+On a projective K3 surface with a smooth rational curve $E$, put
+$\phi(x)=x+(x\cdot E)[E]$ on $H^2$ and use the identity in degrees
+zero and four. This is a ring map since $E^2=-2$. Its cycle is
+represented by $\Delta+E\times E$. The forms detect the surface,
+but $\phi(h)\cdot E=-h\cdot E<0$ for every ample $h$, so this
+action has no realization. Conversely Example~\ref{gen:effective}
+has an ample proposed pullback on a curve and no detection on
+the target. In particular the two hypotheses cannot simply be
+discarded one at a time.
+\end{example}

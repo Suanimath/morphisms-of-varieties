@@ -1,0 +1,240 @@
+\subsection{A complete diagram of dominant maps}
+
+We now treat the two smooth sources, their common intermediate
+surface and the singular quotient as objects of one diagram.
+The goal is to count actual arrows, group them by pullback and
+decide which symmetries lift along each double cover.
+
+Fix a root $c$ and choose representatives $S_0,S_1$ of the two
+isomorphism classes. Take $R=R_0$ and identify $R_1$ with it
+as above. In particular there are double covers $h_j:S_j\to R$.
+Use $x,y,w$ to denote the three involutions of $R$ in the order
+in Theorem~\ref{srf:middle}. Thus $w=xy$. Write $a,b:R\to T$
+for the two double covers with deck involutions $x,y$ respectively,
+using $P_0$ to identify the two intermediate models.
+Their composites with $h_0$ are a cyclic and a non-Galois map.
+For $h_1$ the roles are interchanged. Indeed $P_0d_0P_0^{-1}$
+and $P_1^{-1}d_0P_1$ differ by $d_0+d_2\in J$ on $Z$.
+
+\begin{theorem}[Maps, actions and lifts]\label{cor:smallcat}
+The table counts all dominant rational maps between these four
+objects. All are morphisms. An entry $(m;s)$ records $m$ distinct
+maps inducing $s$ distinct rational pullbacks. A dash means there
+is no dominant rational map.
+\[
+ \begin{array}{c|cccc}
+ \text{source}\ \backslash\ \text{target}&S_0&S_1&R&T\\ \hline
+ S_0&(4;2)&-& (4;2)&(4;1)\\
+ S_1&-&(4;2)& (4;2)&(4;1)\\
+ R&-&-&(4;2)&(4;1)\\
+ T&-&-&-&(2;1)
+ \end{array}
+\]
+Every entry $(4;2)$ consists of two fibres of size two. No dominant
+rational maps run between the analogous two diagrams for the
+different choices of $c$. The two projections $a,b$ have equal
+pullback. Their deck involutions induce the same action on $R$,
+yet only $x$ lifts through $h_0$ and only $y$ through $h_1$,
+among these two involutions.
+\end{theorem}
+\begin{proof}
+The canonical squares of the models are $8,8,4,2$. They have
+ample canonical divisor and at most rational double points.
+A dominant rational map can only decrease the square, by
+$K_{\rm source}^2\ge \deg(f) K_{\rm target}^2$. Indeed take a
+common smooth resolution on which the canonical class dominates
+the target pullback up to an effective divisor and compare volumes.
+At equal volume a birational map is an isomorphism by uniqueness
+of the canonical model. There are no maps between the diagrams
+for distinct $c$, since pre- and postcomposition with the given
+surjections would contradict Theorem~\ref{cor:four}.
+
+For a dominant rational map $S_j\dashrightarrow R$, postcompose
+with $a$. The composite is a finite morphism by
+Theorem~\ref{cor:four}. The original map extends by normality
+of $S_j$ and finiteness of $a$. Indeed its graph closure lies
+in $S_j\times_T R$, so the projection to $S_j$ is finite and
+birational. The extended map is proper with finite fibres since
+its composite with $a$ is finite, and its degree is $4/2=2$.
+Its deck involution must be the unique involution of
+$S_j$. Thus it is $h_j$ followed by an automorphism of $R$.
+Conversely every dominant rational map $R\dashrightarrow T$
+precomposed with $h_j$ is one of the four maps. All four factor
+through $h_j$ by the deck groups and uniqueness of the involution
+(the non-Galois maps also have deck group of order two).
+Hence precisely four maps result on $R$, namely $a,\sigma a,b,
+\sigma b$.
+
+The maps $h_j^*$ are isomorphisms on rational cohomology since
+the corresponding involutions act trivially. Each of $a,b$ has
+invariant second cohomology of dimension one in a space of
+dimension two, with the invariant line spanned by $K_R$.
+Thus $x,y$ act as the same reflection, $w$ acts trivially,
+and $A_R=\{1,w\}$. Both projections send $K_T$ to $K_R$ under
+pullback. The target automorphism $\sigma$ is cohomologically
+trivial since $b_2(T)=1$. These facts and the input on $S_j$
+give every entry. The images of the automorphism groups of the
+two smooth surfaces in $\operatorname{Aut}(R)$ are respectively
+$\langle x\rangle,\langle y\rangle$ by the cyclic presentations,
+which proves the lift assertion.
+\end{proof}
+
+The joint image of $(a,b)$ has normalization $R$. Indeed the
+two distinct index-two subfields generate $\mathbb C(R)$.
+It represents $2[\Delta_T]$ by Theorem~\ref{cor:cycle}.
+For $S_j$ the common factor $h_j$ of degree two is maximal for
+the four maps simultaneously. For the mixed pair $ah_j,bh_j$
+the subdegree is two. Postcomposition by $A_T$ gives two orbits,
+distinguished by Galoisness. Precomposition by $A_{S_j}$ fixes
+every map. Even allowing all endpoint automorphisms cannot merge
+the two orbits. On the intermediate surface the involution $w$
+descends through each degree-two quotient to the nonidentity
+automorphism of $T$, so $R/\langle x,y\rangle=T/\langle\sigma\rangle$.
+This is a concrete finite quotient with the same rational
+cohomology as $T$. It is not asserted to coequalize maps from
+every source.
+
+\subsection{The remaining maps and their pullbacks}
+
+For morphisms with smaller image, Stein factorization replaces
+the finite covers by fibrations over curves. We first identify
+the possible base curves, then describe exactly which part of a
+parametrization of the image is remembered by pullback.
+
+Constants on any one of the four sources form a copy of the
+target. A nonconstant map with one-dimensional image out of
+$S_j$ factors uniquely, after fixing the two base coordinates,
+as $v f_i$ through one of the two fibrations $f_i:S_j\to\mathbb P^1$
+in \cite[Proposition 6.3]{srf:FQ}. Indeed the Stein base is a
+smooth curve of genus zero since $q=0$. There are likewise exactly
+two fibrations on $R$. The two on $S_j$ descend through $h_j$
+because they are computed by the rulings on the quadric from the
+$Z$-coordinates, which $z$ fixes. Their descended fibres are
+connected as images of connected fibres. Conversely composing a
+fibration on $R$ with $h_j$ and taking Stein factorization recovers
+one of the two upstairs. Downstairs a further finite base map
+would disconnect a general fibre unless its degree were one.
+There is no fibration on $T$ since its numerical divisor space
+has rank one and positive square on every nonzero class.
+
+For any projective target $V$, maps $v:\mathbb P^1\to V$ in this
+description need not be embeddings. Within a fixed fibration the
+pullback of $v f_i$ is determined by the single class
+$v_*[\mathbb P^1]\in H_2(V,\mathbb Q)$ and conversely determines
+it. Indeed the only possible positive-degree pullback factors
+through $H^2(\mathbb P^1)$, and the fibre class is nonzero.
+Pulling back an ample class distinguishes the two rays and the
+constant case. Thus the remaining fibres are exactly the spaces
+of parametrized rational curves of specified homology class,
+with the choice of fibration fixed. This reduction does not
+assume the existence of rational curves of any prescribed class.
+
+\subsection{The least degree on the target and the composition law}
+
+The quotient $T\to T/\langle\sigma\rangle$ identifies the maps
+in each postcomposition orbit. The two orbits remain distinct,
+since equality after this quotient would make two lifts differ
+generically by a single element of $\langle\sigma\rangle$.
+To identify the orbits with one another, we compute the subgroup
+generated by the required identifications on $Z$.
+
+\begin{theorem}[Two directions for the common quotient]\label{cor:eight}
+The greatest common finite factor out of a fixed $S_k$ for its
+four maps to $T$ has degree two. The least degree of a finite
+quotient out of $T$ coequalizing these four maps is eight. This
+last quotient can be chosen as
+\[
+       T\ \xrightarrow{\ 2\ }\ T/\langle\sigma\rangle\
+         \xrightarrow{\ 4\ }\ Q_* ,
+\]
+where the second arrow is cyclic. Both arrows induce isomorphisms
+on rational cohomology.
+
+For this quotient the correspondences in
+$T\times_{Q_*}T$ dominating the first factor are
+$I=\Delta_T$, $J_\sigma=\Gamma_\sigma$ and three integral
+correspondences $D_1,D_2,D_3$ of degree two. Each satisfies the
+diagonal test. In the composition of Proposition~\ref{cor:compose}
+one has $D_i^t=D_{4-i}$, $J_\sigma^2=I$,
+$J_\sigma D_i=D_iJ_\sigma=D_i$, and
+\[
+ D_iD_j=
+ \begin{cases}
+  2D_{i+j\bmod4}, & i+j\not\equiv0\bmod4,\\
+  2I+2J_\sigma, & i+j\equiv0\bmod4 .
+ \end{cases}
+\]
+After choosing the orientation, $D_1$ is the mixed joint image
+of the two maps on $R$.
+\end{theorem}
+
+\begin{proof}
+The common factor out of the source was determined above. On $Z$
+write $L=\langle G,P_0\rangle$, $s_*=a_0+a_2$ and
+$N=\langle G,s_*\rangle$. The involution induced by $s_*$ on $T$
+is $\sigma$, so $N/G$ has order two. In sign-vector notation the
+pure signs of $G$ are characterized by constancy of
+$x_i=\alpha_i+\beta_i$ for the sign $\sum(\alpha_i a_i+\beta_i b_i)$.
+Indeed they are generated by the paired changes and $U_0$.
+For $N$ the condition is that $x_i$ be two-periodic.
+The substitutions above give
+\[
+ P_0J_0P_0^{-1}=J_1,\qquad P_0 d_0P_0^{-1}=a_0+b_2,\qquad
+ P_0s_*P_0^{-1}=b_0+b_2 .
+\]
+Since $G$ is generated by $J_0,d_0$, this proves that $P_0$
+normalizes $N$. Also $P^2=\rho^2$ projectively, so
+\[
+                   P_0^2\bar E^{-2}=a_0+b_3 .
+\]
+This sign is not in $N$. Its square as a sign is trivial,
+and $P_0^4$ is a pure sign in $N$ since
+$P_0^4=(a_1+b_3)+(a_3+b_1)$. Thus $L/N$ is cyclic of order
+four. In particular $[L:G]=8$. The sign $P_1P_0^{-1}=a_0+b_3$
+belongs to $L$, and conversely $P_1^2\bar E^{-2}=a_1+b_2$ is
+the shift by two of $a_0+b_3$ plus $d_1+d_2$. Hence $G,P_1$ generate the same $L$.
+
+Let $\pi:Z\to T$ be the quotient. Pulling the four maps from
+$S_k$ back to $\widehat Z$ gives the maps induced by
+$\pi,\sigma\pi,\pi P_\epsilon,\sigma\pi P_\epsilon$ on $Z$.
+For the second pair this follows from Lemma~\ref{cor:repaired}
+and the two distinct target translates. Thus every finite
+coequalizing arrow out of $T$ gives, upon composition with
+$\pi$, an $L$-invariant map. It factors through $Q_*=Z/L$.
+Conversely $T\to Q_*$ coequalizes the four maps. The degree was
+computed above. Both quotient arrows preserve rational cohomology
+since the target of the first has the full cohomology of $T$
+by invariants, and the second group preserves the resulting
+one-dimensional second cohomology, containing an invariant
+ample class. Degree zero and top degree are automatic.
+
+It remains to count double cosets. No nonzero power modulo four
+of $P_0$ normalizes $G$. For the first and third this follows
+from the image of $d_0$ and normality of $G$ in $N$.
+For the square, the commutator of $a_0+b_3$ with $\bar E$ is
+its sum with its shift. In the order $0,1,2,3$ this has
+$(x_i)=(0,1,0,1)$, which excludes it from $G$.
+Two distinct index-two subgroups of $N$ have intersection of
+index two in each. Thus each nonidentity coset of $L/N$ is a
+single $G$-double coset of subdegree two. The identity coset
+splits into the two graphs. As on the generic fibre of a finite
+group quotient, the components are exactly these double cosets.
+Their pullbacks agree because $T\to Q_*$ is a cohomology
+isomorphism. Above a general point of $Q_*$ there are four
+blocks of two points. $D_i$ sends a point to both points of the
+block $i$ steps away. This gives every multiplicity in the
+formula by counting paths of length two.
+\end{proof}
+
+Theorem~\ref{cor:eight} gives a universal quotient for four
+specified maps. Allowing arbitrary sources changes this
+conclusion. Indeed $T$
+has the rational cohomology of $\mathbb P^2$, and a finite linear
+projection to $\mathbb P^2$ induces an isomorphism on cohomology.
+Fix one such projection $l$. For each projectivity $v$ of the
+plane, normalize a component of the relation $l(t')=v(l(t))$
+dominating the first factor. Both projections to $T$ are finite
+surjective with equal pullback. Distinct projectivities cannot
+share a dominating component since $l$ is surjective. Hence
+$\mathcal C(T)$ is infinite, in agreement with
+Theorem~\ref{cor:finite}.

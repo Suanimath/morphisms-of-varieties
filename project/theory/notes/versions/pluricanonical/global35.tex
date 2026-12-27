@@ -1,0 +1,412 @@
+\section{A pluricanonical curve on every minimal surface of general type}
+\label{st:pluricanonical}
+\roadmap{Can a single fixed pluricanonical multiple recover every
+smooth minimal surface of general type, even when the canonical
+class contracts curves?}
+{A pencil on the marked curve produces a divisor on the first
+surface from a low pluricanonical embedding of the second.
+We use its Zariski decomposition to lift sections from the
+whole inverse divisor on a resolution. A bound for the degree
+of a curve shared by two projective surfaces then identifies
+the images.}
+
+The integer measuring the marking can be chosen once for all
+surfaces. There is no auxiliary polarization to record. The
+choice of a smooth member of the system is part of the object.
+For a smooth minimal surface $S$ of general type write $K=K_S$,
+$k=K^2$ and set
+\[
+       a=a(k)=\begin{cases}
+                    5& k=1,\\
+                    4& k=2,\\
+                    3& k\ge3 .
+                 \end{cases}
+\]
+The small integer $a$ specifies the projective space used in
+the proof. The larger integer $r$ specifies the curve.
+
+\begin{theorem}[A single pluricanonical marking]\label{st:canonical}
+Let $C_i\in|rK_{S_i}|$ be smooth connected curves on smooth
+minimal complex projective surfaces of general type, with
+the same integer $r$. For every $r\ge35$, each isomorphism
+$C_1\to C_2$ extends to a unique isomorphism $S_1\to S_2$.
+If $K_{S_1}^2\ge2$, the same assertion holds for every $r\ge32$.
+
+In particular, among pairs marked by a smooth member of $|35K|$,
+the principally polarized Jacobian of the curve alone determines
+the isomorphism class of the pair. There is no restriction on
+$K^2$, $p_g$ or $q$ in this assertion.
+\end{theorem}
+
+The bounds are sufficient. We make no claim of optimality.
+For a fixed $r$, the dimension of the Jacobian already determines
+$k$ by adjunction,
+\[
+                    g(C)=1+\tfrac12 r(r+1)k .
+\]
+More generally, a prescribed rule $r=r(k)$ meeting the bounds
+in the theorem also works without recording $r$ if
+$k\mapsto k r(k)(r(k)+1)$ is injective. In particular we can
+use the same multiple $35$ in the two cases $k=7,8$ that
+motivate our comparison. Even when $p_g=q=0$ the moving curve
+adds a period invariant to the surface.
+
+\subsection{Bounding the degree of a common curve}
+
+The first image obtained from the pencil may have larger degree
+than the desired image of $|aK|$. We therefore keep the two
+degrees separate. Cut first to two curves, then to two sets
+of points. Each set separately is in linear general position.
+We shall need no assertion of this kind about their union.
+
+\begin{lemma}\label{st:commoncurve}
+Let $W,W'\subset\mathbb P^{R+2}$ be distinct nondegenerate
+integral surfaces, possibly singular, of degrees $u,v$,
+respectively. Put
+\[
+           \delta_R(s)=\sum_{j\ge1}\max(0,s-1-jR).
+\]
+If $u\le4R$, the degree $c$ of any integral curve common to
+the two surfaces satisfies
+\[
+                     c\le1+5v+\delta_R(u)+\delta_R(v).
+\]
+The choice of which surface comes first matters. In particular
+if $u,v\le d\le4R$, then $c<8d$. For $u,v\le25$ and $R\ge8$
+one has $c\le174$.
+\end{lemma}
+\begin{proof}
+Cut by a general hyperplane. We obtain distinct nondegenerate
+integral curves $A,B$ by Bertini. Nondegeneracy follows from
+the hyperplane sequence, since the only functions on each
+integral projective surface are constant. The finite intersection
+$A\cap B$ has length at least $c$. Thus
+\[
+             p_a(A\cup B)=p_a(A)+p_a(B)
+                    +\operatorname{length}(A\cap B)-1\ge c-1 .
+\]
+A second general hyperplane cuts out disjoint sets $P,Q$ of
+$u,v$ points in $\mathbb P^R$. Each spans the hyperplane by
+the same restriction argument. In characteristic zero the
+sectional monodromy of an integral nondegenerate curve is the
+full symmetric group \cite[Proposition~1.1]{st:kadets}.
+Thus each set is in linear general position. Indeed the
+incidence space of ordered $(R+1)$-tuples of distinct
+intersection points is irreducible. Some tuple spans, so all
+tuples span for a general hyperplane, by finiteness over the
+transverse locus.
+
+Write $h_P(j)$ for the rank of evaluation of homogeneous forms
+of degree $j$ at the points of $P$. For $j\ge0$,
+\[
+                      h_P(j)\ge\min(u,jR+1).
+\]
+To separate a chosen point in a subset of size at most $jR+1$,
+group the other points of the subset in batches of at most $R$.
+A product of hyperplanes through the batches separates the
+chosen point from the others, by linear general position. Add
+factors avoiding the chosen point to reach degree $j$. The
+same argument applies to $Q$.
+
+We claim that a form of degree five vanishes on $P$ and misses
+all of $Q$. First fix $x\in Q$. While more than $R$ points of
+$P$ remain, choose $R+1$ of them. They give a projective frame
+of coordinate points. Some coordinate of $x$ is nonzero,
+so the hyperplane through the other $R$ points misses $x$.
+Remove those $R$ points. We do this at most three times.
+Even at $u=4R$, exactly $R$ points then remain.
+
+The remaining at most $R$ points are independent. If their
+span misses $x$, one hyperplane suffices. Otherwise the
+expression for $x$ in their coordinates has at least two
+nonzero entries since $x\notin P$. Split the corresponding
+two points between two groups. Neither group spans $x$, so
+two hyperplanes avoiding $x$ suffice. Taking the product,
+and adding factors if necessary, gives the claim for one $x$.
+A general form in this linear system works simultaneously
+for the finite set $Q$.
+
+Consequently for $\Gamma=P\cup Q$ we have
+\[
+               h_\Gamma(j)\ge h_P(j)+h_Q(j-5),
+               \qquad h_Q(i)=0\quad(i<0).
+\]
+The second contribution is the rank on $Q$ obtained inside
+the kernel of restriction to $P$, by multiplying by the
+form of degree five. In the homogeneous coordinate ring of
+$A\cup B$ a general linear form is a nonzero divisor. Its
+quotient maps onto the coordinate ring of $\Gamma$. Summing
+the first differences of the Hilbert function and using the
+Hilbert polynomial $(u+v)j+1-p_a(A\cup B)$ gives
+\[
+ \begin{split}
+ c-1\le p_a(A\cup B)
+    &\le \sum_{j\ge1}\big(u+v-h_\Gamma(j)\big)\\
+    &\le 5v+\delta_R(u)+\delta_R(v).
+ \end{split}
+\]
+In the last line we bounded each of the first five deficits
+on $Q$ by $v$. For an integer $l\ge2$ and $s\le lR$ we have
+\[
+          \delta_R(s)\le \sum_{j=1}^{l-1}s(1-j/l)
+                              =\tfrac12(l-1)s.
+\]
+When $s\ge R+1$ the first term alone saves at least one
+against this bound. Hence for $u,v\le d\le4R$ we have
+$c\le1+5d+2(3d/2-1)<8d$, using $d\ge R+1$ since $P$ spans.
+Finally $\delta_8(25)=16+8$, giving $c\le1+125+48=174$
+for the last assertion.
+\end{proof}
+
+\subsection{Lifting sections after a Zariski decomposition}
+
+The pencil will give a line bundle whose restriction contains
+the desired linear system, possibly with extra zeros. Requiring
+those zeros to disappear at once would cost a bound depending on
+$k$. We can retain them, provided that we control the degree of
+the resulting surface. We first record the properties of the low
+pluricanonical system used to measure that degree.
+
+The curves with $KB=0$ have negative definite intersection
+matrix and are smooth rational curves of square $-2$. This
+follows from the canonical contraction \cite{cor:bomb} and
+adjunction. The map given by $|aK|$ is a morphism birational
+onto its image and embeds the complement of these curves.
+For separation apply Reider's theorem to $(a-1)K$
+\cite[Theorem~2.1]{st:laz}. Its square is at least ten.
+The only possible obstruction with positive intersection
+would have $a=3$, $KB=1$, $B^2=0$, impossible since
+$B^2+KB$ is even. Base point freeness also follows from
+the pluricanonical theorem \cite[Corollary~2.8]{st:laz}.
+The same properties hold for all higher multiples.
+
+For $r\ge a$ a general member of $|rK|$ is smooth and
+connected by Bertini and vanishing. Any smooth connected
+member $C$ avoids all contracted curves, since it has positive
+$K$-degree and zero intersection with each of them. Thus
+$|(r+1)K|$ embeds $C$. By adjunction this gives a subspace of
+$H^0(C,K_C)$ embedding the curve, so $C$ is nonhyperelliptic.
+We will also use this conclusion for smaller $r$ in the
+infinitesimal argument, always with $r\ge a$.
+
+By Riemann--Roch and Kawamata--Viehweg vanishing the image
+of $|aK|$ has degree $d$ in a space of dimension $R+2$, where
+\[
+       d=a^2k,\qquad R=\chi(\mathcal O_S)-3+\tfrac12a(a-1)k.
+\]
+Here $\chi(\mathcal O_S)\ge1$ by Miyaoka--Yau and Noether's
+formula. In particular $R\ge8$ for $k=1$, $R\ge10$ for $k=2$,
+and $R\ge3k-2$ for $k\ge3$.
+
+\begin{proof}[Proof of Theorem~\ref{st:canonical}]
+Use the given isomorphism to identify the two curves.
+Adjunction gives the same $k$ on both sides. Write $S,S'$
+for the surfaces, $K,K'$ for their canonical classes, and
+$C,C'$ for the two copies of the common curve. Use $d,R$
+above for the second surface, whose projective image we
+denote by $W'$. On $C$ take the line bundle
+\[
+                A=(aK')|_{C'},\qquad c=\deg A=rak.
+\]
+The complete system of $A$ is induced by $|aK'|$, by vanishing
+and duality for $(r-a)K'$. Hence it embeds the curve with
+nonplanar image. The adjoint subspace on the first surface
+also gives a nonplanar embedding. Indeed it comes from
+$|(r+1)K|$ and contains the restrictions of sections of
+$aK$ multiplied by a section of $(r+1-a)K$ nonzero on $C$.
+
+\emph{The pencil.}
+Set $b=2$ if $k=1$ and $b=0$ otherwise. For a general divisor
+$B$ of degree $b$ the line bundle $A-B$ is generated, by the
+secant argument in Theorem~\ref{st:extend} when $b=2$. Use
+a pencil generating $A-B$ in the dual evaluation sequence of
+that proof. It gives a rank-two bundle with $c_1=rK$ and
+$c_2=rak-b$. Since $r>4a$ its discriminant satisfies
+$c_1^2>4c_2$. Bogomolov instability gives a line subbundle
+away from a finite set, with saturated image $M$ and
+quotient $N\otimes\mathcal I_\Xi$, where $M+N=C$ and
+$\Xi$ is finite, possibly empty. The positive-cone condition
+on $M-N$ implies $(M-N)K>0$ since $K$ is big and nef.
+In particular $MK>0$, so $M$ cannot map nontrivially to
+$\mathcal O_S^2$. The dual evaluation sequence therefore
+gives $A-B\hookrightarrow N|_C$ as before.
+
+Put $t=NK$. The inclusion, the positive-cone condition, the
+index theorem and the second Chern class give
+\[
+ \begin{split}
+  rak-b&\le rt,\qquad t<rk/2,\\
+  rt-t^2/k&\le rt-N^2=rak-b-\operatorname{length}(\Xi).
+ \end{split}
+\]
+Thus $t\ge ak$ since $b<r$. At $k=1$ we have $a=5$. If
+$t\ge6$, monotonicity of $rx-x^2$ for $x<r/2$ would give
+$6r-36\le5r-2$, contrary to $r\ge35$. Hence $t=5$.
+The residual divisor of the inclusion has degree exactly
+two. Varying $B$ and using Lemma~\ref{st:secant} we can
+choose $N$ with $N|_C=A$. For $k\ge2$ we have used $B=0$
+from the start. In all cases we now have
+\[
+                              A\hookrightarrow N|_C .
+\]
+We allow the residual divisor of this inclusion to be nonzero.
+
+\emph{How much degree can be lost?}
+The estimates give
+\[
+                  M^2\ge r^2k-r(t+ak)+b .
+\]
+At $k=1$ this is at least $r^2-10r+2>(r-6)^2$. For $k\ge2$
+write
+\[
+       \tau=\frac{r-\sqrt{r^2-4ra}}2
+                    =\frac{2a}{1+\sqrt{1-4a/r}} .
+\]
+The quadratic inequality for $t$ and $t<rk/2$ give
+$t\le\tau k$. Since $\tau^2=r(\tau-a)$, we obtain
+\[
+                   M^2\ge \big(r^2-r(\tau+a)\big)k
+                               =(r-\tau)^2 k .
+\]
+In particular $M^2>0$ and $MK>0$, so $M$ is big. Indeed
+$H^0(K-jM)=0$ for $j$ sufficiently large, by intersecting
+with $K$, and Riemann--Roch gives quadratic growth of
+$h^0(jM)$.
+
+Take a Zariski decomposition $M=P+Z$, where $P$ is a nef
+rational divisor, $Z$ is effective with negative definite
+support if nonzero, and $PZ=0$. To make this an equality of
+divisors, represent $N$ by a divisor and take $M=C-N$.
+Apply the decomposition theorem \cite{st:bauer} to an effective
+rational divisor $\mathbb Q$-linearly equivalent to $M$, retain
+its negative part $Z$, and put $P=M-Z$. The numerical
+properties persist. In particular
+\[
+                  P^2=M^2-Z^2\ge M^2,\qquad
+                  KP\ge\sqrt{k M^2}.
+\]
+This is the point of the decomposition. It supplies vanishing
+without requiring $M$ to be nef, and the positive part still
+has the required lower bound on its degree.
+
+\emph{Lifting sections from the whole inverse divisor.}
+Take a sequence of point blowups $\mu:\widetilde S\to S$
+resolving the support of $Z$ to simple normal crossings.
+The fractional part of $\mu^*P$ is supported on this divisor
+and $\mu^*P$ is big and nef. Put
+\[
+        \widehat C=\mu^*C,\qquad
+        \widetilde L=\mu^*N+\lfloor\mu^*Z\rfloor
+                    =\widehat C-\lceil\mu^*P\rceil .
+\]
+Kawamata--Viehweg vanishing \cite[Theorem~6.2]{st:laz}
+and duality give $H^1(\widetilde S,-\lceil\mu^*P\rceil)=0$.
+The restriction sequence
+\[
+ 0\longrightarrow\mathcal O_{\widetilde S}(-\lceil\mu^*P\rceil)
+  \longrightarrow\mathcal O_{\widetilde S}(\widetilde L)
+  \longrightarrow\mathcal O_{\widehat C}(\widetilde L)
+  \longrightarrow0
+\]
+therefore gives a surjection on sections. Here $\widehat C$ is
+the scheme-theoretic inverse image of $C$. It may contain
+exceptional curves with multiplicities. Using just the strict
+transform would change the first term of the sequence.
+
+Map each section of $A$ to a section of $N|_C$, pull that
+section back under $\widehat C\to C$, then multiply by the
+restriction of the defining section of $\lfloor\mu^*Z\rfloor$.
+This procedure gives sections on the entire $\widehat C$,
+even if the product vanishes identically on an exceptional
+component. On the strict transform of $C$ the multiplier is
+nonzero at the generic point. Indeed $C^2>0$ excludes $C$
+from the negative definite support of $Z$. The resulting
+linear map on $H^0(C,A)$ is therefore injective and the
+ratios of the sections on the strict transform are the
+original ratios.
+
+Lift a basis to $\widetilde S$ and remove the fixed divisor
+of the resulting subsystem. Write $L$ for its moving class,
+and $J=\mu^*K$. We obtain a rational map to $\mathbb P^{R+2}$
+which realizes the specified embedding on a dense open subset
+of the strict transform of $C$. Since $J$ is nef,
+\[
+         JL\le J\widetilde L\le rk-KP,\qquad
+         JL\le
+          \begin{cases}
+            5 & k=1,\\
+            \tau k & k\ge2 .
+          \end{cases}
+\]
+For the first case we used the strict estimate $KP>r-6$
+and integrality of $JL$. For the second we used $KP\ge(r-\tau)k$.
+
+\emph{Comparing the images.}
+If the image were a curve, it would be the image of $C'$.
+A general hyperplane would cut $c$ distinct points of that
+curve. Each gives a separate fibre component in a member of
+the moving system, meeting the strict transform of $C$ in
+the locus where the rational map is regular. These components
+have positive integral $J$-degree. Indeed the points on the
+strict transform can be chosen away from all curves contracted
+by the composite of $\mu$ and the canonical contraction.
+This would imply $JL\ge c$, contrary to the preceding bounds.
+
+The image closure is thus an integral surface $W$, nondegenerate
+because its curve spans the ambient space. Write $D=\deg W$
+and let $e$ be the generic degree of the map. Resolving the
+remaining base points subtracts the squares of the base
+multiplicities, so by the index theorem
+\[
+                         eD\le L^2\le (JL)^2/k .
+\]
+We will show $eD<2d$ and $W=W'$ simultaneously. If the images
+are distinct, apply Lemma~\ref{st:commoncurve} to their common
+curve of degree $c=rak$.
+
+\begin{enumerate}
+\item When $k=1$ we have $eD\le25=d$ and $R\ge8$.
+The lemma gives $c\le174$, whereas $c=5r\ge175$.
+\item When $k=2$ we have $a=4$ and $r\ge32$.
+The expression for $\tau$ decreases as $r$ increases, so
+$\tau\le16-8\sqrt2<5$. Thus $JL\le9$ by integrality and
+$eD\le\lfloor81/2\rfloor=40<2d$. Use $(u,v)=(D,32)$ in
+the lemma. Since $R\ge10$, the possibility $D=4R=40$
+is included. We obtain
+\[
+       c\le1+5\cdot32+\delta_{10}(40)+\delta_{10}(32)
+         =1+160+57+33=251 ,
+\]
+contrary to $c=8r\ge256$.
+\item When $k\ge3$ we have $a=3$ and
+$\tau\le16-4\sqrt{10}<17/5$. Thus $eD<(35/3)k<2d$.
+Use the opposite order $(u,v)=(9k,D)$. Indeed
+$4R\ge12k-8>9k$ and $5R\ge15k-10\ge(35/3)k$.
+The two deficit estimates with $l=4$ and $l=5$ give
+\[
+       c\le 1+5D+\tfrac32(9k)+2D
+          <1+\tfrac{571}{6}k<96k ,
+\]
+contrary to $c=3rk\ge96k$.
+\end{enumerate}
+
+It follows that $W=W'$, whence $D=d$ and $e=1$. We have a
+birational map of smooth minimal surfaces of general type,
+so it extends to an isomorphism. Its restriction to $C$
+agrees with the prescribed isomorphism at a general point
+since $|aK'|$ embeds the complement of the contracted curves.
+Thus it agrees everywhere. For two extensions the minors of
+their homogeneous coordinates in $|aK'|$ vanish on $C$. After
+subtracting $C$ the class is $(2a-r)K$, which has no section.
+They therefore agree on the birational image and hence on $S$.
+
+Finally the polarized Jacobian determines the abstract curve
+by classical Torelli. With the fixed choice $r=35$ its dimension
+determines $k$, and the extension just proved recovers the pair.
+\end{proof}
+
+The total inverse divisor was needed to extend an abstract
+isomorphism. For the local question we first treat very ample
+flags, then return to the infinitesimal effect of contracting
+curves in Section~\ref{st:exceptional}.
+

@@ -1,0 +1,226 @@
+\section{Positive multiples of a graph class}\label{cor:virtual}
+
+Allowing rational coefficients in an effective representative
+changes the realization problem. One must allow a finite cover
+of the source. In the surjective range the following theorem also
+rules out cancellation between components with different actions.
+
+Let $X,Y$ be normal projective varieties of dimensions $n\ge m>0$.
+Assume the top pairings on $P(X)$ and $P(Y)$ are nondegenerate
+as in Lemma~\ref{cor:pairing}. Fix a unital graded rational algebra
+map
+\[
+       \phi:P(Y)\longrightarrow P(X)
+\]
+and define $C_\phi$ by the same evaluation formula as before,
+first passing the arguments to $P$. Choose very ample classes
+$a,h$ on $X,Y$ and suppose
+\begin{equation}\label{cor:surjphi}
+ M=\phi(h)\ \text{is the class in $P$ of a nef rational divisor},
+ \qquad I=\int_X a^{n-m}M^m>0 .
+\end{equation}
+Suppose finally that the forms on $Y$ detect $Y$ itself in the
+sense of Definition~\ref{cor:dettest}. They may have a common
+divisorial zero. We use no metric here.
+
+\begin{theorem}[Effective multiples and finite covers]\label{cor:virtualgraph}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $C_\phi$ belongs to the convex cone of homology classes of
+effective cycles, without taking a closure.
+\item Some positive integral multiple of $C_\phi$ is the class of
+an integral subvariety of $X\times Y$.
+\item There are a finite surjection $p:T\to X$ from a normal
+variety and a surjection $q:T\to Y$ such that
+$P(q)=P(p)\phi$.
+\end{enumerate}
+In fact, if an effective real cycle $\sum_i t_i W_i$ with all
+$t_i>0$ has class $c C_\phi$, $c>0$, then on every $W_i$ the
+first projection $p_i$ is finite of degree $e_i>0$, the second
+projection $q_i$ is surjective, and
+\[
+ P(q_i)=P(p_i)\phi,\qquad [W_i]=e_i C_\phi,\qquad
+                      \sum_i t_i e_i=c .
+\]
+Consequently this ray is extremal in the cone in the first
+condition whenever it belongs to that cone.
+\end{theorem}
+
+\begin{proof}
+The third condition implies the second by pushing the fundamental
+class of $T$ to its joint image and dividing by the generic degree
+onto that image. The second implies the first. To finish it suffices
+to prove the assertions about all components in the first condition.
+The pairing on $P(X)$ shows that $\phi$ is a Hodge map. Indeed
+each evaluation against a class from $P(X)$ of complementary
+degree is an integral of pullbacks on smooth resolutions of the
+$W_i$. It vanishes unless the types add to $(n,n)$. This proves the
+assertion by nondegeneracy, using the Hodge decomposition.
+Lemma~\ref{cor:posforms}, whose proof uses only the evaluation
+formula on $P$, applies.
+
+\smallskip\noindent\textit{Step 1. The top mixed degrees.}
+We may compute on resolutions throughout. Put
+$A_i=p_i^*a$, $L_i=p_i^*M$, $N_i=q_i^*h$. Set $e_i=0$ if
+$p_i$ is not dominant. We claim
+\begin{equation}\label{cor:toppieces}
+             \int_{W_i} A_i^{n-m} N_i^m=e_i I .
+\end{equation}
+As in Theorem~\ref{cor:realize}, a component not dominating $X$
+cannot contribute on the left. For all dominant $p_i$ cut by the
+same $n-m$ general hyperplanes from $X$. On a smooth resolution
+$B$ of the cut in $X$, apply the detecting polynomial to the
+restrictions of the forms $\phi(\theta)$. Write $\tau$ for the
+resulting section of $K_B^l$ and $\sigma\ne0$ for the detecting
+section on $\widetilde Y$. On common smooth models of the cuts
+on $W_i$, the pulled back sections agree by
+Lemma~\ref{cor:posforms} and polynomiality. If the map to $Y$
+is not dominant on such a cut, the expression from $Y$ vanishes,
+by factoring through a resolution of the image.
+
+For a pluricanonical section write $|\sigma|^{2/l}$ for the
+intrinsic density obtained by raising the squared absolute value
+of its coefficient in local coordinates to the power $1/l$ and
+multiplying by the coordinate volume. Change of variables on the
+cuts gives
+\[
+  \frac{\int_{W_i} A_i^{n-m}N_i^m}{\int_Y h^m}
+             \int_{\widetilde Y}|\sigma|^{2/l}
+       = e_i\int_B|\tau|^{2/l}.
+\]
+This computation can be made on each component dominating the
+cut in $X$. General complete intersections on a resolving model
+of $W_i$ are irreducible in positive dimension by Bertini for
+the generically finite system, and have degree $e_i$ over the
+cut. Equivalently one can sum the degrees. Thus the ratio in
+\eqref{cor:toppieces} is independent of the dominant component.
+Pairing the whole cycle with $p^*a^n$ gives $\sum t_i e_i=c$.
+Pairing with $p^*a^{n-m}q^*h^m$ now proves
+\eqref{cor:toppieces}. In particular every component dominating
+$X$ also dominates $Y$.
+
+\smallskip\noindent\textit{Step 2. The polarizations.}
+On a dominant component the restrictions of $L_i,N_i$ to the
+cut have equal positive top degree. Consequently
+\[
+             \int_{W_i} A_i^{n-m}L_i^{m-1}N_i\ \ge\ e_i I .
+\]
+This is Khovanskii--Teissier for $m\ge2$ and degree for $m=1$.
+The weighted sum is exactly $cI$ and the missing terms are
+nonnegative. Equality holds in each inequality. Proportionality
+\cite[Theorem D]{gen:bfj} gives numerical equality on each
+dominant cut. In particular, for $u+v\le m$,
+\[
+ \int_{W_i} A_i^{n-u-v}L_i^u N_i^v
+        =e_i\int_X a^{n-u-v}M^{u+v}.
+\]
+Taking $u=0$ accounts for all mixed degrees of the cycle. Every
+component contributes strictly to one of them, so all $e_i>0$.
+For $m<u+v\le n$ the same identity holds since the right hand
+side vanishes and the terms on the left are nonnegative with
+zero weighted sum.
+
+Now $\ell_i=A_i+N_i$ is ample on $W_i$. The last identities
+give
+$\int_{W_i}(L_i-N_i)^j\ell_i^{n-j}=0$ for $j=1,2$ when $n\ge2$.
+Lemma~\ref{gen:ih} gives $L_i=N_i$ in $P^2(W_i)$. For $n=1$
+use degree. A curve contracted by $p_i$ would have zero
+$\ell_i$-degree. Thus $p_i$ is finite.
+
+\smallskip\noindent\textit{Step 3. Comparing all sheets.}
+Take a common finite normal Galois cover $b:V\to X$ dominating
+all the $W_i$ and consider every map $v_s:V\to Y$ induced by a
+sheet of $W_i$ over $X$. There are $e_i$ such sheets for $i$.
+Give each weight $\lambda_s=t_i/c$, so $\sum_s\lambda_s=1$.
+For each $\alpha\in P(Y)$ one has
+\begin{equation}\label{cor:average}
+        \sum_s\lambda_s P(v_s)\alpha=P(b)\phi(\alpha).
+\end{equation}
+The left side is invariant under the Galois group and therefore
+comes from $P(X)$ by rational averaging and strictness. Pair it
+against pullbacks of complementary classes from $X$ and divide
+by $\deg b$. A sheet of $W_i$ contributes its pairing on $W_i$
+divided by $e_i$, and the $e_i$ sheets together give the desired
+pairing by the hypothesis on the cycle. Nondegeneracy proves
+\eqref{cor:average}.
+
+Put $L=P(b)M=P(v_s)h$ for all $s$ and $A=b^*a$.
+For every pair $v_s,v_t$, the joint image $D\subset Y\times Y$
+has dimension $m$ and both projections are finite. In fact the
+two maps contract the same curves by the equality on $h$.
+On a fibre of either map the other therefore has finite image.
+If $a_D,b_D$ denote the projections on $D$, then
+$P(a_D)h=P(b_D)h$ by injectivity after pullback to $V$.
+The common class $l$ is ample as half the product polarization.
+
+\smallskip\noindent\textit{Step 4. A positive variance.}
+Fix $\alpha\in P^j(Y)_{\mathbb C}$ primitive for $h$ of type
+$(p,q)$, $j\le m$. Write $z_s=P(v_s)\alpha$ and use the Hermitian pairing
+\[
+      (x,y)=\epsilon_{p,q}\int_V x\overline y\, L^{m-j} A^{n-m},
+ \qquad \epsilon_{p,q}=(-1)^{j(j-1)/2}(\sqrt{-1})^{p-q}.
+\]
+The pairing may be degenerate or indefinite on the entire group.
+For each difference it is nonnegative. Indeed $z_s-z_t$ is
+pulled back from
+$\beta=P(a_D)\alpha-P(b_D)\alpha$, primitive for $l$ on $D$,
+and
+\[
+ (z_s-z_t,z_s-z_t)=
+          d_{st}\,\epsilon_{p,q}\int_D\beta\overline\beta\,l^{m-j}
+\]
+where $d_{st}>0$ is the degree of $A^{n-m}$ on the general fibre
+over $D$. Hodge--Riemann on $IH(D)$ gives the required sign and
+gives strict positivity unless $z_s=z_t$.
+
+Put $z_{\rm av}=\sum_s\lambda_s z_s$. By multiplicativity of
+$\phi$, equation~\eqref{cor:average} and the common class $L$,
+\[
+ \tfrac12\sum_{s,t}\lambda_s\lambda_t
+        (z_s-z_t,z_s-z_t)
+   =\sum_s\lambda_s(z_s,z_s)-(z_{\rm av},z_{\rm av})=0 .
+\]
+Indeed the average of the products $z_s\overline{z_s}$ equals
+$P(b)\phi(\alpha\overline\alpha)=z_{\rm av}\overline{z_{\rm av}}$.
+All the $z_s$ are equal. The primitive strings span $P(Y)$ by
+Lemma~\ref{cor:pairing}. Together with equality on $h$ this gives
+$P(v_s)=P(b)\phi$. Descend to each $W_i$ by injectivity on $P$
+and evaluate its fundamental class. This proves the remaining
+assertions.
+\end{proof}
+
+\begin{corollary}[The diagonal and the graph]\label{cor:effectiveface}
+If $Y$ satisfies the hypotheses above, every component of an
+effective real representative of a positive multiple of
+$[\Delta_Y]$ belongs to $\mathcal C(Y)$. Conversely any positive
+sum of members belongs to this ray. The monoid of effective
+integral cycles on this ray, including zero, is freely generated
+under addition by the members of $\mathcal C(Y)$.
+
+More generally let $f:X\to Y$ be a surjection from any normal
+projective source. The components permitted in an effective real
+representative of a positive multiple of $[\Gamma_f]$ are exactly
+the components dominating $X$ of
+\[
+                  X\times_{f,Y,a_D}D,\qquad D\in\mathcal C(Y),
+\]
+viewed in $X\times Y$ using the second projection of $D$. Every
+such component has class equal to its degree over $X$ times
+$[\Gamma_f]$. The assertion about actual maps requires no
+nondegeneracy on the source.
+\end{corollary}
+\begin{proof}
+The diagonal assertion follows from the theorem and the definition.
+For $f$ the first two steps of the proof still apply, since
+$\phi=P(f)$ is a Hodge map to begin with. To avoid any appeal
+to duality on $X$, intersect the cycle with $p^*a^{n-m}$ and push
+to $Y\times Y$ by $(fp,q)$. Its class is
+$c\,(\int_X a^{n-m} f^*h^m/\int_Y h^m)[\Delta_Y]$ by projection.
+Each component maps onto an $m$-fold, since the two maps from
+that component have the same pullback of $h$. Its contribution
+has positive coefficient, as $p$ is finite. The diagonal assertion
+gives the desired $D$. The original component is a component
+of the displayed finite base change by dominance and dimension.
+Conversely the projection equality on $P$ pulls back along any such
+component, giving the class by evaluation.
+\end{proof}

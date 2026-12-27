@@ -1,0 +1,287 @@
+\section{Unramified maps, infinite order and harmonic forms}
+\label{cor:etale}
+
+In this section $X,Y$ are connected smooth complex projective
+varieties. A pullback fibre containing a finite \'etale map $f:X\to Y$
+consists entirely of finite \'etale maps. Indeed a pulled-back ample
+class ensures finiteness, and the ramification divisor of every other
+member has the class $c_1(K_X)-f^*c_1(K_Y)=0$. An effective divisor
+with zero ample degree vanishes. Thus these fibres admit a description
+using just one universal covering space.
+
+\subsection{Covering theory with the pullback condition retained}
+
+Write $U\to Y$ for the universal holomorphic covering and
+$\Gamma$ for its deck group acting on the left. Consider
+\[
+ \operatorname{Comm}(\Gamma)=
+ \{u\in\operatorname{Aut}_{\rm hol}(U)\mid
+ u\Gamma u^{-1}\cap\Gamma\text{ has finite index in both groups}\}.
+\]
+For this section only, form the directed union
+\[
+ \mathcal H_{\rm et}(Y)=
+ \varinjlim_{\Lambda\subseteq\Gamma,\,[\Gamma:\Lambda]<\infty}
+ H^*(\Lambda\backslash U,\mathbb Q).
+\]
+The transition maps are injective by transfer. An element $u$ of
+the commensurator pulls any class back after passage to a sufficiently
+small finite-index subgroup, by the map induced by $z\mapsto uz$.
+Intersecting subgroups shows independence of the choices and gives
+a right action. Set
+\[
+ C_Y=\{u\in\operatorname{Comm}(\Gamma)\mid
+     u^*\alpha=\alpha\text{ in }\mathcal H_{\rm et}(Y)
+                   \text{ for every }\alpha\in H^*(Y,\mathbb Q)\}.
+\]
+This group contains $\Gamma$. No metric is used in the definition.
+
+\begin{theorem}[All unramified fibres]\label{cor:comm}
+Mark $X=\Lambda\backslash U$ using the given map $f$ of degree $d$.
+Then
+\[
+ R_f\simeq \Gamma\backslash
+ \{u\in C_Y\mid u\Lambda u^{-1}\subseteq\Gamma\}.
+\]
+In particular the supremum of all such fibre sizes for a fixed
+target and arbitrary connected finite \'etale sources is finite
+if and only if $[C_Y:\Gamma]$ is finite. In that case it equals
+this index and is attained on a connected Galois cover.
+\end{theorem}
+\begin{proof}
+Any second covering lifts to a biholomorphism of universal covers,
+unique up to a target deck transformation. It conjugates $\Lambda$
+onto a finite-index subgroup of $\Gamma$, so belongs to the
+commensurator. Conversely an element in the formula induces a
+covering, of finite degree by compactness, algebraic by projectivity.
+Equality of the pullbacks in the directed union is equivalent to
+equality on $X$, by injectivity. For any finite list of coset
+representatives, intersect their conjugates $u^{-1}\Gamma u$ with
+$\Gamma$ and take the normal core in $\Gamma$. The resulting
+connected Galois cover realizes the list simultaneously. This also
+proves the supremum assertion when the index is infinite.
+\end{proof}
+
+If the index is finite, the core
+$\Gamma'=\bigcap_{u\in C_Y}u\Gamma u^{-1}$ is normal of finite
+index in $C_Y$. The finite group $C_Y/\Gamma'$ acts on
+$\Gamma'\backslash U$ and fixes the cohomology coming from $Y$.
+The quotient $q:Y\to C_Y\backslash U$ is finite, of degree
+$[C_Y:\Gamma]$, and induces an isomorphism on rational cohomology
+by averaging. For finite \'etale $f,g$ one has
+$f^*=g^*$ precisely when $qf=qg$. There may be branch points of
+$q$ even though $f,g$ are unramified. The index here uses only
+unramified test maps. It need not equal the index that uses all
+normal finite sources in Theorem~\ref{cor:finite}.
+
+\subsection{Components and infinite-order self-maps}
+
+The same fibre has an intrinsic partition obtained without a marking.
+Write
+\[
+ B_f=\{a\in\operatorname{Aut}(X)\mid a^*f^*=f^*\},\qquad
+ D_g=\{a\in\operatorname{Aut}(X)\mid ga=g\}.
+\]
+All deck groups $D_g$ for $g\in R_f$ lie in $B_f$. This group
+preserves an ample numerical class, hence has finitely many
+components by the graph Hilbert polynomial, and
+$B_f^0=\operatorname{Aut}^0(X)$. Two members of $R_f$ are related
+by precomposition with $B_f$ precisely when their image subgroups
+in $\pi_1(Y)$ are conjugate. Indeed covering space theory gives
+the isomorphism over $Y$, holomorphic in covering charts, and
+projectivity makes it algebraic. Equality of pullbacks puts it
+in $B_f$. Thus a conjugacy class that occurs contributes
+\[
+    D_g\backslash B_f,\qquad
+    [\,\pi_0(B_f):\operatorname{im}(D_g\to\pi_0(B_f))\,]
+       \quad\text{connected components}.
+\]
+There are finitely many index-$d$ subgroups since $\pi_1(Y)$
+is finitely generated.
+
+To justify the component assertion, the tangent map of
+$a\mapsto ga$ at the identity is an isomorphism
+$H^0(T_X)\to H^0(g^*T_Y)$ because $g$ is \'etale. The orbit has
+this dimension since the stabilizer is finite, so the Hom scheme
+is smooth there and this orbit is open. The open orbits under
+$\operatorname{Aut}^0(X)$ partition the fibre and are its connected
+components. This is the covering argument of
+\cite[Theorem 5.2]{cor:akp} applied to two endpoints. For arbitrary
+surjections onto a non-uniruled smooth target compare the more
+general description of the connected component by a finite
+\'etale intermediate cover in \cite{cor:hkp}.
+
+For a finite branched map the fixed-target isomorphism test requires
+two data. They are the reduced branch support $B\subset Y$ and
+the transitive monodromy representation of $\pi_1(Y\setminus B)$
+up to conjugacy in the symmetric group. An isomorphism on the
+complement extends by normality, since the source is the
+normalization in its field. This uses the Riemann existence
+theorem for finite \'etale covers. Equality on cohomology fixes
+the \emph{class} of the branch cycle with multiplicities via
+\[
+ [g_*R_g]=g_!c_1(K_X)-d\,c_1(K_Y)
+\]
+where $g_!$ is the adjoint of $g^*$. The support and representation
+are additional geometric information.
+
+\begin{proposition}[All iterates at once]\label{cor:self}
+Let $X$ be normal projective with $K_X$ $\mathbb Q$-Cartier and
+pseudo-effective. Every surjective endomorphism $f$ is finite and
+is \'etale in codimension one. If $X$ is smooth then $f$ is
+\'etale. In particular the preceding descriptions apply to
+self-maps of smooth projective varieties with pseudo-effective
+canonical bundle without an order restriction.
+\end{proposition}
+\begin{proof}
+The pullback on $N^1(X)_{\mathbb R}$ is injective by dominance
+and projectivity, hence bijective. A contracted curve would then
+have zero intersection with every divisor. This proves finiteness
+even without the hypothesis on $K_X$. For the effective
+ramification divisor $R$, the formula $K_X\sim f^*K_X+R$ gives
+\[
+ K_X\sim_{\mathbb Q}(f^j)^*K_X+\sum_{i=0}^{j-1}(f^i)^*R .
+\]
+A fixed positive multiple of $R$ is Cartier. If $R\ne0$ each
+pullback of this multiple contributes at least one against
+$A^{\dim X-1}$ for an ample integral $A$. The first term on the
+right is pseudo-effective. This contradicts the fixed degree of
+the left side as $j$ grows. On a smooth variety the Jacobian
+divisor detects the entire ramification locus.
+\end{proof}
+
+For smooth $X$ as in the proposition, fix $U\to X$. All surjective
+endomorphisms are represented by the monoid
+\[
+   \{u\in\operatorname{Aut}_{\rm hol}(U)\mid
+                      u\Gamma u^{-1}\subseteq\Gamma\}
+\]
+modulo left multiplication by deck transformations. The relation
+is compatible with products by the displayed inclusion. Iteration
+uses $u^j$, and a representative $v$ has the same rational
+pullback as $u$ exactly when $vu^{-1}\in C_X$. This last statement
+uses the covering $u\Gamma u^{-1}\backslash U\to X$ to mark
+the source in Theorem~\ref{cor:comm}. If a positive power of
+$f^*$ is the identity, then $\deg f=1$, and a positive power
+of $f$ belongs to $\operatorname{Aut}^0(X)$ since the stabilizer
+of an ample numerical class has finitely many components. The
+converse holds by homotopy. In particular, finite order of the
+action need not mean finite order of the map.
+
+For an abelian variety $X$ all endomorphisms as a variety are
+translations of homomorphisms. The integral lattice map is
+determined by $H^1$ over $\mathbb Q$. Thus every nonempty fibre
+is one orbit of target translations. If $f(x)=a(x)+b$ then
+\[
+       f^j(x)=a^j(x)+\sum_{i=0}^{j-1}a^i b .
+\]
+This also shows why the action of all iterates can fail to recover
+the original map.
+
+\subsection{An intrinsic test on the universal cover}
+
+Suppose $K_Y$ is ample. Equip $Y$ with the unique
+K\"ahler--Einstein metric satisfying $\operatorname{Ric}(\omega)
+=-\omega$ by Aubin--Yau \cite{cor:ay}. If $c_1(Y)=0$ in real
+cohomology instead, fix an ample class and use the unique
+Ricci-flat K\"ahler metric in that class \cite{cor:calabi}.
+Write $\widetilde\omega$ for the lifted form on $U$ and
+$\widetilde\alpha$ for the lift of any harmonic form on the compact
+manifold $Y$.
+
+\begin{theorem}[Harmonic criterion]\label{cor:harmonic}
+In both metric settings one has
+\[
+ C_Y=\{u\in\operatorname{Comm}(\Gamma)\mid
+       u^*\widetilde\omega=\widetilde\omega,\quad
+       u^*\widetilde\alpha=\widetilde\alpha
+            \text{ for every harmonic form }\alpha\text{ on }Y\}.
+\]
+For $K_Y$ ample the metric condition is automatic for every
+commensuration.
+\end{theorem}
+\begin{proof}
+Pass to the compact common cover with group
+$\Gamma\cap u^{-1}\Gamma u$. The two maps induced by $1,u$
+are local biholomorphisms. Their pullbacks of the metric satisfy
+the same normalized Einstein equation. In the Ricci-flat case
+membership in $C_Y$ also makes the two classes equal. Uniqueness
+on the compact cover identifies the two metrics. The two
+pullbacks of a harmonic form are now harmonic for one metric,
+as the maps are local isometries. They agree in cohomology and
+hence as forms. Pulling back to $U$ proves necessity. Conversely
+equality of the lifted forms descends to that common cover and
+implies equality on all cohomology by Hodge theory.
+\end{proof}
+
+If the stabilizer of these lifted forms in the holomorphic isometry
+group is discrete, $[C_Y:\Gamma]$ is finite. A discrete overgroup
+of a cocompact deck group acting properly by isometries has finite
+index, by taking representatives moving one base point into a
+fixed compact fundamental set. For $K_Y$ ample this applies
+in particular when $\operatorname{Aut}_{\rm hol}(U)$ is discrete.
+A general source of splittings in the opposite case is the
+Nadel--Frankel theorem, see \cite[Theorem 1.10]{cor:fw} for the
+aspherical case.
+
+\subsection{The alternatives for locally symmetric targets}
+
+Let $Y=\Gamma\backslash D$ be a compact manifold covered by a
+bounded symmetric domain, with its invariant metric normalized
+to have Ricci form $-\omega$. Put $L=\operatorname{Aut}(D)^0$.
+Choose a finite-index subgroup of $\Gamma$ of the form
+$\Gamma_1\times\cdots\times\Gamma_b$ in
+$L=L_1\times\cdots\times L_b$, with each $\Gamma_i$ an
+irreducible lattice in $L_i$. Here one groups simple factors
+according to the irreducible decomposition of the lattice.
+An irreducible lattice has dense projection to each proper
+nontrivial subproduct in this decomposition within its block.
+For the group facts used below see \cite{cor:morris}.
+We call a block invariant on a form if the lifted form is
+fixed under the entire group $L_i$ acting in that block.
+
+\begin{theorem}[A criterion for unboundedness]\label{cor:commdich}
+The cardinalities of pullback fibres of connected finite
+\'etale covers of $Y$ are unbounded as the source and degree vary
+if and only if some block $i$ satisfies both conditions below.
+\begin{enumerate}
+\item $\Gamma_i$ is arithmetic in $L_i$.
+\item Every harmonic form on $Y$ is invariant under $L_i$ on $D$.
+\end{enumerate}
+In a single irreducible block with $\Gamma\subseteq L$, the second
+condition says precisely that the invariant differential forms
+span the real cohomology of $Y$.
+\end{theorem}
+\begin{proof}
+Take the closure $J$ of $C_Y$ in $\operatorname{Aut}(D)$.
+The stabilizer of the lifted forms is closed. If $[C_Y:\Gamma]$
+is infinite then $J$ is not discrete, since $\Gamma$ acts
+cocompactly. Its positive-dimensional identity component has Lie
+algebra stable under each $\Gamma_i$. By Borel density this Lie
+algebra is an ideal of $\operatorname{Lie}(L)$, hence includes
+a simple factor of some $L_i$. Then $J$ contains all of $L_i$.
+Indeed it contains that simple factor and $\Gamma_i$, whose
+projection to the complementary factors in $L_i$ is dense if
+the complement is nontrivial. Thus all lifted harmonic forms
+are invariant under $L_i$.
+
+As $L$ is open, $C_Y\cap L$ is dense in $J\cap L$. Its projection
+to $L_i$ commensurates $\Gamma_i$, by passing to the finite-index
+product and projecting. Thus this commensurator is dense in $L_i$.
+Margulis's commensurator criterion
+\cite[Theorem 16.3.3]{cor:morris} gives arithmeticity.
+Conversely a block satisfying the two conditions contributes its
+dense commensurator to $C_Y$ using the identity on the other
+blocks. This follows from Theorem~\ref{cor:harmonic} and
+commensurability of the product lattice with $\Gamma$. Apply
+Theorem~\ref{cor:comm}. For a single block, invariant forms on a
+symmetric space are parallel, hence harmonic, giving the last
+equivalence by uniqueness of harmonic representatives.
+\end{proof}
+
+In particular this criterion explains how unrestricted degree
+can yield infinitely many maps across covers despite rigidity
+of each individual map. For a fixed compact target from the theorem,
+the finite alternative supplies the exact maximum as an index.
+For the infinite alternative we next obtain a quantitative result
+for a class of arithmetic polydisc quotients.

@@ -1,0 +1,132 @@
+\section{Volume bounds from Schur classes}
+\label{cor:todd}
+
+Here is a way to verify the volume hypothesis of
+Theorem~\ref{cor:uniform} in higher dimension under additional
+positivity. It uses the actual Todd polynomial, keeping track of
+its negative coefficients. Write $K=c_1(K_Y)$ and
+$c_i=c_i(\Omega_Y^1)$. All intersections in top degree are
+evaluated on $Y$.
+
+\begin{theorem}\label{cor:toddpositive}
+Let $Y$ be smooth projective of general type with nef cotangent
+bundle. The following bounds hold:
+\[
+\begin{array}{c|c|l}
+ n & K^n/\chi(\omega_Y)\ \text{at most}&
+                   \text{additional hypothesis}\\ \hline
+ 4 & 10800/13 & \text{none}\\
+ 5 & 51840 & \text{none}\\
+ 6 & 2469600 & \rho(Y)=1 .
+\end{array}
+\]
+In all three cases $\chi(\omega_Y)>0$. In dimension six one may
+replace the last hypothesis by
+$K^2(c_2-\tfrac37 K^2)^2\ge0$. Hence for each fixed finite-part
+degree $d$ the numbers of surjections with a specified rational
+pullback have a uniform bound in each of the indicated classes.
+In particular the cohomologically trivial automorphism groups
+have bounded order there.
+\end{theorem}
+\begin{proof}
+The determinant of a nef bundle is nef, so $K$ is big and nef.
+Put
+\begin{align*}
+ X_0&=K^n,\quad X_1=K^{n-2}c_2,\quad X_2=K^{n-4}c_2^2,\\
+ b&=\frac{n}{2(n+1)},\quad
+ D=X_1-bX_0,\quad E=X_2-2bX_1+b^2 X_0 .
+\end{align*}
+Miyaoka--Yau gives $D\ge0$ \cite[Theorem 1.1]{cor:gkpt}.
+If $\rho(Y)=1$, then $K$ is ample by its positive volume.
+For $\alpha=c_2-bK^2$ the Lefschetz decomposition has the form
+$\alpha=\alpha_0+tK^2$ with $\alpha_0$ primitive. Indeed the
+degree-two primitive part would be a rational $(1,1)$ class
+orthogonal to $K^{n-1}$, and is zero by the Lefschetz
+$(1,1)$ theorem. Hodge--Riemann gives
+\[
+             E=\int_Y \alpha_0^2 K^{n-4}+t^2 X_0\ge0 .
+\]
+
+Use Schur polynomials $s_\lambda$ in the Chern \emph{roots}
+of $\Omega_Y^1$, so that $s_{(1,1)}=c_2$. Their degrees in
+weight $n$ are nonnegative for a nef bundle by
+\cite[Theorem 1.9]{cor:dps}. In terms of determinants in Chern
+classes this amounts to transposing the partitions. Write
+$S_\lambda=\int_Ys_\lambda(\Omega_Y^1)$. The required identities
+are of the form
+\[
+      m\chi(\omega_Y)=a X_0+uD+vE+
+                    \sum_{\lambda\vdash n} r_\lambda S_\lambda .
+\]
+Use the following data. Partitions are in decreasing lexicographic
+order, beginning with $(n)$ and ending with $(1^n)$.
+\[
+\begin{array}{c|r|r|r|r}
+ n&m&a&u&v\\ \hline
+ 4&10800&13&120&0\\
+ 5&51840&1&60&0\\
+ 6&29635200&12&5005&9212
+\end{array}
+\]
+\begin{align*}
+ (r_\lambda)_{n=4}&=(20,0,25,0,5),\\
+ (r_\lambda)_{n=5}&=(24,0,36,0,84,60,36),\\
+ (r_\lambda)_{n=6}&=(1421,4116,0,882,2205,3626,0,2744,5047,833,0).
+\end{align*}
+
+For a direct verification let $t_j$ be the coefficient of $z^j$
+in $z/(1-\exp(-z))$, with $t_j=0$ for $j<0$.
+Riemann--Roch gives $\chi(\omega_Y)=\int_Y\operatorname{td}_n
+(\Omega_Y^1)$, since multiplication by $\exp K$ reverses the
+sign of the tangent roots in the Todd product. The coefficient
+of $s_\lambda$ in this product is
+\[
+               T_\lambda=\det(t_{\lambda_i-i+j}).
+\]
+Indeed multiplying the product by the Vandermonde determinant
+and extracting the coefficient of the alternant for $\lambda$
+gives this determinant. Rows of trailing zero parts can be
+omitted. Through degree six the nonzero terms of the series are
+$1,z/2,z^2/12,-z^4/720,z^6/30240$.
+
+Let $d(\lambda,\mu)$ count paths from $\mu$ to $\lambda$
+adding one box at a time. By Pieri, the coefficients of
+$X_0,X_1,X_2$ in this basis are respectively
+\begin{align*}
+ x_\lambda &=d(\lambda,\varnothing),\\
+ y_\lambda &=d(\lambda,(1,1)),\\
+ z_\lambda &=d(\lambda,(2,2))+d(\lambda,(2,1,1))
+                                +d(\lambda,(1,1,1,1)).
+\end{align*}
+For the third identity multiply $s_{(1,1)}$ by itself first.
+Thus each entry is computed by
+\[
+ mT_\lambda-a x_\lambda-u(y_\lambda-bx_\lambda)
+          -v(z_\lambda-2by_\lambda+b^2 x_\lambda).
+\]
+This is also the exact rational check in
+\texttt{checks/todd\_schur.py}. In particular every term on the
+right of each identity has the needed sign. Dividing by $a$
+gives the table and strict positivity. Finally
+$\chi(\omega_Y)\le 1+\sum_{p=1}^n h^{p,0}(Y)$ by Hodge symmetry
+and Serre duality. Apply Theorem~\ref{cor:uniform} and then
+take $d=1$ for the automorphism assertion.
+\end{proof}
+
+\subsection{A limit of this numerical method}
+
+Bare Schur nonnegativity and Miyaoka--Yau do not give such a
+positive coefficient certificate in dimension six. Normalize
+$X_0=1$ and formally assign weight $6/7$ to the partition
+$(4,1,1)$ and $1/7$ to $(3,1,1,1)$, meaning
+$x_\lambda S_\lambda$ has that value and all other weights are
+zero. Their respective pairs $(y_\lambda/x_\lambda,
+T_\lambda/x_\lambda)$ are
+\[
+             (2/5,-1/50400),\qquad(3/5,1/50400).
+\]
+The mixture has $D=0$ and formal Todd number $-1/70560$.
+This is a test of the inequalities used in the proof. It makes
+no assertion that these formal numbers are realized by a variety.
+Additional geometry is needed before dropping the condition on
+$E$ by this approach.

@@ -1,0 +1,221 @@
+\section{Which finite maps occur as jet evaluations?}
+\label{pl:jetsection}
+\roadmap{On a projective pullback fibre, can one prescribe all the
+successive identifications made by a finite list of jets?}
+{Introduce one coefficient algebra for each new term of a jet.
+A section on the punctured curve may then acquire poles at the
+marks. The first divisor admitting a nonconstant function is
+exactly where unrestricted realization fails.}
+
+Let $B$ be as in Theorem~\ref{pl:universal}. Fix an ordered
+list $x_1,\ldots,x_l$ of closed points of $B$, allowing
+repetitions, and set
+\[
+            D_j=x_1+\cdots+x_j,\qquad D=D_l,\qquad l\ge1.
+\]
+At the $j$th step we record the restriction to the finite scheme
+$D_j$. For instance if all the points are $x$, this is the
+jet of order $j-1$ at $x$.
+
+Consider a nonempty projective scheme $P$ of maps. On a
+scheme of morphisms from an integral projective source,
+evaluation at a point is finite on every projective subscheme.
+Indeed a positive-dimensional fibre would contain an integral
+projective curve. The rigidity lemma makes the corresponding
+family constant. Equivalently, use an affine open about the
+common value and properness of the parameter curve to see that
+the maps coincide on a neighbourhood of the mark. The same
+holds for restriction to any nonempty finite scheme. Thus
+the scheme-theoretic images of successive restrictions form a
+chain of finite morphisms. We ask for the converse.
+
+\begin{theorem}[Realizing a chain of finite maps]\label{pl:chain}
+The following are equivalent.
+\begin{enumerate}
+\item $h^0(B,\mathcal O_B(D))=1$.
+\item For every chain of finite morphisms of nonempty projective
+schemes
+\begin{equation}\label{pl:chain-data}
+       P=P_{l+1}\longrightarrow P_l\longrightarrow
+                     \cdots\longrightarrow P_1
+\end{equation}
+there are a smooth complete intersection $V$ as in
+Theorem~\ref{pl:universal}, of dimension at least three, and
+an isomorphism of $P$ with one entire cohomological pullback
+fibre in $\mathcal H(B,V)$, under which the evaluations factor as
+\[
+    P\longrightarrow P_j\lhook\joinrel\longrightarrow
+                   \mathcal H(D_j,V)\qquad(1\le j\le l).
+\]
+Here the first arrow is the given composite and the second
+is a closed immersion.
+\end{enumerate}
+If the first condition holds, one may prescribe any common
+degree $d\ge2g+l$. All the maps are closed immersions, with
+the same pullback on integral Chow rings. Adding any one more
+point, even a repetition, makes evaluation on $P$ a closed
+immersion. If $P_1$ has no rational curves the target may
+be taken to have none.
+\end{theorem}
+
+The dimension in this statement is allowed to depend on the
+chain. If its arrows are schematically dominant, the $P_j$
+are precisely the scheme-theoretic images. Without this
+hypothesis one cannot ask that the whole of each $P_j$ be
+such an image.
+
+\begin{proof}[Necessity]
+Take $P=\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ and
+all $P_j$ with $j\le l$ equal to a point. The tangent space
+to the scheme of maps at the unique map $f$ is one-dimensional,
+since the cohomological fibre is open and closed. It is
+$H^0(B,f^*T_V)$. Its nonzero generator vanishes on $D$.
+Multiplying it by sections of $\mathcal O_B(D)$ injects
+$H^0(B,\mathcal O_B(D))$ into the same tangent space, by
+evaluation at the generic point. This proves necessity even
+if we allow arbitrary smooth projective targets.
+\end{proof}
+
+\subsection{The coefficient algebras}
+
+Work over $R=P_1$. Write $\mathcal S_j$ for the finite
+$\mathcal O_R$-algebra defining $P_j$ and put
+$\mathcal S=\mathcal S_{l+1}$. Use the given homomorphisms
+$\mathcal S_i\to\mathcal S_j$ for $i\le j$ throughout. No
+injectivity is assumed.
+
+At each $x$ in the support of $D$ choose a local parameter
+$t$, write $a$ for the multiplicity of $x$ and let
+$i(0)<\cdots<i(a-1)$ be the indices at which $x$ appears.
+On $ax\times R$ take the algebra
+\begin{equation}\label{pl:coefficients}
+               \mathcal E_x=
+               \bigoplus_{v=0}^{a-1} t^v\mathcal S_{i(v)}.
+\end{equation}
+To multiply terms of orders $u,v$ with $u+v<a$, map their
+coefficients into $\mathcal S_{i(u+v)}$ and multiply there.
+All products of order at least $a$ vanish. This is associative
+by composition of the homomorphisms. The unit maps define the
+structure over $\mathcal O_R[t]/(t^a)$. Denote the resulting
+algebra on $D\times R$ by $\mathcal E$.
+
+On $B\times R$ define the finite algebra
+\begin{equation}\label{pl:algebra}
+ \mathcal A=
+   (\mathcal O_B\boxtimes\mathcal S)
+       \mathop{\times}_{\mathcal O_D\boxtimes\mathcal S}
+                       \mathcal E .
+\end{equation}
+Sheaves on $D\times R$ here are pushed forward. The second
+homomorphism uses the maps to $\mathcal S$ coefficient by
+coefficient. Put $Z=\operatorname{Spec}_{B\times R}\mathcal A$
+and write $\psi:Z\to B\times R$. We have a natural morphism
+$B\times P\to Z$ from the projection of the algebra to its
+first factor. Away from $D$ it is an isomorphism. The kernel
+of $\mathcal A\to\mathcal E$ is
+$\mathcal O_B(-D)\boxtimes\mathcal S$.
+
+\begin{lemma}\label{pl:chain-polarization}
+Let $A$ be a line bundle of degree $d\ge2g+l$ on $B$. For
+a sufficiently high power $M$ of a very ample line bundle on
+$R$, the pullback $\psi^*(A\boxtimes M)$ is very ample on $Z$.
+One can take $M$ to have degree greater than $d$ on every
+integral curve in $R$.
+\end{lemma}
+\begin{proof}
+Choose $M$ so that all the $\mathcal S_j\otimes M$ are
+generated by global sections. The sheaf
+$\mathcal A\otimes(A\boxtimes M)$ is then globally generated.
+Indeed its kernel part $A(-D)\boxtimes(\mathcal S\otimes M)$
+is generated since $\deg A(-D)\ge2g$. To lift a section of the
+quotient part in a chosen frame on $D$, take each of its
+coefficients in $\mathcal S_{i(v)}\otimes M$, map it to
+$\mathcal S\otimes M$, and multiply by a section of $A$ with
+the required monomial jet at that place and zero at all other
+places. Such sections exist since $H^1(B,A(-D))=0$.
+
+For a finite morphism, this generation together with very
+ampleness downstairs suffices. On the affine opens where a
+base section is nonzero, ratios of base sections generate the
+coordinate ring. Ratios with the extra sections generate the
+finite algebra over it, by global generation and affineness.
+This gives a closed immersion on those charts, and properness
+gives a closed immersion into projective space.
+\end{proof}
+
+\subsection{The whole fibre and its restrictions}
+
+\begin{proof}[Sufficiency in Theorem~\ref{pl:chain}]
+Use the polarization of Lemma~\ref{pl:chain-polarization}.
+Any family of maps of degree $d$ to $Z$ over a scheme $T$
+projects to the identity on $B$ and to a map $T\to R$, by
+the same degree and rigidity argument as in
+Theorem~\ref{pl:universal}. Over $U=B\setminus |D|$ the
+family therefore gives a map $U\times T\to P$ over $R$.
+
+We show that it comes from $T$. Work locally on $T$ over an
+affine open of $R$ and take a section $s$ of $\mathcal S$
+there. Its value on the punctured family has at most the poles
+allowed by $D$. Indeed multiplication by any local section of
+$\mathcal O_B(-D)$ puts $s$ into the kernel part of
+\eqref{pl:algebra}, which acts by regular functions on the
+whole family. Hence the value extends to a section of
+$\mathcal O_B(D)$ pulled back to $B\times T$. Its direct
+image on $T$ is $\mathcal O_T$ by the first condition of the
+theorem and base change over $k$. Consequently the value comes
+from $T$, also when $T$ is nonreduced. This applies to every
+$s$ and gives the required morphism $T\to P$. Conversely every
+such morphism gives a family over all of $B$ via $B\times P\to Z$.
+The two agree since $U\times T$ is schematically dense in
+$B\times T$ and $Z$ is separated. This proves
+$\mathcal H_d(B,Z)\simeq P$ functorially.
+
+For each $j$ there is a canonical map $D_j\times P_j\to Z$
+over $B\times R$ once the parameters have been chosen.
+Project the algebra to $\mathcal E$, truncate the terms at
+each point to the multiplicity in $D_j$, and send all surviving
+coefficients to $\mathcal S_j$. Its composite with
+$D_j\times P\to D_j\times P_j$ is the restriction of the
+given family. We claim that
+$P_j\to\mathcal H(D_j,Z)$ is a closed immersion. The map to
+$R$ can be read off by projection and evaluation at a point.
+With that map fixed, consider the last point added and the
+exponent $v$ for which $i(v)=j$. Every local section $s$ of
+$\mathcal S_j$ is read off as the coefficient of $t^v$ in
+the image of an element lifting $t^v s$ from $\mathcal E_x$.
+The map $\mathcal A\to\mathcal E$ is surjective, so these
+lifts exist locally. This proves injectivity on points over
+all test schemes, and properness turns the monomorphism into
+a closed immersion. At a further repetition of $x$ the next
+coefficient is read off from $t^a\mathcal S$ in the kernel.
+At a new point one can already read off $\mathcal S$ from
+the value.
+
+Finally embed $Z$ by the chosen polarization and use
+Theorem~\ref{pl:main} with $b>2g-2$ and
+$n\ge\max(3,\tau(Z))$. Theorem~\ref{pl:maps} preserves the
+whole degree-$d$ scheme. The closed immersion $Z\to V$
+induces closed immersions on all the schemes of restrictions.
+The maps are sections over $B$ in $Z$ and hence closed
+immersions in $V$. Their pulled-back hyperplane bundle is
+$A$. Lemma~\ref{pl:lefschetz} and the proof of
+Corollary~\ref{pl:chow} give the required actions. A rational
+curve in $Z$ would map to a rational curve in $B\times R$ by
+finiteness, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{pl:gap}
+Let $m_x$ be the least positive pole order of a nonconstant
+function on $B$ regular away from $x$. Every chain of finite
+maps as in \eqref{pl:chain-data} can be realized by consecutive
+jets at $x$, from values through order $q$, if and only if
+$q+1<m_x$.
+\end{corollary}
+\begin{proof}
+Apply the theorem with $l=q+1$ copies of $x$.
+\end{proof}
+
+In particular \emph{every} finite morphism of nonempty projective
+schemes can occur as evaluation at one point followed by a
+closed embedding of its target. A function with just one
+simple pole would give a degree-one map onto the line.

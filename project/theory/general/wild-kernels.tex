@@ -1,0 +1,727 @@
+\section{Varying the group while preserving the degree bounds}
+\label{gen:wildkernels}
+\roadmap{Do the order of the cohomological kernel and the optimal fibre and joint degrees in every length determine the automorphism group in that kernel?}{We vary a linearized polynomial in the purely inseparable equation while keeping the resolution centres fixed. This leaves the numerical bounds unchanged on a specified locus but changes the restriction of a commutator pairing. A common smooth source identifies the pointed pullback fibres, and a calculation over Artin rings recovers the full relative kernel in the family.}
+
+Consider a pointed finite fibre and mark the points obtained by
+postcomposition with cohomologically trivial automorphisms of the
+target. We will construct a smooth projective family in which the
+underlying pointed fibre on a common source stays fixed while the
+marked subgroup changes. Even its centre can change order. The
+construction therefore separates the structure of the group from
+the numerical growth of the fibres.
+
+Fix $p>0$, $e\ge2$ and $m\ge2$, and put
+\[
+              q=p^e,\quad Q_0=q/p,\quad r=em,\quad P=q^m,
+              \qquad N=(p-1)P-1 .
+\]
+Thus $t=(N+1)/q\ge4$. Use $Y_0$, $S$, the elliptic function
+$h_B$ and the same centres as in Sections~\ref{cor:minwild}
+and~\ref{srf:ampletwo}. Let $G$ be the group of
+Proposition~\ref{cor:wildautom} at height one, with projection
+\[
+             \lambda:G\longrightarrow W,\qquad
+             W=\{b\in k:b^{P^2}=-b\}.
+\]
+Here $\lambda$ records translation in $x$. The space $W$ is a
+line over $\mathbb F_{P^2}$ and has dimension $2m$ over
+$\mathbb F_q$. For a target $V$ write $G(V)$ for the group
+of automorphisms on geometric points acting trivially on
+rational cohomology. The realizations are those of
+Section~\ref{gen:positive}.
+
+\begin{theorem}\label{gen:wildkernthm}
+In each dimension $n\ge2$ there are smooth projective
+varieties $V_\Lambda$ with ample canonical bundle, indexed by
+the $(m-1)$-dimensional $\mathbb F_q$-subspaces $\Lambda$ of $W$,
+with the following properties.
+\begin{enumerate}
+\item Their graded cohomology algebras identify by pullback
+from the same smooth projective variety. Their Chern numbers
+agree. One has $G(V_\Lambda)\simeq\lambda^{-1}(\Lambda)$
+in every realization.
+\item Their surjective pullback fibres are finite \'etale.
+For normal projective sources with prescribed separable and
+inseparable Stein degrees $(d_s,p^j)$ the maximum size is
+\[
+         \begin{cases}
+          pP/q & j< e-1,\\
+          pP^2\,p^{v_p(d_s)} & j\ge e-1 .
+         \end{cases}
+\]
+Below the threshold every fibre has the indicated size.
+For fixed total degree $d$ one obtains
+\[
+       c_{V_\Lambda}(d)=
+       \begin{cases}
+         pP/q & v_p(d)<e-1,\\
+         pP^2\,p^{v_p(d)-e+1} & v_p(d)\ge e-1 .
+       \end{cases}
+\]
+For $s\ge2$ the maximum separable and total joint degrees are
+$p^{s-1}$ and $Q_0p^{s-1}$. The corresponding maximum degrees
+of the least quotient of a list are $p^s$ and $Q_0p^s$.
+Smooth projective sources suffice for all these maxima.
+\item The possible orders of the centre of $G(V_\Lambda)$ are
+exactly
+\[
+              p\,q^{m-1-2i},\qquad
+                  0\le i\le\lfloor(m-1)/2\rfloor .
+\]
+Thus the number of pairwise nonisomorphic kernels with all
+the common data above is unbounded as $m$ increases, even
+for fixed $p,e,n$. In characteristic two the abelian cases
+alone include both exponent two and exponent four.
+\end{enumerate}
+\end{theorem}
+
+We first construct the surfaces. In higher dimension take their
+products with the same $n-2$ smooth projective curves of genus
+at least two. When discussing fields below we specify the
+surface calculation before extending by the extra factors.
+
+\subsection{A correction to all polar terms at once}
+
+We want the translations in $\Lambda$ to preserve a new root
+field without altering the tangent directions of the blowup
+centres. The subspace polynomial of $\Lambda$ controls translation.
+To keep the centres fixed we must also remove \emph{all} polar
+terms by a single $q$-th power.
+
+For $\Lambda$ as in the theorem put
+\[
+ \begin{split}
+  L(X)&=\prod_{b\in\Lambda}(X-b)
+         =X^{q^{m-1}}+\sum_{i=0}^{m-2} a_i X^{q^i},\\
+  Z(X)&=L(X)^q=X^P+H(X),\\
+  \Phi_L(X)&=\sum_{j=0}^{e-1}X^{p^j}Z(X)^{p^j-1}.
+ \end{split}
+\]
+The first polynomial is $\mathbb F_q$-linear with $a_0\ne0$.
+Indeed, starting from the polynomial $X$ for the zero subspace,
+adjoining the span of a new vector $b$ replaces a subspace
+polynomial $L_0$ by $L_0^q-L_0(b)^{q-1}L_0$. We have
+$\deg H\le P/q$. In the construction we allow all coefficients
+$a_i$ with $a_0\ne0$, including polynomials whose kernel is not
+contained in $W$. Write $\Phi_0$ for the polynomial obtained
+by putting $Z=X^P$, the one used in Section~\ref{srf:ampletwo}.
+
+Normalize $S$ in the extension of $k(Y_0)$ given by
+\begin{equation}\label{gen:wildkerneq}
+                      \Theta_L^q=\Phi_L(x)+h_B(a).
+\end{equation}
+Call the resulting surface $V_L$, also written $V_\Lambda$ when
+$L$ is the polynomial of $\Lambda$. Since $\Phi_L'=1$, the
+differential of the right side is still $dx+a^*dh_B$. The
+extension is purely inseparable of degree $q$.
+
+\begin{lemma}\label{gen:wildkernpolar}
+Over the \'etale product chart of $Y_0$, at infinity on $C$,
+there is a rational function $B_L$ for which
+\[
+                  \Phi_L(x)-B_L^q=x-s_0^{-p}+\mathcal E_L,
+                  \qquad \operatorname{ord}_\infty\mathcal E_L>N ,
+\]
+where $s_0=x^{P/p}/u$ as before. The functions can be chosen
+polynomially in the parameters $a_i$.
+\end{lemma}
+
+\begin{proof}
+For $1\le d<p^{e-1}$ let $i(d)$ be specified by
+$p^{i(d)-1}\le d<p^{i(d)}$. The binomial coefficients of
+$(X+Y)^{p^j-1}$ in characteristic $p$ are $(-1)^d$ on the
+terms $X^{p^j-1-d}Y^d$, by multiplying by $X+Y$.
+Collecting the terms of the same degree in $H$ gives
+\[
+ \begin{split}
+ \Phi_L(x)-\Phi_0(x)
+   &=\sum_{d=1}^{p^{e-1}-1}
+       \frac{(-H(x))^d}{x^{P(d+1)}}
+           \sum_{j=i(d)}^{e-1}x^{p^j(P+1)}\\
+   &=\sum_{d=1}^{p^{e-1}-1}
+       \frac{(-H(x))^d}{x^{P(d+1)}}\big(u^q-u^{p^{i(d)}}\big).
+ \end{split}
+\]
+The last identity uses $u^p-u=x^{P+1}$. Each term involving
+$u^q$ is a $q$-th power, since $q\mid P$ and
+$H=(L-X^{P/q})^q$. Add their roots to $u/x^{P/q}$ from
+\eqref{srf:powerpolar} to obtain $B_L$.
+
+If $H\ne0$ put $D_H=\deg H$. The term involving
+$u^{p^i}$, for $i=i(d)$, has order at least
+\[
+          pP+p(P-D_H)d-p^i(P+1)
+           \ \ge\ N+P+1-p^i(D_H+1)>N .
+\]
+Here $p^i(D_H+1)\le P/p+p^{e-1}<P+1$ by $P\ge q^2$.
+The estimate uses only the bound $P/q$ on the degree in $x$.
+It holds term by term before specializing any coefficient.
+Moreover $H^{1/q}=L-X^{P/q}$ has coefficients polynomial
+in the parameters, so extracting the displayed $q$-th powers
+introduced no roots of parameters. This gives the same order
+estimate throughout the family.
+\end{proof}
+
+This leaves the two configurations unchanged. In fact
+$x-s_0^{-p}$ has order $N$, and absorbing the new unit
+$1+\mathcal E_L/(x-s_0^{-p})$ into the parameter $s$ uses
+an $N$-th root with value $1$ at the pole. The first jet is
+unchanged. Hence both the first centres and the $N$ directions
+above each of them are the original ones. In the resulting
+coordinates the translated root $z=\Theta_L-B_L$ satisfies
+$z^q=s^N+\beta^N$ near the centres. Away from infinity on
+$C$ the polynomial has no poles and its differential is $dx$.
+The shifts from the elliptic function are unchanged.
+
+Consequently all normalization charts of
+Section~\ref{srf:ampletwo} apply. The resulting map
+$\tau_L:V_L\to S$ is finite radicial, $V_L$ is smooth, and
+the whole normalization tower has the same divisor formulas
+\eqref{srf:powerdiff}. Indeed at level $j<e$ a shift by a
+$q$-th power still changes the root by a $p$-th power.
+In particular $K_{V_L}$ is ample and the two surface Chern
+numbers are those of Theorem~\ref{srf:wildthreshold}.
+In the proof of Theorem~\ref{cor:wildrigidity}, the two
+rank-one terms in the tangent filtration are computed from the
+canonical divisors and the divisors of the differentials at
+successive heights. Those formulas are unchanged here, as are
+the intersection inequalities used to rule out sections. Thus
+the tangent tensor vanishing and reducedness persist. Pullback along $\tau_L$ identifies the
+cohomology algebra with that of $S$. Products with the fixed
+curves preserve these assertions, using the tangent
+filtration in that theorem and the product formulas for
+cohomology and Chern classes.
+
+\subsection{Translations preserving the marked field}
+
+A translation can fail to lift for two separate reasons. It
+can require a new purely inseparable root of the coordinate $x$,
+or a solution of an Artin--Schreier equation for $w$. To isolate
+these two requirements we express all the fields over the same
+height-one field. Put
+\[
+ G_L(X)=\sum_{j=1}^{e-1}X^{p^{j-1}}L(X)^{Q_0(p^j-1)},\qquad
+ \Phi_L(X)=X+G_L(X)^p .
+\]
+The height-one field $K_1=k(B)(x,w,\theta)$ is common to
+all the surfaces, since
+\[
+             \theta=\Theta_L^{Q_0}-G_L(x),\qquad
+             \theta^p=x+h_B(a).
+\]
+Its model is $S_1$ of Section~\ref{cor:allwildlists}. Write
+$K_L=k(V_L)$. For a scalar $b$ take
+\[
+              B_b(X)=b^{1/p}+G_L(X+b)-G_L(X).
+\]
+Thus $B_b^p=\Phi_L(X+b)-\Phi_L(X)$. When $L(b)=0$ one has
+\[
+           \Phi_L(X+b)-\Phi_L(X)=
+             \sum_{j=0}^{e-1} b^{p^j} Z(X)^{p^j-1}\in k[X^q] .
+\]
+This translation of $x$ requires no new purely inseparable
+extension. For $L(b)\ne0$,
+\[
+         B_b'(X)=L(X+b)^{Q_0(p-1)}-L(X)^{Q_0(p-1)}
+\]
+is nonzero already at $X=0$. As $dh_B\ne0$, adjoining
+$k(B)$ through $h_B=\Theta_L^q-\Phi_L(x)$ and then the
+Artin--Schreier generator $w$ makes $K_L$ finite separable
+over $k(x,\Theta_L)$. The nonzero differential of $B_b(x)$
+therefore remains nonzero in $K_L$, so $B_b(x)$ is not a
+$p$-th power there. The unique new value of $\Theta_L$ must be
+$\Theta_L+B_b(x)^{1/Q_0}$. The latter root lies in $K_L(x^{1/Q_0})$ since $k$ is perfect.
+Its degree over $K_L$ is $Q_0$ by the preceding nonvanishing.
+It therefore generates that entire extension.
+
+For all these translations the change of $w$ requires the
+Artin--Schreier class $\psi(b)x$, with
+$\psi(b)=b^{1/P}+b^P$, and gives $p$ choices whenever it is
+possible. The passage from these field conditions to actual
+maps is unchanged. The tangent ideals on $S$ are the same
+by Lemma~\ref{gen:wildkernpolar}, and the finite normalization
+then extends the field lifts on normal sources. The ordinary
+and quotient equality tests agree by the same argument as
+in Lemma~\ref{cor:minwildtest}.
+
+In particular the automorphisms acting trivially are precisely
+the subgroup of $G$ over $W\cap\ker L$. Restriction to $K_1$
+is injective by pure inseparability. Conversely each member
+of that subgroup lifts by the preceding computations applied
+to the identity, giving an automorphism since the map preserves
+an ample numerical class. This proves the group assertion in
+Theorem~\ref{gen:wildkernthm}.
+
+\subsection{Counts and minimal quotients}
+
+We now restrict to $\ker L=\Lambda\subset W$. On this locus
+the purely inseparable test becomes decisive below the threshold,
+since every translation passing it already has zero
+Artin--Schreier class. Above the threshold the space of
+Artin--Schreier classes determines the growth.
+
+For a surjection
+from a normal projective variety with marked Stein field $F$
+write $h_F=\dim_{\mathbb F_p}\{c\in k:cx\in\wp(F)\}$. The
+exact size of its pullback fibre is
+\[
+       \begin{cases}
+        p|\Lambda| & x^{1/Q_0}\notin F,\\
+        pP^2\,p^{h_F} & x^{1/Q_0}\in F .
+       \end{cases}
+\]
+In the first case the only translations that lift are those in
+$\Lambda$, and their Artin--Schreier classes are zero. The
+second case allows the entire earlier test. The bound
+$h_F\le v_p(d_s)$ is unchanged since $K_L/k(Y_0)$ is purely
+inseparable. For $j<e-1$ the field of degree $Q_0$ cannot
+occur in $F$. For $j\ge e-1$ it can, and the prescribed
+maxima follow by adjoining $x^{1/p^j}$ and independent
+Artin--Schreier roots as in Theorem~\ref{srf:wildthreshold}.
+That proof also supplies the prime-to-$p$ part of the degree,
+smooth sources by resolution in dimension two, and the product
+construction in higher dimensions. For fixed total degree with
+$v_p(d)\ge e-1$, taking $j=e-1$ maximizes the second expression
+and gives more than the first one.
+
+For a list let $U$ be the span of its translations and put
+$h=\dim_{\mathbb F_p}\psi(U)$ as in Theorem~\ref{cor:wildtwo}.
+All its formulas remain valid on replacing $a(U)$ by
+\[
+          a_\Lambda(U)=
+             \begin{cases}
+                 1 & U\subseteq\Lambda,\\
+                 Q_0 & U\not\subseteq\Lambda .
+             \end{cases}
+\]
+Indeed the preceding calculations give joint degree
+$a_\Lambda(U)p^h$. If $h>0$ choose a translation outside
+$W$. It lies outside $\Lambda$ and the intersection argument
+over $M$ in that theorem applies without change. If $h=0$
+and some translation lies outside $\Lambda$, the pair
+with that translation has joint degree $Q_0$ and the two
+image fields intersect in precisely $K_1$. Indeed they both
+contain $K_1$ because the changes at height one are automorphisms.
+Each has degree $Q_0$ over it and their compositum has degree
+$Q_0^2$, so they are linearly disjoint over $K_1$. Thus the
+field of the least quotient is $K_1^{\Gamma_1}$. When
+$U\subseteq\Lambda$, the changes are actual automorphisms
+and generate a group isomorphic under restriction to
+$\Gamma_1$. Its invariant field in $K_L$ gives the least
+quotient. Taking $s-1$ independent $\psi$-values again
+attains both maxima. In the products the other coordinates
+are fixed by the test and one includes their fields in each
+of these calculations.
+
+The same replacement applies to Theorem~\ref{gen:wildramtable},
+using the trivial extension for $U\subseteq\Lambda$. In the
+other case the two field identities \eqref{gen:wildrootfield}
+are unchanged on the surface. For the leading coefficients,
+$z^{Q_0}=\theta-s_0^{-1}+\mathcal E_L^{1/p}$ by
+Lemma~\ref{gen:wildkernpolar}. The last term is regular and
+vanishes at infinity, since it equals
+$G_L(x)-B_L^{Q_0}+s_0^{-1}$. It does not affect any pole
+or leading coefficient used in that proof.
+
+\subsection{Groups distinguished by their centres}
+
+The counts depend only on $\dim_{\mathbb F_q}\Lambda$. To see
+how the group can vary at fixed dimension, restrict the commutator
+pairing of the height-one group to $\Lambda$. It is convenient
+first to calculate the radical over $\mathbb F_q$.
+
+Consider the alternating $\mathbb F_q$-bilinear form
+\[
+       \langle b,c\rangle=
+           \operatorname{Tr}_{\mathbb F_P/\mathbb F_q}
+                               (bc^P-b^Pc)
+                     \quad\text{on }W .
+\]
+For fixed nonzero $b$, the expression inside the trace belongs
+to $\mathbb F_P$ since $b^{P^2}=-b$ and $c^{P^2}=-c$.
+As a function of $c$ it is $\mathbb F_P$-linear on the
+two-dimensional space $W$ with kernel $b\mathbb F_P$. Thus it
+attains every value in $\mathbb F_P$, and surjectivity of the
+trace shows that the pairing is nondegenerate. The commutator in
+$G$ is, up to sign, its further trace to $\mathbb F_p$.
+On any $\mathbb F_q$-subspace $\Lambda$ these two restricted
+forms have the same radical. Indeed a nonzero value in
+$\mathbb F_q$ can be multiplied by a scalar to have nonzero
+trace, by scaling the second vector inside $\Lambda$.
+
+If the rank of the restriction is $2i$, the centre of
+$\lambda^{-1}(\Lambda)$ is the inverse image of the radical
+and hence has order $p q^{m-1-2i}$. All the indicated ranks
+occur. In a symplectic basis of $W$ take $i$ complete pairs
+and one member from each of a further $m-1-2i$ pairs.
+In characteristic two take instead an $\mathbb F_q$-hyperplane
+in $\mathbb F_P\subset W$. The commutator vanishes there.
+The square form is the absolute trace of $b$, since
+$b^{P+1}=b^2$ on $\mathbb F_P$. It vanishes on the kernel of
+the relative trace to $\mathbb F_q$ and is nonzero on every
+other such hyperplane, where the relative trace is surjective.
+This proves the assertion about exponents and completes
+the proof of Theorem~\ref{gen:wildkernthm}.
+
+\subsection{The same marked fibre on a single smooth source}
+
+The preceding comparison used maxima over all sources. To see
+the changing subgroup inside one fixed pointed set, take the
+compositum of two different target fields. Its normal model
+will map to every target and will carry the original group $G$.
+
+\begin{proposition}\label{gen:wildcommon}
+On the surface let $T=S_1^{(1/Q_0)}$ be the inverse
+Frobenius twist. There are finite radicial maps
+$f_\Lambda:T\to V_\Lambda$ over $S$, each of degree $Q_0$.
+Any normal integral variety mapping dominantly to $S$ and
+lifting to two distinct members of the list lifts uniquely
+to $T$, hence to every member. The same holds on taking
+products with the fixed additional curves, with the twist
+on the surface alone.
+
+For the maps $f_\Lambda$ the fibres as pointed finite \'etale
+schemes identify with the same constant scheme on $G$, pointed
+at the identity. Under this identification the members obtained
+by postcomposition with an automorphism of the target are
+exactly $\lambda^{-1}(\Lambda)$.
+\end{proposition}
+
+\begin{proof}
+For distinct subspace polynomials $L,L'$ the functions
+$G_L$ and $G_{L'}$ have different derivatives, since
+\[
+                  G_L'(X)=L(X)^{Q_0(p-1)}
+\]
+and the polynomials $L$ are monic. Hence
+$G_L(x)-G_{L'}(x)$ is not a $p$-th power in $K_L$.
+The difference $\Theta_L-\Theta_{L'}$ has this $Q_0$-th
+power. Thus the compositum has degree at least $Q_0$ over
+$K_L$. Both fields lie in $K_1^{1/Q_0}$, of degree exactly
+$Q_0$ over $K_L$ by \eqref{gen:wildrootfield}. This proves
+the compositum claim. The normalization of $S$ in this
+field is $T$ since the relative Frobenius $T\to S_1$ is
+finite. Pure inseparability and normality give the assertion
+on simultaneous lifts.
+
+Each $g\in G$ induces an automorphism $\tilde g$ on $T$ by
+inverse Frobenius twist. The two actions on cohomology
+correspond by the relative Frobenius isomorphism on rational
+cohomology. The maps $f_\Lambda\tilde g$ are distinct by
+radiciality and reducedness of $T$, and they exhaust the
+fibre since $|G|=pP^2$ and $k(T)$ contains $x^{1/Q_0}$ with
+no separable increase over $K_L$. The common labelling
+identifies the schemes by reducedness. It is compatible
+with projection to $S$, since $\tau_L f_\Lambda$ is
+independent of $\Lambda$. The criterion for $g$ to descend
+to the target is precisely $\lambda(g)\in\Lambda$ by the
+translation calculation and uniqueness of purely inseparable
+lifts. In higher dimension use these automorphisms on the
+surface alone. Geometric integrality of the extra factors
+preserves the field degrees and the degree-one test on
+their cohomology fixes their coordinates.
+\end{proof}
+
+\subsection{The locus where the kernel grows}
+
+We embed the finite list of examples in the parameter space of
+all the polynomials $L$. We must first check that the normalized
+models form a smooth family, because normalization need not commute
+with specialization. We will then read the jump conditions from
+linear equations on the coefficients.
+
+\begin{proposition}\label{gen:wildkerneljumps}
+The construction gives a smooth projective family over
+\[
+       \mathcal A=\{(a_0,\ldots,a_{m-2})\in\mathbb A^{m-1}:a_0\ne0\}.
+\]
+For $0\le d\le m-1$, the locus where $|G(V_L)|\ge p q^d$,
+as a reduced set in this parameter space, is a union of
+intersections with affine linear subspaces of codimension $d$.
+Its components are indexed by the $d$-dimensional
+$\mathbb F_q$-subspaces of $W$. The generic order is $p$.
+The top locus consists precisely of the parameters in
+Theorem~\ref{gen:wildkernthm}.
+\end{proposition}
+
+\begin{proof}
+Take the normalization of $S\times\mathcal A$ in
+\eqref{gen:wildkerneq} over the parameter field. It is finite over $S\times\mathcal A$ and projective over
+$\mathcal A$. To check the fibres, we work on the following
+charts. The extension has degree $q$ at
+every parameter by the nonzero relative differential.
+Off the two centres the old shifts in the elliptic coordinate
+and the shift of Lemma~\ref{gen:wildkernpolar} are regular
+in the parameters. Over an ordinary point the translated
+equation has nonvanishing differential in the surface
+directions. At a simple pole use the inverse root, whose
+equation has the same property. Near each centre the unit
+used to change $s$ has value $1$ along $s=0$ uniformly,
+so its prescribed $N$-th root is available \'etale locally
+over the family. The two blowups are at the original fixed
+centres. The charts with root equation $\xi/\beta$ or its
+inverse become, after the second blowup, roots of the
+coordinate $v$ or $v'$ as in Section~\ref{srf:ampletwo}.
+Away from $\xi=0$ use $\beta/\xi$, interchanging the two
+coordinates at the missing direction.
+
+All these finite free algebras are smooth over the parameter
+base by the relative differential criterion. They are
+therefore normal and compute the normalization locally,
+which can be checked \'etale locally. Their fibres are
+again normal and have the prescribed generic field, giving
+the asserted family. Products with the fixed curves preserve
+it. This argument does not require a general commutation
+theorem for normalization and specialization.
+
+The order on a geometric fibre is $p|\ker L\cap W|$.
+For each $d$-dimensional $\mathbb F_q$-subspace $D\subset W$
+impose $L(b)=0$ on a basis of $D$. These are $d$ independent
+affine linear equations. Indeed evaluation of the first $d$
+monomials $X,X^q,\ldots,X^{q^{d-1}}$ is invertible for
+$d>0$, since a nonzero linear combination cannot vanish
+on all $q^d$ elements of $D$ by its degree. The locus
+meets $\mathcal A$ by extending $D$ to a subspace of
+dimension $m-1$ and taking its polynomial. Two distinct
+subspaces give distinct loci, since an intersection
+imposes vanishing on their larger span, giving higher
+codimension or the empty set. This proves all assertions.
+\end{proof}
+
+The common optimal counts of Theorem~\ref{gen:wildkernthm}
+concern the top locus. We next work over \emph{all} of
+$\mathcal A$, without assuming $\ker L\subset W$.
+
+\subsection{Infinitesimal variation and the relative kernel}
+
+The reduced jump loci do not determine how automorphisms
+extend over an infinitesimal change of parameters. We will use
+the same map from a constant source twice, first to compute the
+Kodaira--Spencer kernel and then to force the defining linear
+equations on Artin bases.
+
+Write $\mathcal V\to\mathcal A$ for this family. Use $T$ as
+in Proposition~\ref{gen:wildcommon}. In the product case
+include the fixed curves in $T$, $S$, $S_1$ and $V_L$, and
+include their fields in each function field below. The
+inverse Frobenius twist still applies only to the surface.
+The group $G$ acts on $T$ by the twisted action on that
+factor. The finite surjections $f_L:T\to V_L$ exist for
+every parameter, by the same root calculation as before.
+
+There is a subtlety in passing to first order. The coefficients
+of $\Phi_L$ depend only on the $a_i^q$, so differentiating
+\eqref{gen:wildkerneq} alone gives zero. The charts of the
+normalization use $\Theta_L-B_L$. Taking the roots in
+Lemma~\ref{gen:wildkernpolar} introduces the $a_i$ themselves
+into $B_L$. The resulting changes of coordinates can therefore
+vary to first order.
+
+\begin{theorem}\label{gen:wildkerneldeform}
+The maps $f_L$ form a morphism
+$\mathfrak f:T\times\mathcal A\to\mathcal V$ over $\mathcal A$.
+At every geometric point the Kodaira--Spencer map is
+injective and its composite with pullback is zero,
+\[
+     T_L\mathcal A\ \lhook\joinrel\longrightarrow\
+       H^1(V_L,T_{V_L})
+       \xrightarrow{\ f_L^*\ }
+       H^1(T,f_L^*T_{V_L}).
+\]
+Each geometric isomorphism class of varieties occurs at
+only finitely many parameters.
+
+For $g\in G$ let $\mathcal A_g$ be the closed subscheme
+of $\mathcal A$ cut out by $L(\lambda(g))=0$.
+The subfunctor of relative automorphisms acting trivially
+on rational cohomology on every geometric fibre is represented
+by the open and closed subgroup scheme
+\begin{equation}\label{gen:wildkernelgroup}
+       \coprod_{g\in G}\mathcal A_g
+                   \ \subset\ \operatorname{Aut}_{\mathcal A}(\mathcal V).
+\end{equation}
+The multiplication on labels is that in $G$, restricted
+over the intersections of the corresponding bases. In
+particular the relative kernel is finite, reduced and
+unramified, and is not flat over $\mathcal A$.
+\end{theorem}
+
+\begin{proof}
+Set $X_0=x^{1/Q_0}$ in $k(T)$. On the generic point the
+map $\mathfrak f$ is given over $S\times\mathcal A$ by
+\begin{equation}\label{gen:wildkerntheta}
+       \mathfrak f^*\Theta_L=
+         \theta^{1/Q_0}+
+           \sum_{j=1}^{e-1}X_0^{p^{j-1}}L(x)^{p^j-1}.
+\end{equation}
+Taking $Q_0$-th powers verifies the formula. Since
+$T\times\mathcal A$ is normal and dominates $S\times\mathcal A$,
+the map extends by the universal property of the finite
+normalization. The formula is valid on the generic points
+of all the fibres. Indeed on the open of $S$ where $x,h_B$
+are regular and $dx$ is nonvanishing in the curve direction
+the finite algebra is given by \eqref{gen:wildkerneq} itself.
+Formula~\eqref{gen:wildkerntheta} is regular there after
+pullback to $T$, since $X_0$ and $\theta^{1/Q_0}$ are integral
+over that open. It therefore also computes their infinitesimal
+variations.
+
+Let $\dot L=\sum_{i=0}^{m-2}\dot a_i X^{q^i}$ be a tangent
+direction, and suppose its Kodaira--Spencer class is zero.
+Then the deformation over $k[\epsilon]/(\epsilon^2)$ is
+trivial by an isomorphism inducing the identity on the
+special fibre. Indeed smoothness gives local trivializations,
+and the differences of these are the vector field cocycle
+representing that class. In such a global trivialization
+the variation of $f_L$ is a section of $f_L^*T_{V_L}$ and
+vanishes by Theorem~\ref{cor:wildrigidity} and the unchanged
+filtration above. Consequently the coefficient of $\epsilon$
+in \eqref{gen:wildkerntheta} must belong to $K_L$ inside
+$k(T)$. The coordinate on the varying target may change
+under the trivialization, but its derivative is a rational
+function on $V_L$. The coefficient in question is
+\[
+       -\dot L(x)\sum_{j=1}^{e-1} X_0^{p^{j-1}}L(x)^{p^j-2}.
+\]
+The powers $1,X_0,\ldots,X_0^{Q_0-1}$ are a basis of
+$k(T)$ over $K_L$. All the displayed exponents $p^{j-1}$
+are distinct and strictly between $0$ and $Q_0$. Thus each
+of their coefficients must vanish. In particular the coefficient
+of $X_0$ is $-\dot L(x)L(x)^{p-2}$, which is zero only when
+$\dot L=0$, also for $p=2$. For any direction the
+pullback of the cocycle to $T$ is a coboundary, given by
+the local variations of $\mathfrak f$ in the chosen local
+trivializations. This proves both assertions about the
+displayed maps on cohomology.
+
+To see finiteness of isomorphic parameters, fix one target
+$V_*$ and compose the maps $f_L$ with any isomorphisms to
+$V_*$. The numerical pullback of $K_{V_*}$ is fixed, since
+$K_{V_L}$ is pulled back as a rational class from the same
+class on $S$ and $T\to S$ is fixed. This uses the canonical
+formula of Section~\ref{srf:ampletwo} and adds the canonical
+classes of the fixed curves in the product case. Taking a
+fixed very ample multiple of $K_{V_*}$ and a fixed polarization
+of $T$ gives the same graph Hilbert polynomial by
+Riemann--Roch on $T$. The maps
+therefore belong to a scheme of finite type, where they
+are isolated by tangent vanishing. There can be only
+finitely many. Distinct parameters yield different image
+fields in $k(T)$ by the derivative argument in the proof
+of Proposition~\ref{gen:wildcommon}, which used only that
+the two polynomials were distinct and monic. This argument
+also works after any algebraically closed extension.
+
+We now verify \eqref{gen:wildkernelgroup} including its
+scheme structure. First each $g$ with $b=\lambda(g)$ acts
+on $S$. Its action on $C$ is given by the displayed formula
+of Proposition~\ref{cor:wildautom} with $w$ replaced by $u$.
+It extends on the smooth projective curve, commutes with
+the diagonal action, and fixes the pole. Its derivative at
+the pole is one, since it has $p$-power order. It acts
+trivially on the elliptic factor. Thus it fixes the first
+centres and all the tangent directions, giving the action
+on the blowup. On $\mathcal A_g$ the field lift acts by
+\[
+          \Theta_L\longmapsto\Theta_L+
+                     \sum_{j=0}^{e-1}(b^{1/q})^{p^j}
+                                             L(x)^{p^j-1}.
+\]
+Its $q$-th power gives precisely the required change of
+the defining equation. Here $\mathcal A_g$ is the whole
+base for $b=0$ and otherwise an open in an affine
+hyperplane. The restricted family is smooth over this
+smooth base, hence normal. It is finite over
+$S\times\mathcal A_g$ and has the prescribed generic
+field, so the field lift and its inverse extend by
+normalization. On geometric fibres these sections give
+exactly the kernel by the calculation after
+\eqref{gen:wildkerneq}. Their images are disjoint since
+their restrictions on $K_1$ distinguish the elements of $G$.
+
+The relative automorphism scheme is separated and locally
+of finite type. Indeed it is the intersection of the two
+open loci of graphs in the relative Hilbert scheme, one for
+each projection \cite[Theorem~6.6]{cor:nitsure}.
+Thus each section over
+$\mathcal A_g$ defines a closed immersion into this scheme.
+To exclude any extra formal structure along these closed
+immersions, fix a local Artin $k$-algebra $D$ with residue
+field $k$, a parameter $L_D$ over it, and a relative
+automorphism $\alpha_D$ reducing to the section for $g$.
+Write $\mathfrak f_D$ for the induced map over $D$.
+We have
+\[
+                  \alpha_D\mathfrak f_D
+                     =\mathfrak f_D\tilde g .
+\]
+Indeed this holds on the closed fibre by the formula for
+the lift. Over a successive small extension with kernel $I$
+killed by the maximal ideal, the difference of two maps
+agreeing at the preceding stage is a derivation, hence a
+section of $(f_L\tilde g)^*T_{V_L}\otimes_k I$. This space
+vanishes by the same tangent calculation. Induction proves
+the equality without a reducedness assumption on $D$.
+
+At the generic source point set
+\[
+       R_D=(k(S)\otimes_k D)[Y]\big/
+          \big(Y^q-\Phi_{L_D}(x)-h_B(a)\big).
+\]
+Formula~\eqref{gen:wildkerntheta} sends $Y$ to
+$\mathfrak f_D^*\Theta_{L_D}$ in $k(T)\otimes_k D$.
+The latter algebra is free over $R_D$ on
+$1,X_0,\ldots,X_0^{Q_0-1}$. In fact the resulting map
+from $R_D^{Q_0}$ is an isomorphism modulo the maximal
+ideal of $D$ and both sides are free of rank $qQ_0$
+over the local ring $k(S)\otimes_k D$. This also
+proves injectivity on the generic algebra. A target
+function defined at the generic point of the special
+fibre has value in $R_D$, because its denominators reduce
+to units there.
+
+By the equality of maps just proved, the change of
+$\mathfrak f_D^*\Theta_{L_D}$ under $\tilde g$ belongs to
+$R_D$. On $T$ the element $\tilde g$ adds $b^{1/Q_0}$ to
+$X_0$ and $b^{1/q}$ to $\theta^{1/Q_0}$. The coefficient
+of $X_0$ in this change, in the displayed basis, is
+\[
+           (L_D(x)+L_D(b))^{p-1}-L_D(x)^{p-1}.
+\]
+It must vanish because every element of $R_D$ has zero
+coefficient at $X_0$ in this free basis. Expand in powers
+of $L_D(b)$. The term linear in $L_D(b)$ is
+$(p-1)L_D(b)L_D(x)^{p-2}$. All higher powers have lower
+degree in $x$. Since $L_D$ is monic, the coefficient at
+degree $(p-2)q^{m-1}$ is $(p-1)L_D(b)$, including for $p=2$. Since $x$ is transcendental over $k$, coefficient
+comparison is valid after tensoring with $D$. It follows
+that $L_D(b)=0$ in $D$. Thus the parameter factors through
+$\mathcal A_g$. The lift is the section already constructed
+there, by the same uniqueness argument applied to the
+automorphism itself and $H^0(V_L,T_{V_L})=0$.
+
+Taking the Artin quotients at every closed point of each
+image shows that its defining ideal vanishes in the local
+ring there, by Krull intersection. The finite disjoint
+union of the images is consequently open as well as closed.
+It represents the indicated subfunctor, since membership
+in an open and closed subscheme is tested on geometric
+points. On $\mathcal A_g\cap\mathcal A_{g'}$, additivity of $L$
+forces $L(\lambda(gg'))=0$. The product and the section
+labelled by $gg'$ agree on each geometric fibre by restriction
+to $K_1$. The intersection is a reduced open in an affine
+linear space, so the two morphisms agree there. The same
+argument gives inversion. The disjoint union is finite
+and unramified over the base. Its degree on geometric
+points jumps by Proposition~\ref{gen:wildkerneljumps},
+which precludes flatness.
+\end{proof}
+
+The codimensions in Proposition~\ref{gen:wildkerneljumps}
+refer to the displayed family. Under any finite type
+classifying morphism separating geometric isomorphism classes,
+the closures of their images have the same codimensions
+inside the closure of the family image, by finiteness of
+the geometric fibres and the dimension theorem. The tangent
+calculation concerns deformations of the varieties. It makes
+no identification with tangent spaces of a coarse moduli space.

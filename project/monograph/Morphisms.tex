@@ -1,0 +1,47 @@
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[paperwidth=156mm,paperheight=234mm,inner=21mm,outer=19mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Ku}{\mathcal Ku}
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\noindent\textsc{Graduate text in preparation}\par
+\vspace*{29mm}
+\noindent{\Huge\bfseries Morphisms of\\[3pt] Varieties\par}
+\vspace{6mm}
+\noindent{\Large Reconstruction, Realization,\\[3pt] and Deformation\par}
+\vfill
+\noindent\hrulefill\par
+\noindent Sample chapter and proposed contents\hfill Draft 0.2
+\end{titlepage}
+\chapter*{Preface}
+A finite map of surfaces pulls back divisors. If we keep the resulting map on divisor classes and discard the map of surfaces, can we recover it? The first chapter follows this question from a pair of ruled surfaces to a deformation of the identity. The same example will show where numerical tests fail and where an obstruction lives.
+
+The motivating manuscripts study automorphisms of surfaces with $p_g=q=0$ and $K^2=7,8$. The natural initial question concerns the image and kernel of the action on a lattice. A second question arises as soon as a cyclic quotient appears. Which candidate branch data admit roots in the Picard group? The answer depends on information lost on passing to rational cohomology.
+
+This draft contains one chapter. The contents describe the planned volume. Part II develops the moduli theory used in Parts III and IV. We assume familiarity with schemes, coherent cohomology, intersection theory on surfaces, and basic Hodge theory. The final section of Chapter 1 can be read again after studying cotangent complexes. Throughout, varieties are integral over $\CC$, and morphisms are over $\CC$ unless indicated otherwise.
+\input{outline}
+\mainmatter
+\input{chapter01}
+\backmatter
+
+\input{references}
+\end{document}

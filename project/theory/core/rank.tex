@@ -1,0 +1,106 @@
+\section{What degree one detects at a specified rank}
+\label{cor:rankone}
+
+Fix $1\le r\le n=\dim Y$ and continue to allow arbitrary integral
+sources and targets. Write $B_r(Y)$ for the supremum of the number
+of distinct rank-$r$ maps in one $H^1$-pullback fibre. Here rank
+means dimension of the image closure. Let $a:V\to A$ be as in
+Lemma~\ref{cor:semi}, $q=\dim A$, and put
+\[
+       E=\{v\in V:\dim_v a^{-1}(a(v))>0\},\qquad W=a(V).
+\]
+The locus $E$ is closed and $a$ is quasi-finite on its complement.
+For an integral $r$-fold $T\subset A$ with generic point in $W$,
+define $\mathcal L_T$ as in Section~\ref{cor:optcurve}, using the
+algebraic closure of $\mathbb C(T)$.
+
+\begin{theorem}\label{cor:rankonecriterion}
+The number $B_r(Y)$ is unchanged if one allows all maps of rank
+\emph{at least} $r$, or uses only smooth affine $r$-folds as sources.
+It is finite if and only if both of the following conditions hold.
+\begin{enumerate}
+\item $\dim E<r$.
+\item No integral $r$-fold $T$ and integral curve $D$ in $A$
+satisfy $T+D\subseteq_{\rm gen} W$.
+\end{enumerate}
+Under the first condition,
+\[
+                  B_r(Y)=\sup_T\#\mathcal L_T .
+\]
+If $Y$ is projective, projective sources give the same $H^1$
+supremum. In all cases
+\[
+   B_r(Y)=\infty\quad(q\le n),\qquad
+   B_r(Y)\ge \left\lfloor\frac{q-r}{q-n}\right\rfloor\quad(q>n).
+\]
+\end{theorem}
+\begin{proof}
+For a finite list of maps of rank at least $r$, cut a smooth
+quasi-projective dense open of their common source to dimension
+$r$, preserving the ranks at $r$ and distinctness, then shrink
+to a smooth affine open. For the rank assertion, a general
+$r$-dimensional tangent space is mapped injectively at a general
+smooth point, by generic separability. One may prescribe such a
+tangent space at a point where the values are distinct and take
+the component through that point. For projective targets,
+conversely, a finite list on a smooth open extends as maps on a
+common smooth projective model. The degree-one equalities persist
+by injectivity of restriction to a dense open.
+
+If $\dim E\ge r$, there is an integral $r$-fold $R\subset V$
+whose image has smaller dimension. Indeed a component of $E$
+of dimension at least $r$ has positive-dimensional general
+fibres over its image, since through a general point a curve
+contracted by $a$ lies entirely in $E$ and hence in this
+component. If its fibre dimension is $k<r$, restrict the image
+to dimension $r-k$ and take a component dominating this section.
+If $k\ge r$, cut inside a fibre. Conversely any such $R$ lies
+in $E$ by generic fibre dimension.
+
+Put $K=\mathbb C(\overline{a(R)})$. A relative transcendence
+basis gives a generically finite rational map from $R$ to
+$\overline{a(R)}\times\mathbb A^d$ with $d>0$ over the first
+factor. Compose with arbitrarily many distinct translations in
+the last factor. A common finite extension of the field
+$K(t_1,\ldots,t_d)$ containing all the resulting finite extensions
+gives that many distinct rational maps to $R$, having the same
+abelian projection. Passing through the finite normalization
+loses only a bounded multiplicity, as in
+Theorem~\ref{cor:curvecriterion}. Restriction to a common smooth
+affine open proves unboundedness.
+
+Now suppose $\dim E<r$. After lifting a finite list simultaneously
+to $V$ every image has abelian projection of rank $r$. We may
+take the common source of dimension $r$, so its field is a finite
+extension of the field of the first projected image $T$.
+The abelian projections are translates. The argument of
+Theorem~\ref{cor:quasicriterion} therefore gives the formula with
+$\mathcal L_T$. Conversely each finite collection of generic points
+there produces maps on an affine open of the corresponding common
+model. The number of points over an abelian generic point of rank
+$r$ is uniformly bounded by quasi-finiteness off $E$. The identical
+constructible-set argument with $T$ of dimension $r$ shows that
+the possible translations are uniformly bounded exactly under
+the second condition.
+
+Finally, in the case $\dim E<r$, the map $a$ is generically
+finite onto its image. Use $\delta_l$ as in
+Theorem~\ref{cor:diffbound}. The general fibre has dimension at
+least $q-l(q-n)$. On a product of dense opens where $a$ is
+quasi-finite and $\nu$ is one-to-one, a fibre meeting that product
+projects quasi-finitely by each coordinate because all differences
+are fixed. Choose a general point with distinct coordinate images
+and an $r$-dimensional slice of its fibre through the point when
+$q-l(q-n)\ge r$. The maps have equal $H^1$-actions, which proves
+the lower bounds.
+\end{proof}
+
+\begin{remark}\label{cor:rankwarning}
+For $r>1$ this gives a criterion for the degree-one action. It is
+a sufficient condition for boundedness of full pullback fibres.
+The converse fails in general, even for $r=n$. A smooth hypersurface of degree $n+3$ in
+$\mathbb P^{n+1}$, $n\ge2$, has zero $H^1$ by weak Lefschetz.
+Its canonical map is the given embedding by adjunction, so
+the full action recovers every dominant map even from an open
+source by Proposition~\ref{cor:opentop} below.
+\end{remark}

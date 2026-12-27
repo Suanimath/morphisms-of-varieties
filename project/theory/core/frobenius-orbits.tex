@@ -1,0 +1,353 @@
+\section{All profiles in a fixed projective pullback fibre}\label{cor:projectiveprofiles}
+\roadmap{Which inseparability profiles and specializations occur among self-maps of projective space with the same cohomology action?}
+{We construct finite maps from additive polynomials and describe their kernels by semilinear endomorphisms. Explicit changes of chains realize all allowed degenerations. An open space of ordered bases transfers orbit dimensions and closures to the polynomial coefficients.}
+
+A morphism $\mathbb P^n\to\mathbb P^n$ of algebraic degree
+$D\ge1$ pulls a hyperplane back to $D$ times the hyperplane
+class. This ample pullback makes the morphism finite, with
+field degree $D^n$. Its action in
+degree $2j$ is $D^j$ on both $\ell$-adic cohomology for
+$\ell\ne p$ and integral crystalline cohomology. Odd cohomology
+vanishes. Thus an entire space of such maps is one pullback
+fibre in either realization.
+
+Write $D=p^b c$ with $(p,c)=1$ and put $N=nb$.
+For an increasing list $\lambda$ of $n$ nonnegative integers
+write $|\lambda|=\sum\lambda_j$. By increasing we allow ties.
+
+\begin{theorem}\label{cor:allprofiles}
+Let $n\ge1$.
+\begin{enumerate}
+\item The possible inseparability profiles of degree $D$
+endomorphisms of $\mathbb P^n$ are exactly the lists with
+$|\lambda|\le N$.
+\item A family of such endomorphisms over an integral curve
+can have generic profile $\alpha$ and special profile $\beta$
+if and only if the two lists are possible and
+\eqref{cor:partorder} holds. Sufficiency already holds on
+an open of the affine line containing the origin.
+\item Suppose $b>0$. All profiles and all these specializations
+occur inside the following family, with coefficient space
+$\mathcal A=\mathbb A^{n^2b}$. On the usual affine chart set
+\begin{equation}\label{cor:addpolys}
+  P_j(x)=x_j^{p^b}-
+       \sum_{\ell=1}^n\sum_{s=0}^{b-1}a_{j\ell s}x_\ell^{p^s},
+       \qquad f(x)=\bigl(P_1(x)^c,\ldots,P_n(x)^c\bigr).
+\end{equation}
+The reduced stratum of profile $\lambda$ in $\mathcal A$ is
+smooth, irreducible and locally closed, of codimension
+\begin{equation}\label{cor:profilecod}
+       \sum_{i\ge0} d_i^2
+        =\sum_{j,\ell=1}^n\min(\lambda_j,\lambda_\ell)
+        =\sum_{j=1}^n (2(n-j)+1)\lambda_j .
+\end{equation}
+Its closure in $\mathcal A$ is the union of all strata allowed
+by \eqref{cor:partorder}, with $\alpha=\lambda$.
+\end{enumerate}
+\end{theorem}
+
+The distinction between the second and third assertions matters.
+The second is about the existence of a specialization with given
+end profiles. The closure through \emph{every} point of a
+specified stratum, and the codimension calculation, refer to
+the explicit coefficient space in the third assertion.
+
+The necessity of the bound on $|\lambda|$ follows from
+$p^{|\lambda|}\mid D^n$. The necessity of the partial sums
+was proved in Theorem~\ref{cor:frobsemi}. When $b=0$ the only
+list is zero, realized by the coordinate power map. We prove
+sufficiency and the assertions about strata in several steps.
+
+\subsection{Semilinear endomorphisms}
+
+Assume $b>0$. The linear algebra will keep track of a
+nilpotent part, whose chain lengths give the positive
+entries of the profile, and a bijective part, which records
+the remaining degree at $p$. We first classify the orbits
+and their degenerations, keeping scheme stabilizers distinct
+from reduced orbits.
+
+Let $V=k^N$ and let $\mathcal T$ be the affine space of
+$p$-semilinear maps $T$ on $V$. Thus $T$ is additive and
+$T(av)=a^pT(v)$. In a basis $T(v)=M v^{[p]}$, with
+entrywise powers. The change of basis action of $G=\mathrm{GL}(V)$
+on the matrices is
+\[
+                   M\longmapsto gM(g^{-1})^{[p]}.
+\]
+We use the Zariski topology and dimensions of reduced orbits.
+
+\begin{lemma}\label{cor:semilinear}
+The orbits correspond to lists of positive nilpotent chain
+lengths $\lambda_j$ of sum at most $N$. Zero lengths can be
+appended or deleted. The remaining dimension $N-|\lambda|$
+is the bijective part. For an element of this orbit,
+\[
+         \dim\ker T^i=\sum_j\min(i,\lambda_j).
+\]
+The codimension of the orbit is $\sum_{j,\ell}
+\min(\lambda_j,\lambda_\ell)$.
+\end{lemma}
+\begin{proof}
+The stabilized image and kernel give a direct sum, since $k$
+is perfect. On the bijective part there is a basis of fixed
+vectors. For completeness, in dimension $u$ the fixed-vector
+equations are $v_i^p=(M^{-1}v)_i$. In a degree order the
+leading monomials $v_i^p$ are relatively prime, so the
+standard monomials give length $p^u$. The scheme is reduced
+by the invertible linear terms. The solutions
+thus have dimension $u$ over $\mathbb F_p$. An $\mathbb F_p$-basis
+is linearly independent over $k$. In a shortest dependence,
+normalize one coefficient to one and subtract the relation
+after applying $T$ to deduce that all coefficients belong
+to $\mathbb F_p$.
+
+On the nilpotent part the usual chain proof works. In the
+filtration $K_i=\ker T^i$ the map from $K_{i+1}/K_i$ to
+$K_i/K_{i-1}$ is injective and semilinear. Starting at the
+largest index, extend the images of a basis at each step to
+a basis of the next lower quotient and lift just the added
+vectors as new tops of chains. Their successive iterates give
+a basis. This also proves the kernel formula.
+
+A commuting invertible matrix preserves the two parts. On
+the bijective part there are only finitely many, the matrices
+over $\mathbb F_p$. A commuting linear map from a chain of
+length $a$ to one of length $b'$ is determined by the image of
+the top vector, an arbitrary element of $\ker T^a$ on the
+latter chain. All other columns are its prescribed iterates.
+This gives dimension $\min(a,b')$, including in the presence
+of purely inseparable equations on matrix entries. Invertibility
+cuts out a nonempty open in the space of such block matrices.
+The orbit dimension formula now gives the asserted codimension
+in $\mathcal T$. This argument uses dimensions of fibres
+of the orbit map and does not assume that this map is
+separable.
+\end{proof}
+
+\begin{remark}[When the stabilizer is smooth]\label{ps:semistab}
+Put $d_i=\#\{j:\lambda_j>i\}$. The reduced orbit is
+smooth because the nonempty smooth locus is invariant
+under translation and contains all closed points by
+transitivity over $k$.
+The scheme stabilizer, however, has tangent dimension $Nd_0$.
+Indeed $gM=Mg^{[p]}$ at $g=1+\epsilon A$, $\epsilon^2=0$,
+is just $AM=0$. The dimension of the stabilizer is
+\[
+              \sum_i d_i^2\le d_0\sum_i d_i\le Nd_0 .
+\]
+Equality holds precisely for an invertible semilinear map,
+or when there is no bijective part and all positive chain
+lengths coincide. In exactly these cases the stabilizer is
+smooth, by the tangent criterion at the identity and
+translations. One cannot in general recover the codimension
+in \eqref{cor:profilecod} by differentiating the orbit map.
+\end{remark}
+
+\begin{lemma}[Moving between orbits]\label{cor:semimove}
+For lists padded with zeros to the same positive length,
+the orbit of $\beta$ lies in the closure of the orbit of
+$\alpha$ exactly when \eqref{cor:partorder} holds. Each
+allowed degeneration can be obtained by a polynomial family
+over $\mathbb A^1$ with constant orbit off zero.
+\end{lemma}
+\begin{proof}
+The matrix of $T^i$ is
+$M M^{[p]}\cdots M^{[p^{i-1}]}$ followed by coordinate
+Frobenius. Its rank can only drop. If the common padded
+length is $n$, the identity
+\[
+      \dim\ker T^i=ni-\sum_{j=1}^n\max(0,i-\lambda_j)
+\]
+and \eqref{cor:dualrank} give necessity.
+
+We give the degenerations explicitly. Write a chain as
+$v_a,\ldots,v_1$ with $Tv_j=v_{j-1}$ and $v_0=0$.
+To increase the largest length $a$ by one using one bijective
+dimension, adjoin $w$ and set
+\[
+                   T_t w=v_a+t^{p-1} w.
+\]
+At zero we have length $a+1$. For $t\ne0$ a fixed vector
+with $w$-coefficient $t^{-1}$ is obtained by adding successive
+iterates of $t^{-p}v_a$ to $t^{-1}w$, stopping at the bottom.
+This is a change of basis over $k[t,t^{-1}]$. It also works
+for $a=0$.
+
+To replace lengths $a,b'$ with $b'\ge a+2$ by $a+1,b'-1$,
+begin with chains $v_{a+1},\ldots,v_1$ and
+$w_{b'-1},\ldots,w_1$ of the latter lengths. Change just
+one rule to
+\[
+                     T_t v_{a+1}=v_a+t w_{b'-1}.
+\]
+Off zero the chain starting at $v_{a+1}$ has length $b'$.
+Together with $v_a,\ldots,v_1$ it forms a basis, by the
+nonzero successive powers of $t$ in its $w$-components.
+Again the basis change and its inverse are Laurent polynomial.
+
+First raise the largest length by $|\beta|-|\alpha|$.
+This preserves all the required proper partial sum inequalities.
+For equal sums, if the lists differ, take the first index $i$
+with $\alpha_i<\beta_i$ and the first subsequent $j$ with
+$\alpha_j>\beta_j$. These exist after omitting an initial
+common segment. Move a unit from the first occurrence of the
+value $\alpha_j$ to the last occurrence of the value $\alpha_i$.
+The gap is at least two since $\beta_j\ge\beta_i$. The list
+remains ordered and the partial sums increased by one all had
+slack of at least one. Repetition terminates since the sum of
+squares strictly decreases.
+
+Finally combine a finite chain of these specializations
+into one family. Suppose $A(s)$ degenerates the initial
+matrix to $B$. Write the next family off zero as
+$C(t)=g(t)B(g(t)^{-1})^{[p]}$ with $g,g^{-1}$ Laurent
+polynomial, as in the two constructions. Use
+\[
+                   g(t) A(t^m) (g(t)^{-1})^{[p]} .
+\]
+The difference from $C(t)$ is the product with
+$A(t^m)-B$, whose entries vanish to order at least $m$.
+Choose $m$ greater than the sum of the pole orders of
+$g$ and $(g^{-1})^{[p]}$ at zero. This makes the difference
+polynomial and zero at the origin. Iteration proves the
+assertion, and constant changes of basis prescribe any
+desired final representative.
+\end{proof}
+
+\subsection{From chains to a polynomial map}
+To turn these orbit calculations into statements about
+morphisms, we need exactly $n$ starting vectors whose
+first $b$ iterates, counting the vectors themselves, give
+a basis. We then recover the field degrees from the finite
+kernel algebra of the associated additive map.
+
+For a matrix $T$ and an ordered $n$-tuple $v=(v_1,\ldots,v_n)$
+consider the open condition
+\begin{equation}\label{cor:frame}
+          \{T^s v_j:1\le j\le n,\ 0\le s<b\}
+                       \text{ is a basis of }V .
+\end{equation}
+Every orbit indexed by a list of length $n$ admits such a tuple.
+Indeed every such list can degenerate to $(b,\ldots,b)$ by
+Lemma~\ref{cor:semimove}, since the mean of an initial segment
+is at most $b$. For the balanced list take the tops of the
+chains. The open condition for this tuple persists along the
+family at general points. It can then be transported by a
+change of basis to any given representative of the original
+orbit.
+
+In a basis \eqref{cor:frame} the only undetermined columns
+come from the expansions
+\[
+          T^b v_j=\sum_{\ell,s}a_{j\ell s}T^s v_\ell .
+\]
+These are precisely the coordinates of $\mathcal A$ in
+\eqref{cor:addpolys}. More formally there is an isomorphism
+of varieties
+\begin{equation}\label{cor:companion}
+    \{(T,v)\in\mathcal T\times V^n:\eqref{cor:frame}
+                  \ \text{holds}\}
+              \simeq G\times\mathcal A.
+\end{equation}
+The matrix of the ordered basis and the coefficients just
+displayed are regular functions on the frame open, using only
+inversion of its determinant. Conversely form the shift matrix
+with the given last columns and transport it and the initial
+basis vectors by the given element of $G$.
+
+It remains to identify the field-theoretic profile. This step
+is necessary even when the derivative of the map has rank zero.
+The polynomials $P_j$ are additive. They define an
+endomorphism of projective space by homogenization, with
+additional coordinate $x_0^{p^b}$. At infinity the other
+coordinates are $x_j^{p^b}$, so there is no base point.
+Composition with the coordinate $c$th power map gives
+\eqref{cor:addpolys}, of algebraic degree $D$. Write
+$L=k(x_1,\ldots,x_n)$, $K=k(P_1,\ldots,P_n)$ and
+$K'=k(P_1^c,\ldots,P_n^c)$. For every $i$ we have
+$KL^{p^i}=K'L^{p^i}$. In fact the former field is
+separable over the latter since $K/K'$ is separable,
+and purely inseparable since both contain $L^{p^i}$.
+Thus it suffices to compute the profile for $P$.
+
+\begin{lemma}\label{cor:kerpol}
+For the coefficient array of a frame as above,
+\[
+                   [L:K L^{p^i}]=p^{\dim\ker T^i}.
+\]
+\end{lemma}
+\begin{proof}
+Consider the finite algebra of the additive kernel
+$k[u_1,\ldots,u_n]/(P_j(u))$. It has the presentation
+\[
+      \operatorname{Sym}_k(V)/(w^p-Tw:w\in V)
+\]
+where $v_j$ corresponds to $u_j$ and $T^s v_j$ to
+$u_j^{p^s}$. Elimination in the frame gives exactly the
+displayed polynomials. Adding $u_j^{p^i}=0$ kills the whole
+subspace $T^i V$, since the iterates of $v_j$ span $V$,
+the field is perfect, and a killed element has all iterates
+killed. The new algebra has the same presentation for
+$V/T^i V$. In dimension $m$ this presentation has length
+$p^m$. Indeed in any basis the relations have initial monomials
+the $p$-th powers of the separate variables in a degree order.
+They are pairwise relatively prime, so division gives the basis
+of monomials of exponents less than $p$.
+
+Over $L$ the new quotient algebra is exactly
+$L\otimes_{K L^{p^i}}L$. In the second factor write
+the coordinates as $x_j+u_j$. Equating the two lists
+of values of $P$ and of the $p^i$th powers gives
+$P_j(u)=0$ and $u_j^{p^i}=0$ by additivity. These values
+generate $K L^{p^i}$ as a field. Every polynomial
+denominator nonzero at $x$ remains a unit at $x+u$ by
+nilpotence of the $u_j$, so passage to fields imposes no
+further localization. The dimension over the first factor
+is $[L:K L^{p^i}]$. This gives the formula since
+$\dim V/T^iV=\dim\ker T^i$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cor:allprofiles}]
+By the lemma $ni-\rho_i=\dim\ker T^i$, so the recovered
+profile is exactly the nilpotent list of $T$. Existence follows
+from the frame construction. To realize a specialization
+ending at a given point of $\mathcal A$, take its shift matrix
+and its given frame. Use Lemma~\ref{cor:semimove} and keep
+the initial vectors fixed. Condition \eqref{cor:frame} persists
+on an open neighbourhood of zero. Reading the coefficients in
+the varying basis gives the required family through the given
+point.
+
+Under \eqref{cor:companion} the product of $G$ with the
+reduced stratum is the nonempty frame open in the product
+of the reduced orbit with $V^n$. The orbit is irreducible
+as an image of $G$ and is smooth by
+Remark~\ref{ps:semistab}. Hence the stratum is irreducible
+and smooth, and its codimension in $\mathcal A$ equals
+the orbit codimension in $\mathcal T$.
+Lemma~\ref{cor:semilinear} and counting pairs of entries
+exceeding each $i$ give \eqref{cor:profilecod}. The closure
+assertion follows from the specializations just proved and
+Theorem~\ref{cor:frobsemi}.
+\end{proof}
+
+\begin{example}
+For $n=2$, $D=p$, the lists and codimensions in $\mathcal A$
+are
+\[
+ \begin{array}{c|cccc}
+       \lambda &(0,0)&(0,1)&(0,2)&(1,1)\\ \hline
+       \operatorname{codim}&0&1&2&4 .
+ \end{array}
+\]
+The two purely inseparable profiles have the same field degree.
+The family $(x^p-t y,y^p)$ specializes from $(0,2)$ to $(1,1)$.
+The reverse specialization is impossible in the entire space of
+degree $p$ endomorphisms. For the most concentrated possible
+list $(0,\ldots,0,nb)$, one nilpotent chain accounts for
+the full loss. Equivalently, a general projection to $n-1$
+coordinates has zero defect whereas the last increment is
+$nb$. An individual defining polynomial need not be a
+$p^{nb}$th power.
+\end{example}

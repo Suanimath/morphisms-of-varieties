@@ -1,0 +1,296 @@
+\section{Flat Kummer classes of infinitesimal families}
+\label{cor:flatmarked}
+\roadmap{How many flat Kummer tests determine a family over an Artinian base, including lifts into a singular target?}
+{At fixed reduction a sufficiently large Frobenius power kills the entire nilpotent ideal, so the classes determine the active ratios as units. We count first jets along the tangent strata and combine that count with interpolation on pairs and triples of reductions. The two bounds meet even if only ratios common to each pair are compared.}
+
+Let $k$ be algebraically closed of characteristic $p>0$.
+Over a field the degree-one logarithmic test of this chapter
+also has a description by flat cohomology, using the finite
+flat group scheme $\mu_{p^a}$. This description extends to
+nonreduced rings and detects infinitesimal changes. For a
+local ring $B$ of characteristic $p$,
+the flat Kummer sequence gives
+\begin{equation}\label{cor:flatkum}
+       H^1_{\rm fppf}(\operatorname{Spec}B,\mu_{p^a})
+                    =B^\times/(B^\times)^{p^a}
+\end{equation}
+since $\operatorname{Pic} B=0$ \cite[Lemma~59.28.3]{srf:Kummer}.
+Surjectivity of the power map as a sheaf follows by adjoining
+a root of a unit, a finite faithfully flat extension even when
+the derivative of the defining equation vanishes.
+
+Let $L=k(X)$ for an integral variety $X$. Let $A$ vary over
+local Artinian $k$-algebras finite over $k$ with residue field
+$k$, and put $B=L\otimes_k A$. This is local with residue
+field $L$. An $A$-family at the generic point means a map
+$\operatorname{Spec}B\to Y$, or equivalently a rational
+map from $X_A$ considered on a sufficiently small dense open.
+For a separated target, agreement there implies agreement of
+any extensions on all of $X_A$ by schematic density.
+The rank of the family means the image dimension of its
+reduction over $L$.
+
+\begin{lemma}\label{cor:flatunits}
+Two units $u,v\in L^\times$ have the same classes in
+\eqref{cor:flatkum} at every length if and only if $u/v\in k^\times$.
+Two units in $B$ with the same reduction are equal if their
+classes agree at one length $a$ such that $z^{p^a}=0$ for
+all $z\in\mathfrak m_A$.
+\end{lemma}
+\begin{proof}
+For the first assertion apply the valuations of prime divisors
+on a normal projective model. The difference of orders is
+divisible by every $p^a$, so the ratio has no divisor and is
+constant. The converse follows from perfection. For the
+second, every element of $\mathfrak m_AB$ is a finite sum of
+simple tensors with nilpotent second entry. By additivity of
+Frobenius, the hypothesis on $\mathfrak m_A$ kills the entire
+sum. Thus the $p^a$th power of an element of $B$ is the $p^a$th
+power of its reduction in the given copy of $L$. A $p^a$th
+power reducing to one is therefore one.
+\end{proof}
+
+In the dual numbers, for instance, $1+\epsilon v$ has
+trivial class at length one exactly when $v=0$. For
+$\ell\ne p$ every infinitesimal unit has a unique $\ell^a$th
+root among infinitesimal units, by induction through the
+nilpotent filtration. Thus prime-to-$p$ Kummer comparisons
+cannot distinguish such lifts. The length condition at $p$
+also has
+a real cost. If $\epsilon^{p^a}\ne0$ in $A$, then on the
+generic point of a line the two maps
+$t\mapsto t^{p^a}$ and $t\mapsto(t+\epsilon)^{p^a}$
+are different lifts of the same map. Every rational function
+of the target defined and nonzero there pulls back to a
+$p^a$th power in both cases, by taking roots of its coefficients
+in $k$.
+
+\subsection{The cost of tangent directions at a singular image}
+The differential of a list of ratios has to distinguish
+tangent vectors to $Y$ even when the whole reduced image
+lies in the singular locus. A stratum of dimension $s$ can
+contain an $r$-dimensional image after $s-r$ of the equations
+are set to zero. These lost equations explain the correction
+to the tangent dimension in the formula below.
+
+Fix an integral projective $Y\subseteq\mathbb P^M$ of
+dimension $n>0$. For $d$ let $Y_d$ be the locally closed
+stratum of geometric tangent dimension $d$, and put
+$s_d=\dim Y_d$, omitting empty strata. For $1\le r\le n$ set
+\begin{equation}\label{cor:jetcost}
+          J_r(Y)=\max_{s_d\ge r}(d+s_d-r).
+\end{equation}
+In particular $J_r\ge2n-r$ by the smooth locus. This integer
+depends only on the dimensions of the tangent strata.
+
+Choose $q+1$ equations of one positive degree on $\mathbb P^M$.
+At a family write down the indices of the equations nonzero
+at the generic point of its reduction. Call these the active
+indices. For every pair of active indices use the classes
+\eqref{cor:flatkum} of the pullback of their ratio, at all
+lengths. Call this list of indices and classes the observation.
+Up to the choice of a denominator it uses at most $q$ units.
+We record only activity on the reduction. In particular there
+is no observation of the values of the other equations in
+the nilpotent ideal.
+
+For each $r$, minimize the largest possible number of distinct
+families of rank $r$ with the same observation, varying the
+equations and their common degree. Take the supremum over
+all $X,A$, always keeping $X,A$ fixed within one comparison.
+We write infinity for an unbounded supremum.
+
+We will also consider the weaker rule that each pair of
+families need agree only on ratios active for both. This need
+not be an equivalence relation. In that version we count
+collections in which \emph{every pair} passes the comparison.
+
+\begin{theorem}[Optimal cost with infinitesimal lifts]\label{cor:jetoptimal}
+The answer is
+\[
+ \boxed{\displaystyle
+ \begin{cases}
+ \infty,& q<J_r(Y)\ \text{or }q\le n,\\[2pt]
+ 1+\lfloor (n-r)/(q-n)\rfloor,&q\ge J_r(Y),\ q>n .
+ \end{cases}}
+\]
+The same answer holds for ranks at least $r$, and also for
+the weaker pairwise rule. For fixed $q$, one general list of
+degree at least $6q+2$ attains all finite answers simultaneously.
+In particular the least $q$ giving uniqueness in ranks at
+least $r$ is
+\[
+                   \max\{2n-r+1,\ J_r(Y)\}.
+\]
+For uniqueness alone degree $2q+1$ suffices. On a smooth
+projective target the threshold is $2n-r+1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessary tangent rank.}
+Suppose $q<d+s_d-r$ for some $s_d\ge r$.
+Every point in the closure of a top-dimensional component
+of $Y_d$ has tangent dimension at least $d$. Intersect this
+projective closure with any $\min(q+1,s_d-r)$ of the equations.
+The intersection has a component of dimension at least $r$
+by ampleness and the dimension theorem, even when some
+equations vanish identically. Take an integral $r$-fold inside
+it and map its generic point to $Y$. At that point the
+differentials of active ratios span a space of dimension at most
+$\max(0,q-(s_d-r))<d$. Indeed ratios to one active denominator
+generate all the differentials. There is a nonzero tangent
+vector along the map killing them all. Its distinct scalar
+multiples define distinct lifts to the dual numbers with
+identical observations. This proves infinite ambiguity for
+\emph{any} degree and any list in this range.
+
+\emph{The lower bound on reductions.}
+On a dense open where every nonidentically zero equation is
+active there are at most $q$ units. The lower bound in
+Theorems~\ref{cor:markedsharp} and \ref{cor:markother}
+uses only equality up to constants. It therefore applies to
+flat classes by Lemma~\ref{cor:flatunits}, including when
+$q\le n$. We can take $A=k$.
+
+\emph{Sufficiency for lifts of a fixed reduction.}
+Choose general equations and suppose $q\ge J_r(Y)$.
+At a point of $Y_d$ consider the condition that precisely
+$t$ equations vanish and that the active ratios fail to
+have injective differential on the tangent space of $Y$.
+Prescribing the zeros costs $t$ conditions. With at least
+one active index the remaining derivative matrix has $q-t$
+rows and $d$ columns and can be chosen arbitrarily. Indeed
+homogeneous forms of positive degree separate values and
+first jets at one point of projective space, and a tangent
+vector of $Y$ is a tangent vector of that space. With values
+and one denominator fixed the other first derivatives remain
+free. Thus the total codimension in the parameter space at
+this point is at least
+\[
+          t+\max(0,q-t-d+1)\ \ge\ q-d+1.
+\]
+If all equations vanish, their $q+1$ value conditions suffice
+for this estimate. Consequently the bad locus in each
+stratum of dimension at least $r$ has dimension at most
+$s_d-q+d-1<r$ for general equations. This follows by projecting
+the incidence and bounding the generic fibre, with finitely
+many patterns and strata. Strata of smaller dimension cause
+no difficulty.
+
+At a reduction of rank at least $r$ the active ratios
+therefore have injective differential. Indeed the failure
+locus has dimension less than $r$, so even a point over $L$
+whose closure has dimension $r$ cannot belong to it.
+Two lifts passing the comparison have equal \emph{values}
+of these ratios in $B$ by Lemma~\ref{cor:flatunits}.
+If they agree modulo $\mathfrak m_A^j B$, their difference
+at the next step is a $k$-derivation into
+$L\otimes_k(\mathfrak m_A^j/\mathfrak m_A^{j+1})$.
+It kills the ratios, hence vanishes by tangent injectivity
+after choosing a basis of this vector space over $L$.
+Induction gives equality of the lifts without requiring
+formal smoothness of $Y$.
+
+\emph{Uniqueness by comparing pairs.}
+For $q\ge J_r(Y)$ we have $q\ge2n-r$. When $q\ge2n-r+1$,
+compare two reductions, allowing different sets of inactive
+indices. At a pair of distinct points the cost in the values
+of the equations is at least $q$ by the count in
+Proposition~\ref{cor:markrel}. There are at most $q$ ratio
+constants. Sample $q+1$ pairs with all values distinct. A
+joint image of dimension at least $r$ contributes at least
+$(q+1)r$ fibre dimensions. This exceeds $q+(q+1)(2n-q)$.
+Interpolation in degree $2q+1$ therefore excludes such a
+pair for general equations. Equal reductions have equal
+active sets and the preceding lifting argument applies.
+
+\emph{The boundary case by comparing triples.}
+The only remaining finite answer has
+$q=2n-r>n$ and equals two. Put $c=n-r\ge1$. Consider
+three distinct reductions that satisfy the pairwise rule.
+Let $A_i$ be the active set for row $i$ of a general triple
+of image points, and put $a_i=|A_i|$. For general equations
+each row loses at most $c$ indices. Indeed an intersection
+of $c+1$ general hypersurfaces with $Y$ has dimension less
+than $r$, simultaneously for the finitely many choices.
+
+At a fixed triple of distinct points the inactive entries
+cost $3(q+1)-\sum a_i$ conditions. If all three rows have
+a common active index, use it as denominator. In any
+other column prescribe the ratios to the denominator in
+all but one active row as constant multiples of the first
+active ratio. These conditions are independent on the
+nonzero entries. They cost
+\[
+              \sum a_i-\left|\bigcup_i A_i\right|-2
+\]
+and use at most $2q$ constants. The total cost per triple
+is at least $2q$. If there is no common active index, the
+pairwise intersections $A_i\cap A_j$ are disjoint. On each
+nonempty intersection of size $h$ use one column as the
+denominator for that pair and impose $h-1$ ratio conditions.
+These involve disjoint entries across different pairs, with
+at most $q+1$ constants in all. The total cost is at least
+\[
+       3(q+1)-\left|\bigcup_i A_i\right|-3\ \ge\ 2q-1.
+\]
+This latter case requires $c\ge2$. For $c=1$ at most three
+columns could be missing somewhere and $q+1=n+2\ge4$.
+
+In either case the dimension $3n$ of the triple space minus
+its cost is at most $r-1$, since $3n-2q=r-c$. Take
+$k_0=2q+1$ independent triples with all $3k_0$ entries
+distinct. Degree $3k_0-1=6q+2$ interpolates their values.
+The incidence dimension in excess of the dimension of the
+equation space is at most
+$2q+k_0(r-1)<k_0r$. Yet three distinct reductions of
+positive ranks at least $r$ give a joint image of dimension
+at least $r$ and hence a fibre of dimension at least
+$k_0r$. Here one can avoid every repetition of points
+because each projection is nonconstant and the three
+maps are pairwise distinct. Thus the bad lists are contained
+in a proper closed subset. This proves the bound two under
+the weaker rule. All lower bounds used identical active
+sets. Taking the finite intersection of good opens for all
+ranks proves the simultaneous assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:flatfinite}
+For projective normal $X$ with a very ample divisor $A_X$,
+suppose the reductions are morphisms of mixed degree
+$A_X^{\dim X-1}f^*H\le D$. Fix a general list of degree $b$
+as in Theorem~\ref{cor:jetoptimal}, satisfying the upper
+bounds stated there. Those same bounds hold at one
+length $a$ provided
+\[
+           p^a>2bD,\qquad
+           z^{p^a}=0\quad\text{for every }z\in\mathfrak m_A.
+\]
+For a specified common reduction only the second condition
+is needed.
+\end{corollary}
+\begin{proof}
+Reduce the Kummer comparisons to $L$.
+Proposition~\ref{cor:finitecoef} uses only that the orders
+of the ratios of ratios are divisible by the coefficient
+exponent. Formula~\eqref{cor:flatkum} gives that divisibility
+for $p^a$. Apply Lemma~\ref{cor:flatunits} at each fixed
+reduction to finish.
+\end{proof}
+
+\begin{example}
+Take a projective integral curve with a point of tangent
+dimension $d$, smooth elsewhere, and form its product with a
+smooth projective curve. On the resulting surface the
+singular curve has tangent dimension $d+1$.
+Thus $J_1=\max(3,d+1)$ and the exact threshold for uniqueness
+is $\max(4,d+1)$. Arbitrarily large $d$ occur. For $d\ge2$
+one can use the closure of the parametrization
+$(t^d,t^{d+1},\ldots,t^{2d-1})$ in projective space.
+At the origin the indicated exponents give a minimal system
+of generators of the maximal ideal. Away from it the adjacent
+ratios recover $t$, and at infinity the ratio of the last
+two coordinates gives the parameter $1/t$. The dimension of
+the target alone therefore cannot bound the cost of separating
+arbitrary infinitesimal lifts by these units.
+\end{example}

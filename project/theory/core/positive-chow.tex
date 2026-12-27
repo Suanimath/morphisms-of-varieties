@@ -1,0 +1,618 @@
+\section{Integral graph classes in positive characteristic}\label{ch:positive}
+\roadmap{Does passage to an alteration still remove the torsion
+obstruction to equality of graphs when its order is divisible
+by the characteristic?}
+{We divide the generic zero-cycle over a finite extension,
+use an alteration to put the boundary in normal crossings
+form, and take roots of local equations. For the remaining
+constant class we need the $p$-primary part of the torsion
+theorem.}
+
+Let $k$ be algebraically closed of characteristic $p>0$. All
+varieties in this section are smooth, connected and projective
+unless stated otherwise. The groups of cycles have integral
+coefficients unless the contrary is indicated. An alteration
+may be inseparable. A congruence modulo $m$ in a Chow group
+means equality after reduction of this group modulo $m$.
+
+\begin{theorem}\label{ch:posalter}
+For $X$, $x_0\in X(k)$ and any $m\ge1$ there is an alteration
+$a:X'\to X$ from a smooth projective variety satisfying
+\[
+                [\Gamma_a]\equiv [X'\times\{x_0\}]
+                                         \pmod m .
+\]
+In particular pullback by $a\times 1_Y$ sends every class
+annihilated by $m$ on $X\times Y$ to its constant value at
+$x_0$. A finite list of maps $X\to Y$ has equal integral Chow
+graphs after some common alteration if and only if the original
+rational Chow graphs agree and the maps have equal Albanese
+values at one point. When $m$ is prime to $p$, the alteration
+for the congruence can be chosen generically \'etale.
+\end{theorem}
+\begin{proof}
+The generic division argument in Theorem~\ref{ch:universal}
+uses only surjectivity of $[m]$ on the Jacobian of a smooth
+curve over an algebraic closure. For $m$ prime to $p$, choose
+the curve through the two rational points already over $k(X)$
+by Bertini over this infinite field. The division point can
+be taken over a finite separable extension because $[m]$ is
+\'etale. A rational point on the curve identifies the
+degree-zero Picard functor on fields with degree-zero line
+bundles, so the needed rational equivalence is defined there.
+
+In general take a finite field of definition without imposing
+separability. Replace resolution of the normalization and
+resolution of the boundary by de Jong's alteration theorem
+\cite[Theorem~4.1]{cor:dejong}. After the generic division has
+been spread to an open, arrange that the complement upstairs
+is supported on a strict normal crossings divisor. Every
+component is smooth. Adjoin $m$th roots of the finitely many
+local equations used in Lemma~\ref{ch:support} and take one
+more smooth projective alteration of the normalization.
+The valuations of the pulled-back equations are multiples of
+$m$, even over an inseparable extension. The same Cartesian
+square of Cartier divisors proves divisibility in the integral
+Chow group. Over the perfect ground field the alterations in
+de Jong's theorem may be chosen generically \'etale. When
+$p\nmid m$ the root extensions are separable too.
+
+The correspondence calculation is unchanged. For the constant
+zero-cycle obstruction, the prime-to-$p$ part of Roitman's
+theorem is \cite[Theorem~4.2]{ch:bloch}. The $p$-primary
+assertion for smooth projective varieties is Milne's theorem
+\cite[Theorem~0.1]{ch:milne}. Together they give the graph
+criterion exactly as in Theorem~\ref{ch:criterion}.
+\end{proof}
+
+\begin{corollary}\label{ch:posindex}
+On the marked models preceding Theorem~\ref{cor:perfectquot},
+form the limit of integral Chow groups as in
+Corollary~\ref{ch:limit}. Modulo constants it is uniquely
+divisible, including at $p$. For a smooth projective target
+$Y$, define $J_{\mathbb Z},J_{\mathbb Q}$ by the graph of the
+diagonal in this limit and its rationalization. Then
+\[
+  J_{\mathbb Z}=J_{\mathbb Q}\cap
+         \operatorname{Aut}(\Omega/K_{\rm Alb}),\qquad
+  \sup_{X,f}|R_\Lambda(f)|=[J_\Lambda:H]
+                       \quad(\Lambda=\mathbb Z,\mathbb Q),
+\]
+with smooth projective sources and surjections $f$. The
+supremum and the index take values in the extended nonnegative
+integers, with every infinite size recorded as $\infty$.
+Here $K_{\rm Alb}$ is the function field of the image of
+the Albanese morphism. On a fixed source the requirement on
+a coset after allowing alterations is $\sigma K\subset L$,
+with $L$ the marked Stein field.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{ch:posalter} in the proof of
+Corollary~\ref{ch:limit}. Graph equality implies equality of
+rational $\ell$-adic pullback for any $\ell\ne p$, so
+$J_{\mathbb Q}$ is contained in the group of
+Theorem~\ref{cor:perfectquot}. Use that theorem to extend
+the embeddings to maps on the finite Stein space. Rational
+Chow equality can be checked on a common smooth alteration
+by pullback and pushforward with the \emph{total} degree.
+For sources of higher dimension first intersect with a general
+multisection of the map from the common smooth alteration
+to a smooth alteration of the Stein space, as in the proof
+of Theorem~\ref{ch:index}. The projection formula again
+gives injectivity with rational coefficients,
+and equality of Albanese maps descends through surjections.
+This gives the same index argument as in Theorem~\ref{ch:index}.
+For the fixed field condition one must test containment of
+the actual subfields. Taking their perfect closures could
+change which morphisms exist on the prescribed source.
+\end{proof}
+
+\section{The least degree of a graph congruence on a curve}\label{ch:fdegree}
+\roadmap{How many sheets and how much inseparability does a
+congruence modulo $p^a$ require?}
+{A graph on a product of curves is a divisor. Its line bundle
+turns divisibility into the lifting of an Abel map through
+multiplication. First take the connected kernel of this
+isogeny into account, then count its \'etale sheets. The
+growth of the inseparable degree measures a Newton slope.}
+
+Let $C$ be a smooth projective curve of genus $g\ge1$, with a
+point $o$, Abel map $i:C\to J$ and Jacobian $J$. Write
+$m=p^a u$ with $p\nmid u$. Let $f$ be the $p$-rank of $J$,
+so $|J[p](k)|=p^f$. Define
+\[
+   G_a=J[p^a]^0,\qquad
+   h_a=\min\{r\ge0:F^r_{G_a/k}=0\},\qquad h_0=0 .
+\]
+Here $F^r$ means the iterated relative Frobenius, with target
+the $p^r$-twist. The zero in the definition is the zero
+homomorphism of group schemes. Looking only at the points
+of $G_a$ would give no information.
+
+\begin{theorem}[Exact degree on a curve]\label{ch:mindeg}
+The least degree of a map $\nu:D\to C$ from a smooth connected
+projective curve, dominant and satisfying
+\[
+       [\Gamma_\nu]-[D\times\{o\}]
+                            \in m\,\operatorname{Pic}(D\times C),
+\]
+is
+\[
+                       u^{2g}p^{a f+h_a}.
+\]
+In fact every such map factors through a fixed smooth curve
+over $C$ with separable degree $u^{2g}p^{a f}$ and inseparable
+degree $p^{h_a}$. The curve is the normalization of the
+reduction of the inverse image of $i(C)$ under $[m]$ on $J$.
+If $p\mid m$, no separable map suffices.
+\end{theorem}
+
+\begin{proof}
+Restrict a dividing line bundle to $\{z\}\times C$ as $z$
+varies in $D$. It gives a map $b:D\to J$ with
+$[m] b=i\nu$. Conversely this lifting condition supplies the
+dividing bundle after normalization along $D\times\{o\}$ by
+the universal property of the Poincar\'e bundle. The residual
+bundle from $D$ has degree $\deg\nu$ and is divisible by $m$
+if and only if $m\mid\deg\nu$, since $\operatorname{Pic}^0(D)$
+is divisible on $k$-points. These arguments apply to any
+smooth parameter variety in the direction from the graph
+to the lift.
+
+Factor $[m]$ as
+\[
+        J\xrightarrow{\,v\,}J'=J/J[m]_{\rm red}
+                 \xrightarrow{\,w\,}J .
+\]
+The first isogeny is \'etale of degree $u^{2g}p^{af}$, and
+the second has connected kernel isomorphic to $G_a$. This is
+the connected--\'etale decomposition over a perfect field.
+We use the elementary theory of isogenies and quotients of
+abelian varieties \cite{cor:av,gen:milnejac}.
+
+Pull $w$ back along $i$ and normalize the reduction. The result
+is a purely inseparable cover of $C$. Indeed $w$ is a finite
+universal homeomorphism, so its base change has irreducible
+reduction and purely inseparable extension at the generic
+point. Normalization leaves this function field unchanged.
+Thus the resulting curve is an inverse twist
+$C^{(-r)}\to C$ with the $r$th relative Frobenius by
+\cite{ch:curvefrob}. The exponent $r$ is the least one for
+which $iF^r$ lifts through $w$. Indeed any lifting map
+dominant over $C$ factors through this normalized reduction
+when its source is normal.
+
+By the universal property of the Jacobian the lift exists
+precisely when the homomorphism
+$F^r:J^{(-r)}\to J$ lifts through $w$. The base point lifts
+to zero because $w$ is radicial. A lift $b_r$ must satisfy
+\[
+                     b_r w^{(-r)}=F^r:J'^{(-r)}\to J'.
+\]
+This follows by composing with $w$ and using that two
+homomorphisms from an abelian variety differing by a map to a
+finite group scheme agree. Conversely $F^r$ on $J'^{(-r)}$
+factors through $w^{(-r)}$ precisely when it kills its
+kernel. The resulting factor lifts $F^r$ on $J^{(-r)}$
+by surjectivity of $w^{(-r)}$. This proves $r=h_a$.
+
+The homomorphism $b_r:J^{(-r)}\to J'$ is a radicial isogeny,
+since its composite with $w$ is one. The pullback of $v$ to
+$C^{(-r)}$ by $b_r i^{(-r)}$ is connected. Otherwise the
+monodromy lies in a proper subgroup of the \'etale kernel.
+The curve would then lift to a nontrivial intermediate
+\'etale isogeny onto $J'$. Translating the lift to send the
+base point to zero and using the Jacobian would factor
+$b_r$ through that isogeny, impossible by its separable
+degree one. This connected \'etale cover of $C^{(-r)}$ is the
+normalization claimed in the theorem. Indeed \'etale base
+change preserves normality and gives the normalization over
+the generic point. The resulting map has the stated two degrees.
+
+Finally $h_a\ge a$. If $F^r$ kills $G_a$, so does $[p^r]$
+by Verschiebung, whereas $[p^{a-1}]$ maps $G_a$ onto
+$J[p]^0\ne0$ for $a\ge1$. Thus the constructed degree is
+divisible by $m$, as required for the residual bundle.
+\end{proof}
+
+\begin{corollary}[Products]\label{ch:proddeg}
+Put $X=C_1\times\cdots\times C_l\times\mathbb P^s$, with
+$C_i$ smooth connected projective curves of positive genus.
+Write $d_i(m)$ for the number in Theorem~\ref{ch:mindeg}
+for $C_i$. Among alterations $\pi:T\to X$ with smooth
+projective source for which the graph is congruent to a
+constant graph modulo $m$, the least degree is
+\[
+                       m^s\prod_{i=1}^l d_i(m).
+\]
+It divides every such degree and is attained by a finite map.
+\end{corollary}
+\begin{proof}
+Postcompose with each curve projection. By the line bundle
+argument the projected morphism lifts to the preimage of the
+Abel curve under $[m]$. Normality of $T$ gives a lift to its
+normalized reduction $D_i$. Thus $\pi$ factors through a map
+$b:T\to D_1\times\cdots\times D_l\times\mathbb P^s$.
+If $H$ is the hyperplane class on the last factor, the graph
+congruence gives $b^*H\in m\,\mathrm{CH}^1(T)$. Intersect
+$(b^*H)^s$ with the pullback of a point on $\prod_i D_i$.
+The degree is $\deg b$ by the projection formula and is
+divisible by $m^s$. This proves the lower bound with
+divisibility.
+
+For equality take the product of the maps of
+Theorem~\ref{ch:mindeg} and the coordinatewise $m$th power
+map on $\mathbb P^s$. For the last map the formula
+$\sum_{j=0}^s m^j H_1^j H_2^{s-j}$ for the graph follows by
+pulling back the diagonal. Taking exterior products now gives
+the congruence.
+\end{proof}
+
+\section{Frobenius heights and Newton slopes}\label{ch:heights}
+\roadmap{How does the smallest possible inseparable degree
+change as the modulus goes from $p$ to higher powers of $p$?}
+{On a Dieudonn\'e module the logarithm of this degree is the
+first time that a Frobenius iterate enters a specified
+sublattice. Reduction modulo $p$ gives the first term of the
+sequence. The rational module gives its rate of growth. A
+finite calculation with Witt coordinates controls the error.}
+
+Continue with $C,J,g,f,h_a$ of Section~\ref{ch:fdegree}.
+We use contravariant Dieudonn\'e theory over $k$. Let
+$W=W(k)$ be the Witt ring, $\sigma$ its Frobenius and
+$M$ the free $W$-module of the connected part of
+$J[p^\infty]$. Thus $M$ has rank $2g-f$ and a
+$\sigma$-linear operator $F$. With this convention the
+multiplicative group has slope one and the \'etale part
+has slope zero. The anti-equivalence for finite group
+schemes identifies the operator on $M/p^aM$ with relative
+Frobenius, with the scalar twist understood
+\cite{ch:dieudonne,ch:pries}. In particular
+\begin{equation}\label{ch:height}
+                h_a=\min\{r:F^r M\subset p^a M\}.
+\end{equation}
+
+\begin{proposition}\label{ch:first}
+Let $\nu$ be the nilpotency index of absolute Frobenius on
+the nilpotent summand of $H^1(C,\mathcal O_C)$, with $\nu=0$
+for the zero space. Then
+\[
+ h_1=1+\nu,\qquad h_{a+b}\le h_a+h_b,\qquad
+ \left\lceil\frac{a(2g-f)}{g}\right\rceil
+                  \le h_a\le a(1+\nu)\le a(g-f+1).
+\]
+For an ordinary curve $h_a=a$. For a supersingular elliptic
+curve $h_a=2a$.
+\end{proposition}
+\begin{proof}
+Oda's description of the module of $J[p]$ identifies it
+with $H^1_{\rm dR}(C/k)$, with kernel of $F$ equal to
+$H^0(C,\Omega^1_C)$ and quotient by this kernel equal to
+$H^1(C,\mathcal O_C)$ with its Frobenius
+\cite[Section~4]{ch:pries}. For a semilinear endomorphism
+over a perfect field the eventual image and eventual kernel
+are complementary. The bijective summand has dimension $f$
+and the nilpotent summand is $M/pM$. On the latter, passing
+to the quotient by the kernel shortens the longest nonzero
+chain by one. Since $g\ge1$, this gives $1+\nu$ before
+passing to the quotient. The nilpotent summand of the
+quotient has dimension $g-f$.
+
+Composing two inclusions in \eqref{ch:height} proves
+subadditivity. For the lower bound compare the orders
+$p^{a(2g-f)}$ of $G_a$ and $p^{rg}$ of $\ker F^r_{J/k}$ when
+the former lies in the latter. The two special cases follow
+by equality of the bounds.
+\end{proof}
+
+For example, at modulus $p$ an ordinary curve of genus two
+and a supersingular curve of genus two with $\nu=2$ both
+have least degree $p^3$. In the first case the separable part
+has degree $p^2$ and in the second it has degree one. Keeping
+the two degrees separate prevents the first term from hiding
+this difference.
+
+\begin{lemma}\label{ch:fieldtest}
+Fix finitely many $c_i,u_i\in k$. For all sufficiently large
+$r$ the truth of
+\[
+                            \sum_i c_i u_i^{p^r}=0
+\]
+depends only on $r$ modulo a fixed positive integer.
+\end{lemma}
+\begin{proof}
+Let $K$ be the field generated by the entries over
+$\mathbb F_p$. Its field of constants $E$ is finite and
+$\bigcap_{r\ge0}K^{p^r}=E$. Indeed on a normal projective
+model a nonzero function in this intersection has every
+divisorial order divisible by every $p^r$. It is therefore a
+global unit. The converse follows from perfection of $E$.
+
+Choose an $E$-basis $b_j$ of the span of the $c_i$. These
+elements are independent over $K^{p^r}$ for all large $r$.
+Their ranks over these decreasing fields stabilize. A subset
+giving a basis at stabilization stays independent and hence
+is still a basis at every later step. Uniqueness puts every
+coordinate of the remaining elements in the intersection of
+the fields, so the subset was the whole basis.
+
+Write $c_i=\sum_j e_{ji}b_j$. For large $r$ the test is now
+equivalent to $\sum_i\sigma^{-r}(e_{ji})u_i=0$ for every $j$.
+The action of Frobenius on $E$ has finite order.
+\end{proof}
+
+\begin{theorem}[The degree sequence]\label{ch:period}
+Let $\lambda$ be the smallest positive Newton slope of $J$.
+There is a positive integer $P$ with $P\lambda$ integral
+such that
+\[
+            h_{a+P\lambda}=h_a+P\qquad(a\gg0).
+\]
+In particular $h_a-a/\lambda$ is eventually periodic. The
+least degrees for $m=p^a$ are eventually multiplied by
+$p^{fP\lambda+P}$ whenever the exponent increases by
+$P\lambda$. No hypothesis of descent to a finite field is
+needed.
+\end{theorem}
+\begin{proof}
+Let $v(r)$ be the largest integer $b$ with
+$F^rM\subset p^bM$. It is nondecreasing and $h_a$ is the
+first $r$ with $v(r)\ge a$. Work first in $M[1/p]$. By
+Dieudonn\'e--Manin \cite{ch:isocrystals} there is a basis in
+which each simple block of slope $\lambda_i=c_i/d_i$ has
+$F^{d_i}=p^{c_i}\sigma^{d_i}$ in coordinates. Take $L$ a
+common multiple of the $d_i$. For $r=nL+j$, $0\le j<L$, the
+matrix of $F^r$ on an integral basis, acting on the
+$\sigma^r$-twist of the coordinate column, is
+\[
+       U^{-1}\operatorname{diag}_i
+         (p^{nL\lambda_i} A_{i,j})\,\sigma^{r}(U).
+\]
+Here $U$ changes coordinates to the block basis and $A_{i,j}$
+is the fixed matrix of $F^j$ on the block. The minimum entry
+valuation is $v(r)$. Multiplication by $U$ or $U^{-1}$ or
+any of their twists decreases this minimum by at most a
+constant. Applying the same comparison in reverse shows
+that $v(r)-nL\lambda$ is bounded on both sides.
+
+Divide the displayed matrix by $p^{nL\lambda}$. Clear fixed
+denominators in its three factors by powers of $p$, keeping
+track of the total shift of valuation. Since the shifted
+minimum is bounded above, it can be read off modulo a fixed
+$p^N$. For large $n$ the blocks with larger slope vanish
+in this truncation. The only remaining dependence on $r$ is
+the twist $\sigma^r$ on the last factor. Each of the first
+$N$ Witt coordinates of each entry is a polynomial in a
+finite list of fixed coordinates and the $p^r$th powers of
+another fixed list. This follows from the Witt addition and
+multiplication polynomials and the coordinatewise action of
+Frobenius over $k$. Expanding monomials expresses each
+vanishing test in the form of Lemma~\ref{ch:fieldtest}.
+
+Taking a common period divisible by $L$ now gives
+$v(r+P)=v(r)+P\lambda$ for all large $r$. Apply this equality
+at $r=h_a$ and at $r=h_a-1$. The inequalities defining the
+first crossing give the assertion, including when $v$ has a
+plateau.
+\end{proof}
+
+The proof applies to the connected part of any
+$p$-divisible group with nonzero connected part over an
+algebraically closed field. The passage from its heights
+to degrees of maps is the geometric content of
+Theorem~\ref{ch:mindeg}.
+
+\subsection{All elementary divisors of Frobenius}
+
+The first entry of the Smith normal form determines the height
+used in Theorem~\ref{ch:period}. Exterior powers recover the other
+entries. At a break of the Newton polygon the error in the
+corresponding partial sum becomes constant and measures whether
+the slope decomposition splits the lattice.
+
+\begin{corollary}\label{ch:exterior}
+Let $(D,F)$ be an isocrystal of rank $t$ over an algebraically
+closed field of characteristic $p$, and let $M\subset D$ be a
+$W(k)$-lattice. List the Newton slopes with multiplicity as
+$\lambda_1\le\cdots\le\lambda_t$. For $r\ge0$ let
+$e_1(r)\le\cdots\le e_t(r)$ be the elementary divisor exponents of
+$F^rM$ relative to $M$, allowing negative exponents. There is a
+common positive integer $P$ such that
+\[
+            e_i(r+P)=e_i(r)+P\lambda_i
+                 \qquad(1\le i\le t,\ r\gg0).
+\]
+If $\lambda_j<\lambda_{j+1}$, write $D=D_-\oplus D_+$ for the
+decomposition at this break, with $\dim D_-=j$, and let
+$\pi_-:D\to D_-$ be the projection. Then for all large $r$,
+\[
+ \sum_{i=1}^j e_i(r)
+    =r\sum_{i=1}^j\lambda_i
+     -\operatorname{length}_{W(k)}
+          \bigl(\pi_-M/(M\cap D_-)\bigr).
+\]
+In particular this partial sum eventually equals its Newton value
+exactly when $M=(M\cap D_-)\oplus(M\cap D_+)$.
+\end{corollary}
+
+\begin{proof}
+Put $M_j=\bigwedge^j M$ and let $v_j(r)$ be the largest integer
+$b$ such that $F^r M_j\subset p^bM_j$, using the induced Frobenius.
+Taking exterior powers of a Smith basis gives
+$v_j(r)=\sum_{i\le j} e_i(r)$. The least slope on $\bigwedge^j D$
+is $\mu_j=\sum_{i\le j}\lambda_i$. Indeed, after a common iterate
+in the block basis of Theorem~\ref{ch:period}, the powers of $p$
+on a wedge of basis vectors multiply. The matrix argument there,
+up to the first-crossing step, applies with this least slope. It
+only uses nonnegativity of the differences between slopes and the
+least slope, so it also works with zero or negative slopes.
+Thus $v_j(r+P)=v_j(r)+P\mu_j$ for all large $r$, on taking a common
+multiple of the finitely many periods. Subtract consecutive partial
+sums, with $v_0=0$.
+
+At a break the least slope occurs on the single line
+$U=\bigwedge^j D_-$. The projection of $M_j$ to $U$ is
+$\bigwedge^j(\pi_-M)$, and
+$M_j\cap U=\bigwedge^j(M\cap D_-)$ since $M\cap D_-$ is saturated
+in $M$. The first lattice on the line is $p^{-b}$ times the
+second, where $b$ is the length in the statement. On this line
+$F^r$ takes every lattice to $p^{r\mu_j}$ times itself.
+All other summands have strictly larger slopes. By the same
+block estimate, for large $r$ the image under $F^r$ of the
+projection of $M_j$ to their sum lies in $p^{r\mu_j+1}M_j$.
+It follows that $v_j(r)=r\mu_j-b$. Indeed some element of $M_j$
+projects to a generator of the projected lattice on $U$, and the
+other summands cannot cancel its leading term. Finally $b=0$
+means that $\pi_-M\subset M$, precisely the asserted splitting.
+\end{proof}
+
+\section{Unbounded periods in genus two}\label{ch:moret}
+\roadmap{Does a bound on the genus control the period of the
+error in Theorem~\ref{ch:period}?}
+{For a supersingular surface quotient of a square of elliptic
+curves, every two steps of Frobenius multiply by $-p$ on
+the covering square. We check exactly when this identity
+descends. It is a test on one line in a two-dimensional
+space.}
+
+Write $\alpha_p=\ker(F:\mathbb G_a\to\mathbb G_a)$. We
+recall the part of the Moret--Bailly construction that we
+need \cite[Sections~3.2 and 4.4.2]{ch:karemaker}. Choose a
+supersingular elliptic curve $E$ over $\mathbb F_{p^2}$ on
+which the $p^2$-power Frobenius is $[-p]$. Put $A=E^2$
+over $k$. Its Frobenius kernel is $\alpha_p^2$. Choose the
+identification over $\mathbb F_{p^2}$. The copies of
+$\alpha_p$ in this kernel are the lines $H_t$, indexed by
+$t\in\mathbb P^1(k)$. Let
+\[
+                       q_t:A\to B_t=A/H_t.
+\]
+The coordinates on the parameter line matter. The indicated
+field of definition makes conjugation of subgroups agree
+with the usual $p^2$-power map on coordinates.
+
+\begin{theorem}\label{ch:genusperiod}
+In every characteristic $p>0$, for each integer $d\ge2$
+there exists a smooth projective curve of genus two with
+supersingular Jacobian for which the least degree in
+Theorem~\ref{ch:mindeg} at modulus $p^a$ is
+\[
+             \begin{cases}
+                p^{2a} & d\mid a,\\
+                p^{2a+1} & d\nmid a .
+             \end{cases}
+\]
+The error $h_a-2a$ has least eventual period $d$. These
+curves have the same Newton polygon, $p$-rank zero and
+$\nu=2$. No initial segment of length bounded solely in
+terms of $g,p$ determines the full sequence.
+\end{theorem}
+
+\begin{proof}
+We first compute the heights on the abelian surface, without
+choosing a polarization. Its $p$-primary torsion is connected
+since $B_t$ is isogenous to $A$. The order bound gives
+$h_a\ge 2a$. Write $q=q_t$ and denote the $p^r$-twist by
+a superscript $(p^r)$. Naturality gives
+\[
+          F^{2a}_{B_t/k}\,q=(-1)^a[p^a]q^{(p^{2a})},
+\]
+using the fixed model of $A$ to identify its even twists
+with $A$. Killing $B_t[p^a]$ is equivalent to factoring
+through $[p^a]$ on $B_t$. The displayed identity shows that
+this is equivalent to $q^{(p^{2a})}$ factoring through $q$.
+Indeed one may cancel $[p^a]$ between homomorphisms of
+abelian varieties, and conversely one can cancel the
+surjection $q$ on the right. The condition is precisely
+\[
+         H_t=H_t^{(p^{2a})}
+        \quad\Longleftrightarrow\quad
+         t\in\mathbb P^1(\mathbb F_{p^{2a}}).
+\]
+One additional Frobenius always suffices. Its composite with
+$q^{(p^{2a})}$ kills $H_t$ by naturality, since $H_t$ is
+killed by relative Frobenius. This proves the formula for
+the height if $t$ has degree $d$ over $\mathbb F_{p^2}$.
+
+We next produce a principal polarization. For odd $p$ use
+the Moret--Bailly family as in
+\cite[Example~3.3 and the construction following it]{ch:karemaker}.
+A superspecial abelian surface admits a polarization with
+kernel $\alpha_p^2$, and the polarization descends to a
+principal one on each quotient by a line. The underlying
+superspecial surface is isomorphic over $k$ to $A$, and its
+displayed kernel must be the full Frobenius kernel by order.
+Thus all the lines above occur.
+
+Here is a separate verification for $p=2$. Use the curve
+$y^2+y=x^3$ over $\mathbb F_2$. It has three rational
+points, so its Frobenius $\pi$ satisfies $\pi^2=[-2]$ and
+its dual is $-\pi$. Pull back the product principal
+polarization by $(x,y)\mapsto(x,x+\pi y)$ on $A$. Under the
+product identification with the dual the resulting matrix
+is
+\[
+                       \begin{pmatrix}
+                        2&\pi\\-\pi&2
+                       \end{pmatrix}.
+\]
+It kills $A[F]$ and has degree four, so its kernel is
+$A[F]$. Each line $H_t$ is isotropic for its commutator
+pairing. To see this, restrict the theta group to
+$H_t\simeq\alpha_2$. The underlying $\mathbb G_m$-torsor
+over this local scheme is trivial. Choose a section sending
+zero to the identity. Its multiplication cocycle is a unit
+in $k[u,v]/(u^2,v^2)$ restricting to one on both axes, hence
+of the form $1+cuv$. It is symmetric, so the commutator is
+trivial. The isogeny criterion for descent of a polarization
+\cite[Proposition~11.25]{ch:pol} gives a polarization on
+$B_t$, necessarily principal by the degree formula.
+
+Finally $d\ge2$ gives $h_1=3$, so $B_t$ cannot be a product
+of elliptic curves. Both factors of such a product would be
+supersingular and would have $h_1=2$. We recall why the
+principally polarized surface is then a Jacobian. An
+effective theta divisor $\Theta$ has square two and
+arithmetic genus two. Every component has nonnegative even
+self-intersection by adjunction and absence of rational
+curves. Since $\Theta$ is ample, if it is reducible the
+only possibility is two smooth elliptic curves meeting in
+one point. Translating that point to zero, their addition
+would give a product decomposition. A multiple component
+alone is ruled out by the square. If the integral divisor
+were singular, its normalization would be elliptic and its
+image would be a translate of an elliptic subvariety.
+Thus $\Theta$ is smooth of genus two. Its inclusion up to
+translation induces an isogeny $b:J(\Theta)\to B_t$, since
+the divisor generates the surface. The Abel curve in
+$J(\Theta)$ is a theta divisor $\Theta'$ \cite{gen:milnejac}.
+By the Hodge index theorem,
+\[
+   4=(b^*\Theta\cdot\Theta')^2
+           \ge (b^*\Theta)^2(\Theta')^2=4\deg b.
+\]
+So the Jacobian is isomorphic to $B_t$. Now apply
+Theorem~\ref{ch:mindeg}. The vanishing indices of the error
+are exactly the multiples of $d$, proving the period assertion.
+Any two distinct $d$ larger than a prescribed cutoff give
+agreement up to that cutoff and disagreement later.
+\end{proof}
+
+\begin{remark}\label{ch:trans}
+If $k$ contains an element transcendental over $\mathbb F_p$,
+take such a parameter $t$. The same proof gives $h_a=2a+1$
+for every $a\ge1$. Over $\overline{\mathbb F}_p$ this pattern
+is impossible for a supersingular genus two Jacobian. A
+superspecial one has $h_a=2a$ at every level. Every other
+supersingular abelian surface has the unpolarized quotient
+description above \cite[Equation~(9)]{ch:karemaker}, and
+every parameter then belongs to a finite extension.
+\end{remark}
+
+There is a moduli consequence even before taking the
+quotient by isomorphisms. On the parameter line with its
+$\mathbb F_{p^2}$-points removed, at the fixed level $a$ the
+drop to $2a$ occurs on a finite closed subset. Yet there is
+no finite stratification on which \emph{all} the heights
+are constant. Each of the infinitely many exact degrees
+$d\ge2$ gives a different sequence.

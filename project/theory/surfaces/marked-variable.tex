@@ -1,0 +1,261 @@
+\section{Recovering the exponent from the abstract curve}
+\label{st:variable-marking}
+\roadmap{Can the marking exponent itself be recovered when it has
+not been specified?}
+{Adjunction bounds the error made by comparing the degrees of
+two low pluricanonical systems on different surfaces. For a
+birational system we control this error by the two genus bounds.
+For a double cover we first eliminate the base points and then
+lift the anti-invariant square root.}
+
+\begin{theorem}\label{st:unknown-exponent}
+In Theorem~\ref{st:optglobal} it suffices to know that both
+exponents are at least eleven. More precisely, suppose
+$C\in|rK_S|$ and $C'\in|sK_{S'}|$ are smooth connected curves
+on smooth minimal complex projective surfaces of general type,
+with $r,s\ge11$. If $C\simeq C'$, then $r=s$, and the
+isomorphism extends uniquely. Thus the polarized Jacobian alone
+determines the exponent and the marked surface in this range.
+\end{theorem}
+
+\begin{proof}
+Suppose $11\le r<s$ and identify the curves. Write
+$K=K_S$, $K'=K_{S'}$, $k=K^2$ and $k'=(K')^2$. Then
+\[
+ r(r+1)k=s(s+1)k',\qquad
+ \gamma=\frac{r+1}{s+1},\qquad
+ \beta=\frac{s\gamma}{r}=1+\frac{1-\gamma}{r}.
+\]
+In particular $k>k'$, $sk'=r\gamma k$ and
+$\gamma^2 k=\beta k'$, with $1<\beta<12/11$.
+If $k'=1$ then $k\ge2$, $\gamma<3/4$ and $s\ge16$.
+It will suffice to produce a birational map, contradicting
+the inequality of canonical squares.
+
+\smallskip\noindent
+\emph{Birational systems on the target.}
+Use $H=aK'$ with $a=3$ except when $(k',p_g(S'))$ is
+$(1,0),(1,2)$ or $(2,3)$. In case $(1,0)$ take $a=4$.
+Leave the two double covers for the end of the proof.
+By the preceding arguments $|H|$ is free, gives a birational
+map to $W'$, and is an isomorphism on the canonical model
+at the generic point of the image of $C'$. Its image has
+degree $d=a^2 k'$. Write $R+2$ for the projective dimension.
+All hypotheses of Lemma~\ref{st:threerelations} hold.
+
+Use the dual evaluation bundle $E$ of a generating pencil
+in $H|_{C'}$. It has determinant $rK$ and
+$c_2=as k'=ar\gamma k$. This time
+\[
+ \chi(E(-3K))=2\chi(\mathcal O_S)+
+       \left(\binom r2-3r+12-ar\gamma\right)k>0
+\]
+since $a\gamma<3$ in both cases. The same section and lifting
+argument as in the tricanonical case gives a system on $S$
+of moving class $L$, with the specified ratios on $C$ and
+\[
+        a\gamma k\le l=KL\le(r-3)k.
+\]
+Its image $W$ is a surface. A curve image would have to be
+the image of $C'$, and a general hyperplane on it would
+give $as k'$ fibres of positive canonical degree. In case
+$as k'\le(r-3)k$ this alone does not exclude the curve.
+Instead the restriction to $C$ would have degree one onto
+the normalization of this curve, of genus $g(C)$. Thus on
+a resolution of the linear system $C$ would be a section
+of a fibration over a curve of genus $g(C)$. This would give
+$q(S)\ge g(C)$ by pullback of one-forms, impossible since
+$q(S)\le p_g(S)\le(k+4)/2$ and $g(C)=1+r(r+1)k/2$.
+
+Put $u=l-a\gamma k$, a nonnegative rational number.
+Write $e$ for the generic degree, $D=\deg W$ and $h=d-D$.
+The base multiplicity loss is at least $ru$. Therefore
+\[
+       eD\le L^2-ru\le l^2/k-ru\le a^2\gamma^2 k=d\beta .
+\]
+The last inequality follows by convexity in $l$, since the
+right endpoint $(r-3)k$ is at most $(r-a\gamma)k$ and the
+quadratic has the same value at $a\gamma k,(r-a\gamma)k$.
+If $W=W'$ this already gives degree one, as $\beta<2$.
+
+Suppose $W\ne W'$. Write $p$ for the arithmetic genus of
+a general section of $W$. Lemma~\ref{st:commoncurve}
+and adjunction give
+\[
+    p\le\delta_R(D),\qquad
+    as k'+p+(d+ak')/2\le\delta_R(D+d).
+\]
+If $e=1$ we also have
+\[
+                    2p\ge2+D+as k'/r+(r+1)u .
+\]
+In each case we will check $2l<rk$ and
+\begin{equation}\label{st:unequal-bound}
+   4h+2a\gamma u+u^2/k<
+   \left(\frac{rs(s+1)}{r+1}-4as+4a^2-a^2\beta\right)k'.
+\end{equation}
+Indeed $L^2\ge D+ru$ gives
+$(C-2L)^2\ge r^2k-4as k'+4D$, so the displayed inequality
+gives $k(C-2L)^2>l^2$. Lemma~\ref{st:twolifts} applies
+without a common exponent, since its proof involves only
+$C=rK$, the ratios and the multiplication on the target.
+This gives $W=W'$ as required.
+
+For $a=3$ the parenthesis on the right of
+\eqref{st:unequal-bound} exceeds $25$, using $r\ge11$,
+$s\ge12$ and $\beta<12/11$. For fixed $r$ the lower estimate
+with $\beta$ replaced by $12/11$ increases with $s$.
+If $k'=1$ we have $D\le9$, $R\ge2$. The case $e\ge2$ gives
+$3s+6\le\delta_2(13)=30$, impossible.
+For $e=1$ the first genus bound excludes $D\le6$ as before.
+Since $\delta_2(9)=12$, we get $u\le1$ and $h\le2$.
+These bounds give $2l<rk$ and the left side of
+\eqref{st:unequal-bound} is at most $8+6+1/2<25$.
+
+For $a=3,k'=2$ we have $D\le19$ and $R\ge4$. If $e\ge2$
+then $D\le9$ and $6s+12\le\delta_4(27)=72$, impossible.
+For $e=1$ the genus lower bound excludes $D\le11$.
+Since $\delta_4(19)=32$, we get $u\le11/3$ and $h\le6$.
+In particular $l/k\le 3+11/9<11/2$. The left side of
+\eqref{st:unequal-bound} is at most
+$24+22+121/27<51$. Here $k\ge3$ and the genus equality
+forces $s\ge14$. Substituting $r=11,s=14,\beta=12/11$
+for a lower bound gives a parenthesis exceeding $50$, as
+needed.
+
+For $a=3,k'\ge3$ take $R_0=3k'-2\le R$.
+If $e\ge2$, then $D+d<14k'$ and
+$R_0\ge7k'/3$. Thus
+\[
+       (3s+6)k'\le\delta_R(D+d)
+                 \le \sum_{j\ge1}\max(0,14-7j/3)k'=35k',
+\]
+a contradiction. We have $e=1$.
+For $h\ge0$ the first four summands as before give
+$\delta_{R_0}(D+d)\le\delta_{R_0}(2d)-4h$.
+For $h<0$ we have
+$\delta_{R_0}(D+d)\le\delta_{R_0}(2d)+8|h|$, since
+$D+d<19k'$ and $9R_0\ge21k'$.
+The genus comparisons and $\delta_{R_0}(2d)\le45k'+40$ give
+\[
+      6u+\tfrac72\max(h,0)\le
+            39-3(s-11)k'+\tfrac{15}2\max(-h,0)\le39 .
+\]
+For the last inequality use
+$\max(-h,0)\le9k'(\beta-1)=9k'(s-r)/(r(s+1))$.
+Hence $u\le13/2$, $l/k\le3+13/8<11/2$, and
+\[
+    4h+6\gamma u+u^2/k
+       \le \tfrac87\cdot39+\tfrac{169}{16}<75\le25k' .
+\]
+
+For $a=4,k'=1$ we have $s\ge16$, $R=4$, $D\le17$.
+If $e\ge2$, then $D\le8$ and
+$4s+10\le\delta_4(24)=55$, impossible. Thus $e=1$.
+The first genus bound excludes $D\le11$, and
+$\delta_4(17)=24$ gives $u\le5/2$.
+Hence $l/k\le 3+5/4<11/2$ and the left side of
+\eqref{st:unequal-bound} is at most $16+15+25/8<35$.
+The parenthesis on the right exceeds 39 by substituting
+$r=11,s=16,\beta=12/11$ in the same monotone lower bound.
+This finishes all cases with birational systems.
+
+\smallskip\noindent
+\emph{The two double covers.}
+For $(k',p_g(S'))=(1,2)$ put $a=2$ and $d=4$.
+For $(k',p_g(S'))=(2,3)$ put $a=1$ and $d=2$.
+The system $H=aK'$ is free and gives a degree-two map
+from the canonical model onto a normal rational surface $V$
+of degree $d/2$, a quadric cone or the plane.
+For clarity, in the first case the three products of the
+canonical pencil and one further section give an image in
+the quadric cone, necessarily the whole cone since $H^2>0$.
+In the second case we have the canonical double plane.
+Both descriptions use only the target calculations above.
+Here $ak'=2$ and $a\gamma<3/2$.
+
+Apply the instability argument of
+Lemma~\ref{st:smallpencil} to a free pencil in $H|_{C'}$.
+Indeed $r^2k>4ar\gamma k$. It gives a line bundle $N$ on
+$S$ and an inclusion $H|_{C'}\hookrightarrow N|_C$, with
+\[
+   a\gamma k\le l=KN<rk/2,\qquad
+          Q=rl-2s\le N^2\le l^2/k .
+\]
+Thus $(l/k)(1-l/(rk))\le a\gamma$. Monotonicity below
+$r/2$ and $(9/5)(1-9/55)>3/2$ give $l/k<9/5$. It follows
+that
+\[
+         0\le Q\le l^2/k\le d\beta(55/46)^2<\tfrac85 d.
+\]
+In particular $Q<r$. Lemma~\ref{st:boundedpoles} applied to
+$N$ gives $KZ=0$. In fact
+\[
+        k(C-N)^2=(rk-l)^2-k(l^2/k-N^2)>(rk-l-1)^2,
+\]
+since $l^2/k-N^2<32/5$ while $(rk-l)/k>9$.
+Lift the sections of $H$ as there and remove fixed divisors.
+The moving class $L$ still satisfies $KL=l$, since
+$2s/r\le KL\le l$ and $rl-2s<r$. The total base multiplicity
+loss is at least $Q$.
+
+The map has image in $V$, since a possible quadric equation
+vanishes on $C$ and $2l<rk$. The image cannot be a curve.
+The image of $C'$ has degree at least $s$ by finiteness of
+the double cover and normality at the generic point of the
+image curve on $V$. Indeed the finite torsion-free algebra
+over the discrete valuation ring there has rank two.
+A curve image would require $l\ge s$, whereas
+$l\le(55/46)\,2s/r<s$. Thus the image is $V$ and the degree
+is at least two as $S$ is of general type. This gives
+\[
+                d\le L^2-Q\le l^2/k-Q.
+\]
+Consequently $Q\le2$. If $Q=1$, then $2s\equiv-1\bmod r$
+whereas $r\mid 2s(s+1)$ by the genus equality, which is
+impossible. If $Q=2$, then
+\[
+             l^2/k=d\beta+4a\gamma/r+4/(r^2k)<d+2,
+\]
+also impossible. Thus $Q=0$. We obtain
+$L|_C=H|_{C'}$, $L^2=d$ since $d\beta<d+1$, and a free
+degree-two map from $S$ to $V$ since there is no remaining
+loss of self-intersection.
+
+Take $b=3$ on the quadric cone and $b=4$ on the plane.
+There is a nonzero anti-invariant section
+$w\in H^0(S',bH)$ for the double cover. Indeed the invariant
+part is $H^0(V,\mathcal O_V(b))$ since $V$ is normal,
+and the two dimensions are respectively $18>16$ on the
+cone and $16>15$ on the plane, by Riemann--Roch.
+In particular $w^2$ is the pullback of a section of
+$\mathcal O_V(2b)$.
+
+We show that $C-bL$ is nef and big. On $K^\perp$ put
+\[
+              \epsilon=-(L-a\gamma K)^2=d(\beta-1)<d/11 .
+\]
+For an integral curve $U$ with $KU=0$ one has $U^2=-2$,
+so $0\le LU\le\sqrt{2\epsilon}<1$ and $LU=0$. For
+$h=KU\ge1$, the index theorem and adjunction give
+\[
+       LU\le a\gamma h+\sqrt{\epsilon(h^2/k+h+2)}
+           \le \left(a\gamma+
+                    \sqrt{(d/11)(1/k+3)}\right)h.
+\]
+In both cases $b$ times the parenthesis is less than eleven.
+Moreover $(C-bL)^2=(r-ba\gamma)^2 k-b^2\epsilon>0$.
+Duality and vanishing now give $H^1(bL-C)=0$. Hence $w|_{C'}$
+lifts to a section of $bL$. Its square must equal the pullback
+of the same section of $\mathcal O_V(2b)$, since the difference
+vanishes on $C$ and $2ba\gamma<r$.
+
+Trivializing $\mathcal O_V(b)$ rationally, this section of
+$\mathcal O_V(2b)$ becomes a nonsquare in $\mathbb C(V)$.
+Otherwise its two square roots would lie in $\mathbb C(V)$,
+contrary to the nonzero anti-invariant root on the target.
+Both quadratic function fields are therefore obtained from
+$\mathbb C(V)$ by adjoining the same square root. This proves
+birationality, again a contradiction. Thus the exponents are
+equal, and Theorem~\ref{st:optglobal} completes the proof.
+\end{proof}

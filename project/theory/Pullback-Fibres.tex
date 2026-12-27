@@ -1,0 +1,423 @@
+% Independent research manuscript. Run Tectonic in this directory.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[paperwidth=176mm,paperheight=252mm,inner=21mm,outer=20mm,top=23mm,bottom=21mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{needspace}
+\definecolor{ink}{RGB}{20,48,74}
+\definecolor{accent}{RGB}{0,101,102}
+\definecolor{rulegrey}{RGB}{165,180,187}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent,pdftitle={Pullback Fibres of Morphisms of Varieties},pdfsubject={Cohomological reconstruction in characteristic zero and positive characteristic}]{hyperref}
+\ifdefined\mainonly
+\hypersetup{pdftitle={Pullback Fibres of Morphisms of Varieties. General Theory}}
+\else
+\hypersetup{pdftitle={Pullback Fibres of Morphisms of Varieties. General Theory and Surface Applications}}
+\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Keep the label, heading and link destination on the same page.
+\newcommand{\keeptheorem}[1]{\AddToHook{env/#1/before}{\Needspace{3.8\baselineskip}}}
+\keeptheorem{theorem}\keeptheorem{lemma}\keeptheorem{proposition}
+\keeptheorem{corollary}\keeptheorem{definition}\keeptheorem{remark}
+\keeptheorem{example}\keeptheorem{question}
+\newcommand{\roadmap}[2]{%
+  \par\nobreak\noindent{\color{accent}\bfseries Question.}\enspace
+  {\itshape #1}\par\nobreak\smallskip
+  \noindent{\color{accent}\bfseries Method.}\enspace #2\par\medskip
+  \ignorespaces}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=8000\widowpenalty=8000
+\let\cleardoublepage\clearpage
+\makeatletter
+% Reserve room for four-digit page numbers in each table of contents.
+\renewcommand{\@pnumwidth}{2.5em}
+\renewcommand{\@tocrmarg}{3.5em}
+\def\@makechapterhead#1{\vspace*{7mm}{\parindent\z@\raggedright\normalfont
+   \ifnum\c@secnumdepth>\m@ne\if@mainmatter
+   {\large\color{accent}\bfseries\thechapter\par}\vskip 4pt\fi\fi
+   {\huge\bfseries\color{ink}#1\par}\nobreak\vskip9pt
+   {\color{rulegrey}\hrule}\nobreak\vskip 17pt}}
+\def\@makeschapterhead#1{\vspace*{4mm}{\parindent\z@\raggedright\normalfont
+   {\huge\bfseries\color{ink}#1\par}\nobreak\vskip9pt
+   {\color{rulegrey}\hrule}\nobreak\vskip 16pt}}
+\renewcommand\section{\Needspace{9\baselineskip}\@startsection{section}{1}{\z@}{-3.2ex \@plus -1ex \@minus -.2ex}{1.6ex \@plus .2ex}{\normalfont\large\bfseries\raggedright\color{ink}}}
+\renewcommand\subsection{\Needspace{5\baselineskip}\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.9ex \@minus -.2ex}{.95ex \@plus .2ex}{\normalfont\normalsize\bfseries\raggedright\color{accent}}}
+\def\ps@research{%
+ \def\@oddfoot{}\def\@evenfoot{}%
+ \def\@evenhead{\normalfont\small\color{ink}\thepage\quad\color{rulegrey}\vrule height 7pt\quad\color{ink}Pullback Fibres of Morphisms of Varieties\hfil}%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\leftmark\quad\color{rulegrey}\vrule height 7pt\quad\color{ink}\thepage}%
+ \let\@mkboth\markboth
+ \def\chaptermark##1{\markboth{\if@mainmatter\thechapter\enspace\fi ##1}{}}%
+ \def\sectionmark##1{}}
+\makeatother
+\input{routes}
+\begin{document}
+\frontmatter\pagestyle{research}
+\begin{titlepage}
+\color{ink}
+\noindent{\large\scshape Morphisms of Varieties}\par
+\noindent{\color{accent}\rule{33mm}{1.1pt}}\par
+\vspace{26mm}
+\noindent{\fontsize{25}{31}\selectfont\bfseries Pullback Fibres of\\[4pt] Morphisms of Varieties\par}
+\vspace{7mm}
+\ifdefined\mainonly
+\noindent{\Large General theory\par}
+\else
+\noindent{\Large General theory and surface applications\par}
+\fi
+\vspace{3mm}
+\noindent{\large Characteristic zero and positive characteristic\par}
+\vspace{16mm}
+\noindent\begin{minipage}{.95\textwidth}
+{\large When two maps have the same action on cohomology,\\
+which geometric choices are still possible?}
+\end{minipage}
+\vfill
+\noindent{\color{rulegrey}\rule{\textwidth}{.65pt}}\par
+\noindent\textbf{Research manuscript}\hfill December 2026\par
+\smallskip
+\noindent Preliminary version for mathematical review
+\end{titlepage}
+\input{opening}
+\tableofcontents
+\mainmatter
+\part{Reconstruction}
+\chapter{Realization and descent}\label{chap:found}
+\input{general/foundations}
+\input{general/compactified}
+\input{general/graphs}
+\input{core/effectivity}
+\input{general/images}
+\chapter{Surjections and common quotients}\label{chap:fields}
+\input{core/stabilizers}
+\input{core/diagonal}
+\input{core/quotient}
+\input{core/coincidence}
+\input{general/negative-face}
+\input{core/permutation}
+\input{core/rigid-actions}
+\chapter{Weights and the choice of a model}\label{chap:weights}
+\input{core/weights}
+\input{surfaces/weights-infinite}
+\input{core/weight-degree}
+\input{surfaces/weight-estimates}
+\input{surfaces/rigid-model}
+\input{core/point-centre}
+\input{general/cyclic-blowups}
+\chapter{Realization after a finite cover}\label{chap:virtual}
+\input{core/virtual}
+\input{core/jets}
+\input{surfaces/radical}
+\input{surfaces/moving-effectivity}
+\input{core/monodromy}
+\input{core/compact-open}
+\input{core/ambient}
+\chapter{All nonconstant morphisms}\label{chap:all}
+\input{core/all-morphisms}
+\input{core/optimal}
+\input{surfaces/multisections}
+\input{core/nonproper}
+\input{core/rank}
+\input{core/sharp}
+\input{surfaces/relative-albanese}
+\input{surfaces/maximal-albanese}
+\input{core/all-quotients}
+\chapter{Open sources and rational maps}\label{chap:generic}
+\input{core/generic}
+\input{core/affine-cover}
+\input{core/open-affine}
+\input{core/markings}
+\input{general/etale-affine}
+\input{core/uniruled}
+\input{core/fixed}
+\input{core/elliptic-extension}
+\chapter{Connected components and translations}\label{chap:connected}
+\input{general/connected}
+\input{core/bounded-joints}
+\input{core/individual-quotients}
+\input{core/joint-centres}
+\input{core/component-tables}
+\input{core/first-jet-table}
+\chapter{Branch divisors and the growth of fibres}\label{chap:branchsets}
+\input{core/branch-tables}
+\input{surfaces/branch-entropy}
+\input{surfaces/branch-groups}
+\input{surfaces/groups-realization}
+\input{surfaces/branch-realization}
+\input{core/elliptic-joints}
+\chapter{Descent and moduli on nonnormal sources}\label{chap:conductor}
+\input{core/conductor-bounds}
+\input{core/pinched-symmetric}
+\chapter{The rational quotient and abelian covers}\label{chap:abqc}
+\input{general/mrc}
+\input{general/abelian-quotients}
+\input{general/abelian-growth}
+\part{Relative geometry}
+\chapter{Families, periods and moduli}\label{chap:families}
+\input{general/limits}
+\input{general/periods}
+\chapter{Recognizing a geometric kernel}\label{chap:category}
+\input{core/kernel-tests}
+\input{core/derived-graphs}
+\input{core/chow-graphs}
+\input{core/chow-change}
+\input{core/chow-surface-tests}
+\input{core/torsion-pullback}
+\chapter{Recovery over a base}\label{chap:fibre}
+\input{surfaces/transport}
+\input{core/complex-twists}
+\input{surfaces/relative-recovery}
+\input{surfaces/relative-effective}
+\input{surfaces/relative-variance}
+\chapter{From volume forms to finite covers}\label{chap:metric}
+\input{core/volume}
+\input{general/ramification}
+\input{general/quasi-volume}
+\input{general/abelian-uniform}
+\chapter{Rigidity of the diagonal}\label{chap:rigidity}
+\input{core/calibration}
+\input{general/connection}
+\part{Uniformity and dynamics}
+\chapter{Bounded models and derived deformations}\label{chap:bounds}
+\input{core/bounded-family}
+\input{core/scheme-bounds}
+\input{core/norm-power}
+\input{general/derived-bounds}
+\chapter[Bounds in arbitrary characteristic]{Quantitative bounds in arbitrary characteristic}\label{chap:allestimates}
+\input{core/curve-count}
+\input{general/trace-curve}
+\input{core/curve-betti}
+\input{core/norm-space}
+\input{core/jet-betti}
+\input{general/norm-jets}
+\input{general/point-values}
+\input{general/nef-coincidence}
+\chapter[Prescribing spaces of maps]{Prescribing spaces of maps to smooth complete intersections}\label{chap:prescribed}
+\input{general/prescribed-locus}
+\input{general/prescribed-maps}
+\input{general/prescribed-fibres}
+\input{general/prescribed-jets}
+\input{general/prescribed-lengths}
+\input{general/prescribed-marked}
+\chapter{Exponential bounds by descent}\label{chap:tracecovers}
+\input{general/trace-cover}
+\input{general/trace-bounded}
+\input{general/trace-projection}
+\input{general/trace-base}
+\chapter[Exponential bounds in characteristic zero]{Exponential bounds in characteristic zero}\label{chap:estimatezero}
+\input{core/exponential}
+\input{core/proper-betti}
+\input{core/ruled-exponential}
+\input{core/counting}
+\input{core/forms}
+\input{core/todd}
+\chapter{Relative curves and common quotients}\label{chap:relativecurve}
+\input{surfaces/degree-free}
+\input{surfaces/translation-rate}
+\chapter{Unramified maps and self-maps}\label{chap:etale}
+\input{core/etale}
+\input{core/periodic}
+\input{core/specialization}
+\input{general/mixed}
+\input{general/point-open}
+\chapter{Characters, towers and singularities}\label{chap:characters}
+\input{core/characters}
+\input{general/support}
+\chapter{Arithmetic growth of pullback fibres}\label{chap:arithmetic}
+\input{core/trees}
+\input{core/triangle}
+\input{surfaces/refinement}
+\input{core/etale-envelope}
+\input{core/etale-integral}
+\chapter{Recovery by marked divisors in characteristic zero}\label{chap:single}
+\input{core/one-mark}
+\input{surfaces/flag-recovery}
+\chapter{Values and jets of surjective morphisms}\label{chap:points}
+\input{core/point-tests}
+\input{surfaces/point-bound}
+\chapter{Distinguishing dominant rational maps}\label{chap:rational}
+\input{core/rational-points}
+\input{core/rational-sharp}
+\input{core/rational-dimension}
+\input{core/rational-arbitrary}
+\chapter{Jets and the scheme of morphisms}\label{chap:jetrecovery}
+\input{core/semiabelian-jets}
+\input{core/jet-thresholds}
+\input{general/prescribed-thresholds}
+\input{general/normal-values}
+\input{general/smooth-values}
+\input{general/surface-jets}
+\input{general/symmetric-jets}
+\input{core/jet-schemes}
+\input{core/jet-length}
+\chapter{Marked points over countable fields}\label{chap:arithmeticmarks}
+\input{general/hilbert-points}
+\input{general/relative-mild}
+\input{general/varying-jets}
+\input{general/analytic-points}
+\input{closing}
+\part{Positive characteristic and cohomological tests}
+\chapter[Surjections and \'etale pullback]{Surjections, Frobenius and \'etale pullback}\label{chap:other}
+\input{core/fields}
+\input{core/positive-chow}
+\input{surfaces/abelian-positive}
+\chapter[Logarithmic forms and flat cohomology]{Logarithmic forms, flat cohomology and inseparability}\label{chap:witt}
+\input{core/witt-symbols}
+\input{core/flat-tests}
+\input{core/mark-positive}
+\chapter[Frobenius and spaces of maps]{Frobenius and the stratification of spaces of maps}\label{chap:pstrata}
+\input{core/frobenius-families}
+\input{core/frobenius-orbits}
+\chapter[Composition and intermediate models]{Composition and finite intermediate models}\label{chap:lrfields}
+\input{core/composition}
+\input{core/composition-flags}
+\input{core/composition-interval}
+\input{core/composition-sharpness}
+\chapter[Spaces of factorizations]{Spaces of factorizations of projective maps}\label{chap:lrfactors}
+\input{core/composition-geometry}
+\input{core/composition-scheme}
+\input{surfaces/factor-monodromy}
+\chapter[Comparison of realizations]{Comparison of cohomological realizations}\label{chap:realizations}
+\input{general/realizations-positive}
+\chapter[Counting with arbitrary images]{Counting maps with arbitrary images in positive characteristic}\label{chap:pall}
+\input{core/positive-albanese}
+\input{core/positive-counts}
+\input{core/positive-twists}
+\input{core/companion-twists}
+\input{core/positive-curve-lifts}
+\input{core/positive-jet-failures}
+\part{Positive characteristic and the geometry of maps}
+\chapter{Joint degrees and families of fibre schemes}\label{chap:posjoint}
+\input{core/positive-joints}
+\input{core/joint-rank}
+\input{general/joint-submodular}
+\input{core/positive-pair-quotients}
+\input{core/positive-branches}
+\input{surfaces/branch-positive}
+\input{general/wild-affine}
+\input{core/positive-family-table}
+\input{core/positive-formal-table}
+\chapter{Wild covers and point blowups}\label{chap:positivewild}
+\input{core/wild-joints}
+\input{surfaces/smooth-wild}
+\input{core/positive-centres}
+\chapter[Open sources in positive characteristic]{Generic pullback and open sources in positive characteristic}\label{chap:popen}
+\input{general/generic-positive}
+\chapter[Radicial maps and quotients]{Radicial maps and the degree of a quotient}\label{chap:radicial}
+\input{surfaces/radicial-example}
+\input{core/radicial}
+\input{surfaces/smooth-radicial}
+\input{surfaces/characteristic}
+\input{core/weighted-permutations}
+\chapter[General type in positive characteristic]{General type in positive characteristic}\label{chap:positivebound}
+\input{surfaces/positive-generaltype}
+\input{surfaces/height-one}
+\chapter{Tangent spaces and local lengths}\label{chap:positiveinf}
+\input{core/tangent-lines}
+\input{core/tangent-length}
+\input{core/tangent-ample}
+\chapter[Growth in positive characteristic]{Exponential growth in positive characteristic}\label{chap:estimatepos}
+\input{general/exponential-positive}
+\input{core/ruled-positive}
+\input{core/tangent-raynaud}
+\chapter{Infinitesimal deformations and quotient towers}\label{chap:quotienttowers}
+\input{surfaces/formal-arcs}
+\chapter{Wild growth on smooth minimal varieties}\label{chap:positiveexamples}
+\input{core/minimal-wild}
+\input{surfaces/ample-two}
+\input{core/wild-quotients}
+\input{general/wild-ramification}
+\input{core/wild-reduced}
+\input{general/wild-kernels}
+\ifdefined\mainonly\else
+\part{Surface applications in characteristic zero}
+\chapter{Surfaces without prescribed invariants}\label{chap:surface}
+\input{surfaces/kodaira}
+\input{surfaces/marked-curves}
+\input{surfaces/marked-ideals}
+\input{surfaces/generaltype}
+\chapter{Integral cohomology of surface maps}\label{chap:intactions}
+\input{surfaces/integral-involutions}
+\input{surfaces/integral-prime}
+\input{surfaces/integral-irregular}
+\input{surfaces/integral-products}
+\input{surfaces/integral-elliptic}
+\input{surfaces/integral-three}
+\input{surfaces/integral-mixed}
+\input{surfaces/integral-mixed-elliptic}
+\input{surfaces/integral-mixed-coefficients}
+\chapter{Uniformity in the degree for surfaces}\label{chap:surfacecount}
+\input{surfaces/degree-free-app}
+\input{surfaces/small-degree-cases}
+\input{surfaces/double}
+\chapter{Finite actions and quotient data}\label{chap:actions}
+\input{surfaces/methods}
+\chapter{Order four and the five-node quotient}\label{chap:camp}
+\input{surfaces/special}
+\input{core/campedelli}
+\input{surfaces/enriques}
+\input{core/pencils}
+\input{surfaces/rational-converse}
+\input{core/cluster}
+\chapter{Maps between the MacLane quotients}\label{chap:mac}
+\input{surfaces/fake-orders}
+\input{core/maclane}
+\input{surfaces/middle}
+\input{core/surface-category}
+\input{surfaces/mac-full}
+\chapter{Deformations of the two diagrams}\label{chap:deform}
+\input{general/diagram-lifts}
+\input{core/cluster-deformation}
+\input{general/irregular}
+\input{general/local-periods}
+\fi
+\part{Global and local Torelli for morphisms}
+\chapter[Global Torelli for diagrams]{Global Torelli for geometric and categorical diagrams}\label{chap:torprinciples}
+\input{core/torelli-principles}
+\chapter[Curve targets from partial data]{Recovering curve targets from partial data}\label{chap:torcurves}
+\input{core/torelli-curves}
+\chapter[The boundary of uniqueness]{Counting maps at the boundary of uniqueness}\label{chap:torcount}
+\input{core/torelli-count}
+\chapter[Finite tests for curve targets]{Finite tests for varying curve targets}\label{chap:tororbits}
+\input{core/torelli-orbits}
+\input{core/torelli-bounds}
+\chapter[Higher-dimensional targets]{Albanese images and canonical forms in higher dimension}\label{chap:toralb}
+\input{core/torelli-albanese}
+\chapter[Partial pluricanonical data]{Recovery from partial pluricanonical data}\label{chap:torpluri}
+\input{core/torelli-pluri}
+\chapter[Global Torelli for marked surfaces]{Global Torelli for marked surfaces}\label{chap:torsurfaces}
+\input{surfaces/torelli-surfaces}
+\chapter[Local Torelli for morphisms]{Local Torelli and the degree of a morphism}\label{chap:torlocal}
+\input{core/torelli-local}
+\chapter[Local Torelli and exceptional divisors]{Local Torelli for surjections and exceptional divisors}\label{chap:torexc}
+\input{general/torelli-exceptions}
+\chapter[Deforming quotients]{Deformations of connected quotients and finite maps}\label{chap:torquot}
+\input{core/torelli-quotients}
+\chapter[Periods of contractions]{Period equations for contractions to singular varieties}\label{chap:torcontract}
+\input{core/torelli-contractions}
+\chapter[The period map of a diagram]{The period map when the endpoints move together}\label{chap:torrelative}
+\input{general/torelli-relative}
+\chapter[Torelli in positive characteristic]{Global and local Torelli in positive characteristic}\label{chap:torpos}
+\input{core/torelli-positive}
+\backmatter
+\phantomsection\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{999}
+\raggedright
+\ifdefined\mainonly
+  \input{generated/biblio-general}
+\else
+  \input{generated/biblio-full}
+\fi
+\end{thebibliography}
+\end{document}

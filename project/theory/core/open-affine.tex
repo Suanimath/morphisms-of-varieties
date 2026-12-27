@@ -1,0 +1,256 @@
+\section{An affine source with prescribed images}\label{cor:affopen}
+
+For nonproper targets the generic action no longer decides whether
+the maps can be made surjective. We separate the issue into two
+tests. One concerns classes supported on a proper closed subset.
+The other is a surjectivity test on one joint image.
+
+\subsection{Moving with a boundary}
+
+\begin{theorem}\label{cor:killopen}
+Let $X$ be smooth connected quasi-projective, $\dim X=n>0$,
+and fix a dense open $X^0$. There is a smooth connected affine
+$n$-fold $U$ with a quasi-finite flat surjection $u:U\to X$ of
+generic degree $n+1$ such that
+\[
+    \ker(H^*(X)\longrightarrow H^*(U))
+                 =\ker(H^*(X)\longrightarrow H^*_{\rm gen}(\mathbb C(X))).
+\]
+It can also be required that every positive codimension Chow
+class on $X$ represented by a cycle supported on $X\setminus X^0$
+pull back to zero on $U$, with integral coefficients. One may
+instead take an \'etale surjection of degree $2n+1$. In particular
+any finite list of positive codimension cycle classes can be
+killed at the same time.
+\end{theorem}
+
+\begin{proof}
+By finite dimensionality shrink $X^0$ so the kernel on the
+right vanishes there. Write $Z=X\setminus X^0$ and embed $X$
+as an open of a smooth projective $\overline X$, using resolution
+away from $X$. The set
+\[
+       B=\overline Z\cap(\overline X\setminus X)
+\]
+has dimension at most $n-2$. We allow the empty set. Let $L$ be
+very ample on $\overline X$ and put
+$V=H^0(\overline X,L)^{\oplus n}$. Denote by $V^\circ$ the
+open set of tuples with no common zero on $B$. Its complement
+$D$ has codimension at least two by counting the $n$ equations
+at a point of $B$.
+
+Consider the incidence over $V^\circ$
+\[
+ I=\{(v,x)\in V^\circ\times X:v(x)=0\},
+       \qquad I\xrightarrow{a}V^\circ,\quad I\xrightarrow{b}X .
+\]
+It is smooth of dimension $\dim V$, as an open in a vector bundle
+over $X$. Although $a$ need not be proper, its restriction to
+$b^{-1}Z$ is proper. Indeed the closure of this support in
+$V^\circ\times\overline X$ has no points at infinity by definition
+of $B$.
+
+For $\alpha\in\ker(H^j(X)\to H^j(X^0))$, lift it to cohomology
+with supports $H^j_Z(X)$, pull back to $I$ and push forward with
+these supports to give $\beta\in H^j(V^\circ)$. Explicitly use
+Poincar\'e duality with supports to obtain a Borel--Moore class
+on $b^{-1}Z$, push it forward properly to $V^\circ$ and apply
+duality there. The degree is unchanged. On the transverse locus
+where the whole projective intersection lies in $X$, the
+restriction of $\beta$ is the ordinary finite \'etale trace
+of $b^*\alpha$. This follows by restriction to opens in the
+duality construction, or by summing in covering charts there
+\cite[Section 19.1]{gen:fulton}. For a cycle supported on $Z$
+the analogous construction is flat pullback by $b$ and proper
+pushforward of the supported cycle by $a$. The class so obtained
+in positive codimension on $V^\circ$ is zero by localization
+from affine space.
+
+For the cohomology calculation an extra open restriction is
+important. Fix $v_*\in V^\circ$ and take $V'\subset V^\circ$ to be the
+locus of $v$ for which the two tuples $v_*,v$ have linearly
+independent values at every point of $B$. This is open by
+projectivity of $B$. The whole affine line $(1-t)v_*+tv$
+then avoids $D$. The
+inclusion of $V'$ in $V^\circ$ is homotopic to the constant
+map to $v_*$, so $\beta$ vanishes on $V'$ for $j>0$. In
+degree zero there is no kernel.
+
+For every $x\in X$ a general tuple through $x$ belongs to $V'$.
+In fact for $z\in B$ its evaluation at $z$ is surjective by
+separation of the two points, and dependence on the nonzero
+$v_*(z)$ imposes $n-1$ independent conditions. This exceeds
+$\dim B$. In the case $n=1$ there is no $B$. In addition we
+may require a transverse projective intersection all of whose
+points other than $x$ belong to $X^0$, exactly as in
+Lemma~\ref{cor:tracekill}. The corresponding open $P$ of the
+bundle of tuples through $x$ meets every fibre over $X$.
+On $P$ the trace separates into the marked point and the
+residual intersection. The latter avoids $Z$. Thus pullback
+to $P$ kills $\alpha$ and the indicated Chow classes. For
+cycles this is the flat base change of the finite trace along
+the \'etale map from marked tuples to their parameters.
+
+Finally the vector bundle of tuples through $x$ is defined over
+$\overline X$. Apply the construction of Lemma~\ref{cor:avoid}
+there with the open $P$ just obtained. In choosing $F$ and
+the section $s$ the nonvanishing conditions are imposed only
+over $X$. The incidence dimension bounds apply to these
+locally closed strata without change. Since $F$ vanishes on
+the whole complement of $P$, the resulting affine open maps
+into $X$ and meets every fibre there. Its map to $P$ need not
+be flat, but both spaces are smooth, so pullback on Chow rings
+is functorial. This proves the two vanishings. The reverse
+inclusion in the displayed equality follows from injectivity
+on generic cohomology.
+\end{proof}
+
+\begin{remark}
+The boundary restriction on the line of parameters replaces the
+integration on a projective factor in Lemma~\ref{cor:tracekill}.
+Without properness on the support, the pushforward used here
+would not be defined. The statement about Chow groups fixes a
+support first. It makes no assertion that one cover kills all
+positive codimension Chow groups of $X$.
+\end{remark}
+
+\subsection{Slicing without losing a single value}
+
+\begin{lemma}\label{cor:ontocut}
+Let $f_i:X\to Y_i$ be finitely many morphisms of integral
+complex varieties with images of dimension at most $r$, where
+$1\le r\le\dim X$. There exists a morphism $h:U\to X$ from a
+smooth affine integral $r$-fold such that
+\[
+                         f_i h(U)=f_i(X)
+\]
+as sets for every $i$. The image of $h$ may be required to meet
+any finite list of dense opens of $X$. For a prescribed finite
+list of cohomology classes on $X$ vanishing on some dense open,
+we may in addition arrange that their pullbacks to $U$ vanish.
+\end{lemma}
+\begin{proof}
+Replace $X$ by a smooth quasi-projective proper birational
+modification, using Chow's lemma and resolution. Embed it as a
+locally closed subvariety of a projective space. While its
+dimension exceeds $r$, take a general hypersurface section of
+degree $d>r$. Each fibre over a closed point in one of the
+images has positive dimension by the fibre dimension inequality.
+On any such fibre, the set of degree-$d$ equations missing it
+has codimension at least $d$. Indeed choose an integral curve
+in the fibre, take the normalization of its projective closure
+and remove the finite boundary. A nonzero restricted section
+without zeros on this open must have its divisor supported on
+that finite set. There are only finitely many possible divisors
+of the fixed degree, each giving at most a line of sections.
+The space of restrictions has dimension at least $d+1$ by
+interpolation at distinct points of the curve. An identically
+zero section cannot miss the curve.
+
+The missing-fibre condition is constructible in the parameters
+and the image point by Chevalley's theorem. Its dimension is
+strictly less than the parameter dimension since each image
+has dimension at most $r$. Thus a general equation misses no
+fibre of any one of the maps. Its section is smooth and
+integral by Bertini, and may be required to meet all the
+chosen dense opens. There is no need for the curves used to
+bound codimension to vary in an algebraic family. Repeat to
+reach dimension $r$, meeting also an open on which the indicated
+classes vanish. Apply Theorem~\ref{cor:killopen} to the resulting
+smooth quasi-projective section. Equality of the constructible
+images on closed points gives equality as sets.
+\end{proof}
+
+\subsection{An exact test for surjectivity}
+
+Let $Y$ now be any integral complex variety of dimension $r>0$.
+Take $\Omega$ and $j_Y$ from Section~\ref{cor:generic}, using
+one reference embedding of $K=\mathbb C(Y)$. Put
+$\eta=j_Y$, $G_\eta=\operatorname{Stab}(\eta)$ and
+$H=\operatorname{Aut}(\Omega/K)$. Identify elements of
+$G_\eta/H$ with embeddings of $K$. For a finite nonempty
+subset $I$ form the common generic point of $Y^I$ given by
+these embeddings. Write $W_I\subset Y^I$ for the reduced
+closure of that point \emph{inside this product}, with no
+additional boundary.
+
+\begin{theorem}\label{cor:ontosheets}
+Over all integral sources, the optimal bound for the number
+of surjections to $Y$ inducing the same ordinary rational
+pullback is
+\[
+   \boxed{\displaystyle
+   \sup\{|I|:I\subset G_\eta/H\text{ finite, nonempty},
+                 \ \operatorname{pr}_i(W_I)=Y\ \ (i\in I)\}.}
+\]
+It suffices to consider smooth affine $r$-fold sources. The
+same formula works for a list of prescribed $r$-dimensional
+image closures in a larger target, assuming the pullbacks are
+tested from that target and surjectivity is required onto
+each of the indicated images. In that version choose one
+common $\eta$ and the marked embeddings in the corresponding
+disjoint union in Theorem~\ref{cor:genericcount}.
+\end{theorem}
+\begin{proof}
+For a finite list of actual surjections apply
+Lemma~\ref{cor:ontocut}, meeting opens that distinguish every
+pair. Mark the field of the new source in $\Omega$ using the
+first map. Generic injectivity under field extension, in the
+sense of Section~\ref{cor:generic}, puts every embedding in the
+indicated coset space. The joint image is contained in $W_I$
+and already covers each factor.
+
+Conversely $W_I$ is integral of dimension $r$, since its field
+is the compositum of the marked fields. All its projections
+have the same generic pullback by injectivity in the direct
+limit. Take the finitely many differences on a basis of
+cohomology. They vanish on a common dense open. If every
+projection is surjective, Lemma~\ref{cor:ontocut} applied to
+$W_I$ preserves these images and distinctions and kills all
+these differences. The proof for prescribed images is identical
+with the basis taken on the ambient variety.
+\end{proof}
+
+For proper $Y$ the projections are automatically surjective.
+For nonproper $Y$ one can test smaller subsets first, since a
+subset of a list satisfying the condition still satisfies it.
+Pairwise tests alone have not been assumed to suffice.
+
+\begin{example}[Removing points from an abelian variety]
+\label{cor:punctures}
+Let $A$ be an abelian variety of dimension $r$ and
+$Y=A\setminus D$ for a nonempty finite set $D$. Suppose
+$r\ge2$ or $|D|=1$. There are arbitrarily large lists of
+distinct dominant maps with the same pullback from open
+sources. The optimal bound
+for \emph{surjections} with equal ordinary pullback is instead
+\[
+                     |\{b\in A:D+b=D\}|.
+\]
+In particular one puncture suffices for uniqueness in every
+positive dimension.
+
+Indeed $H^1(A)$ already forces the projected maps to differ by
+constant translations by Lemma~\ref{cor:semi}. Surjectivity
+forces each translation difference to preserve $D$.
+For $r\ge2$, the Gysin sequence gives
+$H^j(A)\simeq H^j(Y)$ for $j\le r$. All higher degrees vanish
+upon restriction to a smooth affine open of dimension $r$
+by Andreotti--Frankel \cite[Theorem 1.2]{cor:af}.
+Thus any finite set of translations gives the same generic
+pullback, proving the first statement by restricting to a
+common affine open. For translations preserving $D$, apply
+Theorem~\ref{cor:killopen} on $Y$ itself to obtain the lower
+bound for surjections. When $r=1$ and $D$ consists of one
+point the same argument works because $H^1$ is unchanged.
+For a curve with at least two punctures, even dominant maps
+are determined. On a common smooth projective resolving model,
+write their extensions as $f$ and $f+b$ to the elliptic curve.
+For distinct $x,y\in D$ take a logarithmic differential with
+simple poles of residues $1,-1$ at $x,y$, respectively, and
+no other poles. Its two pullbacks agree as logarithmic forms
+by the Hodge filtration on a common smooth open. Their positive
+residue divisors are $f^*[x]$ and $f^*[x-b]$, including the
+ramification multiplicities at generic points. These effective
+divisors are nonempty and disjoint unless $b=0$.
+\end{example}

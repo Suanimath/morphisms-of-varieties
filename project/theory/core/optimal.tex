@@ -1,0 +1,143 @@
+\section{The optimal bound from curves in the abelian image}
+\label{cor:optcurve}
+
+Keep the notation of Theorem~\ref{cor:curvecriterion}. Suppose
+$a$ is finite. For an integral curve $T\subseteq W$ let $\Omega_T$
+be an algebraic closure of $\mathbb C(T)$ and let
+$\eta_T\in A(\Omega_T)$ be its marked generic point. Form a set
+of points of $Y$ over this field,
+\[
+ \mathcal L_T=
+ \{\,\nu(y): y\in V(\Omega_T),\
+              a(y)=\eta_T+t\text{ for some }t\in A(\mathbb C)\,\}.
+\]
+Repeated values of $\nu(y)$ are counted only once. To each
+$z\in\mathcal L_T$ attach the rational homology class
+\[
+       \xi_z=\frac{(f_z)_*[B]}{[L:\mathbb C(T)]}
+                            \in H_2(Y,\mathbb Q).
+\]
+Here $L/\mathbb C(T)$ is a finite extension defining $z$, $B$
+its smooth projective curve, and $f_z:B\to Y$ the map extending
+the given point. Properness gives extension, and passage to a
+common larger field shows independence of $L$.
+
+\begin{theorem}[An exact count]\label{cor:sheetcount}
+One has
+\[
+  N(Y)=\sup_{T,\xi}\#\{z\in\mathcal L_T:\xi_z=\xi\},
+       \qquad N^{(1)}(Y)=\sup_T\#\mathcal L_T ,
+\]
+where infinite cardinalities in the formulas mean $\infty$.
+If $Y$ is normal the first formula becomes
+\[
+ N(Y)=\sup_{T,\xi}\ 
+ \sum_{t\in A(\mathbb C)}
+ \ \sum_{\substack{Z\subset Y\ {\rm integral\ curve}\\
+                a(Z)=T+t,\ [Z]/e_Z=\xi}} e_Z ,
+ \qquad e_Z=\deg(Z\to T+t).
+\]
+On allowing arbitrary integral sources, including nonproper ones,
+the optimal bound for the full action becomes $N^{(1)}(Y)$.
+\end{theorem}
+\begin{proof}
+Reduce a finite list to a common smooth projective curve and
+lift simultaneously to $V$ after a finite cover as in the proof
+of Theorem~\ref{cor:curvecriterion}. The abelian maps are
+translations of the first, which has image a curve $T$. Mark the
+field of the common cover over $\mathbb C(T)$ in $\Omega_T$.
+The resulting points in $\mathcal L_T$ are distinct. The maps on
+$H^2$ agree precisely when their pushed forward fundamental
+classes agree, equivalently when all $\xi_z$ coincide. Conversely,
+for any finite list of such points choose lifts in $V$ and a
+common finite field of definition over $\mathbb C(T)$.
+The associated curve supplies distinct maps to $Y$ with the
+same $H^1$-action by \eqref{cor:abobs}. A common $\xi$ gives full
+equality. For normal $Y$ a given $Z$ above $T+t$ has $e_Z$
+generic sheets, all with class $[Z]/e_Z$. Distinct translations
+give distinct abelian generic points. This proves the formulas.
+
+For arbitrary sources use a simultaneous smooth projective model
+and the injectivity on $H^1$ in the proof of
+Theorem~\ref{cor:curvecriterion}, before slicing to a curve.
+Conversely remove a point from the common smooth projective curve
+used to realize any finite list in $\mathcal L_T$. Degree two
+disappears and the maps remain distinct.
+\end{proof}
+
+In particular if $Y\subset A$ is a closed subvariety and its
+$H^1$ is induced by $A$, one may take $a$ to be the embedding
+if the image generates $A$ and $Y$ is normal. Then the count on
+a curve $T$ asks how many of the translates $T+t$ are contained
+in $Y$ with the same class in $Y$. If $H^2(A)\to H^2(Y)$ is
+surjective this last restriction is automatic. Even in general,
+equal translated curves in the ambient homology need not a priori
+have equal classes in $Y$.
+
+\subsection{A sharp necessary inequality for uniqueness}
+
+Let $n=\dim Y$, and denote by $q_1(Y)$ the dimension of $A$ in
+\eqref{cor:abobs}. It is half the dimension of $P^1(Y)$ by
+construction. For smooth $Y$ this is the irregularity $q(Y)$.
+
+\begin{theorem}[A lower bound from differences]\label{cor:diffbound}
+For any positive-dimensional integral projective $Y$ one has
+\[
+ \begin{array}{ll}
+ N(Y)=\infty,& q_1(Y)\le n,\\[2pt]
+ N(Y)\displaystyle\ \ge\left\lceil\frac{n}{q_1(Y)-n}\right\rceil,
+               &q_1(Y)>n.
+ \end{array}
+\]
+More precisely, if the morphism
+\[
+ \delta_l: V^l\to A^{l-1},\quad
+ (v_1,\ldots,v_l)\mapsto
+       \big(a(v_i)-a(v_1)\big)_{2\le i\le l}
+\]
+has positive-dimensional general fibres over its image, then
+$N(Y)\ge l$. In particular, uniqueness for all nonconstant
+morphisms requires $q_1(Y)\ge2n$.
+\end{theorem}
+\begin{proof}
+The assertion is clear if $a$ is not finite. Assume it finite.
+Use a projective resolution $V'\to V$ and form the Stein
+factorization of the difference map on $(V')^l$ over its image.
+Let $B$ be the connected-fibre base and $F_b$ a general fibre
+over it, smooth connected of dimension $k>0$. Every permutation
+of the factors induces an automorphism on the base. Indeed
+permuting factors acts on the list of differences by an integral
+invertible matrix, so this follows by uniqueness of Stein
+factorization. Write $p_i:(V')^l\to Y$ for the $i$th projection
+followed by the indicated maps and take a very ample class $L$
+on the product invariant under all permutations.
+
+The classes
+\[
+            (p_i)_*(L^{k-1}\cap[F_b])\in H_2(Y,\mathbb Q)
+\]
+are independent of $b$ on the smooth locus of the family by
+topological transport. After shrinking to a permutation-invariant
+dense open, the permutation action shows that they are also
+independent of $i$. The abelian projections on $F_b$ differ by
+translations. They are nonconstant, since on a dense open of
+the product the map to $A^l$ is finite onto its image and the
+differences are fixed. No two maps to $Y$ coincide on $F_b$,
+since a general fibre meets the open set on which their values
+are pairwise distinct. Cut $F_b$ by $k-1$ general hyperplanes of
+class $L$ to get one smooth curve preserving distinctness and
+nonconstancy. Its $l$ projections now agree on $H^1$ by
+\eqref{cor:abobs}, and on $H^2$ by the equalities of classes.
+This proves the stronger assertion.
+
+The dimension of a general fibre is at least
+$ln-(l-1)q_1(Y)$. When $q_1(Y)\le n$ this is positive for every
+$l$. Otherwise the largest positive integer for which this
+expression is strictly positive is the claimed ceiling.
+\end{proof}
+
+For a given $Y$, the same construction works on a subvariety
+of $V$ with its map to $A$ and the projection to $Y$. One may
+replace $n$ by the dimension of that subvariety and $q_1(Y)$ by
+the dimension of the abelian subvariety generated by its
+differences. The classes are still compared in $H_2(Y)$.

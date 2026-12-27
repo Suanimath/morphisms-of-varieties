@@ -1,0 +1,429 @@
+\section{Moving images and their normalizations}\label{gen:images}
+\roadmap{How can we describe a pullback fibre when the image of the
+map is allowed to move inside the target?}{For a proper complex source and a projective target, we
+record the image with its multiplicity in a Chow variety. Over
+each stratum we pass to the normalization of the image and
+compare the finite lifts on the subalgebra coming from the
+target. In dimension one a quotient of the Jacobian describes
+exactly the degree-one test.}
+
+For example, two embeddings of $\mathbb P^1$ as different
+lines in $\mathbb P^2$ have the same pullback. Both induce the
+identity contraction of $\mathbb P^1$, but the finite arrows
+following that contraction have different images. In higher
+genus there is a second ambiguity even after the image has
+been fixed. A projective space has no degree-one cohomology,
+so its classes cannot detect a change in the degree-one
+action on the normalization of an image curve.
+
+\subsection{The parameter of the image}
+
+We first construct a parameter for the image that can
+distinguish a change of support from a change of degree.
+The cycle we push forward has fixed total degree, although
+each of these two pieces of data can jump.
+
+Fix a proper complex variety $X$, a projective variety
+$Y\subset\mathbb P^N$ with hyperplane class $H$, and one map
+$f:X\to Y$. Write
+\[
+ X\xrightarrow{c} S\xrightarrow{u}Y,\qquad
+ \nu:T\longrightarrow S,\qquad
+ \theta=P(u\nu):P(Y)\longrightarrow P(T)
+\]
+for its Stein factorization, the normalization of $S$, and the
+resulting action. By Theorem~\ref{gen:stein} and
+Propositions~\ref{gen:closed-descent} and~\ref{gen:pure}, the fibre
+of $P(f)$ is identified with a closed subscheme of
+\[
+ R=R_P(T,Y;\theta)
+\]
+cut out by the descent equations for $\nu$. Every member of $R$
+is finite onto its image, since its pullback of $H$ has the same
+ample numerical class on $T$. All the spaces of maps used here are
+of finite type by Theorem~\ref{gen:finitetype}. If $\dim T=0$ the
+maps are constant and the fibre is $Y$ by Lemma~\ref{gen:descent}.
+Henceforth put $r=\dim T>0$ and
+\[
+ \Delta=\int_T\theta(H)^r.
+\]
+For a point $h\in R$ write $Z_h$ for its reduced image and $e_h$
+for its degree onto this image. Thus $h_*[T]=e_h[Z_h]$ as cycles
+and $e_h\deg Z_h=\Delta$. In rational homology the class of this
+cycle is fixed, since evaluation against $\beta\in H^{2r}(Y)$
+gives $\int_T\theta([\beta])$.
+
+\begin{proposition}\label{gen:chow}
+There is a canonical morphism on the reduced parameter space
+\[
+ \chi:R_{\rm red}\longrightarrow
+       \mathrm{Chow}_{r,\Delta}(Y),\qquad h\longmapsto e_h[Z_h].
+\]
+Its image admits a finite decomposition into smooth locally closed
+strata $B$. On each stratum $e_h=e$ is fixed and the integral
+supports occur in a projective flat family
+$\mathcal Z\subset Y\times B$ with a finite map
+$\mathcal V\to\mathcal Z$ whose geometric fibres are the
+normalizations. The family $\mathcal V/B$ can be taken flat.
+\end{proposition}
+\begin{proof}
+We give a construction on the reduced base to avoid relying on any
+choice of a scheme structure for a functor of cycles over infinitesimal
+bases. Use Chow forms in $r+1$ blocks of hyperplane coordinates, as
+in \cite[Section 7.5]{gen:chowref}. The Chow form $F_Z$ of an integral $r$-fold vanishes
+precisely when the $r+1$ hyperplanes have a common point on $Z$. It is
+irreducible, up to a scalar, and has degree $\deg Z$ in each block.
+Indeed the incidence over $Z$ is a product of projective bundles,
+and after fixing $r$ general hyperplanes the condition on the last
+one is the union of the hyperplanes dual to the distinct points of
+the section. For $e[Z]$ take $F_Z^e$.
+
+Fix $h_0\in R$. For each block choose a finite set of hyperplanes,
+with fixed equations, on which evaluation identifies the vector space
+of forms of degree $\Delta$ in that block with a coordinate space of
+the same dimension. This holds for general choices since evaluations
+span the dual. Make the choices general enough that no complete tuple
+in the resulting finite product meets $Z_{h_0}$ and every partial
+tuple of $r$ members cuts it transversely in the smooth open over
+which $h_0$ is \'etale. These are finitely many open conditions.
+On a neighbourhood of $h_0$ every such partial inverse intersection
+on $T$ is finite \'etale of degree $\Delta$ over the parameter
+space. This follows from the relative Jacobian criterion at its
+points, which lie in the smooth locus of $T$, and properness to
+exclude additional points. Shrinking again, all complete tuples avoid
+all images there.
+
+For a fixed partial tuple, let $L,L'$ be choices of the remaining
+hyperplane equation. The ratio of the two values of $F_{Z_h}^{e_h}$,
+with $L'$ in the numerator, is the norm of $h^*(L'/L)$ on the finite
+\'etale intersection. For general partial tuples at any fixed $h$ this follows by
+counting each section point of the image with all its inverse images.
+For other tuples specialize within the open set of transverse inverse
+intersections avoiding both final
+hyperplanes. The norm and the ratio are regular there, so the
+identity holds throughout that open set.
+
+The interpolation procedure avoids extracting an $e_h$-th
+root, which would be problematic when the degree jumps.
+Normalize one value to $1$. Multiplying these regular ratios along
+paths changing one block at a time recovers every value on the
+finite product. Tensor product interpolation recovers all the
+coefficients. The formulas agree on overlaps since they agree on
+complex points of a reduced scheme. This constructs the asserted
+morphism in Chow coordinates.
+
+Its image is constructible. Separate the finitely many possibilities
+$e\mid\Delta$ by taking the powers of integral Chow forms. These are
+constructible loci, since a reducible cycle is obtained by one of
+finitely many products of forms of smaller degrees. The support is
+a closed incidence in $Y$ times the parameter space. A point is on
+the support precisely when the form vanishes identically on all
+tuples of hyperplanes through it. For a point outside the support,
+$r+1$ general such hyperplanes miss the support, by projection
+from the point.
+
+Work over a smooth integral locally closed piece of the constructible
+image. Give the support its reduced structure. After restriction to a
+dense open the family is flat with geometrically integral fibres.
+Normalize its total space. Over the generic point this is the
+normalization, and geometric normality follows there in characteristic
+zero. By generic flatness and openness of geometric integrality and
+normality for flat projective families
+\cite[Section 12.2]{gen:ega}, shrink so that the normalization is
+flat with geometrically integral normal fibres. Shrink also so that
+the isomorphism locus meets every fibre densely. The finite maps
+on fibres are now birational, hence normalizations. Repeating on the
+closed complements gives the finite stratification by noetherian
+induction.
+\end{proof}
+
+\subsection{The scheme of lifts over an image stratum}
+
+Fix an image stratum $B$. Each individual map into a member
+of the family lifts uniquely to the normalization of its image,
+because $T$ is normal. In a family over a nonreduced base, the
+existence of such a lift imposes equations. We construct their
+closed subscheme before comparing it with the Chow stratum.
+
+Write $i:\mathcal V\to Y\times B$ for the finite map just
+obtained, and $V_b$ for its fibre. Composition with $i$ gives
+a morphism
+\[
+ \mathrm{Mor}_B(T\times B,\mathcal V)
+          \longrightarrow B\times\mathrm{Mor}(T,Y).
+\]
+Let $\mathcal L_B$ be the inverse image of $B\times R$.
+Its complex points are pairs $(b,p)$ with $p:T\to V_b$ and
+$P(i_bp)=\theta$. The composite $i_bp$ is finite. Hence $p$
+is proper with finite fibres, and its image has dimension
+$r=\dim V_b$. In particular $p$ is a finite surjection.
+
+\begin{theorem}\label{gen:image-strata}
+Composition gives a closed immersion
+$\mathcal L_B\hookrightarrow B\times R$. It induces an isomorphism
+\[
+ (\mathcal L_B)_{\rm red}
+       \simeq \big(\chi^{-1}(B)\big)_{\rm red}.
+\]
+For the original fibre through $f$ impose the closed descent
+conditions along $\nu$ before taking reductions. On a fixed
+normalized image put $A_b=P(i_b)P(Y)\subset P(V_b)$. The test
+on $p$ consists of
+\[
+ \ker P(i_b)=\ker\theta,\qquad
+ P(p)|_{A_b}=\alpha_b,\qquad
+ \alpha_b(P(i_b)z)=\theta(z).
+\]
+The algebra $A_b$ contains an ample class. If one realization $p_0$
+is known then the second condition simply compares $P(p)$ with
+$P(p_0)$ on this algebra.
+\end{theorem}
+\begin{proof}
+The relative scheme of maps is the graph locus of a relative Hilbert
+scheme. Only finitely many Hilbert polynomials are needed. Indeed
+$i^*H$ is relatively ample, and the graph polarizations using a
+fixed ample bundle on $T$ and a sufficiently high power of $i^*H$
+pull back to the same bundles on $T$ as for the composite graphs.
+The latter occur in the finite type family $R$.
+
+We show properness of $\mathcal L_B\to B\times R$. Compactify its
+graph in the product of these projective relative Hilbert schemes
+(taking their finite disjoint union) with $B\times R$. Any boundary
+point would be reached by a smooth pointed curve with generic point
+in the graph, by curve selection as in
+Corollary~\ref{gen:proper}. Over that curve the composite map is
+specified everywhere. A lift over the punctured curve extends uniquely
+across the missing fibre, since $i$ is finite and the product of
+$T$ with the smooth curve is normal. Explicitly take the reduced
+closure of the generic section in the finite pullback of $i$. It is
+finite birational over a normal variety and is therefore a section.
+The lifted graph has the required Hilbert limit by separatedness,
+contradicting a boundary point.
+
+On geometric points there is at most one lift for each $(b,h)$,
+since the generic point maps into the open over which
+$V_b\to Z_b$ is an isomorphism. Thus the proper map is finite.
+The tangent space of a fibre at a lift $p$ is zero. A difference of
+lifts over dual numbers is a homomorphism
+$p^*\Omega_{V_b/Y}\to\mathcal O_T$. The first sheaf is generically
+zero and the second is torsion-free. Every nonempty geometric fibre
+of this finite map is consequently a single reduced point. The
+algebra map from the structure sheaf to the finite direct image is
+surjective by Nakayama's lemma. This proves the closed immersion.
+
+For a complex point $h$ of $R$ with $\chi(h)=b$, normality of $T$
+gives the unique lift to $V_b$. Conversely such a lift forces
+$\chi(h)=b$, since the total degree $\Delta$ fixes the multiplicity.
+View $\big(\chi^{-1}(B)\big)_{\rm red}$ in $B\times R$
+via the graph of $\chi$. It is closed there by separatedness
+of the Chow variety. The two reduced closed subschemes of
+$B\times R$ agree because they have the same closed points.
+Finally $P(p)$ is injective by Proposition~\ref{gen:pure}. Factoring
+$\theta$ through $P(i_b)$ proves the test on $A_b$, which contains
+the pullback of the hyperplane class by the finite map $i_b$.
+\end{proof}
+
+\begin{example}\label{gen:inf-cusp}
+Here a first order deformation can stay in a fixed image and
+yet fail to lift to its normalization. Let $V=\mathbb P^1$ normalize
+the cuspidal cubic $Z$ by $x=t^2$, $y=t^3$ on its affine part.
+Over $\mathbb C[\epsilon]/(\epsilon^2)$ the formulas
+\[
+ x=t^2+2\epsilon,\qquad y=t^3+3t\epsilon
+\]
+satisfy $y^2=x^3$. They define a map into the fixed cubic on the
+whole projective line. Away from $t=0$ they come from
+$t\mapsto t+\epsilon/t$, which in the coordinate $u=1/t$ reads
+$u\mapsto u-\epsilon u^3$ and is regular at infinity. At $0$ this
+lift has a pole. Hence the first-order map into the fixed image
+does not factor through its normalization. The closed immersion
+above selects the liftable deformations.
+\end{example}
+
+\subsection{One stabilizer for different images}
+
+To compare two different image strata we need a common
+ambient space for their actions. We use the cohomology of
+smooth projective models marked in a single algebraically
+closed field. This also separates the existence of a map on
+the given source from existence after a finite cover.
+Section~\ref{cor:field} develops this construction for
+surjections.
+Let $L=\mathbb C(T)$, choose an algebraic closure $\Omega$ of $L$,
+and put $U=\operatorname{Aut}(\Omega/L)$. If $V$ is a normal
+projective $r$-fold and $\tau:\mathbb C(V)\hookrightarrow\Omega$ a
+$\mathbb C$-embedding, denote by
+\[
+ j_{V,\tau}:P(V)\hookrightarrow\mathcal H(\Omega)
+\]
+its realization in the filtered direct limit of ordinary cohomology
+of smooth projective models of transcendence degree $r$ marked in
+$\Omega$. In brief, resolve $V$, mark the function field by $\tau$,
+and use Proposition~\ref{gen:pure}. Any finite list of markings is
+dominated by a smooth model of their compositum, and transition maps
+are injective, so equality can be checked on any common smooth model.
+Write $j_T$ for the given marking of $T$. Changing markings gives an
+action of $\operatorname{Aut}_{\mathbb C}(\Omega)$.
+
+Set $G_\theta$ equal to the pointwise stabilizer of
+$j_T\theta(P(Y))$ in this group. It contains $U$. For any integral
+$r$-fold $Z\subset Y$, let $i:V=Z^\nu\to Y$ be the finite map,
+and put
+\[
+ E_Z=\{\tau:\mathbb C(V)\hookrightarrow\Omega\text{ over }\mathbb C
+       \mid j_{V,\tau}P(i)=j_T\theta\}.
+\]
+
+\begin{theorem}\label{gen:image-fields}
+The maps in $R$ with image $Z$ are naturally indexed by $E_Z^U$.
+If $E_Z$ is nonempty, it is transitive under $G_\theta$. Choosing
+$\tau_0\in E_Z$ gives
+\[
+ E_Z\simeq G_\theta/H_Z,\qquad
+ H_Z=\operatorname{Aut}(\Omega/\tau_0\mathbb C(V)).
+\]
+Thus the strata of Theorem~\ref{gen:image-strata} are assembled
+on complex points by taking the $U$-fixed cosets for each image,
+with the same $G_\theta$ and $U$ throughout.
+Moreover $E_Z$ is nonempty if and only if there exists a normal
+projective variety $M$ with finite surjections
+$a:M\to T$, $b:M\to V$ satisfying
+\[
+                         P(a)\theta=P(b)P(i).
+\]
+In particular the distinction between nonemptiness of $E_Z$ and
+of $E_Z^U$ is precisely the distinction between realization on
+some finite cover of $T$ and realization on $T$ itself.
+\end{theorem}
+\begin{proof}
+Any two embeddings of $\mathbb C(V)$ in $\Omega$ differ by an
+automorphism of $\Omega$ since this field is an algebraic closure
+of either image. For two elements of $E_Z$ such an automorphism
+necessarily fixes $j_T\theta(P(Y))$ pointwise. The stabilizer of
+$\tau_0$ is $H_Z$ and is contained in $G_\theta$. This proves the
+coset assertion.
+
+Given $\tau\in E_Z$ normalize $T$ in the compositum
+$L\,\tau\mathbb C(V)$. This is a finite extension of $L$, and the
+normalization $a:M\to T$ is finite. The second marking gives a
+dominant rational map $b:M\dashrightarrow V$. Resolve it by a smooth
+projective modification $w:M'\to M$, writing $b'$ for the resolved
+map. On $M'$ the equality defining $E_Z$, applied to $H$, gives
+\[
+ (b')^*i^*H\equiv w^*a^*(u\nu)^*H .
+\]
+Both $i^*H$ on $V$ and $a^*(u\nu)^*H$ on $M$ are ample. Every
+curve contracted by $w$ is contracted by $b'$. Normality of $M$ and
+Theorem~\ref{gen:stein} give descent to $b:M\to V$. Pullback along
+$w$ is numerically injective, so $b$ pulls the ample class back
+to an ample class and is finite. Proposition~\ref{gen:pure} gives
+$P(a)\theta=P(b)P(i)$ from the equality on $M'$. Conversely a common
+finite cover as in the statement, marked over $L$ using $a$, gives
+the required embedding through $b$.
+
+Finally $\tau$ is fixed by $U$ precisely when
+$\tau\mathbb C(V)\subseteq L$. In this case $M=T$ in the construction,
+and $ib$ belongs to $R$. Conversely any map in the specified part of
+$R$ lifts uniquely to $V$ and gives such a fixed embedding. The two
+constructions are inverse since dominant maps to an integral variety
+are determined by their function-field pullbacks.
+\end{proof}
+
+For $Z=Y$ normal and $\theta$ arising from a finite surjection this
+specializes to the description by embeddings in
+Theorem~\ref{cor:main}. For a proper subvariety the group fixing all
+of $P(V)$ can be too small. In particular when the ambient variety
+is projective space, the algebra on the normalized image is generated
+by a single polarization. In the original problem any additional
+ordinary weight tests are performed after descent to $X$, as explained
+in Theorem~\ref{gen:resolved}.
+
+\subsection{An explicit answer on a curve stratum}
+
+For a curve image the only positive degrees to compare are
+one and two. The second fixes the degree of the finite map.
+To isolate the part of degree one detected by the ambient
+variety, we construct a quotient of the Jacobian.
+
+Suppose $r=1$. Then $T$ and every $V=Z^\nu$ are smooth
+projective curves. Fix one map $p_0:T\to V$ in a normalized image stratum and
+write $e=\deg p_0$. Put
+\[
+ U_Z=\operatorname{im}\big(P^1(Y)\xrightarrow{P(i)}H^1(V)\big).
+\]
+Choose a quotient of the Jacobian $J(V)\to A$ with connected kernel
+whose pullback in rational degree one identifies $H^1(A)$ with $U_Z$
+under Abel--Jacobi. To construct it take the annihilator of $U_Z$ in
+$H_1(V,\mathbb Q)$. This is a rational Hodge substructure, hence
+its real span is a complex subspace of the tangent space of $J(V)$
+and its intersection with $H_1(V,\mathbb Z)$ a full lattice there.
+The corresponding subtorus is an abelian subvariety, and its
+quotient has the stated property by the complex uniformization
+of abelian varieties \cite[Theorem 6.8]{gen:milne}.
+Let $\rho:V\to A$ be the induced
+map for a chosen base point.
+
+\begin{theorem}\label{gen:curve-image}
+The maps in this part of $R$ correspond exactly to the degree-$e$
+maps $p:T\to V$ satisfying
+\[
+                       \rho p=\rho p_0+b\qquad (b\in A).
+\]
+If $U_Z=0$ this includes all degree-$e$ maps to $V$. If $U_Z\ne0$
+and $V$ has genus one, the maps are exactly the translates of $p_0$.
+For $U_Z\ne0$ put $B=\rho(V)$ and $m=\deg(V\to B)$. The following
+bounds hold.
+\begin{enumerate}
+\item If $B$ is not a translate of an elliptic subvariety,
+there are at most $m|\operatorname{Stab}_A(B)|$ maps, with finite
+translation stabilizer.
+\item If $B$ is such a translate and $g(V)\ge2$, there are at most
+$m\,|\operatorname{Br}(\rho p_0)|$ maps, where $\operatorname{Br}$
+denotes the set of branch values in $B$.
+\end{enumerate}
+For smooth $Y$ there is also a test that compares maps with different
+images. Two nonconstant maps $h_1,h_2:T\to Y$ have identical
+cohomological pullback exactly when
+\[
+ (h_1)_*[T]=(h_2)_*[T]\text{ in }H_2(Y,\mathbb Q)
+ \quad\text{and}\quad
+ a_Y h_1-a_Y h_2\text{ is constant in }\operatorname{Alb}(Y),
+\]
+where $a_Y$ is an Albanese map.
+\end{theorem}
+\begin{proof}
+In degree two the ample class detects the degree of $p$. In degree
+one the test of Theorem~\ref{gen:image-strata} is equality on $U_Z$.
+Two maps from a smooth curve into an abelian variety induce the same
+pullback in degree one precisely when their difference is constant.
+Indeed every invariant one-form pulls back to zero by their difference,
+so its differential vanishes everywhere. The converse follows from
+translation invariance. This proves the formula, since positive
+degrees above two vanish on $T$. For an elliptic $V$ a nonzero
+$U_Z$ is all of $H^1(V)$ and the quotient with connected kernel is
+the full Jacobian.
+
+For any given $b$ there are at most $m$ lifts, by the bound on
+embeddings of a degree-$m$ extension of function fields. Surjectivity
+forces $B+b=B$. The translation stabilizer is a closed subgroup.
+If positive dimensional, its identity component has an orbit of
+positive dimension contained in the curve, which is then a translate
+of an elliptic curve. In this remaining case with $g(V)\ge2$,
+Riemann--Hurwitz gives a branch value $z$ of $\rho:V\to B$.
+Choose a ramification point over $z$ and a point of $T$
+above it under $p$. Ramification indices multiply, so $z$ is
+a branch value of $\rho p$. The translation formula forces
+$b\in z-\operatorname{Br}(\rho p_0)$, giving the stated bound
+after multiplication by the maximum number $m$ of lifts.
+
+For the last assertion, the pushforward equality is exactly the
+degree-two test by the evaluation pairing on $Y$. The Albanese
+pullback is an isomorphism in degree one for smooth projective $Y$,
+so the same difference calculation gives the other test.
+\end{proof}
+
+The description is on the normalization of the fixed Stein source.
+If this source is singular, even a translation allowed by the
+displayed equations must still pass the descent test. All results
+in this section compare maps with their actual target fixed.
+

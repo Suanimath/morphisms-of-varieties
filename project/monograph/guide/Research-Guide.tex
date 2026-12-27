@@ -1,0 +1,87 @@
+% Run python3 monograph/guide/build.py after compiling the two English editions.
+\documentclass[12pt,twoside]{article}
+\usepackage[paperwidth=176mm,paperheight=252mm,inner=21mm,outer=20mm,top=24mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,48,74}
+\definecolor{teal}{RGB}{0,101,102}
+\definecolor{muted}{RGB}{69,89,107}
+\definecolor{faint}{RGB}{167,186,193}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={态射的上同调重构},pdfsubject={研究导读与命题索引}]{hyperref}
+\usepackage{needspace}
+\renewcommand{\baselinestretch}{1.20}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.26em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\mycontents}{guidecontents}
+\makeatletter
+\def\ps@notes{\def\@oddfoot{}\def\@evenfoot{}%
+ \def\@oddhead{\small\sffamily\color{muted}\hfill\hyperlink{\mycontents}{返回目录}\enspace\color{faint}\vrule width .5pt height 8pt\enspace\color{ink}\thepage}
+ \def\@evenhead{\small\sffamily\color{ink}\thepage\enspace\color{faint}\vrule width .5pt height 8pt\enspace\color{muted}\hyperlink{\mycontents}{态射的上同调重构}\hfill}}
+\makeatother
+\newcommand{\groupentry}[1]{\par\vspace{3mm}\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\vspace{.3mm}}
+\newcommand{\tocentry}[2]{\noindent\hyperlink{guide#1}{\makebox[10mm][l]{\sffamily\small\color{muted}#1}#2\hfill{\sffamily\small\pageref*{title:#1}}}\par}
+\newcommand{\tocfooter}[2]{\par\vfill
+{\color{faint}\hrule height .5pt}\vspace{2.4mm}
+\noindent{\sffamily\color{muted}\small\hyperlink{#1}{#2}}\hfill{\sffamily\small\thepage}\par}
+\newcommand{\secondcontents}{\tocfooter{secondguide}{下一页\quad 正特征、复曲面与文献}
+\clearpage\thispagestyle{empty}
+\phantomsection\hypertarget{secondguide}{}
+\pdfbookmark[0]{阅读路线（二）}{readtwo}
+\noindent{\sffamily\color{ink}\fontsize{21}{28}\selectfont\bfseries 阅读路线\quad 二}\par
+\medskip\noindent 正特征部分可独立阅读。最后几节回到复数域，说明两份原稿中的几何输入，并列出可继续研究的问题。\par\smallskip}
+\newcommand{\guidepage}[3]{\clearpage\phantomsection\hypertarget{guide#1}{}\label{title:#1}\pdfbookmark[1]{#1 #3}{gn#1}
+\noindent{\color{teal}\sffamily\bfseries #1\quad #2}\par\vspace{1mm}
+\noindent{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{ink}#3}\par
+\vspace{1.1mm}{\color{faint}\hrule height .55pt}\vspace{3mm}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\noindent\ignorespaces}
+\newcommand{\minor}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\readhere}[1]{\par\vfill\noindent\begin{minipage}{\textwidth}
+{\color{faint}\hrule height .45pt}\vspace{2mm}\raggedright
+{\sffamily\small\color{teal}\bfseries 证明与延伸阅读}\hspace{1em}{\small\color{muted}#1}
+\end{minipage}}
+\newcommand{\Rref}[2]{\mbox{#1\enspace 第 #2 页}}
+\begin{document}
+\pagestyle{notes}
+\thispagestyle{empty}
+\pdfbookmark[0]{态射的上同调重构}{cover}
+{\color{ink}\noindent{\large\scshape Morphisms of Varieties}\par
+\vspace{2mm}\noindent{\color{teal}\rule{34mm}{1.15pt}}\par
+\vspace{24mm}
+\noindent{\sffamily\fontsize{26}{33}\selectfont\bfseries 态射的上同调重构}\par
+\vspace{3mm}\noindent{\sffamily\Large 研究导读与命题索引}\par
+\vspace{21mm}
+\begin{center}
+\setlength{\arraycolsep}{11pt}
+{\Large
+$\begin{array}{ccc}
+  X &\overset{f}{\underset{g}{\rightrightarrows}}& Y\\[5pt]
+  H^*(X)&\xleftarrow{\ f^*=g^*\ }& H^*(Y)
+\end{array}$}
+\end{center}
+\vspace{10mm}
+\noindent\begin{minipage}{.94\textwidth}
+{\large 两个态射诱导相同的拉回时，哪些几何信息仍能恢复？}\\[4pt]
+{\color{muted}从共同收缩与有限商，到形变、模空间和正特征下的不可分性。}
+\end{minipage}
+\vfill
+{\color{faint}\hrule height .7pt}\vspace{4mm}
+\noindent{\sffamily 供数学审阅的工作稿}\hfill 2026 年 12 月\par}
+\clearpage\thispagestyle{empty}
+\phantomsection\hypertarget{guidecontents}{}
+\pdfbookmark[0]{阅读路线（一）}{read}
+\noindent{\sffamily\color{ink}\fontsize{21}{28}\selectfont\bfseries 阅读路线\quad 一}\par
+\medskip
+\noindent 每节末尾的页码指英文研究稿正文的印刷页码。教材与研究稿分别编号。页眉可返回本目录。
+\par\smallskip
+{\setlength{\parskip}{.12em}\input{generated/contents}
+\tocfooter{guidecontents}{上一页\quad 研究对象、任意特征的计数与特征零}}
+\input{generated/body}
+\end{document}

@@ -1,0 +1,433 @@
+% Manuscript candidate for the mixed case.
+% References and a finite check are in handover-mixed-review.md.
+\subsection{Integral cohomology of mixed quotients}
+\label{st:mixed-int}
+
+We write $[a,b]=aba^{-1}b^{-1}$ and $D_4$ for the dihedral
+group of order eight. A character has values in $\mathbb C^*$.
+
+\begin{theorem}\label{st:mixed}
+Let $S$ be a smooth complex projective surface isogenous to a product
+of curves of mixed type, with $p_g(S)=q(S)=0$.
+The action of $\operatorname{Aut}(S)$ on $H_1(S,\mathbb Z)$ is faithful.
+Equivalently its action on the torsion subgroup of $H^2(S,\mathbb Z)$
+is faithful.
+\end{theorem}
+
+The classification input consists of the two rows below.
+Use the minimal realization $S=(C\times C)/G$, with $H$ the subgroup
+preserving the factors. For $t\in G\setminus H$ put
+$d=t^2$ and $\varphi(h)=tht^{-1}$. In suitable coordinates
+\[
+ h(x,y)=(hx,\varphi(h)y),\qquad t(x,y)=(y,dx).
+\]
+Here $H$ acts faithfully on $C$, $\varphi^2=\operatorname{Inn}(d)$ and
+$\varphi(d)=d$. The quotient $C/H$ is a projective line.
+The group data and the branch orders are as follows
+\cite[Theorems 2.4, 2.7 and Table 1]{st:flmixed}.
+\[
+\begin{array}{c|c|c|c}
+ |G|&H&\text{branch orders}&\text{number of components}\\ \hline
+ 256 & G(128,36)&4,4,4&4\\
+ 64 & D_4\times(\mathbb Z/2)^2&2,2,2,2,2&1
+\end{array}
+\]
+For $|G|=256$ we also use the presentations
+\cite[Proposition 4.4, (31)--(32)]{st:bcgmixed}.
+The last row is a two-dimensional family.
+
+\begin{lemma}\label{st:mixed-normalization}
+Suppose the images of the positive branch generators in $G_{\rm ab}$
+are pairwise distinct. Every automorphism acting trivially on
+$H_1(S,\mathbb Z)$ admits a lift to $C\times C$ of the form $(1,c)$,
+where
+\[
+     c\in Z(H)\cap [G,G],\qquad \varphi(c)=c^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+The exponential sequence identifies $\operatorname{Pic}(S)$ with
+$H^2(S,\mathbb Z)$. Since $b_1(S)=0$, its torsion subgroup is
+naturally the character group of the finite group $H_1(S,\mathbb Z)$,
+by the universal coefficient theorem with the exponential sequence
+of constant coefficients. Equivalently these are the line bundles
+of finite characters, with different characters yielding different
+line bundles. This last assertion also follows by pulling back
+to the connected finite \'etale cover defined by the intersection
+of their kernels, where every invertible holomorphic function is
+constant.
+
+Lift the automorphism to the universal bidisc. Multiplying by a
+deck transformation above $t$ if necessary makes this lift
+factor preserving. It normalizes the deck group $\Pi$ and thus
+normalizes the two intersections of $\Pi$ with the individual
+factors of $\operatorname{Aut}(\mathbb D)^2$. By faithfulness of
+the two actions of $H$, these intersections are the two copies of
+$\pi_1(C)$. Hence the lift descends to $(a,b)\in\operatorname{Aut}(C)^2$
+normalizing $G$. Its conjugation action on $G_{\rm ab}$ is trivial
+by the character argument.
+
+The first coordinate $a$ normalizes $H$. Its map on $C/H$
+preserves each positive inertia label in $G_{\rm ab}$, since
+holomorphic maps preserve the orientation of small loops. Hence
+it fixes at least three branch points and $a\in H$. Conjugating
+$t$ by $(a,b)$ gives $ab^{-1}\in H$, so $b\in H$ as well.
+Multiply by an element of the deck group to make $a=1$. The
+resulting $(1,c)$ normalizes $H$ precisely when $c\in Z(H)$.
+It conjugates $t$ to $c^{-1}t$ in $G$ exactly when
+$\varphi(c)=c^{-1}$. Triviality on $G_{\rm ab}$ now gives
+$c\in[G,G]$.
+\end{proof}
+
+\begin{lemma}[Detection after descent]\label{st:mixed-descent}
+With the same setup put $M=\operatorname{Hom}(H,\mathbb C^*)$,
+written additively. Suppose
+\[
+    \ker(1+\varphi^*:M\to M)=(1-\varphi^*)M.
+\]
+For $\alpha\in H^2(H,\mathbb C^*)$ satisfying
+$\alpha+\varphi^*\alpha=0$, let $\widehat H$ be a central extension
+representing $\alpha$. If $c$ is as in
+Lemma~\ref{st:mixed-normalization} and the character
+\[
+          h\longmapsto[\widehat c,\widehat{\varphi(h)}]
+\]
+is nontrivial, then $(1,c)$ acts nontrivially on
+$\operatorname{Pic}(S)$. If the class $\alpha$ occurs as the
+obstruction of a torsion line bundle on $C$, the action is already
+nontrivial on $\operatorname{Pic}(S)_{\rm tors}$.
+\end{lemma}
+\begin{proof}
+There is an $H$-invariant line bundle $L$ on $C$ whose obstruction to
+linearization is $\alpha$ \cite[Proposition 2.2]{st:dolginv}.
+The obstruction of $L\boxtimes L$ for the indicated $H$-action
+vanishes by the hypothesis on $\alpha$. Its $H$-linearizations
+form a torsor under $M$. The bundle is $G$-invariant. Transport
+by any lift of $t$ acts on this torsor independently of the scalar
+chosen for that lift. Its linear part is $\varphi^*$, since
+$\varphi^2$ is inner. Its square is the identity since $t^2=d\in H$.
+The displacement of a chosen linearization therefore lies in
+$\ker(1+\varphi^*)$. Changing the linearization by a character
+makes it fixed by $t$. For this choice a lift $T$ of $t$ intertwines
+the $H$-action with its conjugate. Its square differs from the
+chosen lift of $d$ by a scalar. Rescale $T$ by a square root to
+obtain a $G$-linearization.
+
+Descend to $S$ and pull back to $(C\times C)/H$. On this intermediate
+cover the pullback by $(1,c)$ changes the $H$-linearization by the
+displayed commutator character or its inverse, according to the
+direction of comparison. Indeed, a lift of $c$ on the second copy
+of $L$ commutes with the lift of $\varphi(h)$ up to precisely
+that scalar. The scalar used to make the product action linear
+cancels from the commutator. A nontrivial character yields a
+different line bundle by constancy of the units on $C\times C$.
+The line bundles on $S$ must already be different.
+When $L$ has finite order, so does the descended bundle by the norm
+for the finite \'etale map $C\times C\to S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:mixed} for $|G|=256$]
+In both presentations of $G$ the derived group is elementary abelian
+of rank five, generated by $g_4,\ldots,g_8$. Indeed $g_4,g_5,g_6$
+occur as commutators of the first three generators and $g_7,g_8$
+as commutators with $g_4$. The indicated five commute and square to
+one, the quotient has order at most eight, and $|G|=256$.
+Moreover the third lower central subgroup lies in the central
+subgroup generated by $g_7,g_8$.
+
+Let $x,y,(xy)^{-1}$ be branch generators of $H$. Set
+\[
+         w=[x,y],\qquad u=[x,w],\qquad v=[y,w].
+\]
+Then $u,v$ are central and $H'=\langle w,u,v\rangle$ has order
+at most eight. Since $H_{\rm ab}$ is generated by two elements
+of order dividing four, $|H|=128$ forces equality and
+$H_{\rm ab}=(\mathbb Z/4)^2$. Consequently $H$ is presented by the
+displayed commutators, $x^4=y^4=w^2=u^2=v^2=1$, and centrality
+of $u,v$. Indeed these relations give at most $128$ normal words
+$x^a y^b w^e u^f v^g$. A central word must have $a,b$ even by
+passage modulo $\langle u,v\rangle$. Using
+$[x^2,y]=u$ and $[y^2,x]=v$ in the two commutators with $x,y$
+then gives $a=b=e=0$ in the normal ranges. Thus
+$Z(H)=\langle u,v\rangle$.
+
+The map $H_{\rm ab}/2\to H/G'$ is an isomorphism, as both sides
+have order four and $G_{\rm ab}$ has exponent two. The three branch
+labels are the three nonzero elements. Moreover $\varphi$ on
+$H_{\rm ab}$ has the form $I+2B$ for a matrix $B$ over $\mathbb F_2$.
+We show that $B$ has no eigenvector over $\mathbb F_2$.
+Otherwise a branch generator $g$ representing such a vector would
+satisfy $\varphi(g)=g^{\pm1}w^e u^f v^j$, whence
+\[
+                 \varphi(g)^2=g^2[g,w]^e .
+\]
+Choose $h$ with class independent of that of $g$ modulo two.
+Then $[h,g]$ equals $w$ modulo $\langle u,v\rangle$ and squares
+to one. Therefore $hg^2h^{-1}=g^2[g,w]$. In either case
+$\varphi(g)^2$ is conjugate to $g^2$. This would give fixed
+points of $g^2\ne1$ on both factors, contradicting freeness.
+Thus $B$ and $I+B$ are invertible, so on the dual group $M$
+\[
+             \ker(1+\varphi^*)=2M=(1-\varphi^*)M .
+\]
+
+We next construct one invariant obstruction class of order two
+realized by a torsion line bundle.
+Let $E=\mathbb F_2^4$ with basis $e_0,e_1,e_2,e_3$ and let $N$
+send $e_i$ to $e_{i+1}$ and $e_3$ to zero. Write $T=1+N$ and
+$P=E\rtimes\langle T\rangle$. Then $T^4=1$ and $Z=(e_3,1)$ is a
+central involution. Put $X=(0,T)$, $Y=(e_0,1)$. In $P$ one has
+\[
+ [X,Y]=e_1,\quad [X,e_1]=e_2,\quad [Y,e_1]=1,\quad [X,e_2]=Z,
+\]
+where elements of $E$ stand for the corresponding translations.
+Write $\overline P=P/\langle Z\rangle$. There is a homomorphism
+$H\to\overline P^2$ given by $x\mapsto(X,Y)$ and $y\mapsto(Y,X)$
+modulo the two copies of $Z$. Pulling back
+\[
+        (P\times P)/\langle(Z,Z)\rangle\longrightarrow\overline P^2
+\]
+gives a central extension $\widetilde H$ of $H$ by a central
+involution $\epsilon$ represented by $(Z,1)$. Its presentation is
+the one for $H$ with the new central involution and the changes
+\[
+          [\widetilde x,\widetilde u]
+         =[\widetilde y,\widetilde v]=\epsilon
+\]
+in place of the corresponding commutation relations. Indeed these
+relations hold in the pullback and allow collection into at most
+$256$ words, its exact order.
+
+We verify invariance under every automorphism inducing the identity
+on $H_{\rm ab}/2$. Pick arbitrary lifts of the images of $x,y$.
+Their first $P$-coordinates have representatives of the form
+\[
+         X'=(a,T^p),\qquad Y'=(b,T^q),
+         \qquad a_0=0,\quad b_0=1,\quad
+                 p\ \text{odd},\quad q\ \text{even}.
+\]
+Their fourth powers are trivial, as the four-term norm for $T^p$
+is $N^3$ and that for $T^q$ is zero. Their commutator in $P$ is
+\[
+    W'=(1+T^p)b+(1+T^q)a\equiv e_1\pmod{N^2 E}.
+\]
+Hence $(1+T^p)W'\equiv e_2\bmod N^3E$ and
+$(1+T^q)W'\in N^3 E$. The only nontrivial commutator of $X',Y'$
+with these last two translations is the first with the first,
+giving $Z$. In the second $P$-coordinates the roles of the
+generators are reversed. The two exceptional commutators give
+the same $\epsilon$ in the quotient, so all relations hold in the
+pullback. This produces an automorphism of $\widetilde H$ fixing
+$\epsilon$, since it induces an
+automorphism on the quotient and on the kernel.
+
+The construction with two factors ensures that the branch orders
+are preserved. Indeed $(XY)^4=(YX)^4=Z$, so
+$(\widetilde x\widetilde y)^4=1$ after dividing by
+$\langle(Z,Z)\rangle$. Thus the triangle group of signature
+$(4,4,4)$ surjects onto $\widetilde H$ by the two chosen lifts.
+They generate because their iterated commutators contain $\epsilon$.
+Riemann existence gives a connected cover $\widetilde C\to C/H$
+factoring through $C$, and $\widetilde C\to C$ is an \'etale
+double cover by equality of the inertia orders. The anti-invariant
+summand of its direct image of the structure sheaf is a two-torsion
+line bundle $L$ on $C$. It is $\widetilde H$-linearized with
+$\epsilon$ acting by $-1$. Its obstruction $\alpha$ is the pushout
+of the extension by $\epsilon\mapsto-1$. It is
+$\varphi^*$-invariant and killed by two. Pairing the lift of
+$u^f v^g$ with the lifts of $x,y$ gives $(-1)^f,(-1)^g$.
+Thus every nonidentity $c\in Z(H)$ is detected by this single
+class, since $\varphi$ is surjective.
+Lemmas~\ref{st:mixed-normalization} and~\ref{st:mixed-descent}
+finish the proof in these four components.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:mixed} for $|G|=64$]
+We give the group reduction explicitly so that possible extra
+automorphisms of special branch configurations are covered.
+Put $H'=\langle z\rangle$ and $A=Z(H)/\langle z\rangle$.
+The group $H/Z(H)$ is a plane over $\mathbb F_2$ with precisely
+two nonzero classes represented by involutions. Call them the
+two reflection classes. In the branch vector each class occurs an
+even positive number of times, by generation and the product
+relation. There are therefore two of each and one central
+involution $b$. Since $H_{\rm ab}$ has rank four, the only
+relation among the five images in $H_{\rm ab}$ is their sum.
+In particular the two pairwise differences within the reflection
+classes form a basis of $A$ and their sum is the image $\bar b$.
+Freeness gives $\varphi(b)=zb$ since $\varphi$ preserves the set
+of central elements and $\bar b$ is fixed as shown below.
+
+Here are details of the last assertion and the normal form.
+Within each reflection class the images of the inertia elements
+in $H_{\rm ab}$ are a two-point affine line in a torsor under $A$.
+A noncentral involution has precisely its two lifts modulo
+$\langle z\rangle$ as conjugates. Freeness says that each affine
+line transported by $\varphi$ is disjoint from the inertia line
+in the target class. Disjoint lines in this plane are parallel.
+Thus $\varphi$ permutes the two differences exactly as it permutes
+the reflection classes. This fixes $\bar b$, and freeness excludes
+$\varphi(b)=b$. If it interchanged the differences, a central lift
+$a$ of the first difference would satisfy
+$\varphi(a)=abz^e$. Applying $\varphi$ twice would give $az$,
+contrary to the innerness of $\varphi^2$. Thus $\varphi$ is the
+identity on $A$.
+
+The map $\bar c\mapsto\varphi(c)c^{-1}$ on $A$ has values in
+$\langle z\rangle$ and sends $\bar b$ to $z$. Exactly one of the
+two differences maps to one. Label this the second difference,
+and denote a central lift by $a$. Choose $s$ and $sr$ to be a
+branch generator in the first and in the second reflection class,
+respectively. Then $r^2=z$, $srs=r^{-1}$, and
+\[
+ H=\langle r,s\rangle\times\langle a,b\rangle,\qquad
+        s,\ sab,\ sr,\ sra,\ b
+\]
+give the five inertia elements up to conjugacy and reordering.
+The two translations induced by $\varphi$ on the reflection classes
+in $H_{\rm ab}$ have the forms
+$\delta_1\in\{\bar a,\bar b\}$ and
+$\delta_2\in\{\bar a+\bar b,\bar b\}$, by disjointness.
+Write $\varphi(c)c^{-1}=z^{\lambda(\bar c)}$ for $c\in Z(H)$.
+The action of $\varphi^2$ on $s,sr$ multiplies them by
+$z^{\lambda(\delta_1)}$ and $z$, respectively. Since
+$[s,sr]=z$ and $\varphi^2=\operatorname{Inn}(d)$, this gives
+$d\equiv s(sr)^{\lambda(\delta_1)}\bmod Z(H)$.
+Now $\varphi(d)=d$ in $H_{\rm ab}$ forces
+$\delta_1+\lambda(\delta_1)\delta_2=0$. Thus both translations
+are $\bar b$.
+
+Replacing $t$ by $ht$ for a suitable $h\in H$ removes the two
+possible central factors $z$ in the formulas for $\varphi(s)$ and
+$\varphi(sr)$, since conjugation by $s$ or $sr$ changes just one.
+This change of $t$ is accompanied by the corresponding change of
+the second coordinate in the normal form of the mixed action.
+We have
+\[
+  \varphi(r)=r,\quad\varphi(s)=sb,\quad
+  \varphi(a)=a,\quad\varphi(b)=zb,\quad d=ra^j
+  \quad(j\in\{0,1\}).
+\]
+Indeed $d$ is $r$ times a fixed central element, and replacing $t$
+by $bt$ changes $d$ by $z$ without changing $\varphi$.
+It follows that $G'=\langle z,b\rangle$ and the five branch
+elements have distinct images in $H/G'$.
+Lemma~\ref{st:mixed-normalization} leaves just $c=z$ as a
+possible nonidentity element. We can equally use the lift $(z,1)$.
+
+To test this lift it suffices to construct one finite character.
+Let $\Gamma$ be the orbifold group of the sphere with five cone
+points of order two, mapping onto $H$ by the generating vector
+of the cover. The deck group $\Pi$ of the bidisc is the preimage
+of $G$ under
+\[
+  (\Gamma\times\Gamma)\rtimes\langle\sigma\rangle
+       \longrightarrow (H\times H)\rtimes\langle\sigma\rangle ,
+\]
+where $\sigma$ interchanges the factors. Indeed $\Gamma$ is the
+group of lifts of $H$ to the disc, and the preimage is exactly
+the group of lifts of the indicated action on $C\times C$.
+
+Use the central extension $D$ of $H$ with elements
+$R^i S^l A_0^m B^n Q^q$ mapping to $r^i s^l a^m b^n$, with
+$i$ modulo four and the other exponents modulo two. Its product is
+\[
+ (i,l,m,n,q)(i',l',m',n',q')
+  =\big(i+(-1)^l i',\,l+l',\,m+m',\,n+n',\,
+                  q+q'+n(i'\bmod 2)\big).
+\]
+Associativity follows from bilinearity of the last correction on
+the abelianization. Here $Q$ is central, and $BRB=QR$.
+Each of the five inertia classes lifts to involutions.
+The product of any chosen lifts of the ordered branch generators
+is in $\langle Q\rangle$, and changing one lift by $Q$ makes
+the product one. This gives $\Gamma\to D$, surjective because
+$[B,R]=Q$ and the image maps onto $H$.
+
+Consequently $\Pi$ surjects onto the preimage $P$ of $G$ in
+$(D\times D)\rtimes\langle\sigma\rangle$. Its factor preserving
+subgroup consists of pairs
+\[
+    \big((i,l,m,n,q),\ (i+2n,l,m,n+l,q')\big).
+\]
+On these pairs define $\chi_0=\mathrm i^{\,i}(-1)^{q+q'}$,
+where $\mathrm i^2=-1$. In a product the two corrections to
+the last coordinates sum to $l(i'\bmod 2)$. This cancels the
+change from $i+i'$ to $i+(-1)^l i'$, so $\chi_0$ is a character.
+Conjugating by $T=(1,RA_0^j)\sigma$ replaces the first exponent
+by $i+2n$ and the sum of the last coordinates by $q+q'+n$.
+Hence $\chi_0$ is invariant, and as $\chi_0(T^2)=\mathrm i$,
+it extends to a character $\chi$ on $P$ by assigning a primitive
+eighth root of unity with square $\mathrm i$ to $T$.
+
+A lift of $(z,1)$ to the bidisc can be chosen to map to
+$(R^2,1)$ in $D\times D$. Its conjugation sends $T$ to
+$(R^2,R^2)T$, on which $\chi$ changes sign. This yields distinct
+finite characters of $\Pi$ and hence distinct line bundles on $S$.
+This excludes the last possible nonidentity element.
+\end{proof}
+
+\begin{corollary}\label{st:mixed-modulus}
+For a positive integer $m$ the action on $H^1(S,\mathbb Z/m)$
+is faithful for every surface in Theorem~\ref{st:mixed}
+if and only if $8\mid m$. For the four rigid components alone
+the uniform criterion is $4\mid m$.
+\end{corollary}
+\begin{proof}
+By the first homology groups recorded in
+\cite[Table 1]{st:flmixed}, the exponents divide eight in all
+five components and four in the rigid components. Hence the
+two divisibility conditions suffice, by duality for finite
+abelian groups. One of the rigid surfaces has
+$H_1(S,\mathbb Z)\simeq(\mathbb Z/4)^3$. Its quotient
+$G_{\rm ab}\simeq(\mathbb Z/2)^3$ is the whole reduction modulo
+two. In the proof for $|G|=256$, the nonidentity automorphism
+$(1,u)$ normalizes $G$ and acts trivially on $G_{\rm ab}$.
+Indeed $\varphi$ fixes $u,v$ since
+$[\varphi(x),\varphi(y)]$ equals $w$ modulo $\langle u,v\rangle$,
+and the commutators of $\varphi(x),\varphi(y)$ with $w$
+equal $u,v$. This proves necessity for the four rigid components
+together.
+
+For $|G|=64$ consider the nonidentity automorphism $(z,1)$.
+We compute its action on the entire abelianization of $\Pi$.
+Let $K=\ker(\Gamma\to H)$, and work in
+$\Lambda=\Gamma/[\Gamma,K]$, so that the image of $K$ is central.
+This loses no information for the present computation. Indeed
+$[\Gamma,K]$ in either factor lies in $[\Pi,\Pi]$ because
+the projections of the factor preserving subgroup $\Pi_0$
+onto both copies of $\Gamma$ are surjective. In $\Pi_{\rm ab}$
+the images of $(k,1)$ and $(1,k)$ are equal for $k\in K$, by
+conjugation by a lift of $t$.
+
+Use new capitals $S_1,R_1,A_1,B_1$ for lifts to $\Lambda$.
+Choose $S_1,S_1R_1,S_1R_1 A_1,B_1$ to be involutions lifting
+$s,sr,sra,b$, using the inertia conjugacy classes. Then
+$S_1 R_1 S_1=R_1^{-1}$. The element $A_1^2$ is central and
+is inverted by $S_1R_1$, hence $A_1^4=1$.
+The commutators of $A_1,B_1$ with $R_1,S_1$ are central and
+square to one, since $A_1^2$ and $B_1^2$ are central.
+In particular $R_1^2$ commutes with $A_1,B_1$.
+
+The image of $R_1^4$ in either factor is zero in $\Pi_{\rm ab}$.
+In fact the commutator of the two elements
+\[
+       (S_1,S_1B_1),\qquad (B_1,R_1^2B_1)
+\]
+of the image of $\Pi_0$ is
+\[
+       ([S_1,B_1],\,R_1^{-4}[S_1,B_1]).
+\]
+The two copies of $[S_1,B_1]$ cancel as just explained. It follows
+that conjugation by $(R_1^2,1)$ is trivial on the image of
+$\Pi_0$ in $\Pi_{\rm ab}$. On the other coset take
+$T_1=(1,R_1 A_1^j)\sigma$. The change in its class is represented
+by $(R_1^2,R_1^{-2})$, and this has the same class as $T_1^4$.
+Indeed $(R_1 A_1^j)^2=R_1^2 k$ for a central element $k$ over
+the identity with $k^2=1$, and the two copies of $k$ cancel.
+The change is nonzero by the eighth order character constructed
+above. Thus the automorphism acts trivially modulo four.
+For a finite abelian $2$-group, reduction modulo $m$ for
+$8\nmid m$ factors through reduction modulo four. This proves
+necessity for the five components together.
+\end{proof}

@@ -1,0 +1,429 @@
+\section{Specialization of a table of correspondences}
+\label{cor:sp}
+
+For a smooth connected projective $Y$ write $\mathcal C^{\rm et}_r(Y)$
+for the members of $\mathcal C(Y)$ whose normalizations are
+\'etale of degree $r$ over the first copy of $Y$. The second
+projection is then \'etale as well, by the ramification formula
+and equality on $c_1(K_Y)$. Here and below the two maps from the
+normalization are ordered. We first treat this part of the
+correspondence algebra, whether or not it is the whole algebra.
+
+Let $\mathcal Y\to S$ be a smooth projective family of connected
+positive-dimensional varieties over a smooth connected complex
+quasi-projective base. Assume
+\begin{equation}\label{cor:novf}
+ \begin{gathered}
+  Y_s\text{ is not uniruled, and } H^0(W,T_W)=0\\
+  \text{for every connected finite \'etale cover }W\to Y_s
+                  \text{ and every }s\in S(\mathbb C).
+ \end{gathered}
+\end{equation}
+For example, the second condition follows from the first if
+$e(Y_s)\ne0$. Indeed every such cover is non-uniruled and has
+nonzero Euler characteristic. Its connected automorphism group
+is an abelian variety, since a nontrivial connected affine part
+would give a covering by rational curves. By Nishi--Matsumura
+\cite[Theorem 2]{gen:brion} a faithful abelian variety action has
+finite stabilizers. Any nonzero vector in its Lie algebra would
+give a nowhere zero vector field, contradicting the Euler number.
+Vanishing also holds for covers of varieties of general type.
+
+For a nonclosed geometric base point the table below means the
+geometric fibre of the indicated algebraic parameter spaces.
+Ordinary rational Betti comparisons are made on complex fibres.
+One can equivalently transport these finite lists from the very
+general points of the corresponding irreducible base stratum.
+
+\begin{theorem}\label{cor:sptable}
+Under \eqref{cor:novf} the following statements hold.
+\begin{enumerate}
+\item For each $r$ there is a finite unramified $S$-scheme
+$\mathcal D_r$ with fibre $\mathcal C^{\rm et}_r(Y_s)$. It
+parametrizes the two maps from the normalization, up to simultaneous
+isomorphism. The function $s\mapsto|\mathcal C^{\rm et}_r(Y_s)|$
+is upper semicontinuous.
+\item In a specialization the integral terms remain integral,
+retain their degrees and remain distinct. Transposition and every
+product, including all its multiplicities, are preserved. More
+precisely, after taking a strict henselian neighbourhood of a point
+$s$, every geometric fibre of the table injects into the table at
+$s$ as a based algebra with involution. Here the basis is the set of
+integral terms and coefficients may be taken in $\mathbb Z$.
+\item In each fixed degree $d$, the finite cohomology isomorphisms
+$Y_s\to Q$ of Lemma~\ref{cor:intermediate} whose associated
+correspondences all belong to the \'etale part are indexed by
+another finite unramified $S$-scheme. These indices specialize
+injectively, preserving all inclusions and degrees.
+\end{enumerate}
+If in addition every $Y_s$ satisfies the volume form hypothesis
+of Theorem~\ref{cor:unram}, these assertions apply to the entire
+table and all the quotients. A finite optimal bound $M_{Y_s}$
+at the special point is then a multiple of the optimal bound on
+each generizing fibre.
+\end{theorem}
+
+\begin{proof}
+\emph{Labelling the first cover.}
+We work \'etale locally on $S$, choosing a section $y$ of
+$\mathcal Y\to S$. First label all $r$ sheets of a connected
+\'etale cover $p:Z\to Y_s$ over $y_s$. A labelled cover has no
+automorphisms. These covers form a finite \'etale parameter
+space over the base with a universal labelled cover. We recall
+the construction. By differentiable local triviality and the
+section the fundamental group of the total space is the
+semidirect product of the fibre group by the base group. In the
+homotopy sequence the connecting homomorphism from $\pi_2(S)$
+vanishes because of the section. The finitely generated fibre
+group has only finitely many transitive permutation actions on
+$\{1,\ldots,r\}$. Take the finite cover of the base given by
+the action on this set of representations. Over a stabilizer
+the representation extends to the semidirect product by making
+the base subgroup act trivially. This constructs the universal
+cover, algebraic by Riemann existence \cite{cor:ret}. The
+construction is local on analytic trivializations and descends
+uniquely with the labels. Equivalently, to compare two prospective
+families take the scheme of isomorphisms of their two covers
+over $\mathcal Y$ and select sections respecting the labels.
+It is finite \'etale over the base wherever the labelled fibre
+representations agree, with a unique such isomorphism there.
+Indeed a section of a finite \'etale map over a smooth proper
+family is a degree-one connected component on each fibre, and
+the components form a finite \'etale family by Stein
+factorization. This verification works after base change,
+including nilpotent thickenings.
+
+\emph{The second map.}
+On that base take the relative scheme of maps $v:Z\to\mathcal Y$
+with $v^*=p^*$ on each fibre. By Corollary~\ref{gen:proper} it is
+projective. The transported polarization is the pullback by $p$,
+hence ample. On each fibre it forces $v$ to be finite, and the
+ramification formula makes $v$ \'etale. Its relative tangent
+space is $H^0(Z_s,v^*T_{Y_s})=H^0(Z_s,T_{Z_s})=0$. Thus the
+scheme is unramified and finite. The same reasoning applies to
+maps on any fixed common \'etale refinement.
+
+\emph{Factoring out repetitions.}
+For any two such maps on a common connected cover the locus of
+equality is open and closed, since the diagonal of a separated
+unramified morphism is open and closed. Apply this to the
+restrictions of $v\operatorname{pr}_1,v\operatorname{pr}_2$ on
+the connected components of $Z\times_{p,\mathcal Y,p}Z$.
+These components can be labelled locally on the base by the
+same Stein factorization. The union of the components on which
+the two maps agree is an equivalence relation on the sheets
+of $p$. It is exactly equality of the second values over a
+geometric generic point. An accidental intersection of two
+different branches over a smaller subset does not enter this
+relation. The quotient by it is finite \'etale over
+$\mathcal Y$, as can be checked after splitting $p$ \'etale
+locally. The second map descends, and on each fibre the two
+resulting maps are jointly birational onto their image. The
+quotient is thus its normalization.
+
+The condition that the relation consist just of the diagonal
+selects an open and closed subscheme. Forgetting the labels
+there is quotient by the symmetric group on $r$ letters. Its
+action is free because an automorphism commuting with the two
+maps is generically the identity. The quotient is again finite
+unramified. It descends across choices of the section $y$,
+since it classifies the unlabelled pairs, which have no
+automorphisms. This gives $\mathcal D_r$. Upper semicontinuity
+follows from the fibre lengths of its finite algebra. For
+example, over a strictly henselian local ring a finite
+unramified scheme is a disjoint union of closed subschemes of
+the base. Indeed the algebra splits into local factors and the
+unit generates each factor as a module by Nakayama's lemma.
+
+\emph{The multiplication table.}
+Start with two pairs $(p,v)$ and $(p',v')$ and take the fibre
+product along $v,p'$. It is finite \'etale over $\mathcal Y$
+through either outside map. Split it into its fibrewise connected
+components locally. On each such component the preceding
+equivalence relation for the two outside maps gives the
+normalized joint image. Its multiplicity is the size of a class
+of that relation, locally constant because all maps being
+counted are finite \'etale. The resulting terms define sections
+of the corresponding $\mathcal D_j$. Equality of sections is
+again open and closed. The same construction allows interchange
+of the two maps. On a strictly henselian local base the
+branches through a given geometric point have a unique
+specialization. On the closed local subscheme where any finite
+list occurs, the product calculation just given applies down
+to the closed point. It proves the simultaneous assertion,
+including injectivity. It also shows that the cycle limit is
+the integral term in question, by proper pushforward of the
+family of fundamental cycles from the normalized source.
+
+\emph{Finite quotients.}
+By the double coset description a union of finitely many
+terms comes from a subgroup $J$ containing $H$ if and only if
+it contains the identity and is closed under transpose and
+under taking all terms of every product. In fact the corresponding
+union of double cosets is then closed under inverses and products,
+and conversely the generic fibre computation in
+Proposition~\ref{cor:compose} gives every double coset in a
+product. The index $[J:H]$ is the sum of the degrees. For sum
+$d$ only terms of degree at most $d$ are needed. Take ordered
+lists of distinct terms with this sum, check these conditions
+on the finite products of the $\mathcal D_j$, and divide by
+permutations of the list. Distinctness and all the checks are
+open and closed by the preceding construction. This yields the
+claimed finite unramified scheme by Lemma~\ref{cor:intermediate}.
+It indexes quotients up to isomorphism of their targets.
+
+Under the additional hypothesis, Theorem~\ref{cor:unram} applies
+to every term. If the special table is finite, the generizing
+table is finite and its image defines a subgroup of the special
+group containing $H$. The last assertion now follows from
+multiplicativity of finite indices and Theorem~\ref{cor:finite}.
+\end{proof}
+
+\subsection{Where the table is locally constant}
+
+\begin{corollary}\label{cor:spcy}
+Under \eqref{cor:novf}, suppose that for every finite \'etale
+map $v:Z\to Y_s$ with connected source the map
+$\mu_{v,J}$ of \eqref{gen:mu} is injective for some $J$.
+Then all $\mathcal D_r$ and all the schemes indexing the
+quotients above are finite \'etale. The tables with their
+integral bases, involutions and multiplication are locally
+constant, with parallel transport along paths.
+
+In particular, for a smooth projective family with
+$K_{Y_s}\simeq\mathcal O_{Y_s}$ and finite fundamental group,
+the \emph{entire} table is finite and locally constant. The
+optimum $M_{Y_s}$, its realizing degree on the universal
+cover, and the lattice of finite cohomology isomorphisms are
+constant up to monodromy. All these finite tables can be
+labelled by one finite \'etale base change.
+\end{corollary}
+\begin{proof}
+In the labelled construction $v^*=p^*$ is Hodge compatible on
+every fibre because $p$ exists throughout. Theorem~\ref{gen:hodge}
+gives \'etaleness at each realization. The remaining operations
+are taking open and closed subschemes, products and free finite
+quotients. The product construction commutes with transport,
+including the multiplicities.
+
+For a trivial canonical bundle the injection follows by evaluation
+at a nowhere zero volume form. On every connected finite \'etale
+cover the first Betti number is zero by finiteness of the
+fundamental group, and there are no vector fields by
+Nishi--Matsumura. The universal cover is finite and
+Theorem~\ref{cor:unram} controls all terms. Only degrees dividing
+the order of the fundamental group can occur, so a single finite
+base change kills the resulting permutation monodromy. The
+universal cover attains the optimum by the same theorem.
+\end{proof}
+
+\begin{remark}
+When $K_Y$ is trivial and $\pi_1(Y)$ is infinite, the
+Bogomolov--Beauville decomposition \cite[Th\'eor\`eme 1]{gen:beau-bb}
+gives a finite \'etale cover with a positive-dimensional abelian
+factor. Translation of this factor gives infinitely many distinct
+maps in a single fibre. Each prescribed map can be repeated
+by only finitely many translations because the deck group
+is finite. Thus for a smooth projective target with trivial
+canonical bundle the finiteness of $M_Y$ is equivalent to
+finiteness of the fundamental group. The question about numbers
+of connected components survives in the other case.
+\end{remark}
+
+\subsection{Allowing a correspondence to split}
+
+We now give a different specialization theorem. The covers may
+ramify and a single term may split. The information retained
+by the whole product table is stronger than the information
+in the homology class of one limiting cycle.
+
+Take a smooth connected complex curve $B$ with a marked point $0$
+and a smooth projective family $\mathcal Y\to B$ as above. By a
+finite list of correspondences off $0$ we mean families of
+integral terms on a dense open of $B$ in the relative product.
+We allow a finite change of pointed curves and shrinking around
+$0$. Take cycle limits, using the closure of each family
+and the fundamental cycle of its special fibre. The same
+language applies to any finite list of products by adjoining
+their terms after a finite base change.
+
+\begin{theorem}[Specialization at a fibre separated by jets]
+\label{cor:spjet}
+Suppose only that some tuple of global holomorphic differential
+forms on $Y_0$ has a generically finite $\rho_k$.
+\begin{enumerate}
+\item Every integral term specializes to a sum of distinct
+integral terms on $Y_0$ with coefficient one and with the same
+total degree. Distinct terms on the general fibre give sums
+with disjoint sets of terms.
+\item Specialization respects transposition, multiplication and
+all the multiplicities in products. In particular a finite
+table closed under taking terms, products and transposes,
+containing the identity, gives such a table of the same
+total degree on $Y_0$ by taking the supports of its limits.
+\item The optimum for a very general fibre is finite and
+divides $M_{Y_0}$. For every finite cohomology isomorphism
+of degree $d$ on a very general fibre there is one of degree
+$d$ on $Y_0$ after spreading the data and specializing.
+\end{enumerate}
+No rank condition on the nearby evaluation maps is needed.
+\end{theorem}
+
+\begin{proof}
+\emph{The components of the limit.}
+For a general term of degree $r$, the cycle class is
+$r[\Delta]$ by Theorem~\ref{cor:cycle}. Its specialization
+is $r[\Delta_{Y_0}]$ by the same compatibility as in the proof
+of Theorem~\ref{gen:limit}. By Theorem~\ref{cor:jetgraph}
+every limiting component is itself in $\mathcal C(Y_0)$.
+Both projections of every such component are finite and
+generically \'etale. This already gives equality of total
+degrees with multiplicities.
+
+\emph{The absence of collisions.}
+Work at a general point $(x,y)$ of one limiting component.
+For the finite list use the sum of the distinct generic supports.
+Over the generic point of the first copy of $Y_0$ it is a
+finite family over the first projection. Indeed the closure
+projects properly and is quasi-finite there by the preceding
+paragraph. After a finite base change in the curve parameter
+all the branches can be written locally analytically as graphs
+\[
+                     z\longmapsto b_i(z,t)
+\]
+near a general $x$ and $t=0$. We justify this description.
+Normalize the total closure first. The branch divisor of its
+finite projection, away from the special fibre, has closure
+missing a general $x$ on that fibre. Shrink to a polydisk
+times a disk in local smooth coordinates. Over the punctured
+disk the finite cover is unramified and splits after $t\mapsto
+t^N$, since the only monodromy is around the puncture. Finite
+normalization across the special fibre is then the disjoint
+union of copies of the base by normality of the base. Alternatively
+the coordinate functions of the branches extend by boundedness.
+Each branch contributes once to the limiting cycle. This follows
+by pushing the special Cartier fibre down from the normalization
+and the projection formula, since the map is generically of degree
+one on every total component. Taking the base change first does
+not change the limiting cycle. The maps $b_i(\,\cdot\,,0)$ have
+invertible differential at general $x$, by separability on
+each limiting component.
+
+Extend the tuple $\Theta$ on $Y_0$ to relative holomorphic
+forms $\Theta_t$ over a small disk, using local freeness and
+base change for the Hodge bundles. On each branch
+\[
+                 b_i(\,\cdot\,,t)^*\Theta_t=\Theta_t.
+\]
+This holds over the punctured disk by equality on cohomology,
+then across the centre by extension. If two branches specialized
+to the same germ, the local map $b_j b_i^{-1}$ would preserve
+$\Theta_t$ and equal the identity at $t=0$. If it differed from
+the identity, its first nonzero term would be
+$t^h v$ with $h>0$ and a nonzero local holomorphic vector field
+$v$ on $Y_0$. Comparison of the coefficients of $t^h$ gives
+$\mathcal L_v\Theta_0=0$. The contributions from the variation
+of the tuple cancel. This contradicts
+Proposition~\ref{cor:formalrank}. Thus there are no repetitions
+within or between the limiting cycles.
+
+\emph{The algebra.}
+Compute any displayed product over a general point in the first
+factor, excluding the finitely many closed exceptional loci for
+all the intermediate branches and outside terms. There are exactly
+$r_Dr_E$ composable strings of local branches. Each specializes
+by composing the two local limits. Strings with identical final
+germs on the general fibre still give identical final germs,
+and two distinct final germs cannot coalesce by the preceding
+argument applied to the list of final terms. This proves the
+multiplicities and the compatibility with multiplication. The
+other operations follow directly, as does preservation of
+inclusions of finite closed tables.
+
+\emph{Spreading and the optimum.}
+For each $r$, integral representatives of $r[\Delta]$ form a
+constructible finite type parameter space. The product
+polarization gives a fixed degree. Use Chow parameters with the
+reduced integral locus, stratify it into smooth loci with flat
+families of integral supports, and test equality of the classes
+on each connected stratum by transport. Flatness and the
+compatibility of cycle class with restriction to a smooth
+curve give this last assertion. See also
+Section~\ref{gen:images}. Distinctness and any fixed finite
+table of products are constructible conditions. For the latter,
+on each irreducible parameter stratum pass to a finite extension
+of its generic field to separate the geometric components of
+the normalizations, the fibre products and their images. The
+generic degrees and the identifications of the images persist
+on a dense open by generic flatness and geometric integrality.
+Apply noetherian induction to the complement.
+
+Consequently any finite set of distinct terms or prescribed
+finite product table occurring at a very general point spreads
+over a finite cover of a dense open of the curve. There are only
+countably many choices of the discrete data, and a dominant
+finite type parameter space admits a generically finite
+multisection. The first part bounds the sum of the degrees of
+every such list by $M_{Y_0}$, finite by
+Theorem~\ref{cor:jetfield}. The entire very general table is
+therefore finite. Specialize it, or the closed table of any one
+of its quotients. Its image, after taking terms, is closed
+under products and transpose and contains the identity. As in
+Theorem~\ref{cor:sptable} it defines a subgroup containing $H$
+on $Y_0$ of exactly that index over $H$. The claims follow.
+\end{proof}
+
+\begin{corollary}\label{cor:spjump}
+Let $\mathcal Y\to S$ be a smooth projective family with
+connected fibres over a complex variety of finite type. Suppose
+that on each fibre the full tuple of holomorphic differential
+forms of positive degree has a generically finite $\rho_k$ for
+some $k$, possibly depending on the fibre. Then the entire
+table has only finitely many possible multiplication tables
+with degrees, up to labelling, on a finite constructible
+stratification. For every $d\ge1$ both sets
+\[
+ \{s:d\mid M_{Y_s}\},\qquad
+ \{s:Y_s\text{ admits a finite cohomology isomorphism of degree }d\}
+\]
+are Zariski closed. In particular the optimum is bounded and
+upper semicontinuous. This applies whenever all canonical maps
+are generically finite, including when they have base divisors.
+\end{corollary}
+\begin{proof}
+Work on smooth irreducible strata and choose frames of the
+Hodge bundles locally. At fixed $k$ the incidence of two points
+in the same fibre whose lists are related by a $(k+1)$-jet is
+constructible. It is given in relative \'etale coordinates by
+polynomial equations in the frame coefficients with invertible
+linear part. For a general first point of a fibre its second
+points are exactly a general orbit fibre of $\rho_k$, on the
+open of the geometric quotient. Indeed the open in the closure
+of lists is invariant, so no other point with the same orbit
+can lie outside it. Frames on the whole fibre give the same
+closure as on a dense open. Fibre dimension for constructible
+sets thus tests the full rank condition constructibly. Where
+the general fibre of this incidence is finite its cardinality
+is uniformly bounded, by quasi-finite stratification. This
+cardinality is $[\mathbb C(Y_s):F_k]$.
+
+The countably many constructible full rank loci cover $S$.
+Over the uncountable field $\mathbb C$ one must contain a
+dense open of any given irreducible component. Noetherian
+induction gives finitely many orders and a uniform bound on
+the degrees needed above. Apply Theorem~\ref{cor:jetfield}
+and the constructibility of fixed finite tables in the proof
+of Theorem~\ref{cor:spjet}. This gives a finite stratification
+as asserted. The two constructible sets in the statement are
+closed under specialization along pointed curves by that
+theorem, using a curve with punctured general part in the
+chosen stratum. By cutting an irreducible closure through any
+proposed boundary point and normalizing, this gives closedness.
+Since $M$ is bounded and can only increase by multiples, its
+upper level sets are also closed.
+\end{proof}
+
+There is a distinction between the displayed loci. Divisibility
+by $d$ of the index $[G:H]$ need not by group theory alone
+supply a subgroup between $H$ and $G$ of index $d$ over $H$.
+The second test retains the multiplication table.

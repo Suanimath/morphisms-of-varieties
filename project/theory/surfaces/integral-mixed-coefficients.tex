@@ -1,0 +1,430 @@
+\section{Finite coefficients on mixed quotients}
+\label{ia:mixed-coefficients}
+\roadmap{Can increasing the modulus make a detectable involution
+invisible? Which moduli work uniformly on the mixed quotients
+considered so far?}
+{Compute the torsion extension on first homology, then use
+duality to compare all classes in degree two with those that
+lift integrally. In geometric genus zero the answer also
+requires the action on a particular cellular complex.}
+
+\subsection{When even reduction modulo two misses the involution}
+\label{st:mixed-modtwo}
+
+Keep the exceptional situation of Theorem~\ref{ia:mixed-q1}. Put
+\[
+ \begin{aligned}
+ H^-&=\ker(1+\varphi:H\to H),&
+ R_-&=H^-/(1-\varphi)H,\\
+ F_+&=\overline{H^\varphi}\subset V,&
+ F_-&=\overline{H^-}\subset V .
+ \end{aligned}
+\]
+Write $T,T'$ for the torsion in $H_1(S,\mathbb Z)$ and
+$H_1(B,\mathbb Z)$ respectively, $B=S/\langle h\rangle$. Define
+\[
+   m=2k-2+\dim W_0,\qquad
+   \lambda=\dim_{\mathbb F_2}R_-,\qquad
+   j=\dim_{\mathbb F_2}\operatorname{im}
+                    (\bar d\wedge F_-\longrightarrow W_0),
+\]
+where the last arrow denotes projection. Here $R_-$ is killed
+by two since $\varphi$ acts by minus one on $H^-$.
+
+\begin{proposition}\label{st:mixed-q1-torsion}
+We have
+\[
+  T'\simeq R_-,\qquad
+  T\simeq C_4^j\oplus C_2^{\,m+\lambda-2j}.
+\]
+The group $2T$ is the image of $\bar d\wedge F_-$ in $W_0$.
+The complete image of the difference on first homology is
+\[
+    (h_*-1)H_1(S,\mathbb Z)
+        =(\bar\gamma+\overline{\varphi\gamma})\wedge V
+                 +\langle\bar d\wedge\bar\gamma\rangle
+                       \quad\text{in } W_0 .
+\]
+On integral degree two the difference contains
+$2H^2(S,\mathbb Z)_{\rm tors}$. The ranks of its reduction on
+the subspace of reductions of integral classes and on the whole
+of $H^2(S,\mathbb F_2)$ are respectively $m-j$ and $2(m-j)$.
+\end{proposition}
+
+\begin{proof}
+Use $\Lambda,\Lambda_E,\alpha,J$ from
+Lemma~\ref{ia:mixed-loss}. The character of the double
+cover lifts integrally, so every torsion class downstairs
+is represented by a class upstairs, for both $X\to S$
+and $X/\langle h'\rangle\to B$. This follows also from
+Lemma~\ref{ia:swap-character}. On $\Lambda$ the action is
+interchange. The sum $\Lambda\to\Lambda_E$ gives an
+isomorphism over $\mathbb Q$ after passage to coinvariants.
+Consequently $T'$ is the group of pairs $(x,-x)\in\Lambda$
+modulo differences of interchanged pairs. Under $x\mapsto
+\alpha(x)$ this group is
+\[
+             \ker(1+\varphi:J\to J)/(1-\varphi)J.
+\]
+Indeed the possible differences $u-v$ with $(u,v)\in\Lambda$
+are exactly those with $\alpha(u-v)\in(1-\varphi)J$.
+
+The indicated quotient is equally $R_-$. In fact on
+$J_0=\langle\gamma,\varphi\gamma\rangle$ the automorphism
+interchanges a basis. Both the kernel and the image of
+$1+\varphi=1-\varphi$ there are
+$\langle\gamma+\varphi\gamma\rangle$. A lift of an
+anti-invariant element of $J$ has norm in this line,
+and one may correct it by $\gamma$ to have norm zero.
+This proves surjectivity. An anti-invariant lift of a
+difference on $J$ is a difference on $H$ up to this same
+line, which consists of differences. This proves injectivity.
+
+Let $g\in H^-$ and choose a lift $A\in\Gamma$. Then
+$(A,A^{-1})\in K$ maps to the element of $T'$ given by $g$.
+Its image in $H_1(S,\mathbb Z)$ is torsion since the kernel
+in Lemma~\ref{ia:mixed-loss} is finite. Interchanging factors
+and conjugating the new second coordinate by $\widehat d$
+gives
+\[
+  2[(A,A^{-1})]=[(1,[\widehat d,A])]
+                      =\bar d\wedge\bar g\quad\text{in }W_0 .
+\]
+The possible $\bigwedge^2\varphi$ in the last identification
+disappears in the coinvariants. The kernel in
+Lemma~\ref{ia:mixed-loss} has order $2^m$ and exponent two.
+This proves both assertions about $T$.
+
+Conjugate by $(x_1,x_1)$, where $x_1$ is a meridian of
+$\Gamma$. For an element of $K$ with first monodromy $g$
+the change in $W_0$ is
+$(\bar\gamma+\overline{\varphi\gamma})\wedge\bar g$ by
+Proposition~\ref{ia:h1}. Every $g\in H$ occurs. For the
+additional generator $(1,\widehat d)\sigma$ of the deck
+group of $S$ the commutator is $(1,[x_1,\widehat d])$.
+These generators prove the first homology formula.
+In particular the difference kills $T$, since
+$\varphi\bar g=\bar g$ for $g\in H^-$ and the meridian
+pairs and commutators have zero difference.
+
+Next apply Proposition~\ref{ia:error} to $S\to B$.
+The alternating pairing of that proposition is zero.
+We give details because the vanishing of an integral cup
+product paired only with integral degree-one classes would
+not itself settle this assertion over $\mathbb F_2$.
+Use the finite map $p:B\to B_0$ to the bielliptic surface
+of Lemma~\ref{ia:swap-character}. This map induces an isomorphism
+on fundamental groups, by the two double covers and their
+identical sublattice $\Lambda$. Remove from $B_0$ the
+finite set of images of the singular points of $B$ and
+remove the full inverse image from $B$. Write $V_0,U_0$
+for these open sets. The class $w$ of the double cover
+above $U_0$ satisfies
+\[
+               w^2=c\bmod 2,\qquad p_*(w^2)=0,
+\]
+by the degree-one Bockstein identity and the norm computation
+$p_*c=0$ of Lemma~\ref{ia:mixed-cup}. Reduction commutes
+with this pushforward by oriented duality.
+
+Every class in $H^1(B,\mathbb F_2)$ is pulled back from
+$B_0$. Such a class on $B_0$ has a compactly supported lift
+on $V_0$, by the relative sequence for finitely many points.
+Compute the pairing using the pullback of this lift in the
+first factor. This is permissible since $p$ is proper, compact
+supports on the punctured quotient calculate relative cohomology,
+and extending by zero across any further deleted points gives
+a relative lift on the original punctured quotient. The
+projection formula applied to $p_*w^2=0$ now gives the
+asserted vanishing. With the two torsion groups computed
+above, Proposition~\ref{ia:error} gives the full rank
+$2((m+\lambda-j)-\lambda)=2(m-j)$.
+
+Finally let $A_2$ be the subspace of $V_2=H^2(S,\mathbb F_2)$
+of reductions of integral classes and put $N=h^*-1$ on $V_2$.
+Write $\ell=\dim N A_2$. The image in integral degree two
+has dimension $m$ by Theorem~\ref{ia:mixed-q1}, and its kernel
+under reduction is contained in $2H^2(S,\mathbb Z)_{\rm tors}$,
+of dimension $j$ by character duality. Thus $\ell\ge m-j$.
+On the other hand $N A_2$ pairs trivially with $A_2$, since
+integral torsion times an integral degree-two class vanishes
+in top degree. The map $N V_2\to A_2^\vee$ induced by the
+pairing has rank $\ell$ by nondegeneracy and self-adjointness
+of $N$. Its kernel contains $N A_2$. Thus $2\ell\le 2(m-j)$.
+This proves equality and the inclusion of all doubles in
+the integral image.
+\end{proof}
+
+\begin{corollary}\label{st:mixed-invisible}
+The involution is trivial on $H^*(S,\mathbb F_2)$ exactly when
+\[
+       k=1,\quad \dim V=2,\quad
+       \bar d\ne0,\quad F_++F_-=V .
+\]
+Then $T=C_4$, $T'=C_2$, and the integral difference in
+degree two is the subgroup of order two in a cyclic group of
+order four. The rational cohomology together with
+$H^2(S,\mathbb Z/n)$ detects all automorphisms uniformly on
+mixed surfaces of irregularity one exactly when $4\mid n$.
+\end{corollary}
+\begin{proof}
+We need $m=j$. In dimension three
+\[
+       j\le\dim(\bar d\wedge V)
+                      -\dim(\bar d\wedge F_+)
+\]
+before any further identifications. If $\varphi$ acts
+nontrivially on $V$, its fixed plane contains $\bar d,F_-$
+and the wedge of that plane maps to zero in the coinvariants
+of $W$. Indeed in a basis $x,y,z$ with $\varphi x=x+y$,
+$\varphi y=y$ and $\varphi z=z$, the generator $y\wedge z$
+is a difference. Thus $j=0$. If $\varphi$ acts trivially
+on $V$, we have $\dim W_0=3-\dim(\bar d\wedge F_+)>j$.
+This excludes dimension three.
+
+In dimension two $\dim W_0=1$. Equality requires $k=1$
+and $j=1$, which is exactly the displayed condition since
+$F_+$ is proper and contains $\bar d$. The two-primary part
+of $H^-$ is cyclic, as its order-two subgroup is the fixed
+line of $\varphi$ on $H[2]$. Hence $1\le j\le\lambda\le1$.
+The torsion assertions follow, and the first homology
+difference is contained in $2T$, since $W_0=2T$ here.
+Thus all degrees of cohomology modulo two are fixed by
+duality and the preceding proposition.
+
+For $4\mid n$ the integral difference in degree two
+survives reduction modulo $n$ since the torsion has
+exponent at most four. In the cases just found, every
+odd modulus has trivial action by universal coefficients,
+as the integral groups have only two-primary torsion.
+The Chinese remainder theorem proves necessity as soon
+as existence is shown.
+\end{proof}
+
+\begin{example}[A series with trivial action modulo two]
+\label{st:mixed-cyclic-series}
+For $a\ge1$ set
+\[
+ H=C_{2^a}e\oplus C_{2^{a+1}}f,\quad
+ \varphi e=-e+2f,\quad\varphi f=f,\quad d=f,\quad
+ \gamma=2^{a-1}e .
+\]
+Take two elliptic handles mapping to $e,f$ and two meridians
+both mapping to $\gamma$. These data define the connected
+cover and a mixed action, since $\varphi^2=1$ and $\varphi d=d$.
+The action is free. Indeed $\varphi\gamma=\gamma+2^a f$ differs
+from $\gamma$, and the square of every factor interchanging
+element has first component an odd multiple of $f$.
+The nontrivial rationally invisible involution exists by
+the two-curve description in irregularity two. Explicitly
+the only nontrivial characters contributing to the mixed
+tensor invariants upstairs are nontrivial on both
+$\gamma$ and $\varphi\gamma$, and the two signs cancel.
+The invariant character also gives trivial action. The
+numerical data are
+\[
+      g(C)=1+2^{2a},\qquad
+      q(S)=1,\qquad p_g(S)=4^{a-1},\qquad K_S^2=8\cdot4^{a-1}.
+\]
+We have $H^\varphi=\langle f\rangle$, $H^-=\langle e-f\rangle$
+and $(1-\varphi)H=\langle 2(e-f)\rangle$.
+The corollary applies for every $a$. When $a\ge2$ even
+$\bar\gamma=0$, so the first homology difference is zero
+over $\mathbb Z$ itself. The action on integral degree two
+nevertheless remains nontrivial.
+\end{example}
+
+\begin{corollary}[All cyclic coefficient groups]\label{st:mixed-all-moduli}
+For $n>1$ the image of $h^*-1$ on $H^2(S,\mathbb Z/n)$
+is elementary abelian of rank
+\[
+ \begin{cases}
+      0&n\ \text{odd},\\
+      2(m-j)&n\equiv2\pmod4,\\
+      2m&4\mid n .
+ \end{cases}
+\]
+In degrees one and three its rank equals the rank of the
+image on integral first homology after reduction modulo $n$.
+\end{corollary}
+\begin{proof}
+Use the Chinese remainder theorem and the preceding proposition.
+It remains to check degree two for $n$ a power of two at least
+four. Set $R=\mathbb Z/n$, $V_n=H^2(S,R)$ and let $A_n$ be
+the submodule of reductions of integral classes. Write
+$P=H^2(S,\mathbb Z)_{\rm tors}=T^\vee$, embedded in $A_n$
+since $4P=0$, and $D=(h^*-1)H^2(S,\mathbb Z)\subset P[2]$.
+For $N=h^*-1$ we have $NA_n=D$ and $NV_n\subseteq A_n$
+since $V_n/A_n\simeq H^3(S,\mathbb Z)[n]\simeq T$ has
+trivial action.
+
+The cup pairing on $V_n$ is perfect and $N$ is self-adjoint.
+For example Poincar\'e duality pairs cohomology with homology,
+and the character dual of a finite $R$-module is
+$\operatorname{Hom}_R(-,R)$. The radical of $A_n$ is exactly
+$P$ by unimodularity on the free integral quotient. Pairing
+$P$ with $V_n/A_n$ is perfect, since $P$ annihilates $A_n$
+and has order $|V_n/A_n|$. Hence the image of $NV_n$ in
+$A_n/P$ has order $|D|=2^m$ and is killed by two. Indeed
+restriction of its pairings to $A_n$ is the transpose of
+$N:A_n\to V_n$.
+
+Suppose $Ny\in P$. The class of $y$ in $V_n/A_n$ annihilates
+$D$ by self-adjointness, so is killed by two because $2P\subset D$.
+The coefficient homomorphism $\mathbb Z/2\to R$ sending one to
+$n/2$ induces the inclusion
+$H^3(S,\mathbb Z)[2]\subset H^3(S,\mathbb Z)[n]$ on the
+quotients by integral reductions, by the Bockstein sequence.
+We may thus write $y=i(z)+a$ with $z\in V_2$, $a\in A_n$.
+Since $i(Nz)$ has zero free component in $A_n/P$, so does
+$Nz$ modulo two, by injectivity of multiplication by $n/2$
+from the mod-two reduction of the free lattice. By the
+rank equality in Proposition~\ref{st:mixed-q1-torsion},
+$NV_2\cap\operatorname{rad}(A_2)=NA_2$. Thus $Nz$ is the
+reduction of a member of $D$. It follows that $i(Nz)=0$,
+since $n/2$ is even. This proves $NV_n\cap P=D$.
+
+Finally the projection of $NV_n$ to the free reduction
+$A_n/P$ lies in $(n/2)(A_n/P)$, so $N$ kills $NV_n$ as
+it kills both $P$ and $2A_n$. Since $N^2=-2N$ we obtain
+$2NV_n=0$, proving the stated rank. The degree-one and
+degree-three assertions follow by character duality and
+Poincar\'e duality respectively.
+\end{proof}
+
+\subsection{A uniform finite coefficient test in mixed type}
+\label{st:mixed-global-moduli}
+
+\begin{theorem}\label{st:mixed-sharp-coefficients}
+For a positive integer $n$ the action on $H^*(S,\mathbb Z/n)$
+is faithful for every smooth complex projective surface
+isogenous to a product of mixed type with $q>0$ or $p_g=0$
+if and only if $8\mid n$.
+For mixed surfaces of irregularity one alone, the uniform
+criterion is $4\mid n$.
+\end{theorem}
+\begin{proof}
+A finite order integral matrix congruent to the identity
+modulo four is the identity. Indeed otherwise take a
+nonidentity power of prime order and write it as
+$I+2^aB$ with $a\ge2$ and some odd entry of $B$. For an
+odd prime the leading term in the prime power is nonzero
+modulo $2^{a+1}$, and for the prime two it is nonzero
+modulo $2^{a+2}$. Thus an automorphism trivial on cohomology
+modulo a multiple of four is rationally trivial by reduction
+of the integral free quotients and finiteness of the
+automorphism group in general type.
+
+For $q\ge2$ the rational action in mixed type is faithful
+by the rational classification in irregularity two and
+above. For $q=1$ use Corollary~\ref{st:mixed-invisible},
+including the examples there. For $p_g=q=0$ use
+Corollary~\ref{st:mixed-modulus}. Thus it remains to show
+why a modulus divisible by four but not eight can fail
+in the last case.
+
+Take the order 64 datum of Theorem~\ref{st:mixed} with
+$d=ra$ and ordered positive branch generators
+\[
+                      s,\ sab,\ sr,\ sra,\ b .
+\]
+This is the instance of \cite[Lemma 3.1]{ia:kim}.
+The product is one and the generators give $H$.
+The two branch sets are disjoint up to conjugacy, and
+the square of every mixed element has odd $r$-exponent
+and order four. Thus the action is free. Take the
+nonidentity involution $h$ induced by $(z,1)$, $z=r^2$.
+In a fixed-point equation with a factor preserving deck
+correction, the only possible correction is $zb$.
+Indeed multiplication by $z$ preserves each noncentral
+involution class and $\varphi$ sends each such inertia
+class off the inertia set. On the centre the only
+nonidentity inertia is $b$ and $\varphi(zb)=b$.
+A mixed correction still squares to an element of order
+four, so gives no fixed points. Thus $h$ fixes exactly
+$16^2/64=4$ points on $S$, since $b$ fixes sixteen on $C$.
+It is rationally trivial by Lefschetz, since $b_1(S)=0$
+and $b_2(S)=2$. The first homology in Table 1 of
+\cite{st:flmixed} is a two-group. Hence $h$ acts trivially
+with all odd coefficients.
+
+We give a finite cellular calculation of the remaining
+coefficient action. In particular this step does not infer
+an action modulo four from the action modulo two. In
+degrees $1,2,3$ the base-two logarithms of the orders
+of the difference images on homology are
+\[
+  \begin{array}{c|ccc}
+  \text{modulus}&1&2&3\\ \hline
+  2&0&2&0\\
+  4&0&0&0\\
+  8&1&2&1
+  \end{array}
+\]
+The same vanishing statements hold on cohomology by
+duality. Thus the involution is detected modulo two
+but is invisible modulo four.
+
+\smallskip\noindent
+\emph{Cellular calculation.}
+Write the five branch generators in order as $g_i$. Take
+one ordinary vertex and five peripheral loops on the sphere
+punctured at these five points. Fill the product polygon
+and then cap each peripheral boundary on its ramified lift.
+On $C$ this gives vertices $v_u$, edges $e_{i,u}$, polygons
+$P_u$ for $u\in H$ and caps $D_{i,u}$ indexed by the right
+multiplication orbits $\{u,ug_i\}$. The boundaries are
+\[
+ \partial e_{i,u}=v_{ug_i}-v_u,\qquad
+ \partial P_u=\sum_i e_{i,u g_1\cdots g_{i-1}},\qquad
+ \partial D_{i,u}=e_{i,u}+e_{i,ug_i}.
+\]
+The group $H$ acts by left multiplication on the labels.
+Use the tensor product boundary on the two copies and take
+one oriented representative per orbit under $G$, using
+the sign $(-1)^{ij}$ for an interchange of cells of
+dimensions $i,j$. This is the quotient cellular complex,
+as no nonidentity element stabilizes a product cell.
+Indeed any stabilizer of an individual cap fixes its centre,
+and a stabilizing interchange would have a stabilizing
+square. The chain ranks are $16,160,512,560,196$.
+Left multiplication by $z$ on the first factor is the
+chain map used for $h$.
+
+For each modulus $2^l$ and $i=1,2,3$ form
+\[
+        A_i=\begin{pmatrix}\partial_i&0\\
+                     h-1&\partial_{i+1}\end{pmatrix}.
+\]
+The order in the table before taking logarithms is
+$|\operatorname{im} A_i|/
+ (|\operatorname{im}\partial_i|\,|\operatorname{im}\partial_{i+1}|)$,
+by projecting onto the first target. Here is also an integral certificate for the modular computation.
+Omitting the entries equal to one, the nonzero Smith diagonals
+are as follows.
+\[
+\begin{array}{c|c}
+ \text{matrix}&\text{nonunit invariant factors}\\ \hline
+ \partial_1,\partial_4&\text{none}\\
+ \partial_2,\partial_3&2,2,2,8\\
+ A_1,A_3&2,2,2,4\\
+ A_2&2,2,4,4,4,4
+\end{array}
+\]
+The rank of $A_i$ is the sum of the two boundary ranks by
+rational triviality. Thus the logarithm in degree two is
+\[
+  2\big(3+\min(3,l)\big)-\big(2+4\min(2,l)\big),
+\]
+which is $2,0,2$ at $l=1,2,3$, respectively. In degrees one
+and three the logarithm is $\min(3,l)-\min(2,l)$.
+
+The reproducible computation in \texttt{mixed\_cells.py}
+forms these integer matrices, checks both boundary-square
+and commutation identities, and diagonalizes by unimodular
+operations. It also verifies the image orders independently
+over each ring by clearing unit pivots. When no unit remains,
+divide the remaining matrix by two and lower $l$ by one.
+The latter verification covers $1\le l\le5$ and also the
+first two members of Example~\ref{st:mixed-cyclic-series}.
+\end{proof}

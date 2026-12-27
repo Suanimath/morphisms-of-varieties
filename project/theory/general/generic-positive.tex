@@ -1,0 +1,809 @@
+\section{Generic classes and affine sources in every rank}
+\label{gen:posgeneric}
+\roadmap{For a fixed image dimension in positive characteristic, how many maps from one source can induce the same ordinary pullback, and can a smooth affine source realize the same multiplicities?}{We pass to cohomology on dense opens and represent maps by marked points over one algebraically closed field. Finite traces identify the relations supplied by zero-cycles, and alterations describe the part visible on smooth projective models. A moving projection followed by an affine cover kills exactly the classes vanishing generically, simultaneously for any prescribed finite list of rational realizations.}
+
+Let $k$ be algebraically closed of characteristic $p>0$. Use any
+of the realizations $R$ of Section~\ref{gen:positive}, with
+\emph{ordinary} cohomology, including rigid cohomology on open
+varieties. In this section a variety is integral, separated and of
+finite type over $k$. We write $H=H_R$, $E=E_R$ when only one
+realization is used. The \emph{rank} of a map is the dimension of its image closure.
+It can be positive even if the differential vanishes. All arguments
+up to the final remark work without a comparison conjecture for
+cycle classes.
+
+\subsection{Restriction and finite traces}
+
+A test on the generic point is useful only if passage to a
+larger field cannot erase a nonzero class. We first establish this
+injectivity, keeping the trace formula needed later when a family
+of points is moved along a curve.
+
+For a finitely generated extension $K/k$ take
+\[
+ \mathcal H_R(K)=\varinjlim_{\varnothing\ne U\subset M}H_R^*(U)
+\]
+on a smooth model $M$ of $K$. Smooth opens exist by perfection,
+and any two models have a common open. For an algebraic closure
+$\Omega$ of a function field of transcendence degree $r$, take the
+further direct limit over all finitely generated subfields of
+transcendence degree $r$ over $k$. In the \'etale case we take the
+direct limit \emph{after} forming rational cohomology on each open.
+No exchange of this limit with an inverse limit of finite
+coefficient groups is assumed.
+
+We use finiteness, duality for smooth varieties, the localization
+sequences and K\"unneth
+\cite{cor:milne-et,gen:kedrig,gen:petrig}. We need only finiteness
+in each degree for a singular variety and the vanishing above
+twice the dimension for a smooth variety, the latter by duality.
+For smooth $B$ the pullback along $B\times\mathbb A^m\to B$
+is an isomorphism by K\"unneth and the calculation for the affine
+line from the projective line. For a proper map between smooth
+varieties of the same dimension use the pushforward adjoint to
+pullback on compact supports. It commutes with restriction to open
+subsets of the base, by compatibility of proper pullback with
+extension by zero and duality. In rigid cohomology see in particular
+\cite[\S9.3]{gen:kedrig} and
+\cite[Introduction, property 5, and \S1.2]{gen:petrig}.
+
+\begin{lemma}\label{gen:posinject}
+Every inclusion of finitely generated fields over $k$ induces an
+injection on $\mathcal H_R$. For a connected finite \'etale cover
+$v:D\to B$ of smooth varieties, let $q:T\to B$ be a connected
+finite \'etale Galois closure and let $p_j:T\to D$ run through its
+sheets over $B$. Then
+\begin{equation}\label{gen:postrace}
+                   q^* v_*\alpha=\sum_j p_j^*\alpha
+                              \qquad(\alpha\in H^*(D)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finite separable field extension, after any proposed
+vanishing we may shrink the lower model so that the extension is
+represented by a finite \'etale map whose full inverse image lies
+in the prescribed open. Passing to a Galois closure gives injectivity.
+Indeed ordinary cohomology downstairs is the invariant part by
+proper \v Cech descent, since the terms of the nerve are disjoint
+copies of the cover and group cohomology vanishes in positive
+degrees over $E$. For the rigid descent theorem on this possibly nonproper model,
+use the compactified nerve of Remark~\ref{gen:posnerve}. No
+control on ramification at the boundary is required. For a purely
+inseparable
+extension shrink to a finite universal homeomorphism and use
+topological invariance, respectively the reduced nerve as in
+Lemma~\ref{gen:rigalter}. Factor a finite extension into these two
+cases. For any finitely generated extension take a closed point on
+the generic fibre of a dominant model inside the open witnessing
+vanishing. Its residue field is finite over the smaller field.
+Take the closure of the point in the given open and pass to
+its smooth locus. The original class still vanishes there. Since
+the closure dominates the lower model with the stated finite
+field extension, the finite case applies.
+
+For \eqref{gen:postrace} both sides are invariant on $T$. It
+suffices by duality and averaging to pair with invariant classes
+of compact supports. These are the $q^*\delta$ by the quotient
+formula, in the rigid case \cite[Proposition 2.1]{gen:kloosterman}
+since inverse images of affine opens form an invariant affine
+cover. The left side pairs to
+$\deg(q)\int_D\alpha\smile v^*\delta$, and each summand on the
+right gives $\deg(p_j)\int_D\alpha\smile v^*\delta$.
+Here proper pullback in top compact supports multiplies the trace
+by the degree, equivalently proper pushforward multiplies the
+fundamental class by the degree
+\cite[Proposition 2.2.2]{gen:petrig}. There are $\deg v$ summands and
+$\deg q=(\deg v)(\deg p_j)$, which proves the formula.
+\end{proof}
+
+\subsection{An exact count and a simultaneous rational quotient}
+
+Fix a target $Y$ and take $\Omega$ of transcendence degree $r$.
+We will count maps by marking their image fields in $\Omega$.
+Different image closures can give identical maps on generic
+cohomology, so counting only the embeddings of one function
+field would miss part of the fibre.
+
+For $z\in Y(\Omega)$ write $Z_z$ for the closure of its image
+in $Y$. The induced embedding $k(Z_z)\hookrightarrow\Omega$ gives
+a pullback
+\[
+           j_z:H_R^*(Y)\longrightarrow\mathcal H_R(\Omega)
+\]
+by taking a model of a field of definition and restricting to a
+nonempty open. For each value $\eta$ on points of rank
+$\dim Z_z=r$, let $\mathcal B_\eta$ be the set of their distinct
+image closures, $G_\eta\subset{\rm Aut}_k(\Omega)$ the pointwise
+stabilizer of the image of $\eta$, and $K_Z$ the marked field of
+one such point for each $Z\in\mathcal B_\eta$. Put
+$H_Z={\rm Aut}(\Omega/K_Z)$. By $N_{r,R}^{\rm all}(Y)$ we mean
+the supremum, over integral sources $X$ and possible pullbacks,
+of the number of distinct maps $X\to Y$ of rank $r$ with the
+given ordinary pullback on $H_R^*(Y)$.
+
+\begin{theorem}\label{gen:posgenericcount}
+For $1\le r\le\dim Y$ the supremum of multiplicities for the
+full ordinary action in rank $r$ on arbitrary sources is
+\[
+ N_{r,R}^{\rm all}(Y)
+   =\sup_\eta\#\{z\in Y(\Omega):\dim Z_z=r,\ j_z=\eta\}
+   =\sup_\eta\sum_{Z\in\mathcal B_\eta}[G_\eta:H_Z] .
+\]
+The answer is unchanged on allowing ranks at least $r$, or on
+requiring smooth affine $r$-fold sources. Infinite suprema are
+recorded as infinity. One may also impose a fixed finite list of
+realizations at once using the tuple of the $j_z$.
+
+If a sum is finite, its image closures have a simultaneous
+generically finite rational quotient with field
+\[
+                  N=\Omega^{G_\eta}\cap
+                           \bigcap_{Z\in\mathcal B_\eta}K_Z .
+\]
+For rank-$r$ maps from a common $r$-fold with these image closures,
+equality after this quotient is exactly equality of generic actions.
+The separable degree from $Z$ is $[G_\eta:H_Z]$. The field $N$ is
+finitely generated, whereas $\Omega^{G_\eta}=N^{\rm perf}$.
+\end{theorem}
+\begin{proof}
+For an upper bound slice any finite list through a smooth
+quasi-projective open to a smooth affine $r$-fold as in
+Theorem~\ref{cor:markother}. This uses dimensions of images and
+avoids any separability assumption. Retain distinctness by
+avoiding containment in the finitely many proper equalizers.
+Mark the source field in $\Omega$. All resulting points have
+one value $\eta$. The embeddings over a given $Z$ arise by composing its chosen
+marking with automorphisms of $\Omega$, since $\Omega$ is
+algebraic over the image of $k(Z)$. Such an automorphism preserves
+the value $\eta$ precisely when it belongs to $G_\eta$. The stabilizer in $G_\eta$ of the
+chosen point is $H_Z$. This identifies the
+points in that part of the fibre with $G_\eta/H_Z$.
+
+Conversely take finitely many points with the same value. Their
+marked fields have a compositum finite over each of them. By
+Lemma~\ref{gen:posinject}, equality holds already in the generic
+cohomology of this compositum. In the degrees through $2r$,
+finite dimensionality of $H_R^*(Y)$ then gives a single smooth
+affine open on which every map is regular and all ordinary
+pullbacks agree. Higher degrees vanish on this source by duality.
+The same argument works simultaneously for a finite list of $R$.
+
+For a finite sum let $L$ be the compositum of all the marked
+fields including every translate by $G_\eta$. All these fields have transcendence degree $r$, so $L$ is
+finite over every one of them. The action on $L$ has finite
+image $F$ because there are only finitely many marked embeddings,
+including the different embeddings of a single image field. Its kernel is $\mathrm{Aut}(\Omega/L)$.
+Write $M=L^F$. Then $\Omega^{G_\eta}=M^{\rm perf}$, by the
+fixed field theorem applied to $L/M$ and the purely inseparable
+closure of $L$. Since $H_Z\subset G_\eta$, we have
+$M\subset K_Z^{\rm perf}$ for each $Z$. A common power
+$M^{p^a}$ is thus contained in $N\subseteq M$ by finite
+generation. The extension $M/M^{p^a}$ is finite, so $N$ is a
+function field. Every automorphism fixing $N$ fixes $M$, acts on
+$L$ through $F$ and therefore belongs to $G_\eta$. This proves
+the fixed-field and degree assertions.
+
+The inclusions of $N$ define the rational quotient maps, independent
+of the chosen markings for their respective $Z$ because $G_\eta$
+fixes $N$. For a pair from a common marked field, extend the two
+embeddings to automorphisms $\sigma,\tau$ of $\Omega$. Their
+generic actions agree precisely when $\tau^{-1}\sigma$ fixes
+$\eta$, equivalently when their restrictions to $N$ coincide.
+The injectivity in Lemma~\ref{gen:posinject} justifies testing
+equality in this closure.
+\end{proof}
+
+\subsection{The kernel on zero-cycles}
+
+We now express equality of generic pullbacks as membership in a
+kernel on zero-cycles. For a singular target, lifting a cycle
+relation to an alteration could lose information over the singular
+locus. Instead we work on the curve carrying the relation and
+transfer classes by finite traces. Use Suslin homology in
+homological degree zero on $Y_\Omega$, with rational coefficients
+\cite[\S3]{gen:suslin}. Thus the free rational vector space on
+its closed points is divided by the differences of the fibres at
+$0,1$ of integral curves in $\mathbb A^1_\Omega\times Y_\Omega$
+finite and surjective over $\mathbb A^1_\Omega$. We use the full group, including point classes of degree one.
+In each fibre a point occurs with its scheme length.
+
+\begin{theorem}\label{gen:possuslin}
+There is a well-defined $\mathbb Q$-linear map
+\[
+ \Theta_{R,Y}:H_0^{\rm Sus}(Y_\Omega,\mathbb Q)
+   \longrightarrow
+   {\rm Hom}_{E}\big(H_R^*(Y),\mathcal H_R(\Omega)\big),
+                    \qquad [z]\longmapsto j_z .
+\]
+For proper $Y$ the source is $\mathrm{CH}_0(Y_\Omega)_{\mathbb Q}$.
+In particular $N_{r,R}^{\rm all}(Y)$ is the supremum over rank-$r$
+points $z$ of
+\[
+     \#\{w\in Y(\Omega):\dim Z_w=r,\
+                    [w]-[z]\in\ker\Theta_{R,Y}\}.
+\]
+All cohomology here is computed over $k$ on models, even though
+the zero-cycles are taken over $\Omega$.
+\end{theorem}
+\begin{proof}
+Normalize the test curve and complete it to a smooth projective
+curve $C$ over $\Omega$. The coordinate $t$ gives a finite map to
+$\mathbb P^1$. Put $D$ equal to the reduced inverse image of
+infinity. We have a map $h:C\setminus D\to Y_\Omega$ and the
+relation is the pushforward of the divisor of $t/(t-1)$, a function
+equal to one at $D$. Normalizing has not changed the pushed fibre
+cycles. Indeed the pullback of the point divisor to the
+normalization pushes forward to the Cartier divisor on the
+original curve by the projection formula. Equivalently each local
+length is the sum of the branch orders with residue degrees.
+In particular inseparable multiplicities remain in the relation.
+
+Conversely any map from $C\setminus D$ and any nonconstant
+function $u$ with $u|_D=1$ give such a relation by using the finite
+map $u:C\to\mathbb P^1$ over $\mathbb P^1\setminus\{1\}$ with
+distinguished points $0,\infty$. The graph with $h$ maps finitely
+onto its image since it is proper and quasi-finite over this line.
+Pushing to the image multiplies its fundamental cycle by the full
+field degree. If $Y$ is proper, every such $h$ extends to $C$ and
+these are exactly ordinary rational equivalences, taking $D$ empty
+for the reverse inclusion. This uses the usual Chow group also
+at singularities.
+
+To compare the two fibres by \eqref{gen:postrace}, we need the
+finite map to be \'etale over both marked values. We therefore
+express the divisor as a sum of divisors of functions with simple
+zeros and poles, retaining the condition at $D$. Write
+$\operatorname{div}(u)=P-Q$ and choose a large reduced auxiliary
+divisor $B$ disjoint from $D,P,Q$. Starting with $P+B$, remove the points of $P$ one at a time,
+counting each occurrence separately. Replace $[x]+B$ by a
+reduced divisor $B'$ disjoint from $D$, from its predecessor
+$[x]+B$ and from every remaining occurrence. Use a section of
+$\mathcal O_C([x]+B)$ equal to the old canonical section at $D$.
+The quotient of the two sections has value one at $D$. Such a
+section exists for $\deg B$ sufficiently large. By Riemann--Roch
+the sections with the prescribed values have arbitrary first jets
+at every $y\notin D$. For example, it suffices to have
+$\deg([x]+B-D-2[y])>2g(C)-2$. A double zero at a fixed $y$ then
+imposes two conditions while $y$ varies in dimension one. The
+remaining exclusions are finitely many proper hyperplanes. Continue with $B'$ as the new auxiliary
+divisor. Do the same for $Q+B$, starting with the same $B$.
+Every replacement uses a divisor of a function with simple zeros
+and poles. The final two reduced divisors are still equivalent
+by a function with value one at $D$, also with simple zeros and
+poles after cancellation. This proves the reduction.
+
+For such a function use the preceding affine line, choosing a
+coordinate with distinguished values $0,1$. The finite map is now
+\'etale above both values. Spread the curve, the function, $h$
+and all the marked zeros and poles over a smooth integral affine
+model $S$ of a finitely generated subfield of $\Omega$ of
+transcendence degree $r$. We may enlarge this field by any finite
+extension needed to define the data. After shrinking $S$ we have
+a finite map
+\[
+ v:\mathcal D\to S\times\mathbb A^1,\qquad h_S:\mathcal D\to Y
+\]
+with $\mathcal D$ smooth integral. Above the two sections it is
+\'etale and split, with all points given by sections over $S$.
+Indeed one can spread the finite map of projective curves first,
+then remove the inverse image of the omitted point. Finiteness,
+smoothness over $S$ and the stated properties on the two finite
+fibres persist after shrinking by finite presentation and properness.
+
+For $\gamma\in H_R^*(Y)$ the class $v_*h_S^*\gamma$ is pulled back
+from $S$ by affine-line invariance. At each distinguished section its
+restriction is the sum of the pullbacks by the maps given by that
+fibre. To check this, restrict to the \'etale locus on the base
+containing both sections, use \eqref{gen:postrace}, and pull the
+identity back over the section. On the finite \'etale splitting
+cover the sheets give exactly the list of sections, up to
+permutation on each connected component. Pullback to that cover
+is injective by the descent argument of Lemma~\ref{gen:posinject}.
+The two sums are therefore equal. Passage to the generic limit
+proves the claim, and Theorem~\ref{gen:posgenericcount} gives
+the count.
+\end{proof}
+
+\begin{remark}
+On a nonproper target ordinary rational equivalence can give too
+many relations. All points of $\mathbb G_{m,\Omega}$ have zero
+class in its ordinary Chow group of zero-cycles, while a variable
+point and a constant have different pullbacks of the \'etale
+Kummer class of the coordinate. Indeed the variable coordinate has a valuation of order one on a
+model of the rational function field and cannot be divisible by
+arbitrarily large powers of $\ell$ on any smaller open. Its
+nonzero generic Kummer class stays nonzero by
+Lemma~\ref{gen:posinject}, while a constant over $k$ has zero
+class. In the proper case, scalar extension of a closed point
+over a smaller field $L$ must also retain lengths. A point with residue field $L'/L$ splits over
+$\Omega$ into $[L':L]_{\rm sep}$ points of multiplicity
+$[L':L]_{\rm insep}$, by the separable and purely inseparable
+factorization. The count uses distinct marked points, whereas
+a cycle relation uses their multiplicities.
+\end{remark}
+
+\begin{corollary}[A generic family suffices]\label{gen:postorsor}
+Suppose $Y$ is proper and a closed integral $r$-fold $Z\subset Y$
+is dominated generically finitely by $M$ of dimension $r$.
+It suffices to have rational maps. Suppose $M$ has a dominant
+rational map to $B$ whose generic fibre over $k(B)$ is birational
+to a positive-dimensional torsor under an abelian variety, or to
+a projective space of positive dimension. Then
+\[
+                        N_{r,R}^{\rm all}(Y)=\infty
+\]
+even with simultaneous equality for any fixed finite list of
+realizations. In particular this holds in full rank for every
+proper uniruled variety.
+\end{corollary}
+\begin{proof}
+Mark $k(M)$ in $\Omega$ and take the algebraic closure of $k(B)$
+there. Over this smaller algebraically closed field let $F$ be
+the smooth proper model of the generic fibre in the hypothesis.
+In the torsor case choose an origin to get an abelian variety.
+The generic marked point $x$ of $F$ and all its translates by
+torsion points over the smaller field are still generic over that
+field. They give infinitely many distinct points over $\Omega$,
+using prime-to-$p$ torsion alone. They have the same class in
+$\mathrm{CH}_0(F_\Omega)_{\mathbb Q}$. Indeed the Chow Fourier
+transform takes a point to the Chern character of the corresponding
+Poincar\'e line bundle. Changing the point by torsion tensors
+this bundle by a torsion line bundle, with no change in rational
+Chern character. Apply Fourier inversion
+\cite[Theorems 13.21 and 13.23]{gen:chfour}. For projective space
+use projectivities and the degree isomorphism instead.
+
+All the selected points belong to the domain of the rational map
+to $Y_\Omega$ coming from $M$. To pass their equality to $Y_\Omega$
+take the closed graph of that rational map on $F_\Omega$. A
+zero-cycle class on the smooth $F_\Omega$ acts as an operational
+Chow class of codimension $\dim F$. Pull this operation back to
+the graph, cap with its fundamental cycle and push forward to
+$Y_\Omega$ \cite[Chapter 17]{gen:fulton}. The projection is proper
+since $F_\Omega$ is proper. At each selected point the graph is an
+isomorphism over a neighbourhood of the point, so the operation
+gives exactly its image point. This avoids lifting any relation
+through a singular target. Only the generic fibre of the original
+family has been used.
+
+All the embeddings defined by the selected points agree on the
+chosen algebraic closure of $k(B)$. Over that field the generic
+fibre remains integral, and its function field is the compositum
+of $k(M)$ with the chosen constants. Consequently distinct points
+of this list give distinct restrictions to $k(M)$. At most $[k(M):k(Z)]_{\rm sep}$ such embeddings restrict
+to a given embedding on $k(Z)$. Thus infinitely many distinct
+rank-$r$ points of $Y$ have equal classes. Apply
+Theorem~\ref{gen:possuslin} to finite sublists. In the uniruled
+case take a generically finite parametrization by a ruled variety,
+cutting down the parameter variety if necessary.
+\end{proof}
+
+\subsection{The part visible on smooth projective models}
+
+For projective targets one can compute generic pullbacks on
+smooth projective alterations. We first describe precisely what
+is lost on restricting to an open. We then prove that testing
+extension of a generic class on an alteration is independent of
+the alteration. For any variety $X$ put
+\[
+ N^cH_R^i(X)=
+ \bigcup_{\operatorname{codim}_X D\ge c}
+    \ker\big(H_R^i(X)\longrightarrow H_R^i(X\setminus D)\big),
+\]
+using closed supports. In particular $N^1$ is exactly the kernel
+at the generic point. We give a smooth projective description and
+specify its range. In the complex setting the distinction between
+ordinary and strong coniveau on open varieties is discussed in
+\cite[\S6]{gen:coniveau}.
+
+\begin{proposition}\label{gen:posconiv}
+For smooth projective $X$ of dimension $d$ and $1\le c\le d$,
+\[
+ N^cH_R^i(X)=
+ \sum_{v:T\to X} v_* H_R^{i-2c}(T)(-c),
+\]
+where $T$ ranges over smooth projective varieties of dimension
+$d-c$. For a given pure codimension $c$ support $D$, the kernel
+for $D$ alone is the sum for one smooth projective alteration
+of each of its reduced components, composed with inclusion.
+\end{proposition}
+\begin{proof}
+Set $m=2d-i$. By duality and compactly supported localization for
+$X\setminus D$, the kernel in degree $i$ is the annihilator of
+\[
+       \ker\big(H_R^m(X)\longrightarrow H_R^m(D)\big)
+\]
+in the perfect pairing on $X$. This latter kernel is unchanged
+upon restricting further to the disjoint union $D_0$ of the
+chosen alterations. Indeed use a proper hypercover of $D$ with
+this first term and the constant hypercover of $X$. In
+Theorem~\ref{gen:posmatrix} the only contribution to the rank of
+restriction comes from simplicial degree zero since the complex
+for $X$ has no higher cohomology. In that degree the image is
+detected on $D_0$ by the edge map. The argument for this single
+arrow works for reducible $D$ verbatim, taking the disjoint union
+in degree zero and altering every component of each matching
+scheme. Dualizing gives exactly the asserted sum of pushforwards.
+
+Every support of codimension at least $c$ is contained in one of
+pure codimension $c$. Take successive sufficiently ample sections
+through it avoiding every component of the preceding cut until
+codimension $c$ is reached. Conversely the image of any such
+$v_*$ is supported on $v(T)$ by duality and localization. This
+proves the formula.
+\end{proof}
+
+Write $\overline H_R(X)=H_R^*(X)/N^1H_R^*(X)$ on a smooth
+projective model, regarded as a subspace of $\mathcal H_R(k(X))$.
+If $K$ has no specified smooth projective model take a finite
+extension $L/K$ with such a model $T$, available by alteration,
+and put
+\[
+ \mathcal U_R(K)=
+ \{\alpha\in\mathcal H_R(K):
+                   \alpha|_L\in\overline H_R(T)\}.
+\]
+It is a finite-dimensional subalgebra because restriction
+to $L$ is injective and $\overline H_R(T)$ is finite-dimensional.
+Its definition asks for extension to a smooth projective model
+after a finite field extension. Identifying it with sections of
+a sheaf of unramified cohomology would require a separate argument.
+
+\begin{proposition}\label{gen:posbir}
+The definition of $\mathcal U_R(K)$ is independent of $L,T$.
+On any smooth projective model of $K$ it gives
+$\overline H_R$. For a finite extension $K'/K$,
+\[
+       \mathcal U_R(K)=
+       \mathcal H_R(K)\cap\mathcal U_R(K')
+                      \quad\text{inside }\mathcal H_R(K').
+\]
+In particular for any proper, possibly singular $Y$ and any
+$z\in Y(\Omega)$, the generic pullback from $Y$ at $z$ already
+has image in $\mathcal U_R(k(Z_z))$ before extension to $\Omega$.
+\end{proposition}
+\begin{proof}
+For a generically finite surjection $v:S\to T$ of smooth projective
+varieties, pullback preserves classes vanishing on opens. Pushforward
+does too, since the image of a proper closed support has smaller
+dimension and pushforward commutes with restriction. Suppose
+$\alpha$ is defined on an open of $T$ and its generic pullback
+extends to $\beta\in H_R(S)$. Shrink this open so that the two
+classes coincide on its full inverse image. This is possible by
+properness and generic finiteness. Then
+$(\deg v)^{-1}v_*\beta$ extends $\alpha$ generically, by the
+projection formula and the total degree formula, valid also over
+the open by duality and the top compact support trace. The
+inseparable degree is retained.
+
+For two choices take a compositum over $K$ and a smooth projective
+alteration of a common graph model of this compositum dominating
+both smooth models. The preceding ascent and descent give
+independence, and the same construction proves the finite extension
+formula. Finally take a smooth projective alteration of $Z_z$ for
+proper $Y$. The composite to $Y$ supplies the required extension.
+\end{proof}
+
+For a singular proper target the test still uses the image of
+its own cohomology on the alteration. Extra classes on the
+alteration could distinguish two lifts even when the composites
+agree. The first summand in the next criterion removes precisely
+this ambiguity.
+
+\begin{corollary}[A test by the two graphs]\label{gen:posgraph}
+Take projective $Y$ of dimension $m$ and two rational maps to it.
+Choose a smooth projective alteration $a:A\to Y$, and after a
+common alteration of a compactification of the source lift both
+maps to morphisms $u,v:X\to A$ on a smooth projective $X$.
+Let
+\[
+       I_i=a^*P_R^i(Y)\subset H_R^i(A).
+\]
+The generic pullbacks agree precisely when, for every $i$, the
+$(2m-i,i)$ K\"unneth block of
+$\mathrm{cl}({}^t\Gamma_u-{}^t\Gamma_v)$ lies in
+\[
+ I_i^\perp\otimes H_R^i(X)
+       +H_R^{2m-i}(A)\otimes N^1H_R^i(X).
+\]
+Here $\perp$ uses the Poincar\'e pairing on $A$ and the common
+Tate twist is suppressed. For smooth $Y$ take $A=Y$ and omit
+the first summand.
+\end{corollary}
+\begin{proof}
+To obtain lifts take points in the two alteration fibres over
+a common finite extension of the source field, close the graph
+and alter. Lemma~\ref{gen:posinject} makes this finite extension
+harmless. The difference restricted to $I_i$ must vanish in
+$\overline H_R^i(X)$. The kernel of the linear restriction and
+quotient map on the corresponding tensor product is exactly the
+displayed sum by duality. The space $I_i$ is given by
+\eqref{gen:posimage}. Thus the criterion is independent of the
+lifts even if the images lie in the singular locus.
+\end{proof}
+
+\subsection{One affine cover, also over a nonproper base}
+
+To pass from a common generic action to a common ordinary action,
+we must kill $N^1$ while still reaching every point of the chosen
+model. We do this without decomposing supported classes on open
+varieties. First we move a finite projection so that on each
+relevant fibre only one sheet can meet a prescribed bad set. Then
+we select parameters on a finite cover of controlled degree.
+
+\begin{lemma}\label{gen:posmove}
+Let $X$ be smooth quasi-projective and $X^0$ a nonempty open.
+There is an open $P\subset X\times\mathbb A^a$ meeting every
+fibre over $X$ such that in every realization
+\[
+ \ker\big(H_R^*(X)\to H_R^*(X^0)\big)
+             \subseteq\ker\big(H_R^*(X)\to H_R^*(P)\big).
+\]
+The choice of $P$ depends only on the open and the varieties.
+\end{lemma}
+\begin{proof}
+First take a smooth affine $J$ of dimension $m>0$ and a dense open
+$J^0$. Start with a closed affine embedding of $J$ and add all
+quadratic monomials in its coordinates as extra coordinates.
+Parameterize by $s$ a list of $m$ affine linear forms on the
+enlarged affine space, giving maps $\phi_s:J\to\mathbb A^m$.
+
+There is a nonempty open $S$ in this affine parameter space such
+that
+\[
+ \Phi:S\times J\longrightarrow S\times\mathbb A^m,\qquad
+                 (s,x)\longmapsto(s,\phi_s(x))
+\]
+is finite and every fibre above $S\times\{0\}$ lies in
+$S\times J^0$. Indeed require that the homogeneous linear parts
+have no common zero on the hyperplane at infinity of the projective
+closure of $J$. This is open by properness and attainable since
+that boundary has dimension at most $m-1$. Together with the
+homogenizing coordinate they then define a finite map to
+$\mathbb P^m$, since the pullback of $\mathcal O(1)$ is ample.
+The relative projective map is proper and quasi-finite, hence
+finite. Restrict to the affine chart and remove the closed locus
+where the zero fibre meets the bad set. A translation of the
+target avoids this set since the map is finite. In particular
+this last requirement can be imposed without changing which
+points have equal images.
+
+For every fixed $x\in J$, general $s$ give a transverse fibre
+through $x$ with all other points in $J^0$. At $x$ this is the
+independence of $m$ general differentials. At $y\ne x$ the $m$
+equations $\phi_s(y)=\phi_s(x)$ are independent, so their incidence
+avoids $J\setminus(J^0\cup\{x\})$ for general $s$. Adding failure
+of transversality at $y$ costs at least one more condition.
+Indeed polynomials of degree at most two vanishing at $x$ have
+arbitrary first jets at $y$. Multiply affine linear forms by a
+linear form vanishing at $x$ and nonzero at $y$. Thus even after
+allowing $y$ to vary in dimension $m$ the exceptional incidence
+does not dominate. This jet argument applies in characteristic two
+as well.
+
+Restrict first to the open of $S\times\mathbb A^m$ where the
+entire cover is \'etale. Let $P_J\subset S\times J$ consist of
+points above this open for which all points of the fibre except
+possibly the marked point belong to $S\times J^0$. This is open
+in the marked space. Over the \'etale
+locus the diagonal is open and closed in the relative square and
+the projection from the residual part is finite. We just proved
+that $P_J\to J$ is surjective.
+
+Suppose $\alpha\in H_R^*(J)$ vanishes on $J^0$ and let $\beta$
+be its pullback to $S\times J$. The class $\Phi_*\beta$ vanishes
+on a neighbourhood of the zero section, since the image of
+$S\times(J\setminus J^0)$ is closed and disjoint from this section.
+Restriction to the zero section is inverse to pullback by the
+projection $S\times\mathbb A^m\to S$. Hence $\Phi_*\beta=0$
+everywhere by affine-space invariance. Apply
+\eqref{gen:postrace} on the \'etale locus and restrict the splitting
+cover to the inverse image of $P_J$ under one chosen sheet map.
+All other summands vanish there. The chosen sheet map is finite
+\'etale surjective onto $P_J$ after restriction and has injective
+pullback. Hence $\beta|_{P_J}=0$. The dimension-zero affine case
+is immediate.
+
+Finally embed $X$ as an open in a projective closure $\overline X$.
+Take a sufficiently positive very ample bundle and a linear system
+of sections vanishing on the boundary with no base points in $X$.
+Write $\mathbb P^b$ for the space of sections up to scalar. Put
+\[
+            J=\{(x,[s])\in\overline X\times\mathbb P^b:
+                                             s(x)\ne0\}.
+\]
+This is affine since the omitted divisor is ample. Its projection
+to $X$ is smooth surjective with affine-space fibres, so $J$ is
+smooth integral. Take $J^0$ over $X^0$. Pull $P_J$ back by the
+open in $X\times\mathbb A^{b+1}$ of actual nonvanishing sections
+mapping to $J$. The resulting open in the product with the
+parameter space of projections has all the required properties.
+\end{proof}
+
+\begin{theorem}[An affine surjection killing coniveau]
+\label{gen:poskill}
+For smooth quasi-projective $X$ of dimension $n>0$ and any fixed
+finite collection of realizations, one smooth affine integral
+$n$-fold $U$ admits a quasi-finite flat surjection $\pi:U\to X$
+of separable and total degree $n+1$ with
+\[
+               \ker\pi_R^*=N^1H_R^*(X)
+\]
+simultaneously for the collection. Alternatively one can take an
+\'etale surjection of degree $2n+1$. No dominant morphism of
+varieties can kill more. If $X$ is projective, every quasi-finite
+surjection to $X$ from an integral affine variety has separable
+degree at least $n+1$, even without conditions on cohomology.
+\end{theorem}
+\begin{proof}
+Take a common dense open $X^0$ witnessing vanishing of bases of
+all the indicated $N^1$ and use Lemma~\ref{gen:posmove}. We explain
+the changes to Lemma~\ref{cor:avoid} needed for its open
+$P\subset X\times\mathbb A^a$. Increase $a$ if needed. Take the
+binary-form construction of that lemma over the projective closure
+$\overline X$, with degree $d=n+1$ or $2n+1$. A general hypersurface
+$\overline X'\subset\overline X\times\mathbb P^1$ in the very
+ample system is integral by projective Bertini and its part
+above $X$ is smooth over $k$.
+The projection $b:\overline X'\to\overline X$ is finite flat by
+the nonzero binary form condition. The locus with $d-j$ distinct
+roots still has dimension at most $n-j$. A prescribed multiplicity
+partition is parametrized with finite fibres by its distinct
+roots, even if the parametrization is inseparable. Evaluation at
+each point is surjective, so the incidence bound in that lemma
+applies. In particular the generic fibre has $d$ distinct points.
+
+Regard $P$ as an open in $\overline X\times\mathbb P^a$ and let
+the forbidden set include the entire boundary over
+$\overline X\setminus X$. As in Lemma~\ref{cor:avoid} choose
+a bihomogeneous section $F$ vanishing on the forbidden set and
+nonzero on each fibre over $X$. Explicitly, after global generation
+of the twisted ideal, interpolation on $n+1$ points of $P$ in
+each such fibre imposes at least $n+1$ independent conditions for
+identical vanishing. A general section therefore works. Take $m=\deg_{\mathbb P^a}F>0$ and evaluate $F$ on $a+1$
+general sections
+$s$ of a sufficiently ample bundle $M$ on $\overline X'$.
+For the \'etale version require all entries of $s$ to vanish on
+the non-\'etale locus of $b$, using its ideal before twisting.
+For the flat version use no such condition. At up to $d$ distinct
+available points the values can be prescribed independently by
+global generation followed by interpolation. The bound on the
+strata gives at least $n-j+1$ available points in a fibre of the
+$j$th stratum, since in the \'etale case at least $d-2j$ roots
+are simple. At a fixed $x$ each available point imposes one nontrivial
+equation on an independent list of values. Since the stratum has
+dimension at most $n-j$, the condition that $F(s)$ vanish at
+all available points has incidence of dimension strictly smaller
+than the parameter space of $s$. Thus every fibre over $X$ retains
+at least one point for a general choice.
+
+Since $m>0$, a zero tuple of sections has been excluded from
+the nonvanishing locus, as has the non-\'etale locus in the
+second construction. The nonvanishing locus $U$ of $F(s)$ is affine since its line
+bundle is $M^m$ times a fixed pullback, hence ample. It is
+contained over $X$ and in the smooth locus, and maps to $P$
+over $X$ by $s$. This proves the required vanishing, and
+Lemma~\ref{gen:posinject} gives the reverse containment and
+maximality.
+
+For minimality suppose $X$ projective. Normalize the affine
+source. By Zariski's main theorem it is an affine open in the
+finite normalization $X_1$ in its function field. Write $e_s$
+for the separable degree. Take a Galois closure of the separable
+subextension and adjoin all $p^t$th roots there for $t$ large
+enough to contain the given field. In the resulting normalization
+$T$ over $X$ there are $e_s$ sheet maps $T\to X_1$, all finite.
+The Galois group acts transitively over each closed point of $X$.
+Indeed its quotient is a universal homeomorphism over $X$, and
+distinct orbits in a finite group quotient are separated, using
+the product of the translates of a function separating the orbits.
+Thus the $e_s$ inverse images of the affine open cover $T$.
+
+A projective integral $n$-fold $T$ cannot be covered by at most
+$n$ affine opens. Such a cover would force $H^n(T,\mathcal F)=0$
+for every coherent sheaf by the \v Cech complex. For a finite
+projection $\lambda:T\to\mathbb P^n$, Serre duality on projective
+space identifies the dual of $H^n(T,\lambda^*\mathcal O(-b))$
+with
+\[
+ {\rm Hom}_{\mathbb P^n}(\lambda_*\mathcal O_T,
+                                      \mathcal O(b-n-1)).
+\]
+This is nonzero for $b$ large by global generation of the twisted
+dual sheaf, which has positive generic rank. This proof uses no
+splitting of the integral trace in characteristic $p$.
+\end{proof}
+
+\begin{corollary}\label{gen:posetale}
+For smooth projective $X$ and generically separable finite models,
+the criterion of
+Theorem~\ref{gen:etale-optimal} and the degree assertions of
+Corollary~\ref{gen:etale-degree} hold in characteristic $p$ as
+well, allowing the additional simultaneous kernel condition for
+a finite collection of the indicated rational realizations.
+\end{corollary}
+\begin{proof}
+A finite integral model with a nonempty \'etale locus has
+separable generic extension. In the completed local calculation
+of Theorem~\ref{gen:etale-optimal} one may take invariants before
+or after flat completion on the base. Invariants are the kernel
+of the map with entries $g-1$ on the finite direct image, and
+flat base change preserves this kernel even in wild characteristic.
+The completion of that finite algebra is the product of the
+completed local rings over the point. Taking invariants in this
+product gives precisely the stabilizer calculation there.
+The affine-cover obstruction on each projective component follows
+from the last paragraph of Theorem~\ref{gen:poskill}. For the
+construction use Lemma~\ref{gen:posmove} and the interpolation
+on the fixed finite model of Theorem~\ref{gen:etale-optimal}.
+The remaining group argument uses purity of the branch locus
+over the regular base and transitivity, valid for these separable
+extensions in every characteristic.
+\end{proof}
+
+\begin{corollary}[Arbitrary sources and simultaneous images]
+\label{gen:possurj}
+For every variety $X$ there is a smooth affine variety of the
+same dimension with a generically finite surjection to $X$
+whose pullback has kernel $N^1$ in any prescribed finite list
+of realizations. For a proper target $Y$, the count in
+Theorem~\ref{gen:posgenericcount} is unchanged by requiring each
+map from the smooth affine $r$-fold to be surjective onto its
+image closure. In full rank one can therefore require surjections
+to $Y$.
+
+More precisely, for any target and any finite list of rank-$r$
+points with equal indicated generic actions, let $Z$ be the
+closure of their joint point in the product of their image
+closures. This marked tuple can be realized with all the
+surjectivities just stated if and only if every projection of
+$Z$ is surjective.
+\end{corollary}
+\begin{proof}
+For the first assertion take a proper generically finite
+surjection from a smooth quasi-projective variety, by applying
+an alteration to a proper compactification
+\cite[Tag 0F3T]{gen:stacks}, \cite{cor:dejong}. Pullback preserves
+generic vanishing. Use Theorem~\ref{gen:poskill} there and
+Lemma~\ref{gen:posinject} for the reverse inclusion. Dimension
+zero needs only the identity.
+
+The field of $Z$ is the compositum of the marked fields, so $Z$
+has dimension $r$. The differences of pullbacks to $Z$ vanish
+generically by injectivity to $\Omega$. Apply the first assertion
+to $Z$ to kill all differences and retain its entire image under
+each projection. Conversely any source realizing the given generic
+tuple maps into $Z$, since it is reduced and the generic point
+lands there. Thus a missing value of a projection is an obstruction.
+For proper $Y$ the projections are proper and dominant, hence
+surjective. This proves both assertions.
+\end{proof}
+
+For instance the two points $t,1/t$ of the affine line over an
+algebraic closure of $k(t)$ have the same generic action. Both act only on constants in cohomology. Their joint
+hyperbola has equation $xy=1$ and misses zero under both
+projections. This shows
+why a prescribed tuple on a nonproper target needs the additional
+condition. On the other hand one fixed cover in
+Corollary~\ref{gen:possurj} works even for infinitely many maps
+already regular on a common model with equal generic pullbacks.
+It need not resolve an infinite collection of rational maps.
+
+\begin{remark}[How many realizations at once?]\label{gen:posallprimes}
+The finite-list condition on the cover has an explicit sufficient
+replacement for smooth projective $X$. Suppose the cycle comparison
+of Theorem~\ref{gen:posequiv} holds for every pair of realizations.
+Choose a pure divisorial support $D$ realizing the entire $N^1$
+for one of them, using finite dimensionality. For any other
+divisorial support $D'$ compare the kernels for $D$ and
+$D\cup D'$. Each kernel dimension is independent of realization.
+Indeed by the proof of Proposition~\ref{gen:posconiv} it is a
+rank of restriction to the disjoint union of smooth projective
+alterations, in the complementary degree. The ranks agree for
+the chosen realization and therefore for all. Inclusion of the
+kernels gives equality, so $D$ works for every realization.
+Taking $X^0=X\setminus D$ gives a single cover for all of them.
+Without the comparison hypothesis the proofs above use one open
+for any prescribed finite collection. No simultaneous spanning
+assertion over infinitely many primes was needed.
+\end{remark}

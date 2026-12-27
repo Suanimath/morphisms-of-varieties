@@ -1,0 +1,374 @@
+\section{A single hypersurface for every nonconstant map of bounded degree}
+\label{cor:onemark}
+
+In this chapter the field is $\mathbb C$. We use a test on the
+\emph{whole} inverse image of one marked hypersurface. This
+differs from comparing classes on a dense open. It works on
+singular sources, on singular targets, and for every image
+dimension. The bound on the order of the hypersurface has
+linear growth. The positive-characteristic version, including
+the change needed for inseparable tangent directions, is given
+in Section~\ref{cor:positiveone}.
+
+Fix $Y\subseteq\mathbb P^N$ integral of positive dimension, with
+hyperplane class $H$. For a nonconstant map $f:X\to Y$ from
+an integral projective variety write $f=pc$ in Stein form
+and set
+\[
+    b(f)=(p^*H)^r=\deg(S/f(X))\deg_H f(X),\qquad r=\dim S.
+\]
+This number sees the multiplicity of the image but imposes
+no degree bound on the connected contraction. For fixed $X$
+let $\mathcal F_b(X,Y)$ consist of all nonconstant maps with
+$b(f)\le b$. It is an open and closed subscheme of the scheme
+of maps by Theorem~\ref{gen:stein}. It need not be of finite
+type. A second class, with a choice of very ample bundle $A$
+on $X$, uses instead
+\[
+                       0<A^{\dim X-1}f^*H\le b .
+\]
+We call this the mixed degree condition. Neither condition
+requires knowing the pullback to be tested in advance.
+
+\begin{theorem}[One hypersurface, including families]\label{cor:markmono}
+Let $b\ge1$ be an integer and let $m\ge64(N+1)^2 b$.
+A general hypersurface of degree $m$ cuts a Cartier divisor
+$D$ on $Y$ with the following properties.
+\begin{enumerate}
+\item No map in $\mathcal F_b(X,Y)$ has image in $D$. For
+every $X$ the morphism of schemes
+\[
+          \mathcal F_b(X,Y)\longrightarrow\operatorname{Hilb}(X),
+                              \qquad f\longmapsto f^*D
+\]
+is an unramified monomorphism. In particular the inverse
+image subscheme determines the map over every test scheme.
+\item If $f,g$ in this class satisfy $f^*H\equiv g^*H$,
+equality of the supports of the inverse divisors suffices.
+\item A tangent vector at $f$ is zero if its values at all
+closed points over $D$ are tangent to the ambient hypersurface.
+\item For maps satisfying the mixed degree condition all these
+assertions hold, and in the second one the prior numerical
+equality may be omitted.
+\end{enumerate}
+One hypersurface works for all closed integral targets in the
+ambient space which it does not contain. The same linear order
+of growth in $b$ is necessary, with constants allowed to depend
+on a fixed positive-dimensional target.
+\end{theorem}
+
+We first prove two assertions about curves in a fixed ambient
+space. In the arguments with general coefficients we work over
+an algebraic closure of the function field of the affine space
+$V_m$ of degree-$m$ forms. Write $s$ for its generic form. All
+transcendence degrees are relative to the ground field unless
+a further field is specified. Parameters for a curve can be
+taken from a Chow point. We will use the following facts.
+
+\begin{lemma}\label{cor:sectionsamples}
+Put $G(e)=(e-1)(e-2)/2$ and $L_e=(4N+5)e^2$.
+For one or two distinct integral curves in $\mathbb P^N$ of
+total degree $E$ and largest degree $e$, suppose $m\ge E$
+and $m\ge64(N+1)^2 e$. They may depend on $s$.
+\begin{enumerate}
+\item The curves can be defined over an algebraically closed
+field $K_0$ of transcendence degree at most $4Ne^2$.
+None is contained in $s=0$.
+\item The coordinates of the union of the supports of the
+zero divisors on the curves have transcendence degree at least
+$mE-L_e$ over $K_0$, where $K_0$ is the algebraic closure
+of the field of their parameters. On a degree-$e$ curve at
+least $me-L_e-G(e)$ of the zeros are distinct smooth points,
+and at least $me-2L_e-G(e)$ are simple smooth zeros.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A curve of degree $e$ can be specified up to finitely many
+choices by $N-1$ plane equations of degree at most $e$ when
+$N\ge2$. In fact choose general constant coordinates and
+project onto the triples $x_0,x_1,x_i$ for $i\ge2$. Over the
+generic point of the $x_1/x_0$-line the equations leave only
+finitely many choices for every other coordinate ratio. Take
+closures of components. Thus the transcendence degree for one
+curve is at most
+\[
+             (N-1)\left(\binom{e+2}{2}-1\right)\le2Ne^2 .
+\]
+For $N=1$ the only curve is the given line.
+
+Restriction of forms of degree $m$ to the union has rank at
+least $mE+1-G(E)$, as is seen by projecting to the plane
+birationally on each component with distinct images. A general
+linear projection from a curve has this property. The centre
+avoids the curve, the incidence of identified distinct points
+has dimension at most zero for the chosen projection, and a
+general tangent direction is separated. The rank bound is the
+Hilbert function of the reduced plane equation of degree $E$.
+For a line it is immediate. The same one-curve estimate exceeds
+the dimension of the parameters of that curve, excluding
+containment in $s=0$.
+
+Over $K_0$ the restriction has transcendence degree at least
+its rank minus $4Ne^2$. Indeed, after fixing its value, the lift
+to $V_m$ has at most the dimension of the kernel as remaining
+parameters. On each normalization the support of a nonzero section
+leaves only finitely many choices of multiplicities, and the
+resulting divisor determines the section up to one scalar.
+Passing between points on a curve and points on its normalization
+costs no transcendence degree. Subtracting at most two scalars
+gives the claimed lower bound, since $E\le2e$. Each point
+contributes at most one. The number of singular points of a
+degree-$e$ integral curve is at most $G(e)$, by the arithmetic
+genus bound from a finite birational plane projection. Counting
+the loss from repeated roots once more proves the assertion on
+simple zeros.
+\end{proof}
+
+\begin{lemma}[A relation preserving the support]\label{cor:pairlinear}
+For the $m,b$ of Theorem~\ref{cor:markmono}, let $x,y$ be
+nonconstant maps of a common smooth projective curve to
+$\mathbb P^N$ with degrees at most $b$. If the inverse supports
+of a general degree-$m$ hypersurface agree, then $x=y$.
+The same hypersurface works for every such pair.
+\end{lemma}
+\begin{proof}
+Pass to the normalization of the joint image, and suppose this
+image is not diagonal. Call the two image curves $C_1,C_2$
+with degrees $e_1=e\ge e_2$ after reordering, and let $Z_i$
+be the sets cut on them by $s$. Both projections are finite.
+For a smooth point of $C_1$ the list of second coordinates in
+its fibre, with multiplicities, is an effective zero-cycle
+of degree $a$ where $a$ is the first projection degree.
+On $C_1^\nu$ these lists give a morphism into a projective
+space, by taking the product of the linear forms in dual
+variables defined by their points. Its hyperplane degree is
+$\deg y^*\mathcal O(1)\le b$. Indeed evaluating the product
+on a hyperplane gives the norm of its equation, with divisor
+the pushforward of the divisor cut by $y$. The construction
+uses the finite flat projection to the normalized curve.
+Fix the degree of the list first, one of finitely many
+positive integers at most $b$. Knowing the lists at $2b+1$
+different smooth points then determines the morphism. All cross minors of two candidate
+coordinate systems have degree at most $2b$. This determines
+the joint image by taking the support of the generic list and
+closing up. The assertion also holds over fields of definition
+up to algebraic extension, by uniqueness or the finite type
+parameter spaces of maps of bounded degree from a fixed curve.
+
+If $C_1\ne C_2$, prescribe the points of $Z_2$ and $2b+1$
+distinct smooth points of $Z_1$ over $K_0$ of
+Lemma~\ref{cor:sectionsamples}. There are enough such points.
+All the lists at the chosen points take their values in $Z_2$,
+so only finitely many are possible. Once the joint image is
+known all of $Z_1$ is algebraic over the same data, since it
+lies over $Z_2$ under the finite relation. The transcendence
+degree of the union is at most $me_2+2b+1$, contradicting
+$m(e+e_2)-L_e$.
+
+Suppose then $C_1=C_2=C$ and $Z_1=Z_2=Z$. Use as vertices
+the smooth points in $Z$ and join two whenever they occur in
+either order in the joint image. There are at most $2b$ vertices
+with a loop, by restricting a nonzero diagonal minor of bidegree
+$(1,1)$ to the normalized relation. Each vertex has at most
+$2b/e$ neighbors, as both projections have degree at most
+$b/e$ over the smooth loci. Among the vertices without loops
+choose an independent set $T$ of $L_e+1$ points. There remain
+at least $2b+1$ other smooth vertices not joined to $T$. Both
+assertions follow by greedy choice, using
+\[
+  me-L_e-G(e)-2b-(1+2b/e)(L_e+1)>2b .
+\]
+For this inequality use $e\le b$ and the displayed lower bound
+on $m$.
+
+Prescribe only $Z\setminus T$. At the remaining $2b+1$ vertices
+just chosen the lists contain no point of $T$. They determine
+the joint image up to finite choices. Every point of $T$ in
+turn has a partner in $Z\setminus T$, by independence and the
+absence of loops. Thus all of $T$ is algebraic over the prescribed
+data. This gives transcendence degree at most $me-L_e-1$,
+another contradiction.
+
+Finally this generic calculation gives a Zariski open of forms.
+The possible joint images are integral curves of Segre degree
+at most $2b$, hence in bounded families. The two projection
+degrees and the condition on supports are constructible in
+families, the latter by projection of the locus of a violating
+point. Thus the bad parameters form a constructible set missing
+the geometric generic point.
+\end{proof}
+
+\begin{lemma}[Testing a tangent vector]\label{cor:tangentlinear}
+For a general $s$ of the indicated degree, a nonconstant map
+$x:V\to\mathbb P^N$ of degree at most $b$ from a smooth
+projective curve and a section $v$ of $x^*T_{\mathbb P^N}$
+satisfy
+\[
+       d s_x(v)=0\ \text{at all zeros of }s(x)
+                         \quad\Longrightarrow\quad v=0.
+\]
+One $s$ works simultaneously for all $x,V$.
+\end{lemma}
+\begin{proof}
+Use the same geometric generic $s$ and suppose $v\ne0$. Write
+$C$ for the image of degree $e$, and $\pi:V\to C^\nu$ for the
+induced finite map. In homogeneous coordinates $v$ is represented
+by the skew entries
+\[
+           w_{ij}=x_i v_j-x_j v_i,\qquad 0\le i<j\le N .
+\]
+Local choices of lifts in the Euler sequence give well-defined
+sections of $x^*\mathcal O(2)$. They are not all zero, so at
+most $2b$ points on $C^\nu$ have a preimage with all entries
+zero. Away from the common zeros they give a projective
+direction in a space with $h=\binom{N+1}2$ coordinates.
+
+\emph{A direction on the image.}
+Choose a linear combination $\ell(w)$ nonzero at every nonzero
+vector over the finitely many marked points. Over $C^\nu$ use
+the vector
+\[
+                 u=\operatorname{Tr}_\pi\big(w/\ell(w)\big)
+\]
+of rational functions. It is nonzero since $\ell(u)=\deg\pi$.
+Its poles are bounded by the pushforward of the divisor of
+$\ell(w)$, of degree at most $2b$. This follows locally by
+multiplying by a parameter power making every entry integral
+on all sheets before taking trace. Hence the projective direction
+$[u]$ has degree at most $2b$. Its value is in the linear space
+$x\wedge\mathbb C^{N+1}$ at every point, by extension from
+the generic point. At a marked smooth point where no $w$
+vanishes upstairs, $u$ satisfies the same tangency constraint.
+Indeed the specialization of a trace of regular functions in a
+finite flat family is the sum of values with multiplicities,
+and tangency is linear in the entries of $w$.
+
+Over the field defining $C$, the direction $[u]$ requires at
+most $(4b+1)h$ more parameters. Its values at $4b+1$ fixed
+distinct points of the normalization suffice by the cross minor
+test. We may take these points over the algebraic closure of
+the field defining $C$. Thus we can fix $C$ and $[u]$ over
+a field of transcendence degree at most
+\[
+                        T=2Ne^2+(4b+1)h .
+\]
+On a simple smooth zero of $s|_C$ the direction of $C$ itself
+is not tangent to the hypersurface. There are more than $2b$
+such zeros by Lemma~\ref{cor:sectionsamples}. Thus $[u]$ cannot
+be generically the curve tangent, since that equality would
+hold over the whole smooth locus. This already finishes the
+case $N=1$.
+
+\emph{An independent normal derivative.}
+There is a homogeneous equation $F$ of degree at most $e$
+vanishing on $C$ whose derivative on $[u]$ is generically
+nonzero. Indeed project to a plane retaining the independence
+of the tangent line and the indicated direction at a general
+point. The centre may also be chosen so the resulting curve
+is smooth at the projected point with no other branch there.
+Use its equation. For a plane curve take its own equation.
+The same argument applies to a line. More explicitly one
+of the contractions
+\[
+                  \sum_j F_{x_j}(x) u_{ij}
+\]
+is nonzero generically, where the skew coordinates are extended
+by antisymmetry. It is a section of degree at most
+$e(e-1)+2b$ using base point free projective coordinates for
+$[u]$. Thus at most this many points need be discarded. The
+contraction formula is Euler's identity at $F=0$ in homogeneous
+coordinates.
+
+Fix the restriction $s|_C$. At least
+\[
+          l=me-2L_e-G(e)-4b-e(e-1)
+\]
+simple smooth zeros have the nonzero normal derivative just
+described and the tangency test. To count conditions on lifts
+of this restriction, allow addition of $F t$ where $t$ is any
+form of degree $m-\deg F$. The derivative conditions on this
+space are, up to nonzero scalars, the evaluations of $t$ at
+the selected points. Their rank is at least
+\[
+                    \min\{l,(m-e)e+1\}-G(e).
+\]
+Indeed use plane projection for a lower bound on restriction
+rank and the fact that sections of a line bundle of degree $a$
+vanishing on $l$ points span a space of dimension at most
+$\max(0,a-l+1)$. There are only finitely many possible subsets
+of the zero divisor to be used. The rank just obtained exceeds
+$T$ by $m\ge64(N+1)^2 b$ and $e\le b$. Even after varying
+$C,[u]$ the coefficients of $s$ cannot then be algebraically
+independent. In detail, fixing the restriction costs at most
+its rank in free parameters, leaving its kernel for the
+lifting problem. The lost rank in the kernel exceeds all the
+parameters used to specify the curve and direction.
+
+For constructibility record the vector upstairs by the map
+\[
+                (x,\ [\, (x_i x_j)_{i\le j},(w_{ij})_{i<j}\,])
+        \quad\text{to }\mathbb P^N\times\mathbb P^{(N+1)^2-1}.
+\]
+It takes values in a locally closed copy of the tangent bundle.
+The image curve has Segre degree at most $3b$. Passing to its
+normalization preserves both nonvanishing of the vector
+generically and the tangency condition. The same bounded-family
+argument as before therefore applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:markmono}]
+A positive-dimensional image of degree at most $b$ contains
+a curve of degree at most $b$ by taking linear sections.
+Lemma~\ref{cor:sectionsamples} and boundedness of the curves
+exclude containment in the hypersurface. If $f^*H\equiv g^*H$,
+the two maps have a common Stein space with finite maps on
+it and numerically equal polarizations. Cut this space to a
+curve by $r-1$ general members of the free ample system given
+by the first polarization. If the maps differ, choose a
+component meeting the complement of their equalizer. Each
+map on the normalization of this curve is nonconstant, of
+degree at most $b$. The equality on supports descends to
+the Stein space by surjectivity, so Lemma~\ref{cor:pairlinear}
+gives a contradiction. Equality of inverse image schemes implies
+the required numerical equality by division by $m$.
+
+A tangent vector embeds into $H^0(X,f^*T_{\mathbb P^N})$ which
+equals $H^0(S,p^*T_{\mathbb P^N})$ by the projection formula.
+Choose the same curve cuts through the nonvanishing open and
+apply Lemma~\ref{cor:tangentlinear}. The point test on $X$
+implies the required one on $S$ by surjectivity. For the mixed
+degree condition simply cut the original $X$ by general very
+ample divisors from $A$, taking a normalization of the resulting
+integral curve. The maps remain nonconstant, and remain distinct
+if they were distinct. The same cuts retain a nonzero tangent
+vector. This also removes the numerical assumption in the
+support test for this class.
+
+In either class the pulled-back section is regular on every
+geometric fibre. Its zero scheme is a relative effective Cartier
+divisor flat over the parameter scheme, by the local flatness
+criterion. This gives the Hilbert morphism. A first-order
+deformation in its kernel preserves the ideal of the zero scheme.
+The derivative of a local equation belongs to the same ideal,
+so the pointwise tangent test applies. The morphism is locally
+of finite type and unramified by the tangent criterion at closed
+points. Its diagonal is an open immersion containing all closed
+points of the fibre product by pointwise injectivity. That fibre
+product is locally of finite type over the ground field, so the
+diagonal is surjective, hence an isomorphism. This proves the
+monomorphism assertion. The incidence arguments only used
+ambient spaces.
+
+Finally take a curve of degree $e$ on the fixed target and its
+normalization $C$. A hypersurface of degree $m$ missing the
+generic point gives one section of a free bundle of degree $me$
+on $C$. Add a general section to get a base point free pencil
+$h:C\to\mathbb P^1$ with the indicated section cutting the fibre
+over zero. For a nonidentity scaling $\gamma$ take a normalized
+component of the fibre product of $h$ and $\gamma h$ dominating
+the line. The two maps to the curve are distinct and pull back
+the entire divisor identically. Their degrees in projective
+space are at most $me^2$. Containment would already violate
+the first assertion. Thus one needs $m>b/e^2$ for the full
+test, proving the order of growth.
+\end{proof}

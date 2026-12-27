@@ -1,0 +1,356 @@
+\section{Two marked points over fields of finite transcendence degree}
+\label{pt:hilbert-section}
+\roadmap{When the ground field is countable, can we still choose
+two points which determine maps to every semiabelian variety?
+What remains true with one-dimensional fibres over such a target?}
+{Apply Hilbert irreducibility to a single division cover of the
+Jacobian and to the analogous cover for units. Bounded-degree
+torsion accounts for the divisibility lost in specializing a
+relation. The resulting pair works on all lifts to a prescribed
+finite list of covers. This allows genus-one fibres, even when
+their common elliptic model varies with the prescribed base map.}
+
+Let $k$ be algebraically closed. In this section we assume that
+$k$ has characteristic zero or has positive transcendence degree
+over its prime field. Equivalently $k$ contains a finitely
+generated infinite field. There is no uncountability assumption.
+The two marked points will be actual $k$-points.
+
+\begin{theorem}[Two points for all semiabelian targets]
+\label{pt:hilbert-pair}
+Let $C$ be a smooth projective connected curve over $k$, and
+$C^\circ$ a nonempty open. Fix $c_0\in C^\circ(k)$.
+Include the identity among any prescribed finite list of
+connected finite \'etale covers $D^\circ\to C^\circ$.
+There is an infinite set $\Sigma\subset C^\circ(k)$, of bounded
+degree over one finitely generated field of definition, with
+the following property. Choose finitely many distinct
+$c_i\in\Sigma$, one of the covers for each $i$, and arbitrary
+lifts $b_i,y_i$ of $c_0,c_i$ on that cover. For every
+semiabelian $G$ and morphisms $f_i:D_i^\circ\to G$ with
+$f_i(b_i)=0$ one has
+\[
+                     \sum_i f_i(y_i)=0
+                   \quad\Longrightarrow\quad f_i=0
+                                      \quad\text{for all }i .
+\]
+In particular two values at $b_i,y_i$ determine every
+morphism on the chosen cover, simultaneously for all $G$.
+\end{theorem}
+
+The semiabelian case of \cite[Proposition~5.8]{pt:mild} supplies
+a list of marked points depending on the source. Here the length
+is two independently of the genus and the boundary. One point
+cannot even give finite fibres whenever some nonconstant map to
+a semiabelian variety exists. Translate that map to vanish at
+the point and take its positive integral multiples. The maps
+are distinct since each multiplication map has finite kernel.
+
+The proof uses the Hilbert specialization method for
+finitely generated groups. In characteristic zero compare
+\cite[Theorem~2.21 and Corollary~2.22]{pt:feng-wibmer}.
+We give the argument in both characteristics to keep track
+of degrees, successive choices, and the simultaneous assertion
+on all lifts.
+
+\subsection{A division cover and the specialized relations}
+
+We first record an elementary finiteness observation. Let $K$ be
+a finitely generated field, $\ell$ a prime different from its
+characteristic, and $J$ an abelian variety or $\mathbb G_m$
+over $K$. For any $d$, there are only finitely many points of
+$\ell$-power order defined over extensions of $K$ of degree at
+most $d$. Spread out $J$ over a normal integral scheme of finite
+type over $\mathbb Z$ with $\ell$ invertible, and choose a closed
+point with finite residue field $\mathbb F_q$. For every $m$,
+the $\ell^m$-torsion is finite \'etale on this base. A component
+of degree at most $d$ splits completely in that fibre over
+$\mathbb F_{q^{d!}}$. Normality identifies connected components
+with those of the generic fibre. Thus the number of points in
+question at level $m$ is bounded by the cardinality of the fixed
+special fibre group over $\mathbb F_{q^{d!}}$. The sets increase
+with $m$, proving finiteness.
+
+\begin{proof}[Proof of Theorem~\ref{pt:hilbert-pair}]
+Include the identity cover in the list. For a chosen cover let
+$D$ be its smooth projective completion, $J=J(D)$, and
+$a_b:D\to J$ the Abel map based at a lift $b$ of $c_0$. Normalize
+a basis $u_1,\ldots,u_s$ of
+$\mathcal O(D^\circ)^\times/k^\times$ to have value one at $b$.
+This group is free of finite rank by taking divisors supported
+on the boundary.
+
+Choose a finite separable map $\pi:C\to\mathbb P^1$ with poles
+at every missing point. For example, choose a sufficiently
+large pole divisor with a multiplicity prime to the characteristic
+and use Riemann--Roch to realize all pole orders exactly.
+Allow an extra pole for this purpose. For each $D$ put
+$d_D=\deg(D\to\mathbb P^1)$ and let $d=\max_D d_D$.
+On a general fibre the sum of $a_b$ is a constant $P_b$
+in $J$, since all these divisors are linearly equivalent.
+The norm of each $u_j$ is a constant $\kappa_j$, since its
+divisor is supported at infinity. Set
+\[
+          A_b=[d_D]a_b-P_b,\qquad
+                        U_j=u_j^{d_D}/\kappa_j .
+\]
+Fix a prime $\ell$ different from the characteristic and
+coprime to all $d_D$. Use the two division covers
+\[
+          [\ell]w=A_b(z),\qquad
+                      v_j^\ell=U_j(z)\quad(1\le j\le s).
+\]
+They are used separately. Both are geometrically connected.
+For the first, the cover for $a_b$ has full monodromy.
+A proper monodromy subgroup $H\subset J[\ell]$ would give
+a lift of the Abel map through $J/H\to J$ by trivializing
+the quotient torsor. It would extend over $D$, and after
+a translation give a pointed lift. The universal property
+of the Jacobian would split this nontrivial isogeny, which
+is impossible by dimension and degree. Translation of $a_b$
+does not change the geometric monodromy and multiplication
+by $d_D$ is invertible on $J[\ell]$. For the second cover
+the $U_j$ are independent modulo $\ell$th powers in
+$k(D)^\times$. A root of a unit is itself a unit on
+$D^\circ$, and $d_D$ is prime to $\ell$. Apply Kummer theory.
+
+Descend the data, including bases of the geometric groups
+$\operatorname{Hom}(J(D),J(D'))$ for all pairs of covers,
+to an infinite finitely generated field $K\subset k$ containing
+the $\ell$th roots of unity. Such bases are finite by
+\cite[Chapter~I, Theorem~10.15]{cor:av}. Choose a finite
+separable extension $L$ containing all $\ell$-division points
+of all points of $\ell$-power order of degree at most $d$
+over $K$, on the finitely many Jacobians and on $\mathbb G_m$.
+The finiteness observation supplies $L$. The degree bound
+always refers to the original $K$.
+
+At each step enlarge $L$ by all previously chosen points and
+all their lifts. Apply Hilbert irreducibility over $K$ to
+the composites with $\pi$ of all the division covers after
+base change to $L$. More precisely, each integral curve over
+$L$ is regarded as an integral $K$-scheme mapping separably to
+$\mathbb P^1_K$. Restrict to a common open on which these maps
+are finite \'etale, omitting also the previously used parameters
+and the image of $c_0$. Infinitely many parameters in $K$
+give simultaneous irreducibility of the fibres
+\cite[Appendix~B.4]{pt:hilbert}. Choose one and then any point
+of $C$ over it. Its lifts $y$ have degree at most $d$ over $K$.
+All $d_D$ points of the fibre on $D$ are conjugate over $L$,
+and above any such $y$ each division fibre is one orbit over
+$L(y)$. Both statements follow by passing to the intermediate
+residue fields in the irreducible composite fibre.
+
+For each lift $y$, the point $A_b(y)$ generates a Zariski
+dense subgroup of $J$. Otherwise a nonzero endomorphism kills
+it, by quotienting by the identity component of the closure,
+killing the finite residual image and using complete reducibility.
+Write this endomorphism as $\ell^e\psi$ with $\psi$ indivisible
+by $\ell$. Then $\psi A_b(y)$ is of $\ell$-power order and has
+degree at most $d$ over $K$. Thus $\psi(w)$ is defined over
+$L$ for each of its indicated division points. Transitivity
+forces $\psi$ to take the same value at all of them. Their
+differences exhaust $J[\ell]$, so $\psi$ factors through
+$[\ell]$, a contradiction. Similarly the $U_j(y)$ satisfy no
+nontrivial multiplicative relation. After dividing the exponents
+of a relation by their largest common $\ell$-power, the
+product has $\ell$-power order. The corresponding product of
+the $v_j$ must be defined over $L$, and varying their roots
+independently makes every remaining exponent divisible by $\ell$.
+
+We finish by checking independence across the steps.
+The tuple $(a_{b_i}(y_i))_i$ generates a dense subgroup of
+$\prod_i J(D_i)$. Otherwise as above there would be a nonzero
+relation $\sum_i h_i a_{b_i}(y_i)=0$ with values in one of
+the Jacobians. The $h_i$ are defined over $K$. Consider the
+last nonzero term in order of choice. Its value is fixed over
+the auxiliary field used at that step. Summing over the
+$d_{D_i}$ conjugates gives $h_i A_{b_i}(y_i)=0$, contrary to
+density. The same argument, multiplying over all conjugates
+in the last term of a relation among the $u_j(y_i)$, would
+give a relation among the corresponding $U_j(y_i)$.
+Consequently the full list of based unit values is independent.
+
+Now project a relation in $G$ to its abelian quotient. The
+projected maps extend to the complete curves and factor through
+the pointed Abel maps. Density of the tuple makes each
+projection zero. The remaining maps take values in a torus.
+Its characters give relations among based units, so all
+these maps too are zero.
+\end{proof}
+
+\subsection{Higher-dimensional sources}
+
+\begin{corollary}\label{pt:hilbert-source}
+Fix any point $x_0$ on a positive-dimensional integral variety
+$X$ over $k$. There are infinitely many $x_1$ in any prescribed
+dense open such that $x_0,x_1$ distinguish all morphisms to
+all semiabelian varieties. For smooth projective $X$ they
+can be chosen to work at every pair of lifts on all connected
+finite \'etale covers of degree at most a prescribed integer $b$.
+In both cases the infinite set can be chosen with the
+independence property of Theorem~\ref{pt:hilbert-pair}.
+\end{corollary}
+\begin{proof}
+For the first assertion start with an affine neighbourhood of
+$x_0$. Take a smooth projective alteration of a compactification
+\cite[Theorem~4.1]{cor:dejong}. On the alteration let $U$ be the
+inverse image of this neighbourhood. Fix a lift of $x_0$ to $U$.
+A morphism on $U$ to an abelian variety
+extends across the boundary by Lemma~\ref{pt:surface-extension}.
+A nonconstant such map stays nonconstant on every smooth integral
+complete intersection curve cut by sufficiently ample general
+hypersurfaces through the chosen lift, since
+the pullback of an ample class has positive degree against the
+corresponding power of the hyperplane class. Choose the curve
+also to meet each boundary divisor at regular points away from
+the other components and the higher codimension boundary.
+Then nonconstant units remain nonconstant on the resulting open
+curve by their divisors. Applying Theorem~\ref{pt:hilbert-pair}
+there detects a difference of maps, first in its abelian
+projection and then in the torus. Choose the complete intersection through
+the lift to meet also the finite locus over the prescribed
+open. This is possible by Bertini, using first jets at the
+lift to ensure smoothness there. Omit finitely many points
+on the resulting curve and keep distinct images downstairs.
+Independence holds since each based map restricting to zero
+is zero by the preceding tests and dominance.
+
+For the second assertion, only finitely many covers occur up to
+isomorphism, since the geometric \'etale fundamental group is
+topologically finitely generated, see
+\cite[Theorem~1.1]{pt:proper-pi}. On $X$ take a smooth connected
+complete intersection curve through $x_0$ meeting the
+prescribed open. Its
+inverse image on each cover is smooth and connected, by the
+connectedness of ample complete intersections. The projection
+formula for the pullback polarization, or the same positivity
+test, shows that a nonconstant map from a cover to an abelian
+variety remains nonconstant on this inverse image. Apply the
+simultaneous assertion on the curve to those finitely many
+covers, with $x_0$ as first mark. Restriction again detects
+nonzero based maps, so independence is preserved.
+\end{proof}
+
+For a quasi-finite target map to a semiabelian variety the
+corollary gives finite pointed sets, since the remaining lifts
+are finite already at the generic point. Over
+$\overline{\mathbb F}_p$ no finite set can work even on an
+elliptic curve. Every marked point is torsion there.
+
+\subsection{Good reduction forced by the target}
+
+\begin{lemma}\label{pt:elliptic-good}
+Let $X$ be smooth projective, $K=k(X)$, and $Y$ projective without
+rational curves. If an elliptic curve $F/K$ admits a nonconstant
+morphism $F\to Y_K$, then $F$ becomes constant as a pointed curve
+over the function field of a connected finite \'etale cover of
+$X$. In characteristic zero the degree is at most six.
+\end{lemma}
+\begin{proof}
+First $j(F)\in k$. Otherwise spread out the pointed curve and
+the nonconstant morphism on a nonempty open, and take a smooth
+projective complete intersection curve in $X$ on which $j$ is
+nonconstant. Such a curve exists by taking general hyperplanes,
+since the closure of a general nonempty level of the rational
+function is a divisor meeting this curve away from indeterminacy.
+
+Take a relatively minimal smooth projective elliptic surface over
+the chosen curve with the given generic fibre. Its rational map
+to $Y$ extends by Lemma~\ref{pt:surface-extension}. A polarization
+on $Y$ pulls back with positive degree on every fibre, by flatness
+and the generic degree. Thus each fibre has a component $\Gamma$
+which is not rational. Here is the relevant fibre argument.
+For every irreducible component $V$ of a fibre, $V^2\le0$ and
+$K_S\cdot V\ge0$, where $S$ denotes the elliptic surface.
+Indeed adjunction proves the second assertion unless $V$ is a
+smooth rational curve with square $-1$ or $0$. The first case
+is excluded by relative minimality. Square zero would force the
+support of the connected fibre to be $V$, and a section forces
+multiplicity one, contradicting arithmetic genus one. Since
+$K_S$ has degree zero on a full fibre, every component has
+canonical degree zero. Adjunction now gives
+$\Gamma^2=0$ and $p_a(\Gamma)=1$. Again it is the whole fibre
+with multiplicity one, and it is smooth since it is not rational.
+Thus all fibres are smooth. The $j$-invariant is then a regular
+function on a projective curve, a contradiction.
+
+Choose an elliptic curve $E/k$ with this $j$-invariant. The
+pointed isomorphisms between $F$ and $E_K$ form a torsor under
+the finite \'etale constant group $\operatorname{Aut}(E,0)$.
+This group has order at most six in characteristic zero by
+the short Weierstrass equation. A chosen isomorphism is defined
+over a finite Galois extension $K'/K$ with group acting faithfully
+on $E$ by pointed automorphisms. Normalize $X$ in this extension,
+obtaining $X'$. On $E\times X'_{\rm reg}$ the generic map to $Y$
+extends by Lemma~\ref{pt:surface-extension}. It is invariant
+under the diagonal action, and nonconstant on each elliptic
+fibre by constancy of the degree. A nonidentity group element
+fixing a point of $X'_{\rm reg}$ would force the corresponding
+map from $E$ to factor through a nontrivial cyclic quotient fixing
+the origin. This quotient has genus zero by Riemann--Hurwitz,
+including in wild characteristic. Hence the action is free
+over the regular locus of $X'$. The finite cover is \'etale off
+codimension at least two on $X$ and therefore everywhere by
+purity \cite{cor:purity}.
+\end{proof}
+
+The orders of the groups $\operatorname{Aut}(E,0)$ used
+here have an absolute bound $b(1)$ in any fixed characteristic.
+Indeed use plane cubics embedded by $3[0]$. The stabilizers
+of the cubic and the marked point in $\operatorname{PGL}_3$
+form a finite type family with finite fibres. Each pointed
+automorphism acts on this complete linear system, and the
+stabilizer has zero Lie algebra by the vanishing of vector
+fields fixing the origin. A transformation trivial on the
+cubic is trivial on the plane. Quasi-finiteness gives a
+uniform bound. In characteristic zero take $b(1)=6$.
+
+\subsection{Uniqueness in towers of smooth genus-one fibrations}
+
+\begin{corollary}\label{pt:elliptic-tower}
+Let $k$ be as in Theorem~\ref{pt:hilbert-pair}. Suppose $Y$ is
+obtained from an abelian variety by a finite tower of smooth
+projective morphisms with geometrically connected genus-one
+fibres. For every positive-dimensional integral $X$ one pair of
+$k$-points in any prescribed dense open of $X_{\rm reg}$ separates
+all rational maps $X\dashrightarrow Y$, simultaneously for all
+such towers of arbitrary length. For a smooth projective $X$
+the evaluation morphism on the scheme of morphisms is a
+monomorphism. Its restriction to each finite union of components
+of fixed graph Hilbert polynomials is a closed immersion.
+\end{corollary}
+\begin{proof}
+All targets in the tower have no rational curves, by induction.
+First let $X$ be smooth projective and use the pair for covers of
+degree at most $b(1)$ as above, or six in characteristic zero.
+The abelian case follows from Corollary~\ref{pt:hilbert-source}.
+At a new stage the common projection $h$ of the two maps is
+already fixed by the values. Pull back the fibration by $h$.
+There is a section since we are comparing lifts. By
+Lemma~\ref{pt:elliptic-good} and the extension argument, the
+pullback after a connected finite \'etale cover $X'\to X$ of
+the prescribed degree bound is isomorphic to $E\times X'$.
+Indeed the extended map from the product is an isomorphism
+on every fibre by constancy of the degree of a polarization,
+and is finite birational to a smooth variety. Therefore at the
+chosen lifts of the two marks the maps $X'\to E$ have prescribed
+equal values. They coincide, and equality descends. At each
+stage the cover is taken over the original $X$, so the bound
+does not grow with the length of the tower. For arbitrary $X$
+use an alteration and a pair in the common open as before.
+
+For the scheme assertion a tangent vector killed by the values
+projects to zero at the preceding stage by induction. In the
+abelian case this follows from triviality of the tangent bundle
+and properness of $X$. A vertical vector becomes a section of
+the trivial tangent line of $E$ over $X'$ and vanishes at a
+mark, so is zero. Thus evaluation is unramified. Injectivity
+on $k$-points implies universal injectivity here, since a
+nonempty off-diagonal in the fibre product, locally of finite
+type over the algebraically closed field, would have a closed
+$k$-point. Hence evaluation is a monomorphism. The indicated
+finite unions are proper by the extension argument for
+Corollary~\ref{pt:allchar-values}. A proper monomorphism is a
+closed immersion.
+\end{proof}

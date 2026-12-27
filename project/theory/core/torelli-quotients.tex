@@ -1,0 +1,907 @@
+\section{When the source determines a deformed quotient}\label{tor:conndef}
+\roadmap{If a source deforms, does a given quotient deform with it, uniquely up to isomorphism?}
+{For connected fibres a comparison theorem of Bhatt, Ho,
+Patakfalvi and Schnell reduces this question to a vanishing
+for the first higher direct image of the structure sheaf.
+We identify its torsion, and control the remaining part by
+cutting down to a surface over a curve.}
+
+Work over $\mathbb C$. Let $p:X\to Z$ be a surjection of
+normal projective varieties with $p_*\mathcal O_X=\mathcal O_Z$.
+Here a deformation of $p$ includes deformations of both
+endpoints. We use flat deformations over local Artin algebras
+with residue field $\mathbb C$, with the central diagram
+identified. Isomorphisms respect these identifications. Write
+$\operatorname{Def}(p)$ and $\operatorname{Def}(X)$ for the
+corresponding groupoids, as functors of the algebra. There
+is no prescribed polarization on a deformation.
+
+Suppose a marked period map already detects all sufficiently
+small deformations of $X$. To infer the corresponding assertion
+for $p$ we must control changes of $Z$ and of the map. A
+particularly useful situation is one where forgetting $Z$ and
+$p$ loses no deformation data at all. Then the same conclusion
+holds for any invariant of $X$, with or without infinitesimal
+directions. This does not tell us which of several distinct
+quotients we were given on the central fibre.
+
+\begin{theorem}[Connected quotients]\label{tor:conn}
+Suppose $\dim Z>0$ and the following two hypotheses hold.
+\begin{enumerate}
+\item For a resolution $b:Z'\to Z$ one has
+$R^1 b_*\mathcal O_{Z'}=0$.
+\item On a general smooth complete intersection curve $B$
+cut out by sufficiently high multiples of a fixed ample
+bundle on $Z$, the bundle $\Omega_Z^1|_B$ is ample. In
+dimension one use $B=Z$.
+\end{enumerate}
+Then forgetting $Z$ and $p$ gives an equivalence
+\[
+                  \operatorname{Def}(p)\ \simeq\
+                  \operatorname{Def}(X).
+\]
+In particular this holds for every normal projective source and
+every connected quotient onto a smooth projective variety
+of general type. No flatness of $p$ or smoothness of its fibres
+is required.
+\end{theorem}
+
+The first condition holds for rational singularities. The
+second concerns an ordinary vector bundle, since $B$ avoids
+the singular locus. For a smooth variety of general type it
+is Peternell's generic ampleness theorem
+\cite[Theorem~4.11]{tor:pet}. For maps onto curves the geometric
+hypothesis is just $g(Z)\ge2$. For comparison, Patakfalvi
+\cite[Theorem~1.1(1)]{tor:pat} proves an extension theorem
+for ordinary deformations of fibrations of stable varieties
+with stable base and fibres. Theorem~1.1(2) and Theorem~1.2
+there address stability of the lifted family and étaleness on
+moduli. Here we allow fibres of varying dimension and impose
+no stability condition on the lifts.
+
+\subsection{The torsion and the part seen on a general curve}
+
+A torsion subsheaf supported over an exceptional value cannot
+be tested on general curves. We first prove that this problem
+does not occur over a smooth base. In the lemma we use
+$\omega_{U/V}=\omega_U\otimes a^*\omega_V^{-1}$ for a map
+$a:U\to V$ of smooth varieties, even where $a$ is not smooth.
+
+\begin{lemma}\label{tor:r1}
+Let $a:U\to V$ be a surjection of smooth projective varieties
+with connected fibres, and $r=\dim U-\dim V$. Then
+$R^1a_*\mathcal O_U$ is torsion-free. For $r>0$ there is an
+isomorphism
+\[
+ R^1a_*\mathcal O_U\simeq
+        \mathcal Hom_V(R^{r-1}a_*\omega_{U/V},\mathcal O_V).
+\]
+If $\dim V>0$, the dual of the restriction of
+$R^1a_*\mathcal O_U$ to a general complete intersection
+curve in $V$ is nef.
+\end{lemma}
+\begin{proof}
+\emph{Duality.} Put $K=\mathbf R a_*\omega_{U/V}[r]$.
+Kollár's torsion-freeness theorem \cite[Theorem~2.1]{tor:kol}
+makes the sheaves $\mathcal H^i(K)$ torsion-free. Those for $i>0$
+vanish generically and hence everywhere.
+Duality gives
+\[
+      \mathbf R\mathcal Hom_V(K,\mathcal O_V)
+                                 \simeq\mathbf R a_*\mathcal O_U.
+\]
+The unit $\mathcal O_V\to\mathbf R a_*\mathcal O_U$ splits.
+Indeed cut out a smooth multisection $T\subset U$ of the same
+dimension as $V$. Compose restriction to $T$ with the trace
+of $T\to V$, divided by the generic degree. For this last map
+the inclusion of top forms followed by duality gives the
+trace on derived direct images of functions. The composite on
+$\mathcal O_V$ is the identity on the finite étale open and
+hence everywhere.
+
+Dualizing the splitting exhibits $\mathcal O_V$ as a summand
+of $K$. Its degree zero cohomology has generic rank one by
+connectedness and duality on the smooth fibres. Torsion-freeness
+makes $\mathcal H^0(K)=\mathcal O_V$ by the exhibited splitting.
+The remaining complex has cohomology only in degrees at most
+$-1$. Degree one of its dual is therefore the dual of its
+degree $-1$ cohomology sheaf. This gives the formula and
+torsion-freeness. For $r=0$ there is no remaining complex.
+
+\emph{Restriction.} Assume $\dim V>0$. Take a general
+complete intersection curve $B$, or $B=V$ when $V$ is a
+curve. We may require $B$ to avoid finitely many prescribed
+closed sets of codimension at least two, to meet the open
+locus of smooth fibres, and to have $U_B$ smooth of dimension
+$r+1$. These conditions hold by Bertini and generality.
+The restriction of $R^1a_*\mathcal O_U$ agrees with $R^1(a_B)_*\mathcal O_{U_B}$. To see this, use the
+Koszul resolution of $B$. The defining equations pull back to
+a regular sequence on $U$. At each stage a general
+cut is a nonzerodivisor on every nonzero higher direct image
+of the preceding stage, including the direct image in degree
+zero. Indeed the cut need only avoid containing any of the
+finitely many associated subvarieties. It may meet a torsion
+divisor. The exact sequence of the cutting divisor and the
+projection formula therefore give ordinary restriction in
+each cohomological degree. Repeat on the successive cuts.
+
+For $r\ge1$ cut $U_B$ by $r-1$ general very ample divisors to
+obtain a smooth surface $S$ over $B$. On a general smooth
+fibre, weak Lefschetz gives an injection on $H^1(\mathcal O)$.
+The restriction
+\[
+ R^1(a_B)_*\mathcal O_{U_B}\longrightarrow R^1(a|_S)_*\mathcal O_S
+\]
+is injective, since the source is torsion-free. The general
+fibre of $S\to B$ is connected by Bertini, so all fibres are
+connected by Stein factorization. The dual on the right is
+$(a|_S)_*\omega_{S/B}$ by the calculation for $r=1$, and is
+nef by Fujita's theorem \cite[Theorem~1]{srf:CD}. To pass to the subsheaf
+on the left, first saturate it. The dual of the saturation is
+a quotient of a nef bundle, hence nef. It injects into the dual
+of the original subsheaf with finite length cokernel. In every
+positive-rank quotient bundle its image has full rank and
+nonnegative degree, so the quotient has nonnegative degree as
+well. This proves the last assertion.
+For $r=0$ the direct image in question is zero.
+\end{proof}
+
+For the relation with earlier direct image theorems see
+Kollár and Kovács \cite[Corollary~5 and the discussion following
+it]{tq:kk}. Equidimensional maps with rational singularities on
+the source admit stronger results. The argument here uses only
+the low degrees over the smooth base. In particular it gives no
+torsion-freeness assertion for all $R^ja_*\mathcal O_U$.
+
+\begin{proposition}\label{tor:r1torsion}
+Let $p:X\to Z$ be as at the start of the section and choose
+resolutions $b:Z'\to Z$, $c:X'\to X$ with a morphism
+$a:X'\to Z'$ satisfying $ba=pc$. The torsion subsheaf
+$\mathcal T_p$ of $R^1p_*\mathcal O_X$ is naturally identified
+with
+\[
+  \ker\!\left[R^1b_*\mathcal O_{Z'}\longrightarrow
+                       p_*R^1c_*\mathcal O_{X'}\right].
+\]
+In particular $\mathcal T_p=R^1b_*\mathcal O_{Z'}$ if
+$R^1c_*\mathcal O_{X'}=0$, as happens for a smooth source or
+one with rational singularities. In this case there is a
+noncanonical decomposition
+\[
+ R^1p_*\mathcal O_X\simeq
+          R^1b_*\mathcal O_{Z'}\oplus b_*R^1a_*\mathcal O_{X'} .
+\]
+For every normal source, under the second hypothesis
+of Theorem~\ref{tor:conn} one has
+\[
+ \operatorname{Hom}_Z(\Omega_Z^1,R^1p_*\mathcal O_X)
+       =\operatorname{Hom}_Z(\Omega_Z^1,\mathcal T_p).
+\]
+The same equality holds with $\Omega_Z^1$ replaced by any
+vector bundle ample on the indicated general curve.
+\end{proposition}
+\begin{proof}
+The morphism $a$ has connected fibres. Indeed $\mathbb C(Z)$
+is algebraically closed in $\mathbb C(X)$ by Stein factorization,
+and the resolutions leave the two function fields unchanged.
+In particular $a_*\mathcal O_{X'}=\mathcal O_{Z'}$. The two
+low-degree Leray sequences give
+\[
+\begin{aligned}
+ 0\to R^1p_*\mathcal O_X&\to R^1(pc)_*\mathcal O_{X'}
+                    \to p_*R^1c_*\mathcal O_{X'},\\
+ 0\to R^1b_*\mathcal O_{Z'}&\to R^1(ba)_*\mathcal O_{X'}
+                    \to b_*R^1a_*\mathcal O_{X'} .
+\end{aligned}
+\]
+The middle terms are identical. In the second row the left
+term is supported off the isomorphism locus of $b$ and the
+right term is torsion-free by Lemma~\ref{tor:r1}. Thus the
+left term is exactly the torsion of the common middle term.
+Its composite with the last arrow in the first row defines
+the map in the statement. Taking its kernel amounts to
+intersecting this torsion with $R^1p_*\mathcal O_X$.
+In fact the second row splits noncanonically into a direct
+sum of the two outer terms. Apply $\mathbf R b_*$ to the
+splitting $\mathbf R a_*\mathcal O_{X'}=\mathcal O_{Z'}\oplus M$
+in the preceding proof. The cohomology sheaves of $M$ are zero
+below degree one, so
+$\mathcal H^1(\mathbf R b_* M)=b_*R^1a_*\mathcal O_{X'}$.
+
+A nonzero map to the last term in the second row is nonzero
+on a general complete intersection curve in the smooth locus
+of $Z$. There $b$ is an isomorphism. The restriction argument
+of Lemma~\ref{tor:r1} applies over this curve as well. Indeed
+the successive cuts on $Z'$ are pulled back from a base point
+free system, and the final curve misses the exceptional image.
+A bundle ample on the curve admits no nonzero map to a bundle
+with nef dual. The image would be a bundle of both strictly
+positive and nonpositive degree. Thus every homomorphism in
+question factors through $\mathcal T_p$.
+\end{proof}
+
+For a singular source the kernel in this proposition matters.
+Take $p$ to be the identity of a normal variety with
+$R^1b_*\mathcal O_{Z'}\ne0$, for instance the surface in
+Proposition~\ref{tor:quintic}. Then $R^1p_*\mathcal O_X=0$
+although the resolution contributes a nonzero sheaf.
+
+\begin{proof}[Proof of Theorem~\ref{tor:conn}]
+The proposition gives
+$\operatorname{Hom}_Z(\Omega_Z^1,R^1p_*\mathcal O_X)=0$.
+The target has no infinitesimal automorphisms, since a
+nonzero map $\Omega_Z^1\to\mathcal O_Z$ would remain
+nonzero on a general curve. Proposition~3.10 of
+\cite{tor:bhps} now applies. Its hypotheses are exactly
+the direct image condition on functions, this Hom vanishing
+and, for the equivalence, absence of infinitesimal
+automorphisms of the target.
+
+For smooth $Z$ the comparison of obstruction groups is easy
+to see. The projection formula and Leray give isomorphisms
+on $H^0,H^1$ and injectivity on $H^2$ for the pullback from
+$T_Z$ to $p^*T_Z$. The possible extra term in degree one
+is $H^0(Z,T_Z\otimes R^1p_*\mathcal O_X)$, just proved to
+vanish. Thus the obstruction to deforming $Z$ is detected
+after pullback, and a correction to the deformation of $Z$
+can absorb the obstruction for the map. The cited theorem
+does the comparison with the cotangent complex, also for
+singular $Z$. Alternatively Proposition~\ref{tq:derivation}
+below gives a direct proof for schemes. It shows in particular
+that one can replace the first hypothesis of
+Theorem~\ref{tor:conn} by
+$\operatorname{Hom}_Z(\Omega_Z^1,\mathcal T_p)=0$
+when the second hypothesis holds.
+\end{proof}
+
+\section{What the finite Stein factor has to lift}\label{tor:steindeform}
+\roadmap{When the fibres are disconnected, can one isolate the part of the map responsible for a new deformation condition?}
+{Descend functions on every infinitesimal thickening of a
+connected quotient. A map with a chosen Stein factor then
+deforms exactly when the finite map deforms over the induced
+base. For smooth endpoints the Hodge obstruction maps agree
+under a natural identification of their domains.}
+
+If $p:X\to Z$ satisfies Theorem~\ref{tor:conn}, every
+deformation of $X$ induces a deformation of its quotient.
+Before using this in a Stein factorization we explain why
+functions still descend through an infinitesimal deformation
+of $p$. This will also give a direct criterion for the existence
+of the quotient.
+
+\begin{lemma}[Infinitesimal descent]\label{tor:descentA}
+For any deformation $p_A$ of a proper map $p$ satisfying
+$p_*\mathcal O_X=\mathcal O_Z$ one has
+$(p_A)_*\mathcal O_{X_A}=\mathcal O_{Z_A}$. Suppose the
+underlying map is surjective. A morphism $u_A:X_A\to Y_A$
+whose special fibre factors through $p$ factors uniquely
+through $p_A$.
+\end{lemma}
+\begin{proof}
+Induct over a small extension $A\to B$ with kernel $I$.
+The kernel of reduction of the direct image is
+$\mathcal O_Z\otimes I$ by left exactness. A local section
+over $B$ comes from $\mathcal O_{Z_B}$ by induction and hence
+locally lifts from $\mathcal O_{Z_A}$. These facts and
+flatness give the first assertion. The spaces underlying
+the deformations are unchanged. The continuous map
+underlying the factorization is already prescribed, since
+$p$ is a quotient map. On every open of $Y_A$ the pullbacks
+of functions descend by the first assertion. They give local
+maps of local rings since they do so after reduction.
+\end{proof}
+
+\subsection{The boundary on functions}
+
+For schemes one can see the only obstruction to the existence
+of a connected quotient by looking at local functions on its
+target. This also gives a useful criterion when the target has
+infinitesimal automorphisms. In this subsection alone the ground
+field $k$ is arbitrary and we take local Artin $k$-algebras with
+residue field $k$.
+
+\begin{proposition}\label{tq:derivation}
+Let $p:X\to Z$ be a surjection of proper schemes of finite type
+over $k$ with $p_*\mathcal O_X=\mathcal O_Z$. Let
+$A\twoheadrightarrow B$ be a small extension with kernel $I$,
+and let $X_A$ be a flat deformation of $X$. Given a deformation
+$p_B:X_B\to Z_B$ over the reduction $X_B$, there is a natural
+obstruction
+\[
+ \partial_{p_B,X_A}\in
+       \operatorname{Hom}_Z(\Omega^1_{Z/k},R^1p_*\mathcal O_X)
+            \otimes_k I .
+\]
+Its vanishing is necessary and sufficient for a lift with
+source $X_A$, allowing the target to deform. Such a lift is
+unique up to unique isomorphism over the source. In particular
+if the indicated Hom group vanishes, forgetting the quotient
+gives an equivalence $\operatorname{Def}(p)\simeq
+\operatorname{Def}(X)$.
+\end{proposition}
+\begin{proof}
+Use the same letter $p$ for the continuous map of the underlying
+topological spaces. Push forward the sequence of the small
+extension on the source. By Lemma~\ref{tor:descentA} it gives
+\[
+ 0\to \mathcal O_Z\otimes_k I\to p_*\mathcal O_{X_A}
+    \to \mathcal O_{Z_B}\xrightarrow{\ \partial\ }
+                        R^1p_*\mathcal O_X\otimes_k I .
+\]
+The boundary is a derivation with respect to reduction to $Z$.
+Indeed choose local lifts $\tilde u_i,\tilde v_i$ of the pullbacks
+of two functions $u,v$ on $Z_B$. The differences of the products
+on overlaps are
+\[
+ p^*u_0\,(\tilde v_i-\tilde v_j)
+       +p^*v_0\,(\tilde u_i-\tilde u_j),
+\]
+where $u_0,v_0$ denote their central values. This follows since
+the maximal ideal of $A$ kills $I$. Constants from $B$ lift to
+$A$, so the boundary kills $\mathfrak m_B\mathcal O_{Z_B}$.
+It factors through a $k$-derivation on $\mathcal O_Z$, giving
+the displayed obstruction. Necessity follows at once from
+Lemma~\ref{tor:descentA}.
+
+For sufficiency suppose the boundary vanishes and set
+$\mathcal B=p_*\mathcal O_{X_A}$. We check that the ringed
+space $(Z,\mathcal B)$ is a flat deformation of $Z_B$.
+Over any affine open $U$ of $Z_B$, sections of $\mathcal B$
+surject onto sections of $\mathcal O_{Z_B}$ since the kernel
+$\mathcal O_Z\otimes_k I$ has vanishing $H^1$ there. For
+$s\in\mathcal B(U)$, localization at $s$ agrees with taking
+sections on the corresponding principal open. This follows
+by comparison of exact sequences, since it holds for the
+kernel and the quotient. The kernel is square-zero, so
+$\operatorname{Spec}\mathcal B(U)$ has underlying space $U$,
+with precisely the asserted sheaf on principal opens. These
+affines therefore give a scheme $Z_A$.
+
+Multiplication identifies $I\otimes_k\mathcal O_Z$ with the
+kernel above. This can be checked on a lift of a local function
+using flatness of $X_A$. The criterion for flatness across a
+square-zero extension applies. Finite presentation and
+properness follow from their counterparts on the special
+fibre \cite[Lemmas~37.10.1, 37.10.3 and 37.10.5]{tor:thicken}.
+The natural evaluation of functions gives $X_A\to Z_A$. It
+is local on stalks by reduction. This gives the required
+lift with the prescribed reduction.
+
+Any isomorphism of the source deformations compatible with
+the central marking descends uniquely to their lifted targets
+by Lemma~\ref{tor:descentA}. Apply the same argument to its
+inverse. This proves full faithfulness. When the Hom group
+vanishes, induction along small extensions gives essential
+surjectivity as well.
+\end{proof}
+
+The criterion concerns a specific derivation. A nonzero Hom
+group alone gives no failure of lifting. A failure requires a
+deformation whose boundary is a nonzero element of that group.
+
+\subsection{Recovering the finite map}
+
+We return to complex projective varieties. Once the connected
+quotient has been recovered from the source, descent leaves a
+single task in deforming the original map. Its finite part
+must lift with the induced deformation of the intermediate
+variety as its source.
+
+\begin{theorem}[Deformations and the finite part]\label{tor:steindeformthm}
+Let $f:X\to Y$ be a surjection of normal projective varieties
+with Stein factorization
+\[
+                    X\xrightarrow{p} Z\xrightarrow{h}Y.
+\]
+Suppose $Z$ satisfies the two hypotheses of
+Theorem~\ref{tor:conn}. Then
+\[
+ \operatorname{Def}(f)\simeq
+ \operatorname{Def}(X)\mathop{\times}_{\operatorname{Def}(Z)}
+                               \operatorname{Def}(h).
+\]
+Here the map on the left factor sends a deformation of $X$
+to the deformation of its connected quotient. The fibre product
+of groupoids includes an identification of the two deformations
+of $Z$. This formula works with a prescribed deformation of
+$Y$ as well. If $h$ is étale, one must still deform its target
+compatibly with the deformed cover.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{tor:conn} to the source of a deformed $f$
+and then Lemma~\ref{tor:descentA} to the resulting $p_A$.
+This gives $h_A$ uniquely. It is proper, since both
+endpoints are proper over the Artin base. Its fibres are
+finite by reduction, so $h_A$ is finite. Conversely compose
+$h_A$ with $p_A$. An isomorphism of deformed arrows
+induces a unique compatible isomorphism on $Z_A$ by the
+equivalence for $p$ and descent. These constructions commute
+with change of the Artin base up to the unique indicated
+identification.
+\end{proof}
+
+\begin{corollary}[Several quotients at once]\label{tor:poset}
+Choose finitely many maps $p_i:X\to Z_i$ satisfying
+Theorem~\ref{tor:conn}. Keep any list of maps
+$u_{ij}:Z_i\to Z_j$ with $u_{ij}p_i=p_j$. The deformation
+groupoid of this entire diagram, including the displayed
+relations, is equivalent to $\operatorname{Def}(X)$.
+\end{corollary}
+\begin{proof}
+Lift all $p_i$ separately. Each $p_{j,A}$ descends along
+$p_{i,A}$ if the corresponding relation holds on the central
+fibre. Uniqueness of descent gives compatibility of all
+composites. Full faithfulness follows from that for each
+$p_i$. The same proof covers any equality of paths between
+the specified quotients.
+\end{proof}
+
+For example, a fibration over a curve of genus at least two
+and a second connected quotient onto a smooth surface of
+general type both follow every deformation of the source.
+If the first map factors through the second, that incidence
+is preserved. An elliptic quotient need not follow the source.
+For a product $E\times F$ of elliptic curves take projection
+to $E$. In the tangent sequence a class in
+$H^0(T_E)\otimes H^1(\mathcal O_F)$ contributes in
+$H^1(p^*T_E)$ outside the image of $H^1(T_E)$. No choice of
+deformation of the elliptic target absorbs this class.
+
+\subsection{Comparison with the Hodge equations}
+
+So far this has been a statement about deformations of maps.
+How much of the obstruction is recorded by the Hodge structure?
+Return to smooth connected projective $X,Z,Y$. Write
+$D_u^i=H^i(u^*T_{\rm target})$ and let $\mu_{u,J}$ be the
+contraction in \eqref{gen:mu}.
+
+\begin{proposition}\label{tor:steinmu}
+Suppose that $h:Z\to Y$ is finite surjective and
+$\Omega_Y^1$ satisfies the ampleness condition of
+Theorem~\ref{tor:conn}. Let $p:X\to Z$ be any surjection with
+connected fibres and put $f=hp$. Then the hypotheses on $Z$
+in Theorem~\ref{tor:steindeformthm} hold. Pullback gives
+\[
+ D_h^i \xrightarrow{\ \sim\ }D_f^i \quad(i=0,1),
+ \qquad D_h^2\lhook\joinrel\longrightarrow D_f^2,\qquad
+ \ker\mu_{h,J}\xrightarrow{\ \sim\ }\ker\mu_{f,J}
+\]
+for every set $J$ of degrees. In particular the selected
+periods detect the entire obstruction space for $f$ exactly
+when they do so for $h$.
+\end{proposition}
+\begin{proof}
+On the inverse image $B'$ of a general curve as in the
+hypothesis, $h^*\Omega_Y^1$ is ample. The curve $B'$ is
+smooth and connected by Bertini and ampleness. It is a
+general member of the indicated pulled-back linear systems,
+which suffice for the restriction proof of
+Lemma~\ref{tor:r1}. The differential injects this bundle into
+$\Omega_Z^1|_{B'}$ with torsion cokernel. The latter is ample
+as well, since every quotient has positive minimum slope.
+Ampleness on the curve is open as the defining hyperplanes
+vary, so it also holds for a general complete intersection
+in the full systems on $Z$. In dimension one use the curves
+themselves.
+
+Apply Proposition~\ref{tor:r1torsion} with $V=h^*\Omega_Y^1$.
+As in the proof of Theorem~\ref{tor:conn}, Leray and the
+projection formula give the three cohomology comparisons.
+For $\theta\in D_h^1$ and $\beta\in H^q(Y,\Omega_Y^j)$,
+the contraction rule gives
+\[
+  \mu_{f,J}(p^*\theta)(\beta)=p^*
+                                  \big(\mu_{h,J}(\theta)(\beta)\big)
+               \quad (j+q\in J,\ j\ge1).
+\]
+The last pullback is injective on Hodge cohomology by a
+multisection and trace. This proves the kernel assertion.
+\end{proof}
+
+In the situation of the proposition one can compare the
+obstructions themselves. Lift the connected quotient over
+a small extension along the chosen deformation of $X$. The
+chain rule \eqref{gen:chain} gives $o_f=p^*o_h$ for the
+specified lift of $p$. A vanishing statement on the finite
+part consequently controls the original map at every step.
+The dimension of a connected fibre does not enter.
+
+\section{A multiplication map for every curve target}\label{tor:curvemu}
+\roadmap{Exactly which obstructions for a map to a curve are invisible to all its periods?}
+{Dualize the evaluation sequence of the canonical bundle.
+The quotient bundle controls the kernel of contraction.
+Stein factorization identifies its sections on the source
+with sections on a curve. A trace splitting separates the
+classical infinitesimal Torelli problem from the contribution
+of the finite cover.}
+
+Let $C$ be a smooth complex projective curve of genus $g\ge2$.
+Put $V=H^0(C,K_C)$ and define $Q_C$ by
+\[
+ 0\longrightarrow T_C\longrightarrow V^\vee\otimes\mathcal O_C
+          \longrightarrow Q_C\longrightarrow0 .
+\]
+The dual sequence is the evaluation sequence of $K_C$.
+In particular $Q_C$ has rank $g-1$ and degree $2g-2$.
+
+\begin{theorem}[The full kernel for a curve target]\label{tor:fullkernel}
+Let $X$ be smooth connected projective and let $f:X\to C$
+be nonconstant, with Stein factorization $hp$ as above.
+Then
+\[
+ \ker\mu_f=\ker\mu_{f,\{1\}}\simeq
+      H^0(Z,h^*Q_C)/V^\vee .
+\]
+The dual of this space is the cokernel of
+\[
+ H^0(Z,K_Z)\otimes V
+               \longrightarrow H^0(Z,K_Z\otimes h^*K_C),
+        \qquad \alpha\otimes\beta\longmapsto\alpha\, h^*\beta .
+\]
+Here $h^*\beta$ is a section of the pulled-back bundle,
+before applying $dh$. If $h_*\mathcal O_Z=\mathcal O_C\oplus B$
+is the splitting by normalized trace, then
+\[
+    \dim\ker\mu_f=
+    \dim\ker(d\operatorname{Per}_C)+ h^0(C,Q_C\otimes B),
+\]
+where the first period differential is that for the polarized
+Jacobian.
+\end{theorem}
+\begin{proof}
+In degree one the contraction is
+\[
+ H^1(X,f^*T_C)\longrightarrow V^\vee\otimes H^1(X,\mathcal O_X).
+\]
+It is the map on $H^1$ of the first arrow of the pulled-back
+sequence. As $H^0(X,f^*T_C)=0$, exactness gives the displayed
+quotient, using $p_*\mathcal O_X=\mathcal O_Z$. By naturality
+of the connecting map all these kernel elements come from $Z$.
+On $Z$ the remaining possible test, in degree two, has target $H^2(Z,\mathcal O_Z)=0$. Thus
+it vanishes on these classes after pullback. In fact it
+vanishes on all of $D_f^1$, since Proposition~\ref{tor:steinmu}
+gives $D_f^1=p^*D_h^1$. The argument for the kernel alone
+does not require this last comparison.
+
+Dualize the map on $H^1$ for $h$ by Serre duality to get the
+multiplication map. Finally use the trace splitting in the
+quotient of global sections. The summand from $\mathcal O_C$
+is the same calculation for the identity of $C$. Its
+contraction is the infinitesimal period map.
+\end{proof}
+
+\begin{corollary}\label{tor:curveiff}
+For a map with connected fibres the full obstruction space is
+detected by degree one precisely when $C$ is nonhyperelliptic
+or has genus two. In these cases take smooth projective
+families of both endpoints over a smooth complex algebraic
+base. The analytic germ of maps is isomorphic to the Hodge
+germ for its degree-one pullback, including the defining ideal.
+For a hyperelliptic curve with pencil $A$, allowing arbitrary
+finite part $h$, one has
+\[
+             \dim\ker\mu_f=(g-1)h^0(Z,h^*A)-g .
+\]
+\end{corollary}
+\begin{proof}
+For a nonhyperelliptic curve use Max Noether's theorem.
+In the hyperelliptic case the canonical system is the
+pullback of the complete system of degree $g-1$ on
+$\mathbb P^1$. Its evaluation kernel on the line is
+$\mathcal O(-1)^{\oplus(g-1)}$, as the relations between
+successive monomials show. Thus $Q_C=A^{\oplus(g-1)}$.
+Use $h^0(A)=2$ when $h$ is the identity. In the injective
+cases apply Theorem~\ref{gen:hodge} with $J=\{1\}$ and
+$D_f^0=0$.
+\end{proof}
+
+These statements compare two different problems. If only
+the source is prescribed and $p$ has connected fibres,
+Theorem~\ref{tor:conn} always supplies the target curve.
+If both endpoint deformations are prescribed, their periods
+may fail to detect their incompatibility. For instance,
+fix the source, take the identity of a hyperelliptic curve
+of genus $g>2$ and move the target in a nonzero tangent
+direction killed by the period derivative. The graph cannot
+lift even to first order. Here every missing direction
+actually occurs as an obstruction. For a general map the
+space of actual first-order failures is the intersection
+in \eqref{gen:tangent-gap}.
+
+\begin{example}[A new missed direction in genus two]\label{tor:g2miss}
+Let $C$ have genus two, let $w,w'$ be distinct Weierstrass
+points, and put $\eta=\mathcal O_C(w-w')$. It has exact
+order two. Let $h:Z\to C$ be the corresponding connected
+étale double cover. Here $A=K_C$, $B=\eta$ and
+$h^0(A\otimes\eta)=1$ by Riemann--Roch. Thus the kernel
+has dimension one, although the genus-two Jacobian period
+map is immersive. Every class of $D_h^1$ is reached from a
+deformation of the source by $dh:T_Z\simeq h^*T_C$. With
+the target fixed the extra direction gives an actual
+first-order failure of lifting invisible to every degree.
+\end{example}
+
+\section{The maximum missed by the period equations}\label{tor:missmax}
+\roadmap{For a curve of given genus and a fixed Stein degree, how large can the discrepancy between the Hodge and lifting tangent spaces be?}
+{Apply the vector bundle Clifford inequality to the pulled-back
+canonical evaluation bundle. We include an argument for the
+strict case. Equality then comes from a hyperelliptic source
+curve or from an unramified cover in genus two.}
+
+Retain the notation of Theorem~\ref{tor:fullkernel}, with
+$g=g(C)\ge2$, $d=\deg h$ and $G=g(Z)$. We distinguish the
+kernel on the full obstruction space from the quotient of
+tangent spaces in \eqref{gen:tangent-gap}. The distinction
+will disappear when the original map is finite and the
+source is allowed to move freely.
+
+\begin{lemma}[Clifford's inequality for vector bundles]\label{tor:cliff}
+Let $E$ be a semistable bundle of rank $r$ on a smooth
+projective complex curve of genus $G\ge2$. For
+$0\le\mu(E)\le2G-2$ one has
+\[
+                       h^0(E)\le r+\tfrac12\deg E .
+\]
+If the curve is nonhyperelliptic and the two slope
+inequalities are strict, equality is impossible.
+\end{lemma}
+\begin{proof}
+The bound is the vector bundle Clifford inequality of
+Xiao \cite{tor:xiao}. We give a proof which will also
+explain the strictness. Denote the canonical bundle by
+$K$. Induct on the rank, starting with the classical
+theorem. The inequality for a bundle all of whose
+Harder--Narasimhan slopes lie in the interval follows
+from the inequalities on the factors, by subadditivity
+of $h^0$. In the equality case each factor has equality
+and all the required sections lift.
+
+For a semistable bundle of slope zero, independent global
+sections at the level of vector spaces are independent at
+each point. Indeed a nonzero section cannot vanish by
+semistability. Thus equality forces the trivial bundle.
+Duality and Riemann--Roch give the analogous statement
+at slope $2G-2$, with copies of $K$.
+
+Suppose $r>1$ and the slope is interior. If $h^0$ or $h^1$
+is zero the inequality is strict by Riemann--Roch.
+Otherwise pair sections of $E$ with maps $E\to K$. If no
+two nonzero elements pair to zero, the dimension of their
+product span is at least $h^0(E)+h^1(E)-1$. Indeed the
+projectivized kernel in the tensor product misses the
+Segre variety, so the projective dimension inequality
+gives this bound. The span has dimension at most $G$.
+Consequently
+\[
+          2h^0(E)-\deg E\le G+1-r(G-1)<2r .
+\]
+
+In the remaining case some nonzero map $E\to K$ has
+kernel containing a nonzero section. Let $P$ be the
+nonnegative part of the Harder--Narasimhan filtration
+of this kernel. It is nonzero, since a section spans
+a line of nonnegative degree after saturation. All slopes
+of $P$ lie between $0$ and $\mu(E)$. The slopes of $E/P$
+lie between $\mu(E)$ and $2G-2$. For the upper bound,
+$E/P$ is an extension of a subsheaf of $K$ by a bundle
+whose slopes are strictly negative. Induction on the
+two smaller ranks proves the inequality.
+
+On a nonhyperelliptic curve equality now forces $P$ to be
+trivial and $E/P$ a sum of copies of $K$, by induction
+and the endpoint cases. All sections of the latter lift.
+Each entry of the extension matrix in $H^1(K^{-1})$
+therefore annihilates the products of two canonical
+sections by Serre duality. Max Noether's theorem says
+that these products span $H^0(2K)$. Hence the extension
+splits, in contradiction to semistability.
+\end{proof}
+
+\begin{theorem}[A sharp bound in all source dimensions]\label{tor:missbound}
+For any nonconstant $f:X\to C$ as above,
+\[
+                        \dim\ker\mu_f\le d(g-1)-1 .
+\]
+Equality holds precisely in the union of the following two cases.
+\begin{enumerate}
+\item The intermediate smooth curve $Z$ is hyperelliptic.
+\item The target has genus two and $h:Z\to C$ is étale.
+\end{enumerate}
+The same number is the sharp upper bound on the dimension
+of the quotient of the Hodge tangent space by the image of
+the tangent space of maps, using all degrees. It is attained
+for every $g,d$ and every positive source dimension, with any
+chosen hyperelliptic target of genus $g$ held fixed and with
+the source of general type.
+\end{theorem}
+\begin{proof}
+The canonical evaluation bundle $Q_C$ is semistable of
+slope two. The short determinant proof is given in
+Lemma~\ref{tor:qslopes} below. Its pullback by $h$ is
+semistable of slope $2d$ in characteristic zero. One way
+to see preservation of semistability is to pass to a Galois
+closure. The maximal destabilizing subbundle would be
+invariant, so its generic subspace descends by Galois
+descent. Saturation downstairs and pullback recover the
+same subbundle, since a subbundle with locally free
+quotient is determined by its generic subspace. This
+contradicts semistability on $C$.
+
+By Riemann--Hurwitz $2d\le2G-2$, with equality precisely
+in the second case. Applying Lemma~\ref{tor:cliff} and
+subtracting $g$ in Theorem~\ref{tor:fullkernel} gives
+\[
+    \dim\ker\mu_f\le(g-1)(1+d)-g=d(g-1)-1.
+\]
+Strictness in that lemma proves necessity. In the second
+case $h^*Q_C=h^*K_C=K_Z$, which gives equality.
+
+If $Z$ is hyperelliptic, the images of pairs under its
+pencil give a moving linear system of degree two on $C$.
+Indeed pushforward preserves linear equivalence, and a
+constant pair of images would contradict surjectivity.
+Thus $C$ is hyperelliptic and $h$ takes the fibres of the
+pencil on $Z$ to those on $C$. On the base lines the
+induced map has degree $d$ by composition. For the pencils
+$A_Z,A_C$ we have $h^*A_C=A_Z^d$. As $d\le G-1$, this
+bundle has $d+1$ sections. The formula for $Q_C$ in
+Corollary~\ref{tor:curveiff} gives equality.
+
+For any $g,d$ fix a hyperelliptic $C$ of genus $g$.
+Pull its double cover back by a degree $d$ map of projective
+lines unramified over the branch set. One can use $z\mapsto z^d$
+followed by a projective change of coordinate sending $0$
+and $\infty$ outside that set. The new double cover has
+$d(2g+2)$ distinct simple branch points. Hence it is smooth
+and connected, of genus $d(g+1)-1$, with its degree $d$
+projection to $C$.
+For every finite $h$ the map
+\[
+                  H^1(T_Z)\longrightarrow H^1(h^*T_C)
+\]
+is onto, since the differential has torsion cokernel on
+the curve. Consequently every kernel class is an actual
+first-order obstruction when the source varies in a
+versal family and the target is fixed.
+One may take a smooth algebraic parameter space here.
+Embed $Z$ by a line bundle of degree greater than $2G$.
+The Euler sequence gives $H^1(T_{\mathbb P^N}|_Z)=0$.
+The normal sequence therefore gives $H^1(N_{Z/\mathbb P^N})=0$
+and a surjection $H^0(N_{Z/\mathbb P^N})\to H^1(T_Z)$.
+The universal family near this smooth Hilbert point
+supplies all the required directions.
+
+For larger dimension take the product of
+$Z$ with any fixed smooth connected projective variety
+of general type of the required complementary dimension
+and vary just $Z$. The comparison of
+Proposition~\ref{tor:steinmu} identifies the obstruction
+spaces and their period kernels. Apply
+\eqref{gen:tangent-gap} to finish the proof.
+\end{proof}
+
+This is a bound on the first failure of the period equations
+to impose liftability. It does not count distinct maps. In
+fact for the fixed target of this theorem, among nonconstant
+maps from a fixed source there is at most one with a specified
+action on $H^1$. Indeed after composing with the Abel--Jacobi
+embedding, two such maps differ by a constant, since their
+pullbacks agree on all invariant differentials. The resulting
+translation preserves the embedded curve by surjectivity.
+It induces an automorphism acting trivially on the canonical
+forms of $C$. Since $g\ge2$, the automorphism has finite
+order. If it were nontrivial, its cyclic quotient would have
+smaller genus by Riemann--Hurwitz. But all the invariant
+forms descend, giving genus $g$ on the quotient.
+Thus even with this uniqueness the lifting
+question can have a large tangent discrepancy.
+
+\subsection{Realizing a missed obstruction at a later order}
+
+The tangent bound measures one small extension at a time.
+We show that the same classes can occur in the last step of
+an arbitrarily long sequence of thickenings. We keep the
+target fixed and use the family varying $Z$ in the last proof,
+or any smooth source family with surjective obstruction map
+$o_f:T_sS\to D_f^1$.
+
+\begin{corollary}\label{tq:late}
+Fix the target and a smooth projective source family over
+a smooth base with $o_f$ surjective, as above. For every
+$N\ge1$, each $\theta\in\ker\mu_f$ is realized as
+$\theta\otimes t^N$ in the obstruction to lifting a map across
+\[
+             \mathbb C[t]/(t^{N+1})\longrightarrow
+                          \mathbb C[t]/(t^N)
+\]
+over the Hodge germ for all degrees. More generally, fix
+a deformation of the map over the smaller ring and suppose
+it has at least one extension over the larger ring within the
+given family. One can keep the entire smaller deformation
+and change the last lift of the source so as to realize each
+of these obstructions while retaining all Hodge equations.
+\end{corollary}
+\begin{proof}
+Choose $v\in T_sS$ with $o_f(v)=\theta$. By
+\eqref{gen:tangent-gap}, $v$ annihilates the linear parts
+of all period equations. Begin with the constant deformation
+and change the base point over the larger ring by the
+derivation $v\otimes t^N$. Equivalently, pull back the
+first-order family by $\epsilon\mapsto t^N$. Its period
+equations vanish and the differences of local lifts give
+$\theta\otimes t^N$.
+
+For the second assertion start instead with the base point
+of a successful extension and add the same derivation.
+This defines a ring homomorphism on local functions since
+the maximal ideal kills $t^N$. Each period equation changes
+by its central differential applied to $v$, times $t^N$,
+and so remains zero. The change of the source gluing maps is
+the Kodaira--Spencer cocycle of $v$ times $t^N$. Composing
+with the central differential of $f$ changes the obstruction
+by $o_f(v)\otimes t^N$, as in the first-order calculation.
+The original obstruction was zero, proving the claim.
+Moreover $D_f^0=0$ gives uniqueness of a lift at each
+preceding step with the endpoints fixed. One cannot remove
+a nonzero final obstruction by choosing a different map on
+the smaller base.
+\end{proof}
+
+The construction allows ramified changes of parameter.
+The chosen Artin points for different $N$ need not fit
+together into a formal arc. The tangent space alone also
+leaves the higher terms of the Hodge equations undetermined.
+
+\subsection{Quantitative improvement for a nonhyperelliptic intermediate curve}
+
+When $Z$ is nonhyperelliptic, strictness in
+Lemma~\ref{tor:cliff} can be strengthened using estimates of
+Re and Mercat. The genus relevant to these estimates is that
+of $Z$, since the bundle whose sections we count lives on $Z$.
+
+\begin{corollary}\label{tq:strict}
+Assume $Z$ is nonhyperelliptic and the map is outside the
+genus-two étale case of Theorem~\ref{tor:missbound}. Then
+\[
+          \dim\ker\mu_f\le d(g-1)-1-
+                            \left\lceil\frac{g-1}{2}\right\rceil .
+\]
+If in addition $g\ge3$, $d\ge2$ and
+$\operatorname{Cliff}(Z)\ge2$, then
+\[
+                     \dim\ker\mu_f\le d(g-1)-g .
+\]
+Here the Clifford index is the minimum of
+$\deg L-2(h^0(L)-1)$ over line bundles $L$ with both
+$h^0(L)$ and $h^1(L)$ at least two.
+\end{corollary}
+\begin{proof}
+Set $E=h^*Q_C$. The slope $2d$ lies in $[2,2G-4]$ by
+Riemann--Hurwitz and the exclusion of the upper endpoint
+$2G-2$. Use a Jordan--Hölder filtration of the semistable
+bundle $E$. For a stable factor $E_i$ of rank $r_i$ with
+sections, the coherent system $(E_i,H^0(E_i))$ is
+$\alpha$-stable for sufficiently small $\alpha>0$. Indeed
+the slope of a subsystem with underlying bundle $L$ and
+space of sections $W$ is
+$\mu(L)+\alpha\dim W/\operatorname{rank}L$. A proper
+lower-rank subbundle has ordinary slope at most
+$\mu(E_i)-1/r_i^2$, while the section contribution is at
+most $\alpha h^0(E_i)$. A proper subsystem of full rank
+cannot increase either term and decreases at least one.
+
+Apply the Re bound in \cite[Corollary~3.3(a)]{tq:ln} to
+these factors. It gives $h^0(E_i)\le(\deg E_i+r_i)/2$,
+also immediate for factors without sections. Add the bounds
+and subtract $g$ as in Theorem~\ref{tor:fullkernel}. Taking
+the integral part gives the first inequality.
+
+Under the additional hypotheses $G\ge2d+1\ge5$, so
+\[
+       2+\frac{2}{G-4}\le 2d\le G-1
+                          \le 2G-4-\frac{2}{G-4}.
+\]
+The Mercat bound in \cite[Corollary~3.4(a)]{tq:ln} applies
+on the interval between the outer terms and gives
+$h^0(E_i)\le\deg E_i/2$. Summing gives the second assertion.
+\end{proof}

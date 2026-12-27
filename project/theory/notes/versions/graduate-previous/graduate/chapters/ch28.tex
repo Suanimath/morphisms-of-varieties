@@ -1,0 +1,520 @@
+\lead{Two quadratic birational transformations of the plane
+can act in exactly the same way on cohomology and have
+completely different degree growth. One can be an involution,
+while the other's degree doubles at every step. To locate
+the difference we begin with regular maps, where iteration
+really does amount to taking powers of a matrix.}
+
+\topic{1}
+\roadmap{How fast can the degrees of inverse images of linear sections grow?}
+{Compare a degree with the norm of pullback on a Hodge
+space. Singular values of the differential give the two
+inequalities we need. The spectral radius then measures the
+exponential rate, leaving polynomial growth to be checked
+separately.}
+
+
+Let $X$ be a smooth connected projective complex $n$-fold,
+$f:X\to X$ a surjective morphism, and $H$ a very ample
+divisor. For $0\le p\le n$ put
+\[
+ D_p(m)=((f^m)^*H)^p\cdot H^{n-p},\qquad
+ \lambda_p(f)=\lim_{m\to\infty}D_p(m)^{1/m}.
+\]
+The number $\lambda_p$ is the $p$th dynamical
+degree.\ix{dynamical degree} In geometric terms $D_p(m)$
+is the degree of the inverse image of a general codimension
+$p$ linear section, measured in the original embedding.
+The two endpoints are immediate,
+$\lambda_0=1$ and $\lambda_n=\deg f$. The second identity
+uses finiteness of $f$ and the projection formula.
+
+\begin{theorem}\label{txt:spectral-degree}
+The limits exist and are independent of $H$. More precisely
+\[
+  \lambda_p(f)=\rho(f^*|_{H^{p,p}(X)}),\qquad
+  \rho(f^*|_{H^{a,b}(X)})\le
+                      \sqrt{\lambda_a(f)\lambda_b(f)},
+\]
+where $\rho$ is the spectral radius and the Hodge spaces
+have complex coefficients. Also
+$\lambda_p^2\ge\lambda_{p-1}\lambda_{p+1}$ for $0<p<n$.
+\end{theorem}
+\begin{proof}
+Choose a Kähler form $\omega$ representing $H$. Write
+$F=f^m$. At a point of $X$, choose unitary frames in the
+source and target in which the complex differential of $F$
+has singular values $\sigma_1,\ldots,\sigma_n$. Let
+\[
+  e_p=\sum_{|I|=p}\prod_{i\in I}\sigma_i^2,\qquad e_0=1.
+\]
+With the metric given by $\omega$, the squared norm of the
+$p$th exterior power of the differential, measured by the
+sum of squares of its matrix coefficients, is $e_p$.
+Expanding wedge products in these frames gives
+\[
+                  F^*\omega^p\wedge\omega^{n-p}
+                    =\binom np^{-1} e_p\,\omega^n .
+\]
+In particular $\int_X e_p\,\omega^n=\binom np D_p(m)$.
+
+Take smooth closed representatives $\alpha,\beta$ of a
+fixed pair of classes of complementary types $(a,b)$ and
+$(n-a,n-b)$. In the pullback of $\alpha$ each holomorphic
+index contributes one singular value, and each
+antiholomorphic index contributes another one. Boundedness
+of the representatives and the finite number of coefficients
+give the pointwise estimate
+\[
+            |F^*\alpha\wedge\beta|
+                     \le C\sqrt{e_a e_b}\,\omega^n .
+\]
+After integration, Cauchy--Schwarz bounds the pairing by
+\[
+                        C'\sqrt{D_a(m)D_b(m)} .
+\]
+Apply this to a basis and its
+Poincaré dual basis. The constants are independent of $m$,
+so the same estimate holds for the operator norm of $F^*$
+on $H^{a,b}$, after changing the constant.
+
+Taking $a=b=p$ bounds that norm by a constant times
+$D_p(m)$. Conversely $D_p(m)$ itself is a matrix
+coefficient, obtained by evaluating $F^*$ on $H^p$ and
+pairing with $H^{n-p}$. Here $H^p$ denotes a cup power of
+the divisor class. The two bounds and the identity
+$F^*=(f^*)^m$ give the first formula by the spectral
+radius formula for matrices. Taking $m$th roots in the
+mixed estimate proves the second one.
+
+For log-concavity\ix{log-concavity of dynamical degrees}
+put $A=F^*H$, $B=H$. Both are ample. Cut to a smooth
+surface by $p-1$ divisors in a sufficiently large multiple
+of $A$ and $n-p-1$ in a sufficiently large multiple of
+$B$. On this surface the Hodge index theorem gives
+$(A\cdot B)^2\ge A^2 B^2$. Removing the common degree
+factors gives
+$D_p(m)^2\ge D_{p-1}(m)D_{p+1}(m)$. Pass to $m$th roots
+and then to the limit.
+\end{proof}
+
+If $f$ is numerically polarized by $H$ with factor $q$,
+then $D_p(m)=q^{pm}H^n$. Thus $\lambda_p=q^p$.
+For the product of degree $2$ and degree $3$ maps on
+$\PP^1\times\PP^1$, taking $H$ to be the sum of the two
+rulings gives $D_1(m)=2^m+3^m$. The degrees are
+$1,3,6$. The first dynamical degree records the faster
+expansion. It loses the slower rate unless the top degree
+is supplied as well.
+
+\begin{example}[Polynomial growth with dynamical degree one]
+An eigenvalue calculation gives the exponential rate. The
+Jordan blocks can still affect the size of the intersection
+numbers. For instance on $X=E\times E$ with $E$ elliptic
+consider the automorphism
+\[
+              U(x,y)=(x+y,y),\qquad
+              U^m(x,y)=(x+my,y).
+\]
+Take the ample class $H$ given by the sum of the two
+coordinate elliptic curves. A sufficiently high multiple
+is very ample and changes $D_1(m)$ only by a fixed factor.
+The pullback of $H$ under $U^m$ is the sum of the curve
+$x+my=0$ and the curve $y=0$. The former meets $x=0$
+in $m^2$ points for $m>0$, because the kernel of
+multiplication by $m$ on $E$ has that size. It meets
+$y=0$ once. Each intersection is transverse, by the
+differentials of the defining homomorphisms. The curve
+$y=0$ itself contributes one from its intersection with
+$x=0$ and zero from its square. Hence
+\[
+                   D_1(m)=m^2+2 .
+\]
+The first dynamical degree is one, just as for the identity.
+The full sequence of pullbacks distinguishes the two
+actions. The map $U$ preserves the projection to the
+second factor. We will see in Chapter~\ref{ch:29} why a
+fibration can account for this type of growth.
+\end{example}
+
+\topic{2}
+\roadmap{Why might the action of a rational map fail to predict the degrees of its iterates?}
+{Follow a curve contracted into a point of indeterminacy.
+On the plane this phenomenon appears as a common factor
+in the coordinates of the composite. We calculate the
+cancellation for one quadratic map and exclude it for another.}
+
+
+For a dominant rational map $f:X\dashrightarrow X$ we can
+pull a class back to a resolution of the graph and then push
+it to the source. Write $p,q$ for the two projections of
+the resolution. Then $f^*=p_*q^*$. The intermediate
+projection in a composition can contract a divisor into the
+indeterminacy locus of the next map. Its contribution need
+not occur in the closure of the composite graph.
+
+A rational map is algebraically stable\ix{algebraic stability}
+on divisor classes if $(f^m)^*=(f^*)^m$ on $N^1(X)_{\RR}$
+for every $m\ge1$. On the plane we can locate the exact
+failure by looking for common factors in homogeneous
+coordinates.
+
+\begin{lemma}\label{txt:plane-cancellation}
+Let $f,g$ be dominant rational self-maps of $\PP^2$ given
+by triples of homogeneous forms, each triple free of common
+factors. Then $\deg(gf)<\deg(g)\deg(f)$ exactly when
+$f$ contracts a curve into the indeterminacy set $I(g)$.
+\end{lemma}
+\begin{proof}
+The three entries obtained by substitution have degree
+$\deg(g)\deg(f)$. They have a common factor exactly when
+they all vanish at the generic point of an irreducible
+curve. At that point $f$ is defined since its base locus
+has codimension at least two. Vanishing is equivalent to
+the image lying in $I(g)$, which is finite. This proves
+both implications.
+\end{proof}
+
+For rational self-maps of the plane set
+$\lambda_1(f)=\lim_m\deg(f^m)^{1/m}$. The limit exists by
+submultiplicativity, since the logarithms are subadditive.
+If no iterate contracts a curve into $I(f)$, the lemma
+gives $\deg(f^m)=\deg(f)^m$. On other smooth projective
+models of surfaces the analogous definition uses intersection
+with a fixed ample divisor. Existence and birational
+invariance hold much more generally \cite{txt:dn}.
+
+\begin{example}[Two quadratic actions on the plane]
+The standard Cremona involution\ix{Cremona involution}
+\[
+                J[X:Y:Z]=[YZ:XZ:XY]
+\]
+contracts each coordinate line to a coordinate point.
+These three points make up $I(J)$. The second iterate
+has entries $X^2YZ,XY^2Z,XYZ^2$, so cancellation leaves
+the identity. The degrees alternate between $2$ and $1$,
+giving $\lambda_1(J)=1$.
+
+Now let $d\ge2$ and consider
+\[
+ F_d[X:Y:Z]=
+      [YZ^{d-1}:Y^d-XZ^{d-1}:Z^d].
+\]
+On the affine chart $Z=1$ this is the automorphism
+$(x,y)\mapsto(y,y^d-x)$, with inverse
+$(u,v)\mapsto(u^d-v,u)$. Its only indeterminacy point
+is $[1:0:0]$. The line at infinity is sent generically to
+$[0:1:0]$, a fixed point where the map is regular.
+No curve meeting the affine plane can be contracted by an
+iterate. Applying the lemma inductively shows
+$\deg(F_d^m)=d^m$ and $\lambda_1(F_d)=d$.
+
+Both $F_2$ and $J$ act on $H^0,H^2,H^4$ of the plane by
+$1,2,1$, respectively. The degree in the middle comes
+from the inverse image of a general line and the last
+entry is one by birationality. Thus even the full
+cohomological action of a single rational map may fail
+to determine its dynamical degrees.
+\end{example}
+
+\topic{3}
+\roadmap{How are the growth of orbit segments and the growth of cohomology related?}
+{A separated set gives disjoint pieces of an orbit graph.
+Bound their volumes uniformly, then expand the graph volume
+by successive pullbacks. Yomdin's theorem supplies the
+inequality in the other direction.}
+
+
+For a continuous self-map of a compact metric space with
+distance $d$, define the distance between two orbit segments
+by
+\[
+             d_m(x,y)=\max_{0\le j<m}d(f^j(x),f^j(y)).
+\]
+Let $s_m(\epsilon)$ be the largest size of a set whose
+distinct members have $d_m$-distance at least $\epsilon$.
+The topological entropy\ix{topological entropy} is
+\[
+ h_{\rm top}(f)=\lim_{\epsilon\downarrow0}
+           \limsup_{m\to\infty}\frac1m\log s_m(\epsilon).
+\]
+On a compact space compatible metrics are uniformly equivalent,
+so this number is independent of the chosen metric.
+
+\begin{theorem}[Gromov--Yomdin]\label{txt:gromov-yomdin}
+For the surjective morphism of Theorem~\ref{txt:spectral-degree},
+\[
+  h_{\rm top}(f)=\log\max_p\lambda_p(f)
+            =\log\rho(f^*|_{H^*(X,\CC)}) .
+\]
+\end{theorem}
+\begin{proof}
+The second equality follows from Theorem~\ref{txt:spectral-degree}
+by Hodge decomposition. We use Yomdin's theorem
+\cite{txt:yomdin} for the lower bound by the logarithm of
+the cohomological spectral radius. It applies because the map
+of the compact smooth manifold is $C^\infty$. We give the
+volume argument for the upper bound \cite{txt:gromov}.
+
+Embed $X$ in $X^m$ by the orbit graph
+$x\mapsto(x,f(x),\ldots,f^{m-1}(x))$. Equip the product
+with the sum of the Kähler forms from the factors. The
+volume of this graph is
+\[
+                V_m=\frac1{n!}\int_X
+           \left(\sum_{j=0}^{m-1}(f^j)^*\omega\right)^n.
+\]
+Every separated set gives disjoint balls in the product
+of radius $\epsilon/3$ centered at its graph points,
+since product distance dominates the maximum of the factor
+distances. For sufficiently small fixed $\epsilon$ the graph
+occupies volume at least $c(\epsilon)>0$ in each ball,
+independently of $m$.
+
+Here is the uniformity argument. Compactness gives holomorphic
+coordinate balls of a common size around points of $X$ with
+uniform upper and lower metric comparisons to Euclidean
+space. Their products have the same comparisons for the
+sum metrics. Each product ball therefore contains a Euclidean
+ball of radius $c\epsilon$ in these charts. A complex
+$n$-dimensional submanifold through its center, closed in
+the ball, has Euclidean volume at least that of the flat
+$2n$-ball of that radius. To see the last assertion let
+$r$ denote distance from the center and $V(r)$ the volume
+inside that radius. The ambient coordinates restricted to
+the complex submanifold are harmonic in real and imaginary
+parts. Thus $\Delta(r^2/2)=2n$ for the induced metric,
+by summing the squared lengths of their gradients.
+The divergence theorem and coarea formula give at regular
+radii
+\[
+        2nV(r)=r\int_{\partial}|\nabla r|
+                   \le r\int_{\partial}|\nabla r|^{-1}
+                   =rV'(r).
+\]
+The critical set off the center has measure zero by real
+analyticity, so coarea gives local absolute continuity.
+Hence $V(r)/r^{2n}$ is nondecreasing, and its limiting
+value at zero is the Euclidean unit ball volume. Only the
+dimension of the graph enters the comparison. This proves
+$s_m(\epsilon)c(\epsilon)\le V_m$.
+
+Put $\lambda=\max_p\lambda_p(f)$ and choose $a>\lambda$.
+On every $H^{p,p}$ we have
+$\|(f^j)^*\|\le C_a a^j$ for all $j$, by the matrix
+spectral radius formula. To estimate a term in $V_m$
+sort its indices $0\le j_1\le\cdots\le j_n<m$.
+Starting with $[\omega]$, pull back by the iterate of
+length $j_n-j_{n-1}$ and multiply by $[\omega]$. Repeat
+with the successive differences, finally pulling back
+by the iterate of length $j_1$. This gives exactly the
+chosen cup product by multiplicativity. Its norm is bounded
+by a constant times $a^{j_n}$, since the gaps telescope
+and there are at most $n$ pullbacks. Summing at most $m^n$
+terms gives $V_m\le C'_a m^n a^m$. Take logarithms, divide
+by $m$, pass to the limits and let $a$ decrease to
+$\lambda$.
+\end{proof}
+
+The theorem uses the existence of a continuous global map.
+For a rational map with indeterminacy a choice of entropy
+definition and further analysis would be necessary.
+
+For regular maps one consequence is the exact iteration
+law $h_{\rm top}(f^r)=r h_{\rm top}(f)$. Indeed the
+spectral radius of the $r$th matrix power is the $r$th
+power of the spectral radius. Also, two endomorphisms
+of the same smooth projective variety inducing the same
+rational cohomological action have equal entropy. Their
+orbits need not meet the same subvarieties, and even
+their fixed loci can behave differently. The alternating
+traces of the action show precisely which fixed point
+information follows from it.
+
+\topic{4}
+\roadmap{Under what conditions does the trace of an iterate count its fixed points?}
+{Intersect the graph with the diagonal and distinguish
+transverse, isolated and positive-dimensional intersections.
+The determinant identity for the Lefschetz zeta function
+organizes the traces of all iterates at once.}
+
+
+The fixed points of $f^m$ are the points whose period divides
+$m$. Write $A_i=f^*|_{H^i(X,\QQ)}$. The Lefschetz number
+of the iterate\ix{Lefschetz number of an iterate} is
+\[
+             L_m=\sum_i(-1)^i\operatorname{Tr}(A_i^m).
+\]
+When the graph meets the diagonal transversely each fixed
+point contributes $+1$, since the maps are holomorphic.
+For isolated intersections without transversality one
+uses local intersection multiplicities. For a positive-dimensional fixed locus the number is a global intersection
+number and need not count points.
+
+One can store every $L_m$ in a single rational function.
+The Lefschetz zeta function\ix{Lefschetz zeta function}
+satisfies the formal identity
+\[
+   \exp\left(\sum_{m\ge1}L_m\frac{t^m}{m}\right)
+         =\prod_i\det(1-t A_i)^{(-1)^{i+1}} .
+\]
+Indeed for an eigenvalue $\alpha$ the series for
+$-\log(1-t\alpha)$ is $\sum_{m\ge1}\alpha^mt^m/m$.
+Summing over eigenvalues with algebraic multiplicities
+works even when some matrices have Jordan blocks.
+
+\begin{example}[An automorphism with exponential growth]
+On $E\times E$ for an elliptic curve $E$, take the
+automorphism defined by the integral matrix
+\[
+              M=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+       \qquad \alpha=\frac{3+\sqrt5}{2}.
+\]
+The eigenvalues on holomorphic one-forms are $\alpha$ and
+$\alpha^{-1}$. Their conjugates give the same pair.
+Exterior products give $\lambda_1=\alpha^2$ and
+$\lambda_2=1$. Thus the entropy is $2\log\alpha$.
+No eigenvalue of $M^m$ is one, so every fixed point is
+transverse. The fixed set is the kernel of the isogeny
+$M^m-I$, of cardinality
+\[
+       |\det(M^m-I)|^2=(\alpha^m+\alpha^{-m}-2)^2 .
+\]
+This agrees with the alternating trace on the exterior
+algebra of $H^1$. Its exponential growth rate recovers
+the entropy in this example.
+\end{example}
+
+Now take a translation of $E$. It acts identically on
+cohomology. For every iterate its Lefschetz number is
+$1-2+1=0$. A translation by a nontorsion point has no
+periodic points. A translation of order $m$ fixes the
+whole curve at the $m$th iterate. Thus knowing the
+Lefschetz numbers of all iterates does not determine the
+periodic loci.
+
+\topic{5}
+\roadmap{If a translation makes every Lefschetz number zero, how
+can we tell when the first periodic point appears?}
+{Solve the fixed point equation in a quotient abelian variety.
+Projecting from one iterate to a divisor of its exponent turns
+the set of successful exponents into a divisibility problem.
+A swap of two factors shows exactly where the elementary lower
+bound can fail.}
+
+Let $f(x)=T x+b$ on a complex abelian variety $A$, with $T$ an
+isogeny. The exterior algebra on $H^1$ gives
+\[
+      L_m=|\det_{\CC}(1-dT^m)|^2,\qquad
+      \operatorname{Fix}(f^m)=
+      \{x:(1-T^m)x=(1+T+\cdots+T^{m-1})b\}.
+\]
+Here $dT$ acts on the tangent space at zero. If $L_m\ne0$,
+$1-T^m$ is an isogeny. The equation has $L_m$ solutions for
+every $b$. If $L_m=0$ a nonempty solution set contains a
+positive-dimensional translate of the connected kernel. We
+need to decide whether there is a solution at all.
+
+Put $Q_m=A/(1-T^m)A$ and $S_m=1+T+\cdots+T^{m-1}$. The map
+$S_m$ induces $\psi_m:Q_1\to Q_m$ since
+$S_m(1-T)=1-T^m$. Let $\beta$ be the class of $b$ in $Q_1$.
+This is precisely the part of $b$ unchanged by conjugating
+$f$ by translations. The test becomes
+\[
+                  \operatorname{Fix}(f^m)\ne\varnothing
+                  \quad\Longleftrightarrow\quad
+                                  \psi_m(\beta)=0.
+\]
+It is important to keep $Q_m$ on the right. Projecting further
+to $Q_1$ gives only $m\beta=0$.
+
+\begin{proposition}\label{txt:firstperiod}
+The map has a periodic point if and only if $\beta$ is torsion.
+If $\beta$ has order $e$ and $M$ is the shortest period of a
+point, the exponents of iterates with fixed points are exactly
+the multiples of $M$. Moreover $e\mid M\mid eN$, where $N$ is
+the least common multiple of the orders of the root-of-unity
+eigenvalues of $dT$, taken to be one if there are none.
+\end{proposition}
+\begin{proof}
+If $r\mid m$, the natural projection $Q_m\to Q_r$ takes
+$\psi_m(\beta)$ to $(m/r)\psi_r(\beta)$ by grouping terms
+in the sum $S_m$. Taking $r=1$ proves necessity. If the
+exponents $m,l$ both work, take $r=\gcd(m,l)$. The coprime
+multipliers $m/r,l/r$ both kill $\psi_r(\beta)$, so $r$
+works. Every multiple of a working exponent works. This proves
+the assertion about multiples as soon as existence is known.
+
+The images of $1-T^N$ and $1-T^{eN}$ are equal. They are
+connected subgroups, so compare their tangent spaces. On a
+Jordan block whose eigenvalue is not a root of unity both
+operators are invertible. On every other block the two
+polynomials have a simple zero at its eigenvalue, so their
+images equal the image of the nilpotent part of that block.
+Thus $Q_{eN}=Q_N$. In this quotient
+$\psi_{eN}(\beta)=e\psi_N(\beta)=\psi_N(e\beta)=0$.
+\end{proof}
+
+\begin{example}[A delay by a factor of two]\label{txt:delay}
+Let $E$ be elliptic, let $\tau$ be a nonzero point of order
+two, and put $f(z,w)=(w+\tau,z)$ on $E^2$. The sum map
+$(z,w)\mapsto z+w$ identifies $Q_1$ with $E$, so $\beta=\tau$.
+The first candidate is $m=2$. But
+\[
+             f^2(z,w)=(z+\tau,w+\tau),\qquad f^4=1.
+\]
+There is no fixed point at the second iterate. At that step
+$Q_2=E^2$ and the obstruction is $(\tau,\tau)$, nonzero even
+though its sum is zero. The shortest period is four. The
+linear part has eigenvalue one, so $L_m=0$ for every $m$.
+\end{example}
+
+This calculation also works inside a much larger variety.
+Suppose $X$ is as in Theorem~\ref{txt:self-value} and write
+$A=\operatorname{Aut}^0(X)$. The maps $f a$ lie in the component
+of $f$, so $f a=\lambda(a)f$ for a unique $\lambda(a)\in A$.
+The orbit is isomorphic to $A$ and composition is a morphism,
+hence $\lambda$ is a morphism. Cancellation of the surjection
+$f$ makes it a homomorphism. Its kernel consists of deck
+transformations of a finite map, so it is an isogeny.
+
+An $A$-orbit that returns to itself after $r$ steps is an
+abelian variety $A/H$ after choosing an origin. Indeed each
+stabilizer $H$ is finite by the Albanese argument in
+Theorem~\ref{txt:self-value}. On this orbit $f^r$ has the affine
+form just studied, with linear part induced by $\lambda^r$.
+If $r$ is the first return of the orbit, the shortest period
+of a point there is $r$ times the shortest period of this
+affine map, when it exists.
+
+\begin{problems}
+\item\worked{28.1} For the product of three maps of the projective line
+of degrees $2,3,5$, compute every dynamical degree and the
+entropy.
+\item\label{problem:28.2} Prove directly that the first dynamical degree of a
+plane rational map is unchanged by birational conjugacy.
+Apply the degree inequality in both directions.
+\item\label{problem:28.3} For the matrix $M$ in the example with exponential growth, find the
+numbers of points of exact periods $1,2,3$. How many orbits
+of each length are there?
+\item\label{problem:28.4} For multiplication by $r>1$ on an abelian $g$-fold,
+compute the Lefschetz zeta function and recover the number
+of fixed points of every iterate from the lattice.
+\item\worked{28.5} Let $E$ be an elliptic curve and
+$f(z,w)=(w+b,z)$ on $E^2$. If $b$ has order $e$, show that
+the shortest period is $e$ for odd $e$ and $2e$ for even $e$.
+Determine whether points of any other exact period occur.
+\end{problems}
+\hint{3}{The fixed point count at $m$ is the sum of the
+exact period counts over the divisors of $m$. Subtract the
+smaller periods before dividing by the orbit length.}
+\reading{The entropy calculation follows the geometric
+approach of Gromov \cite{txt:gromov} and uses Yomdin's
+volume theorem \cite{txt:yomdin}. Dinh and Nguyen
+\cite{txt:dn} explain how dynamical degrees behave under
+semiconjugacy. For stabilization of birational maps of
+surfaces see Diller and Favre \cite{txt:df}. For the
+factorization of Lefschetz numbers over the orbit space,
+the equation on the fixed scheme, and the exact possible
+ratios $M/e$ in each dimension see \supp{per:factor},
+\supp{per:fixed} and \supp{per:sharp}.}

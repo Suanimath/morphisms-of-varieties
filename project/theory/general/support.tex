@@ -1,0 +1,479 @@
+\section{When every rank-one character has cohomology}
+\label{gen:support}
+\roadmap{When does every character of the torsion-free first homology of a smooth complex projective variety have nonzero cohomology?}{Generic vanishing turns each minimum Betti number into a sum of nonnegative conormal degrees on the Albanese variety. We first retain the term attached to a general fibre, then examine the zero scheme of a holomorphic one-form. Vanishing cycles account for the contributions of positive-dimensional components, and monodromy explains the obstruction to a smooth fibration over a circle.}
+
+For a smooth connected complex projective $n$-fold $X$ write
+\[
+ T(X)=\operatorname{Hom}(H_1(X,\mathbb Z)/\mathrm{tors},
+                               \mathbb C^\times).
+\]
+We say that $X$ has \emph{full support}
+if $\mathcal V(X)=T(X)$ in the notation of Section~\ref{cor:jump}.
+Set
+\[
+ b^j_{\rm gen}(X)=\min_{\chi\in T(X)}\dim H^j(X,\mathbb C_\chi).
+\]
+The locus on which the dimension in degree $j$ attains its
+minimum is a nonempty Zariski open. Indeed, cellular cochains give a
+finite complex of matrices of Laurent polynomials in the character.
+The finitely many opens for $0\le j\le 2n$ meet because $T(X)$ is
+irreducible. Thus full support is equivalent to $b^j_{\rm gen}(X)>0$
+for at least one $j$. This observation explains why information about a
+general character can settle a question about every character. The
+first estimates will make no assumption on the Kodaira dimension.
+
+\subsection{An index formula and a bound from one fibre}
+
+An alternating Euler characteristic can conceal a contribution in
+a particular degree. We separate the perverse cohomology sheaves
+before applying an index formula. The resulting terms measure how
+many times an invariant one-form is conormal to a stratum.
+
+For an abelian variety $A$ and an irreducible closed subvariety
+$Z\subset A$, let $\Lambda_Z$ be the closure of the conormal bundle
+of the smooth locus of $Z$ in
+$T^*A=A\times H^0(A,\Omega_A^1)$. Write $\nu(Z)$ for the generic
+degree of its projection to $H^0(A,\Omega_A^1)$, with degree zero
+if the projection is not dominant. For $Z\subsetneq A$ the conormal criterion
+\cite[Proposition 3.2]{gen:dhl} says that $\nu(Z)>0$ precisely
+when the translation stabilizer of $Z$ is finite. The same equivalence
+holds for $Z=A$ by inspection of the zero section. Its degree is zero
+when $\dim A>0$ and one when $A$ is a point. More generally,
+$\nu(\{\mathrm{pt}\})=1$ in any abelian variety. For an Abel--Jacobi embedded curve of
+genus $g\ge2$ this degree is $2g-2$, by the zeros of a general
+canonical form.
+
+\begin{proposition}\label{gen:support-index}
+Let $g:X\to A$ be a morphism and $\mathcal L$ a complex rank-one
+local system on $X$. Write the characteristic cycle of the $k$th
+perverse cohomology sheaf as
+\[
+ \operatorname{CC}\big({}^p\!H^k(\mathbf Rg_*\mathcal L)\big)
+               =\sum_Z m_{k,Z}[\Lambda_Z].
+\]
+Then
+\[
+ \min_{\eta\in T(A)}
+ \dim H^k(X,\mathcal L\otimes g^*\mathbb C_\eta)
+                    =\sum_Z m_{k,Z}\nu(Z),\qquad m_{k,Z}\ge0 .
+\]
+In particular for the Albanese map $a:X\to A=\operatorname{Alb}(X)$
+and $\mathcal L=\mathbb C_X$, the right side equals
+$b^k_{\rm gen}(X)$. Full support holds precisely when at least
+one constituent of one of these characteristic cycles has base $Z$
+with finite translation stabilizer.
+\end{proposition}
+\begin{proof}
+Put $\mathcal P_i={}^p\!H^i(\mathbf Rg_*\mathcal L)$. For a general
+character $\eta$, all the cohomology groups of
+$\mathcal P_i\otimes\mathbb C_\eta$ outside degree zero vanish,
+simultaneously for all $i$, by generic vanishing for perverse
+sheaves \cite[Theorem 1.1]{gen:bss}. The perverse spectral sequence
+and projection formula give
+\[
+ H^k(X,\mathcal L\otimes g^*\mathbb C_\eta)
+          \simeq H^0(A,\mathcal P_k\otimes\mathbb C_\eta).
+\]
+Its dimension is $\chi(A,\mathcal P_k)$, unchanged by the rank-one
+twist by additivity on a stratification. The cellular rank argument applies also to this entire family
+of twists of $\mathcal L$, even if $g^*$ has a kernel on characters.
+It identifies the generic value with the asserted minimum. Kashiwara's index theorem
+and effectivity of perverse characteristic cycles
+\cite[Theorem 2.6 and the paragraph following it]{gen:dhl}
+identify the Euler characteristic with the displayed sum. Indeed
+one intersects each conormal with a general translate of the zero
+section, giving the degree $\nu(Z)$. The Albanese assertion follows
+from $a^*:T(A)\simeq T(X)$.
+\end{proof}
+
+This is the degree-by-degree index calculation underlying the
+singular support criterion of Dutta, Hao and Liu
+\cite[Theorem 1.2]{gen:dhl}. The use of the separate perverse
+cohomology sheaves avoids cancellation between different degrees
+of the direct image.
+
+\begin{theorem}\label{gen:support-transfer}
+Let $Z=g(X)\subset A$ have dimension $s$ and finite translation
+stabilizer. Let $F$ be a general fibre over $Z$, with connected
+components $F_i$. For every rank-one local system $\mathcal L$ on
+$X$ and every character $\eta\in T(A)$ one has
+\begin{equation}\label{gen:perverse-bound}
+ \dim H^{s+j}(X,\mathcal L\otimes g^*\mathbb C_\eta)
+                \ \ge\ \nu(Z)\dim H^j(F,\mathcal L|_F).
+\end{equation}
+Consequently
+\[
+ b^{s+j}_{\rm gen}(X)\ge \nu(Z)\sum_i b^j_{\rm gen}(F_i).
+\]
+Full support of even one component implies full support of $X$.
+For a fibration onto a smooth curve of genus $g_0\ge2$ the factor
+$\nu(Z)$ can be taken to be $2g_0-2$.
+\end{theorem}
+\begin{proof}
+On a dense smooth open of $Z$ the direct images are local systems
+by smooth proper local triviality. There the perverse cohomology
+in degree $s+j$ is $R^jg_*\mathcal L[s]$ supported on that open
+of $Z$, since a local system placed in degree $-s$ is perverse.
+The multiplicity of $\Lambda_Z$ in its characteristic cycle is
+the rank of this local system. This is the local characteristic
+cycle of a shifted local system on a smooth closed stratum, computed
+away from the smaller strata. Apply Proposition~\ref{gen:support-index}
+and retain this one nonnegative term to obtain
+\eqref{gen:perverse-bound}. A character of $X$ trivial on integral
+homology torsion restricts to one with the same property on each
+$F_i$. Now let $\mathcal L$ run through these characters of $X$ and put
+$\eta=1$. Each summand on the right is at least the minimum for
+$F_i$, whether or not every character of $F_i$ extends to $X$.
+Taking the minimum on the left proves the second inequality.
+For a map onto a curve, compose it with the Abel--Jacobi embedding.
+\end{proof}
+
+\begin{corollary}\label{gen:support-reduce}
+Let $Z=a(X)$ and $B=\operatorname{Stab}_A(Z)^0$. If $B=0$, then
+$b^{\dim Z}_{\rm gen}(X)>0$. In general put $s=\dim Z-\dim B$.
+For $s>0$ it suffices that one component of the general fibre of
+$X\to A/B$ have full support. This test involves a variety of
+dimension $n-s$.
+In particular a smooth projective variety of general type has full
+support when $n-s\le3$. Any counterexample of smallest dimension
+among smooth projective varieties of general type must have
+surjective Albanese map and dimension at least four. The same
+reduction holds within the subclass with nef and big canonical
+bundle.
+\end{corollary}
+\begin{proof}
+For $B=0$ use \eqref{gen:perverse-bound} with $\mathcal L$ trivial,
+$j=0$ and $g=a$. This already tests every character of $X$.
+In general the image in $A/B$ has finite stabilizer since $Z$ is
+saturated by $B$. Apply Theorem~\ref{gen:support-transfer}.
+A component of a general fibre is smooth projective of general type
+when $X$ is of general type. Indeed a decomposition of a positive
+multiple of $K_X$ as an ample plus an effective divisor restricts
+to such a decomposition on the component, and adjunction identifies
+the restriction with the corresponding multiple of its canonical
+class. Nefness also restricts. In dimensions at most two use the
+curve or surface case of Section~\ref{cor:jump}, or the nonzero
+holomorphic Euler characteristic. In dimension three use
+\cite[Proposition 2.6]{cor:jlz} and
+Corollary~\ref{cor:translationclass} on the class of all smooth
+projective threefolds of general type. A point has full support.
+For a counterexample of smallest dimension we must therefore have
+$s=0$. Then $Z$ is a translate of $B$, and the Albanese image
+generates $A$ up to translation, so $Z=A$.
+\end{proof}
+
+\subsection{A simple Albanese variety and curve fibres}
+
+When the Albanese image fills its ambient abelian variety, its
+own conormal gives no lower bound in positive dimension. If the
+abelian variety is simple, failure of full support also rules out
+\emph{every} conormal over a proper subvariety. We use the resulting
+restriction on monodromy to handle fibres of dimension at most one.
+
+\begin{theorem}\label{gen:support-simple}
+Let $X$ be smooth projective of general type with simple Albanese
+variety $A$ of positive dimension $q$. If $q\ge n-1$, then $X$
+has full support.
+\end{theorem}
+\begin{proof}
+Suppose the contrary. A proper positive-dimensional subvariety
+of a simple abelian variety has finite translation stabilizer.
+So do points. Proposition~\ref{gen:support-index} forces every
+perverse cohomology sheaf of $\mathbf Ra_*\mathbb C_X$ to have
+singular support contained in the zero section. It is thus a shifted
+local system, by the zero-section criterion for constructible
+complexes, as used in \cite[Section 3]{gen:dhl}. The ordinary
+cohomology sheaves $R^j a_*\mathbb C_X$ are local systems too,
+by the perverse truncation triangles. In particular $a$ is surjective
+by proper base change in degree zero. In particular $q\le n$.
+
+On a smooth dense open $U\subset A$ of the map, the connected
+components of the fibres give a finite covering. Its permutation
+monodromy extends over $A$ because $R^0a_*\mathbb C_X$ does, and
+the representation of permutations on the component basis is
+faithful. Here $\pi_1(U)\to\pi_1(A)$ is onto. Thus the connected
+component cover extends to a connected finite \'etale cover of $A$.
+The map from $a^{-1}(U)$ to that cover extends from $X$ by finiteness
+and normality. The Albanese homomorphism on fundamental groups factors through
+$H_1(X,\mathbb Z)/\mathrm{tors}$, and identifies that quotient with
+$\pi_1(A)$. The lift from $X$ therefore forces the subgroup defining
+the connected cover to equal $\pi_1(A)$, so its degree is one. Hence the general fibre is connected.
+
+If $q=n$, $a$ is birational, impossible for a variety of general type.
+It remains to treat $q=n-1$. By adjunction the smooth general curve
+fibre has genus at least two. Pull $U$ back to the universal cover
+$\mathbb C^q$ of $A$. The integral first cohomology of the smooth
+fibres is a constant local system on this open preimage. Indeed its
+complexification has trivial monodromy there and the integral lattice
+is torsion-free. A symplectic marking gives a holomorphic period map
+to the Siegel space, in its bounded realization. Its coordinate
+functions extend across the analytic complement in $\mathbb C^q$
+by local boundedness and are constant by Liouville's theorem. Thus
+all smooth fibres are isomorphic to a fixed curve $C$ by Torelli
+\cite[Theorem 12.1]{gen:milnejac}.
+
+After shrinking $U$, the scheme of isomorphisms from the constant
+family $C$ to the smooth family is a finite \'etale torsor under
+$\operatorname{Aut}(C)$. Indeed use graphs with the fixed Hilbert
+polynomial for the relative pluricanonical embeddings. The resulting
+scheme is of finite type with finite nonempty fibres, and unramified
+since $H^0(C,T_C)=0$. Shrinking the base makes it finite and flat.
+The action of $\operatorname{Aut}(C)$ on $H^1(C)$ is faithful by
+the curve argument of Section~\ref{cor:forms}. Hence the torsor
+monodromy is trivial on the kernel of $\pi_1(U)\to\pi_1(A)$, since
+the monodromy on cohomology is. A connected finite \'etale cover
+$A'\to A$ therefore trivializes the family over the inverse image
+of $U$. The base change of $X$ is connected by surjectivity on
+fundamental groups and is birational to $C\times A'$. This contradicts
+general type, which is preserved by finite \'etale cover.
+\end{proof}
+
+The proof uses local constancy with complex coefficients. In
+particular it does not infer smoothness of a map from a comparison
+of the cohomology of its fibres.
+
+\subsection{A lower bound from the scheme of zeros}
+
+A single one-form can detect full support without any restriction on
+the Albanese variety. Following the Koszul method of Schreieder
+\cite[Theorem 1.4]{gen:schr}, we first test finite-order characters,
+for which Hodge decomposition on a cover is available. Keeping the
+scheme structure of the zeros will record multiplicities, even when
+the form has a degenerate isolated zero. Let $\omega\in H^0(X,\Omega_X^1)$ and
+$Z(\omega)$ be its zero scheme. For a connected component $D$ of
+this scheme, write $d_D=\dim D$.
+
+\begin{theorem}\label{gen:support-forms}
+For every $d\ge0$ one has
+\[
+ b^{n-d}_{\rm gen}(X)=b^{n+d}_{\rm gen}(X)
+ \ \ge\
+ \sum_{\substack{D\ {\rm component\ of}\ Z(\omega)\\
+                  d_D=d,\ \dim a(D)=0}}
+ h^d(D,\omega_X|_D).
+\]
+Here the sum is over connected components, and $\omega_X$ denotes
+the canonical bundle. In particular the existence of a single
+isolated zero gives $H^n(X,\mathbb C_\chi)\ne0$ for every
+$\chi\in T(X)$. The lower bound in middle degree counts all isolated
+zeros with their scheme lengths. For a general $\omega$ every
+connected component of its zeros has point image in the Albanese
+variety.
+\end{theorem}
+\begin{proof}
+Take a torsion character $\chi\in T(X)$, with associated holomorphic
+line bundle $M\in\operatorname{Pic}^0(X)$. Hodge decomposition on
+the corresponding finite \'etale cover, followed by projection to
+the character summand, gives
+\[
+ \dim H^k(X,\mathbb C_\chi)
+        =\sum_{p+q=k}h^q(X,\Omega_X^p\otimes M).
+\]
+We take the eigensummand convention corresponding to $\mathbb C_\chi$.
+The right side is at least the dimension of the degree-$k$
+hypercohomology of
+\[
+ \mathcal K^\bullet=(\Omega_X^\bullet\otimes M,\omega\wedge)
+\]
+by the spectral sequence of its terms. Its cohomology sheaves are
+supported on $Z(\omega)$ and the last is
+$\mathcal H^n(\mathcal K^\bullet)=(\omega_X\otimes M)|_{Z(\omega)}$
+by the local Koszul formula. Hypercohomology splits over disjoint
+connected components of the support, by Mayer--Vietoris on opens
+whose overlap avoids the support. On the summand of a component of
+dimension $d$, the term
+\[
+ E_2^{d,n}=H^d(D,(\omega_X\otimes M)|_D)
+\]
+in the cohomology-sheaf spectral sequence survives. An incoming
+differential would have to start above degree $n$ of the complex,
+and an outgoing one lands above the dimension of the support.
+If $a(D)$ is a point, $M|_D$ is trivial, since $M$ comes from the
+Albanese variety and is pulled back from a line bundle trivial near
+that point. This works on the entire possibly nonreduced $D$.
+
+The stated lower bound therefore holds for torsion characters.
+They are Zariski dense in $T(X)$ and the upper-level sets of
+cohomology dimensions are closed. Duality with the inverse character
+gives the equality of the two minima. For a zero-dimensional scheme
+the dimension of sections of an invertible sheaf is its length.
+
+Finally stratify $X$ into finitely many smooth locally closed pieces
+each mapped submersively to a smooth locally closed subvariety of
+$A$. Such a partition follows by generic smoothness and noetherian
+induction. A zero of a pulled back invariant form projects to a zero
+of its restriction on one of these image strata. For each stratum
+the conormal incidence has dimension $\dim A$. Thus a general form
+has only finitely many such image points, by the fibre dimension
+theorem. All holomorphic one-forms on $X$ arise this way.
+\end{proof}
+
+\begin{corollary}\label{gen:support-rank}
+Suppose $X$ is of general type and its Albanese differential satisfies
+\[
+        \dim\{x\in X\mid \operatorname{rank}(da_x)\le j\}\le j
+                 \qquad (0\le j\le n).
+\]
+Then $b^n_{\rm gen}(X)>0$. In particular this holds when the Albanese
+morphism is finite onto its image. More generally any general type
+counterexample to full support has the following property. For a
+general one-form all its zero components are positive dimensional,
+and each connected component $D$ of dimension $d$ satisfies
+$H^d(D,\omega_X|_D)=0$. If $D$ contains a smooth irreducible
+component $W$ of dimension $d$, then $H^0(W,\det N_{W/X})=0$.
+\end{corollary}
+\begin{proof}
+On the rank-$j$ locus the incidence of vanishing invariant forms has
+fibres of dimension $\dim A-j$. The dimension assumption gives
+incidence dimension at most $\dim A$. By the theorem of Popa and
+Schnell \cite[Theorem 2.1]{gen:ps}, every one-form on a smooth
+projective variety of general type has a zero. Thus the general form
+has a nonempty finite zero scheme. Apply
+Theorem~\ref{gen:support-forms}. In the finite case every irreducible
+component of a rank locus maps generically finitely onto an image
+of its own dimension. Generic separability on its smooth locus
+bounds this dimension by the rank of $da$. The additional assertions
+follow from the same theorem, the surjection
+$H^d(D,\omega_X|_D)\to H^d(W,\omega_X|_W)$ by dimension, and
+adjunction and Serre duality on $W$.
+\end{proof}
+
+A smooth connected component of the zero scheme mapping to a point
+with trivial determinant of its normal bundle is thus sufficient as
+well, even for a special form. Isolated zeros and this last test
+remain sufficient without a hypothesis on the canonical class.
+The last example of this section shows why nonemptiness alone is
+insufficient without further hypotheses.
+
+\subsection{A vanishing cycle formula}
+
+The preceding bound can vanish on a positive-dimensional component
+even when the component contributes in another degree. To recover
+all degrees at once, we intersect each characteristic cycle with a
+general section of $T^*A$ and interpret the local intersections by
+vanishing cycles. Assume $\dim A>0$ and choose a general invariant
+one-form $\lambda$ on $A$. Write
+$\omega=a^*\lambda$. For each of the finitely many points
+$y\in a(Z(\omega))$ choose a local primitive $\ell_y$ of $\lambda$
+near $y$, normalized by $\ell_y(y)=0$. On a neighbourhood of
+$a^{-1}(y)$ put $f_y=\ell_y\circ a$. Use the convention
+$\Phi_f=R\phi_f[-1]$ for shifted vanishing cycles. Write
+$D_{\rm top}$ for the underlying complex analytic space with
+its classical topology when taking cohomology of sheaves of
+complex vector spaces.
+
+\begin{theorem}\label{gen:support-vanishing}
+For a general $\lambda$ and every $k$ one has
+\[
+ b^k_{\rm gen}(X)=
+ \sum_{D\ {\rm connected\ component\ of}\ Z(\omega)}
+ \dim\mathbb H^k\big(D_{\rm top},
+      (\Phi_{f_{a(D)}}\mathbb C_X)|_{D_{\rm top}}\big),
+\]
+where $a(D)$ denotes the single image point. In particular there
+is no cancellation between different connected components.
+\end{theorem}
+\begin{proof}
+Choose a finite Whitney stratification of $A$ adapted to
+$\mathbf Ra_*\mathbb C_X$ and its perverse cohomology sheaves
+$\mathcal P_k$. For general $\lambda$ the stratified critical
+points are finite, by the conormal dimension count. Include them
+in the list of points $y$ and choose the neighbourhoods disjoint.
+On each such neighbourhood the support of
+$\Phi_{\ell_y}\mathcal P_k$ is contained in $\{y\}$
+\cite[Proposition 4.16]{gen:ms}. This complex is perverse by
+\cite[Remark 4.23]{gen:ms}, hence is a vector space in degree zero.
+The intersection formula for vanishing cycles
+\cite[Theorem 3.56]{gen:ms} gives its dimension as the local
+intersection number of $\operatorname{CC}(\mathcal P_k)$ with
+the graph of $d\ell_y$. Indeed their intersection is supported
+over the compact set $\{y\}$ on the zero fibre of the primitive.
+The sum is $b^k_{\rm gen}(X)$ by
+Proposition~\ref{gen:support-index}.
+
+To check the degree in this calculation, apply the perverse
+$t$-exact functor $\Phi_{\ell_y}$ to the perverse truncations of
+$\mathbf Ra_*\mathbb C_X$. Its $k$th perverse cohomology after
+applying the functor is $\Phi_{\ell_y}\mathcal P_k$. On a point,
+perverse cohomology agrees with ordinary cohomology. Thus the
+computed dimension belongs to degree $k$ of
+$(\Phi_{\ell_y}\mathbf Ra_*\mathbb C_X)_y$ with no further shift.
+Proper direct image commutes with vanishing cycles
+\cite[Proposition 4.19]{gen:ms}. Proper base change therefore gives
+the degree-$k$ hypercohomology of $\Phi_{f_y}\mathbb C_X$ on
+$a^{-1}(y)$. This complex is supported on the critical locus of
+$f_y$, precisely the zeros of $\omega$ in that fibre. Points added
+to the list with no such zeros make zero contribution. Splitting
+over the disjoint connected components proves the formula.
+\end{proof}
+
+\begin{corollary}\label{gen:support-morse}
+Suppose a connected zero component $D$ for a general form is smooth
+of codimension $c$ and the Hessian of a local primitive is
+nondegenerate on $N_{D/X}$. There is a rank-one sign local system
+$\epsilon_D$ on $D$ for which this component contributes exactly
+\[
+                    \dim H^{k-c}(D,\epsilon_D)
+\]
+to $b^k_{\rm gen}(X)$. In particular $X$ has full support if
+$\chi(D,\mathcal O_D)\ne0$. For $\dim D\le3$ this nonvanishing follows if
+$K_X|_D$ is nef and big, in particular if $K_X$ is ample.
+\end{corollary}
+\begin{proof}
+By the holomorphic Morse lemma with parameters the primitive is
+locally a sum of $c$ squares in the normal coordinates, up to its
+constant value on $D$. Its transverse Milnor fibre has the homotopy
+type of $S^{c-1}$. The reduced integral cohomology in degree $c-1$
+is a rank-one local system, whose transition maps are signs.
+Thus the restriction of shifted vanishing cycles is
+$\epsilon_D[-c]$ with complex coefficients. If $D$ is a point the
+same computation gives contribution one in degree $n$.
+
+The sign local system underlies a line bundle of order dividing
+two, whose Euler characteristic equals that of $\mathcal O_D$
+by Riemann--Roch. When this is nonzero, Hodge decomposition on
+the corresponding double cover (or on $D$ for the trivial system)
+shows that its local system cohomology is nonzero. Finally the
+Hessian identifies $N_{D/X}$ with its dual. The determinant is
+numerically trivial, so $K_D\equiv K_X|_D$ by adjunction.
+For dimensions one to three, nefness and bigness of $K_D$ give
+nonzero holomorphic Euler characteristic by the curve formula and
+the inequalities used in Theorem~\ref{cor:uniform}. For dimension
+zero the assertion is immediate.
+\end{proof}
+
+\subsection{A consequence for circle fibrations}
+
+A circle fibration singles out a one-parameter family of characters.
+We show that all but finitely many parameters give acyclic twists,
+using only the action of one monodromy operator in each degree.
+
+\begin{proposition}\label{gen:support-circle}
+If the underlying smooth manifold of $X$ fibres smoothly over a
+circle, then $\mathcal V(X)\ne T(X)$. In particular none of the
+full-support classes just obtained admits such a fibration.
+\end{proposition}
+\begin{proof}
+Write $p:X\to S^1$ for a smooth fibre bundle with compact fibre $F$.
+The induced homomorphism $\ell:\pi_1(X)\to\mathbb Z$ has nonzero
+image since $F$ has finitely many components. It factors through
+torsion-free first homology. For a character $z\in\mathbb C^\times$
+of the circle the Leray spectral sequence for $p^*\mathbb C_z$ has
+terms on the base computed by the kernels and cokernels of
+$zM_j-1$, where $M_j$ denotes the monodromy on $H^j(F,\mathbb C)$.
+Outside a finite set of $z$ all these maps are invertible, so
+$\mathbb C_{z^\ell}$ is acyclic.
+\end{proof}
+
+Corr\^ea, Koll\'ar, Schreieder and Wang
+\cite[Theorem 25 and Remark 27]{gen:cksw} give a smooth projective
+fivefold with a smooth bundle structure over an elliptic curve, yet
+every holomorphic one-form has a zero. Its Kodaira dimension is
+$-\infty$. Their Questions~28 and~29 concern general type and
+nef canonical class, respectively. Full support for all smooth
+projective varieties of general type would give a negative answer
+to Question~28. The converse is not established by the preceding
+argument. For general type with nef canonical class the same method
+would address that portion of Question~29. The results here leave
+the unrestricted higher-dimensional support problem open.
+

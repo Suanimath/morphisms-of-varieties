@@ -1,0 +1,221 @@
+\section{Finite lists of schemes from points and tangent vectors}
+\label{cor:jettable}
+\roadmap{Which uniform bounds on first jets force the entire
+pullback schemes to have only finitely many isomorphism types?}
+{Along finite Galois refinements we compare the dimensions
+and the numbers of irreducible components of the jet schemes.
+Stabilization puts all values and first derivatives in a
+single finite extension of the target field. In characteristic
+zero a finite deck group acting trivially on every tangent
+space then acts trivially on the completed local rings.}
+
+In Theorem~\ref{cor:componentscriterion} the target was
+not covered by rational curves. We now remove that
+assumption. For the reduced answer we use the number of
+\emph{irreducible} components and the dimension. To retain
+the full scheme, including embedded structure, we measure
+these same two quantities on its first jet scheme.
+
+Throughout, $Y$ is normal complex projective, the source
+is normal projective, and $f$ is surjective. For a finite
+type scheme $Z$ over the ground field let
+\[
+       \iota(Z)=\#\{\text{irreducible components of }Z\},
+       \qquad \mathcal J_1 Z
+          =\underline{\mathrm{Mor}}(\operatorname{Spec}
+                  k[\epsilon]/(\epsilon^2),Z).
+\]
+The latter notation denotes the scheme of maps on dual
+numbers, with its usual relative functor of points.
+A closed immersion induces a closed immersion of first jets,
+by taking the two coefficients of each defining equation.
+The closed points of $\mathcal J_1 Z$ are pairs $(z,v)$
+with $v\in T_zZ$. In particular the operation of taking
+first jets comes \emph{before} counting components or
+ignoring nilpotents.
+
+\subsection{An elementary stabilization argument}
+
+Precomposing with a larger finite cover gives a closed
+immersion of the associated fibres. Counting all components
+without regard to dimension can hide the loss of a small
+component inside a newly admitted large one. We keep a
+separate count in each dimension to detect strict inclusions.
+
+\begin{lemma}\label{cor:lex}
+Let $Z_\alpha$ be a directed system of finite type
+schemes over a field with closed immersion transitions.
+If both $\dim Z_\alpha$ and $\iota(Z_\alpha)$ are uniformly
+bounded, then from some index on all transitions induce
+isomorphisms on reductions.
+\end{lemma}
+\begin{proof}
+Take a common dimension bound $m$ and record the numbers
+of irreducible components in dimensions $m,m-1,\ldots,0$,
+in this order. A proper inclusion of underlying closed
+sets strictly increases this vector lexicographically.
+Indeed retain the components of largest dimension common
+to both sets. As long as the counts agree in a dimension
+the components of that dimension must coincide, since
+the higher ones have already been identified and cannot
+contain a remaining component of the smaller set. At the
+first discrepancy the larger set has more components.
+There are only finitely many possible vectors. Choose a
+maximizer and use the fact that reduced closed subschemes
+are determined by their supports.
+\end{proof}
+
+\begin{theorem}[Uniformity of reductions]\label{cor:redcriterion}
+For an arbitrary normal complex projective target of
+positive dimension the following are equivalent.
+\begin{enumerate}
+\item $J_\infty(Y)<\infty$.
+\item The numbers $\dim\mathcal R_f$ and $\iota(\mathcal R_f)$
+are uniformly bounded.
+\item The schemes $(\mathcal R_f)_{\rm red}$ occur in only
+finitely many isomorphism types.
+\end{enumerate}
+When these hold every reduction is smooth. In (2) it
+suffices to consider finite Galois maps.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{cor:jointtable} gives (3) and smoothness from
+(1), and (3) gives (2). Direct the finite Galois extensions
+$E/K$ in $\Omega$ by inclusion. For the normalization
+$p_E:S_E\to Y$ put $\mathcal R_E=\mathcal R_{p_E}$.
+Pullback gives closed immersions by
+Proposition~\ref{gen:closed-descent} and injectivity on $P$
+along surjections. Apply Lemma~\ref{cor:lex}. At a maximizing
+$E$, every marked embedding of $K$ coming from $G$ already
+has image in $E$. Indeed realize the embedding on a common
+finite Galois enlargement of $E$ and descend the point by
+stabilization. Thus all the fields $\sigma K$ lie in $E$,
+which is (1).
+\end{proof}
+
+\subsection{Why the first jet test controls higher nilpotents}
+
+The same stabilization argument for first jets descends
+each pair consisting of a map and a tangent vector. To
+recover higher infinitesimal neighbourhoods we will make
+the deck group fix all such pairs simultaneously.
+
+For each finite normal cover $u:S\to Y$ with its field
+embedded over $K$ in $\Omega$, a tangent vector to the
+morphism scheme at $u$ is a map $u^*\Omega_Y^1\to\mathcal O_S$.
+Its generic value gives a derivation $K\to k(S)$ over
+$\mathbb C$. Let $\mathcal V_Y^{\rm der}$ denote the union of the
+images of all these tangent spaces in
+$\operatorname{Der}_{\mathbb C}(K,\Omega)$. It is a vector
+space, since any finite set of markings has a common
+refinement. Form the field
+\begin{equation}\label{cor:firstjetfield}
+ E_1= \mathbb C\big(\sigma K,\ \sigma(Dx):
+            \sigma\in G,\ D\in\mathcal V_Y^{\rm der},\ x\in K\big)
+                                      \subseteq\Omega .
+\end{equation}
+Thus we adjoin the coefficients of tangent vectors at
+every marking as well as the marked fields themselves.
+This construction uses no choice of a basis of differentials.
+The field is $G$-stable and is Galois over $K$ if finite.
+
+\begin{theorem}[Uniformity of whole schemes]\label{cor:wholecriterion}
+The following are equivalent.
+\begin{enumerate}
+\item The schemes $\mathcal R_f$ occur in only finitely
+many isomorphism types.
+\item The dimensions and the numbers of irreducible
+components of $\mathcal J_1\mathcal R_f$ are uniformly
+bounded.
+\item The extension $E_1/K$ in \eqref{cor:firstjetfield} is
+finite.
+\item There is a finite Galois extension $E/K$ such that
+for every finite extension $L/E$ in $\Omega$ the closed
+immersion $\mathcal R_E\to\mathcal R_L$ is an isomorphism.
+\end{enumerate}
+It suffices to test (2) on finite Galois maps. The smallest
+field in (4) is $E_1$. When these conditions hold, put
+$F_1=\operatorname{Gal}(E_1/K)$. For any $f$ let $L$ denote
+the function field of its normal Stein space, marked over $K$.
+Let $I$ be the image of
+$\operatorname{Aut}(\Omega/L)$ in $F_1$. Then
+\begin{equation}\label{cor:firstfixed}
+                         \mathcal R_f\simeq\mathcal R_{E_1}^{\,I}
+\end{equation}
+as schemes, where the action uses precomposition by deck
+transformations. No smoothness of the morphism schemes is
+assumed.
+\end{theorem}
+
+\begin{proof}
+The first implication is immediate. Under (2) apply
+Lemma~\ref{cor:lex} to the first jet schemes over finite
+Galois extensions. Let $E$ maximize the vector. The
+resulting bijections on closed points descend all maps
+and all their first-order variations. In detail, start
+with $u:S\to Y$, a derivation from a tangent at $u$ and
+$\sigma\in G$. Embed $k(S)$ by its given marking followed
+by $\sigma$. On a common finite Galois enlargement of $E$
+and that image field, Theorem~\ref{cor:main} realizes the
+embedding $x\mapsto\sigma x$ by a finite morphism in the
+required fibre. This morphism factors through $u$. Indeed
+the chosen embedding of $k(S)$ gives a rational lift to $S$,
+and the lift is regular by normality of the enlarged source
+and finiteness of $u$. Along this lift the pulled-back tangent
+has derivatives $\sigma(Dx)$.
+Stabilization puts both values in $E$. This proves (3).
+The same argument shows that every field in (4) contains
+$E_1$.
+
+Assume (3) and take a finite Galois extension $L/E_1$.
+The deck group $C$ acts on $\mathcal R_L$. Its fixed scheme
+is $\mathcal R_{E_1}$ by descent along the finite quotient,
+over arbitrary parameter schemes. Every closed point of
+$\mathcal R_L$ is fixed by $C$, since its image field is
+some $\sigma K\subseteq E_1$. At such a point every tangent
+vector is fixed too. Indeed the map at that point is a
+finite surjection by Theorem~\ref{cor:main}. Marking it
+over $K$ by $\sigma^{-1}$ identifies its source with the
+normalization of $Y$ in $\sigma^{-1}L$. Its derivation
+values in this marking belong to $\mathcal V_Y^{\rm der}$
+by definition. Consequently the original
+values lie in $E_1$. A tangent vector is determined by
+these generic values since the target of the sheaf
+homomorphism defining it is $\mathcal O_{S_L}$.
+
+A finite-order automorphism fixing a closed point and
+acting trivially on its tangent acts trivially on the
+completed local ring in characteristic zero. To see this,
+it acts trivially on every graded piece for the maximal
+ideal filtration, since the graded algebra is generated in
+degree one. On each Artin quotient it is therefore
+unipotent and of finite order, hence the identity.
+Thus the ideal of the fixed scheme vanishes at every
+closed point by faithful flatness of completion. We obtain
+$\mathcal R_{E_1}=\mathcal R_L$ scheme-theoretically. An
+arbitrary finite $L/E_1$ is handled by embedding it in
+a Galois closure and factoring the isomorphism through
+the two closed immersions. This proves (4).
+
+Finally take any finite $L/K$, with no inclusion of $E_1$
+assumed. Normalize in $LE_1$. By (4) for $E_1$ the fibre
+there is $\mathcal R_{E_1}$. The extension $LE_1/L$ is
+Galois with group $I$. Its action under this identification
+is the stated one by equivariance of the projection. Thus
+descent gives \eqref{cor:firstfixed}. If we start only
+with (4), the same argument with $E$ gives finitely many
+possibilities, proving (1). Reduction to the Stein space
+handles arbitrary normal projective sources.
+\end{proof}
+
+\begin{remark}
+For a reduced fibre one only needs the marked fields in
+\eqref{cor:firstjetfield}. Uniform bounds on tangent
+dimensions alone would miss the component count of the
+jet scheme, which can also see tangent jumps along a
+proper closed subset. For non-uniruled targets the
+components are smooth and the two criteria agree. In
+positive characteristic the step from the tangent action
+to the completed local action can fail for a group whose
+order is divisible by the characteristic.
+\end{remark}

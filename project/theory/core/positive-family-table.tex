@@ -1,0 +1,287 @@
+\section{Uniformity of fibre schemes and radicial changes}
+\label{cor:postables}
+\roadmap{When do all reduced pullback fibres occur in a single family, and when does a purely inseparable change of source stop creating new maps?}
+{We use increasing closed subschemes to detect a common finite field of definition. Equations in the unreduced tensor product of two copies of that field give a family over Grassmannians. Comparing the joint fields before and after Frobenius then identifies the least target cover for stabilization of the reductions.}
+
+We first give a criterion which imposes no bound in advance
+on $J_2$. Keep $Y$ normal projective and of positive
+dimension. Use normal projective sources and one rational
+realization $R$. Write $\iota$ for the number of irreducible
+components as in Section~\ref{cor:jettable}.
+
+\begin{theorem}\label{cor:posredcriterion}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $J_\infty(Y)<\infty$.
+\item Both $\dim\mathcal R_f$ and $\iota(\mathcal R_f)$
+are uniformly bounded for all surjections $f$.
+\item There is a single morphism of finite type between
+schemes of finite type over $k$ such that each
+$(\mathcal R_f)_{\rm red}$ is isomorphic to the reduction
+of one of its closed fibres.
+\end{enumerate}
+In (2) it suffices to test finite maps from normal sources.
+Under (1), write $L_*$ for the field of the least
+simultaneous cover. For a finite surjection with marked
+field $L$ the reduced fibre already descends to the
+normalization in $L\cap L_*$. If $L_*/K$ is separable,
+only finitely many isomorphism types of reduced fibres occur.
+\end{theorem}
+
+\begin{proof}
+For each finite extension $L/K$ in $\Omega$ let $S_L$
+denote the normalization of $Y$ in $L$ and $\mathcal R_L$
+the pullback fibre of $S_L\to Y$. Ordered by inclusion of
+fields, these schemes form a directed system of closed
+immersions, by Proposition~\ref{gen:closed-descent} and
+injectivity on $P_R$. Under (2), Lemma~\ref{cor:lex}
+gives an extension over which all subsequent transitions
+are isomorphisms on reductions. Given $\sigma\in G$, we
+may further adjoin $\sigma K$. The new closed point
+represented by $\sigma$ already descends, so the stabilizing
+field contains every $\sigma K$, proving (1).
+The implication from (3) to (2) follows by finite affine
+charts, for which fixed equations of bounded degrees give
+a uniform bound by B\'ezout.
+
+Now assume (1) and fix $L$. Put $E=L\cap L_*$. By
+Theorem~\ref{cor:perfectquot}, every compatible marked
+field contained in $L$ is already contained in $E$.
+The closed immersion $\mathcal R_E\to\mathcal R_L$ thus
+identifies their reductions. In the separable case
+finiteness of intermediate fields proves the last assertion.
+In general place all these reductions inside the same
+quasi-projective scheme
+\[
+                    Z=(\mathcal R_{L_*})_{\rm red}.
+\]
+We will describe them by equations in fixed linear systems.
+
+Choose field generators $x_i$ of $K$ over $k$.
+On finitely many affine charts of $Z$ the generic pullbacks
+of $x_i$ by the universal map $S_{L_*}\times Z\to Y$ are
+quotients $N_i/D_i$ of finite sums of parameter functions
+times elements of $L_*$. The denominators do not vanish
+at the generic point of any fibre of the chosen chart.
+Indeed each member is dominant, so one can use the same
+local construction as in Lemma~\ref{cor:radlift}. At a
+closed parameter the condition for descent to $S_E$ is
+exactly
+\[
+             N_i\otimes D_i-D_i\otimes N_i=0
+                     \quad\text{in }L_*\otimes_E L_*
+                         \quad\text{for all }i .
+\]
+Here the full tensor product matters. To verify the test,
+divide by $D_i\otimes D_i$ and use an $E$-basis of $L_*$
+containing $1$. Membership of all the quotients in $E$
+suffices by the field description of the fibre. The tensor
+test gives linear equations on a fixed finite list of
+products of parameter functions. The coefficients in
+$L_*\otimes_E L_*$ can vary with $E$, but their $k$-linear
+relations are parametrized by subspaces of a fixed finite
+dimensional vector space.
+
+For an explicit global family, embed $Z$ in a projective
+closure. Refine the charts to finitely many principal opens
+$D_+(h)$ of this closure contained in $Z$. On each, write
+the finite list as homogeneous fractions with one common
+denominator, a power of $h$. Clear denominators and
+multiply the equations once more by $h$, so they vanish
+automatically off the chart. The span of these homogeneous
+equations varies in finitely many Grassmannians in each
+degree. Over their products take the common zero scheme
+of the universal subspaces on $Z$. The required closed
+sets are its closed fibres as sets. Reducing gives the
+claimed isomorphisms since all embeddings were closed.
+\end{proof}
+
+Even though the assertion concerns reductions, one must
+retain the full tensor product in the descent test. For
+instance, if $L_*/E$ is purely inseparable, the two maps
+from $L_*$ to $(L_*\otimes_E L_*)_{\rm red}$ agree on
+\emph{every} element of $L_*$. A test on the reduction
+could then impose no condition at all.
+
+\subsection{A comparison with fixed cost in the degree}
+
+A radicial cover of the target leaves the set of abstract
+markings unchanged. To compare actual maps we must account
+for the field in which their images live. In one direction
+we compose with the cover. In the other we enlarge the
+source by a fixed Frobenius twist.
+
+Let $\tau:Y'\to Y$ be a finite radicial surjection of
+normal projective $n$-folds, of degree $p^c$ and height $a$.
+Thus $K'=k(Y')$ satisfies $(K')^{P'}\subset K$ with $P'=p^a$.
+For a normal variety $S$ write $S^{(1/P')}$ for its inverse
+Frobenius twist, with field $k(S)^{1/P'}$. Its relative
+Frobenius of order $a$ will be denoted by $F_S$.
+
+\begin{theorem}\label{cor:radcompare}
+For all list lengths, including infinity,
+\[
+ \begin{split}
+ J_s^{\rm sep}(Y')&=J_s^{\rm sep}(Y),\\
+ p^{-c}J_s(Y)&\le J_s(Y')\le p^{an-c}J_s(Y).
+ \end{split}
+\]
+For bounded pair degrees there are constants $A,A'$ depending
+only on the fixed diagrams and $\tau$ such that
+\[
+ c_Y(d)\le A\,c_{Y'}(d\,p^{an-c}),\qquad
+ c_{Y'}(d)\le A'\,c_Y(d\,p^c).
+\]
+If every joint pair projection for $Y$ is generically
+separable, then $J_s(Y)\le J_s(Y')$ and the first component
+inequality holds with $A=1$, without assuming bounded pair
+degrees. More precisely, for any finite $f:S\to Y$ there
+is a lift $f':S^{(1/P')}\to Y'$ of $fF_S$ and
+$\mathcal R_{f'}$ is homeomorphic to $\mathcal R_f$.
+If all fibres for $Y$ are finite on points, one may take
+$A'=1$ without assuming bounded pair degrees.
+\end{theorem}
+
+\begin{proof}
+Use the same marking. The subgroups $G,H$ are unchanged,
+hence the separable degrees agree. For each list the joint
+fields $D,D'$ satisfy $D\subseteq D'\subseteq D^{1/P'}$.
+Divide the degree inequalities over $K$ by $[K':K]=p^c$.
+Here $[D^{1/P'}:D]=p^{an}$ since $D$ is a finitely generated
+field of transcendence degree $n$ over the perfect field $k$.
+If all pair projections for $Y$ are generically separable,
+the same is true for longer lists. Then $D$ is linearly
+disjoint from $K'$ over $K$, so $[D':K']\ge[D:K]$.
+
+For any normal source $S$, postcomposition with $\tau$
+is finite on morphism schemes by
+Proposition~\ref{gen:finite-post}, and universally injective
+on geometric points. It thus gives a homeomorphism onto
+its closed image, contained in the corresponding fibre for
+$Y$. This proves the assertion with $A'=1$ for finite
+fibres. In the other direction, for a finite $f:S\to Y$,
+every map in its fibre lifts uniquely after precomposition
+with $F_S$, by normality and the condition on the fields.
+The resulting map $f'$ has degree $d p^{an-c}$. If all
+joint fields for $Y$ are separable over $K$, any map in
+the fibre of $fF_S$ already descends to $S$. Indeed its
+marked field generates with $K$ a separable extension,
+and after adjoining $k(S)$ lies in a purely inseparable
+extension of $k(S)$. Apply the field description and the
+closed immersion for precomposition. We have a diagram
+\[
+          \mathcal R_f\longrightarrow\mathcal R_{fF_S}
+                                    \longleftarrow\mathcal R_{f'}
+\]
+of homeomorphisms. Both arrows are closed and injective on
+geometric points. Every closed point of the middle scheme
+comes from the left by descent, and that descended map
+lifts to the right after the twist. This proves the assertion
+with $A=1$.
+
+Finally suppose only $J_2<\infty$. Use a pair diagram for
+$Y$ as in Theorem~\ref{cor:pospair}, and use $q\tau$ and
+the same $\pi:T\to Q$ for $Y'$. Linear disjointness persists
+since adjoining $K'$ over $K$ is purely inseparable. The
+maximal separable subfields over $k(T)$ in $Kk(T)$ and
+$K'k(T)$ agree. Indeed any new element separable over
+$k(T)$ would still be separable over $Kk(T)$. Thus $W_s$,
+$B$, $F$ and $C_s$ are unchanged. The partition by cosets
+in Section~\ref{cor:posbranches} applies to both diagrams.
+Postcomposition with $\tau$ preserves the coset of a
+map by the equation $q\tau ga=\pi b z$ on the marked cover.
+Lifting after $F_S$ preserves the coset as well, since the
+same equation pulls back on adjoining $k(S)^{1/P'}$ to the
+marked cover. In both directions the number of occurring
+cosets can only increase on passing to the receiving fibre.
+Each coset contributes at least one component and at most
+a fixed number by Lemma~\ref{cor:radlift}. This gives the
+two inequalities after Stein reduction.
+\end{proof}
+
+In particular when $J_2$ is finite, passing to the least
+cover in Theorem~\ref{cor:sharptarget} leaves the order of
+growth of the component envelope unchanged up to constants
+in the argument and value. The original model still matters
+for the exact count in a prescribed total degree.
+
+\subsection{The least target cover for stability under source changes}
+
+We can characterize the cover $Y^\sharp$ without referring
+to a bound on joint degrees. Ask that once the given map
+factors through a fixed target cover, no further radicial
+cover of its source produce a new map with the same pullback.
+Only the underlying maps enter this question, so the assertion
+is about reductions.
+
+\begin{theorem}\label{ps:radstable}
+Let $\tau:Y'\to Y$ be as above, with marked field $K'$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every finite surjection $f:S\to Y$ from a normal
+variety that factors through $\tau$, and every finite radicial
+surjection $r:S'\to S$ with $S'$ normal, precomposition gives
+\[
+          (\mathcal R_f)_{\rm red}\ \xrightarrow{\ \sim\ }\
+                            (\mathcal R_{fr})_{\rm red}.
+\]
+\item $K^\sharp\subseteq K'$ inside $\Omega$.
+\end{enumerate}
+Thus such a $\tau$ exists exactly when the pair exponents
+are bounded. The least one is $Y^\sharp\to Y$.
+
+Equivalently, the least uniform exponent $a$ in
+Theorem~\ref{cor:sharptarget} is the least integer $j\ge0$
+such that for every finite \emph{separable} $L/K$ and all
+$i\ge j$, the transitions
+\[
+      (\mathcal R_{L^{1/p^j}})_{\rm red}
+            \longrightarrow (\mathcal R_{L^{1/p^i}})_{\rm red}
+\]
+are isomorphisms. Both minima may be infinite.
+\end{theorem}
+
+\begin{proof}
+If $K^\sharp\subseteq K'$, then $D_* K'/K'$ is separable
+by the Galois description of $D_*/K^\sharp$. Take
+$L=k(S)$ containing $K'$ and $M=k(S')$. A translate
+$\sigma K$ contained in $M$ generates over $L$ an extension
+which is both separable and purely inseparable, hence
+trivial. The field criterion shows that every closed point
+descends. The transition is a closed immersion, proving (1).
+
+Conversely fix $\sigma\in G$, set $M=K'\sigma K$ and take
+$L$ to be its maximal separable subfield over $K'$. Apply
+(1) to the normalizations in $L$ and $M$, since $M/L$ is
+purely inseparable. The point defined by $\sigma$ descends
+to $L$, so $M=L$. Consequently $K'D_*/K'$ is separable,
+which forces its purely inseparable subextension $K'K^\sharp$
+to equal $K'$. This proves (2). As $K'/K$ is finite, it
+also gives a uniform bound on exponents, and the least
+cover follows by normalization.
+
+If $j\ge a$ then $K^{1/p^j}$ contains $K^\sharp$, so (1)
+applies to the displayed transitions. Conversely take a pair
+field $E=K\sigma K$ and let $L$ be its maximal separable
+subfield over $K$. Pure inseparability gives
+$E\subseteq L^{1/p^i}$ for large $i$.
+Stabilization forces $\sigma K\subset L^{1/p^j}$,
+so the pair exponent is at most $j$.
+\end{proof}
+
+There is a second comparison when the \emph{new} target
+$Y'$ has generically separable pair projections. For every
+finite surjection $f':S\to Y'$ from a normal source the map
+\[
+                    \mathcal R_{f'}\longrightarrow
+                                  \mathcal R_{\tau f'}
+\]
+is a universal homeomorphism. Indeed it is finite and
+radicial by postcomposition. Any closed point on the
+right is represented by $\sigma K\subset k(S)$. The
+field $\sigma K'$ is purely inseparable over $\sigma K$,
+but $K'\sigma K'/K'$ is separable. Thus
+$\sigma K'\subseteq k(S)$ and the point lifts by the
+field criterion. In particular this applies to $Y^\sharp$.
+Here a universal homeomorphism need not induce an isomorphism
+on reductions, unlike the closed immersions in the theorem.

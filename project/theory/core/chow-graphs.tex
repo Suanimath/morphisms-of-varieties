@@ -1,0 +1,416 @@
+\section{Graph classes with integral and rational coefficients}\label{ch:graphs}
+\roadmap{If the cohomological pullback leaves an abelian variety
+of choices, how many survive equality of graphs in a Chow group?}
+{Send a zero-cycle on the parameter variety through the universal
+graph. Torsion points then give equal rational classes. In the
+reverse direction evaluate a single ample line bundle. Its
+variation in the Picard variety has finite kernel.}
+
+We work with smooth connected complex projective varieties $X,Y$
+and a surjection $f:X\to Y$. Put $n=\dim Y$. In this section
+$Y$ is not uniruled. We compare three sets of maps from $X$ to $Y$:
+\[
+\begin{aligned}
+ R_{\mathbb Z}(f)&=\{g:[\Gamma_g]=[\Gamma_f]\text{ in }
+                      \mathrm{CH}^n(X\times Y)\},\\
+ R_{\mathbb Q}(f)&=\{g:[\Gamma_g]=[\Gamma_f]\text{ in }
+                      \mathrm{CH}^n(X\times Y)_{\mathbb Q}\},\\
+ R_{\rm coh}(f)&=\{g:g^*=f^*\text{ on } H^*(Y,\mathbb Q)\}.
+\end{aligned}
+\]
+The first two use rational equivalence of cycles, first with
+integral coefficients and then after tensoring with $\mathbb Q$.
+The graph formula and the cycle class map give successive
+inclusions. Every member is surjective, by pulling back a
+top power of an ample class. All three tests concern the same
+ordered pair of varieties.
+
+\begin{lemma}[Torsion in a parameter variety]\label{ch:shift}
+Let $T$ be an abelian variety. For $s\in T$ of finite order
+and $t\in T$ arbitrary one has in $\mathrm{CH}_0(T)$
+\[
+                     [t+s]-[t]=[s]-[0].
+\]
+The map $s\mapsto[s]-[0]$ is additive on $T_{\rm tors}$.
+If $T$ acts on a smooth projective variety $Z$ and $s$ has
+order $r$, then $s^*-1$ on integral Chow groups has image
+annihilated by $r$ and kills every torsion class.
+\end{lemma}
+\begin{proof}
+Apply the theorem of Huibregtse \cite[Theorem~1]{ch:huib}
+to the degree-zero cycle $[t]-[0]$ and translation by $s$.
+The formula gives additivity and in particular $r([s]-[0])=0$.
+The action morphism sends $([s]-[0])\times z$ by proper
+pushforward to $s_*z-z$. This is bilinear. If $N z=0$,
+write $s=N u$ with $u$ torsion, using surjectivity of $[N]$.
+Then $([s]-[0])\times z=([u]-[0])\times Nz=0$.
+Use the inverse translation to pass to pullback.
+\end{proof}
+
+\begin{theorem}[Three fibres of a graph]\label{ch:fibres}
+The set $R_{\rm coh}(f)$ is a finite disjoint union of abelian
+varieties. On any such component $T$ choose a member $u$ as
+origin and denote the map for $t\in T$ by $u_t$. For each
+ample line bundle $H$ on $Y$, the homomorphism
+\[
+        p_H:T\longrightarrow\operatorname{Pic}^0(X),\qquad
+               t\longmapsto u_t^*H\otimes(u^*H)^{-1}
+\]
+has finite kernel. There is a finite subgroup $K_T$ contained
+in every $\ker p_H$ such that for $t,t'\in T$,
+\[
+\begin{aligned}
+ {}[\Gamma_{u_{t'}}]=[\Gamma_{u_t}]\ \text{integrally}
+              &\quad\Longleftrightarrow\quad t'-t\in K_T,\\
+ {}[\Gamma_{u_{t'}}]=[\Gamma_{u_t}]\ \text{rationally}
+              &\quad\Longleftrightarrow\quad t'-t\in T_{\rm tors}.
+\end{aligned}
+\]
+Thus $R_{\mathbb Z}(f)$ is finite and $R_{\mathbb Q}(f)$ is
+at most countable. On every positive-dimensional component
+that it meets, the latter is dense in the complex topology.
+Whether two different components give the same rational class
+requires a separate test.
+\end{theorem}
+\begin{proof}
+Use the common Stein contraction $c:X\to S$ of
+Theorem~\ref{gen:stein}. Here $S$ is normal. By
+Theorem~\ref{gen:component-norm} there are finitely many
+components and the Picard variation of the finite maps from
+$S$ has finite kernel on each one. Pullback by $c$ is injective
+on line bundles by the projection formula and
+$c_*\mathcal O_X=\mathcal O_S$. This proves the assertion for
+$p_H$.
+
+The universal graph on $T\times X\times Y$ gives a homomorphism
+$\mathrm{CH}_0(T)\to\mathrm{CH}^n(X\times Y)$ taking $[t]$ to
+$[\Gamma_{u_t}]$. Explicitly take the exterior product with
+$[X]$ and push by the map $(t,x)\mapsto(x,u_t(x))$.
+By Lemma~\ref{ch:shift}, the difference produced by a torsion
+shift $s$ is independent of $t$, is torsion and is additive in
+$s$. Conversely graph equality over $\mathbb Q$ implies that
+$u_{t'}^*H$ and $u_t^*H$ agree in
+$\operatorname{Pic}(X)\otimes\mathbb Q$ by the correspondence
+formula. Thus $p_H(t'-t)$ is torsion, hence $t'-t$ is torsion
+by finiteness of the kernel. With integral equality it lies
+in $\ker p_H$. Take $K_T$ to be the kernel of the difference
+homomorphism on torsion shifts. This proves the two descriptions.
+For a fixed external graph, any one match on a component gives
+the required translate there. Torsion is countable and dense
+in a complex torus.
+\end{proof}
+
+\begin{remark}\label{ch:point}
+If $u_t$ and $u_{t'}$ have equal integral graph classes,
+then for any $x\in X$ the zero-cycles $[u_t(x)]$ and
+$[u_{t'}(x)]$ agree integrally. This follows either by refined
+restriction to $\{x\}\times Y$ or by the graph action on
+zero-cycles. The resulting equality in the Albanese variety
+often improves the bound by $\ker p_H$. For an abelian target
+it forces pointwise equality, so $K_T=0$. In general the
+Albanese map can contract the very directions that remain to
+be tested.
+\end{remark}
+
+\begin{corollary}\label{ch:self}
+Let $u:Y\to Y$ be a surjection of degree $d$. Identify its
+component with $A=\operatorname{Aut}^0(Y)$ by postcomposition,
+and write $K_u$ for the subgroup of Theorem~\ref{ch:fibres}.
+With $\ell:A\to\operatorname{Alb}(Y)$ the translation
+homomorphism, one has
+\[
+       K_{\rm id}\ \subseteq\ K_u\
+          \subseteq\ \ker\ell\ \cap\ [d]^{-1}K_{\rm id}.
+\]
+If $d$ is coprime to $|\ker\ell|$, the two kernels agree.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{gen:general-iteration} to identify the
+component. Compose equal graph correspondences with the
+graph of $u$ for the first inclusion. For the second evaluate
+at a point as in Remark~\ref{ch:point} and push the equality
+of the graphs of $u$ and $a u$ by $u\times1_Y$. Their images
+as cycles are $d\Delta_Y$ and $d\Gamma_a$. Additivity on
+torsion shifts and the finiteness of $\ker\ell$ prove the
+assertions.
+\end{proof}
+
+\section{An integral ambiguity of any prescribed size}\label{ch:cyclic}
+\roadmap{Can the finite group left by the integral graph test be
+large on a smooth minimal surface?}
+{Construct a fibration by curves over an abelian variety. A
+torsion translation acts along each fibre by a deck
+transformation. A sum of the translated diagonals comes from
+a rational curve. Subtract the two coordinate divisors before
+taking that sum, then use the action on torsion cycles.}
+
+For context, \cite[Theorem~3.6]{srf:CFGLS} studies triviality
+on cohomology for the pseudo-elliptic surfaces that include
+our surface examples. The test below takes place in the
+integral Chow group of a product. Even integral cohomology
+of the graph would give a weaker test in general.
+
+Let $A$ be a positive-dimensional abelian variety, $h\in A$
+of exact order $r\ge2$, and $C$ a smooth projective curve of
+genus at least two with an automorphism $\gamma$ of order $r$.
+Assume $C/\langle\gamma\rangle\simeq\mathbb P^1$.
+Set
+\[
+    Y=(A\times C)/\langle (t_h,\gamma)\rangle,\qquad
+    B=A/\langle h\rangle,\qquad q:Y\longrightarrow B,
+\]
+where $t_h$ is translation by $h$. Write $a y$ for the action
+on $Y$ of a translation by $a\in A$. The quotient is smooth
+and projective because the action is free. It has nef canonical
+bundle and Kodaira dimension one. Indeed the canonical bundle
+pulls back by a finite \'etale map to the pullback of $K_C$.
+For the dimension, invariant pluricanonical sections have the
+same Iitaka dimension as all sections, since the graded ring
+is integral and finite over its finite-group invariants.
+In dimension two this gives minimal surfaces.
+
+\begin{theorem}\label{ch:order}
+The translations of $A$ act faithfully on $Y$ and form
+$\operatorname{Aut}^0(Y)$. Among these translations, the
+ones whose integral graph equals the diagonal are exactly
+$\langle h\rangle$.
+
+If $\operatorname{Aut}(C)=\langle\gamma\rangle$, then for
+\emph{every} surjective endomorphism $u:Y\to Y$ one has
+\[
+\begin{aligned}
+  R_{\rm coh}(u)&=\{a u:a\in A\},\\
+  R_{\mathbb Q}(u)&=\{a u:a\in A_{\rm tors}\},\\
+  R_{\mathbb Z}(u)&=\{a u:a\in\langle h\rangle\}.
+\end{aligned}
+\]
+The first test can even be replaced, among surjections, by
+equality on $H^1(Y,\mathbb Q)$ alone. Curves satisfying the
+automorphism condition exist for every $r\ge2$.
+\end{theorem}
+
+\subsection{An invariant divisor of degree one}
+
+We need a divisor $D$ on $C$ of degree one fixed by $\gamma$.
+A fixed point would suffice, but the quotient assumption
+already supplies a divisor, possibly with negative coefficients.
+The inertia groups generate the cyclic deck group, since
+otherwise their quotient would give a nontrivial unramified
+cover of $\mathbb P^1$. The least common multiple of their
+orders is therefore $r$. The corresponding orbit lengths
+have greatest common divisor one. An integral linear combination
+of the orbit divisors gives the required $D$.
+
+The fibration $q$ becomes the product with $C$ after the
+\'etale cover $A\to B$. The divisor $A\times D$ descends to
+a divisor $D_Y$ on $Y$ invariant under all translations from
+$A$. Write $Z=Y\times_B Y$, with maps $p_1,p_2$ to $Y$ and
+closed immersion $j:Z\to Y\times Y$. On this smooth variety
+$Z$ the relative diagonal is a Cartier divisor. Put
+\[
+      w=j_*\bigl([\Delta_{Y/B}]-p_1^*[D_Y]-p_2^*[D_Y]\bigr)
+                         \in\mathrm{CH}^{\dim Y}(Y\times Y).
+\]
+
+\begin{lemma}\label{ch:aver}
+Translation by $h$ on $Y$ has the same integral graph class
+as the identity.
+\end{lemma}
+\begin{proof}
+Let $L$ be pullback by translation by $h$ in the first
+factor of $Y\times Y$. It preserves $Z$ and both coordinate
+corrections in the formula for $w$, because $h$ maps to
+zero on $B$. Thus $(L-1)w=[\Gamma_h]-[\Delta_Y]$, where
+$\Gamma_h$ denotes the graph of this translation.
+
+We claim that $\sum_{i=0}^{r-1}L^i w$ is torsion. Before
+pushing by $j$, pull the corresponding sum on $Z$ to
+$A\times C\times C$ by the base change $A\to B$. Translation
+by $h$ on a fibre is $\gamma^{-1}$. The sum of the translated
+diagonals on $C\times C$ is the pullback of the diagonal on
+$\mathbb P^1\times\mathbb P^1$ under the product of the two
+quotient maps. This follows on the unramified open, and no
+extra divisor can occur over the missing diagonal points
+since the map is finite. The diagonal downstairs is linearly
+equivalent to the sum of two coordinate fibres. Consequently
+the corrected sum is the sum of pullbacks from the two
+coordinates of a divisor class
+\[
+              [\pi^*(o)]-r[D]\quad\text{on }C,\qquad
+                  \pi:C\to\mathbb P^1.
+\]
+This degree-zero class is invariant. It is killed by $r$,
+since the sum of its translates equals the pullback of its
+pushforward, which is zero in $\operatorname{Pic}^0(\mathbb P^1)$.
+Pushforward along the finite flat base change multiplies by
+$r$. This proves the claim integrally, with no division of
+cycles.
+
+By Lemma~\ref{ch:shift} every $L^i w-w$ is torsion. The claim
+now shows that $r w$, and hence $w$ itself, is torsion.
+The second assertion about actions in that lemma gives
+$(L-1)w=0$. This final use of divisibility is what upgrades
+rational equality to integral equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:order}]
+A translation acting trivially would have to agree on the
+cover with a power of $(t_h,\gamma)$, which is impossible
+for a nonidentity pure translation. Since $C$ has no vector
+fields, the invariant vector fields on $A\times C$ give
+exactly $\dim A$ independent vector fields on $Y$. This proves
+the claim about $\operatorname{Aut}^0$. The lemma and composition
+give integral equality for every element of $\langle h\rangle$.
+Conversely evaluation at a point and projection to $B$ force
+a translation giving integral equality to map to zero in $B$.
+
+Now assume the automorphism condition. Every map from $Y$ to
+an abelian variety factors through $q$. In fact its composite
+with $A\times C\to Y$ is the sum of a homomorphism on $A$
+and a map on $C$, up to a constant. Invariance forces the
+pullback of every one-form to have zero $C$-part, since
+$H^0(K_C)^{\langle\gamma\rangle}=0$. Thus the map on $C$
+is constant and the homomorphism kills $h$. In particular
+two self-surjections with the same pullback on $H^1$ induce
+maps on $B$ differing by a translation. Use a translation
+from $A$ to make their maps on $B$ identical.
+
+Both self-surjections are finite. On each fibre, after
+trivializing the two curve bundles, they give nonconstant
+maps $C\to C$, hence automorphisms by Riemann--Hurwitz.
+The second differs from the first by a unique power of
+$\gamma$ on the output. This power is locally constant and
+independent of the trivializations coming from $A\to B$,
+since changes of chart are themselves powers of $\gamma$.
+The base is connected, so a single translation by a multiple
+of $h$ accounts for the difference everywhere. All translations
+act trivially on cohomology. This proves the first formula.
+The second follows from Theorem~\ref{ch:fibres}. For the
+third, compose the equality of Lemma~\ref{ch:aver} with the
+graph of $u$ and apply the point test on $B$ for necessity.
+
+It remains to supply $C$. Take the smooth model of the
+cyclic cover
+\[
+                     y^r=\prod_{i=1}^{3r}(x-a_i)
+\]
+with distinct general branch values. Ramification is total
+there, with no other branch, and $2g(C)-2=3r(r-1)-2r>0$.
+The branch set has no nonidentity projective symmetry. For
+example, a permutation induced on a general set must preserve
+all ordered cross ratios as rational functions. It must then
+preserve each four-element subset, since the cross ratio
+depends on each of its four variables. With at least five
+values this forces the identity.
+
+For any automorphism of $C$ compare the two maps of degree
+$r$ to the line before and after it. The normalization $D'$
+of the joint image is intermediate for the cyclic cover, so
+has degree $d$ over the line, again with total ramification
+at the same $3r$ values if $d>1$. The two degrees are equal
+by the tower formula. For $d>1$,
+\[
+             g(D')=\frac{(d-1)(3r-2)}2>(d-1)^2.
+\]
+But a curve of bidegree $(d,d)$ in the product of two lines
+has arithmetic genus $(d-1)^2$. Hence $d=1$. Every
+automorphism descends to the line and preserves the branch
+set, so is a deck transformation. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{ch:anyabelian}
+Every finite abelian group occurs as the subgroup of
+$\operatorname{Aut}^0(Y)$ acting by automorphisms with integral
+graph equal to the diagonal, for a smooth projective $Y$
+with nef canonical bundle.
+\end{corollary}
+\begin{proof}
+Take products of the surfaces for the cyclic factors.
+The connected automorphism group is the product, by the
+splitting of vector fields and equality of dimensions.
+Exterior products give sufficiency of the individual graph
+equalities, and projection of the point test to each base
+gives necessity. For the trivial group take an abelian variety.
+\end{proof}
+
+\section{When a finite quotient also works for Chow groups}\label{ch:common}
+\roadmap{If one finite quotient explains equality on cohomology,
+does it also explain equality of rational Chow graphs across
+different components?}
+{Average the finite correspondence of having the same quotient
+value. Its complement in the diagonal is an idempotent which
+vanishes on cohomology. We identify this idempotent as the exact
+obstruction and apply a nilpotence theorem in a class of cases.}
+
+Here $Y$ is smooth projective of dimension $n$ over $\mathbb C$.
+It may be uniruled. Let $q:Y\to Q$ be a finite surjection to
+a normal projective variety, of degree $d$. Assume that $P(q)$
+is an isomorphism, as in Lemma~\ref{cor:intermediate}.
+In $Y\times Y$ put
+\[
+       E_q=\frac1d\sum_D[D],\qquad N_q=[\Delta_Y]-E_q ,
+\]
+where the sum is over the $n$-dimensional components of
+$Y\times_Q Y$, taken with multiplicity one. The generic fibre
+is separable. Use graph composition in the order of arrows,
+so $\Gamma_f\star\Gamma_g=\Gamma_{gf}$. All the coefficients
+in this section are rational.
+
+\begin{theorem}\label{ch:kim}
+The cycle $N_q$ is an idempotent correspondence of zero
+cohomology class. The following conditions are equivalent.
+\begin{enumerate}
+\item $N_q=0$ in $\mathrm{CH}^n(Y\times Y)_{\mathbb Q}$.
+\item For every smooth projective $X$ and all surjections
+$f,g:X\to Y$ with $q f=q g$, the rational Chow classes of
+their graphs agree.
+\item For each $D$ in the sum it suffices to test (2) on the
+two projections to $Y$ from one smooth projective resolution
+of $D$.
+\end{enumerate}
+They hold if the Chow motive of $Y$ is finite-dimensional in
+the sense of Kimura. In particular, under this last assumption
+and the finite-index condition of Theorem~\ref{cor:finite},
+\[
+                    R_{\mathbb Q}(f)=R_{\rm coh}(f)
+\]
+for every surjection from a smooth projective source.
+\end{theorem}
+\begin{proof}
+The support of the product used for $E_q\star E_q$ lies in
+the triple fibre product, finite over the first factor.
+The intersection is proper, with no component of expected
+dimension supported over a proper subset of $Y$. Thus it
+can be calculated over the dense open where $q$ is \'etale.
+There each pair admits exactly $d$ intermediate points, with
+multiplicity one. This proves idempotence. In exactly the same
+way $\Gamma_f\star E_q$ is the cycle averaging all $y$ over
+$q f(x)$. Its support is finite over $X$, so the calculation
+on the dense open again gives the full cycle. It depends only
+on $q f$. This proves (1) implies (2).
+
+For any component $D$ let $a_D,b_D$ be the projections from
+its resolution. Their actions on cohomology agree, since
+$q a_D=q b_D$ and every cohomology class on $Y$ comes from
+$Q$ by the hypothesis on $P(q)$ and purity of $Y$. The
+correspondence $[D]$ acts by $(a_D)_* b_D^*$, hence by
+$\deg a_D$ times the identity. These degrees sum to $d$.
+By Poincar\'e duality and K\"unneth, the class of $N_q$ is
+zero. This uses no smoothness of $Q$.
+
+Condition (2) includes the tests in (3). If all those tests
+hold, push the equality of graph classes by $a_D\times1_Y$.
+It gives $[D]=(\deg a_D)[\Delta_Y]$ in the Chow group.
+Summing proves (1). Finally a homologically trivial
+endomorphism of a finite-dimensional Chow motive is nilpotent
+by Kimura's theorem \cite[Proposition~7.5]{ch:kimura}.
+An idempotent which is nilpotent vanishes. Apply the result
+to the quotient of Theorem~\ref{cor:finite} to conclude.
+\end{proof}
+
+Finite-dimensionality here concerns a decomposition of a
+motive into summands with a vanishing exterior or symmetric
+power. It is not the finite-dimensionality of a Betti group.
+Without a nilpotence hypothesis the test in (3) remains a
+finite list of Chow equalities. The cohomology calculation
+alone cannot be used as a proof of those equalities.

@@ -1,0 +1,64 @@
+% Suggested position: after ch:period and its scope paragraph.
+\subsection{All elementary divisors of Frobenius}
+
+The first entry of the Smith normal form determines the height
+used in Theorem~\ref{ch:period}. Exterior powers recover the other
+entries. At a break of the Newton polygon the error in the
+corresponding partial sum becomes constant and measures whether
+the slope decomposition splits the lattice.
+
+\begin{corollary}\label{ch:exterior}
+Let $(D,F)$ be an isocrystal of rank $t$ over an algebraically
+closed field of characteristic $p$, and let $M\subset D$ be a
+$W(k)$-lattice. List the Newton slopes with multiplicity as
+$\lambda_1\le\cdots\le\lambda_t$. For $r\ge0$ let
+$e_1(r)\le\cdots\le e_t(r)$ be the elementary divisor exponents of
+$F^rM$ relative to $M$, allowing negative exponents. There is a
+common positive integer $P$ such that
+\[
+            e_i(r+P)=e_i(r)+P\lambda_i
+                 \qquad(1\le i\le t,\ r\gg0).
+\]
+If $\lambda_j<\lambda_{j+1}$, write $D=D_-\oplus D_+$ for the
+decomposition at this break, with $\dim D_-=j$, and let
+$\pi_-:D\to D_-$ be the projection. Then for all large $r$,
+\[
+ \sum_{i=1}^j e_i(r)
+    =r\sum_{i=1}^j\lambda_i
+     -\operatorname{length}_{W(k)}
+          \bigl(\pi_-M/(M\cap D_-)\bigr).
+\]
+In particular this partial sum eventually equals its Newton value
+exactly when $M=(M\cap D_-)\oplus(M\cap D_+)$.
+\end{corollary}
+
+\begin{proof}
+Put $M_j=\bigwedge^j M$ and let $v_j(r)$ be the largest integer
+$b$ such that $F^r M_j\subset p^bM_j$, using the induced Frobenius.
+Taking exterior powers of a Smith basis gives
+$v_j(r)=\sum_{i\le j} e_i(r)$. The least slope on $\bigwedge^j D$
+is $\mu_j=\sum_{i\le j}\lambda_i$. Indeed, after a common iterate
+in the block basis of Theorem~\ref{ch:period}, the powers of $p$
+on a wedge of basis vectors multiply. The matrix argument there,
+up to the first-crossing step, applies with this least slope. It
+only uses nonnegativity of the differences between slopes and the
+least slope, so it also works with zero or negative slopes.
+Thus $v_j(r+P)=v_j(r)+P\mu_j$ for all large $r$, on taking a common
+multiple of the finitely many periods. Subtract consecutive partial
+sums, with $v_0=0$.
+
+At a break the least slope occurs on the single line
+$U=\bigwedge^j D_-$. The projection of $M_j$ to $U$ is
+$\bigwedge^j(\pi_-M)$, and
+$M_j\cap U=\bigwedge^j(M\cap D_-)$ since $M\cap D_-$ is saturated
+in $M$. The first lattice on the line is $p^{-b}$ times the
+second, where $b$ is the length in the statement. On this line
+$F^r$ takes every lattice to $p^{r\mu_j}$ times itself.
+All other summands have strictly larger slopes. By the same
+block estimate, for large $r$ the image under $F^r$ of the
+projection of $M_j$ to their sum lies in $p^{r\mu_j+1}M_j$.
+It follows that $v_j(r)=r\mu_j-b$. Indeed some element of $M_j$
+projects to a generator of the projected lattice on $U$, and the
+other summands cannot cancel its leading term. Finally $b=0$
+means that $\pi_-M\subset M$, precisely the asserted splitting.
+\end{proof}

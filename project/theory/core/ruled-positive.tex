@@ -1,0 +1,279 @@
+\section{Sharp growth of the number of isolated points}
+\label{cor:ruledpositive}
+\roadmap{Can a fixed smooth projective target have exponentially many reduced isolated maps of every large degree, even with canonically polarized sources?}
+{A finite group acting on a line supplies the lower bound from equivariant pencils. For the upper bound we first trivialize a finite torsor along the family of base maps. Every remaining coordinate of a lift descends to a fixed curve, so equations for equivariant maps on that curve control the entire scheme.}
+
+We now count actual maps, including in characteristic two
+where the group used below has order divisible by the
+characteristic. The upper estimate will hold more generally
+for curve bundles trivialized by a finite \'etale cover.
+
+\begin{theorem}\label{cor:ruledsharp}
+Over any algebraically closed field of positive characteristic,
+in every dimension $n\ge2$, there is a fixed smooth projective
+target $Y$ and constants $1<c\le C$ with the following
+properties for every sufficiently large integer $D$.
+\begin{enumerate}
+\item A smooth projective $X$ with ample canonical bundle
+admits at least $c^D$ distinct finite separable maps to
+$Y$ of degree $D$ with identical pullbacks in all
+degrees of rational \'etale and rational rigid cohomology.
+They are all isolated and reduced in the morphism scheme.
+\item For surjections from any normal projective source
+of finite Stein degree $D$ to this $Y$, the sum $\mu$
+of generic multiplicities in any one of these pullback
+fibres is at most $C^D$. This includes inseparable maps.
+\end{enumerate}
+The target is a projective-line fibration over a product
+of curves of genus at least two.
+\end{theorem}
+
+\subsection{The group in characteristic two}
+
+The group used to rigidify the pencils must have small
+point stabilizers and no invariant vector fields. We check
+the latter condition as a sheaf statement on the quotient,
+since it also controls obstructions in the smoothing.
+
+\begin{proof}[Proof of Theorem~\ref{cor:ruledsharp}(1)]
+For odd $p$ the Klein four group in
+Section~\ref{cor:ruledexp} satisfies
+\eqref{cor:groupconditions} exactly as before. For
+$p=2$ take $q=4$ and $G=\operatorname{PGL}_2(\mathbb F_q)$
+in its natural action. We verify the two conditions.
+
+The group has order $a=q(q^2-1)$. The points with
+nonidentity stabilizer form two orbits. The rational
+points over $\mathbb F_q$ have stabilizers of order
+$q(q-1)$. A point in
+$\mathbb P^1(\mathbb F_{q^2})\setminus\mathbb P^1(\mathbb F_q)$
+has cyclic stabilizer of order $q+1$, from multiplication
+on the two-dimensional field modulo scalar multiplication.
+Orbit sizes account for all these points, and a fixed
+point of a nonidentity fractional linear transformation
+has degree at most two. This proves the stabilizer
+inequality.
+
+For the sheaf condition, at a point of ramification index
+$e$ and different exponent $b$, a vector field downstairs
+lifts regularly exactly when its coefficient vanishes to
+order at least $\lceil b/e\rceil$. Indeed differentiating
+a local parameter of the separable quotient gives a
+coefficient of order $b$ upstairs. On the second orbit
+$b=e-1$. For the first orbit work at infinity. Its
+stabilizer acts by $x\mapsto\alpha x+\beta$ with
+$\alpha\in\mathbb F_q^\times$, $\beta\in\mathbb F_q$.
+An invariant parameter is $(x^q-x)^{-(q-1)}$, of order
+$e=q(q-1)$ upstairs. In the parameter $s=1/x$ it is
+$s^{q(q-1)}(1-s^{q-1})^{-(q-1)}$. The first factor has
+zero derivative in characteristic two, and differentiating
+the other gives different exponent
+$b=q(q-1)+q-2=q^2-2$. Thus orders two and one are required
+on the projective line quotient. This gives degree
+$2-2-1=-1$ for the invariant tangent sheaf. In particular
+the characteristic two argument uses the full different,
+including the wild term.
+
+Apply Proposition~\ref{cor:equivariantpencils} with
+$D=am+r$, $0\le r<a$. For a fixed smooth curve $B$ of
+genus at least two with free $G$-action and the variable
+curve $C$ of that proposition take
+\[
+       X=((C\times B)/G)\times F,\qquad
+       Y=((\mathbb P^1\times B)/G)\times F ,
+\]
+where $F$ is a product of $n-2$ fixed smooth curves of
+genus at least two, or a point. These quotients are smooth,
+and $K_X$ is ample by finite \'etale pullback. Each of the
+$2^{2m+1-r}$ maps given by the proposition descends after
+product with the identity. The torsor is finite \'etale
+even in characteristic two. Trace with rational coefficients
+and K\"unneth give equality for both tests as in
+Section~\ref{cor:ruledexp}. Descent of tangent sections gives
+zero, since the equivariant space on $C$ vanishes and the
+other curve factors have no vector fields. Exactness of
+taking group invariants is not needed. Thus every resulting
+point is reduced and isolated, and we can use any fixed
+$1<c<2^{2/a}$ for all large $D$.
+\end{proof}
+
+\subsection{A relative bound over a moving family of base maps}
+
+The examples above have a fixed map to the base. We first
+allow this map to move, even in a nonreduced family. The
+main point is that the finite \'etale cover used for descent
+can be kept constant after a finite \'etale change of the
+parameter space. This is what permits a multiplicative
+bound on the generic lengths.
+
+\begin{theorem}\label{ps:curvebundle}
+Let $T\to Z$ be a connected finite \'etale $G$-torsor of
+normal projective varieties over $k$. Let $C$ be a smooth
+integral projective curve with an action of $G$ and set
+\[
+               Y=(C\times T)/G,\qquad \pi:Y\to Z.
+\]
+Use either rational realization on $P_R$. For a surjection
+$f$ from a normal projective source with finite Stein degree
+$D$, let $h=\pi f$. Then
+\[
+          \deg_{\rm St}h\le D,\qquad
+          \mu(\mathcal R_f)\le A^D\,\mu(\mathcal R_h)
+\]
+with $A$ depending only on the curve and action. For
+$C=\mathbb P^1$ the first factor in the second bound can
+be taken to be $2^{4D+7}$. There is no restriction on the
+dimension or reducedness of $\mathcal R_h$, or on the
+order of $G$.
+\end{theorem}
+
+\begin{proof}
+\emph{The torsor in families.}
+Replace the source by the common finite Stein space $S$
+of the maps in $\mathcal R_f$. This also preserves
+$\mathcal R_h$. Indeed the numerical pullback of an ample
+divisor from $Z$ has degree zero on every curve of every
+fibre of the original Stein contraction, so all members
+descend, including in families by descent of functions.
+Since $k(Y)/k(Z)$ is regular, the relative algebraic
+closure of $k(Z)$ in $k(S)$ has degree at most $D$, by
+linear disjointness from $k(Y)$. This is the Stein degree
+of $h$.
+
+Consider a connected component $B_0$ of $\mathcal R_h$
+met by $\mathcal R_f$. Pull $T\to Z$ back by the universal
+map $S\times B_0\to Z$. The product formula
+\[
+          \pi_1^{\rm et}(S\times B_0)=
+                    \pi_1^{\rm et}(S)\times\pi_1^{\rm et}(B_0)
+\]
+holds with compatible base points, by the proper homotopy
+sequence \cite{pw:pi1proper} as in Theorem~\ref{cor:postame}.
+Here $S$ is proper, geometrically connected and reduced.
+Take the connected finite \'etale cover $B_1\to B_0$
+corresponding to the kernel of the monodromy of the second
+factor in $G$. The torsor now has the form
+$P\times B_1$ with $P\to S$ fixed. This assertion concerns
+the schemes including nilpotents, since finite \'etale
+covers are unchanged by nilpotent thickenings.
+
+Choose a connected component $S'$ of $P$, normal integral,
+and let $I\subseteq G$ be its stabilizer. The translates
+of $S'$ cover $P$, and $S'\to S$ is an $I$-torsor.
+Consequently a lift to $Y$ of a family of base maps over
+$B_1$ is equivalent to an $I$-equivariant family of maps
+$w:S'\to C$. This is ordinary descent along a torsor,
+valid over arbitrary test schemes.
+
+\emph{One curve for all the lifts.}
+Choose a $G$-linearized very ample line bundle $H$ on
+$C$, for instance the product of all translates of a
+very ample bundle. Its pullback to $C\times T$ descends
+to $Y$, so $w^*H$ has a fixed numerical class as the
+lift ranges over $\mathcal R_f\times_{\mathcal R_h} B_1$.
+Each closed lift gives a finite surjection
+$S'\to C\times T$, being a component of the base change
+of a finite surjection $S\to Y$. Its degree is at most
+$D$. In particular $w$ is nonconstant.
+
+The Stein contraction of one such $w$ gives a smooth
+integral projective curve $C'$ and a map $S'\to C'$.
+Every other $w$ contracts exactly the same curves, hence
+factors through this contraction. The $I$-action descends
+to $C'$ by the same argument and uniqueness. The induced
+maps $C'\to C$ have the same degree $\delta$, by the
+fixed numerical class and evaluation on a multisection.
+Moreover $\delta\le D$, since
+\[
+              S'\longrightarrow C'\times T
+                      \longrightarrow C\times T
+\]
+is the finite map just considered. The first map is finite
+and surjective by properness, quasi-finiteness and dimension.
+
+Let $\mathcal H$ denote the scheme of $I$-equivariant
+maps $C'\to C$ of degree $\delta$. Then
+$\mathcal R_f\times_{\mathcal R_h} B_1$ is an open and closed
+subscheme of $B_1\times\mathcal H$. Indeed the universal
+map to $C$ on $S'$ factors in families through $C'$.
+It is constant on the underlying geometric fibres of
+the contraction, as one checks on closed points of the
+product of the parameter scheme with $S'\times_{C'}S'$.
+Descent of functions gives the factorization even with
+nilpotents. Conversely all maps in the product yield
+descended maps $S\to Y$. The inverse image of the open
+and closed subscheme $\mathcal R_f$ gives exactly the
+stated subscheme by the mutually inverse constructions.
+
+\emph{Bounding generic lengths.}
+Over an algebraically closed field the generic lengths
+of a product multiply. Indeed the products of reduced
+irreducible components are integral, and tensoring local
+composition series and localizing at the product generic
+point gives one residue field per pair of factors. Finite
+\'etale base change preserves the length at every lift of
+a generic point. For each generic point $\eta$ of $B_0$
+choose one lift to $B_1$. Every component of the restricted
+$\mathcal R_f$ lies over a component of $B_0$ with dense
+image by the product description and finite \'etale
+descent. Every generic point over $\eta$ has a lift above
+the chosen lift of $\eta$, by the nonvanishing of the
+tensor product of the two residue fields over $k(\eta)$.
+It follows that the sum of the generic lengths over $B_0$
+is at most $\mu(B_0)\mu(\mathcal H)$. We do not have to
+multiply by the degree of $B_1\to B_0$.
+
+For $\mathcal H$ use the auxiliary bundle construction
+of Theorem~\ref{cor:curveexp} in the embedding of $C$
+by $H$. Choose the bundle for one map in each irreducible
+component of $\mathcal H$. The same projective bundle of
+generating tuples works over the resulting open in
+$\mathcal H$ by base change. In addition to the previous
+equations impose all pairwise minors comparing the rows
+pulled back by $\gamma\in I$ with the rows acted on by
+a projective matrix of $\gamma$ on the target. The minors
+are sections of $\gamma^*A_0\otimes A_0$ for the auxiliary
+bundle $A_0$. Their identical vanishing is equivalent to
+equivariance, since the rows generate everywhere. This
+test works after arbitrary base change and requires no
+linearization of $A_0$ or averaging over $I$. It only adds
+quadrics to the equations. Thus if the embedding is in
+$\mathbb P^N$ with equations of degrees at most $b\ge2$,
+\[
+       \mu(\mathcal H)\le b^{\,2(N+1)(\delta\deg H+2)-1}.
+\]
+For $C=\mathbb P^1$ use $H=\mathcal O(2)$ to know the
+numerical class and use $\mathcal O(1)$ for this last
+calculation. The tangent line gives the linearization
+of $\mathcal O(2)$, and projective matrices suffice for
+$\mathcal O(1)$. We get $2^{4\delta+7}$ in this case.
+Summing over $B_0$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:ruledsharp}(2)]
+Apply Theorem~\ref{ps:curvebundle} to the torsor
+$B\times F\to Z=(B/G)\times F$. All curve factors of
+$Z$ have genus at least two, since $B\to B/G$ is \'etale.
+The base map is fixed in the pullback fibre. Indeed
+in each Jacobian the two maps differ by a translation,
+by Theorem~\ref{cor:posvisible}, after a smooth alteration
+if needed. A translation preserving an Abel curve of
+genus at least two induces an automorphism of finite order.
+A nontrivial one would act freely and preserve all first
+cohomology by the Abel map. Its \'etale cyclic quotient
+would have the same genus by invariants, contradicting
+the genus formula. This argument can use rational \'etale
+cohomology once the translation is known, even for the
+rigid test. The base map has zero tangent space because
+none of the pulled-back tangent lines has sections, by
+negative degree on a multisection. Hence $\mu(\mathcal R_h)=1$,
+giving the required upper bound.
+\end{proof}
+
+The upper argument applies to any constant projective
+action on the line in the same free diagonal quotient,
+provided the base curves have genus at least two.
+The growth result concerns an uniruled target. The
+exponential length phenomenon for a canonically polarized
+target in the next construction will arise already at
+one isolated point.

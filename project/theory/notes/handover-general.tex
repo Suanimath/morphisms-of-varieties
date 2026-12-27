@@ -1,0 +1,2587 @@
+\section{Point tests from the Picard variety in arbitrary characteristic}
+\label{pt:algebraic-values}
+\roadmap{Can the number of test points be controlled by the dimension
+of a complete family, even when the images move and the evaluations
+are inseparable?}
+{At the threshold of the dimension estimate compare the two
+pullbacks of a polarization. Two independent coincidences constrain
+their difference in the Picard variety. Three let us separate the
+source and parameter factors. Intersecting in the two parameter
+directions then gives opposite strict inequalities.}
+
+Throughout this section $k$ is algebraically closed, of arbitrary
+characteristic. Varieties are integral. A statement for a very general
+tuple means that the bad tuples lie in a countable union of proper
+closed subsets. We also give a criterion ensuring the existence of
+a tuple over a given field. The conclusions concern distinct maps on
+geometric points. No separability of any of the maps is assumed.
+
+\subsection{Complete families on a projective source}
+
+Let $X$ be smooth projective of dimension $m>0$ and $Y$ projective.
+Consider finitely or countably many families
+\[
+                     F:S\times X\longrightarrow Y
+\]
+with $S$ projective. Suppose that for each $x$ the evaluation
+$F_x:S\to Y$ is finite onto its image. This condition is automatic
+for a projective subvariety of the scheme of morphisms. Indeed, a
+complete integral curve in an evaluation fibre would give a constant
+family by rigidity. More explicitly, near the fixed source point the
+product of that curve with a neighbourhood maps to an affine open,
+by properness. Regular functions then come from the neighbourhood,
+and separatedness gives constancy everywhere. This argument works
+over algebraically closed extensions as well.
+
+\begin{theorem}[Values in complete families]\label{pt:picard-values}
+Suppose $\dim S\le d$ for every family. If $d\ge2$, then $d+1$ very
+general values distinguish all the maps in the collection. If $d=0$,
+one suffices. For $d=1$, two suffice provided that for each
+one-dimensional family the image of evaluation at a geometric generic
+point of $X$ has normalization of positive genus. Without this last
+hypothesis three suffice. For a finite list of families the tuple can
+be taken in a single nonempty open subset.
+\end{theorem}
+
+The hypothesis for $d=1$ holds if $Y$ contains no rational curve.
+It cannot simply be dropped. For example, over $\mathbb C$ take the
+quotient $u:E\to\mathbb P^1$ of an elliptic curve by inversion.
+The two families $u(x+s)$ and $u(2x+t)$ give maps of different degrees.
+At prescribed $x_1,x_2$ solve $s-t=x_1$ and $s+t=-3x_2$ in $E$.
+The two maps coincide at those points.
+
+\begin{proof}[Incidence estimate for Theorem~\ref{pt:picard-values}]
+Fix two families $F,G$ with parameters $S,T$. For $r$ inputs
+$x_i$ impose $F(s,x_i)=G(t,x_i)$ for every $i$, restricting to pairs
+giving distinct maps. This restriction is open. For any first index
+the triple $(s,t,x_i)$ varies in dimension at most
+$\min(\dim S,\dim T)+m$, by finite evaluation. Each remaining point
+contributes at most $m-1$ dimensions. This proves the $d+2$ bound.
+The zero-dimensional case follows by excluding the equalizer for
+each distinct pair.
+
+Now take $r=d+1$, with $d>0$. Suppose some irreducible incidence
+piece has closure $I$ dominating $X^r$. Let $P\subset S\times T$
+be its image and $I_i\subset P\times X$ the image retaining just
+the $i$th input. Use reduced structures. All these images are closed.
+For every $i$ we have
+\[
+     rm\le\dim I\le\dim I_i+(r-1)(m-1)\le d+m+(r-1)(m-1)=rm .
+\]
+Consequently both parameters have dimension $d$ and $I_i$ is
+finite surjective over both $S\times X$ and $T\times X$. Indeed
+each projection is proper with finite fibres, and both images have
+full dimension. Moreover $\dim P=d+1$. To see this, first retain any
+index other than $i$. Equality forces $x_i$ to contribute $m-1$
+dimensions even over that retained triple. Over $P$ itself it
+therefore contributes precisely $m-1$. Subtract from $\dim I_i$.
+\end{proof}
+
+\subsection{Two independent values and a line bundle}
+
+We use a fact about constant abelian varieties. If $A$ is an abelian
+variety over $k$ and $K/k$ is an algebraically closed extension, the
+reduced support of every closed subgroup scheme of $A_K$ is defined
+over $k$. Indeed its reduced identity component is an abelian
+subvariety. For a prime $\ell$ invertible in $k$, its $\ell$-power
+torsion is dense and consists of $k$-points of $A$. Density follows
+by taking the closure of this torsion and comparing $\ell^a$-torsion
+orders on its finitely many components as $a$ grows. The closure of a
+set of $k$-points commutes with this field extension, as is seen by
+expanding coefficients in a $k$-basis. The remaining components are
+indexed by finitely many torsion points in the quotient, which also
+belong to $k$. The assertion concerns the support, since infinitesimal
+subgroup schemes can vary.
+
+\begin{lemma}\label{pt:picard-pair}
+Use the incidence $I$ and image $P$ just obtained, with $r\ge3$.
+If a line bundle $\mathcal L$ on $P\times X$ is trivial on
+every $I_i$, then
+\[
+              \mathcal L\simeq p_P^*M\otimes p_X^*N
+\]
+for line bundles $M$ on $P$ and $N$ on $X$.
+\end{lemma}
+\begin{proof}
+For a fixed $p_0\in P(k)$ let
+\[
+ \beta:P\longrightarrow\operatorname{Pic}^0(X)_{\rm red},
+ \qquad p\longmapsto
+ [\mathcal L|_{\{p\}\times X}\otimes
+ (\mathcal L|_{\{p_0\}\times X})^{-1}].
+\]
+We show that $\beta$ is constant. Fix two indices $i\ne j$ and
+work over $K=\overline{k(X^2)}$ with corresponding geometric generic
+pair $x_i,x_j$. Take a smooth projective alteration $Z$ of the
+reduction of any component of the geometric generic fibre of
+$I\to X^2$ for these indices, using \cite[Theorem~4.1]{cor:dejong}.
+Pull back $\mathcal L$ to $Z\times X_K$ via the map $Z\to P_K$.
+Write $L_x$ for its restriction to $Z\times\{x\}$.
+
+Fix $x_0\in X(k)$ and let $a:X\to A=\operatorname{Alb}(X)$ be
+based at $x_0$. The map $x\mapsto[L_x\otimes L_{x_0}^{-1}]$
+induces a homomorphism
+\[
+            A_K\longrightarrow\operatorname{Pic}^0(Z)_{\rm red}.
+\]
+Here the Albanese of a smooth projective variety commutes with
+algebraically closed extension, by duality with the reduced Picard
+variety. Both $L_{x_i}$ and $L_{x_j}$ are trivial by the two
+incidence conditions. The kernel therefore contains
+$a(x_i)-a(x_j)$. Its support is defined over $k$ by the observation
+above, so it contains the whole difference image of $X\times X$.
+This image generates $A$. Thus the homomorphism is zero.
+
+All the $L_x$ are isomorphic. By the see-saw principle
+\cite[Chapter~I, Corollary~5.17]{cor:av}, the line bundle on
+$Z\times X_K$ is an external product. It follows that $\beta$
+is constant on each geometric generic fibre component under
+consideration. Consequently the image of $I$ in
+$X^2\times\beta(P)$ has dimension $2m$, and the coordinates
+of its $\beta$-value are algebraic over $k(x_i,x_j)$ at the
+generic point.
+
+This holds for every pair. A quantity algebraic over both
+$k(x_1,x_2)$ and $k(x_1,x_3)$ is algebraic over $k(x_1)$,
+by independence of the three inputs. Indeed if the quantity
+were transcendental over $k(x_1)$, adjoining it would reduce
+the transcendence degree of each of $x_2,x_3$ by one, whereas
+their joint transcendence degree would drop by only one.
+Using $k(x_2,x_3)$ as well gives algebraicity over $k$.
+Hence $\beta$ is constant. Another application of see-saw gives
+the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:picard-values} for $d\ge2$]
+Choose ample line bundles $H$ on $Y$ and $B$ on $X$.
+On $P\times X$ form
+\[
+               \mathcal L=F^*H\otimes(G^*H)^{-1},
+\]
+where the parameter projections are implicit. It is trivial on
+every $I_i$, so Lemma~\ref{pt:picard-pair} applies. In the
+resulting decomposition $M$ has the class of
+$F_{x_0}^*H\otimes(G_{x_0}^*H)^{-1}$ pulled back to $P$.
+
+Fix a general $t$ and take an integral component $V$ of
+$I_i$ over $t$ whose projection $u:V\to S$ is nonconstant.
+Such a component exists since $I_i\to P$ is surjective and
+$\dim P=\dim T+1$. The projection $v:V\to X$ is finite
+surjective. Indeed we may take $t$ to be a geometric generic
+point of $T$. The generic fibre over $T$ is integral of
+dimension $m$ before extending the field, and all components
+still have dimension $m$ after extension. Finiteness over $X$
+therefore gives surjectivity on each component. Restrict
+$\mathcal L$ to $V$ and intersect with $(v^*B)^{m-1}$. We obtain
+\[
+     0=(u^*F_{x_0}^*H\cdot(v^*B)^{m-1})
+             +\deg(v)(N\cdot B^{m-1}).
+\]
+The first term is strictly positive, since $F_{x_0}$ is finite
+onto its image, $u$ is nonconstant and $v^*B$ is ample. For
+example, pull back a hyperplane meeting the image properly and
+nontrivially. Thus $N\cdot B^{m-1}<0$. Fixing $s$ instead and
+exchanging the two families gives the opposite strict inequality.
+This rules out the incidence.
+\end{proof}
+
+\subsection{Two inputs for a one-dimensional family}
+
+When $d=1$ the third independent input is unavailable. Instead
+we use the fact that both parameter curves map to the same
+curve at the geometric generic input.
+
+\begin{proof}[Completion of Theorem~\ref{pt:picard-values} for $d=1$]
+Normalize the parameter curves, lifting the incidence to a component
+dominating it. The dimension statement gives $P=S\times T$ for the
+normalized curves. Work first over $K=\overline{k(X)}$, with
+geometric generic input $x$. Both evaluation images coincide,
+since the fibre of $I_i$ at $x$ projects onto each parameter curve.
+Write $C$ for the normalization of the reduced common image. Let
+$a:S_K\to C$ and $b:T_K\to C$ be the two finite maps.
+Every component of the reduced geometric generic fibre of
+$I_i\to X$ dominates both curves, by finiteness and dimension.
+Thus $a(s)=b(t)$ there, first over the regular locus of the
+common image and then everywhere.
+
+Consider the homomorphism
+\[
+      J(S)_K\times J(T)_K\longrightarrow J(C),\qquad
+                              (z,w)\longmapsto a_*z-b_*w .
+\]
+It is nonzero on each factor, since pushforward composed with
+pullback is multiplication by the degree and $g(C)>0$.
+This includes inseparable maps, as the pullback of a point
+counts all local lengths. The reduced kernel is defined over $k$.
+Let $Q$ be the quotient of $J(S)\times J(T)$ by that reduced
+subgroup. With fixed base points let $q:S\times T\to Q$ be
+induced by the two Abel maps. It is nonconstant since differences
+of Abel images generate each Jacobian. On the fibres at $x$ of
+both $I_1$ and $I_2$, the map $q$ takes a single common value.
+Indeed differences of any two such pairs lie in the kernel on
+geometric points.
+
+In particular the $q$-value at the generic point of $I$ is
+algebraic over each of $k(x_1)$ and $k(x_2)$. Here the quotient
+$q$ was constructed once at the geometric generic input over
+$k(X)$ and is defined over $k$, so it can be used for the two
+independent embeddings of $k(X)$ alike. Independence forces
+constancy over $k$, contradicting dominance over $S\times T$.
+Taking closures of the bad images for each pair of families
+gives the asserted exceptional sets in all cases.
+\end{proof}
+
+\subsection{Arbitrary images and the field of the tuple}
+
+We spell out why no resolution in high dimension is needed to
+apply the theorem to all rational maps. The only resolution by
+successive point blowups takes place on a regular surface.
+
+\begin{lemma}\label{pt:surface-extension}
+Let $Y$ be projective and contain no rational curve. Every rational
+map to $Y$ from a smooth variety is regular, in arbitrary
+characteristic.
+\end{lemma}
+\begin{proof}
+Embed $Y$ in projective space. At a putative closed point of
+indeterminacy choose homogeneous coordinates in the regular local
+ring with common factors removed. The ring is factorial. Their
+ideal is proper and has height at least two, since a unit coordinate
+would give an extension. Cut out a smooth surface germ through
+the point on which the ideal has isolated zero. Indeed general
+linear combinations of regular parameters cut the base locus
+successively in the expected dimensions away from the point and
+can be chosen with independent linear terms. On the surface the
+coordinates still have no common prime factor and all vanish at
+the point. They cannot represent a regular map there, since a
+regular presentation with a unit coordinate would differ by a
+common factor.
+
+On the other hand a rational map from this regular surface to $Y$
+is resolved by successive blowups of closed points
+\href{https://stacks.math.columbia.edu/tag/0C5H}{(Stacks Project,
+Tag 0C5H)}. Each exceptional fibre is a connected union of rational
+curves, hence maps to a point. The reduced graph is proper,
+quasi-finite and birational over the regular surface and so is
+isomorphic to it. This contradicts the choice of the coordinates.
+\end{proof}
+
+\begin{corollary}[A criterion in every characteristic]
+\label{pt:allchar-values}
+Let $X,Y$ be varieties over an algebraically closed field $k$,
+with $\dim X=m>0$ and $Y$ projective of dimension $n>0$.
+Suppose $Y$ contains no rational curve. Then $n+1$ very general
+values distinguish all rational maps $X\dashrightarrow Y$,
+including constants and maps with arbitrary proper image.
+All maps are defined on $X_{\rm reg}$.
+
+More precisely, let $k_0\subset k$ be an algebraically closed
+field of definition of $X,Y$. Any tuple in $X^{n+1}(k)$ generic
+over $k_0$ works, even after further algebraically closed
+extension of $k$. Such tuples exist if
+$\operatorname{trdeg}_{k_0}k\ge m(n+1)$.
+If $Y$ contains a rational curve, no finite tuple in a fixed
+suitable dense open distinguishes all rational maps.
+\end{corollary}
+\begin{proof}
+Work first over $k_0$. The absence of rational curves is stable
+under algebraically closed extension, by the schemes of maps of
+positive degree from the projective line. By
+Lemma~\ref{pt:surface-extension} we may work on the smooth locus.
+Take a smooth projective alteration of a projective model of $X$
+using \cite[Theorem~4.1]{cor:dejong}. Pullback to the alteration
+is injective on rational maps by dominance, and each pulled-back
+map extends to a morphism. We may use a dense open of $X$ over
+which the alteration is finite surjective. A lift of a generic
+tuple is still generic, and proper closed exceptional subsets
+on the product of the alterations have nondense image there.
+Thus it suffices to assume $X$ smooth projective.
+
+The graph construction gives countably many quasi-projective
+pieces of the scheme of morphisms, with universal evaluations.
+For each integral reduced piece take a projective compactification
+and a smooth projective alteration $S$ of it. The joint evaluation
+extends across $S\times X$ by Lemma~\ref{pt:surface-extension}.
+Its classifying map has projective image in the separated scheme
+of morphisms. Indeed this image is proper and lies in the
+quasi-projective locus of one Hilbert polynomial. Endow it with
+its reduced structure and use it as parameter. Evaluation is
+finite by rigidity as above, so its dimension is at most $n$.
+The families so obtained still cover all geometric points
+after field extension. Theorem~\ref{pt:picard-values} applies
+with $d=n$. Each excluded closed subset is defined over $k_0$,
+which proves the assertion for generic tuples.
+
+Conversely let $u:\mathbb P^1\to Y$ be nonconstant. Take a
+nonconstant rational function $h$ on $X$. For any nonempty
+tuple in its open of regularity, the composite
+$u(\prod_i(h-h(x_i)))$ coincides with the constant $u(0)$ at
+every input and is nonconstant.
+\end{proof}
+
+\begin{corollary}[Mild boundedness over fields of infinite
+transcendence degree]\label{pt:mild-infinite}
+If the algebraic closure of a field has infinite transcendence
+degree over its prime field, a geometrically integral projective
+variety of dimension $n$ over that field is mildly bounded if and
+only if it contains no geometric rational curve. For the positive
+assertion $n+1$ points suffice, and the pointed sets of maps have
+cardinality at most one.
+\end{corollary}
+\begin{proof}
+Recall that mild boundedness asks, for each smooth connected
+quasi-projective curve over the algebraic closure, for finitely
+many marked points at which each prescription of values leaves
+only finitely many maps \cite[Definition~1.8]{pt:mild}.
+Choose a finitely generated field of definition for the target
+and the curve and use its algebraic closure inside the ground
+algebraic closure as $k_0$. Apply Corollary~\ref{pt:allchar-values},
+with a point target immediate. In the converse direction compose
+a rational curve with powers of a nonconstant polynomial vanishing
+at the marked points on the affine line. These give infinitely
+many maps, as is seen from their degrees after compactification.
+\end{proof}
+
+In characteristic zero this gives the infinite-transcendence-degree
+case of \cite[Conjecture~1.11]{pt:mild}. The proof does not
+choose a generic tuple in an algebraic closure of a number field.
+In positive characteristic that issue matters even for elliptic
+curves over $\overline{\mathbb F}_p$. Every finite set there is
+torsion and infinitely many multiplication maps take it to zero.
+The difference between geometric points and infinitesimal
+observations is just as important. On a fixed elliptic curve in
+characteristic $p$, any prescribed jet order at a single point
+is defeated by translating that point to zero and applying a
+sufficiently high power of $[p]$.
+
+% Independent addition for the complex part of the book. It uses pt:lift,
+% pt:picard-values, sj:pinch, cor:purity, gen:brion, and pt:im-larsen.
+\section{One fewer value for a target unibranch in codimension one}
+\label{pt:normal-section}
+\roadmap{Can a normal target without rational curves require all
+$\dim Y+1$ values?}
+{In a family of the largest possible dimension, exchange the roles
+of the source and the parameter. A deck transformation with a fixed
+point must move at least three translation directions if it moves
+any. This also lets us lift evaluations of codimension one.
+When the two parameter dimensions differ, the projected image curves
+in an Albanese variety constrain the deck transformations.}
+
+\begin{theorem}\label{pt:normal-values}
+Let $Y$ be a complex projective variety of dimension $n\ge2$ without
+rational curves. Suppose that outside a closed subset of codimension
+at least two every geometric fibre of the normalization is a single
+point. In particular $Y$ may be normal. For any positive-dimensional
+complex variety $X$, values at $n$ very general points distinguish
+all rational maps $X\dashrightarrow Y$, of all image dimensions.
+This bound is sharp even among normal Gorenstein varieties with
+terminal singularities and ample canonical bundle which are finite
+over an abelian variety.
+\end{theorem}
+
+\subsection{The translation action and fixed points}
+
+We use a normal projective target $Y$ without rational curves and
+the finite Galois cover $W\to Y$ of Lemma~\ref{pt:lift}. Write $J$
+for the group and $T=\operatorname{Aut}^0(W)$ for the abelian
+variety of translations. Divide $W$ by the kernel of the conjugation
+representation $J\to\operatorname{Aut}_{\rm gp}(T)$, obtaining
+$p:V\to Y$ with group $\Gamma$. The action of $T$ descends to $V$
+since this kernel centralizes $T$. It has finite stabilizers because
+the stabilizers on $W$ and the fibres over $V$ are finite. We may
+factor out the finite kernel of the action on $V$ and denote the
+resulting abelian variety by $A$. The representation
+$\rho:\Gamma\to\operatorname{Aut}_{\rm gp}(A)$ remains faithful,
+as passage through an isogeny does not change the tangent
+representation. Write $av$ for translation of $v$ by $a$.
+
+For an Albanese map $\alpha:V\to\operatorname{Alb}(V)$, rigidity
+gives $\alpha(av)=\alpha(v)+\lambda(a)$ with $\lambda$ a
+homomorphism of finite kernel \cite[Theorem~2]{gen:brion}.
+Indeed, for an ample line bundle $L$ and an orbit map
+$o_v:A\to V$, restricting the line bundles $a^*L\otimes L^{-1}$
+by $o_v$ gives the polarization of $o_v^*L$. This is an isogeny
+since $o_v$ is finite. Thus $o_v^*$ on connected Picard varieties
+is surjective and its dual $\lambda$ has finite kernel.
+
+\begin{lemma}\label{pt:age-three}
+If $1\ne\delta\in\Gamma$ fixes a point of $V$, then
+\[
+                   r_\delta=\dim(1-\rho_\delta)A\ge3 .
+\]
+The morphism $p$ is \'etale outside a closed subset of $Y$ of
+codimension at least three.
+\end{lemma}
+\begin{proof}
+At a fixed point $v$ the orbit $Av$ is the abelian variety
+$A/\operatorname{Stab}(v)$ with $v$ as origin. The induced group
+automorphism has the same tangent representation as $\rho_\delta$.
+If $r_\delta\le2$, the ages of this automorphism and of its inverse
+sum to $r_\delta$, by pairing the nontrivial eigenvalues with
+their inverses. One of the ages is at most one. By Im and Larsen
+\cite[Theorem~13]{pt:im-larsen} the cyclic quotient of this orbit
+contains a rational curve. The quotient maps finitely to $Y$,
+a contradiction. For the last assertion, on every $A$-orbit a
+nonempty fixed locus has codimension $r_\delta$ in the orbit.
+Equivalently, under the action morphism $A\times V\to V$ the
+inverse image of $V^\delta$ has fibres of dimension at most
+$\dim A-r_\delta$ over the second factor, and is isomorphic to
+$A\times V^\delta$. Thus $\operatorname{codim}_V V^\delta\ge3$.
+The assertion follows by removing the images of these fixed loci.
+\end{proof}
+
+\begin{lemma}\label{pt:lift-divisor}
+Let $X$ be smooth projective, $R$ normal projective, and
+$G:R\times X\to Y$ a family whose evaluations are finite onto
+their images. Suppose $\dim R\ge n-1$. There are a finite normal
+cover $R'\to R$ and a connected finite \'etale cover $D\to X$
+on whose product $G$ lifts to a morphism $R'\times D\to V$.
+\end{lemma}
+\begin{proof}
+On $R_{\rm reg}\times X$ the exceptional set of
+Lemma~\ref{pt:age-three} pulls back to codimension at least two.
+Indeed in each slice the inverse image has dimension at most
+$n-3$ by finite evaluation. Normalize in a component of the
+pullback cover dominating this smooth product. The result is
+finite \'etale by purity of the branch locus \cite{cor:purity}.
+It is dominated by a product of connected finite \'etale covers
+of the factors. This follows from the product formula for the
+topological fundamental group, since a subgroup of finite index
+contains the product of its intersections with the factors,
+and from the Riemann existence theorem
+(SGA~1, Expos\'e~XII, Th\'eor\`eme~5.1). Normalize $R$ in the
+first cover to obtain $R'$. The lift extends over $R'\times D$
+since $p$ is finite, the underlying map to $Y$ extends, and the
+product is normal. Indeed the closure of the graph of the lift in
+the finite pullback is finite birational over the product.
+\end{proof}
+
+\subsection{The two possible parameter dimensions}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{pt:normal-values}]
+As in Corollary~\ref{pt:allchar-values}, we can test morphisms
+on a smooth projective model $X$, of dimension $m>0$. Consider two
+projective families $F,G$ with parameters $S,R$ and finite
+evaluations. Suppose the closure $I$ of an irreducible incidence
+of distinct maps with $n$ common values dominates $X^n$. Replace
+the parameters by the images of $I$ and normalize, always lifting
+to an irreducible component dominating the previous incidence.
+Let $P\subset S\times R$ be the image of parameter pairs and
+$I_i\subset P\times X$ the image retaining input $i$.
+Write $b=\dim P$ and $m-k_i=\dim I_i-b$. Then
+\[
+ k_i\ge1,\qquad
+      \sum_i k_i\le b,\qquad b\le\min(\dim S,\dim R)+k_i .
+\]
+The first inequality uses distinctness at the generic pair, the
+second the dimension of the incidence over $P$, and the third
+finite evaluation. In particular
+$\dim I_i=b+m-k_i\ge m+n-1$. Hence each parameter has dimension
+at least $n-1$, and the common value in $I_i$ varies in dimension
+at least $n-1$, by finite evaluation over the chosen input.
+We can therefore pass to the normalization of $Y$. Both joint maps
+lift, because they have normal source and generically a unique
+point above their values. More precisely the reduced graph in
+the finite pullback is birational in characteristic zero.
+At the generic point of every $I_i$ the lifted values still agree.
+Thus assume $Y$ normal.
+
+If both parameters have dimension $n-1$, apply
+Theorem~\ref{pt:picard-values} to this pair of families. We can
+therefore take $\dim S=n$. The maps $F(-,x):S\to Y$ are finite
+surjections. As in the proof of Theorem~\ref{pt:complete}, use
+Lemma~\ref{pt:lift} with $x$ as parameter, and then pass to $V$.
+After a finite normal cover of $S$ and a connected finite \'etale
+cover $D\to X$ we have
+\[
+                    F(s,z)=p\bigl(a(z)u(s)\bigr)
+\]
+with $u:S\to V$ finite surjective and $a:D\to A$. We rename the
+covered parameter. The source cover here is \'etale since it
+arises by pulling back an isogeny of the parameter abelian
+variety. When $\dim R=n$, do this for $G$ as well using the same
+cover of $Y$. Otherwise use Lemma~\ref{pt:lift-divisor} for $G$.
+We always take a common connected finite \'etale cover of $X$,
+and write
+\[
+                          G(t,z)=p(H(t,z)).
+\]
+Choose $z_0\in D$ and absorb a fixed translation in $u$ to make
+$a(z_0)=0$.
+
+Lift the incidence by these finite covers, keeping the same notation.
+Its input projection is still surjective onto $D^n$ by dimension
+and properness. The projections to $S,R$ are dominant and the
+dimensions $b,m-k_i$ are unchanged. On the chosen irreducible
+incidence there are fixed $\sigma_i\in\Gamma$ with
+\[
+           u(s)=(-a(z_i))\,\sigma_i H(t,z_i).
+\]
+Indeed the fibres of $p$ on points are the $\Gamma$-orbits.
+These closed equations continue to hold over the diagonal input
+$(z_0,\ldots,z_0)$, even if the two specialized maps coincide.
+Consequently every $\delta=\sigma_j\sigma_i^{-1}$ fixes a
+point of $V$.
+
+\emph{Both parameters have dimension $n$.}
+Here $H(t,z)=b_0(z)v(t)$ with $v:R\to V$ finite surjective and
+$b_0(z_0)=0$. Put $c_i=\rho_{\sigma_i}b_0-a:D\to A$.
+Every $c_i$ is nonconstant, since a constant would give equality
+of the maps at all inputs. Moreover $\dim c_i(D)\le k_i$.
+In fact over a general parameter pair the input varies in
+dimension $m-k_i$ while $c_i(z_i)$ takes finitely many values by
+finite stabilizers. The generic input is general in $D$, so its
+fibre under $c_i$ has dimension $m-\dim c_i(D)$.
+
+For $n\ge3$ there are two indices $i,j$ with $k_i=k_j=1$.
+Indeed $\sum k_i\le n+\min k_i$ forces $\min k_i=1$ and at most
+one excess unit. For $n=2$ use both indices. If $\sigma_i=\sigma_j$,
+independence of the two inputs contradicts nonconstancy, since
+$c_i(z_i)-c_j(z_j)$ stabilizes a point. All such stabilizers lie in
+a fixed finite subgroup, by the translation homomorphism to
+$\operatorname{Alb}(V)$ \cite[Theorem~2]{gen:brion}.
+If the labels differ, Lemma~\ref{pt:age-three} already excludes
+$n=2$. For $n\ge3$, at a general $w=\sigma_i v(t)$ we have
+\[
+                  \delta w\in \bigl(c_i(D)-c_j(D)\bigr)w .
+\]
+The set of allowed translations has dimension at most two.
+Replacing $w$ by $hw$ for general $h\in A$ adds
+$(\rho_\delta-1)h$ to the translating element, up to the finite
+stabilizer of $w$. Hence $r_\delta\le2$, again a contradiction.
+
+\emph{The second parameter has dimension $n-1$.}
+The inequalities force $k_i=1$ for all $i$ and $b=n$. Every
+$I_i$ dominates $R\times D$. At a geometric generic $t$ the
+parameter $s$ varies on a curve in $P_t$. Choose the component
+containing the generic pair and let $C\subset V$ be its image
+under $u$, still a curve by finiteness. The maps
+\[
+                h_i(z)=(-a(z))\,\sigma_i H(t,z)
+\]
+all have image $C$. Indeed $z_i$ is generic over $t$ and its
+image is the common generic point $u(s)$ of this curve.
+
+To show that the labels agree, put $B=\operatorname{Alb}(V)$ and
+write $\alpha:V\to B$ for an Albanese map. The maps
+\[
+               z\longmapsto \alpha h_i(z)-\alpha h_i(z_0)
+\]
+are independent of $t$ by rigidity on the product $R\times D$.
+Their images $B_i\subset B$ are points or curves, and
+\[
+       B_i+\alpha(\sigma_i H(t,z_0))
+          =\alpha(C)=B_j+\alpha(\sigma_j H(t,z_0)).
+\]
+Hence for $w=\sigma_i H(t,z_0)$ the difference
+$\alpha(\delta w)-\alpha(w)$ lies in the fixed closed set
+$B_i$, of dimension at most one, since $0\in B_j$.
+As $t$ varies, $w$ fills a divisor in $V$, by finite evaluation.
+On each $A$-orbit the map $w\mapsto\alpha(\delta w)-\alpha(w)$
+is a translate of a homomorphism of rank $r_\delta$, since the
+translation homomorphism $A\to B$ has finite kernel.
+The preimage of a set of dimension at most one therefore has
+codimension at least $r_\delta-1$ in $V$, by the same action
+argument as in Lemma~\ref{pt:age-three}. This excludes
+$\delta\ne1$.
+
+We now have a single nonconstant map $h:D\to C$ over the
+geometric generic parameter with $h(z_i)=h(z_j)$ at independent
+inputs. These values are generic on $C$ and hence agree in the
+normalization $\widetilde C$. Its genus is positive because
+$V$ is finite over $Y$. The induced nonzero homomorphism
+$\operatorname{Alb}(D)\to J(\widetilde C)$ kills the difference
+of the two Albanese images. Its reduced kernel descends to
+$\mathbb C$ by the torsion argument preceding
+Lemma~\ref{pt:picard-pair}. Independence over $\mathbb C$ now
+forces it to contain all differences, which generate the entire
+Albanese variety. This contradiction proves the upper bound.
+\end{proof}
+
+\subsection{Sharpness with a normal target}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{pt:normal-values}]
+Put $m=n-1$ and use the construction of
+Proposition~\ref{sj:pinch}. In the notation of
+Lemma~\ref{sj:smooth} take $Z$ to be just one elliptic curve,
+with $H$ of degree at least three, even when $m>1$. The resulting
+double cover $Y$ of $B\times Z$ contains $W_N$ in the prescribed
+slice. We check its singularities for a general branch section.
+Off the slice the branch is smooth by Bertini. In a local normal
+coordinate $z$ for the slice the equation is
+\[
+                    w^2=s^{2N}+z\,b(x,z).
+\]
+Here $x$ denotes the coordinates on $B$. The restriction
+$b(x,0)$ is general in the base point free system $|M^{2N}|$
+after fixing frames along the slice. It cuts every coordinate
+stratum of $\{s=0\}$ transversely, avoiding the zero-dimensional
+strata. The singular locus is contained in
+$\{w=z=s=b=0\}$, of codimension at least three on the cover.
+The branch is nonempty and reduced, giving integrality, and the
+hypersurface is normal by Serre's criterion.
+
+At a singular point choose coordinates so that $s$ is the
+product of the vanishing coordinate functions times a unit,
+and $u=b(x,z)$ is a further coordinate. Absorb the unit in one
+of the vanishing coordinates before using $u$. Thus $s$ depends
+only on the remaining coordinates and we have locally
+\[
+                      zu=(w-s^N)(w+s^N).
+\]
+Blow up $(z,w-s^N)$. In the chart $w-s^N=zv$ the equation
+becomes $u=v(zv+2s^N)$. In the chart $z=(w-s^N)v$ it becomes
+$vu=w+s^N$. Both charts are smooth. This modification is an
+isomorphism away from $\{z=u=w=s=0\}$, and its fibres there
+are at most one-dimensional. It is small and crepant. Every
+exceptional divisor over the original germ is still exceptional
+over the smooth modification and thus has positive discrepancy.
+This proves terminality. The local calculation suffices,
+without any global choice between the two factors.
+Adjunction gives the ample Cartier canonical bundle $\pi^*L$.
+Finiteness over the abelian variety excludes rational curves.
+
+Take all $E_j$ equal to a fixed elliptic curve $E$. By
+Proposition~\ref{sj:pinch}, applied to the diagonal $E\to E^m$,
+$m$ arbitrary values on $E$ fail to distinguish the exhibited
+maps into $W_N\subset Y$, even with one fixed integral pullback.
+This proves sharpness with the same source in all dimensions.
+\end{proof}
+
+\subsection{All mixed thresholds with a fixed elliptic source}
+
+The same construction can give exact orders for every partition
+of the observations into jets. Increasing the degree on each
+elliptic factor permits independent interpolation away from the
+prescribed slice. The orders on the slice depend only on the
+multiplicity of its reduced coordinate divisors.
+
+\begin{theorem}\label{pt:fixed-elliptic-jets}
+Fix one elliptic curve $E$ and integers $m,N\ge1$. There are
+two kinds of complex projective targets $Y$ with ample canonical
+bundle, finite of degree two over an abelian variety.
+\begin{enumerate}
+\item A normal Gorenstein target of dimension $m+1$ with terminal
+singularities.
+\item A smooth target of dimension $2m$.
+\end{enumerate}
+For either target, jets of orders $q_i\ge0$ at a very general
+tuple of points of $E$ distinguish all maps $E\to Y$ if and only if
+\[
+                      \sum_i\left\lceil\frac{q_i+1}{N}\right\rceil>m.
+\]
+When the inequality fails, every tuple fails even for one fixed
+integral cohomology pullback independent of the list. The smallest
+order at a single point is $mN$ at every point.
+\end{theorem}
+\begin{proof}
+Use $A=E^m$ and the isogeny $A\to B$ of
+Proposition~\ref{sj:pinch}. Take $Z$ to be a power of an elliptic
+curve not isogenous to $E$, of dimension $c=1$ or $m$ respectively.
+Change the bundle $M$ on $B$ to an external tensor product of
+degree-$(m+2)$ line bundles $M_j$, and take $s$ to be the
+product of sections with simple zeros, including the origin on
+each factor. Denote the zero sets by $D_j$. Keep $H$ very ample
+on $Z$ and prescribe the same equation $w^2=s^{2N}$ in the
+slice $z_0$. The preceding local calculation when $c=1$ and
+Lemma~\ref{sj:smooth} when $c=m$ apply unchanged. We will make
+a very general choice of branch section in this affine space.
+
+The projection of a map $E\to Y$ to $B\times Z$ is of the form
+$(a+\lambda(x),z)$ for a homomorphism $\lambda:E\to B$ and
+constant $a,z$. One first derivative together with the value
+determines this projection. Two very general values also do so
+simultaneously for all maps, since a nonzero homomorphism from $E$
+has finite kernel. The stated inequality always supplies at least
+one of these tests. A constant projection is immediate. For a
+nonconstant projection two distinct lifts are opposite square
+roots of the pulled-back branch section, which is nonzero. To
+have the same $q_i$-jet requires vanishing of that section to
+order at least $2(q_i+1)$ at each input.
+
+In the prescribed slice, a nonconstant coordinate is \'etale and
+can meet $D_j$ at most once among the inputs. Indeed for a very
+general tuple its pairwise differences avoid the finite set
+$D_j-D_j$, for every nonzero coordinate homomorphism. A constant
+coordinate in $D_j$ would leave just one lift. The same counting
+as in Proposition~\ref{sj:pinch} gives the upper bound there.
+For the lower bound translate the diagonal map $E\to A=E^m$,
+assigning disjoint sets of coordinates to the inputs and sending
+the assigned coordinates to the origin in $B$. The two maps
+differ by translation by $\tau$ before composing with the
+normalization and the inclusion of the slice. All their integral
+pullbacks are the same by homotopy.
+
+It remains to exclude contact away from the slice. Fix a nonzero
+$\lambda$ and a nonzero coordinate $\lambda_j$. For a tuple
+whose $\lambda_j$-images are distinct, choose integers
+$0\le d_i\le 2(q_i+1)$ with $\sum d_i=2m+1$. This is possible
+since $\sum(q_i+1)\ge m+1$. At any fixed $(a,z)$ with $z\ne z_0$
+the variations of the branch section restrict surjectively to
+the jets of lengths $d_i$ along $a+\lambda$ at these inputs.
+In fact the factor on $Z$ can vanish at $z_0$ without vanishing
+at $z$. On every other elliptic factor choose a section nonzero
+at all the images. On the $j$th factor we use the full linear
+system of $M_j^{2N}$, of degree $2N(m+2)>2m+1$. Restriction
+to the indicated disjoint jets is surjective by Riemann--Roch
+on the elliptic curve, and $\lambda_j$ is \'etale.
+
+Thus the unwanted incidence has codimension at least $2m+1$ in
+the branch space at each fixed tuple and $(a,z)$. Varying
+$(a,z)$ costs only $m+c\le2m$ dimensions. Its projection to the
+product of the branch space and the tuple space is not dense.
+There are countably many $\lambda$ and lists of orders, so for
+a very general branch section the unwanted tuples lie in a
+countable union of proper closed subsets. This proves the upper
+bound. Finally translations of $E$ transport a single input to
+any other, preserving the full collection of maps, so the
+one-point assertion holds everywhere.
+\end{proof}
+
+% Independent complex surface section. References to new items are recorded
+% in handover-general.md. The prefix pt: is kept for cross-references.
+\section{The elliptic quotients of the source and jets into surfaces}
+\label{pt:surface-jet-section}
+\roadmap{For which fixed sources is there a single order that works
+for every smooth projective surface without rational curves?}
+{On a surface of general type the maps in families sweeping out the
+surface have bounded degree. Differentiating an equality of jets
+compares these families even with isolated maps of unbounded degree.
+The only other moving maps have elliptic image. Their comparison
+reduces to maps from finitely many individual elliptic curves.}
+
+Work over $\mathbb C$. For an integral variety $X$ of positive
+dimension and a projective target $Y$ without rational curves, let
+$j(X,Y)\in\mathbb Z_{\ge0}\cup\{\infty\}$ be the least order at which
+a jet at a very general point distinguishes all rational maps
+$X\dashrightarrow Y$, or infinity if no order works.
+We may replace $X$ by a smooth projective model and test morphisms
+there, by extension and restriction to a common open. For an elliptic
+curve $E$ any order that works at one point works at every point
+by translations. Let $\mathcal E(X)$ consist of one representative
+of each isogeny class of elliptic quotients of the Albanese variety
+of a smooth projective model. This is a finite list by complete
+reducibility.
+
+\begin{theorem}[Reduction to elliptic sources]\label{pt:elliptic-reduction}
+For any projective surface $Y$ without rational curves, including
+singular and nonnormal surfaces,
+\[
+       j(X,Y)<\infty
+       \quad\Longleftrightarrow\quad
+       j(E,Y)<\infty\quad\text{for every }E\in\mathcal E(X).
+\]
+If the smooth model of $Y$ has Kodaira dimension less than two, the
+left side always holds. It also holds for a general type model of
+irregularity at least two.
+\end{theorem}
+
+\begin{theorem}[A bound independent of the smooth surface]
+\label{pt:uniform-surface-order}
+There is a finite integer $Q(X)$ such that $j(X,Y)\le Q(X)$ for
+every smooth projective surface $Y$ without rational curves if
+and only if $\mathcal E(X)$ is empty. The exceptional set of
+source points may depend on $Y$. For a smooth projective curve of
+genus $g\ge2$ without an elliptic quotient one may take
+$20(g-1)+1$.
+\end{theorem}
+
+\subsection{A bounded family against arbitrary isolated maps}
+
+On a smooth projective $X$ of dimension $a$ choose a very ample
+bundle $B$. Embed $Y$ in $\mathbb P^M$ by a very ample bundle $H$
+and put $\deg f=(f^*H\cdot B^{a-1})$. A nonzero section of a line
+bundle of $B$-degree $d$ has order at most $d$ at any point.
+Intersect its divisor with $a-1$ general hyperplanes through the
+point, obtaining a curve smooth there and meeting the divisor
+properly. In particular, for distinct maps of degrees $d,e$,
+some coordinate minor on the product of their projective spaces
+pulls back to a nonzero section of degree $d+e$. Order $d+e$
+distinguishes these maps at every point.
+
+\begin{lemma}\label{pt:moving-against-fixed}
+For any fixed map $h:X\to\mathbb P^M$, all distinct maps $f$ with
+$\deg f\le D$ have jets different from $h$ through order $2D+1$
+at a very general point. The order is independent of $\deg h$.
+One tuple of exceptional closed sets works for countably many $h$.
+\end{lemma}
+\begin{proof}
+Work on one reduced irreducible parameter in the scheme of
+morphisms, with universal map $F(s,x)=f_s(x)$. The degree is
+constant on this parameter. Suppose an irreducible incidence
+of $q$-jet equality with $h$, for $f_s\ne h$, dominates $X$.
+Its parameter image has positive dimension, since a fixed
+distinct map cannot agree on a dense set. At a general point
+of the incidence pick a tangent vector $(v,w)$ with $v\ne0$,
+by generic smoothness for the projection to its parameter image.
+
+In local coordinates at the input and in an affine target chart
+the equations are
+$\partial_x^\alpha(F-h)=0$ for $|\alpha|\le q$.
+Differentiate the equations for $|\alpha|<q$ in direction $(v,w)$.
+All terms in the $w$ direction already vanish by the original
+equations. Thus the parameter derivative in direction $v$
+vanishes to order at least $q$ at that input. It is a nonzero
+section of $f_s^*T_{\mathbb P^M}$ by the tangent description of
+the scheme of morphisms. The Euler sequence gives an injection
+\[
+               T_{\mathbb P^M}\longrightarrow
+                    \mathcal O_{\mathbb P^M}(2)^{\binom{M+1}{2}}
+\]
+by wedging a tangent lift with the homogeneous coordinate vector.
+Hence a nonzero section of degree $2\deg f_s$ vanishes to order
+at least $q$. This is impossible if $q=2D+1$. There are countably
+many components of the scheme of morphisms and finitely many
+incidence components on each. Exclude their image closures.
+\end{proof}
+
+\subsection{Which maps can move with unbounded degree?}
+
+Assume the smooth projective model $\pi:\widehat Y\to Y$ is of
+general type. Choose $\ell>0$ such that
+$\ell K_{\widehat Y}-\pi^*H$ is effective. Choose a globally
+generated line bundle $L$ on $X$ such that both
+$T_X\otimes L$ and $\bigwedge^2T_X\otimes L$ are globally
+generated, with $\mu=(L\cdot B^{a-1})>0$. Put $D=\ell\mu$.
+
+\begin{lemma}\label{pt:surface-movers}
+Every map in an irreducible family $S\times X\to Y$ whose joint
+image is dense has degree at most $D$. Apart from a countable
+set of maps, all nonconstant maps are either of degree at most
+$D$ with image a curve of geometric genus at least two, or have
+image a curve of geometric genus one. The elliptic images occurring
+for this $X$ form a countable set of curves.
+\end{lemma}
+\begin{proof}
+On $S_{\rm reg}\times X$ the rational lift of the joint map $F$
+to $\widehat Y$ is defined outside codimension at least two.
+Pull back the inclusion $\pi^*H\hookrightarrow\ell K_{\widehat Y}$
+and use the top differential of this dominant lift. The resulting
+nonzero homomorphism
+\[
+          F^*H\longrightarrow
+                 (\Omega^2_{S_{\rm reg}\times X})^{\otimes\ell}
+\]
+extends across the omitted set. Restriction to a general $s$
+remains nonzero, and the target on the slice embeds into a sum
+of copies of $L^\ell$ by the choice of $L$. This proves the
+degree bound on a general slice and hence on the whole family.
+
+Dominant maps to $Y$ are finite in number by Kobayashi--Ochiai
+\cite{cor:ko} on a smooth model. A family with joint image in a
+fixed curve of geometric genus at least two has only finitely
+many nonconstant members, by normalization and the same theorem
+for the curve. Apply these observations to the countably many
+irreducible components of the scheme of morphisms. No rational
+image is possible.
+
+Every elliptic image occurring here is also the image of some
+$E\in\mathcal E(X)$, by normalization and an isogeny. No family
+from a fixed $E$ can sweep out $Y$ by nonconstant maps. Indeed
+the first argument would work with $L=\mathcal O_E$ and give
+degree zero. Thus each component for that source gives at most
+one such curve.
+\end{proof}
+
+\subsection{Comparing a moving curve with an elliptic image}
+
+Write $M_E=\max_{E\in\mathcal E(X)}j(E,Y)$, taking zero for the
+empty list. The lower bound $j(X,Y)\ge M_E$ follows by composing
+with a nonconstant map $X\to E$ and pulling back the jets.
+Assume $M_E<\infty$.
+
+We first compare a map $f$ of degree at most $D$ onto a curve
+of geometric genus at least two with an arbitrary map
+$\alpha(u+t)$ onto an elliptic image. Here $\alpha:E'\to Y$
+normalizes this image, $u:X\to E'$ is a based nonconstant map,
+and $t\in E'$ varies. We allow $\alpha$ to be ramified. The
+choices of $\alpha,u$ up to translation are countable, by
+Lemma~\ref{pt:surface-movers} and the Albanese property.
+The degree of $f(X)$ in $\mathbb P^M$ is at most $D$, by taking
+a general complete intersection curve on $X$.
+
+For any integral curve of degree at most $D$ and any point
+outside it, a hypersurface of degree $D$ contains the curve and
+misses the point. One may project to a plane from a general
+centre, ensuring that the fibre of the given point misses the
+curve, and pull back the plane equation, increasing the degree
+if necessary. Restrict the degree-$D$ equations to $E'$ via
+$\alpha$. Their span has dimension at most
+$R=\binom{M+D}{D}$. By Lemma~\ref{sj:wronskian}, after a rational
+trivialization, off a finite subset of $E'$ no nonzero restriction
+can vanish to order $R$. Exclude from $X$ the critical loci of
+the countably many $u$.
+
+Suppose the two maps agree through order
+$q\ge\max\{R-1,D^2\}$. Apply a degree-$D$ equation containing
+$f(X)$ and missing a point of $\alpha(E')$. Since $u$ is smooth
+at the input, this forces $p=u(x)+t$ to lie in the finite
+exceptional set. Fix $\alpha,u,p$. Two such coincidences at
+possibly different inputs $x_1,x_2$, with maps $f_1,f_2$, must
+have $f_1(X)=f_2(X)$. Otherwise take a degree-$D$ equation
+containing $f_1(X)$ but missing a point of $f_2(X)$. The first
+coincidence gives order at least $q+1$ for its restriction to
+$E'$ at $p$, and the second gives order at least $q+1$ for its
+nonzero pullback by $f_2$ at $x_2$. The latter has degree at
+most $D^2$. For the one possible image, there are only finitely
+many nonconstant $f$ by normalization and \cite{cor:ko}. Their
+inverse images of $\alpha(p)$ are proper closed subsets. This
+excludes all the coincidences at a very general input.
+
+A fixed nonconstant map from the countable exceptional set of
+Lemma~\ref{pt:surface-movers} with nonelliptic image misses the
+generic point test against every elliptic image already by values.
+Indeed the inverse image of each such curve is proper. Constants
+are separated from nonconstant elliptic maps by order $M_E$,
+since $u$ is smooth at the input and an isogeny from a representative
+of the isogeny class is \'etale.
+
+\subsection{Two elliptic images}
+
+Consider $\alpha(u+t)$ and $\beta(v+s)$ with the same conventions.
+At a common smooth point of the same image curve the normalization
+is an isomorphism. Use the same normalization for the two maps.
+Equality of first jets forces the based maps $u,v$ to be equal
+at the level of differentials everywhere, since at a very general
+input every nonconstant based difference has nonzero differential.
+A single value now gives equality.
+
+For distinct image curves, or above a singular point of one
+common curve, there are only finitely many pairs of points $p,p'$
+on the chosen normalizations with the given kind of coincidence.
+Use local additive coordinates on the elliptic curves and an
+affine chart of $\mathbb P^M$. The first nonconstant terms of
+the two normalizations have orders at most $M_E$, by comparison
+with constants after \'etale isogenies. At a common jet through
+order at least $M_E$, those orders must be equal, say $e$, and
+the leading terms satisfy
+\[
+              c\otimes\omega_x^{\,e}=d\otimes\eta_x^{\,e}.
+\]
+Here $c,d$ are nonzero constant vectors determined by the two
+branches, and $\omega,\eta$ are pullbacks by $u,v$ of the
+chosen invariant differentials. These forms do not vanish at
+the test point. Since the possible data are countable, equality
+at a very general point implies equality as global sections.
+Thus $\omega$ and $\eta$ are proportional over $\mathbb C$.
+
+The image of the homomorphism from $\operatorname{Alb}(X)$
+induced by $(u,v)$ is therefore an elliptic curve $E''$, since
+the pullback of invariant one-forms by the Albanese map is an
+isomorphism. Both maps to $Y$ factor through $X\to E''$,
+which is smooth at the test point. Equal jets descend to $E''$
+by a local section, and then pull back along an \'etale isogeny
+from the chosen representative. Order $M_E$ implies equality.
+
+Combining these comparisons, the coordinate minors for maps of
+bounded degree, and Lemma~\ref{pt:moving-against-fixed}, gives
+\[
+     M_E\le j(X,Y)\le
+       \max\{M_E,\,2D+1,\,D^2,\,\tbinom{M+D}{D}-1\}.
+\]
+If $\mathcal E(X)$ is empty, the last two terms on the right
+are unnecessary. This proves the reduction for general type
+models.
+
+\subsection{Other surface models and uniformity}
+
+\begin{lemma}\label{pt:covered-strata}
+Suppose a projective target $Y$ admits a finite list of maps
+$B_i\to Y$ with $B_i$ closed subvarieties of abelian varieties
+$A_i$. Assume every map from a smooth projective $X$ lifts
+through some $B_i$ after a connected finite \'etale cover of $X$
+of degree at most a fixed integer. Then an order depending on
+this data and $X$ distinguishes all maps at every point of $X$.
+\end{lemma}
+\begin{proof}
+For a pair pass to a connected component of the product of
+the two covers over $X$. There are only finitely many possible
+covers up to isomorphism by the degree bound, finite generation
+of the topological fundamental group and \cite{cor:ret}. Apply
+Lemma~\ref{sj:allcontact} to each such cover and to the closed
+subscheme $B_i\times_Y B_j\subset A_i\times A_j$. Equality of
+jets in $Y$ implies precisely the needed contact for the paired
+lift at a point above the input. Take the maximum of these
+finitely many orders and descend equality by surjectivity.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:elliptic-reduction}]
+First suppose the smooth model has Kodaira dimension below two.
+The normalization of $Y$ still contains no rational curve.
+Its resolution factors through a morphism from a smooth minimal
+surface $S$, since rational exceptional curves are contracted.
+A ruled model is impossible. If $\kappa=0$, the K3 and Enriques
+cases are impossible too. By Chen, Gounelas and Liedtke
+\cite[Theorem~A]{pt:k3-curves}, a projective K3 surface contains
+infinitely many rational curves. The same holds for an Enriques
+surface by its finite K3 cover. Only finitely many curves can
+be contracted by a birational morphism of surfaces. Abelian and
+bielliptic surfaces have finite \'etale covers by abelian surfaces.
+
+If $\kappa=1$, all fibres of the minimal elliptic fibration are
+multiples of smooth elliptic curves. Otherwise Kodaira's fibre
+classification gives a fibre supported on rational curves.
+It would be entirely contracted, impossible since all fibres
+have the same positive degree against the pullback of a polarization
+of $Y$. Thus $e(S)=0$ and $\chi(\mathcal O_S)=0$ by Noether's
+formula, so $S$ has a finite \'etale cover by a product of an
+elliptic curve and a curve of genus at least two
+\cite[Lemma~1.1]{pt:ell-product}.
+
+These covers have no curves of negative self-intersection.
+On a product with an elliptic curve a curve moves by translation
+or is a fibre, and on an abelian surface every curve moves.
+Pulling back a negative curve by a finite \'etale cover would
+give a negative effective divisor. Hence $S$ is the normalization
+of $Y$ by negativity of exceptional curves. Maps not contained
+in the nonnormal locus lift to this normalization. For the
+remaining maps use the normalizations of the finitely many
+curves in that locus, all of positive genus, and a finite number
+of points if needed. The curves embed in their Jacobians and
+the product cover above embeds in an abelian variety as well.
+Lemma~\ref{pt:covered-strata} applies.
+
+Finally, for a general type model of irregularity at least two
+there are only finitely many elliptic image curves on a smooth
+minimal model by Lu \cite{pt:lu}. The same holds on $Y$.
+Away from the nonnormal locus these curves have elliptic strict
+transforms, and the nonnormal locus adds at most finitely many.
+Every nonconstant map from an elliptic curve factors through
+one of the elliptic normalizations, by Riemann--Hurwitz.
+Lemma~\ref{pt:covered-strata} on this finite union, with the
+constant maps into its complement separated already by values,
+gives $j(E,Y)<\infty$ for every elliptic curve $E$. The general
+type case proved above completes the argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:uniform-surface-order}]
+When $Y$ is smooth of Kodaira dimension less than two, it has
+a finite \'etale cover embedded in an abelian variety as just
+proved. Order one at a very general point suffices by
+Corollary~\ref{sj:etale} and the unramified case of
+Theorem~\ref{sj:main}.
+
+For a smooth general type target the absence of rational curves
+ensures minimality and excludes all curves contracted by the
+canonical map to the canonical model. Thus $K_Y$ is ample and
+$H=5K_Y$ is very ample by Bombieri's main theorem
+\cite{cor:bomb}. We may take $\ell=5$. If $\mathcal E(X)$
+is empty, the preceding bound reduces to $10\mu+1$, with $\mu$
+depending only on $X$. On a curve of genus $g\ge2$ use
+$L=K_X$, so that $\mu=2g-2$.
+
+Conversely, given a nonconstant map to an elliptic curve $E$
+on a smooth model, Theorem~\ref{sj:surface} supplies smooth
+targets with $j(E,Y)$ arbitrarily large. The lower bound
+$j(X,Y)\ge j(E,Y)$ proves necessity.
+\end{proof}
+
+% Independent improvement on the smooth target construction.
+\section{Smooth targets with many necessary point values}
+\label{pt:many-smooth}
+\roadmap{How close to $\dim Y$ can the optimal number of values be
+on a smooth target containing no rational curves?}
+{Vary all divisors of a given degree on an elliptic curve. On a
+prescribed locus of the parameters each divisor gives a pair of
+lifts meeting along it. Two transverse parameters yield a smooth
+branch divisor in every degree. For degree two a conic of squares
+requires just one transverse parameter.}
+
+Fix an elliptic curve $E$ over $\mathbb C$. We keep the same
+source in all dimensions. A lower bound within one fixed pullback
+uses ordinary integral cohomology in every degree.
+
+\begin{theorem}\label{pt:many-smooth-main}
+There are smooth projective targets $Y$, finite of degree two
+over abelian varieties and with $K_Y$ ample, with the following
+exact thresholds for maps $E\to Y$.
+\begin{enumerate}
+\item In dimension three one can arrange that jets of orders
+$q_i\ge0$ at a very general tuple distinguish all maps exactly when
+$\sum_i(q_i+1)>2$. Thus three values are sometimes necessary.
+Together with Theorem~\ref{pt:normal-values}, three is the optimal
+universal bound for smooth projective threefolds without rational
+curves and arbitrary integral sources.
+\item For every $d\ge2$ and $N\ge1$ one can arrange, in dimension
+$d+2$, that the exact condition is
+\[
+                    \sum_i\left\lceil\frac{q_i+1}{N}\right\rceil>d.
+\]
+In particular, in every dimension $n\ge4$ the optimal universal
+number of values for smooth projective targets without rational
+curves is at least $n-1$ and at most $n$. For these examples the
+least order at a single point is $(n-2)N$.
+\end{enumerate}
+In both cases each lower bound holds at every tuple within one
+fixed pullback, and each one-point assertion holds at every point.
+\end{theorem}
+
+\subsection{The elliptic slice}
+
+Let $b:E\to B$ be the quotient by a point $\tau$ of order two.
+Let $P$ be the associated nontrivial line bundle of order two
+on $B$. As in Proposition~\ref{sj:pinch} fix $P^2\simeq\mathcal O_B$
+and write $v$ for the tautological section of $b^*P$ with
+$v^2=1$ and $v(x+\tau)=-v(x)$. Let $M$ have degree $d$ on $B$.
+Choose an abelian variety $S$ which is a power of an elliptic
+curve not isogenous to $E$, and a very ample bundle $H$ on $S$.
+Use the double cover of $B\times S$ with equation
+\[
+                 w^2=\sigma,\qquad
+         L=(M^N\otimes P)\boxtimes H^N,\qquad
+                    \sigma\in H^0(B\times S,L^2).
+\]
+For a smooth branch divisor this cover is smooth and integral,
+and $K_Y=\pi^*L$ is ample. There are no rational curves.
+
+We will arrange that every nonzero section $s$ of $M$ occurs
+up to scalar as a slice
+$\sigma|_{B\times\{z\}}=s^{2N}$, using a frame of $H$ at $z$.
+Then
+\[
+      x\longmapsto \bigl(b(x+a),z,\,
+                        s^N(b(x+a))v(x+a)\bigr)
+\]
+and its precomposition with translation by $\tau$ meet to order
+$N$ times the multiplicity of the corresponding zero of $s$.
+Suppose the sum of the required multiplicities
+$l_i=\lceil(q_i+1)/N\rceil$ is at most $d$. On $B$ start with
+$\sum_i l_i[b(x_i)]$, adding arbitrary points to reach degree $d$.
+One translation of this divisor belongs to $|M|$, since on
+$\operatorname{Pic}^d(B)$ translation acts through multiplication
+by $d$ up to sign. Lift the translation through $b$. This produces
+the desired pair even if some inputs coincide.
+
+For the assertion about one fixed pullback we need these slice
+maps to lie in a single connected family. We shall specify that
+family in each construction. Translations of $E$ and the exchange
+of signs by $\tau$ do not change the pullback.
+
+For the upper bound the composite with $\pi$ of any map from $E$
+has constant $S$-coordinate. Its $B$-coordinate is constant or a
+translated isogeny. One first jet, or two very general values,
+determines this composite. Distinct lifts of a constant are
+separated by values. For a nonconstant composite two distinct
+lifts are opposite square roots. Since a nonconstant map of
+elliptic curves is \'etale, the nonzero branch section on the
+slice must have even divisor and must vanish to order at least
+$2(q_i+1)$ at the projected inputs. These inputs are distinct
+for a very general tuple simultaneously for all translated
+isogenies, since their differences avoid torsion. When $N=1$,
+the degree $2d$ of the section gives the exact upper bound by
+itself.
+
+\subsection{A conic of squares on a threefold}
+
+\begin{proof}[Proof of the first assertion]
+Take $d=2$, $N=1$ and $\dim S=2$. Let $u_0,u_1$ be a basis of
+$H^0(B,M)$, a base point free pencil. Set
+\[
+        \sigma=A_0u_0^2+A_1u_0u_1+A_2u_1^2
+\]
+for three general sections $A_i$ of $H^2$. This linear system
+on the product is base point free, so its general member is
+smooth. The three coefficients have no common zero and define a
+finite surjective morphism $\varphi:S\to\mathbb P^2$, by ampleness
+of $H$. The squares of the sections of the pencil form a conic
+in the coefficient plane. Its inverse image has a component
+surjecting onto the conic. Thus all required slices occur.
+
+For completeness, take the finite cover of this component which
+chooses an actual square root of the restricted section in
+$H^0(B,M)\otimes H|_z$. It is obtained by pulling back the
+squaring map of vector bundles, finite over its image. Choose an
+irreducible component still dominating the conic. Its maps
+from $E$ with $a=0$ form one connected algebraic family of the
+displayed kind. Each required divisor occurs in that family.
+Pullback on integral cohomology is constant by path connectedness,
+and translating on $E$ preserves it. The preceding comparison
+proves the assertion.
+\end{proof}
+
+\subsection{Two transverse parameters in every degree}
+
+\begin{proof}[Proof of the second assertion]
+Take $\dim S=d+1$. Choose a basis $m_1,\ldots,m_d$ of $H^0(B,M)$
+and put
+\[
+ s=\sum_{j=1}^d T_jm_j,\qquad
+            \sigma=s^{2N}+A_0 U_0+A_1 U_1 .
+\]
+Here $T_j\in H^0(S,H)$, $A_i\in H^0(S,H^{2N})$, and
+$U_0,U_1\in H^0(B,M^{2N})$ are a general pair with no common zero.
+For fixed $T_j,U_i$ a general choice of the $A_i$ gives a smooth
+branch divisor. Indeed the varying part alone is base point
+free on the product, so Bertini applies to its span with the
+fixed term and we can normalize the coefficient of that term.
+The common zero set $Z$ of $A_0,A_1$ is a smooth integral complete
+intersection of dimension $d-1$, for general choices. The $T_j$
+have no common zero on $Z$ for general choices. They give a
+finite surjective map $Z\to\mathbb P^{d-1}$ by ampleness.
+All asserted generality conditions hold simultaneously since
+each holds on a dense open in the product of the parameter spaces.
+This realizes all prescribed divisors. Over $Z$ the actual root
+$s^N$ varies algebraically, so the displayed maps lie in one
+connected family and have the same pullback.
+
+For $N=1$ the upper bound was proved by degree. Suppose $N\ge2$.
+In $H^0(B,M^{2N})$ the nonzero sections with even divisor belong
+to the union of the four cones of squares of sections of
+$M^N\otimes Q$, $Q\in\operatorname{Pic}^0(B)[2]$. Indeed halve
+the divisor and compare its bundle with $M^N$. Each cone has
+dimension $Nd$. The closure of the cone of differences
+\[
+                   r^2-s_0^{2N},
+     \qquad r\in H^0(B,M^N\otimes Q),\quad
+                        s_0\in H^0(B,M),
+\]
+has dimension at most $Nd+d$, for each $Q$. Its projectivization
+is disjoint from a general line in $\mathbb P^{2Nd-1}$, since
+$(N-1)d\ge2$. We can therefore take the line spanned by $U_0,U_1$
+disjoint from all four projectivized closures. Outside $Z$ a
+slice can never give a nonzero section with even divisor. On $Z$
+the branch section is exactly a $2N$th power, so agreement of
+all jets forces zeros of the degree-$d$ section of multiplicities
+at least $l_i$ at distinct points. This proves the upper bound.
+Translation of the source gives the one-point assertion everywhere.
+\end{proof}
+
+\subsection{An optimal upper bound for smooth branched covers}
+
+The threshold $n-1$ is optimal for smooth double covers of abelian
+varieties in every dimension $n\ge4$, even when all source
+dimensions are allowed. The proof only uses translated projections
+of the maps and a line bundle read off from a Gauss map.
+
+\begin{lemma}\label{pt:equal-slices}
+Let $P$ be projective, $X$ smooth projective and $r\ge3$.
+Let $I\subset P\times X^r$ be irreducible and dominate $P$ and
+$X^r$ separately. Write $e_i:I\to P\times X$ for projection to
+the parameter and input $i$. If a line bundle $\mathcal L$ on
+$P\times X$ has all $e_i^*\mathcal L$ isomorphic, its restrictions
+to the $X$-slices are numerically trivial.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{pt:picard-pair} gives an external product
+$\mathcal L=M\boxtimes N$ here as well. Indeed on the alteration
+$Z$ of a component over a geometric generic pair $x_i,x_j$, the
+two restrictions $L_{x_i}$ and $L_{x_j}$ are isomorphic. This
+suffices to kill the Albanese difference in that proof. Thus the
+Picard value is algebraic over each pair, and three independent
+inputs force it to be constant. By see-saw we have the asserted
+product. Cancelling $M$ now shows that the pullbacks of $N$ by
+two different projections to $X$ agree on $I$. Pullback on
+numerical divisor classes is injective under the proper
+surjection $I\to X^r$, by lifting a curve and cutting down to a
+curve dominating it. Varying just one input shows $N\equiv0$.
+\end{proof}
+
+\begin{theorem}\label{pt:smooth-branch-values}
+Let $U$ be a smooth projective $n$-fold embedded in an abelian
+variety, $n\ge4$. Let $\pi:Y\to U$ be a finite cover with $Y$
+smooth. Suppose $\pi$ is \'etale away from a smooth divisor $D$
+and totally ramified over $D$, locally of the form
+$(w,z_2,\dots,z_n)\mapsto(w^e,z_2,\dots,z_n)$ there.
+For every integral source, $n-1$ very general values distinguish
+all rational maps into $Y$. In particular the optimal universal
+number for smooth double covers of abelian varieties is $n-1$
+in dimensions $n\ge4$, and is three in dimension three.
+\end{theorem}
+\begin{proof}
+The target has no rational curves. Work on a smooth projective
+model $X$ of the source, of dimension $m>0$, and write $A$ for
+the ambient abelian variety. On each of the countably many
+irreducible projective parameters of maps, the projections to
+$A$ are translates of a fixed based map by rigidity. Suppose the
+incidence of distinct maps agreeing at $r=n-1$ inputs in some
+pair of families dominates $X^r$. Two independent inputs force
+the two based projections to agree, since their difference takes
+the same value at these inputs. Consequently on the incidence
+the full projections agree.
+
+Take the closure of one dominating incidence component and denote
+it by $I$. Let $P$ be its projective image of parameter pairs,
+with reduced structure. The two universal maps on $P\times X$
+have the same projection
+\[
+                   h(p,x)=a(p)+u(x)\in U\subset A .
+\]
+The map $a:P\to A$ has finite fibres. Indeed for each translation
+the possible lifts are finite, by looking at the generic point of
+$X$ and using separatedness. We take the parameters in the
+scheme of morphisms itself. Over a general pair every input
+varies in dimension at most $m-1$ since the two maps are distinct.
+Thus $\dim P\ge r$. At a point where the lifts agree the common
+projection lies in $D$, since the diagonal is open over the
+\'etale locus. At a general point of $I$ the parameter
+differential $da$ has full rank by generic finiteness in
+characteristic zero. Its image, in the translation trivialization
+of $T_A$, is contained in $T_{h(p,x_i)}D$ for each $i$ by the
+local description of $\pi$. Therefore $\dim P=n-1$ and all
+these tangent spaces are equal.
+
+The Gauss map of $D$ to the Grassmannian of $(n-1)$-planes in
+$\operatorname{Lie}(A)$ is everywhere defined and pulls the
+Pl\"ucker bundle back to $K_D$. The maps $h\circ e_i:I\to D$
+have identical Gauss maps by the preceding equality on a dense
+open. By adjunction, Lemma~\ref{pt:equal-slices} applies to
+\[
+                      \mathcal L=h^*(K_U+D).
+\]
+Its conclusion is impossible. The bundle $K_U$ is nef since
+$\Omega_U^1$ is globally generated. At the generic parameter the
+image in $U$ meets $D$ but is not contained in it. Indeed total
+ramification would then give identical lifts on the reduced
+source. Thus the pullback of $D$ to this slice is a nonzero
+effective divisor. This gives the required contradiction.
+
+For a smooth double cover of a smooth base, flatness follows by
+miracle flatness and the trace splitting gives a local equation
+$w^2=s$. Smoothness implies a smooth branch divisor where there
+is branching. An \'etale cover is immediate from the argument at
+the first common value after the projections agree. The lower
+bounds are Theorem~\ref{pt:many-smooth-main}.
+\end{proof}
+
+% Independent arithmetic addition. The pair is chosen over the ground field,
+% even if the field is countable. See handover-general.md for references.
+\section{Two marked points over fields of finite transcendence degree}
+\label{pt:hilbert-section}
+\roadmap{When the ground field is countable, can we still choose
+two points which determine maps to every semiabelian variety?
+What remains true with one-dimensional fibres over such a target?}
+{Apply Hilbert irreducibility to a single division cover of the
+Jacobian and to the analogous cover for units. Bounded-degree
+torsion accounts for the divisibility lost in specializing a
+relation. The resulting pair works on all lifts to a prescribed
+finite list of covers. This allows genus-one fibres, even when
+their common elliptic model varies with the prescribed base map.}
+
+Let $k$ be algebraically closed. In this section we assume that
+$k$ has characteristic zero or has positive transcendence degree
+over its prime field. Equivalently $k$ contains a finitely
+generated infinite field. There is no uncountability assumption.
+The two marked points will be actual $k$-points.
+
+\begin{theorem}[Two points for all semiabelian targets]
+\label{pt:hilbert-pair}
+Let $C$ be a smooth projective connected curve over $k$, and
+$C^\circ$ a nonempty open. Fix $c_0\in C^\circ(k)$.
+There are infinitely many $c_1\in C^\circ(k)$ such that for
+every semiabelian variety $G$ over $k$ evaluation at $c_0,c_1$
+is injective on the maps $C^\circ\to G$.
+
+More generally prescribe a finite list of connected finite
+\'etale covers $D^\circ\to C^\circ$. One can choose the same
+$c_1$ so that for every such cover and every choice of lifts
+$b,y$ of $c_0,c_1$ the values at $b,y$ determine all maps
+$D^\circ\to G$ simultaneously for all $G$.
+\end{theorem}
+
+The semiabelian case of \cite[Proposition~5.8]{pt:mild} supplies
+a list of marked points depending on the source. Here the length
+is two independently of the genus and the boundary. One point
+cannot even give finite fibres whenever some nonconstant map to
+a semiabelian variety exists. Translate that map to vanish at
+the point and take its positive integral multiples. The maps
+are distinct since each multiplication map has finite kernel.
+
+\subsection{A division cover and the specialized relations}
+
+We first record an elementary finiteness observation. Let $K$ be
+a finitely generated field, $\ell$ a prime different from its
+characteristic, and $J$ an abelian variety or $\mathbb G_m$
+over $K$. For any $d$, there are only finitely many points of
+$\ell$-power order defined over extensions of $K$ of degree at
+most $d$. Spread out $J$ over a normal integral scheme of finite
+type over $\mathbb Z$ with $\ell$ invertible, and choose a closed
+point with finite residue field $\mathbb F_q$. For every $m$,
+the $\ell^m$-torsion is finite \'etale on this base. A component
+of degree at most $d$ splits completely in that fibre over
+$\mathbb F_{q^{d!}}$. Normality identifies connected components
+with those of the generic fibre. Thus the number of points in
+question at level $m$ is bounded by the cardinality of the fixed
+special fibre group over $\mathbb F_{q^{d!}}$. The sets increase
+with $m$, proving finiteness.
+
+\begin{proof}[Proof of Theorem~\ref{pt:hilbert-pair}]
+Include the identity cover in the list. For a chosen cover let
+$D$ be its smooth projective completion, $J=J(D)$, and
+$a_b:D\to J$ the Abel map based at a lift $b$ of $c_0$. Normalize
+a basis $u_1,\ldots,u_s$ of
+$\mathcal O(D^\circ)^\times/k^\times$ to have value one at $b$.
+This group is free of finite rank by taking divisors supported
+on the boundary. Fix one prime $\ell\ne\operatorname{char}k$.
+For each cover and base point use two finite \'etale covers of
+$D^\circ$ given respectively by
+\[
+                [\ell]w=a_b(z),\qquad
+                 v_i^\ell=u_i(z)\quad(1\le i\le s).
+\]
+They are used separately. Both are geometrically connected.
+For the first, a proper monodromy subgroup $H\subset J[\ell]$
+would give a lift of the Abel map through the isogeny
+$J/H\to J$ of degree greater than one. Indeed the quotient
+torsor by $H$ would be trivial. This lift extends over $D$ by
+properness. Translate it to be based over zero. The universal
+property of the Jacobian would give a section of the isogeny
+as a homomorphism, impossible by dimension and degree.
+For the second, Kummer theory applies because the units are
+independent modulo $\ell$th powers in $k(D)^\times$. An
+$\ell$th root of a unit in the function field would itself
+be a unit on $D^\circ$.
+
+Choose a finite separable map $C\to\mathbb P^1$. Descend the
+whole finite list, the chosen points above $c_0$, and bases
+of all $\operatorname{End}(J)$ to a finitely generated infinite
+subfield $K\subset k$, also containing the $\ell$th roots of
+unity. Existence of these finite bases follows from
+\cite[Chapter~I, Theorem~10.15]{cor:av}. Let $d$ bound the degrees
+of all the maps $D\to\mathbb P^1$. By the finiteness observation
+there is a finite separable extension $L/K$ containing, for all
+these Jacobians and for $\mathbb G_m$, every $\ell$-division
+point of every point of $\ell$-power order of degree at most
+$d$ over $K$. We keep the bound $d$ over the original field $K$.
+
+Apply Hilbert irreducibility over $K$ to the composites of the
+two covers for every $(D,b)$ with the map to $\mathbb P^1$,
+after adjoining the constants $L$. Precisely, regard each
+base-changed cover over $L$ as an integral $K$-scheme mapping
+to $\mathbb P^1_K$. These maps are generically finite separable.
+Work over a common open on which they are finite \'etale, omitting
+the images of missing points and of $c_0$. There are infinitely
+many parameters in $K$ where all these fibres are irreducible,
+by \cite[Appendix~B.4]{pt:hilbert}. Choose $c_1$ over one such
+parameter. For any $y$ above $c_1$ we have $[K(y):K]\le d$.
+Each of the two division fibres above $y$ is a single orbit
+over $L(y)$, by irreducibility of the corresponding full fibre
+over $K$ and the tower of intermediate residue fields.
+
+We claim that $a_b(y)$ generates a Zariski dense subgroup of $J$.
+Otherwise a nonzero endomorphism kills it. Indeed quotient by
+the identity component of the closure of its cyclic subgroup,
+kill the remaining finite image and use complete reducibility.
+Write this endomorphism as $\ell^e\psi$ with $\psi$ indivisible
+by $\ell$ in $\operatorname{End}(J)$. The point $\psi a_b(y)$
+has $\ell$-power order and degree at most $d$. For every $w$
+above $y$ the value $\psi(w)$ is therefore defined over $L$.
+Transitivity makes this value the same on all division points.
+Their differences run through $J[\ell]$, so $\psi$ factors
+through $[\ell]$, a contradiction.
+
+Likewise evaluation at $y$ is injective on the units based at $b$.
+Otherwise divide a nonzero exponent vector giving value one by
+its largest common $\ell$-power. The resulting product takes a
+value of $\ell$-power order at $y$. The corresponding product
+of the $v_i$ is defined over $L$ and is therefore constant on
+the division fibre. Varying each root by an $\ell$th root of
+unity makes every exponent divisible by $\ell$, a contradiction.
+
+Finally two maps with the same marked values have the same
+projection to the abelian quotient of $G$, by extending to $D$
+and using the density statement and the Albanese property.
+Their difference maps to a torus. Each of its character values
+is a based unit with value one at $y$, hence identically one.
+This proves the theorem.
+\end{proof}
+
+\subsection{Higher-dimensional sources}
+
+\begin{corollary}\label{pt:hilbert-source}
+On every positive-dimensional integral variety $X$ over $k$
+there are two points in any prescribed dense open that distinguish
+all morphisms to all semiabelian varieties. For a smooth projective
+$X$ they can also be chosen to work at every pair of lifts on all
+connected finite \'etale covers of degree at most a prescribed
+integer $b$.
+\end{corollary}
+\begin{proof}
+For the first assertion, pass from a dense quasi-projective open
+to a smooth projective alteration of a projective compactification
+\cite[Theorem~4.1]{cor:dejong}. On the alteration let $U$ be the
+inverse image of the open. A morphism on $U$ to an abelian variety
+extends across the boundary by Lemma~\ref{pt:surface-extension}.
+A nonconstant such map stays nonconstant on every smooth integral
+complete intersection curve cut by general hyperplanes, since
+the pullback of an ample class has positive degree against the
+corresponding power of the hyperplane class. Choose the curve
+also to meet each boundary divisor at regular points away from
+the other components and the higher codimension boundary.
+Then nonconstant units remain nonconstant on the resulting open
+curve by their divisors. Applying Theorem~\ref{pt:hilbert-pair}
+there detects a difference of maps, first in its abelian
+projection and then in the torus. The points may be taken over
+the locus where the alteration is finite with distinct images,
+and equality descends by dominance.
+
+For the second assertion, only finitely many covers occur up to
+isomorphism, since the geometric \'etale fundamental group is
+topologically finitely generated, see
+\cite[Theorem~1.1]{pt:proper-pi}. On $X$ take a smooth connected
+complete intersection curve meeting the prescribed open. Its
+inverse image on each cover is smooth and connected, by the
+connectedness of ample complete intersections. The projection
+formula for the pullback polarization, or the same positivity
+test, shows that a nonconstant map from a cover to an abelian
+variety remains nonconstant on this inverse image. Apply the
+simultaneous assertion on the curve to those finitely many
+covers, with the marked points chosen in the prescribed open.
+\end{proof}
+
+For a quasi-finite target map to a semiabelian variety the
+corollary gives finite pointed sets, since the remaining lifts
+are finite already at the generic point. Over
+$\overline{\mathbb F}_p$ no finite set can work even on an
+elliptic curve. Every marked point is torsion there.
+
+\subsection{Lifting through one-dimensional fibres}
+
+The following statement does not require a countable choice of
+exceptional sets and does not assume that the fibres are groupless.
+The pair is uniform in the morphism to be lifted.
+
+\begin{theorem}[Two-point finiteness for lifts]\label{pt:relative-mild}
+Assume $\operatorname{char}k=0$. For every positive-dimensional
+integral $X$ there is a pair of points in any prescribed dense
+open of $X_{\rm reg}$ with the following property. Let $Y$ be
+any projective variety without rational curves, let $p:Y\to B$
+have fibres of dimension at most one, and fix any rational map
+$h:X\dashrightarrow B$. Among rational maps $f:X\dashrightarrow Y$
+with $pf=h$, only finitely many take two prescribed values at
+the pair. The choice depends on $X$ and the open alone.
+\end{theorem}
+
+\begin{lemma}\label{pt:elliptic-good}
+Let $X$ be smooth projective, $K=k(X)$, and $Y$ projective without
+rational curves. If an elliptic curve $F/K$ admits a nonconstant
+morphism $F\to Y_K$, then $F$ becomes constant as a pointed curve
+over the function field of a connected finite \'etale cover of
+$X$. In characteristic zero the degree is at most six.
+\end{lemma}
+\begin{proof}
+First $j(F)\in k$. Otherwise spread out the pointed curve and
+the nonconstant morphism on a nonempty open, and take a smooth
+projective complete intersection curve in $X$ on which $j$ is
+nonconstant. Such a curve exists by taking general hyperplanes,
+since the closure of a general nonempty level of the rational
+function is a divisor meeting this curve away from indeterminacy.
+
+Take a relatively minimal smooth projective elliptic surface over
+the chosen curve with the given generic fibre. Its rational map
+to $Y$ extends by Lemma~\ref{pt:surface-extension}. A polarization
+on $Y$ pulls back with positive degree on every fibre, by flatness
+and the generic degree. Thus each fibre has a component $\Gamma$
+which is not rational. Here is the relevant fibre argument.
+For every irreducible component $V$ of a fibre, $V^2\le0$ and
+$K_S\cdot V\ge0$, where $S$ denotes the elliptic surface.
+Indeed adjunction proves the second assertion unless $V$ is a
+smooth rational curve with square $-1$ or $0$. The first case
+is excluded by relative minimality. Square zero would force the
+support of the connected fibre to be $V$, and a section forces
+multiplicity one, contradicting arithmetic genus one. Since
+$K_S$ has degree zero on a full fibre, every component has
+canonical degree zero. Adjunction now gives
+$\Gamma^2=0$ and $p_a(\Gamma)=1$. Again it is the whole fibre
+with multiplicity one, and it is smooth since it is not rational.
+Thus all fibres are smooth. The $j$-invariant is then a regular
+function on a projective curve, a contradiction.
+
+Choose an elliptic curve $E/k$ with this $j$-invariant. The
+pointed isomorphisms between $F$ and $E_K$ form a torsor under
+the finite \'etale constant group $\operatorname{Aut}(E,0)$.
+This group has order at most six in characteristic zero by
+the short Weierstrass equation. A chosen isomorphism is defined
+over a finite Galois extension $K'/K$ with group acting faithfully
+on $E$ by pointed automorphisms. Normalize $X$ in this extension,
+obtaining $X'$. On $E\times X'_{\rm reg}$ the generic map to $Y$
+extends by Lemma~\ref{pt:surface-extension}. It is invariant
+under the diagonal action, and nonconstant on each elliptic
+fibre by constancy of the degree. A nonidentity group element
+fixing a point of $X'_{\rm reg}$ would force the corresponding
+map from $E$ to factor through a nontrivial cyclic quotient fixing
+the origin. This quotient has genus zero by Riemann--Hurwitz,
+including in wild characteristic. Hence the action is free
+over the regular locus of $X'$. The finite cover is \'etale off
+codimension at least two on $X$ and therefore everywhere by
+purity \cite{cor:purity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:relative-mild}]
+Pass to a smooth projective model and choose the points in the
+common open by Corollary~\ref{pt:hilbert-source} with $b=6$.
+Work over $K=k(X)$. A lift is specified by its generic value
+in the fibre of $p$ above the $K$-point supplied by $h$. Use the
+reduced fibre. Its isolated points and the singular loci of
+its curve components account for only finitely many choices.
+For each integral curve component normalize and consider its
+$K$-points over the regular locus. If any exist, its normalization
+$F$ is a smooth geometrically integral projective curve over $K$.
+Indeed a rational point forces its field of constants to be $K$,
+and the characteristic is zero. The map $F\to Y_K$ is nonconstant,
+so $F$ has positive genus.
+
+If the genus is at least two, Grauert's function field Mordell
+theorem \cite{pt:grauert} gives finiteness unless $F$ is
+$K$-isomorphic to a curve $F_0$ over $k$. If the genus is one,
+use one rational point as origin and apply
+Lemma~\ref{pt:elliptic-good}. In either remaining case there is
+a connected finite \'etale cover $X'\to X$ of degree at most six
+such that $F_{k(X')}$ is constant with model $F_0$.
+
+The generic morphism now extends to $F_0\times X'\to Y$ by
+Lemma~\ref{pt:surface-extension}. Its restrictions to all
+$F_0$-fibres are nonconstant, hence finite onto their images,
+by constancy of the degree. This includes fibres over the marked
+points even when $p$ is singular there. A rational point of $F$
+gives a map $X'\to F_0$, extended from the generic point by the
+same lemma. At fixed lifts of the two marks its values belong
+to finite sets, since the prescribed composition to $Y$ is
+known. Two values determine this map by the embedding of $F_0$
+in its Jacobian and the choice of the marks. Thus there are
+only finitely many maps upstairs and consequently finitely
+many lifts downstairs.
+\end{proof}
+
+\begin{corollary}[Towers and irregular surfaces]\label{pt:mild-towers}
+Over any algebraically closed field of characteristic zero,
+let $Y$ be projective without rational curves and suppose there
+is a tower
+\[
+              Y=Y_m\longrightarrow Y_{m-1}\longrightarrow
+                \cdots\longrightarrow Y_0
+\]
+of projective varieties without rational curves, each map with
+fibres of dimension at most one, with $Y_0$ quasi-finite over an
+abelian variety. Two points as above give finite pointed sets of
+rational maps from $X$ to $Y$. The same pair works for all such
+towers of arbitrary length. In particular these targets are mildly
+bounded.
+
+Every projective surface without rational curves whose normalization
+has a finite \'etale cover admitting a nonconstant map to an abelian
+variety is mildly bounded, again with two points. Singular fibres
+and elliptic curves on the surface are allowed.
+\end{corollary}
+\begin{proof}
+For the tower use the same pair at each stage, starting with
+finiteness on $Y_0$ and applying Theorem~\ref{pt:relative-mild}
+to each of the finitely many possible preceding maps. For the
+surface use a connected cover of the normalization of degree $b$.
+Choose the marks on a smooth projective source model for all
+connected finite \'etale covers up to degree $6b$. A map whose
+image misses the nonnormal locus generically lifts to the
+normalization. Pulling back the given cover and taking a connected
+component gives one of finitely many source covers of degree
+at most $b$. At chosen lifts of the marks there are only finitely
+many possible lifted values. Apply the tower result on this
+source cover. The nonconstant map from the covering surface to
+the abelian variety has fibres of dimension at most one, and
+any further source cover of degree at most six was already
+included in the choice of the pair. For maps contained in the
+nonnormal locus use its finitely many curve normalizations,
+all of positive genus, and treat constants separately.
+\end{proof}
+
+This proves the corresponding cases of
+\cite[Conjecture~1.11]{pt:mild} over fields such as
+$\overline{\mathbb Q}$. In comparison with
+\cite[Theorem~1.13 and Lemma~8.2]{pt:mild}, the fibres of the
+projective maps may contain elliptic curves. We do not assert
+the analogous extension to arbitrary nonproper fibrations.
+
+\begin{corollary}\label{pt:mild-extension}
+Mild boundedness in characteristic zero ascends along projective
+morphisms of projective varieties with fibres of dimension at most
+one containing no rational curves.
+\end{corollary}
+\begin{proof}
+The base contains no rational curve by mild boundedness, hence
+neither does the total space. For each smooth open source curve,
+adjoin the two points of Theorem~\ref{pt:relative-mild} to any
+list witnessing mild boundedness of the base. There are only
+finitely many possible base maps, and for each there are finitely
+many lifts with the prescribed values.
+\end{proof}
+
+\subsection{Smooth curve fibrations in positive characteristic}
+
+\begin{proposition}\label{pt:mild-smooth-positive}
+Assume $\operatorname{char}k>0$ and
+$\operatorname{trdeg}_{\mathbb F_p}k>0$. For every fixed $g\ge1$,
+the two-point finiteness assertion of
+Theorem~\ref{pt:relative-mild} holds for smooth projective morphisms
+with geometrically connected curve fibres of genus $g$ and
+projective total space without rational curves. The pair may
+depend on $g$ and the source. In particular mild boundedness
+ascends along such morphisms.
+\end{proposition}
+\begin{proof}
+Work on a smooth projective alteration of a compactification of
+a dense open of the source. A lift extends on this model by
+Lemma~\ref{pt:surface-extension}, and then the base map extends
+by composition. A pair chosen in the inverse image of the
+prescribed open suffices downstairs by dominance. We thus write
+$X$ for the resulting smooth projective source and $K=k(X)$.
+
+There is a bound $b(g)$ for the orders of automorphism groups of
+curves of genus $g$ over $k$, keeping the origin fixed for $g=1$.
+For example embed by $3K$ for $g\ge2$ and by three times the origin
+for $g=1$. The Hilbert polynomial and ambient dimension are fixed.
+The projective stabilizers in these complete embeddings form a
+finite type family with finite fibres, hence have bounded order.
+Indeed the Lie algebra consists of vector fields on the curve,
+vanishing at the origin in the pointed case, and is zero.
+A projective transformation fixing the curve pointwise is trivial
+since the curve spans its ambient space. Use
+Corollary~\ref{pt:hilbert-source} with this bound.
+
+The generic fibre over a fixed base map is a smooth projective
+curve $F/K$. If $g=1$ and there is a rational point, use it as
+origin and apply Lemma~\ref{pt:elliptic-good}. If $g\ge2$ and
+there are infinitely many rational points, Samuel's theorem
+\cite[Th\'eor\`eme~4]{pt:samuel} makes $F$ constant after a finite
+Galois extension with group acting faithfully on the constant
+curve $F_0$. Normalize $X$ in this extension to obtain $X'$.
+On $F_0\times X'_{\rm reg}$ the generic morphism to the total
+space extends as before. Each fibre map to the corresponding
+smooth fibre is an isomorphism. Indeed its degree against a
+fixed polarization is constant, and so is the degree of that
+polarization on the smooth fibres of the pulled-back family.
+Their ratio is one generically, hence everywhere. Consequently
+a deck transformation fixing a point of $X'_{\rm reg}$ acts
+trivially on $F_0$. Thus $X'\to X$ is finite \'etale by purity,
+of degree at most $b(g)$. The final argument of
+Theorem~\ref{pt:relative-mild} applies using the Jacobian of
+the constant curve. This proves finiteness. Adjoining the pair
+to any list for the base proves the last assertion.
+\end{proof}
+
+For singular fibres in positive characteristic the inertia group
+of a trivializing cover can act on a higher-genus curve with a
+quotient of positive genus. The argument above does not prove
+that this cover is unramified in that setting.
+
+\subsection{Uniqueness in towers of smooth genus-one fibrations}
+
+\begin{corollary}\label{pt:elliptic-tower}
+Let $k$ be as in Theorem~\ref{pt:hilbert-pair}. Suppose $Y$ is
+obtained from an abelian variety by a finite tower of smooth
+projective morphisms with geometrically connected genus-one
+fibres. For every positive-dimensional integral $X$ one pair of
+$k$-points in any prescribed dense open of $X_{\rm reg}$ separates
+all rational maps $X\dashrightarrow Y$, simultaneously for all
+such towers of arbitrary length. For a smooth projective $X$
+the evaluation morphism on the scheme of morphisms is a
+monomorphism. Its restriction to each finite union of components
+of fixed graph Hilbert polynomials is a closed immersion.
+\end{corollary}
+\begin{proof}
+All targets in the tower have no rational curves, by induction.
+First let $X$ be smooth projective and use the pair for covers of
+degree at most $b(1)$ as above, or six in characteristic zero.
+The abelian case follows from Corollary~\ref{pt:hilbert-source}.
+At a new stage the common projection $h$ of the two maps is
+already fixed by the values. Pull back the fibration by $h$.
+There is a section since we are comparing lifts. By
+Lemma~\ref{pt:elliptic-good} and the extension argument, the
+pullback after a connected finite \'etale cover $X'\to X$ of
+the prescribed degree bound is isomorphic to $E\times X'$.
+Indeed the extended map from the product is an isomorphism
+on every fibre by constancy of the degree of a polarization,
+and is finite birational to a smooth variety. Therefore at the
+chosen lifts of the two marks the maps $X'\to E$ have prescribed
+equal values. They coincide, and equality descends. At each
+stage the cover is taken over the original $X$, so the bound
+does not grow with the length of the tower. For arbitrary $X$
+use an alteration and a pair in the common open as before.
+
+For the scheme assertion a tangent vector killed by the values
+projects to zero at the preceding stage by induction. In the
+abelian case this follows from triviality of the tangent bundle
+and properness of $X$. A vertical vector becomes a section of
+the trivial tangent line of $E$ over $X'$ and vanishes at a
+mark, so is zero. Thus evaluation is unramified. Injectivity
+on $k$-points implies universal injectivity here, since a
+nonempty off-diagonal in the fibre product, locally of finite
+type over the algebraically closed field, would have a closed
+$k$-point. Hence evaluation is a monomorphism. The indicated
+finite unions are proper by the extension argument for
+Corollary~\ref{pt:allchar-values}. A proper monomorphism is a
+closed immersion.
+\end{proof}
+
+\begin{corollary}[A criterion on subvarieties]\label{pt:mild-subvarieties}
+In characteristic zero let $Y$ be projective without rational
+curves. Suppose that for every integral closed subvariety
+$W\subset Y$ of dimension at least two, some connected finite
+\'etale cover of its normalization admits a morphism to an
+abelian variety with general fibre of dimension at most one
+over its image. Then two points on any positive-dimensional
+integral source give finite pointed sets of rational maps to $Y$.
+In particular $Y$ is mildly bounded.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{pt:relative-mild} only the dimension of the
+fibre at the generic value of $h$ is used. Choose a cover and
+an abelian morphism for $Y$. Remove the nonnormal locus and
+the image in $Y$ of the locus upstairs where that morphism
+has fibre dimension at least two. Both are proper closed
+subsets, the latter by properness and finiteness of the map to
+$Y$. Repeat on the irreducible components of the removed set.
+This produces a finite list by dimension descent, stopping on
+curves and points. Let $d$ bound the degrees of the chosen
+\'etale covers.
+
+On a smooth projective source model take the pair of
+Corollary~\ref{pt:hilbert-source} for degree $6d$. A map generically
+meeting one of the chosen opens, with image in its closed
+subvariety, lifts to the normalization and then lifts on one
+of finitely many source covers of degree at most $d$. At the
+two lifted points the possible values upstairs form finite
+sets by finiteness over the subvariety. The projected maps
+to the abelian variety are determined by these values.
+Their generic values lie in the locus of fibres of dimension
+at most one. Apply the lifting theorem upstairs, whose auxiliary
+covers have degree at most six over that source cover. The
+terminal curve cases follow by their normalizations as before.
+\end{proof}
+
+% Return to the complex smooth-target section. Place after pt:smooth-branch-values.
+\begin{corollary}[Normal crossing branch divisors]
+\label{pt:snc-branch-values}
+The conclusion of Theorem~\ref{pt:smooth-branch-values} in
+dimension $n\ge4$ still holds for any finite cover $\pi:Y\to U$
+of smooth complex projective varieties, with $U$ embedded in
+an abelian variety and $\pi$ \'etale outside a simple normal
+crossing divisor $\bigcup_\lambda D_\lambda$. Neither cyclicity
+nor total ramification is necessary.
+\end{corollary}
+\begin{proof}
+Locally the map is a product of power maps in the boundary
+coordinates and the identity in the other coordinates. To see
+this, take a polydisc with $b$ coordinate hyperplanes removed.
+Its fundamental group is $\mathbb Z^b$, so any connected finite
+cover is dominated by a common coordinate power cover. It is
+the quotient by a subgroup of the diagonal group of roots of
+unity. This description extends over the hyperplanes by uniqueness
+of normalization. For each variable take its least positive
+invariant power under the subgroup. If some invariant monomial
+were not a product of these pure powers, there would be an
+indecomposable mixed invariant monomial. Its class together with
+those of the pure powers would give more independent cotangent
+vectors than the dimension, since invariant series have invariant
+monomials and the square of the maximal ideal has no indecomposable
+monomial. Smoothness excludes this. Thus the quotient coordinates
+are precisely the indicated pure powers.
+
+Use the incidence of Theorem~\ref{pt:smooth-branch-values}.
+The parameter rank at a generic coincidence is at least $n-1$.
+The local model therefore has exactly one ramified coordinate
+there, and the corresponding hyperplane is the tangent space
+of one $D_{\lambda_i}$. The choice can be fixed at each index
+on a dense open of the incidence. The Gauss maps of these smooth
+components agree on the entire incidence by closedness.
+Specialize all inputs to a common point, which is possible by
+properness. All projected values now coincide. Through a common
+point distinct components have distinct tangent spaces. Thus
+every $\lambda_i$ is the same $\lambda$.
+
+The common projection at a general parameter cannot have its
+image contained in $D_\lambda$. Indeed near a generic coincidence
+the reduced preimage of this component maps locally isomorphically
+to it, by the one ramified coordinate description. The two
+lifts would then agree on a neighbourhood and hence everywhere.
+Now apply Lemma~\ref{pt:equal-slices} with $h^*(K_U+D_\lambda)$
+exactly as before.
+\end{proof}
+
+\section{Algebraic marked points from analytic interpolation}
+\label{pt:analytic-values}
+\roadmap{Can a countable list of very general assertions about
+maps into one semiabelian variety be made true at an algebraic
+tuple, even over $\overline{\mathbb Q}$?}
+{Interpolate the integral coefficients of the maps over
+$\mathbb Z_p$. Vary the inputs in a finite extension of
+$\mathbb Q_p$ of larger degree than the number of coefficients.
+Each genuine analytic equation on the inputs then costs more
+dimensions than the whole parameter space supplies. Normalizing
+the equations before taking limits gives an open set over
+$\mathbb C_p$.}
+
+Here $k$ is algebraically closed of characteristic zero.
+We first isolate the analytic argument. The finite rank of the
+group of based maps enters only in the application.
+
+\subsection{Avoiding all nonzero members of a restricted family}
+
+Let $L/\mathbb Q_p$ be finite of degree $D$, with ring of
+integers $R$. Use an integral basis of $R$ to regard $R^a$ as
+$\mathbb Z_p^{Da}$. A restricted series over $L$ gives a
+definable map in the subanalytic language of $\mathbb Q_p$,
+since expanding the inputs in the basis gives $D$ restricted
+series over $\mathbb Q_p$. We allow parameters. We use the
+$P$-minimality of this language, recalled in
+\cite[Section~1]{pt:subanalytic}, and the dimension results of
+\cite[Definition~2.2, (HM1), Lemma~2.3 and Theorem~3.5]{pt:pmin}.
+Dimension is the largest number of coordinates onto which the
+set projects with interior. It takes the maximum on finite
+unions, is unchanged by closure, and is additive on strata of
+constant fibre dimension. Such strata are definable.
+
+\begin{lemma}\label{pt:analytic-avoid}
+Let $a>0$ and $D>b\ge0$. Take finitely many restricted series
+\[
+            F(t,z)\in L\langle t_1,\ldots,t_b,z_1,\ldots,z_a\rangle.
+\]
+There is a dense open subset of $R^a$ such that every one of its
+points has a neighbourhood in $\mathcal O_{\mathbb C_p}^a$
+where, simultaneously for all $t\in\mathbb Z_p^b$ and all the
+given series, one has
+\[
+          F(t,z)=0 \quad\Longrightarrow\quad F(t,-)=0
+                                     \text{ as a series}.
+\]
+The exceptional subset of $R^a$ can be taken closed and
+definable of dimension at most $Da-(D-b)$ over $\mathbb Q_p$.
+\end{lemma}
+\begin{proof}
+First a nonzero restricted series on $R^a$ has zero set of
+dimension at most $D(a-1)$. In one variable there are only
+finitely many zeros by Strassmann's theorem. Equivalently,
+division by a linear factor corresponding to a zero in $R$
+decreases the last index of maximal coefficient norm by one.
+For the induction, expand in the last variable. Where the series
+in that variable is nonzero the fibres are finite. The remaining
+base points lie in the zero set of one nonzero coefficient
+series, of dimension at most $D(a-2)$ by induction. Adding
+the fibre dimension $D$ proves the bound.
+
+It suffices to treat one nonzero $F$. Scale into
+$R\langle t,z\rangle$ and write $F=\sum_\nu c_\nu(t)z^\nu$.
+Finitely many coefficients $c_{\nu_1},\ldots,c_{\nu_s}$
+generate the coefficient ideal in $R\langle t\rangle$.
+Moreover
+\[
+                  F=\sum_{i=1}^s c_{\nu_i}(t) F_i(t,z),
+                 \qquad F_i\in R\langle t,z\rangle .
+\]
+Indeed the integral restricted series rings are the completions
+of polynomial rings for the uniformizer ideal. They are
+noetherian, and every ideal is closed by completeness of finite
+modules. Apply this to the partial sums in $z$.
+
+On the parameter set where $|c_{\nu_i}|$ is maximal among the
+chosen coefficients and nonzero, take the graph of
+\[
+             t\longmapsto \rho=(c_{\nu_j}(t)/c_{\nu_i}(t))_{j=1}^s,
+                       \qquad t\in\mathbb Z_p^b.
+\]
+Its closure $H_i$ in $\mathbb Z_p^b\times R^s$ is compact and
+definable of dimension at most $b$. At every $(t,\rho)\in H_i$
+the coefficient of $z^{\nu_i}$ in
+$\sum_j\rho_jF_j(t,z)$ is one, by continuity from the graph.
+The normalized equations therefore remain nonzero even at
+parameters where the original series vanishes identically.
+
+The zero set of the normalized equation on $H_i\times R^a$
+has dimension at most $b+D(a-1)$. Its projection to $R^a$
+is compact and has dimension at most this number. Remove the
+finitely many such projections. At a remaining point the norms
+of all normalized series are bounded below by a positive number
+by compactness. Series with integral coefficients are
+$1$-Lipschitz in the unit polydisc, also over $\mathbb C_p$.
+Thus the same nonvanishing holds on a common neighbourhood
+there. Every nonzero specialization is accounted for by at
+least one of the graphs.
+\end{proof}
+
+\subsection{Specializing a finite collection of algebraic tests}
+
+Let $V$ be a smooth integral $k$-variety of positive dimension,
+$v_0\in V(k)$, and $H$ a smooth commutative algebraic group.
+Choose $b$ morphisms $w_j:V\to H$ and put
+\[
+                 w_m=\sum_{j=1}^b [m_j]w_j,\qquad
+                               m\in\mathbb Z^b .
+\]
+On a smooth coordinate chart a finite jet at $v$ records the
+value and all Taylor coefficients through a fixed order in
+\'etale coordinates. Denote the resulting algebraic bundle of
+jets of maps by $J^q(V,H)$. A test is membership of
+$(m,j_v^q w_m)$ in a fixed constructible subset of
+$\mathbb A^b\times J^q(V,H)$, allowing $q=0$.
+In particular one can quantify additional algebraic parameters
+over $k$ by Chevalley's theorem. A finite list of groups or maps
+with the same parameter vector can be put in a single product.
+
+\begin{theorem}[Simultaneous specialization]\label{pt:analytic-transfer}
+For any finite collection of tests there is a Zariski dense
+set of $v\in V(k)$ at which every test has its generic truth
+value for every $m\in\mathbb Z^b$. Here generic truth is taken
+separately for each $m$.
+
+Suppose the data, including $v_0$ and an \'etale chart about
+$v_0$ with geometric fibres of size at most $\delta$, are
+defined over a finitely generated field $K\subset k$. We may
+require
+\[
+                       [K(v):K]\le(b+1)\delta .
+\]
+For $k=\overline K$ the good locus also contains a nonempty
+basic adelic open set in the sense of \cite[Section~3.1]{pt:adelic}.
+\end{theorem}
+\begin{proof}
+Take such a field of definition, enlarging it first if needed
+when no field is specified. Spread the group and the finitely
+many points $w_j(v_0)$ over a finitely generated
+$\mathbb Z$-subalgebra of $K$. Choose an embedding of $K$ into
+a finite extension of $\mathbb Q_p$ integral on this subalgebra.
+Indeed its generators are integral over a polynomial ring over
+$\mathbb Z$ in a transcendence basis after inverting one nonzero
+polynomial. Choose a prime and a residue tuple where this
+polynomial is a unit. Lift the tuple to algebraically independent
+elements of $\mathbb Z_p$ and extend over the finite algebraic
+extension. The completion
+$K_v$ is finite over $\mathbb Q_p$. Choose a uniformizer of
+$K_v$ in $K$. Adjoining a $(b+1)$st root gives an extension
+$K'/K$ of degree $b+1$ with completion $L$ of relative degree
+$b+1$, by Eisenstein. Thus $D=[L:\mathbb Q_p]>b$.
+
+The integral points of the group model form a compact subgroup
+of $H(L)$, by a finite affine cover and compactness of $R$.
+Thus a common multiple $[M]w_j(v_0)$ of the given points lies in
+any prescribed open logarithm subgroup about zero. Use \'etale
+coordinates at $v_0$ and at zero in $H$. On a small closed
+polydisc about $v_0$ the maps
+\[
+             W_t(z)=\exp_H\!\left(\sum_{j=1}^b
+                                t_j\log_H([M]w_j(z))\right)
+\]
+are jointly restricted analytic for $t\in R^b$, after rescaling
+the source coordinates to $z\in R^a$ with $a=\dim V$.
+For clarity, the invariant one-forms of a smooth commutative
+group are closed. Integrate a basis term by term in local
+coordinates with zero constant terms to obtain the logarithm.
+The radial primitive divides the homogeneous part of degree
+$d$ of the forms by $d+1$ after contraction with the radial
+vector field. These denominators have subexponential $p$-adic
+growth, so convergence holds on a smaller polydisc. The addition
+identity follows by differentiating in both variables and
+evaluating at zero. The linear part is invertible, so the
+analytic inverse function theorem supplies the exponential.
+Shrinking again gives an additive ball on which the identities
+hold. Choose $M$ for this subgroup, shrinking the ball first
+to stay in the chosen affine chart. Then $W_n=w_{Mn}$ for all
+$n\in\mathbb Z^b$, including negative coordinates. Derivatives
+through the finitely many required orders are restricted analytic
+as well.
+
+For each of the finitely many residue vectors $c$ modulo $M$,
+pull back the tests by $m=c+Mn$ and the addition of $w_c$ to
+the map with the interpolated jet. These operations are
+algebraic on jets. Over affine charts about the centres the
+tests are finite Boolean combinations of polynomial equations
+in the parameters, coordinates and jet entries. After analytic
+substitution these are finitely many series as in
+Lemma~\ref{pt:analytic-avoid}. At an integral parameter $m$
+the vanishing of an atom as a series is equivalent to its
+vanishing at the generic point. Indeed the series is the
+expansion of a regular function near the centre, the local
+ring injects into its completion, and $V$ is integral. Thus
+all the required truth values hold throughout the indicated
+open set, also after extending the embedding to $\overline K$
+and testing points whose images belong to the resulting
+$\mathbb C_p$-open. This last description gives the assertion
+about basic adelic opens.
+
+The chart inverse on this polydisc carries points with
+unscaled coordinates in $K'$ to points algebraic over $K'$
+of degree at most $\delta$, by the fibre bound. Such coordinates
+are dense since $K'$ is dense in $L$. This proves the degree
+assertion. The points obtained are Zariski dense over
+$\overline K$, since a proper algebraic subset cannot contain
+an analytic open set of smooth points. They remain Zariski
+dense after extension of the algebraically closed field from
+$\overline K$ to $k$, by expanding any coefficients in a
+basis over $\overline K$.
+\end{proof}
+
+\begin{corollary}[Infinite sets of marked points]\label{pt:analytic-infinite}
+On $V=X^r$ let the groups, maps and tests vary over a finite
+list, allowing finitely many positive arities $r$. There is
+a countably infinite set of points in $X(k)$ such that every
+ordered tuple of distinct members of the required arity has
+all the simultaneous generic truth values. If $x_0$ and an
+\'etale chart on $X$ of fibre bound $\delta_0$ are defined
+over the common field $K$ as above, the points individually
+can be taken of degree at most $(b+1)\delta_0$ over $K$, with
+$b$ the maximum number of integer variables in a test.
+\end{corollary}
+\begin{proof}
+Do the construction at the diagonal tuples of $x_0$, using one
+place and one extension $L$ for the entire finite list. In the
+common coordinate polydisc $U$ of $X(L)$ of $\mathbb Q_p$-dimension
+$h$ we have closed definable exceptional sets $E_r\subset U^r$
+of dimension less than $rh$. Include their coordinate permutations
+and the partial diagonals. Starting at the largest arity and
+descending to two, add to $E_{r-1}$ the closure of the set of
+prefixes whose last-coordinate fibre in $E_r$ has interior.
+Symmetrize again. By additivity and invariance under closure
+these new sets have dimension less than $(r-1)h$.
+
+Choose successive points outside $E_1$ and the finitely many
+fibres specified by all earlier good prefixes. Each such fibre
+is closed with empty interior. Exclude the previous points too.
+At each step we can still take coordinates in $K'$, proving
+the degree assertion. Induction proves the simultaneous property.
+\end{proof}
+
+\subsection{Application to varieties quasi-finite over a group}
+
+Let $X$ be smooth, integral and quasi-projective with a chosen
+point $x_0$. For a semiabelian variety $G$ write
+$\Lambda=\operatorname{Mor}_*((X,x_0),(G,0))$. This group is
+free of finite rank. The projection to the abelian quotient
+extends to a smooth projective compactification, by extension
+of rational maps to abelian varieties. Thus the image embeds
+in the homomorphism group from the Albanese of the compactification,
+a free group of finite rank. The kernel embeds by the divisors
+of its torus coordinates in a finite sum of free groups on the
+boundary divisors. Choose a basis $u_1,\ldots,u_b$ of $\Lambda$
+and write $u_m=\sum_j[m_j]u_j$.
+
+\begin{lemma}\label{pt:analytic-contain}
+For a closed subscheme $B\subset G$ the condition
+\[
+                         a+u_m(X)\subset B
+\]
+on $a\in G(k)$ and $m\in\mathbb Z^b$ is the restriction of an
+algebraic closed condition on $G\times\mathbb A^b$. The same
+holds with $B$ varying in a closed family in $G\times S$.
+\end{lemma}
+\begin{proof}
+Fix an affine chart about zero and use affine charts for $a$
+and any extra parameters. Take equations for $a+z\in B$
+on the product. At $x_0$ the formal series of $u_m$ in the
+zero chart have coefficients polynomial in $m$, by the formal
+identity
+\[
+                   u_m=\exp_G\!\left(\sum_j m_j\log_G u_j\right).
+\]
+The inner series has zero constant term. Each coefficient
+therefore requires only finitely many terms of the exponential.
+Substitution in the equations gives regular coefficients in
+$a,m$ and the extra parameters. Their simultaneous vanishing
+is closed, cut out by finitely many coefficients by noetherianity.
+These conditions glue since they express containment of the
+formal map. For integral $m$, containment at the formal point
+is equivalent to containment on $X$, by injectivity into the
+completion and integrality.
+\end{proof}
+
+\begin{theorem}[Algebraic tuples for all jets]\label{pt:analytic-jets}
+Let $p:Y\to G$ be separated and quasi-finite, with $G$
+semiabelian and $n=\dim Y>0$. For every positive-dimensional
+integral source $X$ there exists a countably infinite set of
+smooth $k$-points with the following properties for all
+morphisms $X\to Y$.
+\begin{enumerate}
+\item Any $n+1$ distinct members distinguish the maps by values.
+\item At any distinct members, jets of orders $q_i\ge0$
+distinguish the maps if $\sum_i(q_i+1)\ge L(p)$, with exactly
+the same target constant as in Theorem~\ref{sj:main}.
+\end{enumerate}
+For each fixed number of inputs the good tuples are Zariski
+dense. Over $\overline{\mathbb Q}$ they contain a nonempty
+basic adelic open set and the infinite set can be chosen of
+bounded degree over $\mathbb Q$. One may take $L=2$ for an
+unramified map. For projective $Y$ the results hold for all
+rational maps on the smooth locus.
+\end{theorem}
+\begin{proof}
+Replace the source by a smooth dense quasi-projective open.
+For projective targets take a smooth projective model, where
+all rational maps extend since the target contains no rational
+curves. Choose the marks inside the common isomorphism open.
+In characteristic zero every based projection is one of the
+$u_m$ above. On $X^r$ apply Theorem~\ref{pt:analytic-transfer}
+to the maps
+\[
+                 (x_1,\ldots,x_r)\longmapsto
+                          (u_j(x_1),\ldots,u_j(x_r))\in G^r.
+\]
+The jets in each input are recovered by restricting the jets
+on the product. Include the following tests.
+\begin{enumerate}
+\item For nonzero $m$, the first jet of $u_m$ at one point is
+constant, or its values at two points agree, as separate tests.
+Both are generically false by characteristic zero and
+nonconstancy.
+\item For each contact scheme $B$ of Lemma~\ref{sj:contact}
+test whether there is an $a\in G$ for which $a+u_m(X)$ is
+not contained in $B$ but the indicated restrictions of $a+u_m$
+to all the jets factor through $B$.
+\end{enumerate}
+The second test is constructible by Lemma~\ref{pt:analytic-contain},
+algebraicity of addition on jets and Chevalley's theorem. It
+is generically false for each $m$ by the fixed-projection
+argument of Theorem~\ref{sj:main}. Indeed on affine product
+charts each equation for a translate has at most $L(p)$ pure
+tensor terms. The Wronskian bound in characteristic zero makes
+the jets injective on the span of their first factors composed
+with $u_m$. For $n+1$ values one instead uses the estimate
+\[
+          \dim X+\dim |B|+n(\dim X-1)<(n+1)\dim X .
+\]
+These arguments are algebraic over $k$. For an empty contact
+scheme the second test is unnecessary.
+
+Only finitely many orders and arities need to be tested.
+Restrict orders or drop inputs until the sum equals $L(p)$,
+and include the separate test of $n+1$ values. On any tuple
+passing the tests two maps agreeing on the required jets have
+equal projections by the first tests for the difference of
+their based projections. Distinct lifts then contradict the
+second tests. Corollary~\ref{pt:analytic-infinite} finishes the
+proof for an infinite set. For any fixed arity impose all the
+tests on the relevant subtuples in the product and use
+Theorem~\ref{pt:analytic-transfer} directly.
+\end{proof}
+
+\begin{corollary}[Common marks in families]\label{pt:analytic-family}
+Let $S$ be a finite type $k$-scheme, $G$ a fixed semiabelian
+variety and $Y\to G\times S$ separated and quasi-finite of
+finite type. There is one $L$ depending on this presentation
+such that for every integral $X$ as above a single infinite
+set of marks works for the mixed jet assertion simultaneously
+for all $Y_s$, $s\in S(k)$. If all fibres have dimension at
+most $n>0$ and $\dim S=e$, any $n+e+1$ distinct marks in the
+set suffice for values.
+\end{corollary}
+\begin{proof}
+Take the finite contact list on the total spaces and the
+tensor decompositions over base charts as in
+Corollary~\ref{sj:bounded}. Allow $s$ as an extra existential
+parameter in the second test. For a fixed $m$ the Wronskian
+argument still works uniformly in $s$, by taking the factors
+depending on the first group variable alone in the tensor
+decomposition on $G\times G\times S$. For the bound on values
+each nonempty total contact scheme has dimension at most
+$\dim Y-1\le n+e-1$. The first input and its translated image
+together with $s$ account for at most $\dim X+n+e-1$ dimensions,
+and each further input contributes at most $\dim X-1$.
+\end{proof}
+
+\begin{corollary}\label{pt:analytic-etale}
+If $Y$ admits a finite \'etale surjection by a variety $Y'$
+quasi-finite over a semiabelian variety, a single jet of the
+order furnished by $Y'$ suffices on a Zariski dense set of
+actual points over $k$ for all morphisms $X\to Y$.
+\end{corollary}
+\begin{proof}
+On a smooth connected quasi-projective source open there are
+only finitely many connected finite \'etale covers of degree
+at most the square of the degree of $Y'\to Y$. This follows
+from finite generation of the geometric fundamental group in
+characteristic zero, by comparison with a complex model.
+Take a connected finite \'etale Galois cover dominating them
+all. On it demand the test conditions for maps to $Y'$ at
+every translate of the chosen mark by the deck group. This
+is still a finite collection of tests, using the basis maps
+precomposed with deck transformations. They need not preserve
+the basis point. By Theorem~\ref{pt:analytic-transfer} such
+marks are Zariski dense. At a downstairs coincidence choose a
+common lift of the value. The component of the product of the
+two pullback covers through that pair is dominated by the
+chosen Galois cover. Formal \'etaleness gives equality of the
+lifted jets at a point above the mark. Equality descends by
+surjectivity and extends by separatedness.
+\end{proof}
+
+\subsection{A sharp transfer through ramification}
+
+The sharp smooth-cover bound admits the same arithmetic
+strengthening. It is important to replace the existence of
+global lifts, which has no evident finite test in the integer
+parameters, by a first-order condition on their projections.
+
+\begin{theorem}\label{pt:analytic-snc}
+Let $Y\to U$ be a finite cover of smooth projective $n$-folds,
+where $U$ embeds in an abelian variety $A$ and the cover is
+\'etale off a simple normal crossing divisor
+$\bigcup_\lambda D_\lambda$. Suppose $n\ge4$. Over any
+algebraically closed field of characteristic zero there is
+an infinite set of smooth points of any positive-dimensional
+integral source such that any $n-1$ distinct members distinguish
+all rational maps to $Y$ by their values. The same points
+work for all such covers of this fixed pair
+$(U,\bigcup_\lambda D_\lambda)$.
+\end{theorem}
+\begin{proof}
+Work on a smooth projective source model $X$ and choose the
+marks on the isomorphism open. Include the tests for two
+values of projected differences in $A$ as above. Fix $m$ and
+a sequence of component labels $\lambda_i$, $1\le i\le r=n-1$.
+Test for the existence of a translation $a\in A$ such that
+$h_a=a+u_m$ satisfies
+\[
+ h_a(X)\subset U,\qquad h_a(X)\not\subset D_{\lambda_i},
+ \qquad h_a(X_{x_i}[1])\subset D_{\lambda_i}
+                            \quad\text{for every }i .
+\]
+This is a constructible jet test by
+Lemma~\ref{pt:analytic-contain}.
+
+Two distinct lifts with common projection agreeing at every
+$x_i$ force such a test to hold for some choice of labels.
+Indeed at each coincidence use the local product of power maps
+of Corollary~\ref{pt:snc-branch-values}. At least one ramified
+coordinate must have nonzero pullback as a formal series, since
+otherwise both lifts coincide on the completed regular local
+ring. Its pullback from $U$ has order at least two and is
+not identically zero. This gives the required component. One
+can check this local implication over $\mathbb C$ by embedding
+a finitely generated field of definition of the individual
+data into $\mathbb C$.
+
+We show that every test displayed above is generically false.
+If an incidence component dominates $X^r$, take its reduced
+irreducible closure $I$ in $A\times X^r$ and its image $P$
+in $A$. The common map $h:P\times X\to U$ is defined by
+$h(a,x)=a+u_m(x)$. At a general parameter each input ranges
+in a proper closed subset of $X$. Hence $\dim P\ge r$.
+At a general point of $I$ the differential of $I\to P$ is
+surjective by generic smoothness. Differentiate
+$h(a,x_i)\in D_{\lambda_i}$ on $I$. The input term already lies
+in $T_{h(a,x_i)}D_{\lambda_i}$ by the jet condition. Subtracting
+it gives
+\[
+                 T_aP\subseteq T_{h(a,x_i)}D_{\lambda_i}
+\]
+in the translation trivialization of $T_A$. Both dimensions
+must be $n-1$. Thus all the Gauss maps agree on the dense
+open and hence on $I$. Since $I\to X^r$ is proper and
+surjective we can specialize to the small diagonal. Distinct
+crossing components through one point have distinct tangent
+spaces. All the labels therefore equal a single $\lambda$.
+
+Pulling back the Pl\"ucker bundle gives identical restrictions
+of $h^*(K_U+D_\lambda)$ under all $I\to P\times X$ as in
+Theorem~\ref{pt:smooth-branch-values}. Since $r\ge3$,
+Lemma~\ref{pt:equal-slices} would make this line bundle
+numerically trivial on every $X$-slice. But $K_U$ is nef
+and the pullback of $D_\lambda$ is nonzero and effective on
+a general slice. This proves generic falsity. Applying
+Corollary~\ref{pt:analytic-infinite} proves the theorem, since
+the tests involve only $U$ and its specified divisor.
+\end{proof}
+
+\subsection{One mark for a family with varying semiabelian groups}
+
+For a single marked point we can allow the ambient semiabelian
+variety to vary. The price is a different, non-effective order.
+The specialization step only has to handle integral matrices
+entering algebraically. The input yielding a uniform order is
+the Ritt--Raudenbush basis theorem.
+
+\begin{theorem}\label{pt:analytic-varying}
+Let $S$ be of finite type over an algebraically closed field
+$k$ of characteristic zero. Let $G\to S$ be a separated group
+scheme of finite type with semiabelian geometric fibres and
+let $Y\to G$ be separated and quasi-finite of finite type.
+There exists $q$ depending on this family such that for every
+integral $k$-variety $X$ there is a Zariski dense set of smooth
+$k$-points $x$ at which the order-$q$ jet distinguishes all
+morphisms $X\to Y_s$ simultaneously for every $s\in S(k)$.
+Over $\overline{\mathbb Q}$ the points may be taken of bounded
+degree over $\mathbb Q$ for each fixed source.
+\end{theorem}
+
+\begin{proof}
+We work over $\mathbb C$ first and keep track of fields of
+definition at the end. Replace the source by a smooth dense
+quasi-projective open of positive dimension. It suffices to
+prove the following contact assertion for each of finitely
+many closed subschemes $B\subset G$. For every $s$ and every
+$u:X\to G_s$ require
+\[
+                u(X_x[q])\subset B_s
+                 \quad\Longrightarrow\quad u(X)\subset B_s.
+\]
+Use the identity section for differences of projections and the
+total contact list from Lemma~\ref{sj:contact} for two lifts.
+Stratifying the reduced base into finitely many smooth pieces
+and shrinking on each piece, the group is smooth over the
+piece by generic flatness and smoothness of the geometric fibres.
+Commutativity follows from fibrewise commutativity and reducedness
+of the fibre product over a smooth piece. Work with finitely many
+affine charts and choose a basis $\xi_i$, $1\le i\le g$, of
+relative invariant vector fields over each base chart. Write
+$\omega_i$ for the dual forms.
+
+\emph{Uniform order for a bounded list of differential inputs.}
+Put $h=2g$. Fix any $h$ regular one-forms $\theta_l$ on a
+smooth affine source chart with \'etale coordinates $z_j$.
+Allow any $g\times h$ complex matrix $C=(c_{il})$ and consider
+maps satisfying
+\[
+                          u^*\omega_i=\sum_{l=1}^h c_{il}\theta_l .
+\]
+We first give a bound independent of the chart, its dimension
+and these forms. Introduce indeterminates $T_j$ constant for
+the derivation $\partial=\sum_j T_j\partial_{z_j}$, and put
+$\phi_l=\theta_l(\partial)$. On an affine chart of the group
+let $F$ run through equations for $B$. Form expressions
+\[
+      E_{F,d}=\mathcal D^d F,\qquad
+      \mathcal D=\partial_{\rm shift}
+             +\sum_{i,l} c_{il}\phi_l^{(0)}\xi_i,\qquad d\ge0 .
+\]
+Here $\partial_{\rm shift}$ sends $\phi_l^{(j)}$ to
+$\phi_l^{(j+1)}$ and is zero on all other generators.
+The invariant fields act on the group chart by relative
+derivations. Evaluate at the initial value $y=u(x)$ with
+$\phi_l^{(j)}=\partial^j\phi_l$ and fixed $C$.
+The chain rule gives exactly $\partial^d(F\circ u)$ at $x$.
+Vanishing as polynomials in all $T_j$ through order $q$
+therefore tests the full jet, by characteristic zero.
+
+Present the affine group chart by finitely many coordinates,
+including base coordinates. Choose polynomial representatives
+of the $E_{F,d}$ in these coordinates, the entries of $C$
+and the symbols $\phi_l^{(j)}$. Regard the representatives
+as differential polynomials for \emph{one} derivation over the
+constant field in finitely many variables consisting of the
+chart coordinates, $c_{il}$ and $\phi_l$. The symbol
+$\phi_l^{(j)}$ is the $j$th derivative of $\phi_l$. No
+derivatives of the chart coordinates or $c_{il}$ occur in the
+chosen representatives. By the Ritt--Raudenbush basis theorem
+\cite[Theorem~10]{pt:ritt} the increasing sequence of radical
+differential ideals generated by the equations through order
+$d$ stabilizes at some $q$. The bound depends only on the
+chosen target chart and equations. Thus in any differential
+field extending the constant field, if these equations vanish
+through $q$, they all vanish. In using this implication the
+chart coordinates and $c_{il}$ may vary in the differential
+field. Their actual derivatives need not satisfy the auxiliary
+rule used to construct $\mathcal D$.
+
+For the fixed forms on the source it follows that the assertion
+is true at a general $x$, uniformly over $y,C$. Indeed for each
+$d$ the coefficients in $T$ of the evaluated $E_{F,d}$ are
+regular functions of $x,y,C$. By ordinary noetherianity the
+simultaneous vanishing of the whole list is a finite algebraic
+condition. The set of $x$ admitting $y,C$ where the equations
+vanish through $q$ but fail later is constructible. If dense,
+take $y,C$ over an algebraic closure of $\mathbb C(X)$ at
+the generic point and extend $\partial$ to
+$\overline{\mathbb C(X)}(T)$ by separability. The preceding
+differential implication yields a contradiction. The same
+ordinary noetherianity and constructibility statements hold
+with the forms varying in any finite-dimensional algebraic
+family, by adjoining the parameters before taking ideals.
+The generic falsity just proved is for each fixed choice of
+forms.
+
+\emph{Integral parameters independent of the varying group.}
+Let $a:X\to A$ be the quasi-Albanese map \cite{cor:fujino}.
+Each $u$ is a translate of $\rho\circ a$ for a homomorphism
+$\rho:A\to G_s$. Choose a period matrix $\Pi$ for $A$ with
+columns a basis of its integral period group. These columns
+span $\operatorname{Lie} A$ over $\mathbb C$. Indeed the periods
+of the torus span its Lie algebra and the other periods project
+onto the period group of the abelian quotient by the homotopy
+sequence. Fix a complex right inverse $J$ of $\Pi$. Choose any
+period matrix $\Pi_s$ of $G_s$, whose number of columns is at
+most $2g$. In the basis dual to the $\omega_i$ one has
+\[
+                  d\rho\,\Pi=\Pi_s M,\qquad
+                  d\rho=\Pi_s M J
+\]
+for an integral matrix $M$, by compatibility of exponentials
+with group homomorphisms. Add zero rows and columns as needed.
+Thus one can take the $\theta_l$ to be the pullbacks by $a$
+of invariant forms with rows $MJ$, and $C=\Pi_s$. All $M$
+belong to one integral matrix space, and for each $M$ there
+are at most $2g$ forms. The case of the trivial group is
+immediate.
+
+The constructible bad condition on $(x,M)$ from the first
+part is generically false in $x$ for every integral $M$.
+Apply Theorem~\ref{pt:analytic-transfer} with all $w_j$ zero
+and the entries of $M$ as integer parameters. At every good
+point the contact condition forces vanishing of all Taylor
+coefficients. The local ring injects into its completion and
+$X$ is integral, so this proves containment of its whole image.
+There are finitely many charts, strata and contact schemes.
+Take the maximum order and the simultaneous good set.
+
+\emph{Descent of the marked points.}
+The right inverse of a period matrix may have transcendental
+entries. We justify that no such entries are needed in the
+residue fields of the chosen points. Descend the original
+algebraic data and a source chart with a rational centre to a
+finitely generated $K_0\subset k$ and embed it in $\mathbb C$.
+The finitely many complex coefficients used in the proof,
+including period data, lie in some finitely generated
+$K\subset\mathbb C$ containing $K_0$. In the proof of
+Theorem~\ref{pt:analytic-transfer} we may approximate the
+unscaled source coordinates by a number field inside $L$ dense
+in $L$. Indeed approximate a monic minimal polynomial of a
+primitive element of $L/\mathbb Q_p$ by a rational monic
+polynomial of the same degree. Hensel's lemma gives an
+arbitrarily close root in $L$, and its powers are still a basis
+by openness of a nonzero determinant. Its number field is
+therefore dense in $L$. Instead of using $K'$-coordinates,
+use coordinates in this number field. The inverse chart is
+defined over $K_0$ with finite geometric fibres, so the points
+are algebraic over $K_0$ of bounded degree. Identify the
+algebraic closures of $K_0$ in $k$ and in $\mathbb C$.
+Every potential counterexample over $k$ descends over this
+closure to a finitely generated extension which embeds into
+$\mathbb C$ fixing the closure. It would contradict the
+simultaneous assertion there. The integer $q$ is obtained solely
+from the target charts, with $h$ fixed before considering $X$.
+\end{proof}
+
+\subsection{A relative specialization consequence}
+
+\begin{corollary}\label{pt:analytic-relative}
+Let $\mathcal H\to V$ be a smooth separated commutative
+group scheme of finite type over a smooth integral variety
+in characteristic zero. Let $\Gamma$ be generated by $b$
+sections. For a finite list of constructible subsets $Z$
+of $\mathcal H$ there is a Zariski dense set of geometric
+points $v$ at which simultaneously
+\[
+         \{\gamma\in\Gamma\mid \gamma(v)\in Z_v\}
+          =\{\gamma\in\Gamma\mid\gamma(\eta)\in Z_\eta\},
+\]
+where $\eta$ denotes the generic point. One can include all
+the finite jet tests of Theorem~\ref{pt:analytic-transfer},
+with the same degree bound under the same field and chart
+hypotheses.
+\end{corollary}
+\begin{proof}
+Use the proof of Theorem~\ref{pt:analytic-transfer} for the
+fibre at $v_0$ to choose an embedding and integer $M$.
+The relative logarithm and its inverse are analytic jointly
+in the base and fibre near the identity above $v_0$.
+Indeed in relative \'etale coordinates the coefficients of
+a basis of relative invariant forms are analytic in both sets
+of variables. Integrate only in the fibre variables as before
+and apply the inverse function theorem leaving the base fixed.
+Shrink both polydiscs and choose $M$ large enough at the central
+fibre. By continuity all the multiplied sections now lie in the
+domain where the sum of their logarithms with integral
+coefficients can be exponentiated. The interpolation and
+specialization proof applies without further change. Use the
+tests for membership in $Z$ to obtain the displayed equality.
+\end{proof}
+
+The zero section gives a specialization injective on $\Gamma$.
+For comparison, the N\'eron-type specialization theorem in
+\cite[Theorem~2.21]{pt:feng-wibmer} gives injectivity on a Hilbert
+subset under its hypotheses. The conclusion here concerns
+simultaneous membership in specified constructible sets, and
+makes no Hilbert-subset assertion.

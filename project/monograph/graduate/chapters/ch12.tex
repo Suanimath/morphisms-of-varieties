@@ -1,0 +1,508 @@
+\lead{Fix a surface $S$ of general type. Two surjections onto $S$
+may induce the same map on rational cohomology. Ratios of two-forms
+then put their values in a common canonical fiber. If there are
+one-forms as well, the Albanese map supplies a second constraint.
+We shall see that, for $q\ge2$, at most two maps can survive both
+tests.}
+
+\topic{1}
+\roadmap{How small can the canonical square be for a given
+geometric genus?}
+{Separate the fixed and moving divisors. Restriction to a moving
+curve gives Clifford's inequality, unless the system is a pencil.}
+
+Let $S$ be a smooth connected minimal complex projective surface
+of general type. Set $K=K_S$, $k=K^2$ and $\chi=1-q+p_g$.
+The geography of surfaces\ix{geography of surfaces} concerns
+the possible pairs $(\chi,k)$. Since $K$ is nef and big, $k>0$.
+Noether's formula and the Bogomolov--Miyaoka--Yau
+inequality\ix{Bogomolov--Miyaoka--Yau inequality}
+\cite{txt:srfBarth} give
+\[
+          k+e(S)=12\chi,\qquad k\le9\chi,\qquad e(S)\ge3\chi>0.
+\]
+The strict positivity on the right will supply a coincidence point.
+
+Consider the canonical model\ix{canonical model}
+\[
+              S_{\rm can}=\operatorname{Proj}
+                              \bigoplus_{m\ge0}H^0(S,mK).
+\]
+For an integral curve $C$ with $KC=0$, the Hodge index theorem
+gives $C^2<0$ since an ample divisor detects its class.
+Adjunction gives $C^2=2p_a(C)-2$. Thus $C$ is a smooth rational
+curve of square $-2$. Conversely every such curve is perpendicular
+to $K$. The canonical model theorem \cite{cor:bomb} contracts
+exactly these configurations to rational double points and identifies
+$K$ with the pullback of the ample canonical class on the model.
+
+The first system $|K|$ can have base points or even be empty.
+Nevertheless its dimension gives a useful lower bound.
+
+\begin{theorem}[Noether's inequality]\label{txt:srfnoether}
+One has $K^2\ge2p_g-4$.
+\end{theorem}
+\begin{proof}
+We may assume $p_g\ge3$. Resolve the base points by
+$\beta:V\to S$, writing $\beta^*K=M+Z$ with $|M|$ free and
+$Z$ the fixed part. Then $h^0(M)=p_g$. Intersect $Z$ successively
+with the nef divisors $\beta^*K$ and $M$ to obtain
+\[
+                       k\ge\beta^*K\cdot M\ge M^2 .
+\]
+If the image is a surface, a general $D\in|M|$ is smooth and
+irreducible by Bertini. Restriction gives $h^0(D,\cO_D(D))\ge p_g-1$
+since its kernel on sections consists of multiples of the equation
+of $D$. This line bundle is special. Indeed
+$K_D-D|_D=K_V|_D$, and $D$ can be chosen outside the components of
+a fixed canonical divisor of $V$. Clifford's theorem gives
+\[
+           p_g-1\le h^0(D,\cO_D(D))\le 1+D^2/2\le1+k/2 .
+\]
+
+If the image is a curve, let $V\to B$ be the connected part of
+the Stein factorization, with general fiber $F$. Then $M$ comes
+from a degree $a$ bundle on $B$ with $p_g$ sections. Subtracting
+points one at a time gives $a\ge p_g-1$. In particular
+$M\equiv aF$. Put $C=\beta_*F$. Two general members of this
+family on $S$ are numerically equivalent and have no common
+component. Thus $C^2\ge0$ and $KC>0$ by the index theorem.
+If $KC=1$, adjunction makes $C^2$ odd, hence positive, and
+$kC^2\le1$. But $k\ge aKC\ge2$. Therefore $KC\ge2$ and in this
+case $k\ge2(p_g-1)$.
+\end{proof}
+
+\topic{2}
+\roadmap{What bound for a pullback fiber follows from the first
+canonical system?}
+{Recover the ratios of sections. A double cover illustrates the
+additional information in their common sign.}
+
+Let $X$ be an integral complex projective variety. Unless indicated
+otherwise, the pullback of a surjection $f:X\to S$ means its action
+on the whole rational cohomology ring. To bound a fiber it suffices
+to bound an arbitrary finite list of distinct maps in it.
+
+We shall use a reduction to a smooth source surface. Resolve $X$.
+Precomposition with a surjection preserves distinctness and preserves
+equality of pullbacks. Intersect the resolution with general very
+ample divisors down to a smooth connected surface. Each restricted
+map remains dominant, since the corresponding top self-intersection
+of an ample class on a general fiber is positive. For each pair
+the coincidence set is a proper closed subset. A general complete
+intersection lies in none of the finitely many such sets.
+The restrictions are therefore distinct and generically finite.
+
+Suppose the canonical map\ix{canonical map}
+$\phi_K:S\dashrightarrow\PP^{p_g-1}$ has surface image $W$.
+On a smooth source equality on $H^2$ gives equality on two-forms
+as actual forms. For $\eta\ne0$ and $\theta$ in $H^0(S,K)$,
+\[
+                 f^*\theta=((\theta/\eta)\circ f)\, f^*\eta .
+\]
+Dominance in characteristic zero gives $f^*\eta\ne0$. The ratios
+therefore determine $\phi_K f$, as in Proposition~\ref{txt:canon}.
+At a general point the values of the maps on our list are distinct
+and in one canonical fiber. Writing $\delta=\deg\phi_K$, we get
+\[
+           \#\{\text{maps on the list}\}\le\delta\le k/(p_g-2).
+\]
+Indeed $\delta\deg W=M^2\le k$ by two hyperplane sections. A
+general hyperplane section of $W$ spans its hyperplane, since the
+kernel of restriction of linear forms to it consists only of
+multiples of its equation by constants. On normalizing this
+integral curve we find at least $p_g-1$ independent sections of
+degree $\deg W$, proving $\deg W\ge p_g-2$.
+
+\begin{example}
+For a double cover $\pi:S\to\PP^2$ branched along a smooth octic,
+the root is $\cO(4)$. Thus $K=\pi^*\cO(1)$,
+$\pi_*\cO_S=\cO\oplus\cO(-4)$ and $(k,p_g)=(2,3)$. The canonical
+map is $\pi$. Two distinct lifts of the same dominant map through
+$\pi$ differ by the deck involution, by the quadratic equation at
+the generic point.
+
+In a local frame with $z^2=b(u,v)$ the canonical forms are
+$a(u,v)\,du\wedge dv/z$. They are regular at the branch divisor,
+as one sees using $db=2z\,dz$ and taking $b$ as a local parameter.
+The involution negates every form. Thus the two lifts, though
+indistinguishable by ratios, have opposite nonzero pullbacks on
+two-forms. The actual bound is one.
+\end{example}
+
+\subsection*{Retaining only the image in degree two}
+
+For a smooth projective source, suppose instead that the target
+varies and we are given only $U_f=f^*H^2(S,\QQ)$. For two smooth
+surfaces of general type with free canonical systems, equality of
+these subspaces determines the maps up to a unique target isomorphism
+if one target has $k<8\chi$. For a fixed such target with
+$k<8\chi$, the degree-two operator distinguishes the maps.
+See \supp{st:eight} and \supp{st:fixedtarget}.
+
+The number eight enters through the identity
+\[
+       \chi-\tfrac14e(S)=\tfrac12+p_g-\tfrac14b_2(S)
+                         =\tfrac14(k-8\chi).
+\]
+At an isolated fixed point with reciprocal multipliers, the same
+combination of the holomorphic and topological contributions is
+$|1-\lambda|^{-2}-1/4\ge0$. The proof constructs a common cover
+where this comparison can be averaged over a finite group. Equality
+$k=8\chi$ is delicate. In \supp{st:threshold} two \'etale double
+covers of nonisomorphic targets give the same $U_f$. Both targets
+have $k=16$, $p_g=3$, $q=2$, and are distinguished by their
+Albanese varieties.
+
+\subsection*{When the canonical image is a curve}
+
+A canonical pencil\ix{canonical pencil} still gives a common map
+to the image, but now the general fiber has dimension one.
+The normalization of the image can itself have a nontrivial finite
+cover in the Stein factorization.
+
+\begin{example}\label{txt:srfpencil}
+On $\FF_2$ let $C_0$ be the negative section and $F$ a fiber.
+Then $K_{\FF_2}=-2C_0-4F$. The generated tautological divisor
+$C_0+2F$ has square two and is trivial on $C_0$. Bertini gives a
+smooth general $B'\in|5(C_0+2F)|$ disjoint from $C_0$.
+Take the double cover $\pi:V\to\FF_2$ with branch divisor
+$C_0+B'\sim2(3C_0+5F)$.
+
+Over $C_0$ the ramification curve $R$ is rational and
+$2R=\pi^*C_0$, so $R^2=-1$. Contract it by $\beta:V\to S$.
+The two canonical formulas give
+\[
+          K_V=\pi^*(C_0+F),\quad K_V^2=0,\qquad
+          \beta^*K_S=R+\pi^*F,\quad K_S^2=1 .
+\]
+The last divisor pairs to zero with $R$ and nonnegatively with
+every other curve. Hence $K_S$ is nef and big, and $S$ is minimal
+of general type.
+
+All canonical sections on $V$ come from $|C_0+F|$, since
+$H^0(\FF_2,K_{\FF_2})=0$. Negative intersection forces $C_0$
+as a fixed component, leaving precisely $|F|$. We conclude
+\[
+        p_g(S)=2,\qquad |K_V|=2R+\pi^*|F|,\qquad
+                         |\beta^*K_S|=R+\pi^*|F|.
+\]
+Thus $|K_S|$ has a single simple base point. The moving system
+is free on $V$ and meets $R$ in degree one. A general member
+double covers a ruling line with six branch points, so has genus two.
+\end{example}
+\topic{3}
+\roadmap{How do one-forms improve the bound?}
+{Eliminate a translation by intersection with the diagonal. For
+a surface image use the Severi inequality. For a curve image use
+trace to isolate the fiber differentials that would distinguish
+two maps.}
+
+Let $q>0$ and write $a:S\to A$ for the Albanese
+morphism\ix{Albanese morphism}. For two surjections $f,g$ with
+equal pullbacks the difference $af-ag$ is constant on a resolution
+of the source by Lemma~\ref{txt:translation}. On a smooth surface
+section $V$ as above write $d=\deg(f|_V)$. K\"unneth decomposition
+of the diagonal class gives
+\[
+   \int_V(f,g)^*[\Delta_S]=\int_V(f,f)^*[\Delta_S]=d\,e(S)>0 ,
+\]
+where the last equality is the self-intersection formula.
+Thus $f,g$ coincide somewhere, so the constant is zero and
+$af=ag$ on all of $X$.
+
+\begin{theorem}\label{txt:srfalbmax}
+If $a(S)$ is a surface, a rational pullback fiber of surjections
+to $S$ contains at most two maps. When there are two, one is the
+other followed by a cohomologically trivial involution of $S$.
+\end{theorem}
+\begin{proof}
+Write $W=a(S)$. Choose a nonzero rational two-form $\eta$ on
+$W$ and define the intermediate field
+\[
+     L=\CC(W)\left(\frac{\theta}{a^*\eta}\ \middle|\
+                               \theta\in H^0(S,K)\right)
+                               \subset\CC(S).
+\]
+The Albanese equality and the equality on forms give a common
+embedding of $L$ in $\CC(X)$ for all our maps, using a resolution
+of the full source. Put $m=[\CC(S):L]$. We shall show $m\le2$.
+
+Let $T$ be a smooth minimal model of $L$. Resolve the induced
+rational map by $\beta:V\to S$ and $h:V\to T$, with $\beta$
+birational. Each canonical form of $S$ descends by construction
+to a rational two-form on $T$. A pole of order $j\ge1$ would
+pull back to order $-ej+e-1<0$ at a divisor of ramification index
+$e$ dominating the pole divisor. Indeed a transverse parameter
+pulls back to a unit times an $e$th power and the residue field
+extension is separable. This contradicts regularity on $V$. Thus
+$p_g(T)\ge p_g(S)$, with the reverse inequality by injective
+pullback to $V$.
+
+The rational map $T\dashrightarrow W\subset A$ extends since
+every exceptional rational curve on a resolution maps to a point.
+The $q$ independent one-forms of $A$ remain independent on $T$
+because their further pullbacks are independent on $S$.
+Pullback to $V$ gives the opposite inequality. Hence $q(T)=q$
+and $\chi(\cO_T)=\chi$. In particular $T$ has maximal Albanese
+dimension. The Severi inequality\ix{Severi inequality}
+\cite[Theorem~2.1]{srf:Pardini} gives $K_T^2\ge4\chi>0$.
+A ruled surface or the plane cannot have such Albanese image,
+and a minimal surface with $\kappa=0$ or $1$ has canonical square
+zero by Chapter~\ref{ch:11}. Thus $T$ is of general type.
+
+Now $K_V-\beta^*K$ is exceptional, and $K_V-h^*K_T$ is effective
+by ramification. Both pulled back canonical classes are nef, so
+the index theorem gives
+\[
+       k=\beta^*K\cdot K_V\ge\beta^*K\cdot h^*K_T
+                       \ge\sqrt{k\,mK_T^2}.
+\]
+Hence $9\chi\ge k\ge4m\chi$, proving $m\le2$. At most $m$
+embeddings extend the common embedding of $L$. In the quadratic
+case they differ by the field involution. The corresponding
+birational involution $u$ of $S$ is regular by minimality.
+If $g=uf$, then $f^*u^*=f^*$, and dominant pullback to a smooth
+projective resolution is injective. Thus $u^*=1$.
+\end{proof}
+
+Suppose next that $a(S)$ is a curve and let $p:S\to B$ be the
+connected part of the Stein factorization. All one-forms on $S$
+come from $A$ through $B$, and pullback from $B$ is injective.
+Thus $g(B)=q$. A general fiber $F$ has $F^2=0$, whence $KF>0$
+by the index theorem and $g(F)\ge2$ by adjunction.
+
+Recall that two nonconstant maps to a curve of genus at least two
+agree if their pullbacks on holomorphic one-forms agree. Indeed
+ratios give the same canonical map. The only ambiguity is the
+hyperelliptic involution, which negates the forms. For $q\ge2$
+this argument gives $pf=pg$. Applying it on the fibers requires
+one more step, since one-forms on $F$ need not extend to $S$.
+
+\begin{proposition}\label{txt:srfalbcurve}
+If $a(S)$ is a curve and $q\ge2$, each rational pullback fiber
+of surjections to $S$ is a singleton.
+\end{proposition}
+\begin{proof}
+If a distinct pair exists, reduce to a smooth source surface $X$
+keeping the maps distinct. Write $v=pf=pg$ and set
+\[
+          \mathcal E=p_*\omega_{S/B},\qquad
+          \mathcal E'=v_*\omega_{X/B}.
+\]
+Here $\omega_{S/B}=\omega_S\otimes p^*\omega_B^{-1}$, and similarly
+for $X$. The direct images are torsion-free on a smooth curve,
+hence locally free. At general $t$ their fibers are the spaces of
+holomorphic differentials on $S_t,X_t$, with a direct sum over the
+components of $X_t$ if necessary.
+
+Consider the maps
+\[
+ D=f^*-g^*:\mathcal E\to\mathcal E',\qquad
+ P=(\operatorname{Tr}_f-\operatorname{Tr}_g)D:\mathcal E\to\mathcal E .
+\]
+They are defined everywhere by taking pullbacks and traces on
+absolute top forms before tensoring with $\omega_B^{-1}$.
+For trace one sums over sheets on the \'etale locus. A proper
+generically finite surface map is finite outside finitely many
+target points. At a general branch point take coordinates
+$(z,w)\mapsto(z^e,w)=(u,w)$. The sum for $z^jdz\wedge dw$
+vanishes unless $e\mid j+1$, and then is a multiple of
+$u^{(j+1)/e-1}du\wedge dw$, regular for $j\ge0$. Extend across
+the remaining points by Hartogs' theorem.
+
+On a general fiber these are the usual operations on differentials,
+as is seen by wedging with a base differential. Change of variables
+makes trace adjoint to pullback for $i\int\alpha\wedge\overline\beta$.
+Thus $P_t=D_t^\dagger D_t$ is diagonalizable and
+$\ker P_t=\ker D_t$.
+
+The characteristic polynomial of $P$ has constant coefficients,
+being defined by global functions on the projective curve $B$.
+Choose a polynomial equal to one on the distinct nonzero roots
+and zero at zero. Applied to $P$ it is idempotent on general fibers,
+hence everywhere. Polynomial interpolation of the reciprocals of
+the nonzero roots similarly gives an inverse for $P$ on the image
+$\mathcal I$ of this projector. On the complementary summand $P$
+vanishes. These identities extend from the general fibers as
+identities of bundle maps.
+
+Fujita's semipositivity theorem \cite{srf:CD} makes $\mathcal E$
+nef. Hence $\deg\mathcal I\ge0$ since it is a quotient.
+If $\mathcal I\ne0$, Riemann--Roch gives
+\[
+ h^0(B,\omega_B\otimes\mathcal I)
+        \ge\deg\mathcal I+(q-1)\operatorname{rk}\mathcal I>0 .
+\]
+But $D$ tensored with $\omega_B$ kills
+$H^0(B,\omega_B\otimes\mathcal E)=H^0(S,K)$ by hypothesis.
+So does $P$, contradicting its invertibility on $\mathcal I$.
+Thus $P=0$ and $D_t=0$ for general $t$. Each component of a
+general $X_t$ maps nonconstantly to $S_t$, since only finitely
+many curves are contracted. The curve argument gives equality
+there and hence on $X$, a contradiction.
+\end{proof}
+
+Over an elliptic base the rank term disappears. A nontrivial
+degree-zero line bundle on an elliptic curve has no sections,
+so the same positivity argument no longer works.
+
+\subsection*{Integral coefficients}
+
+For $q\ge2$ the last two results reduce the integral problem to
+the involution $u$ in Theorem~\ref{txt:srfalbmax}. For a fixed
+such $u$, put $T_j=(u^*-1)H^j(S,\ZZ)$. These finite groups are
+zero except possibly in degrees two and three, since $H^1$ is
+torsion-free. Directly from functoriality,
+\[
+               (uf)^*=f^*\ \text{over }\ZZ
+                \quad\Longleftrightarrow\quad
+                      f^*T_2=f^*T_3=0.
+\]
+For the minimal surfaces considered here the integral calculation
+in \supp{ia:q2} gives $T_2=H^2(S,\ZZ)_{\rm tors}\ne0$, elementary
+abelian of exponent two, whenever the rational exception occurs.
+Thus no such $u$ fixes all integral classes. A generically finite
+map of odd degree cannot kill $T_2$, since pushforward after
+pullback on a resolution multiplies by the degree. Higher relative
+dimension allows even a map with connected fibers to kill both
+groups. For the precise hypotheses and construction with normal
+projective source see \supp{ia:surjections}.
+
+\topic{4}
+\roadmap{Which data remain useful when $p_g=q=0$?}
+{Bicanonical characters give a test on automorphisms. Marking a
+pluricanonical curve supplies a varying Jacobian even when all
+middle cohomology has type $(1,1)$.}
+
+A regular surface\ix{regular surface} has $q=0$. If also $p_g=0$,
+the entire middle cohomology has type $(1,1)$, so its Hodge
+decomposition is constant in a locally marked smooth family.
+For $m\ge2$, vanishing applied to $(m-1)K$ and Riemann--Roch give
+\[
+           P_m=\chi+\tfrac12m(m-1)k,\qquad P_2=1+k
+                         \quad\text{when }p_g=q=0 .
+\]
+For $k\ge5$ the bicanonical system\ix{bicanonical system} $|2K|$
+is free. A base point would give by Reider's theorem
+\cite{srf:Reider} an effective divisor $D$ with
+$(KD,D^2)=(0,-1)$ or $(1,0)$. Both violate the parity of
+$D^2+KD$ from Riemann--Roch. Bicanonical sections are locally
+multiples of $(du\wedge dv)^{\otimes2}$, with no natural class
+in ordinary $H^2$. Chapter~\ref{ch:9} computes their character.
+In the next chapter even a single eigenspace will restrict the
+fixed locus.
+
+\subsection*{One marked curve}
+
+For any smooth connected $C\in|rK|$ adjunction gives
+\[
+                    g(C)=1+\tfrac12r(r+1)k.
+\]
+The principally polarized Jacobian recovers $C$ by the curve
+Torelli theorem of Chapter~\ref{ch:21}. If $r$ is given, its
+dimension already recovers $k$. To recover the pair one must
+extend an isomorphism of curves to the ambient surfaces.
+
+The extension argument in \supp{st:canonical} gives the sufficient
+uniform bound $r\ge17$. The refined argument in \supp{st:optglobal}
+works for every $r\ge11$. In fact, for two smooth connected
+members with exponents $r,s\ge11$ on smooth minimal complex
+projective surfaces of general type, an isomorphism of the curves
+forces $r=s$ and extends uniquely, by \supp{st:unknown-exponent}.
+Thus the exponent need not be supplied. At $r=11$ the genera for
+$k=1,2$ are $67,133$. Each smaller positive exponent has separate
+counterexamples, even with ample canonical class, in \supp{st:tenth}.
+Chapter~\ref{ch:34} explains the role of lifting sections in two
+degrees.
+
+The differential is a different matter. Fix $r\ge11$ and consider
+first-order deformations of $(S,C)$ with special fiber identified
+and with $C\sim rK$ preserved. No auxiliary polarization is required
+to lift. Let $E_1,\ldots,E_N$ be the individual $(-2)$-curves.
+Since $CE_j=0$ and $C$ is irreducible of positive canonical degree,
+each $E_j$ misses $C$. For the map $\mathcal P$ to the periods of
+the marked curve, \supp{st:kernel} with the vanishing in
+\supp{st:eleven} gives
+\[
+ \ker d\mathcal P\simeq H^1(S,T_S(-C))
+              \simeq\bigoplus_{j=1}^N H^1(E_j,N_{E_j/S}).
+\]
+
+To interpret this identity, observe that $|(r+1)K|$ embeds $C$
+by a subsystem of its canonical series. Thus $C$ is nonhyperelliptic
+and an infinitesimally stationary period makes the curve stationary.
+After trivializing its deformation, changes between local
+trivializations of the pair are vector fields vanishing along $C$.
+Their normal components along $E_j$ measure the obstruction to
+lifting $E_j$. The assertion that these independent obstructions
+exhaust the kernel, including the effect of $C\sim rK$, is treated
+in Theorem~\ref{txt:markedlocal}. Since
+$N_{E_j/S}=\cO_{\PP^1}(-2)$ each contributes one dimension. The
+differential is injective precisely for ample $K$. Requiring the
+individual exceptional curves to lift kills this kernel.
+
+\begin{example}
+Take four general cubic forms $A,B,F,D$ in $\PP^3$ and consider
+the family in $\PP^3\times\PP^1$ given by
+\[
+               Av=(F+tD)u,\qquad (F-tD)v=Bu .
+\]
+Projection eliminates $[u:v]$ and gives $AB=F^2-t^2D^2$.
+At zero this sextic has $27$ nodes at the transverse intersection
+$A=B=F=0$. Elsewhere smoothness follows from Bertini on $A\ne0$
+and the nonvanishing of $B\,dA$ where $A=F=0$, $B\ne0$.
+The incidence surface replaces each node by a line. The two
+equations have independent differentials in $A,B,F$ along each
+such line, giving a smooth family near zero. Adjunction gives
+$K=\cO(2,0)$ on the central surface, nef with $K^2=24$.
+
+For instance take $r=14$. A general hypersurface of degree $2r$
+in the first factor misses the nodes. Its cut is smooth and
+connected by Bertini and vanishing. This curve stays constant
+modulo $t^2$, since the sextic does and projection is an isomorphism
+near the curve.
+
+If the surface were constant to first order each exceptional line
+would lift. Since $D$ misses the nodes we may use $x=A/D,y=B/D,z=F/D$
+as local coordinates at one of them. On a lifted line they would
+equal $t\alpha,t\beta,t\gamma$ with constant coefficients, since
+the central functions vanish and regular functions on $\PP^1$ are
+constant. The equations demand
+\[
+                 \alpha v=(\gamma+1)u,\qquad
+                       (\gamma-1)v=\beta u
+\]
+identically on the line. This gives both $\gamma=-1$ and
+$\gamma=1$. Thus a projective deformation can move the surface
+while all periods of the marked curve are stationary to first order.
+See \supp{st:node}.
+\end{example}
+
+\begin{problems}
+\item\worked{12.1} Let a double plane be branched along a smooth
+curve of degree $2d$, $d\ge4$. Find $p_g,K^2$ and show that the
+pullback determines a surjection to this surface uniquely.
+\item\label{problem:12.2} For Example~\ref{txt:srfpencil} compute
+$\chi(\cO_S)$ and $q$. Use adjunction on $S$ to recover the genus
+of the image of a general moving curve on $V$. Explain its
+smoothness after contraction.
+\item\label{problem:12.3} Prove that the field in
+Theorem~\ref{txt:srfalbmax} is independent of $\eta$. What
+stronger conclusion follows when $K_S^2<8\chi$?
+\item\label{problem:12.4} On the Fermat quintic of Chapter~\ref{ch:9}
+let a primitive fifth root act with weights $1,2,3,4$ on the
+coordinates. Prove freeness and find $K^2,p_g,q$ of the quotient.
+\end{problems}
+\hint{2}{Apply \eqref{txt:srfdoubles} before contracting $R$.
+A moving member meets $R$ transversely in one point. Its image is
+a canonical curve.}
+\hint{3}{Two nonzero rational top forms differ by an element of
+$\CC(W)^*$. Return to $k\ge4m\chi$.}
+\hint{4}{Every nontrivial power has four distinct weights.
+Check the coordinate points, divide $K^2$ and $\chi$ by the
+degree, and pull one-forms to the quintic.}
+\reading{For the canonical model see Bombieri \cite{cor:bomb}.
+Pardini \cite{srf:Pardini} proves the Severi inequality used
+above. The three ranges of irregularity are treated further in
+\supp{srf:qbig}, \supp{srf:qone} and \supp{srf:regpencil}.}

@@ -1,0 +1,2035 @@
+\section{The growth of joint degrees}
+\label{srf:degreeeventualsection}
+\roadmap{If the degrees of joint images of pairs are bounded, how do the
+maximal degrees for longer tuples grow?}{First bound the degree contributed by one further field in a
+compositum. In the transitive action on sheets, find a normal
+subgroup whose orbit size realizes the resulting integer. Lifting
+tuples of its orbits identifies a least finite quotient and gives
+the degree at every length.}
+
+Recall that $J_s(Y)$ records the largest degree of a projection of
+a joint image of $s$ maps with the same pullback. Joining one more
+map enlarges a compositum of fields. There are two separate
+questions. How much degree does this cost for a long tuple, and
+what geometric information is lost by ignoring its first few
+entries?
+
+\subsection{An integer multiplier}
+We first ignore the origin of the fields. Once a finite extension
+has made every individual relative degree as small as possible, it
+gives an upper bound for every compositum. Deleting one field at a
+time from a maximizing tuple shows when this bound forces an exact
+recursion.
+
+Let $K$ be a field and let $\mathcal L$ be a nonempty family of
+finite extensions of $K$ in one overfield, of bounded degrees.
+For $s\ge1$ put
+\[
+    j_s=\max_{L_2,\ldots,L_s\in\mathcal L}
+                  [L_2\cdots L_s:K],\qquad j_1=1 .
+\]
+Repetitions are allowed. The maximum over an infinite family
+exists because the possible degrees are bounded integers.
+
+\begin{proposition}\label{srf:degreeeventual}
+Put
+\[
+        m=\min_{F/K\ {\rm finite}}\;\max_{L\in\mathcal L}[FL:F],
+\]
+where $F$ is taken inside the same overfield. The minimum is
+attained by a finite compositum of members of $\mathcal L$.
+If $F$ attains it and $b=[F:K]$, then for $s\ge1$
+\[
+        m j_s\le j_{s+1}\le b m^s,\qquad
+        j_{s+1}=m j_s\quad\text{for}\quad
+                 s>\frac{\log b}{\log(1+1/m)} .
+\]
+One can choose a single infinite list realizing $j_s$ for
+every sufficiently long initial segment.
+\end{proposition}
+\begin{proof}
+A finite compositum realizing $j_s$ can be enlarged by a member
+of degree at least $m$ over it. Conversely, after adjoining
+$F$ every successive degree is at most $m$. This proves the
+first two inequalities. Denote the minimum restricted to finite composita of members of $\mathcal L$ by $m'$. The lower bound can be iterated with $m'$ because every maximizing tuple gives just such a compositum. Thus
+\[
+                   (m')^s\le j_{s+1}\le b m^s .
+\]
+Taking $s$th roots and passing to the limit gives $m'\le m$. The reverse inequality follows from the definitions.
+
+If $j_{s+1}>m j_s$, take $s$ fields realizing $j_{s+1}$.
+Dropping any one leaves a degree at most $j_s$, so adjoining
+it to all the others costs at least $m+1$. Adjoining it to
+any subset of the others costs at least as much, by base
+change of field extensions. Thus
+\[
+                         (m+1)^s\le j_{s+1}\le b m^s .
+\]
+This gives the claimed threshold. Beyond it start from a
+maximizing tuple and keep adjoining a field of relative degree
+at least $m$. Equality at every subsequent length forces each
+of these choices to be maximizing.
+\end{proof}
+
+For $Y$ normal complex projective with $J_2(Y)<\infty$ use
+$K=\mathbb C(Y)$, $\mathcal L=\{K\,\sigma K:\sigma\in G\}$
+and the overfield $\Omega$ of Section~\ref{cor:field}.
+The identity \eqref{cor:jointformula} gives $j_s=J_s(Y)$.
+Adjoining one more translated field is legitimate here even
+when the original source admits no further map. Normalize
+$Y$ in the enlarged compositum. Each of the specified
+embeddings still belongs to $G$, and its image field lies in
+the new compositum. Theorem~\ref{cor:main} realizes the whole
+list on this one normal finite source. Thus the proposition
+concerns variation of the source.
+
+\subsection{Lifting orbits of tuples}
+For a geometric interpretation we need to impose two conditions at
+once. We want a large orbit of tuples on a quotient and a lift that
+retains the largest possible contribution from every coordinate.
+The following group argument constructs the quotient and then makes
+these choices successively.
+
+Here we work with groups, independently of the characteristic.
+Let $G$ act transitively on $X=G/H$. For a finite nonempty
+$S\subset X$ let $U_S$ denote its pointwise stabilizer.
+Assume that all $H$-orbits have size at most $r<\infty$. Put
+\[
+                     m=\min_S\max_{x\in X}|U_S x| .
+\]
+For the action of Section~\ref{cor:field} this is the integer
+of Proposition~\ref{srf:degreeeventual}. Indeed by translation
+one may require $H\in S$. Then $U_S$ is the pointwise
+stabilizer in the field automorphism group of the corresponding
+compositum. It lies in $H\subseteq G$. The orbit size is
+precisely the relative degree of the new field by separability
+and extension of embeddings to $\Omega$. This uses the
+finite-compositum form of the minimum.
+
+\begin{lemma}\label{srf:degreestrong}
+There is a normal subgroup $N$ containing a finite tuple
+stabilizer whose orbits all have size $m$. If $G$ is a
+topological group with $H$ compact open, then $N$ is
+compact open.
+\end{lemma}
+\begin{proof}
+We recall the finite-intersection construction of Bergman
+and Lenstra \cite{cor:berglen}, keeping track of its orbit
+size. Call $S$ strong when its maximum is $m$. Finite
+supersets of strong sets are strong. For strong $S$ let $N_S$
+be the subgroup preserving every $U_S$-orbit of size $m$
+setwise. It contains $U_S$. For $S\subseteq S'$ strong,
+every such orbit for $S'$ is one for $S$, so
+$N_S\subseteq N_{S'}$. The directed union $N$ is normal
+by equivariance.
+
+For each $S$ choose a point $y$ of a size-$m$ orbit. The
+group $N_S$ moves $y$ to at most $m$ points. Its stabilizer
+of $y$ has orbits of size at most $r$ everywhere, being
+a subgroup of a conjugate of $H$. Thus every orbit of $N_S$
+has size at most $mr$. The same holds for $N$ by directedness.
+Fix a strong $S_0$. The subgroup $U_{S_0}$ has finite index
+in $N$, since the whole finite tuple $S_0$ has finite
+$N$-orbit. Take finitely many coset representatives in the
+directed union to see that $N=N_S$ for one strong
+$S\supseteq S_0$. Hence some $N$-orbit has size $m$.
+All have that size by transitivity and normality.
+The topological assertion follows since a finite tuple
+stabilizer is compact open in this case.
+\end{proof}
+
+\begin{lemma}[Lifting orbits on blocks]\label{srf:degreegoodblocks}
+Suppose $N$ is normal, contains a finite tuple stabilizer and
+has orbits of size $m$. For compact open $H$, it suffices in
+the inclusion hypothesis that $N$ be open and contain
+$\operatorname{core}_G H$. Call the $N$-orbits blocks and write
+\[
+          A=G/N,\qquad P_0=HN/N,\qquad Z=A/P_0 .
+\]
+Thus $P_0$ is finite and $Z$ is the block set. Fix $x_0=H$.
+For $s\ge1$,
+\[
+ \max_{\mathbf x\in X^{s-1}}|H\mathbf x|
+           =m^{s-1}\max_{\mathbf z\in Z^{s-1}}|P_0\mathbf z|.
+\]
+If $A$ is the group of points of an algebraic group of finite
+type over an algebraically closed field, then inside any
+nonempty Zariski open in $Z^{s-1}$ one may choose a block
+tuple $\mathbf z$ and a lift $\mathbf x$ with
+\[
+  |H\mathbf x|=m^{s-1}|P_0\mathbf z|,\qquad
+  \operatorname{im}\big(\operatorname{Stab}_H(\mathbf x)
+                    \to P_0\big)=\operatorname{Stab}_{P_0}(\mathbf z).
+\]
+The same equalities hold on each initial segment. In particular
+one may impose any further nonempty open condition compatible
+with a maximal block orbit.
+\end{lemma}
+\begin{proof}
+For the assertion about open subgroups, intersect the conjugates
+of $H$ inside the compact group $H$. Their intersection is
+contained in $N$, so a finite intersection is contained in $N$.
+Finiteness of $P_0$ follows since a finite tuple has finite
+$H$-orbit.
+
+Suppose some points have already been chosen, starting with $x_0$,
+and let $U$ be their pointwise stabilizer. Choosing the next point
+in a block $z$ costs an orbit of size at most $m\cdot |Uz|$. We
+obtain equality if $U\cap N$ acts transitively on $z$, since this
+subgroup fixes all blocks. Call such a block good at this step.
+
+The set of good blocks meets every subset whose finitely many
+translates cover $Z$. Indeed otherwise finitely many translates
+of the bad blocks cover $Z$. The intersection of the corresponding
+conjugates of $U\cap N$ contains a finite tuple stabilizer.
+By definition of $m$ it has an orbit of size at least $m$.
+This orbit fills its entire block, so that block is good for
+each conjugate, a contradiction.
+
+In the algebraic group case every nonempty open has such a
+finite covering by translates by quasi-compactness. Hence
+the good blocks are Zariski dense. One may choose a tuple
+in a prescribed nonempty open successively, choosing a good
+block in the projection of that open on the next coordinate,
+and then any point of the block. At each step the remaining
+open in the fibre is nonempty. The projection of an open
+in a product of varieties is open. The stabilizer image
+after adjoining this new point is precisely the stabilizer of
+its block in the preceding image. Indeed an element preserving
+the block can be corrected by $U\cap N$ to fix the point, by
+goodness. Also the size of the point orbit under $U$ is
+$m$ times the size of the associated block orbit. Multiplying
+the successive indices gives the asserted equalities.
+
+For the first formula the upper bound follows from block size.
+In the algebraic group case the tuples of maximal block orbit
+size form a nonempty open since $P_0$ is finite. Here are
+details giving the reverse inequality for abstract groups
+as well. Fix a maximizing block tuple. In each coordinate
+require that every element of $P_0$ which moves that coordinate
+still move its replacement. This gives a nonempty subset of
+$Z$ whose inverse image in $A$ is the complement of finitely
+many cosets of subgroups. Indeed $p\in P_0$ fixes $aP_0$ if
+$a^{-1}pa\in P_0$. For each specified value of the conjugate
+the solution set is empty or a coset of a centralizer.
+
+Every nonempty complement of finitely many cosets covers its
+group by finitely many translates. To see this, take a coset
+of a common finite-index subgroup through a point of the
+complement to avoid all the excluded cosets of finite-index
+subgroups. Work inside this coset by translation. The remaining
+exclusions are finitely many cosets $a_iH_i$, $1\le i\le t$,
+of subgroups of infinite index. Choose $t+1$ translating
+elements so that, for each $i$, the $t+1$ translates of
+$a_iH_i$ are disjoint. At each choice one need only avoid
+finitely many cosets of infinite-index subgroups. This is
+possible by the coset covering lemma of Neumann
+\cite{srf:degreeneumann}. Indeed in a hypothetical finite
+cover by such cosets, choose an unused coset of one subgroup.
+It is covered by cosets of the others. Translating that
+cover onto each used coset of the chosen subgroup eliminates
+the subgroup, giving a contradiction by induction. Now any
+point belongs to at most $t$ of the translated exclusions.
+This proves the covering assertion, also in the original
+group by finite index.
+
+Consequently at each step the required replacements include
+a good block. Proceeding as before gives a lift with all the
+stabilizer and orbit equalities. The new block tuple still
+has maximal orbit by its choice.
+\end{proof}
+
+\subsection{The least quotient}
+We now return to a normal complex projective target $Y$. The blocks
+in the preceding construction give an intermediate field and hence
+a finite quotient of $Y$. To prove minimality we compare this field
+with every quotient whose tuples have uniformly bounded joint
+degree.
+
+\begin{theorem}\label{srf:degreeleast}
+Suppose $J_2(Y)<\infty$. Among the finite $P$-isomorphisms out
+of $Y$ whose targets have bounded joint degrees of all lengths
+there is a unique least quotient up to isomorphism,
+\[
+                          q_*:Y\longrightarrow Q_* .
+\]
+Here least means that every other such arrow factors through
+$q_*$. These are exactly the first arrows that occur in the
+diagrams of Theorem~\ref{cor:paircriterion}. The degree of
+$q_*$ is the integer $m$ of Proposition~\ref{srf:degreeeventual}.
+Put $\beta=J_\infty(Q_*)$. Then
+\begin{equation}\label{srf:degreealllengths}
+                J_s(Y)=m^{s-1}J_s(Q_*)\quad(s\ge1)
+\end{equation}
+and, in particular,
+\[
+               J_s(Y)=\beta\,m^{s-1}
+                  \quad(s\ge1+\lfloor\log_2\beta\rfloor).
+\]
+\end{theorem}
+\begin{proof}
+Use the group $N$ of Lemma~\ref{srf:degreestrong}. By
+Lemma~\ref{cor:intermediate} the subgroup $H_*=NH$ defines
+$q_*$ of degree $[H_*:H]=m$. The stabilizer for $Q_*$
+is the same group $G$ on the common cohomology space, with
+point subgroup $H_*$. The core of $H_*$ contains $N$,
+so \eqref{cor:jointcore} gives $J_\infty(Q_*)<\infty$.
+
+For another finite $P$-isomorphism to $Q$ write $H_Q$
+for the subgroup fixing $\mathbb C(Q)$ pointwise. If
+$J_\infty(Q)<\infty$, its core $N_Q$ is open, since it is
+closed of finite index in $H_Q$. It contains the core of $H$.
+Hence $N\cap N_Q$ contains a finite tuple stabilizer by
+compactness, as in Lemma~\ref{srf:degreegoodblocks}. Its
+maximum orbit size is at least $m$, and its orbits all have
+the same size by normality. They therefore coincide with
+the $N$-orbits. This gives
+$H_*=(N\cap N_Q)H\subseteq H_Q$, proving the factorization
+and uniqueness.
+
+If $J_\infty(Q)$ is finite, the fixed Galois cover for $Q$
+in Theorem~\ref{cor:listcriterion} supplies the desired diagram.
+Conversely, let such a diagram be given and mark
+$\mathbb C(T)=L$ over $\mathbb C(Q)$. Every translated field
+$\sigma\mathbb C(Q)$, $\sigma\in G$, lies in $L$. In fact
+realize the pair $1,\sigma$ by Theorem~\ref{cor:main} and
+use the diagram on a common cover. The first lift has image
+field $L$ by the Galois property, and composing it with an
+automorphism of $T$ leaves that image field fixed. One may
+work in a larger algebraically closed field containing the
+function field of the common cover and extending the original
+marking if the cover has positive relative dimension.
+Consequently the joint fields for $Q$ have bounded degree.
+
+Replace $N$ by the core of $H_*$. The old $N$ is normal and
+contained in $H_*$, hence lies in that core. The core preserves
+each block, while the old group already acts transitively on each
+one. The orbits are therefore unchanged. With the notation of
+Lemma~\ref{srf:degreegoodblocks},
+the first point $x_0=H$ is fixed by $H$, and $H$ maps onto
+$P_0=H_*/N$ of order $\beta$. By \eqref{cor:jointformula},
+$J_s(Y)$ is the largest orbit size of $H$ on tuples of $s-1$
+further points, and $J_s(Q_*)$ is the corresponding maximum
+for $P_0$ on block tuples. Apply
+Lemma~\ref{srf:degreegoodblocks} to obtain
+\eqref{srf:degreealllengths}.
+
+Finally a faithful action of a finite group of order $\beta$
+admits a tuple of at most $\lfloor\log_2\beta\rfloor$ points
+with trivial stabilizer. Keep adding a point moved by the
+current nonidentity stabilizer. Its order falls by a factor
+of at least two at each step. The action of $P_0$ on the
+blocks is faithful by the choice of core. This proves the
+last formula.
+\end{proof}
+
+\begin{corollary}\label{srf:degreeprime}
+The multiplier $m$ divides $J_2(Y)$ and is one exactly when
+$J_\infty(Y)<\infty$. If $J_2(Y)$ is prime and $J_\infty(Y)$
+is infinite, then
+\[
+                 J_s(Y)=J_2(Y)^{s-1}\qquad(s\ge1).
+\]
+In that case two surjections have equal pullbacks precisely
+when their composites with $q_*$ differ by postcomposition
+with an automorphism of $Q_*$ fixing $P(Q_*)$ pointwise.
+\end{corollary}
+\begin{proof}
+The first statements follow from \eqref{srf:degreealllengths}.
+In the prime case $m=J_2(Y)$, so $J_2(Q_*)=1$ and hence
+$J_\infty(Q_*)=1$ by \eqref{cor:jointformula}. Apply
+Theorem~\ref{cor:listcriterion} to $Q_*$ with the trivial
+cover and use the $P$-isomorphism.
+\end{proof}
+
+\subsection{A limit for the number of maps}
+
+The degree estimate counts a joint image, while $M_Y(D)$ counts
+maps. To pass from one to the other, fix a finite tuple and repeat
+it on disjoint translates. Taking a compositum over a stable field
+makes the degree cost of each repetition independent of the chosen
+translate.
+
+For $Y$ as above,
+write $M_Y(D)$ for the supremum of $|R_f|$ as the normal
+projective source and the map vary with finite Stein degree
+at most $D$. We use characteristic-free field notation first.
+
+\begin{lemma}[Repeating a tuple over a fixed field]\label{srf:degreerepeat}
+Let a group $G$ act on a field $\Omega$ by automorphisms,
+let $K\subseteq\Omega$ be a subfield and let $H$ be its
+pointwise stabilizer. Suppose $G/H$ is infinite and that
+there is a $G$-stable subfield $L$ such that $K,L$ are
+finite over $E=K\cap L$. Write $a=[K:E]$ and $b=[L:E]$.
+For finite tuples $\mathbf x$ of distinct points $\sigma_i H$
+of $G/H$ starting at $H$ put
+\[
+    R_{\mathbf x}=\prod_i \sigma_i K,\quad
+    d(\mathbf x)=[R_{\mathbf x}:K],\quad
+    t(\mathbf x)=[LR_{\mathbf x}:L],
+\]
+where the product of fields means compositum. Define
+$M(D)=\sup_{d(\mathbf x)\le D}|\mathbf x|$. Then
+\begin{equation}\label{srf:degreecoefficient}
+     \lim_{D\to\infty}\frac{M(D)}{\log_2 D}
+           =\sup_{\mathbf x}\frac{|\mathbf x|}{\log_2 t(\mathbf x)}
+                        \ \in (0,\infty] ,
+\end{equation}
+with a zero denominator interpreted as $+\infty$.
+\end{lemma}
+\begin{proof}
+All fields in the compositum with $L$ have finite degree
+over $L$, since $L$ is stable. We have
+$t(\mathbf x)\le a\, d(\mathbf x)$, so the upper limit is at
+most the displayed supremum when the latter is finite.
+
+Fix one tuple. For every $h\ge1$ choose $h$ pairwise disjoint
+left translates of the tuple in $G/H$, including itself.
+Indeed each forbidden equality excludes a coset of a conjugate
+of $H$, of infinite index, so the coset argument in
+Lemma~\ref{srf:degreegoodblocks} applies. Each translated
+field $LR_{\mathbf x}$ has the same degree $t=t(\mathbf x)$
+over $L$. Their compositum contains $K$ and has degree over
+$K$ at most $b t^h/a$. Consequently
+\[
+                  M(b t^h/a)\ge h|\mathbf x|.
+\]
+For $t=1$ this gives infinitely many points at bounded degree.
+Otherwise take $h=\lfloor\log_t(aD/b)\rfloor$ for large $D$.
+The lower limit is at least $|\mathbf x|/\log_2 t$.
+Taking the supremum proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{srf:degreerate}
+If $J_2(Y)<\infty$ and $M_Y=\infty$, the limit of
+$M_Y(D)/\log_2 D$ exists in $(0,\infty]$. Its value is
+\eqref{srf:degreecoefficient} for the field $L$ of the
+least Galois cover of $Q_*$ in Theorem~\ref{srf:degreeleast}.
+If $m>1$ the limit is at least $1/\log_2 m$. For $m=1$
+the counts are unbounded at a fixed degree.
+\end{corollary}
+\begin{proof}
+Here $L=\Omega^N$ with $N=\operatorname{core}_G H_*$, so
+$L$ is $G$-stable and $K\cap L=\mathbb C(Q_*)$ since $NH=H_*$.
+Every tuple in the lemma is realized on the normalization of
+$Y$ in $R_{\mathbf x}$ by Theorem~\ref{cor:main}. Conversely
+the joint degree of any tuple in one pullback fibre divides
+its finite Stein degree. Thus $M(D)=M_Y(D)$. Finally apply
+the lemma to the one-point tuple, for which
+$[LK:L]=[N:N\cap H]=m$.
+\end{proof}
+
+\section{Degree-independent bounds from relative abelian varieties}
+\label{srf:degreefree}
+\roadmap{When can one bound the number of surjections with equal pullbacks
+independently of the source and of its degree?}{For a common fibration, study the translations induced on an
+abelian image of its geometric generic fibre. Heights and
+divisorial monodromy leave only a factor with finite local
+monodromy. For curves of genus at least two with a common
+differential, identify the product quotient responsible for
+unboundedness and use degenerations of elliptic curves to bound the
+finite case.}
+
+All varieties in this section are complex and projective unless
+an open is specified. The index $M_Y$ of Theorem~\ref{cor:finite}
+allows the source and the finite Stein degree to vary. It can
+be infinite even for a fixed smooth surface with ample canonical
+bundle, as will be seen in Theorem~\ref{cor:lower}. Products
+with curves of genus at least two give the same obstruction in
+all higher dimensions. We give a criterion that uses the
+monodromy of abelian varieties attached to a common fibration.
+Both the base and the fibre can have arbitrary dimension.
+
+\subsection{Translations on a geometric generic fibre}
+Even when the degree of the source is unbounded, a pair of maps
+supplies a finite correspondence on the generic fibre. We project
+these correspondences to an abelian variety and work with their
+translation parameters. The two steps are to bound the heights of
+successive multiples of a parameter and to control its behaviour at
+divisorial valuations.
+
+Let $\pi:Y\dashrightarrow B$ be dominant with geometrically
+integral generic fibre, where $Y$ is normal and $B$ is smooth
+of positive dimension. We study lists of surjections from one
+normal projective variety to $Y$ with equal pullback on $P(Y)$
+and equal composite with $\pi$. The latter equality is automatic
+for a common observation of Theorem~\ref{cor:rat}. A \emph{pair}
+below means two members of such a list.
+Take a finite extension $k$ of $\mathbb C(B)$ and choose a smooth
+projective model $B'$ of $k$ mapping to $B$. Write
+$\mathcal Y\to B'$ for the normalization of the component
+dominating $B'$ in the base change of the closed graph of $\pi$.
+Its generic fibre is denoted by $F$.
+
+By Theorem~\ref{cor:main} each pair is represented on a common
+finite source by finite maps $p,q:S\to Y$. Their joint image,
+on taking the geometric generic fibre over $B$, gives one or more
+irreducible correspondences $D$ on $F_{\bar k}$. A joint image
+integral over the original field may split over $\bar k$. We keep
+every component, since the translation associated with a pair can
+depend on this choice. Both projections are finite surjective,
+including on the normal graph models over a further base extension
+on which the component is defined. In fact the closed graph of the
+common base map on $S$ maps properly to the two graphs on $Y$
+with finite fibres by finiteness of $p,q$. Taking a dominant
+component after base change and normalizing preserves finiteness.
+This also applies over a discrete valuation ring of the base,
+using the models obtained by base change and normalization.
+In particular this argument does not assume that an arbitrary
+resolution still carries finite projections.
+
+Let $a:F\dashrightarrow A$ be a rational map to an abelian
+variety over $k$. Suppose that on every $D$ the two maps to $A$
+differ by a translation
+\begin{equation}\label{srf:degreetranslate}
+                        a(y')=a(y)+c_D .
+\end{equation}
+Equivalently the two pullbacks of every invariant one-form on
+$A$ agree. Indeed a rational map with zero differential is
+constant on a geometrically integral variety in characteristic
+zero. The set $\Gamma$ of all $c_D\in A(\bar k)$ is a group.
+The diagonal gives zero, reversing a pair gives the negative,
+and a component of a fibre product dominating the middle factor
+gives the sum. For the last operation, the component is obtained
+on a finite extension of the generic base. Its image occurs in
+the composition of the original correspondences over $Y$.
+Taking a component dominating the middle $Y$ and normalizing
+gives another pair, since the equalities of pullbacks persist
+on that component. This verifies closure using the entire
+collection of pairs. The group preserves the image closure
+$Z=\overline{a(F_{\bar k})}$.
+
+We give two restrictions on $\Gamma$. One comes from heights
+of sections. The other controls the ramification of torsion
+translations independently of their order.
+
+\begin{lemma}\label{srf:degreefreeheight}
+If $\Gamma$ contains a point of infinite order, then, over a
+finite extension of $k$, there is a nonzero homomorphism from
+a constant abelian variety to $A$.
+\end{lemma}
+\begin{proof}
+Choose a very ample line bundle $L$ on $Y$ and a very ample
+class $H$ on $B'$, and put $b=\dim B'$. The height of a
+geometric point $y$ over $\bar k$ with values in $Y$ is
+\[
+                  h_L(y)=\frac{u^*L\,(r^*H)^{b-1}}{\deg r}
+\]
+on a smooth projective model $r:W\to B'$ of a field of
+definition, with $u:W\to Y$ representing the point.
+The projection formula proves independence of the model.
+For two points related by a $D$ one has the same height,
+using their projections to $Y$. Indeed pass to a common model
+which also maps to $S$. There $p^*L$ and $q^*L$ are numerically
+equivalent by equality on $P(Y)$.
+
+Fix $c=c_D$ of infinite order. Start from a very general
+$y_0\in F(\bar k)$ and iterate $D$ to obtain $y_i$ with
+\[
+          h_L(y_i)=h_L(y_0),\qquad a(y_i)=a(y_0)+ic .
+\]
+Here and below $h_L$ is evaluated on the image in $Y$.
+The initial point can avoid every excluded locus in every
+iterate. Indeed both projections are finite and surjective,
+so the inverse relations carry each proper closed subset
+to a proper closed subset. There are countably many iterates
+and $\bar k$ is uncountable. We exclude in particular the
+exceptional loci of the graph and of fixed rational coordinate
+expressions for $a$.
+
+After a fixed finite extension all points $z_i=a(y_i)$ are
+rational over this one field, even though the $y_i$ may have
+unbounded degrees. In a fixed projective embedding of $A$ the
+heights of the $z_i$ are bounded. To see this, express $a$
+at a general point by homogeneous forms of one degree $d$ in
+the $Y$ coordinates with coefficients in $k$. This is possible
+since the graph over the generic base maps birationally onto
+its image in $Y_k$. Clear the coefficient poles by a line
+bundle $L_0$ on $B'$. On a common resolution the moving
+hyperplane class for $a(y_i)$ is bounded above by
+$d u_i^*L+r^*L_0$. Thus the height is at most
+$d h_L(y_0)+L_0H^{b-1}$.
+
+Take the finite normalization $T$ of $B'$ in the fixed
+extension. The graphs of $z_i$ in $T\times\mathbb P^N$ have
+bounded degree. On their resolutions write $M$ for the pullback
+of a fixed very ample multiple on $T$ of the pullback of $H$,
+and $V$ for the hyperplane class from $\mathbb P^N$.
+Then $M^b$ is fixed and $M^{b-1}V$ is bounded. Log concavity of nef mixed
+intersections \cite{cor:ktcut} gives
+\[
+            M^{b-j}V^j\le
+                  \frac{(M^{b-1}V)^j}{(M^b)^{j-1}},
+                       \qquad 1\le j\le b .
+\]
+This bounds their Segre degrees.
+
+The infinitely many distinct graphs therefore lie in finitely
+many families of integral cycles \cite{gen:chowref}. All are
+contained in the fixed spread of $A$ in the product and have
+degree one over $T$. After stratification take an integral
+positive-dimensional parameter variety $P$ of distinct such
+graphs. These are constructible conditions on cycles, or one
+can take the closure of the given graphs and restrict to the
+open of integral fibres, using constancy of the multidegrees.
+Over the function field of $T$ the family gives a nonconstant
+rational map from the constant variety $P$ to $A$. Constancy
+would make all graphs in a dense open identical by closure.
+Restrict to a curve over $\mathbb C$ on which the map is
+nonconstant, for instance by cutting through two complex
+parameter points with distinct generic values. Its smooth
+projective model has a Jacobian mapping nontrivially to $A$,
+as asserted.
+\end{proof}
+
+\begin{lemma}\label{srf:degreefreeinertia}
+At a prime divisor $D_0$ of $B'$ let $m_{D_0}$ be the least
+common multiple of the multiplicities of the components of
+the geometric special fibre of $\mathcal Y$ over its generic
+point. Every torsion $c\in\Gamma$ is fixed by the
+$m_{D_0}$-th power of local inertia, for every choice of
+a path to this divisor.
+\end{lemma}
+\begin{proof}
+Work over the completed strict henselian trait, with uniformizer
+$t$ and algebraically closed residue field of characteristic zero.
+Put $m=m_{D_0}$ and make the extension $t=s^m$. The normalization
+of our model then has generically reduced special fibre. Indeed
+at the generic point of a component of multiplicity $b$ one
+has $t=u x^b$ with $u$ a unit. After taking a root of the unit
+by an \'etale extension the assertion follows from $b\mid m$.
+This computation also shows that after any further finite
+extension and normalization every component still dominates
+one of these components. The first normalized model is smooth
+over the new trait at the generic points of the special fibre,
+by flatness and geometric regularity there.
+
+Write $R$ for the extended complete discrete valuation ring
+with parameter $s$. Let $\mathcal A$ be the N\'eron model of
+$A$ over this fixed ring \cite{srf:degreefreeneron}. On a
+smooth open of the normalized model containing the generic
+points of all special components, $a$ extends to a morphism to
+$\mathcal A$. Indeed remove the closure of the indeterminacy
+locus on the generic fibre, which cannot contain a component of
+the special fibre, and use the N\'eron mapping property.
+
+Choose a further finite extension defining the correspondence
+for $c$. Close it using the finite projections above and
+normalize. A general point of a special component maps on both
+sides into the chosen smooth open, by finiteness. It can be
+lifted to a section after another finite extension of traits.
+For instance take a closed point in the indicated open, cut a
+horizontal curve through it and normalize. The difference of
+the two sections in $\mathcal A$ then extends $c$ over the
+larger valuation ring. We use the base change of $\mathcal A$
+itself at this step.
+
+If $c$ has order $N$, this section lies in $\mathcal A[N]$
+by separatedness. The kernel is \'etale over $R$ because
+$N$ is a unit and $\mathcal A$ is smooth. Its special point
+lifts uniquely to an $R$-point by the strictly henselian
+property, and this lift agrees with the given section after
+extension. Thus $c$ is already rational over the fraction
+field of $R$. This proves the inertia assertion. The same
+argument applies at every place over the given divisor.
+\end{proof}
+
+\subsection{The factor with finite local monodromy}
+We separate the portion of the abelian variety on which each local
+monodromy has finite order. This condition is weaker than finite
+monodromy of the entire family. A central projector gives the
+corresponding abelian subvariety, and integral monodromy bounds the
+remaining torsion translations.
+
+Take a connected smooth open $U\subseteq B'$ over which $A$
+is an abelian scheme. Put $\Lambda=H_1(A_t,\mathbb Z)$ at
+a reference point of this open and $V=\Lambda\otimes\mathbb Q$.
+Write $T_\delta$ for all local monodromies about the prime
+divisors in $B'\setminus U$, allowing all paths from the
+reference point. Write $m_\delta$ for the corresponding
+multiplicities in Lemma~\ref{srf:degreefreeinertia}. Define
+\[
+          V_{\mathrm f}=
+          \bigcap_{\delta}\{v\in V\mid T_\delta^jv=v
+                                      \text{ for some }j\ge1\}.
+\]
+For each operator the set in braces is the kernel of one
+$T_\delta^j-I$, by taking a common multiple of the orders
+of the root-of-unity eigenvalues. The intersection is invariant
+under monodromy. It is the largest subrepresentation on which
+all local monodromies have finite order. This condition permits
+infinite global monodromy.
+
+\begin{theorem}\label{srf:degreefreeabelian}
+There is an abelian subvariety $A_{\mathrm f}\subseteq A$
+with rational homology $V_{\mathrm f}$. The image of $\Gamma$
+in $A/A_{\mathrm f}$ is finite. More precisely, let $\Lambda'$
+be the integral first homology lattice of the quotient and
+let the same letters denote the induced monodromies. The
+following group is finite and contains that image after fixing
+an identification on torsion.
+\[
+      J=\bigcap_\delta\ker\left(T_\delta^{m_\delta}-I:
+                \Lambda'\otimes(\mathbb Q/\mathbb Z)
+                 \longrightarrow\Lambda'\otimes(\mathbb Q/\mathbb Z)\right).
+\]
+If $a$ followed by projection to $A/A_{\mathrm f}$ is
+generically finite of degree $d_a$ onto its image, the lists
+with the same base map have size at most $d_a|J|$, independent
+of the source and its degree. More generally, if $a$ itself
+is generically finite onto $Z$ and the lists are unbounded,
+$Z$ is stable under translation by a positive-dimensional
+abelian subvariety of $(A_{\mathrm f})_{\bar k}$.
+\end{theorem}
+\begin{proof}
+By semisimplicity $V_{\mathrm f}$ is a sum of whole rational
+isotypic summands. In fact it is a subrepresentation, and if
+a simple summand satisfies the finite-order condition then
+so does every isomorphic copy. The projector onto this sum
+is central in the commutant of the monodromy representation.
+By Deligne's results for abelian schemes \cite[II, (4.2.6), (4.2.8)
+and (4.4.7)]{gen:deligne}, the centre of the endomorphism algebra
+of this local system has Hodge type $(0,0)$. Clearing denominators
+gives an integral endomorphism induced by an endomorphism of the
+abelian scheme. Its image on the generic fibre gives $A_{\mathrm
+f}$. By semisimplicity the quotient has no nonzero
+subrepresentation with all local monodromies of finite order.
+
+The projected translations also satisfy
+\eqref{srf:degreetranslate} for the projected rational map.
+By Lemma~\ref{srf:degreefreeheight} they are torsion. Otherwise
+the quotient receives a nonzero map from a constant abelian
+variety after a finite extension. Spreading out, this gives
+a nonzero subspace of its homology fixed by a finite-index
+subgroup of the fundamental group. Every vector of that
+subspace has finite orbit, contradicting the description of
+the quotient. Here one may shrink the open when spreading out,
+since this induces a surjection on fundamental groups.
+
+Fix compatible reference fibres for finite \'etale torsion
+covers. The action of a local inertia generator on $N$-torsion
+agrees with the corresponding meridian on
+$\Lambda'/N\Lambda'$ by complex comparison, up to the choice
+of generator. Indeed on a transverse punctured disc the
+coverings at the divisor have the local form $z\mapsto z^e$
+after an unramified extension. Lemma~\ref{srf:degreefreeinertia}
+now gives the inclusion in $J$. The common kernel of the
+same operators on $\Lambda'\otimes\mathbb Q$ is zero by
+construction. Finitely many already have zero common kernel
+by finite dimension. Stacking their integral matrices gives
+a map injective over $\mathbb Q$, so its kernel with
+$\mathbb Q/\mathbb Z$ coefficients is finite by elementary
+divisors.
+
+Finally take a list and a common component over the geometric
+generic base. All maps are dominant there and are distinct,
+since the component dominates the original source. On projecting
+to the quotient abelian variety there are at most $|J|$
+translates of the first composite. Evaluation at a general
+point bounds the number of maps per translate by $d_a$.
+The same argument for $a$ itself shows that if $a$ is
+generically finite and the counts are unbounded, $\Gamma$
+is infinite. The identity component of its Zariski closure is
+then positive-dimensional, acts on $Z$ and lies in
+$(A_{\mathrm f})_{\bar k}$.
+\end{proof}
+
+\begin{remark}
+The finite-order condition on local monodromy has geometric
+content even when one knows the full action on cohomology.
+For the total space $Y$ of a positive-dimensional abelian
+scheme over a smooth projective base, multiplication by $N$
+is finite of degree $N^{2\dim F}$ and induces an isomorphism
+on rational cohomology. Indeed it acts by $N^j$ on every
+$R^j\pi_*\mathbb Q$, so use the Leray spectral sequence.
+Thus $M_Y=\infty$ by Lemma~\ref{cor:intermediate}.
+All local monodromies here are trivial on the complete base.
+\end{remark}
+
+\subsection{The elliptic factor of a differential}
+For a fibration by curves we may have just one differential whose
+pullback is the same for every map. The bound of
+Theorem~\ref{srf:logcurve} forces this differential to come from an
+elliptic quotient if the lists grow arbitrarily long. We use the
+preceding monodromy criterion to show that this elliptic quotient
+must become constant.
+
+Let $Y$ be smooth of dimension $n\ge2$ and let
+$\pi:Y\dashrightarrow B$ be dominant with geometrically integral
+generic fibre of genus $g\ge2$. Take a smooth projective model
+of the fibration over a smooth model of the base. A relative
+differential $\theta$ will mean a nonzero regular one-form on
+the smooth projective generic fibre. Its restriction to a
+general smooth fibre $F_t$ is denoted by $\theta_t$.
+We say that $\theta$ is \emph{visible} if for any two surjections
+$f,g$ to $Y$ from a common normal projective source with equal
+rational pullback and $\pi f=\pi g$, the induced pullbacks of
+$\theta$ as rational relative differentials agree. It suffices
+to check on the common finite Stein parts by injectivity under
+dominant pullback. For example divide a nonzero top form on $Y$
+by a rational base volume form, as in
+Corollary~\ref{srf:logfib}. We say that $\theta$
+\emph{comes from a constant elliptic curve} if after a generically
+finite base change the generic fibre admits a nonconstant map
+to an elliptic curve over $\mathbb C$ pulling back the line of
+invariant differentials to the line generated by $\theta$ on the
+geometric generic fibre.
+This condition is independent of the base volume form.
+
+\begin{theorem}\label{srf:degreefreemetric}
+Suppose $\theta$ is visible. Consider lists of surjections
+$f_i:X\to Y$ from a common normal
+integral projective source, with equal rational pullback and
+with all $\pi f_i$ equal. If the number of distinct maps is
+unbounded as the source varies, the relative differential
+comes from a constant elliptic curve. In particular a
+non-isotrivial elliptic factor supplying the differential
+gives a bound independent of the source and degree. The bound
+here is for fixed $Y,\pi,\theta$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{srf:degreefreemetric}]
+Use Theorem~\ref{cor:main} to pass in any finite list to the
+common normal finite source. Resolve over the base as in
+Corollary~\ref{srf:logfib}. On a general connected component
+$C_t$ of a source fibre the restricted maps $h_i:C_t\to F_t$
+are distinct and all pull back $\theta_t$ to the same form.
+If a list has more than $g-1$ members,
+Theorem~\ref{srf:logcurve} shows that $\theta_t$ comes from
+an elliptic curve for general $t$.
+
+After a generically finite base change this gives a family
+$\epsilon_t:F_t\to E_t$ of some fixed degree $m$. Indeed use
+pointed smooth plane cubics and graphs of maps from the smooth
+curves. Relative Hilbert schemes give countably many finite
+type parameter spaces. Being a graph of a nonconstant map
+and pulling back the line of forms to the specified line are
+constructible conditions, the latter by the map of Hodge
+bundles on smooth families. Since the base is over $\mathbb C$,
+some component dominates it. Take a closed point over the
+generic point of the base and shrink the resulting extension
+to a smooth connected base $B'$ on which the data exist.
+
+Suppose this elliptic family is non-isotrivial. The condition
+\eqref{srf:degreetranslate} holds for $a=\epsilon$ because
+the relative differential is visible, and a nonzero invariant
+form spans all regular differentials of $E$. The monodromy
+of $E$ has finite index in $\mathrm{SL}_2(\mathbb Z)$ by
+\cite[Corollary~4.5]{srf:degreefreelv}. In particular the
+rational system is irreducible. Some local monodromy has
+infinite order. Indeed the nonconstant $j$-function has a
+divisor of poles on a smooth projective model of the base.
+At a general point of that divisor one gets multiplicative
+reduction after finite base change, with nontrivial unipotent
+monodromy \cite[Sections~4 and~5]{cor:ss}. Thus
+$V_{\mathrm f}=0$ in Theorem~\ref{srf:degreefreeabelian},
+and the lists have bounded size.
+
+An isotrivial elliptic curve becomes constant after a finite
+extension. Finally any two elliptic quotients giving the same
+line of differentials are isogenous, by the minimal rational
+Hodge substructure in Theorem~\ref{srf:logcurve}. A varying
+$j$-function cannot take values in the countable isogeny
+class of a fixed complex elliptic curve. This proves the
+theorem.
+\end{proof}
+
+\subsection{An exact criterion for unboundedness}
+A constant elliptic quotient of the generic curve does not itself
+give maps on a projective model. We must first recover its entire
+fibre relation from admissible correspondences. We then show that
+infinitely many translations force a product model after changing
+the base. In the converse direction suitable translates allow a
+direct degree calculation.
+
+We continue with the smooth target and the rational fibration
+by curves of genus $g\ge2$. Suppose that a visible differential
+$\theta$ exists. Write $M_\pi(D)$ for the supremum of the
+sizes of the lists in Theorem~\ref{srf:degreefreemetric} with
+finite Stein degree at most $D$. In particular the maps in
+one list must have the same base map. If $\pi$ is common to
+all equal-pullback pairs, $\sup_D M_\pi(D)=M_Y$.
+
+A finite map of curves to an elliptic curve is called primitive
+if it has no intermediate nontrivial \'etale cover of the target.
+Equivalently, the kernel of the induced map on Jacobians is
+connected. In fact quotienting by the identity component of that
+kernel gives the maximal intermediate isogeny, upon choosing
+origins. Translations of a primitive map remain primitive.
+
+\begin{lemma}\label{srf:degreefreeprimitive}
+For primitive maps of smooth connected projective curves to
+one elliptic curve in characteristic zero over an algebraically
+closed field, pairwise disjoint branch sets imply that the
+fibre product over the elliptic curve is integral.
+\end{lemma}
+\begin{proof}
+In the Galois closure of one cover the normal subgroup generated
+by the inertia groups acts transitively on the sheets. Otherwise
+the orbit partition gives a nontrivial intermediate unramified
+cover. In the joint Galois closure the inertia groups at these
+branch points project onto the corresponding inertia groups for
+this cover and act trivially on all the other sheet sets. Thus
+the joint group acts transitively on the product of the sheet
+sets, since each coordinate can be changed independently.
+This proves integrality over the generic point. Finite flatness
+over the smooth base curve then gives integrality everywhere.
+\end{proof}
+
+\begin{theorem}\label{srf:degreefreeproduct}
+The function $M_\pi(D)$ is unbounded if and only if there is
+a finite $P$-isomorphism $q:Y\to Q$ with the following properties.
+\begin{enumerate}
+\item The map $\pi$ descends to $\pi_Q:Q\dashrightarrow B$.
+Over the geometric generic point, $q$ induces a primitive map
+of degree $l$ to a genus-one curve. In particular $l\ge2$.
+\item For some dominant generically finite map $B'\to B$ of
+smooth projective varieties, the normalization of the component
+dominating $B'$ in the base change of the graph of $\pi_Q$ is
+a product $E\times B'$ over $B'$, with $E$ an elliptic curve.
+\end{enumerate}
+If $b=[\mathbb C(B'):\mathbb C(B)]$, then for every $h\ge1$
+one obtains $h$ distinct maps in such a list with a common
+normal finite source and degree exactly $b l^{h-1}$. Thus in
+the unbounded case
+\[
+       1+\left\lfloor\log_l(D/b)\right\rfloor
+          \le M_\pi(D)\le (4g-4)(1+\log_2 D)
+                     \qquad (D\ge b).
+\]
+\end{theorem}
+\begin{proof}
+Suppose first that the lists are unbounded. By
+Theorem~\ref{srf:degreefreemetric} there is a map from the
+geometric generic fibre to a constant elliptic curve inducing
+$\theta$ up to a scalar. Choose it primitive by removing the
+intermediate isogeny. Its new elliptic target is still constant
+since it is isogenous to a constant elliptic curve and all
+finite subgroups of a constant elliptic curve in characteristic
+zero are constant. Write this map as
+$\epsilon:F_{\bar k}\to E_{\bar k}$ for a finite field of
+definition $k$ over $\mathbb C(B)$. We use the smooth model of
+the generic curve throughout.
+
+\emph{The translations are constant.}
+Apply \eqref{srf:degreetranslate} with $a=\epsilon$. The group
+$\Gamma$ is infinite since at most $l=\deg\epsilon$ distinct
+maps can give a fixed translate in a list. In fact
+$\Gamma\subset E(\mathbb C)$. To see this, use the construction
+in Lemma~\ref{srf:degreefreeheight} for any $c\in\Gamma$.
+The points $z_0+ic$ on the constant curve have bounded height
+over a single finite extension. If $c$ were nonconstant,
+restrict on a smooth projective model of that extension to
+a general complete intersection curve on which $c$ is
+nonconstant. The degrees of $z_0+ic$ on this curve are
+bounded by the very same height computation, taking the
+intersection curve in the smooth open of the finite normal
+model used there. Indeed one can avoid the codimension-two
+indeterminacy sets of $z_0$ and $c$, so all sums are regular
+along the curve. For a nonzero invariant form $\eta$ on $E$
+their pullbacks are $z_0^*\eta+i c^*\eta$. Their squared
+$L^2$ norms are the degrees times a fixed positive constant.
+These norms grow quadratically if $c$ is nonconstant, a
+contradiction.
+
+\emph{Filling out the zero translation.}
+The primitive quotient is intrinsically defined as a genus-one
+quotient over $\mathbb C(B)$, possibly without a chosen point.
+Indeed all conjugates of $\epsilon$ give the same line of
+differentials. The induced surjections from the Jacobian have
+the same tangent kernel and hence the same connected kernel in
+characteristic zero. Thus two such maps differ by an isomorphism
+of the target curves, including a possible translation. The
+subfield given by $\epsilon$ is invariant under the Galois
+action and descends to a subfield
+\[
+            \mathbb C(B)\subset L\subset\mathbb C(Y),
+                         \qquad [\mathbb C(Y):L]=l .
+\]
+For instance work in a finite Galois extension defining the
+data and take invariants. Extending the constants recovers
+the original subfield by Galois descent.
+
+Choose $c\in\Gamma$ such that the branch sets of $\epsilon$
+and its translate by $c$ are disjoint. Only finitely many
+differences of branch points are excluded. By
+Lemma~\ref{srf:degreefreeprimitive} the whole relation
+\[
+                     \epsilon(y')=\epsilon(y)+c
+\]
+is irreducible. Every correspondence giving this translation is a
+closed curve in the relation and dominates the first factor. It
+therefore fills the relation.
+
+Compose this correspondence with its reverse. For any pair
+$(y,y'')$ with $\epsilon(y'')=\epsilon(y)$, insert a point $y'$
+over $\epsilon(y)+c$. This proves surjectivity of the composition
+onto the full zero-translation relation. In particular each of its
+irreducible components, including those off the diagonal, is
+dominated by a component of the fibre product. Such a component
+dominates all three curves by finiteness. The composition argument
+following \eqref{srf:degreetranslate} shows that every component of
+the zero-translation relation occurs in an admitted pair.
+
+Every embedding of $\mathbb C(Y)$ over $L$ therefore gives
+a correspondence preserving $P(Y)$. Indeed over the geometric
+generic base it is a component of this last relation. Its
+closure over the original base is the joint image of a pair,
+since both are determined by this geometric component and its
+conjugates. Thus $\operatorname{Aut}(\Omega/L)$ is an
+intermediate group in Lemma~\ref{cor:intermediate}. This
+produces the finite $P$-isomorphism $q:Y\to Q$ with
+$\mathbb C(Q)=L$, and gives (1).
+
+\emph{The product model.}
+Choose a smooth projective base $B'$ with function field $k$
+and a morphism to $B$. We may arrange that the normalization
+$Q'$ of the main component of the graph over $B'$ has all
+fibres of dimension one. Indeed use the Hilbert points of the
+general fibres in a fixed projective embedding of $Q$. Resolve
+the resulting rational map from $B'$ to the projective Hilbert
+scheme. The pulled-back universal family is the closure of its
+generic fibre by flatness, and the common Hilbert polynomial
+has degree one. Normalization is finite and preserves the
+dimension bound. The generic curve of $Q'$ is $E_k$.
+
+For each of the infinitely many choices of $c$ above, translation
+by $c$ extends to an automorphism of $Q'$ over $B'$. To see
+this, take the corresponding joint image on the graph models
+and apply $q$ on both sides. Its image is the graph closure of
+this translation and projects finitely on both sides, by the
+graph argument at the beginning of the section. Both projections
+are birational, so use normality. This argument would not
+follow from the extension of the general fibres alone.
+
+The birational identification with $E\times B'$ is an
+isomorphism in codimension one. Indeed above the generic point
+of any prime divisor of $B'$ there are only finitely many
+geometric components. Their centres on the proper product
+cannot include a finite nonempty set of points on the elliptic
+curve, since that set would be preserved by infinitely many
+distinct constant translations. Thus every vertical prime
+dominates the corresponding vertical prime of the product.
+Here equidimensionality excludes vertical primes above subsets
+of higher codimension. The proper models have the same
+horizontal primes by the generic isomorphism. There is just
+one divisorial valuation over the generic point of each prime
+of the normal product with that centre, so the primes agree
+in both directions.
+
+Finally a relatively ample Cartier divisor on $Q'$ has a
+Cartier transform on the smooth product. Its degree on the
+elliptic fibres is positive and constant, so it is relatively
+ample there as well. For instance a power of fibre degree
+at least three embeds every fibre via the complete system,
+which commutes with base change by vanishing of first
+cohomology. The two relative section rings are equal
+by normality and agreement in codimension one. Taking relative
+$\operatorname{Proj}$ identifies the two models. This proves (2).
+
+\emph{Constructing the lists.}
+Conversely, let $r:E\times B'\to Q$ be the morphism of degree
+$b$ from (2). Take $h$ constant translations $\tau_i$ of $E$
+so that the corresponding branch sets of the geometric
+primitive covers are pairwise disjoint. Form the fibre product
+over $E\times B'$ of the $h$ pullbacks of $q$ along $r\tau_i$.
+By Lemma~\ref{srf:degreefreeprimitive} there is a unique
+dominating component and it has degree $l^h$ over the product.
+Normalize this component. Its maps $f_i$ to $Y$ are distinct
+and their composites with $q$ have degree $b l^h$, so the
+$f_i$ have degree $b l^{h-1}$. Their pullbacks agree since
+the translations act trivially on the cohomology of the
+product and $P(q)$ is an isomorphism. The base maps agree
+as well. Pass to the common finite Stein source by
+Theorem~\ref{cor:main}. This gives the lower bound.
+
+For the upper bound use the proof of Corollary~\ref{srf:logfib}
+with the visible differential in place of the differential
+from a top form. Visibility gives exactly the required equality
+on each general source curve. Its degree over the target
+curve is at most $D$, and
+Theorem~\ref{srf:logcurve} gives the result.
+\end{proof}
+
+\begin{corollary}\label{srf:degreefreejoint}
+In the unbounded case of Theorem~\ref{srf:degreefreeproduct},
+let $J_s(\pi)$ be the joint degree of Section~\ref{cor:jointdegrees}
+with the additional condition that the $s$ maps have the
+same composite with $\pi$. Use the primitive quotient from
+that proof. Let $a$ be the order of the linear part of the
+descent action on the constant elliptic curve. Thus
+$a\in\{1,2,3,4,6\}$. Then
+\[
+                         J_s(\pi)=a l^{s-1}\qquad(s\ge2).
+\]
+For each $s\ge2$ this degree is attained by infinitely many
+distinct integral joint images. The integer $b$ in the
+lower bound for $M_\pi(D)$ can be replaced by $a$ for $D\ge a$.
+In particular these conclusions hold for $J_s(Y)$ when
+$\pi$ is common to all equal-pullback pairs.
+\end{corollary}
+\begin{proof}
+Over the geometric generic base the conjugates of the primitive
+map are $\alpha_\sigma\epsilon+t_\sigma$, where $\alpha_\sigma$
+is an origin-preserving automorphism of $E$. The image of the
+linear part is a subgroup of the cyclic group of such
+automorphisms. The translations $t_\sigma$ cancel on taking
+differences. Every geometric component of an integral joint
+image therefore lies in a relation
+\[
+               \epsilon(y_i)=\epsilon(y_1)+c_i,\qquad
+                     2\le i\le s,\quad c_i\in E(\mathbb C).
+\]
+Here the $c_i$ belong to the group of constant translations
+identified in Theorem~\ref{srf:degreefreeproduct}. The geometric components
+are conjugate, so their tuples belong to a single orbit of
+size at most $a$. Each relation has total degree $l^{s-1}$
+over $y_1$, proving the upper bound even when a relation
+is reducible.
+
+For the reverse choose the translations in the last construction
+of Theorem~\ref{srf:degreefreeproduct} with disjoint translated
+branch sets and a tuple having trivial stabilizer in the linear
+group. The latter requires avoiding only finitely many points
+in one coordinate. The geometric generic joint image contains
+one full relation by Lemma~\ref{srf:degreefreeprimitive} and
+surjectivity to the first factor. Hence it contains all $a$
+conjugates, each of degree $l^{s-1}$. Different orbits give
+different joint images. Normalize any such joint image to
+obtain a finite source of degree $a l^{s-1}$. The pullbacks
+agree on it by injectivity under dominant pullback on $P$,
+and the base map is common. This proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{srf:degreefreefield}
+Let $Y$ be smooth of general type with $p_g(Y)>0$. If the
+maximal common rational observation of Theorem~\ref{cor:rat}
+has relative dimension one, take the Stein factorization on a
+smooth model. After a generically finite change of its base
+the general fibres admit a nonconstant map to a fixed elliptic
+curve. All holomorphic top forms on $Y$ induce on the general
+fibre multiples of the pullback of its invariant differential.
+The connected-fibre observation satisfies the product criterion
+of Theorem~\ref{srf:degreefreeproduct}. For \emph{all} equal-pullback
+lists, the joint degrees satisfy $J_2(Y)<\infty$ and have
+multiplier $l$, the primitive degree in the product criterion.
+The primitive quotient is the least quotient $q_*$ of
+Theorem~\ref{srf:degreeleast}. Moreover
+\[
+                   M_Y(D)\sim \gamma_Y\log_2 D
+                               \quad\text{for some }0<\gamma_Y<\infty .
+\]
+\end{corollary}
+\begin{proof}
+The relative dimension assumption implies $M_Y=\infty$ by
+Theorem~\ref{cor:rat}. On passing to the connected-fibre
+observation one can group a list by the possible lifts of
+its common base map through the finite Stein part. The number
+of groups is at most the degree of that finite part. One
+therefore still obtains arbitrarily large lists with a
+common map to the new base. General fibre components have
+genus at least two by bigness and adjunction on the smooth
+model. Apply Theorem~\ref{srf:degreefreemetric} to one top
+form. The ratios of any two top forms are common observations
+by Lemma~\ref{cor:form}, hence constant on a general connected
+fibre. Theorem~\ref{srf:degreefreeproduct} now gives the
+product criterion and both bounds, multiplying the upper bound
+by the finite Stein degree of the original observation.
+
+Write $K=\mathbb C(Y)$ and $L$ for the field of the
+connected-fibre base, finite over $\Omega^G$. Its pointwise
+stabilizer $G_0$ in $G$ has finite index, say $r_0$.
+The joint degree for an $s$-tuple with all embeddings in
+$G_0$ is bounded by $J_s(\pi)$ for the connected-fibre
+observation $\pi$. Conversely all such tuples can be realized
+by Theorem~\ref{cor:main}. Choose representatives $\gamma_i$
+for the left cosets of $G_0$ and let $d_0$ be the degree over
+$K$ of the compositum of $K$ and all the $\gamma_i K$.
+In any list marked by its first map, group the other
+embeddings by these cosets. A group of size $h$ in
+$\gamma_i G_0$ contributes degree at most
+$J_{h+1}(\pi)\le a l^h$ after adjoining $\gamma_i K$, by
+Corollary~\ref{srf:degreefreejoint}. Thus for $s\ge2$
+\[
+                 a l^{s-1}\le J_s(Y)\le d_0 a^{r_0} l^{s-1}.
+\]
+In particular the multiplier in Theorem~\ref{srf:degreeleast}
+is $l$. The primitive quotient from the product criterion
+has bounded joint degrees of all lengths on its target $Q$.
+Indeed for $\tau\in G_0$ the field $\tau\mathbb C(Q)$ lies
+in the fixed finite extension $k\,\mathbb C(Q)$ given by
+the product model. On passing to the geometric generic base
+this is the identity of translated elliptic coordinates,
+and all translations are constant. More explicitly, in a
+common algebraic closure choose the component corresponding
+to $\tau$. The primitive projection of its second point is
+a constant translate of that of the first point in the
+fixed coordinates over $k$. Rational functions from $Q$
+on that projection therefore have values in $k\,\mathbb C(Q)$.
+All translates by $G$ are contained in the compositum of the
+finitely many $\gamma_i(k\,\mathbb C(Q))$. This proves the
+claim by \eqref{cor:jointformula} on $Q$. The quotient has
+degree $l$, so it is the least one by
+Theorem~\ref{srf:degreeleast}.
+Finally use Corollary~\ref{srf:degreerate} with the logarithmic
+bounds to obtain the asymptotic equivalence.
+\end{proof}
+
+\begin{corollary}\label{srf:degreefreecanon}
+Let $Y$ be smooth of general type of dimension $n\ge2$ with
+$p_g(Y)>0$. Suppose there is a common rational observation of
+image dimension at least $n-1$. It suffices that the canonical
+map have image dimension at least $n-1$. Then $J_2(Y)$ is
+finite and exactly one of the following holds.
+\begin{enumerate}
+\item The numbers of maps in all pullback fibres are uniformly
+bounded.
+\item There is a finite $P$-isomorphism $Y\to Q$ with $Q$
+dominated by a surjective morphism from $E\times Z$, where
+$E$ is elliptic and $Z$ is smooth of dimension $n-1$.
+In this case $M_Y(D)\sim\gamma_Y\log_2 D$ with
+$0<\gamma_Y<\infty$, and $Q$ may be taken to be $Q_*$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Canonical ratios are common by Lemma~\ref{cor:form}.
+In the finite case $J_2(Y)\le M_Y$. Otherwise the maximal
+common observation has relative dimension one by
+Theorem~\ref{cor:rat}. Apply Corollary~\ref{srf:degreefreefield}.
+Conversely a generically finite surjection as in (2) gives
+infinitely many distinct maps to $Q$ by translation in the
+first coordinate, with the same pullbacks. For any finite
+sublist take a dominating component of the fibre product of
+the pullbacks of $Y\to Q$, and normalize it. The resulting
+lifts are distinct and have equal pullback, since $Y\to Q$
+is a $P$-isomorphism. This excludes (1).
+\end{proof}
+
+\subsection{Detecting a relative differential without top forms}
+A top form is one way to produce a common relative differential. To
+work also when $p_g=0$, we use the first cohomology of the general
+fibre. The global rank inequality puts certain local systems inside
+the kernel of every difference of pullbacks, and the Hodge
+filtration supplies the required differentials.
+
+Suppose $\pi:Y\to B$ is a morphism with smooth base. Over
+a smooth dense open $U$ let $\mathbb V=R^1\pi_*\mathbb Q|_U$.
+Write $\mathbb V_+$ for the sum of its simple isotypic
+summands whose intermediate extensions to $B$ have nonzero
+hypercohomology. This condition on a simple summand depends
+only on its isomorphism class.
+
+\begin{proposition}\label{srf:degreefreevisible}
+There is a rational subvariation $\mathbb W_0$ of $\mathbb V$
+on a dense open with the following properties.
+\begin{enumerate}
+\item It contains $\mathbb V_+$. The regular differentials in
+its Hodge bundle on the generic fibre are visible.
+\item If $\operatorname{rk}\mathbb W_0\ge4$, every list
+in Theorem~\ref{srf:degreefreemetric} has size at most
+$2g-2$. If $\mathbb W_0$ has rank two and infinite monodromy,
+the lists have bounded size independently of degree.
+\end{enumerate}
+In particular it suffices that $\mathbb V_+$ have rank greater
+than two or have infinite monodromy.
+\end{proposition}
+\begin{proof}
+For each pair as in the definition of visibility, use a
+resolution of the common finite source and take the kernel of
+the difference map on first cohomology of general fibres.
+This is a sub-local system on a smaller dense open. It extends
+uniquely inside $\mathbb V$ on $U$ since the smaller open
+surjects on fundamental groups. It contains $\mathbb V_+$
+by Theorem~\ref{srf:transport}. Indeed a simple constituent
+mapping nontrivially would split off the image, which has
+acyclic intermediate extension. Intersect all these kernels.
+The intersection is already obtained from finitely many by
+the dimension of a stalk. On a common smooth open it is
+a subvariation, since the chosen differences are morphisms
+of variations of Hodge structure. Its bundle of holomorphic
+one-forms is algebraic, being the joint kernel of the
+corresponding maps on relative differentials pushed forward
+in the smooth projective families. This proves (1).
+
+In rank at least four we obtain two independent differentials
+on the generic fibre. Their ratio has degree at most $2g-2$
+on a general fibre and its composites with the restricted
+maps agree. Evaluation at a general point gives the bound.
+In rank two a nonzero differential in the Hodge bundle
+cannot come from a constant elliptic curve if the monodromy
+is infinite. Otherwise after a generically finite base change
+the image of the constant rank-two system has the same line
+of holomorphic differentials. Together with its complex
+conjugate this determines the subspace on each fibre.
+Thus the subvariation becomes constant on a finite cover
+of a dense open, contradicting infinite monodromy. Apply
+Theorem~\ref{srf:degreefreemetric}.
+\end{proof}
+
+\subsection{The isogeny in the maximal quotient}
+When the number of choices is finite, the maximal quotient records
+that number as its degree. On a general fibre mapping to a
+genus-one curve, the degree splits into a primitive degree and the
+order of an isogeny kernel. We bound the kernel by following a
+point of maximal order to a cusp where it rotates all components of
+an elliptic polygon.
+
+Assume now that $\pi:Y\to B$ is a morphism to a smooth base
+and that $\pi$ is common to all pairs with the same rational
+pullback. Keep $g\ge2$ and suppose a visible
+$\theta$ exists. For now assume $M_Y<\infty$, as is automatic
+by Theorem~\ref{srf:degreefreemetric} when $\theta$ does not
+come from a constant elliptic curve. Let
+\[
+                 q:Y\longrightarrow Q,\qquad \deg q=M_Y
+\]
+be the maximal finite quotient. The map $\pi$ descends to a
+morphism $Q\to B$. Indeed it descends rationally by
+Theorem~\ref{cor:rat}. The image of $(q,\pi)$ is the graph
+closure of this rational map. Its projection to $Q$ is proper
+birational with finite fibres, hence an isomorphism by normality.
+
+The general fibre of $Q\to B$ is a smooth connected curve $F'$
+and the map $F\to F'$ on general fibres has degree $M_Y$.
+Smoothness follows by generic smoothness since the singular
+set of the normal $Q$ cannot dominate $B$. The differential
+$\theta$ on $F$ descends to a nonzero regular differential
+on $F'$. Indeed the conjugate maps from the normal closure
+of $q$ have equal pullbacks, so their relative forms agree
+by visibility. Galois descent over $\mathbb C(B)$ gives a
+rational differential on $F'$, which cannot have a pole,
+by the local calculation in Proposition~\ref{cor:descforms}.
+If $g(F')\ge2$, Riemann--Hurwitz gives
+$M_Y\le g-1$. In the only remaining case $F'$ has genus one
+and we distinguish the two possibilities for its Jacobian.
+
+For a map from a smooth curve to a genus-one curve, choose
+origins after a finite field extension and factor it as
+\[
+       F\xrightarrow{\epsilon}E\xrightarrow{\lambda} E',
+         \qquad \deg\epsilon=l,\qquad H=\ker\lambda ,
+\]
+where $E'$ is the target with its chosen origin. To do this
+divide the Jacobian of $F$ by the connected kernel of its
+homomorphism to $E'$. The resulting map to $E$ is
+\emph{primitive}, meaning that it induces a surjection on
+integral first homology. This follows from connectedness of the
+kernel of the quotient of abelian varieties. The induced
+abelian varieties and homomorphisms are intrinsic over the
+original base, even when origins for the curves require an
+extension. The integer $l$ is the primitive degree. In a family
+it can equally be read from the saturated integral sublattice
+of $H^1(F,\mathbb Z)$ in the image of $H^1(F',\mathbb Q)$.
+Indeed this lattice is $\epsilon^*H^1(E,\mathbb Z)$, and
+its intersection form in a suitable basis is
+$\left(\begin{smallmatrix}0&l\\-l&0\end{smallmatrix}\right)$
+by the degree formula.
+
+\begin{proposition}\label{srf:degreefreekernel}
+Suppose $K_Y$ is nef on the curves contracted by $\pi$.
+In the genus-one case with nonconstant $j$-function the
+exponent of $H$ is at most $2g-2$. In particular
+\[
+                      M_Y=l|H|\le l(2g-2)^2 .
+\]
+This estimate works in every dimension of $Y$.
+\end{proposition}
+
+\begin{proof}
+We give the details of the vertical divisors since taking an
+arbitrary finite base change can split a special fibre.
+First work over a curve base. If $C$ is a component of a
+reducible fibre on $Y$, then $C^2<0$ by connectedness and
+intersection with the full fibre. It is the only component
+lying over its image divisor on $Q$. Indeed take the normal
+closure of the function field extension for $q$ and normalize
+$Q$ in it. The conjugate maps from the normalization to $Y$
+have equal rational pullbacks by Theorem~\ref{cor:finite}.
+Their inverse images of $C$ coincide by
+Theorem~\ref{cor:negative}. Transitivity on primes above
+$q(C)$ then gives the claim. In an irreducible fibre
+uniqueness is automatic. In every fibre choose a component
+with $K_Y C>0$. If $b$ is its multiplicity then
+\[
+                   b\le b K_Y C\le K_Y F=2g-2 .
+\]
+After any finite base change of smooth curves and normalization,
+there are at most $b$ components over $C$ over a prescribed
+point of the new base. In fact at a general point of $C$ the
+old base parameter is a unit times the $b$-th power of a
+parameter. Base change of ramification index $e$ gives at
+most $\gcd(b,e)$ branches after taking roots of units locally.
+
+In higher dimension take a general smooth complete intersection
+curve $T$ in $B$, cut by $n-2$ members of a very ample system
+$A$. We may take $T=B$ in dimension two. The surface $Y_T$
+is smooth by Bertini, has connected fibres, and its vertical
+canonical degrees are the degrees of $K_Y$ by adjunction.
+The curve $T$ misses a closed subset of codimension at least
+two in $B$. In particular it misses the image of any fibre
+dimension jump by the dimension formula. We can also assume
+that it crosses each divisorial stratum of the discriminant
+only where the numbers and multiplicities of the fibre
+components and their degrees are the generic ones on the
+stratum. To see this, spread out the geometric components
+at the generic point after a finite extension of that stratum.
+Shrink to an open with a finite \'etale parameter cover,
+flat families of geometrically integral components, and
+constant multiplicities. The components in a single
+irreducible divisor over the stratum are permuted transitively,
+and have the same canonical degree. The same shrinking may
+be made for the images of the divisors on $Q$.
+
+If more than one prime divisor lies over a prime divisor of
+$B$, every one $D$ of them satisfies
+\[
+                    D^2\cdot(\pi^*A)^{n-2}<0 .
+\]
+Intersect on $Y_T$ with the full fibres in question. Each
+group of components from $D$ meets some other group by
+connectedness, giving strict negativity for the sum from $D$.
+Apply the same normal closure argument to $D$ on $Y$.
+If just one prime lies over the base divisor no other group
+is present. Thus for any fibre of $Y_T\to T$ we can choose
+a group of components with positive canonical degree whose
+image components on $Q_T$ have no preimages in another group.
+The sum of their multiplicities is at most $2g-2$, by relative
+nefness. This also holds at an ordinary smooth fibre. The
+branch count just proved over a curve shows that after any
+further finite base change at most $2g-2$ components above
+this group lie over any prescribed point. Here and below on
+a base change of $Q$ we use the normalization of the component
+dominating the new base. The finite map from the corresponding
+normalization on the $Y$ side persists by integrality.
+
+Let $N$ be the exponent of $H$. On $T$ the elliptic factor
+is still non-isotrivial by generality. After finite base
+change choose origins, the factorization above and a point
+$P\in H$ of order $N$. We may assume $N>1$. There is a
+further finite base change and a place where translation by
+$P$ on a proper model of $E$ acts on every point of the
+special fibre with orbit length $N$, including its generic
+component points and nodes. Here is the modular argument.
+Choose $L=rN\ge5$ and a point $P_0$ of exact order $L$ with
+$rP_0=P$. The map of compactified base curves to $X_1(L)$
+is nonconstant, hence surjective. Use the cusp with standard
+$L$-gon and marked point generating the cyclic component
+group, as in \cite[Chapter~1, Section~2.2.1]{srf:degreefreed}.
+Equivalently in the Tate parameter at this cusp the marked
+point has parameter $q_{\rm Tate}^{1/L}$. Translation by
+$P_0$ cyclically permutes both the $L$ components and the
+$L$ nodes. Pull back this generalized elliptic curve to the
+chosen place. The special fibre is unchanged and the total
+space need only be proper. Thus the orbit assertion holds.
+
+At this place choose a component above the group specified
+earlier on $Y_T$. Consider its divisorial valuation on the
+function field of $F$ over the new base field. Restrict it
+to the intermediate field of $E$. Its centre on the proper
+elliptic model lies in the special fibre, so the $N$ translates
+of this valuation by $P$ are distinct. They have the same
+restriction to the field of $E'$ since $P\in H$. Each extends
+to the function field of $F$. All these extensions correspond
+to prime divisors above the same prime on the normalized
+base change of $Q_T$, because the two normal models are
+related by a finite surjection. Hence all lie above the
+specified group of components. Their number is at most
+$2g-2$, proving $N\le2g-2$. Finally $H\subseteq E[N]$ gives
+$|H|\le N^2$.
+\end{proof}
+
+\subsection{Bounding the full degree at one pole}
+
+To bound the primitive degree as well, we work at a single pole of
+the modular function. After base change the limiting elliptic curve
+is a polygon. Resolving the rational map to that polygon can insert
+arbitrarily long chains of curves. We assign lengths to edges of
+the dual graph so that subdivisions preserve length, and use the
+slopes of the induced map to a circle to count branches.
+
+\begin{lemma}\label{srf:degreefreelocal}
+Let $S\to T$ be a fibration with connected fibres of genus
+$g\ge2$ over a smooth curve, with $S$ smooth and $K_S$
+relatively nef. Put $u=2g-2$. Suppose $q:S\to Q$ is finite
+of degree $M$ over $T$, where $Q$ is normal with smooth
+geometrically integral generic fibre of genus one. Let $x\in T$
+be a pole of order $r$ of the $j$-function of its Jacobian.
+Suppose some fibre component $D$ on $Q$ over $x$ has
+$K_S C>0$ for every curve $C$ over $D$.
+
+Write $a_C$ for the multiplicity of $C$ in the fibre of $S$
+over $x$ and $\widehat C$ for its strict transform in a simple
+normal crossings resolution of this fibre. Then
+\[
+             M\le\max\left\{2u,\;\frac r2
+                         \sum_{C\to D} -a_C^2\widehat C^2\right\}.
+\]
+A resolution can be chosen with
+\[
+                     \sum_{C\to D}-a_C^2\widehat C^2
+                                   \le3u^2(1+3u).
+\]
+\end{lemma}
+\begin{proof}
+Work locally at $x$ with parameter $t$. After a finite base
+change $t=s^e$ we can choose an origin on the genus-one curve
+and take a regular elliptic model $\mathcal E$ with polygon
+of $N=er\ge3$ components. Indeed at a pole of $j$ one has
+potentially multiplicative reduction, with this number of
+components after split multiplicative reduction
+\cite[Sections~4 and~5]{cor:ss}. We take $e$ divisible by
+every multiplicity on the chosen normal crossings resolution.
+All base changes may be taken over complex curves, working
+near one point at a time.
+
+Write $S',Q'$ for the normalized base changes of the original
+surfaces. The map $S'\to Q'$ is still finite of degree $M$.
+Choose a component $D'$ over $D$. Each component $V$ over
+$D'$ comes from a $C$ in the stated sum, and there are at most
+$\sum_{C\to D}a_C\le u$ such $V$, by the branch count in
+Proposition~\ref{srf:degreefreekernel} and relative nefness.
+Since all these $V$ have multiplicity one, $D'$ has multiplicity
+one as well and all ramification indices along them are one.
+The sum of their residue degrees over $D'$ is $M$.
+
+The rational map $Q'\dashrightarrow\mathcal E$ is defined
+at the generic point of $D'$. Its image there cannot be a
+node, since at a node the equation is $xy=s$ and the order
+of $s$ on $D'$ is one. There are two cases.
+
+\emph{A smooth point.} Suppose $D'$ is sent to a closed
+smooth point of the polygon. Choose a general closed point
+of $D'$ and an analytic section of $Q'$ through it. There
+are $M$ disjoint local lifts to $S'$. Indeed at a general
+point all relevant surfaces and fibres are smooth and the
+finite map is unramified by the multiplicities and separability
+of residue maps. Use a small coordinate disc about the image
+point on the elliptic fibre and its continuation to nearby
+fibres. The lifts belonging to any one $V$ lie in a single
+component of the inverse image of this disc on nearby fibres.
+To see this, join their special points by compact paths along
+the smooth part of $V$ avoiding all other components and all
+indeterminacies of the map to $\mathcal E$. The paths map to
+the centre of the disc. Smooth local trivializations along
+them give paths inside the inverse image on nearby fibres.
+
+Every connected component of the inverse image maps onto the
+disc and contains a lift of the chosen section. Hence there
+are at most $u$ components. The radius can be varied slightly
+to miss all branch values on the boundary. A connected
+degree-$d$ cover of the disc has ramification at least $d-1$,
+by the Euler formula for compact surfaces with nonempty boundary.
+The total ramification on the complete smooth fibre is $u$ by
+Riemann--Hurwitz. Thus $M-u\le u$.
+
+\emph{A component of the polygon.} Otherwise the valuation of
+$D'$ is that of a component of $\mathcal E$, since both are
+divisorial valuations in the same field with the same generic
+centre on the regular model. The $V$ therefore map to that
+component with their stated residue degrees.
+
+First take the normal crossings resolution on $S$, then
+normalize its base change and take the minimal desingularization
+of the resulting nodes. Denote the regular semistable model
+by $S_0$. For a crossing $t=z^a w^b$, absorbing a unit,
+put $h=\gcd(a,b)$. The normalization has $h$ local branches
+with equation
+\[
+                       XY=s^{eh/(ab)} .
+\]
+Indeed, up to roots of unity, one has $z=X^{b/h}$,
+$w=Y^{a/h}$. For each branch this map is finite and birational
+by coprimality and the displayed surface is normal. Resolving
+the node gives a path of $eh/(ab)$ edges between the strict
+components. This follows also by successively blowing up
+$(X,s)$ in $XY=s^j$, leaving a chart with exponent $j-1$ and
+one smooth chart. Away from the crossings the normalization
+is smooth over the parameter at general points of the special
+fibre, and in fact everywhere there by the same root calculation.
+The model $S_0$ dominates $S'$.
+
+Resolve the rational map $S_0\dashrightarrow\mathcal E$ by
+point blowups over the special fibre. On the resulting smooth
+surface the special fibre has normal crossings with possibly
+nontrivial multiplicities. Give an edge between components
+$V_i,V_j$ of multiplicities $b_i,b_j$ length $1/(b_i b_j)$. A blowup at a crossing introduces a component of multiplicity $b_i+b_j$, so
+\[
+ \frac{1}{b_i(b_i+b_j)}+\frac{1}{(b_i+b_j)b_j}
+                  =\frac{1}{b_i b_j}.
+\]
+The two new edges have the same total length as the old one. Blowing up a smooth point of the support adds an attached edge. Thus each of the paths just computed retains its original length, and the extra branches are trees.
+
+We describe a piecewise linear map of this graph to the circle
+$\mathbb R/N\mathbb Z$. Label the components of the polygon
+by the integers modulo $N$. A source vertex whose generic point
+maps to the smooth locus of component $j$ has position $j$.
+If it maps to the node between $j$ and $j+1$, take coordinates
+$xy=s$ with $x=0$ on component $j+1$. Its position is
+\[
+                    j+\operatorname{ord}_{V_i}(x)/b_i .
+\]
+This expression is independent of units. Across an edge whose
+intersection point maps to that node, interpolate in the
+interval $[j,j+1]$, and use a constant map if the image is
+smooth. The outgoing slopes at each vertex sum to zero.
+Here is the verification.
+\begin{enumerate}
+\item For a component mapping to a node, intersect the
+principal divisor of $x$ with it and use that the full fibre
+also has intersection zero. If $d_i=\operatorname{ord}_{V_i}(x)$,
+the outgoing slopes are $b_i d_k-b_kd_i$ for its neighbours
+$k$, counted with intersection points. The two intersection
+identities give zero for their sum.
+\item For a component mapping to a closed smooth point all
+slopes are zero. If it dominates component $j$ of the polygon
+with degree $f_i$, the sum of positive slopes is $b_i f_i$
+and the sum of negative slopes is $-b_i f_i$. Indeed the
+preimages of the forward node are crossings, since the
+product $xy$ has only vertical zeroes and $x$ does not vanish
+generically on $V_i$. At a crossing with $V_k$ the order of
+$x$ restricted to $V_i$ is $d_k$, giving slope $b_i d_k$.
+Sum these local degrees and then use the backward node.
+\end{enumerate}
+In particular all slopes on attached trees vanish, by starting
+at the leaves. On each path replacing a crossing of the original
+normal crossings resolution the signed slope is constant,
+since all its internal vertices have valency two after
+discarding the attached trees.
+
+Start at a strict component $V$ above $D'$. On any incident
+path of length $eh/(ab)$, the absolute slope is at most
+\[
+                           \frac{N}{eh/(ab)}=\frac{rab}{h}.
+\]
+Indeed if the path travelled farther than once around the
+circle, it would return to the starting position at an
+interior vertex, since each edge maps into one unit interval.
+A nonzero slope there forces that vertex to dominate the same
+polygon component. The valuation of this vertex would
+therefore restrict to the valuation of $D'$. Finiteness of
+$S'\to Q'$ forces its centre on $S'$ to be a component above
+$D'$, whereas an internal vertex of this path has centre a
+closed point on $S'$. The latter follows because it maps to
+the original crossing and $S'$ is finite over $S$.
+
+Sum absolute outgoing slopes over all $V$ above $D'$.
+Their multiplicities are one, so this gives $2M$. Each crossing
+on $\widehat C$ with a neighbour of multiplicity $b$ contributes
+at most $h$ paths at that end, hence at most $ra_C b$.
+Intersecting $\widehat C$ with the full fibre gives
+$\sum b=-a_C\widehat C^2$, with each intersection counted.
+This proves the first inequality.
+
+\emph{The cost of normal crossings.} First blow up singular
+points of strict original components and intersections of
+distinct strict original components until these are smooth
+and disjoint. For each $C$ in the sum let $B_C$ count the
+loss of self-intersection in this phase. The genus formula
+and $m^2\le4\binom m2$ for $m\ge2$ bound the loss at singular
+points of the strict transform of $C$ by $4p_a(C)$. Each
+remaining blowup on it decreases its total intersection with
+the other strict original components by at least one. Thus
+\[
+              B_C\le 4p_a(C)+\sum_{C'\ne C} C C'
+                            \le 4p_a(C)-a_C C^2 .
+\]
+Here all $C'$ in the fibre are included. The reduced exceptional
+divisor has simple normal crossings throughout. The intersection
+of the strict transform of $C$ with this reduced divisor starts
+at zero and is at most $B_C$ at the end of the first phase.
+Indeed a blowup of a point of multiplicity $m$ on the strict
+transform changes that intersection by $(1-j)m$ if $j$
+exceptional components pass through the centre.
+
+It remains to separate triple points and remove contacts
+with exceptional curves. A blowup where the smooth strict
+transform meets two exceptional curves decreases the intersection
+by one. A blowup at a tangency with just one exceptional
+curve leaves the intersection unchanged and creates a point
+on two exceptional curves, which we treat immediately. Thus
+at most $2B_C$ further blowups touch this strict transform.
+Writing $k_C=K_S C$ and using adjunction, we obtain
+\[
+\begin{aligned}
+ -\widehat C^2
+    &\le -(1+3a_C)C^2+12p_a(C)\\
+    &=(1+3a_C)(k_C+2)+(10-6a_C)p_a(C)\\
+    &\le (1+3u)(k_C+2).
+\end{aligned}
+\]
+For $a_C=1$ use $2p_a(C)\le k_C+2$ and $u\ge2$.
+For $a_C\ge2$ the genus coefficient is negative.
+Finally $\sum a_C k_C\le u$, $k_C\ge1$ in the sum, hence
+$\sum a_C^2(k_C+2)\le3u^2$. This completes the estimate.
+\end{proof}
+
+\begin{corollary}\label{srf:degreefreedivisor}
+In the genus-one quotient case of
+Proposition~\ref{srf:degreefreekernel}, let $r$ be the order
+of any divisorial pole on $B$ of the $j$-function of the
+Jacobian of $F'$. With $u=2g-2$ one has
+\[
+                       M_Y\le \tfrac32 r u^2(1+3u) .
+\]
+\end{corollary}
+\begin{proof}
+Use the transverse curve and the group of components of positive
+canonical degree in Proposition~\ref{srf:degreefreekernel},
+at a general point of the chosen pole divisor. Normalize the
+component of $Q_T$ dominating the base curve. The smooth surface
+$Y_T$ maps finitely to this normalization with degree $M_Y$,
+and the group has no other components above its image. Any
+image component of the group satisfies the hypothesis of
+Lemma~\ref{srf:degreefreelocal}. The pole order is unchanged
+by transversality, and the displayed bound dominates $2u$.
+\end{proof}
+
+\subsection{The finite case with a constant elliptic factor}
+There is no pole of the modular function when it is constant. The
+obstruction to a product model must then come from a special
+component whose centre on the product is a point. To control the
+branches over it we first bound the multiplicity of every
+component, including chains of rational curves of canonical degree
+zero.
+
+\begin{lemma}\label{srf:degreefreemultiple}
+Let $S\to T$ be a fibration of smooth projective varieties of
+dimensions two and one with connected fibres, relatively nef
+$K_S$ and general fibre genus $g\ge2$. Put $u=2g-2$. Every
+component of every fibre has multiplicity at most $15u$.
+\end{lemma}
+\begin{proof}
+Write a fibre as $\sum a_i C_i$. The sum
+$\sum a_i K_S C_i$ is $u$. A component of positive canonical
+degree has multiplicity at most $u$. Any component meeting
+one of these, say $C_j$, has multiplicity at most
+\[
+              -a_j C_j^2\le a_j(K_S C_j+2)\le3u
+\]
+by intersection with the fibre and adjunction.
+
+All remaining curves of canonical degree zero have square
+$-2$ and are smooth rational by adjunction and the fibre
+intersection matrix. On each connected group of the curves
+of degree zero the negative intersection matrix is positive
+definite. Indeed there is a component of positive canonical
+degree in the full fibre, and the radical of the full matrix
+is spanned by the fibre. The matrix for the group is
+$2I-A$, where $A$ is the adjacency matrix of a tree with
+simple edges, maximum valency three and at most one trivalent
+vertex. For completeness, multiple edges, a cycle or a
+four-armed star each give a principal submatrix which fails
+positive definiteness. For two trivalent vertices use the
+path between them with two additional neighbours at each end,
+putting weight two on the path and one on the extra vertices.
+
+There are positive weights $1/5\le w_i\le1$ on this tree with
+$2w_i\ge\sum_{j\sim i}w_j$. On a chain use constant weights.
+For a trivalent tree write $a\le b\le c$ for the three arm
+lengths. Positive definiteness implies
+\[
+                      \frac1{a+1}+\frac1{b+1}+\frac1{c+1}>1 .
+\]
+Indeed test the quadratic form on the vector of central
+value one, decreasing linearly to zero one step beyond the
+end of each arm. Thus either $a=b=1$, or $a=1,b=2,c\le4$.
+In the first case give weight $1/2$ to the two short ends
+and one to the other vertices. In the second use the linear
+test vector.
+
+A boundary vertex of this tree, meaning one meeting a
+positive-degree component, satisfies $a_i\le3u$ by the first
+paragraph. At any other vertex the equation
+$2a_i=\sum_{j\sim i}a_j$ holds. Hence the maximum of
+$a_i/w_i$ is attained at a boundary vertex. If a maximum is
+attained in the interior, equality propagates to every
+neighbour and then to the boundary. The bound $15u$ follows.
+\end{proof}
+
+\begin{proposition}\label{srf:degreefreeconstant}
+Suppose $Y$ is a smooth surface with the common fibration
+$\pi$ above, $K_Y$ relatively nef and $M_Y$ finite. If the
+generic fibre of the maximal quotient $Q\to B$ is a genus-one
+curve with constant $j$-invariant, then
+\[
+                             M_Y\le16(2g-2).
+\]
+\end{proposition}
+\begin{proof}
+After finite base change $B'\to B$ the generic fibre of $Q$
+is a constant elliptic curve $E$. Let $Q'$ be the normalized
+base change. Some special component on $Q'$ must have centre
+a closed point on the product $E\times B'$. Otherwise the
+two models agree in codimension one and hence are isomorphic
+by the relative section ring argument in
+Theorem~\ref{srf:degreefreeproduct}. In that event $Q$ receives
+a surjective generically finite map from $E\times B'$.
+Translating its first coordinate gives infinitely many maps
+with the same pullback. More explicitly, infinitely many
+distinct maps result since the original map is generically
+finite. Any finite list can be lifted through $q:Y\to Q$
+on a common finite cover of the product by taking a dominating
+component of the fibre product of the pullbacks of $q$.
+Its lifted maps have equal pullbacks by the $P$-isomorphism.
+This contradicts finiteness of $M_Y$.
+
+Let $D$ be the image in $Q$ of the chosen special component.
+There is a unique component $C$ above $D$ in $Y$ by the
+negative component argument of
+Proposition~\ref{srf:degreefreekernel}. Make a further finite
+base change, if needed, so all components over $C$ have
+multiplicity one. Take a component above the chosen component
+of $Q'$ and use its general point. It still maps to a closed
+point on the product. The total number of components above
+it is at most the original multiplicity of $C$, hence at most
+$15u$ by Lemma~\ref{srf:degreefreemultiple}. The smooth-point
+disc argument of Lemma~\ref{srf:degreefreelocal} applies with
+the smooth elliptic model in place of the polygon. It gives
+$M_Y\le u+15u$ as claimed.
+\end{proof}
+
+\subsection{A bound across all targets for a curve base}
+We finish with a bound that depends on the fibre genus and the
+genus of the base. The key extra input comes from the family. The
+cohomology orthogonal to the elliptic quotient contributes nothing
+on the total space, which restricts local monodromy and the
+ramification of the modular map.
+
+The primitive degree in Proposition~\ref{srf:degreefreekernel}
+does not admit a bound in terms of genus for arbitrary maps
+of a single curve to elliptic curves. For example, take the
+connected cover of a once-punctured torus on $n\ge3$ letters
+with monodromies $(1\,2\,\ldots\,n)$ and $(1\,2)$. The
+commutator is a three-cycle. Completing the cover by the
+Riemann existence theorem gives a curve of genus two. The
+monodromy is the full symmetric group, so there is no proper
+intermediate cover, and in particular the degree $n$ is
+primitive. We now use equality on the cohomology of total
+spaces to bound the pole order in the preceding corollary.
+
+For any fibration $\pi:Y\to B$ with connected fibres from a
+smooth surface onto a smooth curve, write $r_x$ for the
+number of irreducible components of the fibre at $x$, and
+$j:U\hookrightarrow B$ for inclusion of a smooth dense open
+for the fibration. With $\mathbb V=R^1\pi_*\mathbb Q|_U$,
+the decomposition theorem \cite[Theorem~2.1.1]{cor:dcm} gives
+\[
+       b_2(Y)=2+\sum_{x\in B}(r_x-1)+h^1(B,j_*\mathbb V).
+\]
+Indeed the full-support pieces in ordinary degrees $0,1,2$
+come from the constant system, $\mathbb V$, and the constant
+top cohomology of a curve. The point contributions to degree
+two are read from the stalk of $R^2\pi_*\mathbb Q$, of dimension
+$r_x$. The first $2+\sum(r_x-1)$ dimensions are accounted for
+in the N\'eron--Severi rank by a fibre, an ample class and
+components of reducible fibres. Their independence after
+omitting one component per fibre follows from the negative
+semidefinite fibre matrix with radical the full fibre class.
+By Hodge decomposition we obtain
+\begin{equation}\label{srf:degreefreebetti}
+            h^1(B,j_*\mathbb V)\ge 2p_g(Y).
+\end{equation}
+
+\begin{lemma}\label{srf:degreefreemonodromy}
+Let $Y$ be a smooth surface fibred over a smooth curve $B$
+of genus $b$, with connected general fibre $F$ of genus
+$g\ge2$. Let $q:Y\to Q$ be any finite $P$-isomorphism over
+$B$ with general target fibre $F'$ of genus one and primitive
+degree $l$ on fibres.
+Let $j:U\hookrightarrow B$ be a common smooth open for the
+curves $F,F'$ and the corresponding Jacobians. Write
+\[
+     \mathbb V=R^1\pi_*\mathbb Q|_U,\qquad
+     \mathbb W=\operatorname{im}\big(H^1(F',\mathbb Q)
+                                \to H^1(F,\mathbb Q)\big),
+     \qquad \mathbb D=\mathbb W^\perp ,
+\]
+regarding the latter two as local systems, with orthogonality
+for cup product.
+Then
+\begin{equation}\label{srf:degreefreevan}
+                        H^*(B,j_*\mathbb D)=0 .
+\end{equation}
+Put $r_x(\mathbb L)=\operatorname{rk}(T_x-I)$ for the local
+monodromy of $\mathbb L$ at $x$ and put
+$S=\{x\mid r_x(\mathbb D)>0\}$. Then
+\begin{equation}\label{srf:degreefreesupport}
+   |S|\le\sum_{x\in S}r_x(\mathbb D)=(2-2b)(2g-2).
+\end{equation}
+On the saturated elliptic lattice the local monodromy
+outside $S$ is trivial modulo $l$. If $l\ge5$, then
+$r_x(\mathbb W)\le r_x(\mathbb D)$ at every $x\in S$.
+\end{lemma}
+\begin{proof}
+Take the normalization of $Q$ in the normal closure of the field
+extension defined by $q$, then resolve it. The conjugate maps
+to $Y$ have identical pullbacks since $P(q)$ is an isomorphism.
+Apply Theorem~\ref{srf:transport} to the differences with one
+fixed conjugate. On general fibres the intersection of the
+kernels of the differences in degree one is exactly
+$\mathbb W$. Indeed the general fibre on the normal closure,
+possibly disconnected, has quotient $F'$ by the Galois group.
+We may shrink $U$ so resolution changes none of these fibres.
+A class pulled back from $F$ is invariant under the group
+precisely when it comes from $F'$, by finite quotient
+invariants and injectivity from $F$. Thus $\mathbb D$ embeds
+in the direct sum of the images of the differences. It is
+a direct summand by semisimplicity. Each image has acyclic
+intermediate extension by Theorem~\ref{srf:transport}, proving
+\eqref{srf:degreefreevan}.
+
+Since $\mathbb D$ has rank $2g-2$, the Euler formula of
+Corollary~\ref{srf:curvebase} gives
+\eqref{srf:degreefreesupport}. We explain the integral
+congruence. In the unimodular lattice $\Lambda=H^1(F,\mathbb Z)$
+put $P=\mathbb W\cap\Lambda$ and $D=\mathbb D\cap\Lambda$ on
+a reference fibre. Both are primitive sublattices. Restriction
+of pairings gives surjections $\Lambda\to P^\vee$ and
+$\Lambda\to D^\vee$, with kernels $D$ and $P$ respectively.
+Thus both discriminant groups are equivariantly identified with
+$\Lambda/(P+D)$. For $P$ the alternating matrix of the pairing is
+$l$ times a unimodular matrix. Hence $P^\vee$ inside
+$P\otimes\mathbb Q$ is $l^{-1}P$, and multiplication by $l$
+identifies $P^\vee/P$ with $P/lP$ as a monodromy module. This
+proves the assertion.
+
+For the last assertion assume $x\in S$ and
+$r_x(\mathbb W)=2$. The matrix $T_x-I$ on $P$ then has
+determinant between one and four, by the quasi-unipotence of
+elliptic monodromy and the determinant-one condition. Both
+Smith factors divide this determinant. For $l\ge5$ its image
+on $P/lP$ requires two generators. Indeed the two cyclic image
+orders are greater than one and the smaller divides the larger.
+On the other discriminant group this image is a quotient of
+$(T_x-I)D^\vee$, which has rank $r_x(\mathbb D)$.
+The other cases are immediate since $x\in S$.
+\end{proof}
+
+\begin{theorem}\label{srf:degreefreesurfaces}
+Let $\pi:Y\to B$ be a fibration with connected fibres from a
+smooth complex projective surface to a smooth curve. Suppose
+$K_Y$ is relatively nef and $\pi$ is common to every pair of
+surjections with equal rational pullback. Let $g\ge2$ be the
+general fibre genus and put $u=2g-2$. Suppose a visible
+differential exists. Then either the product criterion of
+Theorem~\ref{srf:degreefreeproduct} holds and $M_Y=\infty$,
+or
+\[
+ M_Y\le
+ \begin{cases}
+  1 & g(B)\ge2,\\
+  \max\{6u^2,16u\} & g(B)=1,\\
+  C(g)=3u^2(1+3u)(6u-3) & g(B)=0.
+ \end{cases}
+\]
+For a rational base one can also take $\max\{6u^2,16u\}$ if
+\[
+                       p_g(Y)>6u-8 .
+\]
+If the relative differential comes from no elliptic curve
+at all, $g-1$ suffices over either of the two low-genus bases.
+In particular the first set of bounds requires no hypothesis
+on the Kodaira dimension or the Hodge numbers.
+\end{theorem}
+
+\begin{proof}
+The product case is exactly the infinite case by
+Theorem~\ref{srf:degreefreeproduct}. Otherwise use
+Corollary~\ref{srf:overbase} for $b=g(B)\ge2$.
+By the discussion before Proposition~\ref{srf:degreefreekernel}
+a quotient with general fibre of genus at least two gives
+$g-1$. For a genus-one quotient with constant $j$ use
+Proposition~\ref{srf:degreefreeconstant}. It remains to treat
+a genus-one quotient with nonconstant $j$. Write $l$ for its primitive degree.
+We have $l\ge2$ since the source curve has genus at least two.
+Use the notation and conclusions of
+Lemma~\ref{srf:degreefreemonodromy}. The system $\mathbb W$
+is irreducible by non-isotriviality and
+\cite[Corollary~4.5]{srf:degreefreelv}.
+
+\emph{A pole of controlled order.} Use the $j$-function $J'$ of
+the Jacobian of $F'$ itself. Write $d'$ for its degree and
+let $z$ be the number of distinct poles. Away from $S$ and
+the poles, the finite local monodromy on $\mathbb W$ is
+$\pm I$. Indeed its action on $P$ is congruent to the identity
+modulo $l\ge2$. For a finite-order matrix $A$ in
+$\mathrm{SL}_2(\mathbb Z)$ with this property, $l^2$ divides
+$\det(A-I)=2-\operatorname{tr}(A)$, an integer between zero
+and four. Only $A=I$ and possibly $-I$ occur. This scalar
+property holds on the isogenous elliptic system as well.
+Consequently outside $S$ the ramification indices of $J'$
+over $0$ and $1728$ are divisible by three and two, respectively.
+One can see this by lifting the period map on a punctured disc
+to the upper half-plane, since the projective monodromy is
+trivial. At a finite value of $j$ the lift extends, and the
+elliptic stabilizers have orders three and two in the
+projective modular group \cite[Section~2]{srf:degreefreemilne}.
+
+Counting points over $0,1728,\infty$ now gives by
+Riemann--Hurwitz
+\[
+                      d'/6\le 2b-2+|S|+z.
+\]
+Indeed the counts at the two finite values together are at
+most $d'/3+d'/2+|S|$. For $b=0$ some pole has order at most
+\[
+          d'/z\le 6+6(2u-2)/z\le12u-6
+\]
+by \eqref{srf:degreefreesupport}. Apply
+Corollary~\ref{srf:degreefreedivisor} to this pole to get
+$C(g)$.
+
+\emph{The primitive modular map.} Suppose $l\ge7$, and let
+$J:B\to\mathbb P^1$ be the nonconstant $j$-function of the
+primitive elliptic family, of degree $d_J$. At each point
+outside $S$ this map locally factors through $X(l)\to X(1)$.
+In fact a symplectic level structure can be chosen on the
+punctured disc by the congruence on $P$. Its map to the
+level curve extends across the puncture by finiteness of the
+compactified modular map and extension of $J$. Above finite
+$j$ the elliptic family then has good reduction, since the
+level is at least three and the universal family is smooth
+there. The ramification indices of $X(l)\to X(1)$ over
+$0,1728,\infty$ are $3,2,l$ respectively, by the elliptic
+stabilizers and the cusp width of the principal congruence
+group \cite[Section~2]{srf:degreefreemilne}.
+
+Let $X$ count the poles of $J$ outside $S$ and $P_0$ the poles
+inside $S$. Then $d_J\ge l X+P_0$. Over $0$ and $1728$ the
+combined number of points is at most
+$5d_J/6+2(|S|-P_0)/3$. Indeed each point not subject to the
+required divisibility can add at most $2/3$, since its
+ramification index is at least one. Riemann--Hurwitz gives
+\[
+          d_J/6\le 2b-2+X+P_0+2(|S|-P_0)/3 ,
+\]
+and hence
+\begin{equation}\label{srf:degreefreej}
+                (l-6)X\le12b-12+5|S| .
+\end{equation}
+For $b=1$ we have $S=\varnothing$ and $X>0$, a contradiction.
+Thus $l\le6$ and Proposition~\ref{srf:degreefreekernel}
+applies.
+
+For $b=0$ and $l\ge7$ we have $X\le5|S|-12\le10u-12$.
+At a pole outside $S$ the local monodromy on $\mathbb W$ is
+nonidentity unipotent by the level condition, so its defect
+has rank one. There is no defect elsewhere outside $S$.
+By Lemma~\ref{srf:degreefreemonodromy},
+\[
+          \sum_x r_x(\mathbb W)\le X+2u\le12u-12.
+\]
+Now \eqref{srf:degreefreebetti}, \eqref{srf:degreefreevan}
+and the Euler formula for $\mathbb W$ give
+\[
+       2p_g(Y)\le h^1(B,j_*\mathbb W)
+                         = \sum_x r_x(\mathbb W)-4\le12u-16 .
+\]
+Here the intermediate extension of this irreducible nontrivial
+system has no cohomology in ordinary degrees zero and two
+before shifting. Thus if $p_g(Y)>6u-8$, we have $l\le6$ and
+can again apply Proposition~\ref{srf:degreefreekernel}.
+\end{proof}
+
+
+

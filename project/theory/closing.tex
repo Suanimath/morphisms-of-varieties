@@ -1,0 +1,185 @@
+\chapter{What the invariant determines}\label{cor:end}
+
+\section{Keeping the quantifiers separate}
+
+Several different finiteness questions arise from one equation
+$f^*=g^*$. Write $X$ for the source and $Y$ for the target. For
+proper endpoints three useful orders of quantification are
+\begin{align*}
+ &\text{fix }X,Y,\phi &&\text{and study the realization scheme},\\
+ &\text{fix }Y &&\text{and vary }X,\phi\text{ and the degree},\\
+ &\text{fix }n,d &&\text{and vary both endpoints and }\phi .
+\end{align*}
+The first order admits a finite type description, even for a
+nonnormal source. It allows positive-dimensional components.
+The second, for surjections to a normal projective target using
+$P$, admits an exact group index and a criterion by a finite
+quotient. For all nonconstant maps the second instead involves
+two curves and addition in an abelian variety. This change has a
+geometric reason. A general source can map into a curve on which
+almost all of the target cohomology disappears.
+
+Even a finite maximum for surjections leaves room for different
+geometry. The surfaces in Theorem~\ref{cor:polynomial} with
+$P=t^m$ and $P=t^m-t$ have the same maximum $m$. For $m\ge3$
+one has all its ambiguity in automorphisms, while the other
+has none there and the first full fibre has degree $(m-1)!$.
+Over singular targets there is an additional distinction.
+Theorem~\ref{cor:weightprofile} realizes every finite descending
+divisibility pattern for the counts on finite maps as successively
+more weights are retained. The count on all surjections stays
+constant throughout, since one can resolve their common source.
+
+The third requires control of the geometry of the targets.
+For an ample source bundle the bound of
+Theorem~\ref{cor:onepower} uses its degree and one mixed
+intersection. For general type targets in
+Theorem~\ref{cor:uniform} it is the volume relative to the
+number of holomorphic forms that allows one to dispense with
+a chosen ambient embedding. The examples with singularities
+in Theorem~\ref{cor:terminal} explain why one cannot replace
+smoothness by an arbitrary minimal-model hypothesis in this
+argument.
+
+\subsection{Counting components instead of points}
+
+For a fixed positive-dimensional normal complex projective
+target there is also an intermediate problem. Set
+$J_\infty(Y)=\sup_s J_s(Y)$ as in
+Section~\ref{cor:jointdegrees}. Then
+\[
+          M_Y<\infty\ \Longrightarrow\
+          J_\infty(Y)<\infty\ \Longrightarrow\
+          J_2(Y)<\infty .
+\]
+For the first implication take the Galois closure of
+the common finite quotient. Neither converse holds.
+Translations of an abelian variety give joint degree
+one for all lists. The smooth minimal examples in
+Theorem~\ref{cor:minimallog} have bounded pair degree
+and unbounded joint degrees. With $J_2$ finite, bounded
+numbers of connected components detect precisely the
+middle condition by Theorem~\ref{cor:loggrowth}.
+The same condition can be read without an initial pair
+bound from dimensions and numbers of irreducible
+components by Theorem~\ref{cor:redcriterion}.
+
+There is a distinction in the direction of the map used
+to explain the ambiguity. A cover \emph{of} the target
+can explain all the choices by automorphisms moving in
+a positive-dimensional group. A quotient \emph{of} the
+target identifying the maps has finite fibres. Over the
+complex numbers a bounded choice of such a quotient for
+each pair forces a single quotient for all pairs by
+Theorem~\ref{cor:individualuniform}.
+
+\section{Three distinctions in reconstruction}
+
+\subsection{A class and a morphism}
+
+On a smooth projective source a map is recorded cohomologically
+by the homology class of its graph. The graph itself determines
+the morphism over an arbitrary base. Passing from a class back
+to a graph is an effectivity problem followed by a projection
+problem. Positive rational multiplicities can require a finite
+cover. Distinct monodromy orbits can then have different degrees.
+Even if a power of an action is realized, there can remain a
+separate obstruction to taking a root of a particular map.
+
+On a singular source the top pairing can have a radical. A
+proposed algebra map and an actual one may have the same class
+while differing by a map into this radical. The example in
+Theorem~\ref{srf:radexample} shows that this difference can
+survive all finite covers. On a nonnormal source there are
+additional equations in the structure sheaf even when the
+geometric lifts on the normalization are already determined.
+
+\subsection{A fixed model and an open set}
+
+For proper maps the numerical pullback of an ample class
+remembers the contraction. When one passes to the function
+field all divisor classes disappear. Two apparently opposite
+facts are then compatible. A blowup in finitely many smooth
+points can make surjections rigid for numerical pullbacks
+(Theorem~\ref{srf:pointmodel}). A quasi-finite affine cover
+can kill every class invisible at the generic point at once
+(Theorem~\ref{cor:kill}). The number of surjections from
+projective sources to a K3 surface in a single fibre is one.
+For the same target an individual affine source can admit
+infinitely many such surjections, by
+Theorem~\ref{cor:infinitesurjections}.
+
+\subsection{A tangent calculation and a family}
+
+A tangent vector satisfying a period condition need not lift
+a prescribed morphism. In the other direction the obstruction
+calculation of Section~\ref{gen:periods} gives a sufficient
+condition for lifting over a Hodge germ through all small
+extensions. Properness of the relative realization space is a
+separate issue. Under the conditions of
+Corollary~\ref{gen:proper}, it lets one transport existence
+across a closed family. Remembering the entire relative
+cohomological arrow also permits comparison of restrictions
+after arbitrary base change, including fibres where the maps
+or the spaces have singularities.
+
+\section{Questions left by the arguments}
+
+\begin{question}
+For fixed $n\ge4$ and $d\ge1$, can one bound the number of maps in each
+rational pullback fibre of surjections of finite-part degree
+$d$ to a smooth projective $n$-fold of general type with big
+and nef canonical bundle, with no further hypotheses? The case
+$d=1$ includes the question about numerically trivial
+automorphisms in \cite{cor:jlz}. The Schur class argument here
+applies only to the subclasses stated in
+Theorem~\ref{cor:toddpositive}.
+\end{question}
+
+\begin{question}
+For arbitrary integral projective sources over an algebraically
+closed field, can one remove the logarithm in the exponent in
+Theorems~\ref{cor:jetbetti} and~\ref{gen:normjetmu}? For
+integral curves, prescribing traces gives the exponential bound
+in Theorem~\ref{gen:tracebetti}. In higher dimension the same
+construction gives a sufficient condition on a sheaf and some
+multiplication maps in Theorem~\ref{gen:tracecriterion}. The
+obstacle is to arrange those conditions with sufficiently few
+sections as the source varies.
+\end{question}
+
+\begin{question}
+Which geometric conditions on the generic fibres of the common
+rational observation of Theorem~\ref{cor:rat} force the full
+index to be finite? A generically finite evaluation map of
+forms suffices. When the evaluation has lower rank, one needs
+information on the action on the fibres and on how the
+different local choices continue around the base.
+Theorems~\ref{srf:degreefreeabelian} and~\ref{srf:degreefreeproduct}
+give two answers when the general fibre carries suitable
+differential forms. Can one detect the appropriate abelian
+quotient if only a differential of higher degree is visible?
+\end{question}
+
+\begin{question}
+Can the specialization results of Theorems~\ref{cor:sptable}
+and \ref{cor:spjet} be extended to all smooth projective
+families of targets of general type? In particular, when
+the unique canonical form has a divisor of zeros, and the
+remaining forms admit nonzero local infinitesimal symmetries,
+which additional data prevent distinct branches from merging?
+\end{question}
+
+\begin{question}
+For a fixed higher image dimension, when do the translations
+counted by Theorem~\ref{cor:rankonecriterion} survive the tests
+in higher degrees? For a surface model the generic answer can
+be expressed using two-forms by Proposition~\ref{cor:gen2}. In
+higher dimensions the relation between geometric coniveau and
+the Hodge types of a class is an additional problem.
+\end{question}
+
+These questions deliberately specify which data are fixed and
+which morphisms are counted. A proof for one choice can suggest
+a method for the others, while the optimal bound or the very
+existence of a bound can change.

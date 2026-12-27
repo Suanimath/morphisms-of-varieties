@@ -1,0 +1,293 @@
+\section{Dominant rational maps and open sources}\label{pt:rational}
+\roadmap{What survives when a map is defined only on a dense
+open that can vary with the map?}
+{We first bound the dimension of a family of rational maps by
+evaluating at a point whose image lies on no rational curve.
+In comparing two maps, one such point removes the freedom in
+the second family up to finitely many choices. Each further
+coincidence costs at least one dimension.}
+
+We work with integral varieties over $\mathbb C$. Here $X$ is any variety, $Y$ is projective, of dimension
+$n>0$ and not uniruled. For this section allow a new symbol
+$\bot$ at a point of indeterminacy. Write
+\[
+        e_x(f)=
+        \begin{cases}
+           f(x)&\text{if $f$ is defined at $x$},\\
+           \bot&\text{otherwise}.
+        \end{cases}
+\]
+This convention is needed only if the domain of the rational
+map is allowed to vary. In particular it is unnecessary for
+morphisms from a fixed open variety. All maps are dominant.
+
+We use finite type families of rational maps with distinct
+members. They can be arranged in countably many strata. For
+clarity, take a smooth projective model of $X$ and use the
+reduced graphs in its product with $Y$, stratifying the Hilbert
+schemes. Require geometrically integral fibres, that the first
+projection be birational and the second dominant. The first
+degree and the image dimensions can be read by intersection
+with hyperplanes from the two factors. For a specified smooth point we may first choose the common open to contain it. For example, take an affine neighbourhood, compactify and resolve away from this neighbourhood. A change of model permits a new stratification by taking strict transforms over a dense parameter open and applying Noetherian induction to its complement. For general tuples a single fixed common open suffices.
+
+The domain of evaluation
+is constructible in the joint variable consisting of the graph
+and the point. In fact on a smooth source it is the locus
+where the projection has zero-dimensional fibre. There the
+proper birational projection is finite locally on the target
+and an isomorphism by normality. These tests also give the
+usual algebraic evaluation after stratification. All points
+used below can be taken in a common open of the model and the
+original source. Write $m=\dim X$.
+
+\begin{lemma}[A fixed value outside rational curves]\label{pt:rigid}
+Fix a smooth point $x$ of $X$ and a point $y$ of $Y$ on no
+rational curve. In each finite type stratum only finitely many
+maps are defined at $x$ and take $x$ to $y$. Every stratum of
+distinct dominant rational maps has dimension at most $n$.
+\end{lemma}
+\begin{proof}
+A positive-dimensional fibre would give a nonconstant family
+over an open of a smooth complete curve $B$. The resulting
+rational map $X\times B\dashrightarrow Y$ takes the generic
+point of $\{x\}\times B$ to $y$. For example, over the
+function field of the curve this follows from the graph
+description of evaluation. Resolve its indeterminacy near
+$\{x\}\times B$ by blowups with smooth centres. The fibres
+of this modification are connected by chains of rational
+curves. This follows inductively from the projective-space
+fibres of a blowup, lifting a chain by strict transforms or
+by sections over normalized rational curves in a centre. In the second case choose a point of the generic projective-space fibre and extend the section by properness. Join the endpoints of successive lifts by lines in the fibres.
+Over each $(x,t)$ the image contains $y$, by taking the
+limit on the constant section. Hence the whole fibre maps
+to $y$. The graph projection is an isomorphism near the
+section by properness and normality. The map is therefore
+regular on $U\times B$ for a neighbourhood $U$ of $x$ by
+properness of $B$. Rigidity for the complete factor $B$
+makes the map independent of $t$. This contradicts variation.
+
+For an irreducible stratum $S$ the incidence of pairs $(f,x)$
+where evaluation is defined has a dense open of dimension
+$\dim S+m$ and dominates $Y$ by evaluation. The union of
+rational curves in $Y$ is contained in a countable union of
+proper closed subsets, by parameterizing maps from the
+projective line and using the assumption on $Y$. Over a very
+general pair in the image of $(f,x)\mapsto(x,f(x))$ the fibre
+is finite by the first assertion. The image has dimension at
+most $m+n$, which proves the result.
+\end{proof}
+
+\begin{theorem}[A bound without properness of the source]\label{pt:open}
+Suppose every stratum has dimension at most $d$, where
+$0\le d\le n$. At $d+2$ very general points the values $e_x$
+distinguish all dominant rational maps $X\dashrightarrow Y$.
+If $d=0$ one point suffices. In particular, $n+2$ points
+always suffice, with no bound on degree or on the location
+of indeterminacy. The same assertion applies to all dominant
+morphisms from any fixed open source.
+\end{theorem}
+\begin{proof}
+Use $r=d+2$ points. For any one map at least one of the
+chosen points has defined value lying on no rational curve.
+Indeed fix a stratum and, for each point, either indeterminacy
+or one of the countably many proper closed subsets covering
+the rational curves. The locus of bad tuples together with
+a map has dimension at most $d+r(m-1)<rm$, by dominance
+of each map. Take the countable union over the choices.
+
+For a pair of maps with identical records choose an index
+having such a good value. Reorder and call its point $x_1$.
+Fix the two strata. The data $(f,g,x_1)$ with this coincidence
+have at most $d+m$ parameters. More precisely use the
+constructible locus of triples on which the fibre over
+$(f,x_1)$ of the coincidence relation has dimension zero.
+This contains every good triple by Lemma~\ref{pt:rigid} and
+avoids treating the complement of countably many closed
+sets as a constructible set. For $f\ne g$ the possible further
+points of coincidence, including common indeterminacy, have
+dimension at most $m-1$. Hence the tuples with a distinct pair
+are covered by countably many constructible images of dimension
+at most
+\[
+               d+m+(r-1)(m-1)=rm-1.
+\]
+Exclude their closures. When $d=0$ there are only countably
+many pairs and each is distinguished on a dense open.
+\end{proof}
+
+\subsection{When a family can have the maximum dimension}
+
+The dimension $n$ in Lemma~\ref{pt:rigid} is restrictive.
+For a smooth projective model $\widetilde X$ of $X$, write
+$\operatorname{albdim}(X)$ for the dimension of its Albanese
+image. The next argument needs a smooth projective model of
+the target as well. Replacing the target birationally preserves
+the distinct dominant rational maps and the dimension of a
+family after shrinking the parameter space.
+
+\begin{proposition}\label{pt:top}
+If a family of distinct dominant rational maps has dimension
+$n$, then
+\[
+           \operatorname{albdim}(X)\ge n,\qquad
+           h^0(\widetilde Y,lK_{\widetilde Y})\le1
+                           \quad(l\ge1).
+\]
+Consequently $n+1$ values suffice in Theorem~\ref{pt:open}
+when $\operatorname{albdim}(X)<n$ or $\kappa(Y)>0$.
+If $Y$ admits a dominant rational map to a general type variety
+of dimension $s$, one may take $d=n-s$.
+\end{proposition}
+\begin{proof}
+Use smooth projective models and a smooth dense open $S$ of
+the parameter variety. Write $F:\widetilde X\times S
+\dashrightarrow\widetilde Y$ for the family. The rational map
+$(x,t)\mapsto(x,F(x,t))$ is generically finite and dominant
+by the equality case of the dimension argument in
+Lemma~\ref{pt:rigid}. For a general $t$ the domain of the joint
+map contains an open $U$ of $\widetilde X\times\{t\}$ whose
+complement in this slice has codimension at least two. This uses
+normality and properness of the target. Put $f=F_t$. The parameter
+differential gives
+\[
+          T_tS\otimes\mathcal O_U\longrightarrow f^*T_{\widetilde Y}
+\]
+of generic rank $n$. The determinant is a nonzero section of
+the inverse of the extension of $f^*K_{\widetilde Y}$ to
+$\widetilde X$, after a choice of basis. That line bundle
+before inversion is pseudoeffective. Indeed $K_{\widetilde Y}$
+is pseudoeffective by \cite{gen:bdpp}, and we can pull back on
+a resolution and push forward to $\widetilde X$. A nonzero
+effective divisor has positive ample degree. Thus the
+determinant has no zero divisor, and the extended line bundle
+is trivial. Pulling back pluricanonical sections proves the
+second bound by dominance.
+
+The inverse of the parameter differential composed with $df$
+on $U$ gives $n$ one-forms of generic rank $n$. They extend
+over $\widetilde X$ by the codimension condition. The Albanese
+map therefore has rank at least $n$. For the last assertion
+compose with the general type quotient. The composites form
+a finite set by Kobayashi--Ochiai \cite{cor:ko}. On a dense
+open of each irreducible stratum the composite is fixed.
+The image dimension in the last argument of
+Lemma~\ref{pt:rigid} is now at most $m+n-s$ by using the
+general fibres of the quotient.
+\end{proof}
+
+\subsection{Coincidence at the dimension threshold}
+
+If a tuple with one fewer point failed to distinguish all maps, every
+dimension estimate for a coincidence at one fewer point would
+have to be an equality. We describe this situation before
+introducing a form. This separates the geometric argument
+from the linear algebra at the end.
+
+\begin{lemma}\label{pt:saturated}
+Suppose two strata of dimension at most $d>0$ admit distinct maps agreeing, with the convention $\bot$, at $r=d+1$ points that vary dominantly in $X^r$. The pair of maps may vary with the tuple. After passage to subfamilies we have parameter
+varieties $S,T$, both of dimension $d$, and an irreducible
+$P\subset S\times T$ of dimension $d+1$ dominating both. For
+each index there is an incidence divisor $I_i\subset P\times X$
+dominating both factors. On a dense open of $I_i$ the records
+of the two maps agree. At a general simultaneous incidence
+$(p,x_1,\ldots,x_r)$ the following hold.
+\begin{enumerate}
+\item The tangent spaces $K_i$ at $p$ to the incidences with
+$x_i$ held fixed are hyperplanes in $T_pP$ with linearly
+independent normal covectors.
+\item Either $I_i$ dominates both $S\times X$ and $T\times X$,
+with general common value in the smooth locus of $Y$, or it
+dominates neither.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the closure $I$ of an irreducible locally closed part of
+the coincidence relation dominating $X^r$, and let $P,S,T$
+be the closures of its images in the indicated spaces. Work
+on dense opens throughout, so the two members are distinct.
+Let $I_i$ be the closure of the projection to $P\times X$
+using point $i$. Call an index good if the common value is
+generically defined and dominant as a function on $I_i$.
+For a bad index the images in $S\times X$ and $T\times X$
+are both nondense by dominance of each family member. For a
+good index Lemma~\ref{pt:rigid} gives generically finite
+projection of $I_i$ to its image on either side.
+
+There are at least two good indices. Otherwise take $d$ bad
+ones. For fixed general $s\in S$, each of their projected
+conditions cuts the possible points to dimension at most
+$m-1$. Hence the combined projection, keeping $s$ and these
+$d$ points, has dimension at most $d+d(m-1)=dm$. The points
+are independent, so the parameter $s$ is algebraic over them
+at the generic point of $I$. The same holds for $t\in T$.
+The remaining point is then general over the pair of maps,
+contrary to their being distinct.
+
+For a good index $i$ we have
+\[
+  rm\le\dim I\le\dim I_i+(r-1)(m-1)
+             \le d+m+(r-1)(m-1)=rm.
+\]
+Thus both parameter varieties have dimension $d$ and both
+projections in (2) are dominant for a good index. With $(p,x_i)$
+fixed, every other point ranges in dimension $m-1$. Using a
+second good index gives the same statement for $x_i$ over $p$.
+Consequently $\dim P=d+1$ and every $I_i$ is a divisor.
+
+The simultaneous incidence $I$ is generically a component
+of the fibre product of the $I_i$ over $P$, by dimension.
+On smooth dense opens each $I_i$ is smooth over $P$ and its
+projection to $X$ is submersive, by generic smoothness. The
+fibre product is smooth there. As $I\to X^r$ is generically
+finite it has injective differential at a general point.
+Its kernel is $\bigcap_i K_i$ by the fibre product description.
+These are $d+1$ hyperplanes in dimension $d+1$, proving (1).
+\end{proof}
+
+\begin{theorem}[Rational maps to a target with a top form]\label{pt:pg}
+If a smooth projective model of $Y$ has a nonzero holomorphic
+$n$-form, then $n+1$ very general values distinguish all
+dominant rational maps $X\dashrightarrow Y$. The target itself
+may be singular.
+\end{theorem}
+\begin{proof}
+Assume the contrary and apply Lemma~\ref{pt:saturated} with
+$d=n$. Write $F,G$ for the two families and $\alpha$ for the
+form on the smooth model. For general $x$, evaluation at $x$
+gives dominant generically finite rational maps from $S,T$
+to this model by Lemma~\ref{pt:rigid} and equality of dimensions.
+The two pulled-back $n$-forms $\beta_S,\beta_T$ are nonzero
+and independent of $x$. To check independence, take smooth
+projective models of the factors. The rational pullback on
+their product is regular, since it is regular off codimension
+two. The component with all arguments tangent to the parameter
+factor is constant in $x$ by the decomposition of forms on
+a product and constancy of regular functions on a complete
+variety.
+
+Pull the two forms to $P$ by the two projections. Their
+difference $\gamma$ restricts to zero on each $K_i$. For a
+good index this follows by differentiating equality of the
+maps with $x_i$ fixed, on the open where the smooth model
+agrees with $Y$. For a bad index both forms vanish on $K_i$
+separately. Indeed the two images with $x_i$ fixed then have
+dimension less than $n$ by (2) and generic smoothness in
+characteristic zero.
+
+An $n$-form in dimension $n+1$ that vanishes on all these
+hyperplanes is zero. In coordinates given by the independent
+normal covectors each hyperplane tests one coefficient.
+But the two pulled-back forms on $P$ have different kernel
+lines, those of the two projections. These lines meet in zero
+since $P$ lies in the product. This contradiction proves the
+theorem.
+\end{proof}
+
+The argument uses an actual form. For a pluricanonical section it would only give
+equalities of powers of coefficients on the hyperplanes.
+Choosing roots independently would invalidate the last step.
+
+We now prove that the same number of points suffices without
+a top form. The proof will use the two line directions that
+were invisible after taking powers of the coefficients.
+

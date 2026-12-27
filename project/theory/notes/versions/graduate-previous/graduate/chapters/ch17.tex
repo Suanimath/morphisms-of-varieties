@@ -1,0 +1,475 @@
+\lead{The identity of a smooth curve always lifts to the identity
+when the same deformation is used for source and target.
+Why can it fail if they deform independently? We compute
+the obstruction by comparing local lifts of the graph.
+The same calculation will tell us when lifts of individual
+maps can be chosen to satisfy a group law.}
+
+\topic{1}
+\roadmap{Why is a first-order motion of a graph the same as a vector field along the map?}
+{Write the graph equations in smooth coordinates on the
+target and dualize their differentials. Then keep the first
+infinitesimal neighbourhood of the diagonal and compute two
+examples in which quadratic equations matter.}
+
+
+Throughout this chapter varieties are over $\CC$. Let $f:X\to Y$
+be a map of projective varieties with $Y$ smooth of
+dimension $m$. Its graph is a section of the smooth projection
+$X\times Y\to X$. In étale coordinates $y_1,\ldots,y_m$ on
+the second factor the equations of the graph, locally along
+it, are $y_j-f^*y_j=0$. These form a regular sequence. Indeed
+they are pulled back from a translated zero section of affine
+space by an étale map. Their classes identify
+$\mathcal I/\mathcal I^2$ with $f^*\Omega^1_Y$. Dualizing gives
+\[
+                   N_{\Gamma_f/(X\times Y)}=f^*T_Y .
+\]
+This normal bundle\ix{normal bundle of a graph} is available
+even when $X$ has singularities. When both factors are smooth,
+the quotient map from the tangent bundle of the product along
+the graph is $(v,w)\mapsto w-df(v)$.
+
+Consider a first-order deformation with both ends fixed. On
+functions it has the form
+\[
+                  u\longmapsto f^*u+\epsilon D(u),
+                      \qquad \epsilon^2=0 .
+\]
+The product rule says exactly that $D$ is a derivation along
+$f$. The changes on generators subject to this rule glue to a
+map precisely when they form a global section of $f^*T_Y$.
+In particular, for projective $X$,
+\[
+                   T_f\Mor(X,Y)=H^0(X,f^*T_Y).
+\]
+Under the open immersion of the space of graphs into the
+Hilbert scheme this is the usual tangent space of embedded
+deformations. We use the convention that a lifted equation
+$h-\epsilon u$ defines the normal displacement $h\mapsto u$.
+
+\begin{example}
+Let $X$ be a smooth connected projective curve. If the map
+to a smooth curve $Y$ has degree $d>0$, the normal bundle
+has degree $d(2-2g(Y))$. For $g(Y)>1$ the tangent space is
+zero. For an elliptic $Y$ it is one-dimensional, and
+translation supplies all these directions. For $Y=\PP^1$
+and $X=\PP^1$ its dimension is $2d+1$, the dimension of
+the projective space of pairs of degree $d$ forms. The
+nonvanishing of the resultant cuts out the space of maps.
+\end{example}
+
+\subsection*{A finite scheme with every tangent direction}
+
+Can one retain all first-order directions while removing most
+of a large space of maps? Consider the diagonal
+$\Delta_Y\subset Y\times Y$ and the closed subscheme defined by
+$\mathcal I_{\Delta_Y}^2$. This is the first infinitesimal
+neighbourhood of the diagonal.\ix{first infinitesimal neighbourhood}
+Keep $f$ fixed and take all deformations $g$ for which $(f,g)$
+factors through this neighbourhood. The products of differences of functions
+must vanish on the source. The parameter algebra itself
+can have a nonzero square of its maximal ideal.
+
+\begin{proposition}\label{txt:squarezero}
+Let $f:X\to Y$ be a morphism with $X$ integral projective
+and $Y$ smooth projective. Put $V=H^0(X,f^*T_Y)$, $h=\dim V$.
+The maps $g$ for which $(f,g)$ factors through the first
+infinitesimal neighbourhood of $\Delta_Y$ form a finite
+scheme $N_f$ supported
+at $f$ with tangent space $V$. Choose a basis $D_1,\ldots,D_h$
+of $V$. The equations in the dual coordinates $z_i$ are the
+coefficients of
+\[
+    \left(\sum_i z_iD_i(u)\right)
+    \left(\sum_i z_iD_i(v)\right)=0
+\]
+for all local functions $u,v$ on $Y$. Its length lies
+between $1+h$ and $2^h$.
+\end{proposition}
+\begin{proof}
+Since the difference of the two pullbacks has products
+zero, it satisfies the product rule and is a derivation.
+Conversely adding such a derivation to $f^*$ gives a map
+on functions. The new and old maps agree on underlying points
+because the differences have square zero. For an affine test
+scheme with algebra $A$ the derivations are $V\otimes_\CC A$
+before imposing the quadratic relations, by flat base change
+over $\CC$. The equations thus describe the whole functor. They have no linear terms.
+Evaluations of derivations on functions at closed points
+of $X$ span $V^\vee$, since a nonzero section is nonzero
+somewhere. Choose a basis of evaluations. In these
+coordinates the equations with $u=v$ at the chosen points
+kill the squares of all the coordinates. The surviving
+monomials are spanned by square-free ones, at most $2^h$
+in number. The constant and linear terms give the lower
+bound. Since the parameter scheme is finite over the
+ground field and is a subfunctor of the space of maps,
+it is a closed subscheme.
+\end{proof}
+
+For example take $X=Y=\PP^1$ and $f$ the identity.
+An infinitesimal change of the affine coordinate $t$ is
+$a+bt+ct^2$. The condition that its square vanish gives
+\[
+             a^2=ab=b^2+2ac=bc=c^2=0 .
+\]
+The five classes $1,a,b,c,ac$ are a basis of the resulting
+algebra. Although the space of automorphisms is smooth,
+this finite test retains a quadratic term. In
+Chapter~\ref{ch:31} we will see that the same construction
+can measure a large part of the local length of an isolated
+map.
+
+\subsection*{Two branches with an embedded nilpotent}
+
+Can we detect every nilpotent by inspecting the generic
+points of the components? The next calculation shows how a
+nilpotent can live only where two components meet. Here the
+target is singular. Readers interested first in the obstruction
+for smooth targets can proceed directly to
+Section~\ref{sec:17.2}. Let $A$ be a complex abelian
+surface. Two ordered pairs of points of $A$ can have the
+same image in the symmetric square $\operatorname{Sym}^2 A$.
+Near a repeated point, use the average and half-difference
+of the two local coordinates on $A$. Transposition fixes
+the average and negates the half-difference. Invariants
+of the difference vector $u=(u_1,u_2)$ are generated by
+$u_1^2,u_1u_2,u_2^2$. For the other pair write $v$ for its
+difference vector. After equating averages we obtain
+\[
+                 u_i u_j=v_i v_j\quad(1\le i\le j\le2).
+\]
+With $a=u-v$ and $b=u+v$, the completed ring transverse
+to the common average is
+\[
+ \CC[[a_1,a_2,b_1,b_2]]/
+             (a_1b_1,a_2b_2,a_1b_2+a_2b_1).
+\]
+Its two reduced branches are the planes $a=0$ and $b=0$.
+Both have generic length one. Yet $a_1b_2=-a_2b_1$ is
+nonzero, since the three independent quadratic relations
+do not span this monomial. Every variable kills its class.
+After setting this last class to zero, the ideal of relations
+is the product $(a_1,a_2)(b_1,b_2)$, which is the intersection
+of the two prime ideals. The remaining ring is reduced.
+Thus the class generates the entire nilradical, supported at
+the intersection.\ix{embedded component}
+
+Here is how this ring occurs in a pullback fiber.
+Take $\pi:A^5\to\operatorname{Sym}^5 A$. Identify two
+points of $A^5$ having equal image,
+\[
+ z=(0,4p,-p,-2p,3p),\qquad
+ w=(-2p,3p,0,-p,4p),
+\]
+where $p$ has infinite order. To construct the new source
+take, in $\pi_*\cO_{A^5}$, the subalgebra of functions
+having equal values at $z,w$, and take its relative
+spectrum. The normalization map is finite. A translate
+followed by $\pi$ descends precisely when it agrees on
+these two points. This is true in families since tensoring
+over the ground field preserves the equalizer defining
+the subalgebra.\ix{pinching two points}
+
+Write $u=z+t$ for a translated tuple, $x=u_1,y=u_2$.
+If $T_p$ translates a zero-cycle by $p$, the condition is
+\[
+ (T_p-1)\big([u_3]+[u_4]+[u_5]
+             -[x-p]-[x-2p]-[y-p]\big)=0 .
+\]
+A finitely supported cycle fixed by this translation is
+zero. Hence the last three entries order the unordered
+triple $[x-p]+[x-2p]+[y-p]$. The same cancellation works
+on Artin parameters by using sums of evaluations of local
+functions in place of the cycles. See \supp{cor:symdistribution}
+for this point and \supp{cor:symnormal} for the assertion
+that translations exhaust the pullback fiber on the
+normalization.
+
+On the set of points the six orderings give six copies of
+$A^2$ with coordinates $(x,y)$. They meet where $y=x$ or
+$y=x-p$, the two ways that $y-p$ can equal one of the other
+two entries. At each meeting precisely two
+entries of the triple coincide, and the above completed
+ring describes the transverse directions. On the reduction
+one can still recover the difference between the two
+intersection loci on each component. After quotient by
+their common diagonal direction it is $p$ up to sign and
+a group automorphism of $A$. Varying $p$ therefore gives
+uncountably many reduced schemes, since group automorphisms
+act faithfully on the integral lattice. The fixed target
+and the fixed degree $120$ have allowed both a moduli
+parameter and a nilpotent along an intersection
+(\supp{cor:symfive}).
+
+\topic{2}
+\roadmap{Can a map over an Artin ring be lifted when the two endpoint liftings are prescribed?}
+{Lift on affine charts using smoothness of the target.
+Subtract on overlaps to obtain a cocycle of derivations. Its
+class measures existence, while global derivations measure
+the remaining choices.}
+
+
+A tangent vector is the first step of a lifting problem. To
+lift it one step further, one may try to replace
+$\CC[\epsilon]/(\epsilon^2)$ by $\CC[\epsilon]/(\epsilon^3)$.
+The kernel is the line spanned by $\epsilon^2$, annihilated by
+$\epsilon$. This annihilation will make the correction equations
+linear over the residue field.
+
+A small extension\ix{small extension} is a surjection
+$A'\to A$ of local Artinian $\CC$-algebras with residue
+field $\CC$ and kernel $I$ annihilated by the maximal ideal
+of $A'$. In particular $I^2=0$. Fix a flat source $X'$ and
+a smooth target $Y'$ over $A'$, with special fibers $X,Y$.
+Suppose a map $f_A$ over $A$ has been specified, reducing
+to $f$. We keep these deformations of the endpoints fixed
+throughout the lifting problem.
+
+\begin{theorem}\label{txt:small}
+Let $A'\to A$ be a small extension with kernel $I$, $X'$
+flat and separated and $Y'$ smooth over $A'$. Let $f_A$ be a
+map between their reductions over $A$ with special fibre
+$f:X\to Y$. There is a class
+\[
+            o(f_A;X',Y')\in H^1(X,f^*T_Y)\otimes I
+\]
+which vanishes precisely when $f_A$ lifts. If it vanishes,
+the lifts form a torsor under $H^0(X,f^*T_Y)\otimes I$.
+\end{theorem}
+\begin{proof}
+Cover $X'$ by affine opens small enough that the map over
+$A$ lands locally in smooth affine charts of $Y'$. The
+infinitesimal lifting property of a smooth morphism gives
+local lifts $f'_i$. On an overlap their difference on
+functions takes values in $I\cO_{X'}=\cO_X\otimes I$ by
+flatness. Multiplying two lifted functions shows that this
+difference is a derivation along $f$. In particular it
+is independent of choices of lifts of functions on the
+target, since both maps are over $A'$.
+
+Put $e_{ij}=(f'_j)^*-(f'_i)^*$ in these coordinates.
+On a triple overlap $e_{ij}+e_{jk}=e_{ik}$. Changing the
+local lifts changes this cocycle by a coboundary. Because
+the source is separated, affine intersections compute the
+coherent cohomology in question. If the class vanishes,
+subtract suitable local derivations. The corrected maps agree
+and glue. Conversely a global lift gives the zero cocycle.
+The difference of two global lifts is a global derivation,
+and adding any such derivation gives another lift.
+\end{proof}
+
+An arbitrary square-zero kernel can itself carry a nontrivial
+$A$-action. The same proof then uses the tangent sheaf along
+$f_A$ with coefficients in the ideal on the thickened source.
+For successive small extensions the convenient feature is
+that all obstruction classes\ix{obstruction class} belong
+to copies of a single vector space on $X$.
+
+For example $H^1(\PP^1,\cO(2d))=0$ gives formal smoothness
+at every degree $d$ self-map of the line. For a fixed smooth
+curve of genus at least two, the identity map has no
+tangent directions and a large obstruction space. With
+constant endpoints it always lifts as the identity. An
+obstruction space can be much larger than the set of values
+taken by the obstruction.
+
+\begin{proposition}[Chain rule]\label{txt:chain}
+For a small extension $A'\to A$, let $a:X\to Y$, $b:Y\to Z$
+be composable maps with a chosen deformation of the diagram
+over $A$ and chosen flat liftings of all three varieties over
+$A'$, the latter two smooth. The obstruction to lifting the
+composite with these outer endpoints is
+\[
+                     o(ba)=db(o(a))+a^*o(b).
+\]
+Here $Y$ and $Z$ are smooth. The first term uses the bundle
+map $a^*T_Y\to(ba)^*T_Z$. The same identity holds for
+differences of lifts in degree zero.
+\end{proposition}
+\begin{proof}
+On a common refinement compose the local lifts. Changing
+the inner arrow acts by the differential of the outer one.
+Changing the outer arrow contributes its derivation pulled
+back to $X$. The mixed term has coefficients in $I^2$ and
+vanishes. Passing to cohomology proves the formula.
+\end{proof}
+
+\topic{3}
+\roadmap{If both endpoints move to first order, which pairs of deformations still admit the arrow?}
+{Write the Kodaira--Spencer cocycles for the two families.
+Their mismatch along the arrow is the obstruction. A cone
+of complexes also keeps track of the identifications by
+changes of coordinates.}
+
+
+Let $X,Y$ both be smooth. A first-order deformation of $X$
+is locally trivial on an affine cover. Choose identifications
+reducing to the identity and write their changes of coordinates
+as $1+\epsilon v_{ij}$. The cocycle of vector fields represents
+the Kodaira--Spencer class\ix{Kodaira--Spencer class}
+$\xi_X\in H^1(X,T_X)$. Similarly write $w_{ab}$ for $Y$.
+Take the cover of $X$ fine enough that it refines the inverse
+image of the one on $Y$.
+
+\begin{proposition}\label{txt:ks}
+The morphism $f$ lifts between the given first-order
+deformations exactly when
+\[
+               df(\xi_X)=f^*\xi_Y
+                      \quad\text{in } H^1(X,f^*T_Y).
+\]
+\end{proposition}
+\begin{proof}
+In local coordinates write a lift as $f+\epsilon u_i$.
+On an overlap one may change source coordinates before
+applying the map or change target coordinates afterwards.
+The difference between these two operations on the original
+map is $df(v_{ij})-f^*w_{a(i)a(j)}$. The local corrections
+$u_i$ make the two operations agree precisely when this
+difference is a coboundary. This is the displayed equality.
+\end{proof}
+
+For the identity map of a smooth variety the condition is
+equality of the two classes. In Example~\ref{family} the
+tautological class and the fiber class of $\FF_2$ extend
+across the family. Their cohomological extension costs nothing.
+The nonzero class in $H^1(T_{\FF_2})$ obstructs the identity
+map to the constant family at the very first step.
+
+\subsection*{Dividing by changes of coordinates}
+Up to this point the two deformations have been specified.
+How can we study all first-order diagrams modulo isomorphism
+at once? Use a complex to remember both the equation and the
+freedom to change local coordinates. Form the map
+\[
+  D:\mathbf R\Gamma(T_X)\oplus\mathbf R\Gamma(T_Y)
+                  \longrightarrow \mathbf R\Gamma(f^*T_Y),
+                \qquad (v,w)\longmapsto df(v)-f^*w.
+\]
+Use the same compatible covers as above to model it. The
+complex $C_f=\operatorname{Cone}(D)[-1]$ has a long exact
+sequence containing
+\[
+\begin{aligned}
+ H^0(T_X)\oplus H^0(T_Y)&\longrightarrow H^0(f^*T_Y)
+                  \longrightarrow H^1(C_f)\\
+  &\longrightarrow H^1(T_X)\oplus H^1(T_Y)
+                  \longrightarrow H^1(f^*T_Y).
+\end{aligned}
+\]
+Here $H^1(C_f)$ is the vector space of first-order
+deformations of the arrow with moving endpoints and with
+the central fiber identified, up to infinitesimal
+isomorphism. Indeed a cocycle consists of the two endpoint
+cocycles and the local corrections of the proof. Its
+coboundaries are the changes of trivialization. In degree
+zero we get the pairs of infinitesimal automorphisms compatible
+with $f$. For self-maps with just one moving variety we must
+use the diagonal copy of $\mathbf R\Gamma(T_X)$. These are
+different moduli problems.\ix{deformation of a morphism}
+For example, for an isomorphism $f$ with separate endpoints
+the map on vector fields is onto. The tangent space of the
+whole diagram then reduces to the compatible pairs of classes
+in $H^1$, hence to one copy of $H^1(T_X)$. For the identity
+viewed as a self-map the diagonal difference is zero. In that
+case $H^0(T_X)$ contributes an additional space of directions.
+This distinction will reappear in Chapter~\ref{ch:35}.
+
+\topic{4}
+\roadmap{When lifts exist separately, can one impose equivariance and the group law at the same time?}
+{For a fixed action average in the affine space of liftings.
+For an action that must itself be lifted, record the failure
+of multiplication in a group cocycle and remove it by a
+second averaging argument.}
+
+
+Suppose a finite group $G$ acts on the smooth endpoints over
+$A'$ and the specified arrow over $A$ is equivariant. The
+obstruction of Theorem~\ref{txt:small} is $G$-invariant.
+When it vanishes, the group acts by affine transformations on
+the torsor of lifts. Choose one lift and take the barycenter
+of its orbit. This is well defined on an affine space since
+the coefficients sum to one. It gives an equivariant lift.
+The differences of equivariant lifts are precisely the
+invariants in the space of differences.\ix{equivariant deformation}
+
+A second problem is to lift the action itself. Suppose $G$
+acts on $X_A$, we have chosen a flat lift $X'$ of a smooth
+$X$, and each group element admits a lift as a map. Such a
+lift is automatically an isomorphism. Locally this follows
+by comparing the exact sequences of functions on the
+thickening and its reduction. On the ideal the induced map
+is the pullback of the original isomorphism tensored with $I$.
+
+\begin{theorem}\label{txt:actionlift}
+Let a finite group act on $X_A$ over $A$ and let $X'$ be
+flat over a small extension $A'\to A$ with smooth special
+fibre $X$. If each element lifts to a morphism of $X'$ over
+$A'$, the individual lifts can be chosen to define an action. Any two lifted actions are conjugate by
+an automorphism reducing to the identity over $A$.
+\end{theorem}
+\begin{proof}
+Put $M=H^0(T_X)\otimes I$. This additive group is the kernel
+of reduction of automorphisms and conjugation on it is given
+by the original group action. Choose lifts $s_g$ with
+$s_1=1$ and write $s_gs_h=c(g,h)s_{gh}$ with $c(g,h)\in M$.
+Associativity gives
+\[
+       c(g,h)+c(gh,k)=g c(h,k)+c(g,hk).
+\]
+Averaging in $k$ gives $c(g,h)=b(g)+g b(h)-b(gh)$ where
+$b(g)$ is the average of $c(g,k)$. Replacing $s_g$ by
+$(-b(g))s_g$ gives a group law. The difference $a(g)$ of
+two actions now satisfies $a(gh)=a(g)+g a(h)$. Averaging
+in $h$ exhibits $a(g)$ as $u-gu$ for a single $u\in M$,
+which is the formula for conjugacy.
+\end{proof}
+
+The averaging uses the invertibility of the group order.
+There is a further issue for an infinite list of relations.
+For example, if $f^m$ has been prescribed and we change a
+lift of $f$ by a vector $v$, Proposition~\ref{txt:chain}
+gives a sum of $m$ terms
+\[
+              \sum_{j=0}^{m-1}
+              d(f^{m-1-j})\big((f^j)^*v\big)
+                \in H^0((f^m)^*T_X)\otimes I .
+\]
+Solving for a specified difference requires membership in
+the image of this linear map. It need not be onto even
+when every unrestricted endomorphism lifts. For $f=[-1]$ on
+an elliptic curve and $m=2$ the two terms are $-v$ and $v$ on
+translation vectors. Every translation direction cancels.
+Exercise~17.3 asks which changes are only reparametrizations.
+
+\begin{problems}
+\item\label{problem:17.1} Compute the normal bundle of a constant graph. Exhibit
+lifts of a constant map when a lift of its value has been
+chosen, even if $H^1(\cO_X)$ is nonzero.
+\item\label{problem:17.2} For a smooth unramified cover of curves $f:C\to D$,
+prove that each first-order deformation of $D$ has a unique
+source deformation class making $f$ lift.
+\item\worked{17.3} On an elliptic curve take $f=[-1]$. Compute the
+linear map on translations for the equation $f^2=1$.
+Decide which lifts are conjugate by translations.
+\item\label{problem:17.4} For a closed immersion of smooth varieties with fixed
+ambient variety, use the normal sequence to identify the
+tangent space when the source may change and source
+reparametrizations are allowed.
+\item\label{problem:17.5} In the symmetric square calculation replace the
+surface by an abelian variety of dimension $d$. Compute
+the dimension of the degree-two part of the nilradical
+in the transverse equations. Show that multiplication
+by every transverse coordinate kills it.
+
+\end{problems}
+\hint{4}{The complex $[T_X\to f^*T_Y]$ in degrees zero
+and one has just one cohomology sheaf, $N_{X/Y}$ in degree
+one. Take its first hypercohomology.}
+\reading{For deformations of holomorphic maps see
+\cite{t:horikawa,gen:iacono}. The chain rule for an entire
+diagram and the problem of roots are developed in
+\supp{gen:diagram} and \supp{gen:iterate}. Chapter~\ref{ch:26}
+treats the cotangent complex at a singular target.}

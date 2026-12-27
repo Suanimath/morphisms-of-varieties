@@ -1,0 +1,179 @@
+\section{The exact exponent of the linear system}
+\label{cor:exactpowersection}
+
+There is a direct way of choosing the exponent in
+Theorem~\ref{cor:onepower}. Unlike the argument with
+successive subalgebras, it starts with the coordinates of
+a map over a test ring. We will also use the resulting
+coordinates to estimate cohomology. The construction in
+this section works over an algebraically closed field of
+any characteristic. In particular the projection to
+projective space need not be separable.
+
+Let $S$ be integral projective of dimension $k>0$,
+and let $L$ be ample and globally generated, of degree
+$b=L^k$. Choose $k+1$ sections defining a finite
+surjection
+\[
+                    a:S\to P=\mathbb P^k,\qquad
+                    L=a^*\mathcal O_P(1).
+\]
+Write $H$ for the very ample bundle of any projective
+target $Y$. For a map $v:S\to Y$ its mixed degree is
+$e=L^{k-1}v^*H$. These conventions include maps having
+lower-dimensional images.
+
+\begin{theorem}\label{cor:exactpower}
+For the isomorphism of schemes in
+Theorem~\ref{cor:onepower} one can take
+\[
+                       M=\max(1,D).
+\]
+In fact every $M\ge\max(1,D)$ works, independently of
+$k,b$ and the target. Neither normality nor a
+Cohen--Macaulay hypothesis is required. For each $D\ge2$
+the value $M=D$ is necessary in general, even on smooth
+curves with $b=2$.
+\end{theorem}
+
+\subsection{Norms over a fixed projection}
+
+We record the relative form of the elementary norm
+construction \cite[Tags 0BCX and 0BD2]{cor:normstacks}.
+Let $R$ be a local Artin algebra with the ground field as
+residue field. Let $\mathcal M$ be a line bundle on $S_R$.
+Its special fibre is denoted $M_0$. For sections $s$ of
+$\mathcal M$ there is a norm on $P_R$ with
+\[
+  \operatorname{Nm}(\mathcal M)\simeq\mathcal O_{P_R}(e),
+       \quad e=L^{k-1}M_0,\qquad
+  \operatorname{Nm}(s)\in H^0(P_R,\operatorname{Nm}(\mathcal M)).
+\]
+The displayed trivialization up to twist is only unique
+up to a unit. If the reduction of $s$ is not identically
+zero, there is a regular section
+\begin{equation}\label{cor:normrow}
+       B_s=\frac{a_R^*\operatorname{Nm}(s)}{s}
+       \quad\text{of}\quad
+       a_R^*\operatorname{Nm}(\mathcal M)\otimes\mathcal M^{-1}.
+\end{equation}
+If $s$ does not vanish anywhere above a point of $P$,
+its norm is a unit in a local frame there. Conversely if
+the norm is a unit then $s$ is a generator above that point.
+
+Here are details to account for nonflat projections.
+The sheaf $a_*\mathcal O_S$ is torsion free, so is locally
+free on an open $U\subset P$ containing all points of
+codimension one. On $U_R$ use the determinant of
+multiplication on the finite free algebra locally, of
+rank $b$. All coefficients of the characteristic
+polynomial of a regular function upstairs extend over
+$P_R$, locally on any base open where that function is
+given on the full inverse image. Indeed restriction across
+the omitted set is an isomorphism on regular functions
+by normality of $P$ and tensoring over the ground field
+with $R$. Multiplicativity, the unit formula and
+Cayley--Hamilton still hold by schematic density, upstairs
+as well as downstairs. The upstairs density uses only
+integrality of $S$ and flat base change from the field.
+
+A line bundle upstairs is trivial over inverse images of
+sufficiently small base opens. At any closed point choose
+a generator over its finite semilocal inverse image and
+shrink using finiteness. Take the norms of the transition
+functions on these opens. They are units, so this defines
+the norm bundle everywhere and gives the asserted rule
+on sections. On reduction the degree is $e$ by the
+divisor norm formula in codimension one and projection,
+or by restriction to a general line in $P$ contained in
+$U$ and the determinant formula on that curve. For the
+latter argument the degree of the quotient of the two
+determinants is
+$\chi(M_0|_{a^{-1}\text{(line)}})-
+ \chi(\mathcal O_{a^{-1}\text{(line)}})=L^{k-1}M_0$.
+Here the inverse image is a complete intersection finite
+flat over the line. The degree calculation does not
+require it to be reduced. Since $H^1(P,\mathcal O_P)=0$,
+the line bundle on $P_R$ is determined by this reduction.
+
+Finally, in a local frame Cayley--Hamilton expresses
+the norm as the local equation of $s$ times a polynomial
+in that equation with coefficients from downstairs.
+The quotient is unique because the equation is a
+nonzerodivisor, as follows first on the integral special
+fibre and then on the successive quotients of the
+maximal ideal filtration of $R$. This proves
+\eqref{cor:normrow} without a normality assumption on
+$S$. If a section generates along a whole fibre it is
+a generator on the inverse image of a neighbourhood,
+so its norm is a unit there. The converse follows from
+the same polynomial identity.
+
+\subsection{Descent by rows of sections}
+
+\begin{proof}[Proof of Theorem~\ref{cor:exactpower}]
+Write $r_M:S\to W_M$ for the reduced image map of
+$|L^M|$. It is finite, and
+$L^M=r_M^*\mathcal O_{W_M}(1)$. For a map over $R$
+let $\mathcal M=v_R^*H$ and let $s_0,\ldots,s_N$ be
+the coordinates of $v_R$. For each linear combination $s$ of them with nonzero
+reduction as a section, the row
+\[
+                      (B_s s_i)_{0\le i\le N}
+\]
+consists of sections of $L_R^e$. The multipliers $B_s$
+generate their line bundle. In fact, for each $y\in P$
+one can choose a hyperplane avoiding the finitely many
+image points of $a^{-1}(y)$ on the special fibre.
+Use the unit assertion above and quasi-compactness.
+In particular $L^e\otimes(v^*H)^{-1}$ is globally
+generated for the original map over the field.
+Multiply the rows by generators of $L^{M-e}$ to reach
+degree $M$. This includes $e=0$.
+
+All entries now come from sections of
+$\mathcal O_{W_M}(1)$, also over $R$ since space of
+sections commutes with base change over a field. The
+rows have no simultaneous zero. All two by two minors
+and the equations of $Y$ on each row vanish on $W_{M,R}$
+because they do so after schematically dominant pullback.
+Consequently they glue to a map $W_{M,R}\to Y$
+inducing $v_R$. Uniqueness follows by the same dominance.
+If $d_M=\deg r_M$, the degree condition for the descended
+map $w$ reads
+\[
+          d_M\,\mathcal O_{W_M}(1)^{k-1}w^*H
+                          =M^{k-1} e
+\]
+by projection. Precomposition is a monomorphism since
+schematic dominance persists after every base change
+over the field. It is bijective on geometric points
+and induces isomorphisms of completed local rings at
+closed points by the calculation over Artin rings.
+As a locally finite type morphism of schemes locally
+of finite type over the field, it is therefore an
+isomorphism.
+
+For sharpness take a smooth integral curve $S$ of
+bidegree $(D,2)$ in $\mathbb P^1\times\mathbb P^1$.
+Let $L$ come from the first projection and $v$ be the
+second. Then $L$ has degree two and $v$ has degree $D$.
+For $m<D$ the restriction sequence has kernel sheaf
+$\mathcal O(m-D,-2)$, with both $H^0$ and $H^1$ zero.
+Thus $|L^m|$ factors through the first projection.
+The second projection cannot do so since the joint map
+is an embedding. This proves optimality.
+\end{proof}
+
+\begin{remark}\label{cor:normmodel}
+If $S$ is normal one may pass from $W_M$ to its
+normalization $T$. The same identification of schemes
+holds. Indeed $S\to W_M$ factors through $T$, and every
+map on $S$ just obtained already comes from $W_M$.
+Write $P_T$ for the pullback of $\mathcal O_P(1)$
+along the induced finite projection $T\to P$, recovered
+from the Veronese subsystem. The pullback of $P_T$ to
+$S$ is $L$. The system $|P_T^M|$ is birational onto
+its image since it contains the system giving the finite
+birational morphism to $W_M$.
+\end{remark}

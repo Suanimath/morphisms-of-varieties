@@ -1,0 +1,375 @@
+\section{What a pluricanonical curve misses infinitesimally}
+\label{st:exceptional}
+\roadmap{For a high pluricanonical curve, does global recovery
+of a minimal surface of general type imply local Torelli?}
+{Contract the exceptional curves and compute the first higher
+direct image of the cotangent bundle by the holomorphic de Rham
+complex. A degree estimate makes the comparison with global
+cohomology effective. Residues then identify every invisible
+first-order direction with an obstruction to lifting an
+exceptional curve.}
+
+Return to the smooth minimal surface $S$ of
+Section~\ref{st:pluricanonical} and keep $k$, $a$ and $d=a^2k$
+as there. Write $K=K_S$ and let
+$\pi:S\to W$ contract the curves of $K$-degree zero to the
+canonical model. Its singularities are rational double points,
+$K=\pi^*K_W$ with $K_W$ ample Cartier, and
+$R^1\pi_*\mathcal O_S=0$ \cite{cor:bomb}. Let
+\[
+   \Sigma=\operatorname{Sing} W,\qquad
+   E=\bigcup_{j=1}^{N} E_j
+\]
+be the singular set and the reduced exceptional divisor.
+Count the individual $(-2)$-curves, so $N$ need not equal
+$|\Sigma|$. The comparison of deformations on a surface and
+on its canonical model is classical \cite{st:bw}. Here we ask
+exactly which tangent directions a specified period map detects.
+
+We consider smooth proper infinitesimal deformations of the pair
+$(S,C)$ with a fixed identification on the special fibre and
+$C\sim rK$. A choice of an auxiliary relatively ample line
+bundle is initially omitted. Its effect will be calculated
+separately. If the $E_j$ are also marked, we require their lifts
+as labelled relative divisors with simple normal crossings.
+
+\begin{theorem}[The exceptional directions]\label{st:kernel}
+Let $r>ad=a^3k$ and $C\in|rK|$ be smooth and connected.
+For the period map $(S,C)\mapsto(JC,\lambda_C)$ there are
+natural isomorphisms
+\[
+   \ker(d\mathcal P)
+     \ \simeq\ H^1(S,T_S(-C))
+     \ \xrightarrow{\ \sim\ }\
+        \bigoplus_{j=1}^N H^1(E_j,\mathcal N_{E_j/S}).
+\]
+The last map records the obstructions to lifting the individual
+exceptional curves. The kernel has dimension $N$. In particular
+the period map has injective differential precisely when $K$ is
+ample.
+
+If the $E_j$ are required to lift, the same periods of $C$ now
+give formal uniqueness of the marked deformation, in the sense
+of Theorem~\ref{st:formal}. No extra periods of the rational
+curves are needed.
+\end{theorem}
+
+\subsection{The local calculation at a rational double point}
+
+We calculate a coherent sheaf supported on $\Sigma$. The de
+Rham complex gives an upper bound on its dimension at a point.
+The intersection matrix supplies that many independent classes
+and identifies the restriction map.
+
+\begin{lemma}\label{st:residues}
+Restriction gives an isomorphism
+\[
+    R^1\pi_*\Omega^1_S
+        \ \xrightarrow{\ \sim\ }\
+    \bigoplus_{j=1}^N H^1(E_j,\Omega^1_{E_j})_{\pi(E_j)}
+\]
+where the terms on the right are skyscraper sheaves of dimension
+one with their reduced structure.
+\end{lemma}
+\begin{proof}
+Work analytically and use proper coherent comparison to return
+to the algebraic sheaves. The holomorphic de Rham resolution of
+the constant sheaf gives the spectral sequence
+\[
+          R^q\pi_*\Omega^p_S
+                       \ \Longrightarrow\ R^{p+q}\pi_*\mathbb C_S .
+\]
+This is a spectral sequence of sheaves of complex vector spaces.
+For the term with $(p,q)=(1,1)$ the two adjacent terms on the
+first page vanish. They are $R^1\pi_*\mathcal O_S$ and
+$R^1\pi_*K_S$, the latter zero by the projection formula.
+No higher differential enters or leaves $(1,1)$ for dimension
+reasons. Hence at $w\in\Sigma$ this term has dimension at most
+$\dim H^2(\pi^{-1}(w),\mathbb C)$ by proper base change.
+This is the number of exceptional components over $w$.
+
+For the reverse inequality take the classes of
+$\mathcal O_S(E_i)$ given by the logarithmic differentials
+of their transition functions. On restricting to each $E_j$
+over $w$ and taking the trace in $H^1(E_j,\Omega^1_{E_j})$,
+the matrix of the classes is $(E_iE_j)$ in the degree
+normalization. This matrix is nonsingular. Restriction is
+therefore surjective and the dimension bound proves the result.
+In particular there is no further length supported at the
+singular points.
+\end{proof}
+
+\subsection{Comparing residues with the global tangent space}
+
+To make the required multiple explicit, use the map to
+projective space defined by $aK_W$. We need conormal equations
+only at a general point. This avoids imposing any smooth
+embedding condition at a singular point of $W$.
+
+\begin{lemma}\label{st:globalres}
+If $r>ad$, restriction to the normal bundles gives an
+isomorphism
+\[
+       H^1(S,T_S(-C))\longrightarrow
+                \bigoplus_j H^1(E_j,\mathcal O_{E_j}(E_j))
+                         \qquad(C\in|rK|,\ C\cap E=\varnothing).
+\]
+The same holds with any positive multiple of $C$ in the twist.
+\end{lemma}
+\begin{proof}
+Put $B=K_W$, $t=r+1$ and $\mathcal F=\pi_*\Omega^1_S$.
+We first show
+\[
+             H^i(W,\mathcal F(tB))=0\qquad (i=1,2).
+\]
+The map $\phi:W\to\mathbb P^l$ of $|aB|$ is birational onto
+its image of degree $d$ and embeds the smooth locus. The map
+$\phi^*\Omega^1_{\mathbb P^l}\to\mathcal F$ consequently has
+cokernel of finite support. Let $\mathcal I$ be its kernel.
+At a general point $\mathcal I$ is the conormal bundle of the
+image. The projection proof of Lemma~\ref{st:projection} works
+at a smooth point of an integral variety even if other points
+are singular. Differentials of equations of degree $d$ thus
+give a generically surjective map
+\[
+                  \mathcal O_W(-daB)^{\oplus b}
+                           \longrightarrow\mathcal I
+\]
+for some $b$. They land in the kernel everywhere since
+$\mathcal F$ is torsion free. By duality on the Gorenstein
+surface $W$,
+\[
+   H^2(W,\mathcal I(tB))^\vee
+      =\operatorname{Hom}_W(\mathcal I,\mathcal O_W(-rB))=0 .
+\]
+Indeed composition with the displayed map is injective on
+this Hom space, and $(da-r)B$ has no section.
+
+For $\phi^*\Omega^1_{\mathbb P^l}(tB)$, with the twist taken
+on $W$, use the Euler sequence. Positive multiples $jB$ with
+$j\ge2$ have no higher cohomology by pulling back to $S$ and
+using vanishing there. Multiplication
+\[
+ H^0(W,aB)\otimes H^0(W,(t-a)B)\longrightarrow H^0(W,tB)
+\]
+is surjective by the Koszul complex of three sections of $aB$
+without common zeros, since $t-3a\ge2$. Thus the Euler sequence
+gives vanishing in degrees one and two. Passing to the quotient
+by $\mathcal I(tB)$, then adding the finite cokernel, proves
+the two required vanishings for $\mathcal F(tB)$.
+
+Leray and Lemma~\ref{st:residues} now identify restriction as
+an isomorphism
+\[
+ H^1(S,\Omega^1_S(K+C))
+      \ \xrightarrow{\ \sim\ }\
+      \bigoplus_j H^1(E_j,\Omega^1_{E_j}((K+C)|_{E_j})) .
+\]
+To dualize the normal-bundle map in the statement, use
+$0\to T_S(-\log E)\to T_S\to
+\bigoplus_j\mathcal O_{E_j}(E_j)\to0$
+and twist by $-C$. Here $T_S(-\log E)$ consists of vector
+fields tangent to every component. Its dual is the sheaf
+of logarithmic differentials. By Serre duality the dual
+map is the connecting homomorphism of the residue sequence
+\[
+  \bigoplus_j H^0(E_j,\mathcal O_{E_j}(K+C))
+          \longrightarrow H^1(S,\Omega^1_S(K+C)).
+\]
+For clarity, locally a residue $1$ on $E_j$ lifts to $dz/z$
+for an equation $z$ of $E_j$. Differences on overlaps give
+the logarithmic differentials of transition functions as in
+Lemma~\ref{st:residues}. Trivializing $K+C$ from downstairs
+near each singularity, we see that the connecting map followed
+by restriction has the nonsingular intersection matrices
+as its blocks. Thus the connecting map is an isomorphism.
+Replacing $r$ by any positive multiple preserves the estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:kernel}]
+First allow all deformations of the smooth pair, before imposing
+$C\sim rK$. Local identifications of the two deformations of
+a pair differ to first order by a vector field tangent to the
+divisor. The tangent space is therefore $H^1(T_S(-\log C))$,
+with forgetful map to $H^1(T_C)$ given by
+\[
+    0\longrightarrow T_S(-C)\longrightarrow T_S(-\log C)
+                       \longrightarrow T_C\longrightarrow0 .
+\]
+The curve is nonhyperelliptic by the adjoint embedding in
+the proof of Theorem~\ref{st:canonical}. Hence infinitesimal
+Torelli and $H^0(T_C)=0$ identify the period kernel with
+$H^1(T_S(-C))$.
+
+The pluricanonical relation does not cut this kernel further.
+Indeed $H^1(T_S(-2C))\to H^1(T_S(-C))$ is an isomorphism
+by Lemma~\ref{st:globalres}, since it is the identity on the
+normal obstruction spaces along $E$. Thus a class in the kernel
+can be represented by local gluing vector fields vanishing to
+order two on $C$. Both the curve and its normal bundle then
+remain constant to first order. By adjunction the restriction
+of $\mathcal O_S(C-rK)$ to $C$ remains trivial as well. Its
+infinitesimal class lies in $H^1(\mathcal O_S)$, which injects
+into $H^1(\mathcal O_C)$ because $H^1(\mathcal O_S(-C))=0$.
+This proves the relation.
+
+For a smooth divisor $E_j$, normal components of the gluing
+vector fields measure the mismatch of its local lifts. Their
+cohomology class is the obstruction to lifting $E_j$. Since
+$E_j\cap C=\varnothing$, these are exactly the maps in
+Lemma~\ref{st:globalres}. Each normal bundle is
+$\mathcal O_{\mathbb P^1}(-2)$, with no sections and
+one-dimensional first cohomology. This proves the assertion
+about the kernel. The equivalence with ampleness follows from
+the canonical contraction.
+
+Finally the normal-bundle sequence gives
+$H^1(T_S(-\log E)(-C))=0$. Its $H^0$ vanishes too, for instance
+because a surface of general type has no nonzero vector fields.
+Repeat the small-extension argument of Theorem~\ref{st:formal}.
+Near the crossing points choose relative coordinates for the
+labelled divisors. They give local lifts respecting the markings
+and their differences are logarithmic vector fields vanishing
+on $C$. The two vanishings give a unique global comparison.
+\end{proof}
+
+\subsection{The effect of requiring a projective lift}
+
+A deformation of the smooth proper surface need not carry a
+lift of a chosen ample bundle. On the kernel just computed this
+additional condition can be read off from evaluations of
+ordinary canonical forms at the singular points.
+
+\begin{corollary}\label{st:polarized}
+Keep the hypotheses of Theorem~\ref{st:kernel} and fix an ample
+line bundle $L$ on $S$. In the kernel, the subspace on which
+$L$ admits a first-order lift has dimension
+\[
+                   N-\operatorname{rank}\left(
+          H^0(W,K_W)\longrightarrow
+                  \bigoplus_{w\in\Sigma}K_W|_w\right).
+\]
+This counts deformations of the pair admitting a lift. If
+the lifted line bundle class itself is marked, the dimension
+of the kernel increases by $q(S)$.
+\end{corollary}
+\begin{proof}
+For a deformation class $\xi$ of the surface the obstruction
+to lifting $L$ is the contraction of $\xi$ with $c_1(L)$ in
+$H^2(\mathcal O_S)$. Indeed, applying the gluing vector fields
+to the transition functions of $L$ and dividing by those
+functions gives this cocycle on triple overlaps. On our kernel
+the class $\xi$ comes from $H^1(T_S(-C))$. By duality the
+transpose of the obstruction map is
+\[
+      H^0(S,K)\longrightarrow H^1(S,\Omega^1_S(K+C)),
+              \qquad \theta\longmapsto s_C\theta\,c_1(L),
+\]
+where $s_C$ defines $C$. Under the restriction isomorphism
+of Lemma~\ref{st:globalres} the $j$th entry is
+$(LE_j)(s_C\theta)|_{E_j}$. Indeed the trace of the restricted
+first Chern class is the degree. The section $s_C$ is nonzero
+along $E$ and every $LE_j$ is positive. Thus the rank is
+precisely the rank of evaluation at the distinct points of
+$\Sigma$. When a lift exists its choices form a torsor under
+$H^1(\mathcal O_S)$ by the sequence of units. There are no
+infinitesimal automorphisms of the pair to identify these
+choices.
+\end{proof}
+
+\begin{example}[A projective family with a stationary curve]
+\label{st:node}
+One can see an invisible direction directly even for a
+projective family. Take four general forms $A,B,F,D$ of degree
+$l\ge3$ in $\mathbb P^3$. In $\mathbb P^3\times\mathbb P^1$,
+with coordinates $[u:v]$ on the second factor, consider
+\[
+                 Av=(F+tD)u,\qquad (F-tD)v=Bu.
+\]
+The image in $\mathbb P^3$ has equation $AB=F^2-t^2D^2$.
+At $t=0$ its only singularities are the $l^3$ transverse
+common zeros of $A,B,F$, where $D\ne0$. Indeed Bertini with
+$B$ varying gives smoothness on $A\ne0$. On $A=F=0$ with
+$B\ne0$ use smoothness of $A=0$. The singularities are nodes.
+The incidence surface is smooth over each node by independence
+of the two linear equations in the differentials of $A,B,F$,
+and elsewhere it is isomorphic to the image. We thus have a
+smooth projective family near zero. By adjunction the central
+surface has $K=\mathcal O(2l-4,0)$ restricted from the product,
+big and nef. In particular it is minimal of general type.
+
+Intersect with a general fixed hypersurface of degree
+$r(2l-4)$ in the first factor. The marked curve avoids all
+nodes, so over $t^2=0$ it is constant by the equation of the
+image. The surface deformation is nontrivial. Indeed an
+exceptional line over a node cannot lift. In local parameters
+$x=A/D$, $y=B/D$, $z=F/D$ the coordinates of any first-order
+lift would be $t\alpha,t\beta,t\gamma$ with constant coefficients,
+since the ideal of the special fibre in the lift is
+$t\mathcal O_{\mathbb P^1}$. The two equations would give
+\[
+            \alpha v=(\gamma+1)u,\qquad
+                       (\gamma-1)v=\beta u
+\]
+on the whole line, which is impossible. This illustrates the
+difference between recovering the isomorphism class and
+detecting a tangent direction at that very point.
+\end{example}
+
+\subsection{A single curve for an \'etale arrow}
+
+For a finite \'etale map the canonical class pulls back exactly.
+This makes the pluricanonical marking compatible with the arrow.
+It also puts all the exceptional directions on the target, since
+the covering itself has a unique infinitesimal lift.
+
+\begin{corollary}\label{st:etalearrow}
+Let $f:X\to Y$ be a finite \'etale surjection between smooth
+minimal surfaces of general type. Put $k_X=K_X^2$, $k_Y=K_Y^2$.
+For each $j\ge1$ use $a(j)$ defined in
+Section~\ref{st:pluricanonical}, and choose the common exponent
+by the rule
+\[
+                  r=1+\max_{1\le j\le k_X} a(j)^3 j .
+\]
+Choose a smooth $C\in|rK_Y|$ and put $D=f^{-1}(C)$,
+$h=f|_D$. Then
+\[
+                         (JD,\lambda_D,V_h)
+\]
+determines the entire marked arrow up to isomorphism among
+arrows with this rule. The exponent and the degree are not
+additional inputs.
+
+Locally, under the smooth proper deformation convention above,
+the period map of $D$ alone has kernel of dimension equal to
+the number of $(-2)$-curves on $Y$. If these curves are required
+to lift as labelled divisors, it gives formal uniqueness.
+\end{corollary}
+\begin{proof}
+Since $k_X=(\deg f)k_Y$, this choice exceeds the thresholds
+on both sides. The divisor $D\sim rK_X$ is smooth by \'etaleness
+and connected by vanishing. Its genus determines $k_X$ by
+adjunction, since the rule for $r$ is nondecreasing. Thus $r$
+is known. As in Theorem~\ref{st:arrow}, classical Torelli and
+the subspace $V_h$ recover $D,C$ and $h$. Theorem~\ref{st:canonical}
+then recovers the surfaces and extends the identifications.
+To check the maps agree after extension, compare their coordinates
+in the system $|a(k_Y)K_Y|$. The minors vanish along $D$ and
+are sections of $2a(k_Y)K_X$. Since $r>2a(k_Y)$, the minors
+are zero. The target system is birational, so the arrows agree.
+
+A finite \'etale cover has a unique lift up to unique isomorphism
+across a nilpotent thickening, with given identification on
+the reduction. This follows from the invariance of the \'etale
+site, or from the local lifting property for \'etale maps and
+descent. Thus the deformations here are precisely those of
+$(Y,C)$ with the indicated cover on the special fibre.
+The induced map $H^1(C,T_C)\to H^1(D,T_D)$ is injective by
+trace, since $h$ is \'etale. Infinitesimal Torelli for both
+curves therefore identifies the kernel with that of $(Y,C)$.
+For formal uniqueness, first identify the two curve diagrams
+through small extensions as in Theorem~\ref{st:formal}, then
+apply Theorem~\ref{st:kernel} on $Y$ and lift the cover.
+\end{proof}
+

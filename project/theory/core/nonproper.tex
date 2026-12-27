@@ -1,0 +1,161 @@
+\section{Removing properness from both endpoints}
+\label{cor:nonproper}
+
+Let $Y$ be any integral separated complex variety of finite type.
+Define $N^{\rm all}(Y)$ and $N_{\rm all}^{(1)}(Y)$ using arbitrary
+integral separated complex varieties as sources, with nonconstant
+morphisms as before. There are two changes from the projective
+case. The degree-one invariant can contain a torus, and the image
+of the map into the resulting group need only be constructible.
+
+\begin{lemma}\label{cor:semi}
+Let $\nu:V\to Y$ be normalization. There are a semiabelian variety
+$A$ and a morphism $a:V\to A$ with
+\[
+              a^*H^1(A)=\nu^*H^1(Y)\subset H^1(V)
+\]
+and $a^*$ injective. If two maps from a smooth connected variety
+to $A$ have equal pullbacks on $H^1(A)$, they differ by a constant
+translation.
+\end{lemma}
+\begin{proof}
+Take a proper birational map $w:U\to V$ from a smooth
+quasi-projective variety. Chow's lemma and resolution give
+such a modification. The quasi-Albanese map of $U$ induces an
+isomorphism on rational $H^1$ \cite[Lemma 3.11]{cor:fujino}.
+The image $(\nu w)^*H^1(Y)$ is a rational mixed Hodge substructure.
+Dualizing gives a quotient of the weight $-1,-2$ homology of
+the quasi-Albanese. Deligne's realization of complex $1$-motives
+\cite[Section 1.2]{cor:bvs} identifies this quotient, up to
+isogeny, with one induced by a surjection of semiabelian varieties.
+Indeed there is no weight zero part, so the lattice of the
+corresponding $1$-motive vanishes. Denominators in the morphism
+can be cleared by an isogeny. Compose to get $U\to A$.
+
+We verify the constancy test. For a map to $A$ with zero action
+on $H^1$, its projection to the abelian quotient is constant.
+One may extend that projection on a smooth proper resolving
+model and use injectivity in degree one on passage to a dense
+open, then test invariant one-forms. After a translation the
+map lands in the torus. The restriction $H^1(A)\to H^1$ of
+the torus is surjective, since the homotopy sequence of the
+extension is short exact on fundamental groups, all abelian,
+and the abelian base has zero $\pi_2$. A nonconstant invertible
+regular function has a zero or pole on a smooth projective
+compactification of a suitable smooth quasi-projective open.
+A small loop around a general point of this divisor has nonzero
+winding number. Thus each torus coordinate is constant.
+Apply this result to the difference of two maps, using the
+primitive coproduct in degree one.
+
+On a resolution of every component of a fibre of $w$, the
+constructed map to $A$ has zero degree-one pullback. Connectedness
+of the fibres therefore gives constancy on each fibre.
+The closed graph argument over normal $V$ gives descent to $a$,
+and injectivity of $w^*$ on $H^1$ finishes the proof.
+\end{proof}
+
+Put $W=a(V)$, as a constructible set. For integral positive-dimensional
+closed subvarieties $C,D\subset A$ write
+$C+D\subseteq_{\rm gen} W$ when the generic point of the image of
+$C\times D$ under addition belongs to $W$. Equivalently a dense
+open of the product maps into $W$. Replacing $W$ simply by its
+closure can produce a false obstruction.
+
+\begin{theorem}[All varieties, arbitrary sources]\label{cor:quasicriterion}
+For any $Y$ as above of positive dimension,
+\[
+       N^{\rm all}(Y)=N_{\rm all}^{(1)}(Y)
+         =\sup_{\substack{C\text{ smooth affine curve}\\
+                         \phi\text{ a pullback}}}
+                      \#\{f:C\to Y\text{ nonconstant}:f^*=\phi\}.
+\]
+These numbers are finite if and only if $a$ is quasi-finite and
+there are no integral curves $C,D\subset A$ with
+$C+D\subseteq_{\rm gen}W$. In the quasi-finite case the common
+value equals
+\[
+                    \sup_T\#\mathcal L_T
+\]
+with the formula of Section~\ref{cor:optcurve}, where $T$
+now ranges over integral curves in $A$ whose generic points
+belong to $W$. The formula uses field-valued points and does not
+require extension at missing points of the curves.
+\end{theorem}
+\begin{proof}
+Any finite list of distinct nonconstant maps with equal action
+on $H^1$ can be restricted to a smooth affine curve preserving
+distinctness and nonconstancy. For example pass to a smooth
+quasi-projective dense open, compactify and resolve the finitely
+many maps into proper compactifications, then use general
+hyperplanes on a smooth projective model and remove the boundary
+and at least one more point. Positive image dimension on the curve
+can also be checked on quasi-projective opens of the images by
+using the corresponding rational maps to projective space.
+A smooth affine curve has no cohomology above degree one. This
+proves the equality of the three suprema.
+
+If a curve is contracted by $a$, use the construction with
+$\gamma_i u$ in Theorem~\ref{cor:curvecriterion} on projective
+models of the curves and discard finitely many points in the
+common source. This gives unboundedness. Otherwise lift any
+finite list on a common finite cover of a smooth curve to $V$.
+After shrinking to a smooth open, Lemma~\ref{cor:semi} makes their
+images in $A$ translates of one curve. The generic-point argument
+of Theorem~\ref{cor:sheetcount} now applies verbatim to the
+degree-one test. In the reverse direction a common field of
+definition yields morphisms on a common smooth affine open,
+because only finitely many points over $\Omega_T$ have been
+specified. This proves the formula.
+
+If a generic sum of two curves occurs, take $T$ to be a general
+translate of the first by a point of the second. Infinitely many
+distinct translations of its generic point lift to $V$ over
+$\Omega_T$ since $a$ is quasi-finite and the points lie in the
+constructible image. The finite map $\nu$ has bounded fibres, so
+the set of their values on $Y$ is infinite.
+
+For the converse write $W$ as a finite union of locally closed
+irreducible sets $W_j=Z_j\setminus B_j$ in $A$. For any integral
+curve $T$ set
+\[
+ S_{T,Z}=\bigcap_{x\in T(\mathbb C)}(Z-x),\qquad
+ S_{T,j}=S_{T,Z_j}\setminus S_{T,B_j}.
+\]
+These differences of closed sets are exactly the translations
+carrying a dense open of $T$ into $W_j$. A positive-dimensional
+one would contain an open part of an integral curve $D$, giving
+$T+D\subseteq_{\rm gen}W$. Thus each $S_{T,j}$ is finite and
+consists of isolated components of $S_{T,Z_j}$.
+
+There is a uniform bound for these isolated components. Use an
+equivariant projective compactification of $A$. Concretely,
+view its torus torsor over the abelian quotient as a product of
+punctured line bundles. Replace each punctured line bundle by
+the projective bundle obtained by adjoining a trivial line. The
+translation action extends, by the associated-bundle construction
+using the torus action on the product of projective lines.
+All translates of the closure of $Z_j$ have a common degree
+$d_j$ in a fixed projective embedding, by connectedness of $A$.
+Intersect their closures, keeping the components meeting $A$.
+The successive hypersurface cuts in the proof of
+Theorem~\ref{cor:curvecriterion} bound the number of isolated
+components by $d_j^{1+\dim Z_j}$. In that argument stop also
+at pieces already contained in the intersection, discarding
+any positive-dimensional such piece when counting isolated
+points. Thus the total number of translations is bounded by the
+sum of these numbers over $j$. Quasi-finiteness and finite type
+bound the number of lifts over each geometric point by a common
+constant, by stratification into finite morphisms. This completes
+the proof.
+\end{proof}
+
+\begin{remark}
+The proof also explains why a dense open of the target cannot
+be replaced by an arbitrary completion. For example the group
+in Lemma~\ref{cor:semi} for the affine line is trivial. For the
+affine line with its origin removed the group is a torus of
+dimension one. In both cases the bound is infinite, but in the
+first case it comes from a contracted curve, and in the second
+from a sum inside the group.
+\end{remark}

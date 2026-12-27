@@ -1,0 +1,374 @@
+\chapter*{The inverse problem}
+\markboth{The inverse problem}{The inverse problem}
+\addcontentsline{toc}{chapter}{The inverse problem}
+
+To start, fix two complex varieties $X$ and $Y$. For a morphism $f:X\to Y$
+retain the linear maps
+\[
+             f^*:H^j(Y,\mathbb Q)\longrightarrow H^j(X,\mathbb Q)
+                 \qquad(j\ge0).
+\]
+Which morphisms give these maps? Can a proposed collection of
+linear maps be recognized before a realizing morphism is known?
+If the endpoints vary in families, what is required to transport
+a particular realization? Throughout this manuscript a fibre is a
+fibre of the action on a specified invariant. Maps are counted as
+maps, with no identifications by automorphisms unless explicitly
+stated.
+
+These questions intersect several Torelli problems. A Torelli
+theorem for objects asks when a marked invariant recovers a
+variety. Here the endpoints can already be known. Taking $X=Y$
+and the identity action recovers the study of automorphisms
+acting trivially on cohomology for normal projective varieties.
+Here the identity on an ample class forces such a self-map
+to be finite of degree one. Normality then makes it an
+automorphism. Changing the action, allowing arbitrary images, and allowing
+open sources each change the answer. A constant map gives the
+same rational action at every point of a connected target. We
+exclude it in statements about uniform counts of nonconstant
+maps, and include it in the general realization problem.
+
+Parts I--III use complex varieties unless a field is specified.
+Chapters~\ref{chap:allestimates} and \ref{chap:tracecovers}
+work in arbitrary characteristic.
+Chapter~\ref{chap:estimatezero} returns to characteristic zero.
+Parts IV and V develop the theory in characteristic $p>0$ in separate
+chapters, including $p=2$. There we distinguish the
+geometric $\ell$-adic test for $\ell\ne p$, rational rigid or
+crystalline cohomology, integral crystalline cohomology, and
+tests by rational functions at a generic point. A change of
+test can change the answer. The purely numerical construction
+in Section~\ref{cor:affineaction} also works over any
+algebraically closed field. Its positive characteristic
+applications are in Section~\ref{cor:weightedperm}.
+\ifdefined\mainonly\else
+Part VI returns to complex surfaces.
+\fi
+
+\section*{Four ways to enter the complex theory}
+
+\noindent\textbf{Given an action.}
+Start with Theorem~\ref{gen:integral} on graphs and
+Theorem~\ref{cor:realize} on effective representatives.
+For a surjective action, Theorem~\ref{cor:virtualgraph} explains
+when a positive multiple is equivalent to realization on a
+finite cover. In that situation the orbits in
+Theorem~\ref{cor:descentaction} measure exactly the remaining
+obstruction. Fixed points give genuine maps.
+
+\medskip
+\noindent\textbf{Given a target.}
+For surjections, Theorem~\ref{cor:finite} relates a uniform
+bound over all sources to a finite quotient of $Y$.
+Theorems~\ref{cor:encode} and~\ref{cor:degreeprofile} explain
+which permutation actions and which fibre sizes can occur.
+For singular targets Theorems~\ref{cor:weightcounts} and
+\ref{cor:weightprofile} separate finite maps from general
+surjections by the lower weights. For all
+nonconstant maps the answer is governed by curves and an abelian
+variety in Theorem~\ref{cor:curvecriterion}. Theorem~\ref{cor:rankopt}
+computes sharp bounds in each image dimension for high-degree
+complete intersections. Theorems~\ref{cor:allnormal} and
+\ref{cor:threequot} explain what happens to the quotient
+question. For open varieties see Theorems~\ref{cor:quasicriterion}
+and \ref{cor:ontosheets}. For a target on which a prescribed
+connected group accounts for every choice on every
+surjective source, see Theorem~\ref{srf:groupstarget}.
+
+\medskip
+\noindent\textbf{Given a family.}
+Theorem~\ref{gen:hodge} compares lifting a morphism with lifting
+a Hodge condition. Over a fixed base, Theorem~\ref{srf:onebranch}
+tests the entire relative cohomological arrow by one chosen
+double cover under its stated hypotheses.
+Theorem~\ref{cor:exactpower} gives the optimal universal
+power of a source polarization for descent, including nilpotent
+directions.
+Theorems~\ref{cor:sptable} and \ref{cor:spjet} transport
+correspondence tables. Compare the failure of constructibility
+in Theorem~\ref{srf:nonconstructible} for moving images.
+Theorem~\ref{srf:branchfamily} gives a smooth projective
+family in which the exponent of growth stays constant
+while a sharp estimate with that exponent holds precisely
+over the algebraic parameters.
+
+\medskip
+\noindent\textbf{Given geometric assumptions.}
+Read Theorem~\ref{cor:unram} on volume forms,
+Theorem~\ref{gen:rank-one-boundary} on the possible branch locus
+and Theorem~\ref{cor:comm} on unramified maps. Theorems
+\ref{cor:uniform} and \ref{cor:toddpositive} give bounds in
+which both endpoints may vary. Section~\ref{cor:jump} explains
+one reason for a sharp change under passage to singular targets.
+
+\section*{Quantitative estimates}
+
+The problem of bounding the complexity of an entire fibre
+admits an approach common to all characteristics. If $X$ is
+integral projective and $f:X\to Y$ is nonconstant, let
+$b$ be the degree of its finite Stein space for the pullback
+of a fixed very ample bundle on $Y$. Write $\mu$ for the sum
+of the local lengths at the generic points of the irreducible
+components, and $b_c$ for the total compactly supported Betti
+number. For the locus $\mathcal F$ of maps with the same
+numerical pullback of this bundle, or any open and closed
+part, we obtain
+\[
+                 \mu(\mathcal F),\ b_c(\mathcal F)
+             \ \le\ \exp\!\big(O_Y(b\log(b+2))\big).
+\]
+Read Theorems~\ref{cor:jetbetti} and~\ref{gen:normjetmu}
+together. In one argument a change of source keeps the
+reduction. In the other a finite projection recovers the
+coordinates over an arbitrary local Artin base.
+For curves Theorem~\ref{gen:tracebetti} gives an exponential
+bound for both invariants without a genus parameter.
+
+In characteristic zero with normal source, the stronger
+$\mu\le C_Y^b$ follows from an open immersion into a scheme
+of maps from a curve (Theorem~\ref{cor:uniformexp}). It
+also holds for the number of isolated points. The fixed
+ruled target in Theorem~\ref{cor:sharpisolated} already
+has exponentially many reduced isolated points with the
+same pullbacks. The positive characteristic version is
+Theorem~\ref{cor:ruledsharp}. Large length at a single
+point is a separate question, treated for a fixed
+canonically polarized target in
+Theorem~\ref{cor:matchexp}.
+
+\section*{Two maps or all maps together?}
+
+For a list with equal pure pullbacks measure the degree
+of the joint image over the first copy of $Y$. Denote
+its supremum for lists of length $s$ by $J_s(Y)$.
+A bound for two maps is equivalent to describing every
+pair by a single diagram of a quotient and a Galois
+cover, with an algebraic group acting upstairs
+(Theorem~\ref{cor:paircriterion}). A bound independent
+of list length is equivalent to using just one cover of
+$Y$ itself (Theorem~\ref{cor:listcriterion}). Requiring
+a finite quotient of bounded degree that identifies the
+two maps, even if chosen separately for each pair, forces
+one common quotient in the complex case
+(Theorem~\ref{cor:individualuniform}).
+
+There is a growth law between the two boundedness questions.
+For complex normal projective $Y$ with $J_2(Y)$ finite,
+the least finite quotient $Y\to Q_*$ inducing an isomorphism
+on pure cohomology and having $J_\infty(Q_*)<\infty$ has
+degree $m$, where
+\[
+                   J_s(Y)=m^{s-1}J_s(Q_*) .
+\]
+The second factor becomes constant. See
+Theorem~\ref{srf:degreeleast} for the formula and
+Proposition~\ref{srf:degreeeventual} for a short proof
+of the eventual ratio without a group action.
+In characteristic $p$ the corresponding multiplier is a
+separable degree. A rank over a field of $p$th powers
+accounts for the remaining factor
+(Theorem~\ref{cor:jointrankformula}). Compare the
+simultaneous maxima in Theorem~\ref{gen:jointsubmod}
+with the counterexamples in
+Examples~\ref{cor:weighteddihedral} and~\ref{cor:weightedcycle}.
+
+These distinctions have consequences for schemes.
+Theorems~\ref{cor:redcriterion} and~\ref{cor:wholecriterion}
+separate the information in the reduced scheme from that
+in its first jets. Under a bound for pairs, growth of
+the number of components is controlled by the orbit of
+a branch divisor (Theorem~\ref{cor:loggrowth}). The
+examples in Section~\ref{cor:jointprofiles} compute the
+growth at every degree. In the complex case interactions
+among inertia groups determine which configurations of
+branch primes contribute to the degree of a compositum.
+Theorems~\ref{srf:branchdegree} and~\ref{srf:branchpower}
+give a projection inequality and a growth exponent when
+the effective connected parameter group is semiabelian.
+All rational exponents at least one occur. For the distinction
+between tame and wild branch data in characteristic $p$,
+see Theorems~\ref{srf:branchtame} and~\ref{srf:branchwild}.
+
+When the question concerns points and an abelian variety
+is visible on a general fibre, Theorem~\ref{srf:degreefreeabelian}
+gives a monodromy test independent of the finite Stein
+degree. For a family of curves the unbounded case under
+the hypotheses of Theorem~\ref{srf:degreefreeproduct}
+has a leading coefficient determined by the branch set
+of a primitive elliptic cover.
+\ifdefined\mainonly\else
+Theorem~\ref{srf:degreefreeappthm} applies this to smooth
+minimal complex surfaces of general type with $q\ge1$
+or $p_g\ge2$. For the optimal logarithmic coefficients
+at $q=0$ and $p_g\ge2$ see Theorem~\ref{srf:smallsharp}.
+The coefficient can fail to be constructible in a smooth
+family (Proposition~\ref{srf:ratefamily}).
+\fi
+
+\section*{How much extra data is enough?}
+
+One way to improve recovery is to change what is measured.
+With marked divisors the sharp count by invertible functions
+in Theorem~\ref{cor:markedsharp} works on a dense open of any
+variety. Theorem~\ref{cor:markother} gives an \'etale form of
+this test. To recognize bounded maps from a single closed
+inverse divisor, including over nonreduced bases, compare
+Theorems~\ref{cor:markmono} and~\ref{cor:positivejet}. The
+required hypersurface degree grows linearly with the bound
+on the maps. On the categorical side,
+Theorem~\ref{cor:ktest} uses $n+1$ powers of a very ample
+bundle to recognize a graph kernel up to twisting. For derived
+families the choice of algebra structure matters, as explained
+by Theorems~\ref{cor:dergraph} and \ref{cor:extras}.
+
+\section*{Positive characteristic}
+
+\noindent\textbf{Surjections and comparison.}
+Begin with Theorem~\ref{cor:perfectquot}. For equal pullbacks,
+the number of geometric choices in a finite quotient sees
+its separable degree. The minimum scheme degree can also have
+a purely inseparable factor. For rational rigid cohomology
+see Lemma~\ref{gen:rigalter}. Theorem~\ref{gen:posequiv}
+relates comparison for \emph{every} pair of projective maps
+to the problem of independence of homological equivalence on
+cycles. The latter comparison remains conjectural in general.
+Theorem~\ref{cor:poscount} treats the different question of
+counting maps with arbitrary images.
+
+\medskip
+\noindent\textbf{The degree lost at a geometric point.}
+For a dominant map the generic multiplicity is measured by
+the length at which a top logarithmic symbol first survives
+(Theorem~\ref{cor:wittshift}). Lower symbols recover the
+generalized Pickert exponents in Theorem~\ref{cor:wittflag}.
+Their behavior in families is treated in
+Theorems~\ref{cor:frobsemi} and~\ref{cor:allprofiles}. The
+latter varies the exponents inside one pullback fibre for
+both ordinary rational and integral crystalline tests.
+
+\medskip
+\noindent\textbf{Composition.}
+Theorems~\ref{cor:lrcomposition} and~\ref{cor:lrfibre} give
+the full list of possible profiles in a tower, including
+the induced map of generic fibres. Under entrywise equality,
+Theorem~\ref{cor:lrinterval} recovers an interval of finite
+intermediate models from the composite alone once the
+profiles have been specified. Corollary~\ref{cor:lrlifts}
+then counts actual lifts to a fixed target.
+Corollary~\ref{cor:lruniversal} explains the quantifiers
+in the converse. For the geometry of a space of factorizations
+and the lengths of its isolated points, compare
+Theorems~\ref{cor:lrarbitrary}, \ref{cor:lrlength}
+and~\ref{srf:factorfinite}.
+
+\medskip
+\noindent\textbf{General type.}
+Keep the two endpoints fixed while reading
+Corollaries~\ref{srf:posthreshold} and~\ref{srf:heightp}.
+The case of total degree $p$ changes when both endpoints
+are required to be smooth surfaces of general type.
+Then let the endpoints vary and compare
+Corollary~\ref{srf:posunbounded}. For iteration and possible
+separable degrees inside one self-map fibre see
+Theorem~\ref{srf:allself} and the degree calculation in
+Proposition~\ref{srf:frobspectrum}.
+
+\medskip
+\noindent\textbf{Lengths and numbers of points.}
+Start with the least purely inseparable change in
+Theorem~\ref{cor:sharptarget} and compare the two kinds
+of finite quotient in Theorem~\ref{cor:postorsion}.
+Theorem~\ref{cor:formalbound} uses coefficients of actual
+infinitesimal deformations of every order. For a smooth
+surface of positive Kodaira dimension, a single line
+in the tangent bundle, when it exists, controls the
+tangent spaces over every finite cover
+(Theorem~\ref{cor:surftangent}). The length estimate in
+Theorem~\ref{cor:squarelength} needs no dimension
+restriction. On one fixed smooth general type target
+there can be exponential growth of local length even
+at separable maps (Theorem~\ref{cor:exponential}).
+
+\medskip
+\noindent\textbf{Wild ramification and variation in families.}
+Theorems~\ref{cor:minwildthm} and~\ref{srf:wildthreshold}
+give exact counts on smooth minimal varieties.
+Theorem~\ref{cor:wildrigidity} proves that every point
+counted there is reduced. Compare the ramification
+indices and residue degrees in
+Theorem~\ref{gen:wildramtable}. The geometric kernel
+of the action on cohomology can change even when all
+these optimal counts stay fixed. See
+Theorem~\ref{gen:wildkernthm} and
+Proposition~\ref{gen:wildkerneljumps} for the structure
+of the groups and the loci of parameters.
+
+\section*{Conventions and status}
+
+Over $\mathbb C$, on a proper variety the functor
+$P^j=H^j/W_{j-1}$ keeps the
+weight-$j$ quotient. It is useful when pulling back to a
+resolution. On an open variety $H^*_{\rm gen}$ instead means
+cohomology in the direct limit over dense opens. These operations
+discard different classes. The proofs track which action is
+being compared. A degree of a surjection generally refers to
+its finite Stein factor, even for maps of positive relative
+dimension.
+
+\ifdefined\mainonly
+This volume develops the general arguments. The companion
+material on surfaces tests them on finite quotients, their
+deformations and explicit diagrams.
+\else
+The last part applies the methods to surfaces, including the two
+supplied manuscripts. The statements on individual diagrams
+distinguish the geometric inputs taken from those manuscripts
+from the deductions made here.
+\fi
+This is a research draft for mathematical review. Proofs labelled
+as theorems record the claims argued here under their displayed
+hypotheses. They have not been externally refereed. We make no
+claim of priority. Numerical checks certify particular computations
+and do not replace the geometric arguments.
+
+\section*{A guide to the notation}
+
+The following conventions are used across parts. The base
+field, the class of sources, and the equivalence relation on
+maps are specified in each count.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.245\textwidth}p{.7\textwidth}@{}}
+$R_I(X,Y;u)$ & Morphisms $X\to Y$ realizing a prescribed
+contravariant arrow $u:I(Y)\to I(X)$.\\[5pt]
+$P^i$ & The pure quotient in degree $i$ over $\mathbb C$.
+Over a field of characteristic $p$ the analogous $P_R^i$
+is the image on a smooth projective alteration for the
+chosen realization $R$.\\[5pt]
+$K,L$ & Usually the function fields of the target and the
+source or of its finite Stein factor. The map determines
+the embedding $K\hookrightarrow L$.\\[5pt]
+$H\subseteq G$ & The subgroup fixing the marked target
+field and the subgroup fixing its marked cohomology,
+respectively.\\[5pt]
+$M,N$ & Maximal counts for surjective and for nonconstant
+maps to a fixed target when used in counting statements.\\[5pt]
+$[L:K]_{\rm sep}$ & The number of geometric points over
+the generic point in a finite field extension. The ratio
+of total to separable degree gives the length at each
+of those points.\\[5pt]
+$d_i,\lambda_j$ & Row lengths and column heights of the
+diagram measuring inseparability. The order of the column
+list is increasing in Chapters~\ref{chap:witt}--\ref{chap:pstrata}
+and decreasing in Chapters~\ref{chap:lrfields}--\ref{chap:lrfactors}.
+\end{tabular}
+
+\medskip
+For a first reading of the comparison between the two
+characteristics, pair Chapters~\ref{chap:fields}
+and~\ref{chap:other} on quotients,
+Chapters~\ref{chap:all} and~\ref{chap:pall} on arbitrary
+images, and Chapters~\ref{chap:generic} and~\ref{chap:popen}
+on passage to dense opens. The results in each pair state
+their own hypotheses.

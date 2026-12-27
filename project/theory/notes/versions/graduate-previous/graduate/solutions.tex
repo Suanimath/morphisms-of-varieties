@@ -1,0 +1,644 @@
+\chapter*{Solutions to Selected Exercises}
+\label{workedsolutions}
+\markboth{Solutions to Selected Exercises}{Solutions to Selected Exercises}
+\addcontentsline{toc}{chapter}{Solutions to Selected Exercises}
+
+\noindent These solutions cover every chapter and appendix. Each
+heading links back to the question. Before reading a solution,
+try to identify which hypothesis rules out a second answer.
+For instance, in Exercise 2.2 it is the inequality from nefness
+that turns an orthogonality into numerical vanishing.
+
+\answer{1.2}{The missing effective class}
+Keep the two rulings $A,B$ of $\FF_0$. Write $S$ for the
+negative section of $\FF_{2r}$ and $F$ for a fiber. The
+equations $u(F)^2=0$ and $u(S)u(F)=1$ suggest taking
+$u(F)=A$ and $u(S)=B+tA$. The remaining intersection number
+gives $2t=-2r$, so
+\[
+                     u(F)=A,\qquad u(S)=B-rA.
+\]
+This integral change of basis has determinant of absolute
+value one. Send the point class to the point class and use
+the projective bundle formula to obtain the graded Hodge ring
+isomorphism. The canonical divisor $-2S-(2r+2)F$ goes to
+$-2A-2B$. The nef generators $F,S+2rF$ go to $A,B+rA$,
+and a combination with both coefficients positive is ample.
+Yet $(B-rA)B=-r<0$. Since $B$ is nef, the image of $S$
+cannot be effective. Every realizing map would have degree
+one by the point class, so it would pull the effective
+divisor $S$ back to an effective divisor.
+
+\answer{2.2}{The role of nefness}
+In dimension one the given number is the degree. In dimension
+$n\ge2$, the hypothesis places the numerical divisor class
+of $D$ in the primitive subspace for $a$. There the form
+$D\mapsto D^2a^{n-2}$ is negative definite by the index
+theorem. Nefness gives $D^2a^{n-2}\ge0$ by taking a limit
+of ample classes, so $D$ vanishes numerically. On
+$\PP^1\times\PP^1$ take $a=A+B$ and $D=A-B$ with $A,B$
+the ruling classes. Then $Da=0$ and $D^2=-2$.
+The negative intersection $DA=-1$ exhibits the failed
+hypothesis.
+
+\answer{3.5}{The sign of the interchange}
+For $V=H^1(C)$ the diagonal summand in degree two is
+$V\otimes V$. The flip on this summand is the negative
+of the ordinary flip, since the two classes have odd degree.
+Only the diagonal basis tensors contribute to its trace,
+giving $-2g$. The other two summands in degree two exchange
+places, as do the summands in each odd degree. The five
+traces in increasing order are therefore
+\[
+                         1,\quad 0,\quad -2g,\quad 0,\quad 1.
+\]
+Along the fixed diagonal the tangent and normal eigenvalues
+are $1$ and $-1$. In the intersection of the graph with
+the diagonal the moving normal direction cancels, since
+$1-(-1)$ is invertible. The excess bundle is $T_C$.
+Its degree $2-2g$ equals the alternating trace.
+
+\answer{4.2}{Two components with one degree}
+Write $f^*\cO(1)=\cO(a,b)$. Global generation forces
+$a,b\ge0$. Intersecting with the Segre class gives $a+b=d$,
+and squaring gives $2ab=0$ because the target is a curve.
+The two possible bidegrees are $(d,0)$ and $(0,d)$.
+In the first case both sections depend only on the first
+factor. The map factors through that projection, and the
+corresponding locus is the resultant open in
+$\PP^{2d+1}$ parametrizing pairs of degree $d$ binary forms
+without a common zero. The other case exchanges the factors.
+These descriptions hold for families. For instance the first
+projection has direct image of the structure sheaf equal to
+the structure sheaf after arbitrary base change, so maps
+constant on its geometric fibers descend. Both loci are open
+and closed by bidegree and irreducible of dimension $2d+1$.
+
+\answer{5.3}{Three invariant fields}
+The functions $t(1-t)$ and $t+t^{-1}$ are invariant under
+$a$ and $b$, respectively. Each defines a degree two map,
+hence generates the full fixed field of its involution.
+The two transformations interchange pairs of the points
+$0,1,\infty$. The group acts faithfully on this triple
+and generates its six permutations. A common invariant is
+\[
+                    j(t)=\frac{(t^2-t+1)^3}{t^2(1-t)^2}.
+\]
+The substitution $t\mapsto 1-t$ fixes both numerator and
+denominator. For $t\mapsto 1/t$ they both acquire the
+factor $t^{-6}$. There is no cancellation in the fraction,
+so $j$ has degree six. Thus $\CC(j)$ is the intersection
+of the fixed fields of the two involutions inside $\CC(t)$.
+
+\answer{6.2}{One coincidence suffices}
+For surjections $f,g:X\to Y$ with the same pullback, the
+difference $ag-af$ is constant by the degree-one criterion
+for an abelian target. Denote its value by $c$. By
+Theorem~\ref{txt:coincide} the intersection number testing
+coincidences is a positive multiple of $e(Y)$, hence nonzero.
+One coincidence forces $c=0$. We conclude $af=ag$, and
+cancel the closed immersion $a$. The calculation also
+explains the hypothesis on the Euler number. If $Y=A$
+has positive dimension, nonzero translations have no
+coincidences with the identity.
+
+\answer{7.7}{Independent quadratic extensions}
+Choose $L_i=K(\sqrt{a_i})$. The square-class independence
+makes the Galois group of the compositum of $j$ distinct
+extensions $(\ZZ/2)^j$. Indeed its image in the group of
+sign changes would otherwise be killed by a nontrivial
+character. The corresponding product of square roots would
+lie in $K$, contradicting independence. With $t$ available
+fields the degree for $s-1$ choices is at most
+$2^{\min(t,s-1)}$, attained by using as many distinct fields
+as possible. The minimizing field in the proof of
+Proposition~\ref{txt:jointgrowth} can contain all $t$ fields,
+so $m=1$. For an infinite independent list the maximum is
+$2^{s-1}$. No finite extension contains all the fields,
+so for each finite extension at least one of the quadratics
+still has degree two after base change. Now $m=2$.
+
+\answer{8.2}{Finite order in dimension three}
+In characteristic zero $T^m-1$ is square-free, so a
+finite-order operator is semisimple. A fixed vector accounts
+for one copy of $T-1$. The remaining degree two factor
+is one of
+\[
+   (T-1)^2,\quad (T-1)(T+1),\quad (T+1)^2,\quad
+      T^2+T+1,\quad T^2+1,\quad T^2-T+1 .
+\]
+Indeed the irreducible factors are cyclotomic, and the
+only indices with Euler totient equal to two are $3,4,6$.
+The respective orders are $1,2,2,3,4,6$. Choose a basis
+starting with the prescribed vector and use diagonal signs
+or a companion matrix on the last two coordinates. This
+realizes every entry.
+
+\answer{9.3}{A character in every pluricanonical degree}
+The contribution of a fixed curve $C$ to the holomorphic
+Lefschetz number for $mK$ is $(-1)^m(2m-1)KC/4$.
+The fiber of $K$ at an isolated point has weight
+$(-1)(-1)=1$, so the contribution there is always $1/4$.
+Use $b=4+KR$ and vanishing in positive cohomological
+degrees for $m\ge2$ to obtain
+\[
+ \operatorname{Tr}(s^*\mid H^0(mK))
+          =1+\frac{1+(-1)^m(2m-1)}4 KR.
+\]
+For $m=2$ this is $1+KR$. Riemann--Roch and vanishing
+give dimension $1+K^2$. The difference between the dimension
+and the trace is twice the dimension of the negative
+eigenspace, so $K^2-KR$ is nonnegative and even.
+
+\answer{10.3}{Normalization separates two branches}
+The equation factors as $(z^3-t^2)(z^3+t^2)=0$.
+On the two components respectively use
+\[
+                       t=u^3,\qquad z=\pm u^2 .
+\]
+Each map is finite and generically one-to-one, with
+parameter $u=\pm t/z$ away from the origin. Its source is
+normal. The normalization is thus a disjoint union of two
+disks, each covering the original $t$-disk with degree
+three. Among the transformations $z\mapsto\zeta z$ for
+$\zeta^6=1$, those with $\zeta^3=1$ preserve each disk.
+They fix its center and form the inertia group of order
+three. The other transformations exchange the disks.
+
+\answer{11.3}{A symplectic involution}
+At a fixed point the product of the two tangent eigenvalues
+is one because the symplectic form is invariant. The pair
+$(1,1)$ would give the identity by local linearization.
+Thus both eigenvalues are $-1$ and every fixed point is
+isolated. The trace on $\cO_S$ in the sense of the
+holomorphic Lefschetz formula is $1+1=2$. Each point
+contributes $1/4$, giving eight points. The topological
+formula now gives trace $8-2=6$ on $H^2$, with eigenspace
+dimensions $14$ and $8$. The argument in
+Theorem~\ref{txt:srfk3} uses triviality on all of $H^2$
+to give trace $22$. Fixing the symplectic line supplies
+the determinant condition alone.
+
+\answer{12.1}{Recovering a lift of the double plane}
+Write $\pi:S\to\PP^2$ for the cover. The branch root is
+$\cO(d)$, whence $K_S=\pi^*\cO(d-3)$ and
+$K_S^2=2(d-3)^2$. Projection gives
+\[
+              \pi_*\omega_S=\cO(d-3)\oplus\cO(-3),
+              \qquad p_g=\binom{d-1}{2}.
+\]
+Consequently the canonical map is $\pi$ followed by a
+Veronese embedding. After passage to a smooth source,
+two surjections with the same pullback agree on all
+holomorphic two-forms. Taking ratios gives the same map
+to the canonical image, hence the same composite with
+$\pi$. At the generic point the lifts are equal or
+exchanged by the involution. In the second case a
+nonzero two-form $\omega$ would satisfy
+$f^*\omega=g^*\omega=-f^*\omega$ on the common source.
+This contradicts injectivity on forms for dominant maps.
+Equality descends from the smooth source by density.
+
+\answer{13.4}{The five exceptional components}
+Blow up the five isolated fixed points and denote the
+smooth quotient by $W$. Write $B$ for the image of the
+elliptic curve and $A_i$ for the images of the exceptional
+curves. All six branch components are disjoint. For each
+component the pullback is twice the fixed curve above it.
+Since the cover has degree two, this gives
+$B^2=A_i^2=-2$. Adjunction yields $K_WB=2$ and $K_WA_i=0$.
+From $2L=B+\sum_i A_i$ we find
+\[
+                     L^2=-3,\qquad K_WL=1 .
+\]
+The blowup has $p_g=q=0$ and so does $W$, by injectivity
+of pullback. Formula~\eqref{txt:srfdoubles} gives
+$2\cdot1+(1-3)/2=1$ for the holomorphic Euler characteristic
+upstairs, as required.
+
+\answer{14.1}{Two infinitely near points}
+The proper base points are $[0:1:0]$ and $[0:0:1]$.
+Near the first set $y=1$. The pencil is $[x^2:z]$.
+In the blowup chart $z=xw$ the transformed expression is
+$[x:w]$. One base point remains at $x=w=0$, in the
+direction $z=0$. In the other chart $x=zv$ the expression
+is $[zv^2:1]$, everywhere regular. Blowing up the remaining
+point resolves $[x:w]$. At the other proper base point
+interchange $y$ and $z$. Each of the four base multiplicities
+is one. With $E_i$ the \emph{total} exceptional transforms
+and $H$ the pullback of a line, the moving class is
+$2H-\sum_{i=1}^4 E_i$. The total transforms are mutually
+orthogonal of square $-1$, giving square $4-4=0$.
+
+\answer{15.1}{Discrepancy at a triple point}
+On a smooth surface let $C$ have multiplicity three at the
+center of the blowup $p:V\to X$, with exceptional divisor
+$E$. Then $K_V=p^*K_X+E$ and $p^*C=C'+3E$ for the strict
+transform $C'$. Subtracting gives
+\[
+                K_V-p^*(K_X+bC)=(1-3b)E-bC'.
+\]
+Thus $a(E,X,bC)=1-3b$. This valuation rules out klt
+precisely for $b\ge2/3$, including equality. For smaller
+$b$ other valuations may still rule it out. The quantity
+$2-3b$ is the log discrepancy in the convention that adds
+one to $a$.
+
+\answer{16.1}{Values at a node and derivatives at a cusp}
+At an ordinary node the completed local ring maps to
+$\CC[[u]]\oplus\CC[[v]]$ with image the pairs with equal
+constant terms. Indeed a pair with common constant $c$
+comes from $c+uA(u)+vB(v)$ modulo $uv$. At an ordinary
+cusp the corresponding image is
+$\CC[[t^2,t^3]]\subset\CC[[t]]$, consisting of series whose
+linear term vanishes. Thus at the cusp every pulled-back
+coordinate must have derivative zero at the preimage.
+In either case one may check membership after completion
+because the quotient of the normalization sheaf by the
+structure sheaf is finite and supported on the singular
+points. The descended coordinates satisfy the target
+equations since pullback to the normalization is injective
+on functions.
+
+\answer{17.3}{Lifting an involution}
+Write a first-order lift on the fixed elliptic curve as
+$f_b(x)=-x+b$ with $b$ an infinitesimal point at the origin.
+These are all the lifts because $f^*T_E$ is trivial and
+translation supplies its entire space of global sections.
+Composing twice adds the displacement $b$ to its negative,
+so the linearized equation is $(1+df)b=0$, identically.
+For $t_c(x)=x+c$ one computes
+\[
+                     t_c f_b t_c^{-1}=f_{b+2c}.
+\]
+Thus all lifts are conjugate by infinitesimal translations,
+since two is invertible over $\CC$. The full family with
+$b\in E$ also forms one translation-conjugacy class, by
+surjectivity of multiplication by two.
+
+\answer{18.1}{Two changes of coordinates}
+Let $f(z)=z^d$ with $d\ge2$. A pair $(a,b)$ fixes $f$
+when $bf=fa$. The source automorphism must preserve the
+ramification set $\{0,\infty\}$, so $a(z)=cz$ or $c/z$
+for $c\in\CC^\times$. Surjectivity determines $b$
+uniquely. The possibilities are
+\[
+                      (cz,c^dz),\qquad (c/z,c^d/z).
+\]
+Each expression describes a copy of $\mathbb G_m$. The
+second is a translate of the first by simultaneous
+inversion. The stabilizer has dimension one and two
+connected components. Its group law is the semidirect
+product in which the nonidentity element of $\ZZ/2$ acts
+by inversion. With the target coordinates fixed, only the
+$d$th roots of unity on the first component remain.
+
+\answer{19.2}{Where the degree goes}
+Use $[r:s]$ on the target. The graph over $t\ne0$ has
+equation $rv^d-stu^d=0$. This equation also defines its
+closure since the principal ideal is saturated with respect
+to $t$ in each affine chart. Setting $t=0$ gives $rv^d=0$.
+The special cycle is
+\[
+    [\PP^1\times\{[0:1]\}]
+              +d[\{[1:0]\}\times\PP^1].
+\]
+At the generic point of the vertical component $r$ is a
+unit in a local frame, leaving the equation $v^d=0$ in
+the chart $u=1$. Thus the entire degree of the map to
+the target survives in the multiplicity of this component.
+
+\answer{20.2}{A section after multiplication}
+Let $\zeta$ be a primitive $m$th root of unity. The
+generator acts by $(x,t)\mapsto(x+a,\zeta t)$. Upstairs
+any realization has the form $(x,t)\mapsto qx+c(t)$
+in the elliptic coordinate. Indeed subtracting $qx$
+gives a constant on each fiber, and evaluation at zero
+shows that these constants vary algebraically. Descent
+requires
+\[
+                         c(\zeta t)-c(t)=-qa .
+\]
+A morphism from $\mathbb G_m$ to $E$ extends over the
+two missing points by properness and is constant by
+Riemann--Hurwitz. Thus $qa=0$ is necessary. It suffices
+as well, by taking $c=0$. The least positive $q$ is
+the exact order $m$ of $a$.
+
+\answer{21.3}{Two orthogonal roots}
+Write $\delta_i=[R_i]$. Adjunction gives $\delta_i^2=-2$
+and disjointness gives $\delta_1\delta_2=0$. Composing
+$x\mapsto x+(x\cdot\delta_i)\delta_i$ in either order
+therefore gives
+\[
+       x\longmapsto x+(x\cdot\delta_1)\delta_1
+                          +(x\cdot\delta_2)\delta_2.
+\]
+The effective cycle
+$\Delta_X+R_1\times R_1+R_2\times R_2$ acts by this
+formula on $H^2$ and by the identity on $H^0$ and $H^4$.
+For an ample class $h$, the resulting class pairs with
+$\delta_1$ as $-h\cdot\delta_1<0$. Thus effectivity of
+this representative still leaves the obstruction to
+realization by a map.
+
+\answer{22.1}{The coefficients of a graph}
+Suppress both pullbacks in the product and write $h$ for
+the hyperplane class of $\PP^m$. Express a candidate
+correspondence as $C=\sum_{j=0}^m a_jh^{m-j}$ with
+$a_j\in H^{2j}(X)$. Multiplication by $h^i$ followed by
+integration over the second factor extracts exactly $a_i$.
+Thus a graph has $a_j=(f^*h)^j$ and
+\[
+                       [\Gamma_f]=
+                            \sum_{j=0}^m(f^*h)^j h^{m-j}.
+\]
+The precise ring conditions are $a_0=1$,
+$a_i a_j=a_{i+j}$ when $i+j\le m$ and $a_i a_j=0$
+otherwise. For $m>0$ this says $a_j=a_1^j$ for
+$0\le j\le m$ and $a_1^{m+1}=0$. These equations leave
+open the existence of a line bundle of that class with
+$m+1$ sections generating it everywhere.
+
+\answer{23.2}{A single component of the period differential}
+A nonzero holomorphic two-form $\sigma$ on a K3 surface
+$S$ is nowhere vanishing since $\omega_S$ is trivial.
+The bundle map $T_S\to\Omega^1_S$ given by contraction
+with $\sigma$ is therefore an isomorphism. For the
+identity arrow, evaluation of the $(p,q)=(2,0)$
+component of $\mu_{\mathrm{id},\{2\}}$ at $\sigma$ gives
+precisely its map
+\[
+                         H^1(S,T_S)\longrightarrow
+                         H^1(S,\Omega^1_S).
+\]
+This is an isomorphism. Hence even that one component
+detects every nonzero obstruction in $H^1(S,T_S)$.
+The tangent-space quotient in Theorem~\ref{txt:tangentgap}
+vanishes for the degree-two test.
+
+\answer{24.4}{Hiding a sheaf from finitely many twists}
+Let $a_1,\ldots,a_n$ be the proposed twists, with $n>0$.
+The finite quotient
+$\pi:(\PP^1)^n\to\operatorname{Sym}^n\PP^1=\PP^n$
+sends a tuple to the sum of its points. A hyperplane
+prescribing that the divisor contain a fixed point pulls
+back to the sum of the $n$ coordinate divisors. Thus
+$\pi^*\cO(1)=\cO(1,\ldots,1)$. Set
+\[
+             B=\pi_*\cO(-a_1-1,\ldots,-a_n-1).
+\]
+For each $j$, the derived sections of $B(a_j)$ vanish.
+The projection formula and finiteness reduce them to
+cohomology on the product, where the $j$th factor is
+$\cO_{\PP^1}(-1)$ and has no cohomology. By Künneth
+this kills the entire complex. The sheaf $B$ has positive
+rank. Adding $B$ to a skyscraper sheaf of length one
+leaves all the tested derived sections unchanged and
+gives a sheaf supported on the whole projective space.
+
+\answer{25.1}{An unbounded derived pullback}
+Let $R=\CC[t]/(t^r)$, $k=R/(t)$ and $r\ge2$.
+The annihilators of $t$ and $t^{r-1}$ are the ideals
+$(t^{r-1})$ and $(t)$, respectively. Hence a free
+resolution of $k$ has the form
+\[
+       \cdots\longrightarrow R\xrightarrow{t}
+           R\xrightarrow{t^{r-1}}R\xrightarrow{t}R
+                                        \longrightarrow k\to0.
+\]
+After tensoring the free terms with $k$ every differential
+vanishes. Thus $k\otimes_R^{\mathbf L}k$ has one copy of
+$k$ in every nonpositive cohomological degree. In particular
+the input $k$ is not perfect over $R$. The tensor unit
+$R$ itself has a free resolution of length zero and
+pulls back to the unit $k$ over $k$.
+
+\answer{26.1}{Two successive obstructions at a cusp}
+At the origin the cotangent complex on the residue field is
+$[\CC\to\CC^2]$ in degrees $-1,0$. The differential is the
+gradient $(-3x^2,2y)$ evaluated at zero, hence vanishes.
+Write a prospective arc modulo $t^4$ as
+\[
+                 x=at+ct^2+et^3,\qquad y=bt+dt^2+ft^3.
+\]
+Then $y^2-x^3=b^2t^2+(2bd-a^3)t^3$ modulo $t^4$.
+Every pair $(a,b)$ gives a first-order direction. A lift
+modulo $t^3$ exists exactly when $b=0$, and a further lift
+modulo $t^4$ requires $a=0$. The zero direction lifts, for
+instance by the constant arc. A nonconstant arc through
+the cusp can still have zero first derivative, as the
+parametrization $(t^2,t^3)$ shows.
+
+\answer{27.4}{A norm from an ample class}
+Write $A=f^*$ on $N^1(X)_{\RR}$. The eigenvalues of
+$A^m$ are the $m$th powers of those of $A$. The equivalence
+of int-amplification for $f$ and $f^m$ follows at once from
+Theorem~\ref{txt:intamp}. Now suppose $AH=qH$ with $H$
+ample. Both $A/q$ and its inverse preserve the nef cone
+and fix $H$. Each hence preserves the interval
+$\{v:-H\le v\le H\}$, the unit ball of the norm in that
+theorem. All positive and negative powers of $A/q$ are
+bounded. The spectral radii of $A/q$ and of its inverse
+are at most one, so every eigenvalue of $A$ has modulus $q$.
+
+\answer{28.1}{Entropy of a product}
+Let $h_i$ be the three ruling classes. The cohomology
+ring is generated by these classes with $h_i^2=0$.
+Pullback on a square-free monomial multiplies it by the
+product of the corresponding degrees. The eigenvalues in
+codimension one are $2,3,5$ and in codimension two are
+$6,10,15$. In top degree the eigenvalue is $30$.
+Taking the largest eigenvalue in each codimension gives
+\[
+             (\lambda_0,\lambda_1,\lambda_2,\lambda_3)
+                           =(1,5,15,30).
+\]
+By Theorem~\ref{txt:gromov-yomdin} the topological
+entropy is $\log 30$. It is the sum of the entropies
+of the three factors.
+
+\answer{28.5}{Odd and even returns}
+The even iterate $f^{2j}$ translates both factors by $j b$,
+so it has a fixed point exactly when $e\mid j$. The odd
+iterate $f^{2j+1}$ takes $(z,w)$ to
+$(w+(j+1)b,z+j b)$. Its fixed points are given by
+$w=z+j b$ and $(2j+1)b=0$. For even $e$ the only exact
+period is $2e$. For odd $e$, points on the graph
+$w=z+((e-1)/2)b$ have exact period $e$ and all others
+have exact period $2e$. Indeed every point is fixed by
+$f^{2e}$ and the two tests exclude all other divisors.
+This includes $e=1$, the ordinary swap.
+
+\answer{29.4}{Conjugacy for a shear}
+The image of $1-T$ is $E\times\{0\}$ since
+$(1-T)(x,y)=(-y,0)$. The quotient is the second copy
+of $E$. For $\operatorname{End}(E)=\ZZ$ a linear
+automorphism is a matrix in $\operatorname{GL}_2(\ZZ)$.
+Commuting with $T-I$ forces the lower left entry to be
+zero and the two diagonal entries to agree. Invertibility
+then gives precisely
+\[
+          \begin{pmatrix}\epsilon&m\\0&\epsilon\end{pmatrix},
+                  \qquad m\in\ZZ,\quad\epsilon=\pm1 .
+\]
+The action on the quotient is multiplication by $\epsilon$.
+Thus $Tx+b$ and $Tx+b'$ are conjugate exactly when
+$b'_2=\pm b_2$. In particular $Tx+b$ is conjugate to $T$
+exactly when $b_2=0$. In that case translation by $(0,b_1)$
+eliminates $b$.
+
+\answer{30.4}{Products of elliptic curves}
+All three equivalences hold with the constant difference
+regarded as a point of the product. For rational cohomology,
+project to each factor and apply Theorem~\ref{txt:ellgraphs}.
+Conversely a translation of the product acts trivially.
+For Chow classes, pushing a graph along
+$X\times\prod E_i\to X\times E_j$ gives the graph of its
+$j$th coordinate with multiplicity one. Thus equality
+forces equality in every coordinate, with the same choice
+of coefficients. For the reverse implication, pull each
+coordinate graph back and take the product of the resulting
+divisor classes. The equations impose the separate coordinates
+successively, so the intersection is the full graph with
+multiplicity one. Finally a tuple is torsion if and only
+if each coordinate is torsion, by taking a common multiple
+of their orders.
+
+\answer{31.1}{Equal lengths and different defects}
+Let $L=k(s,t)$ in characteristic $p>0$ with $k$ perfect.
+For $K=k(s^{p^2},t)$ we have
+\[
+          F_0=L,\qquad F_1=k(s^p,t),\qquad F_i=K\quad(i\ge2).
+\]
+In relative dimension zero $d_i=\log_p[F_i:F_{i+1}]$
+by the tower formula. The defects are therefore
+$(1,1,0,\ldots)$. For $K=k(s^p,t^p)=L^p$ one has
+$F_i=K$ for every $i\ge1$, giving $(2,0,0,\ldots)$.
+The two geometric generic fibers have length $p^2$.
+In the first instance only one independent differential
+is lost at the first step. In the second both are lost
+immediately.
+
+\answer{32.1}{When the bound reaches one}
+Here $n=q-c=5$. In increasing order of the image rank,
+Theorem~\ref{txt:sharp} gives
+\[
+ \begin{array}{c|ccccc}
+    r & 1&2&3&4&5\\ \hline
+    \lfloor(7-r)/2\rfloor &3&2&2&1&1 .
+ \end{array}
+\]
+Thus rank four is the first rank for which the full
+pullback determines a realizing map uniquely for the
+targets of the theorem. For rank three the sharpness
+assertion supplies a pair of distinct realizations on
+some source. At ranks four and five there is still a
+separate existence question for a prescribed linear map.
+
+\answer{33.2}{The intermediate curves of a two-dimensional vector space}
+Use the smallest field in Proposition~\ref{txt:minimal-curve}.
+It lies in $\CC(B)$ and the genus of its curve is at least
+$\dim U=b$. Riemann--Hurwitz forces the map from $B$ to this
+curve to have degree one. Hence the smallest field is
+$\CC(B)$. The extension $\CC(C)/\CC(B)$ is Galois with group
+$\mathbb F_p^2$. An index-$p$ subfield of $\CC(C)$ containing
+$\CC(B)$ corresponds to a subgroup of order $p$, that is,
+a line. There are $(p^2-1)/(p-1)=p+1$ lines.
+The maps to the intermediate curves are distinct for the
+fixed source, up to target isomorphism.
+Each intermediate curve is unramified of degree $p$ over
+$B$, so its genus is $g=1+p(b-1)$. Thus $h(g,p)=b=\dim U$.
+The strict inequality in the theorem is necessary.
+
+\answer{34.2}{A product of Abel curves}
+With base points $x_i\in C_i$, the Albanese map is
+$(p,q)\mapsto([p-x_1],[q-x_2])$ into
+$J(C_1)\times J(C_2)$. Each Abel map is a closed immersion.
+Indeed two distinct linearly equivalent points would produce
+a degree-one function to $\PP^1$, and the differential of
+the Abel map is dual to evaluation of canonical forms, which
+have no common zero. Properness finishes the embedding test.
+
+If translation by $(u,v)$ preserves the product image,
+projection shows that $u$ and $v$ preserve the individual
+Abel curves. Each induces an automorphism of the corresponding
+curve acting trivially on its one-forms, since those forms
+come from translation-invariant forms on the Jacobian.
+For genus at least two this forces the identity by the
+canonical map and the sign of the hyperelliptic involution.
+Thus $u=v=0$. Theorem~\ref{txt:alb-target} recovers the
+target and the map up to a unique target isomorphism.
+There is no ordering of factors in the data.
+
+\answer{35.2}{The invariant tangent space}
+Since $f$ is étale, $df:T_X\to f^*T_Y$ is an isomorphism.
+The first map in Proposition~\ref{txt:arr-tan} is onto and
+the tangent space of the arrow identifies with the pairs
+$(\xi_X,\xi_Y)$ satisfying $df\,\xi_X=f^*\xi_Y$.
+The source class is therefore determined by the target class.
+Conversely every target class produces such a pair.
+
+The projection formula and the averaging idempotent of $G$
+identify $H^1(Y,T_Y)$ with $H^1(X,f^*T_Y)^G$.
+Indeed finite direct image has no higher direct images, and
+the image of the idempotent on $f_*\cO_X$ is $\cO_Y$.
+Using $df$ gives the claimed invariant tangent space.
+If the kernel of the chosen period differential on $X$ is
+$K$, the exact criterion is $K\cap H^1(X,T_X)^G=0$.
+This permits a nonzero kernel on the whole deformation space
+of the source.
+
+\answer{36.2}{The three quadratic subfields}
+The compositum is a Galois extension of $k(x)$ with group
+$G=(\ZZ/2\ZZ)^2$. Besides $y_1$ and $y_c$, use the variable
+$y_1+y_c$. It satisfies the same equation with coefficient
+$1+c$, which is nonzero. The three degree-two intermediate
+curves all have genus three by the local calculation in
+Section~\ref{sec:36.3}.
+
+Take rational étale cohomology with $\ell\ne2$. The invariant
+part of $H^1(C,\QQ_\ell)$ for any subgroup is the pullback
+from its quotient, by summing the group action and dividing
+by the subgroup order. The full $G$-invariants vanish because
+the base is rational. Each of the three nontrivial characters
+therefore contributes exactly the dimension of the invariants
+of its kernel, namely six. Thus $2g(C)=18$ and $g(C)=9$.
+The three forms $dx,x\,dx,x^2dx$ span the common space of
+regular forms coming from the two chosen targets. They form
+only a third of the nine-dimensional space of regular forms
+on $C$. A genus-three Jacobian has the wrong dimension to
+serve as the polarized source invariant.
+
+\answer{A.1}{The discriminant of a chain}
+Write $e,f$ for the displayed basis. The determinant is
+three, so the discriminant group has order three.
+The element $u=(2e+f)/3$ has pairings $-1,0$ with $e,f$.
+It lies in the dual lattice and its class is nonzero,
+hence generates the group. Its square is
+$(u,2e+f)/3=-2/3$, understood modulo $2\ZZ$ for the
+quadratic form of this even lattice.
+
+\answer{B.2}{A multiplicity missed by the fibers}
+For $a\ge1$, multiplication by $t^a$ over $k[t]$ has
+zero kernel and cokernel $k[t]/(t^a)$. Its residue-field
+complex is acyclic away from zero, and at zero has one
+copy of $k$ in each of degrees zero and one, independently
+of $a$. The support of the cokernel as a set is unchanged.
+Its annihilator is $(t^a)$ and the filtration by powers
+of $t$ has $a$ successive quotients isomorphic to $k$.
+Thus its length is exactly $a$.
+
+\answer{C.2}{The derived fiber of the origin}
+The elements $x,y$ form a regular sequence in $A$.
+The Koszul resolution of the residue field has free
+terms of ranks $1,2,1$ in degrees $-2,-1,0$ and maps
+given by $(-y,x)^{\mathsf t}$ and $(x,y)$. Both maps
+vanish on tensoring with $k$. Consequently
+\[
+           k\otimes_A^{\mathbf L}k
+                      \simeq k[2]\oplus k[1]^{\oplus2}\oplus k .
+\]
+As a graded algebra its cohomology is the exterior
+algebra on the two generators in degree $-1$. Contrast
+the infinite resolution in Exercise 25.1.

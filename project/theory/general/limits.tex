@@ -1,0 +1,277 @@
+\section{Limits of graphs and properness in families}\label{gen:limits}
+\roadmap{When does a family of morphisms over a punctured curve extend across the missing fibre?}{For smooth projective families over a complex curve, take the
+closure of the graph and measure how much of its top mixed
+intersection remains on the component dominating the source.
+Nefness of the transported divisor and equality in this
+intersection force every other component to disappear. A
+Hilbert scheme argument then gives projectivity of the
+relative realization space under fibrewise hypotheses.}
+
+An extension of the pullback on cohomology can exist even when
+there is no extension of the maps. The limiting graph explains
+two ways this can happen. A component lying over a proper subset
+of the special source can absorb part of the degree. Even when
+the degree is retained, a new curve on the special source can
+have negative intersection with the transported class. We will
+show that these are the only obstructions in smooth projective
+families over a complex curve.
+
+\subsection{A test over a curve}
+
+The image may have any dimension. We first recover that
+dimension from the action on a polarization. It determines
+which mixed intersection to test, even if the limiting map
+on the component dominating the source has smaller image.
+
+Let $B$ be a smooth connected curve with a marked point $0$, and let
+$\mathcal X,\mathcal Y$ be smooth projective families over $B$ with
+integral geometric fibres. Write $X=X_0$, $Y=Y_0$, $n=\dim X$.
+Suppose $f:\mathcal X|_{B\setminus\{0\}}\to
+\mathcal Y|_{B\setminus\{0\}}$ is a map over the punctured curve.
+On a small analytic disc about $0$ the two cohomology local
+systems are constant. The pullback of $f$ on the punctured disc
+is a morphism of these local systems, so it has a unique
+specialization, a unital graded ring map
+$\phi:H^*(Y)\to H^*(X)$. Fix relative very ample bundles and use $A,H$ for the
+classes of their restrictions to $X,Y$. Set
+\[
+ D=\phi(H),\qquad
+ r=\max\{j\in\{0,\ldots,n\}\mid A^{n-j}D^j>0\}.
+\]
+Intersection numbers are evaluated on the indicated variety.
+By transport from a general fibre, $r$ is the dimension of its image.
+Indeed on a projective graph the last nonzero mixed number is the
+degree over a general linear section of the image, with the remaining
+polarization measured on the fibres.
+
+Let $\Gamma$ be the reduced closure of the graph in
+$\mathcal X\times_B\mathcal Y$, and let $C$ be the fundamental
+$n$-cycle of its scheme fibre over $0$. Write $p,q$ for projections
+on components and for their composites with resolutions. Among the
+components of $C$ there is precisely one, denoted $W$, dominating $X$.
+It occurs with multiplicity one and is birational over $X$.
+
+\begin{theorem}\label{gen:limit}
+In the preceding setting $D$ is a divisor class. The family $f$
+extends over $0$ if and only if $D$ is nef and
+\begin{equation}\label{gen:top}
+ \int_W p^*A^{n-r}\,q^*H^r=\int_X A^{n-r}D^r .
+\end{equation}
+Every component $V$ of $C$ other than $W$ has image $q(V)$
+uniruled, with $1\leq\dim q(V)\leq r$. In particular
+\eqref{gen:top} holds automatically if $Y$ has no uniruled
+subvariety of dimension $r$. For surjective $f_t$ and non-uniruled
+$Y$, extension is equivalent to nefness of $D$.
+\end{theorem}
+\begin{proof}
+\emph{The mixed degrees of the limit.}
+The closure is integral and dominates the smooth curve. Its local
+rings are torsion-free over the local rings of the curve, so the
+closure is flat. Its fundamental
+class restricts to the classes of its fibre cycles by compatibility
+of cycle class with intersection by a Cartier fibre
+\cite[Chapter 19]{gen:fulton}. On a small disc these restrictions are
+parallel. Hence $[C]=C_\phi$, in the notation of
+Theorem~\ref{gen:integral}. Pairing with $p^*A^n$
+shows that the sum of the degrees of the dominant components over
+$X$, counted with multiplicity, is one. This proves the assertion
+about $W$. The class $D$ is represented by the divisor cycle
+$p_*(q^*H\cdot C)$, with $H$ taken general. For
+$0\leq j\leq n$ we have
+\begin{equation}\label{gen:mixed}
+ \int_C p^*A^{n-j}q^*H^j=\int_X A^{n-j}D^j .
+\end{equation}
+For any component $V$ of $C$, put $s=\dim q(V)$. All its mixed
+numbers are nonnegative and its number for $j=s$ is positive.
+Indeed a general codimension-$s$ linear section of $q(V)$ gives
+finitely many nonempty fibres on which $p^*A$ is ample, since
+$V\subset X\times Y$. This proves $s\leq r$. If $V\ne W$ then
+$s>0$, as otherwise $V$ would dominate $X$.
+
+\emph{The other components.}
+Resolve the rational map from the smooth total space $\mathcal X$
+to $\mathcal Y$ by a succession of blowups with smooth centres.
+One obtains this by embedding the target over an affine neighbourhood
+of $0$ in projective space and principalizing the base ideal
+\cite[Theorem 1.0.1]{gen:hironaka}. The resulting space maps properly
+and birationally to $\Gamma$. For each $V\ne W$, choose
+a component over the generic point of $V$ and take its closure on
+the resolution. Since the closure dominates $V$, it has dimension
+at least $n$. Since it lies in the special fibre of the resolution,
+it has dimension at most $n$. Thus it is a prime divisor,
+generically finite over $V$ and exceptional over $\mathcal X$.
+Each such divisor is the strict
+transform of a projective bundle of positive relative dimension from
+one of the blowups. Through its general point pass rational curves
+contracted over $\mathcal X$, obtained by strict transform of lines in
+the fibres. A curve through a general point cannot be contracted by the
+generically finite map to $V$. Its image in $Y$ is therefore a
+nonconstant rational curve. These curves cover a dense subset of
+$q(V)$, proving uniruledness. It follows that if no such image of
+dimension $r$ can occur, only $W$ contributes to
+\eqref{gen:mixed} for $j=r$.
+
+\emph{Comparison on a slice of dimension $r$.}
+If $f$ extends, its graph is the closure and both conditions follow.
+Conversely suppose the conditions hold. If $r=0$ the dimension bound
+already rules out the other components. Let $r>0$ and take a smooth
+projective resolution $\widehat W$ of $W$. On it put
+\[
+ B'=p^*A,\qquad M=p^*D,\qquad N=q^*H .
+\]
+All three classes are nef. The difference $M-N$ is represented by
+an effective divisor. In fact the contribution of $W$ to $D$ is
+$p_*q^*H$ computed on $\widehat W$. Its pullback minus $q^*H$ is
+effective by the exceptional-divisor argument of
+Lemma~\ref{gen:intersection}, valid on a resolution as well. All other
+contributions to $D$ are effective divisors on the smooth variety $X$.
+
+Cut $\widehat W$ by $n-r$ general members pulled back from $|A|$,
+obtaining a smooth integral $r$-fold $T$. Smoothness follows from
+Bertini. The general complete intersection downstairs is connected
+and $p$ has connected fibres, hence the smooth inverse image is
+connected. It meets the open set where $p$ is an isomorphism, and is
+not contained in the support of the effective difference. When $n=r$
+take $T=\widehat W$. Write $M_T,N_T$ for the restrictions. By
+\eqref{gen:top} their top powers have the same positive degree. Since
+\[
+ 0=M_T^r-N_T^r=
+ \sum_{i=0}^{r-1}(M_T-N_T)M_T^{r-1-i}N_T^i
+\]
+as numbers, effectivity and nefness give equality of every successive
+mixed number. The equality case of the Khovanskii--Teissier
+inequalities for big and nef classes
+\cite[Theorem D]{gen:bfj} yields $M_T\equiv N_T$, with the factor of
+proportionality one by equality of volumes. For $r=1$ use degrees
+directly. This is where one top intersection recovers all the lower
+mixed degrees. Indeed for every $0\leq j\leq r$,
+\[
+ \int_W p^*A^{n-j}q^*H^j
+ =\int_T (B'|_T)^{r-j}N_T^j
+ =\int_T (B'|_T)^{r-j}M_T^j
+ =\int_X A^{n-j}D^j .
+\]
+An additional component would make a positive contribution to at
+least one of these numbers in \eqref{gen:mixed}, a contradiction.
+
+\emph{Extension on the total space.}
+We have proved $C=W$ as cycles. Theorem~\ref{gen:integral} makes
+$W$ a graph. Every irreducible component of the special fibre of the
+integral total graph has dimension $n$, since that fibre is Cartier.
+Its entire support is therefore $W$. The proper projection
+$\Gamma\to\mathcal X$ is quasi-finite, hence finite, and is birational
+with normal target. It is an isomorphism, giving the extension.
+Uniqueness follows from separatedness.
+\end{proof}
+
+\begin{remark}
+For $r=\dim Y$ equation \eqref{gen:top} measures the full generic
+degree over $Y$ after the required number of source hyperplanes.
+The proof needs no assumption on the Kodaira dimension of $X$,
+on the ramification of the maps, or on equality of the dimensions.
+The argument with exceptional divisors is related to the classical
+specialization method of Matsusaka and Mumford \cite{gen:mm}.
+The mixed intersection argument above is included because maps with
+positive-dimensional fibres require a separate comparison.
+\end{remark}
+
+\subsection{A relative realization space}
+
+We next pass from a single degeneration to a family over a
+higher-dimensional base. A prescribed flat pullback fixes a
+Hilbert polynomial for the graphs. If a limit in that Hilbert
+scheme fails to be a graph, a curve through the boundary point
+detects the failure.
+
+Let $S$ be a smooth connected quasi-projective complex variety.
+Suppose $\mathcal X,\mathcal Y$ are smooth projective families over
+$S$ with integral geometric fibres. Let $\phi$ be a morphism of
+graded rational cohomology local systems preserving products and
+the unit. At this stage we do not require Hodge compatibility. Denote
+by $\mathcal R_\phi$ the union of components in the relative scheme
+of maps whose complex points have the prescribed action. With relative
+very ample classes $A,H$, put $D_s=\phi_s(H_s)$ and define $r$
+by the same mixed numbers as above. These numbers are locally constant
+on $S$. The nefness hypothesis below includes the requirement
+that $D_s$ be a real divisor class.
+
+\begin{corollary}\label{gen:proper}
+The space $\mathcal R_\phi$ is open and closed in the relative scheme
+of maps and quasi-projective of finite type over $S$. Suppose at every
+complex point $s$ the class $D_s$ is nef and $Y_s$ has no uniruled
+subvariety of dimension $r$. Then $\mathcal R_\phi\to S$ is projective.
+In particular for an action realized by a surjection at one point,
+non-uniruledness of the fibres of $\mathcal Y$ suffices for the
+condition on the target.
+\end{corollary}
+\begin{proof}
+On the relative scheme of maps, the universal map induces a morphism
+of the pulled back local systems. Equality with $\phi$ is locally
+constant by local topological triviality of the smooth proper families
+and homotopy along paths. Thus it selects connected components, with
+their scheme structures. If there is a realization,
+$Q_{\phi_s}$ of Proposition~\ref{gen:relative-graphs} is a single
+polynomial by transport of the relative Chern classes. The selected
+components lie in the graph locus of the corresponding projective
+relative Hilbert scheme. The graph locus is open in
+that Hilbert scheme, and the chosen union of components is open
+and closed in the graph locus. This proves the finite type
+assertion, including the original scheme structure.
+
+Take the scheme-theoretic closure there. If it has a boundary, a
+closed point of the boundary is the specialization along a smooth
+pointed curve of a family in $\mathcal R_\phi$. Indeed cut an
+irreducible component of the reduced closure through that point by
+general hypersurfaces to a curve meeting the open set, then normalize.
+After restriction to the resulting curve, Theorem~\ref{gen:limit}
+extends the map. Its graph must coincide with the limiting Hilbert
+point by separatedness, and its action is the transported action.
+This contradicts the choice of point. Thus the open immersion into
+the closure is surjective and is an isomorphism. Passing to the
+reduction to find a curve costs no information here. An open
+immersion is determined by its underlying open set, also for a
+nonreduced closure.
+\end{proof}
+
+\begin{example}\label{gen:limits-examples}
+Both tests in Theorem~\ref{gen:limit} have content.
+On the constant family $\mathbb P^1$, the maps
+$[x:y]\mapsto[tx:y]$ for $t\ne0$ have a fixed ample pullback.
+With target coordinates
+$[u:v]$ the graph equation is $uy=txv$. The special fibre $uy=0$
+is the union of a horizontal and a vertical line. The component
+dominating the source has lost all the degree over the target,
+so the numerical equality in \eqref{gen:top} fails despite
+nefness.
+
+For the other test let $F$ be a smooth non-uniruled projective surface.
+In $F\times B$ take two sections which meet only at $0$ and whose
+relative displacement has nonzero first derivative there. For example
+one can be constant and the other the inclusion of a smooth curve
+through the chosen point. Blow up the first section, then the strict
+transform of the second, to form $\mathcal X$. Reverse the order to
+form $\mathcal Y$. The second centre in each case is still a section,
+by the universal property of blowup on a smooth curve. Thus both
+families are smooth projective with non-uniruled fibres. Off $0$
+there is a canonical isomorphism. Its cohomology action extends as an
+integral Hodge ring isomorphism, since the Hodge conditions are closed.
+
+In each family label the total exceptional classes by the \emph{order}
+of blowing up, $e_1,e_2$. Parallel transport of the isomorphism
+interchanges these two labels. On $\mathcal Y$ choose a relatively
+ample class
+\[
+ H=N A_F-m_1 e_1-m_2 e_2,\qquad N\gg m_1\gg m_2>0,
+\]
+where $A_F$ is ample and pullbacks are implicit. Such classes are
+obtained by successively using the relative ampleness of the negative
+exceptional divisor. On $X_0$ the second point is infinitely near the
+first, so $e_1-e_2$ is represented by the first strict exceptional
+curve. The transported class has intersection $m_2-m_1<0$ with this
+curve. Consequently no morphism on the central fibre can have the
+transported action. Here non-uniruledness of the special target ensures
+\eqref{gen:top}, since the general maps are surjective. The
+negative intersection excludes even a different morphism
+realizing the same specialization.
+\end{example}
+

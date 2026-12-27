@@ -1,0 +1,222 @@
+% Optional appendix note. Not part of the main argument.
+\section{The connection with Schoen surfaces}\label{gen:schoen-section}
+
+We now identify the deformation type left open in
+Proposition~\ref{gen:forty}. The useful extra datum on a canonical
+image with forty nodes is an involution with a particular branch
+configuration. Rito, Roulleau and Sarti exhibit this configuration
+on their symmetric member and describe its use for a subfamily of
+Schoen surfaces \cite[Proposition~12 and Remark~13]{gen:rrs}.
+We find it in the present equations and give a connectedness
+argument to justify passage between the two special members.
+
+\begin{theorem}\label{gen:schoen}
+The surface $B$ of Proposition~\ref{gen:forty} is deformation
+equivalent to a Schoen surface. Consequently each $S_k$ and
+a surface of Schoen deformation type have a common smooth
+\'etale cover $V$ of degrees $32$ and $16$, respectively.
+The degree-eight \'etale quotient $V\to V/\ker\psi$ also exhibits
+the latter surface as an \'etale double cover of $B$.
+\end{theorem}
+
+\subsection{Two rational quartics on a nodal K3 surface}
+
+Put $d=1-c$, so $cd=1$ and $c+d=1$. Choose coordinates
+\[
+ x_1=2m_1,\quad x_2=2m_2,\quad
+ x_3=2\sqrt{-d}\,m_3,\quad x_4=2\sqrt{-d}\,m_4,\quad x_5=2it
+\]
+and write $y_i=x_i^2$. Substitution in the last two equations
+of Proposition~\ref{gen:forty}, using the first to simplify the
+second, gives
+\[
+ \begin{aligned}
+  Q_0&=\sum_{i=1}^5 y_i=0,\\
+  F&=-y_1y_2-y_3y_4+d(y_1y_3+y_2y_4)+c(y_1y_4+y_2y_3)=0.
+ \end{aligned}
+\]
+In fact the relation for $uv$ gives
+$(y_5/2+d y_1+c y_2+y_3)^2
+ -4(y_5/4+y_1)(y_5/4+y_2)=0$
+before eliminating $y_5$.
+
+\begin{lemma}\label{gen:fifteen}
+The quotient of $X'$ by the sign change of $x_2$ is a quartic
+K3 surface $P$ with fifteen nodes. The double cover $X'\to P$
+is branched along two smooth rational quartics in $P_{\rm reg}$
+meeting transversally in ten points.
+\end{lemma}
+\begin{proof}
+Eliminate $y_2$ using $Q_0$. The quotient is the quartic
+$F+Q_0(y_1-cy_3-dy_4)=0$ in the four remaining coordinates,
+since the coefficient of $y_2$ in $F$ is $-y_1+cy_3+dy_4$.
+Its branch curve on the smooth quadric $y_1+y_3+y_4+y_5=0$
+has equation
+\[
+                     d y_1y_3+c y_1y_4-y_3y_4=0 .
+\]
+Let $s^2=c$. From the smooth plane conic $h^2=cj^2+dl^2$
+take the following two maps, with one sign for each map:
+\[
+   (h:j:l)\longmapsto
+    [\,jl:hl:hj:\ \pm i(sj^2+s^{-1}l^2)\,]
+                         \quad\text{in }[x_1:x_3:x_4:x_5].
+\]
+The identity $j^2l^2+h^2(j^2+l^2)=(sj^2+s^{-1}l^2)^2$
+verifies the equations. There are no base points. Inverting
+the three nonzero first coordinates projectively recovers
+$(h:j:l)$, so the images are distinct integral rational
+quartics. They exhaust the branch divisor by degree.
+
+The two images meet in at least ten distinct points. At
+$hjl=0$ one obtains the two points over each coordinate vertex
+of the first three coordinates, since the two preimages on the
+conic interchange the sign of the last coordinate after
+normalization. At $sj^2+s^{-1}l^2=0$ there are four further
+points, all with $hjl\ne0$. The branch divisor has type $(4,4)$
+on the smooth quadric, hence arithmetic genus nine. The genus
+formula for the union now forces each component to be smooth
+and the ten intersections to be transverse.
+
+The quartic quotient is smooth along this divisor. At a singular
+point there, substitution of $x_2^2$ for the transverse coordinate
+on the quotient would give a singularity of quadratic rank at
+most two on $X'$, contrary to its having only ordinary nodes.
+Thus the ten intersections account for ten nodes upstairs.
+Off the branch divisor the other thirty nodes form pairs,
+leaving fifteen nodes on $P$. Adjunction and the quartic
+resolution give a K3 surface after resolving them.
+\end{proof}
+
+\subsection{A connected family of branch configurations}
+
+We record the connectedness argument separately. It relates the
+branch construction of \cite[Section~4.1]{gen:rrs} to the
+hyperelliptic theta divisors of Bor\'owka and Sankaran
+\href{https://arxiv.org/abs/1606.09301}{(Proposition~2.5 and Lemma~3.4)}.
+
+\begin{lemma}\label{gen:kum-path}
+Consider a K3 surface $K$ with fifteen disjoint smooth rational
+curves of sum $D_0$ and two more smooth rational curves $R,R'$
+disjoint from $D_0$, meeting each other transversally in ten
+points. The smooth minimal surfaces obtained from the bidouble
+covers with branch divisors $D_0,R,R'$ are deformation equivalent.
+\end{lemma}
+\begin{proof}
+Both sets of sixteen disjoint curves, $D_0+R$ and $D_0+R'$,
+are Kummer configurations by Nikulin's theorem
+\href{https://doi.org/10.1070/IM1975v009n02ABEH001477}{(Theorem~1, 1975)}. In particular both sums are
+even. Form the double cover branched at $D_0+R$. It is an
+abelian surface $A$ blown up at its sixteen points of order
+dividing two. Choose the origin so that the exceptional line
+above $R$ contracts to $0$. The inverse image of $R'$ is a
+smooth hyperelliptic curve $C_4$ of genus four, since it is a
+double cover of a rational curve with ten simple branch points.
+It has square $-4$ upstairs. It meets the exceptional line over
+$R$ transversally in its ten Weierstrass points and avoids the
+other exceptional lines.
+
+After contraction its image in $A$ has square $-4+10^2=96$
+and a single ordinary tenfold point at $0$. The normalization map
+$u:C_4\to A$ factors as $[2]v$ for a map $v:C_4\to A$. Indeed
+with a Weierstrass point as base point, the induced homomorphism
+$J(C_4)\to A$ kills the differences of the ten Weierstrass
+points, which generate $J(C_4)[2]$. This last description follows
+from the even subsets of the branch points modulo complements.
+The map $v$ is birational onto its image $\Theta$, since $u$ is.
+Multiplication by two acts by four on divisor classes under
+pushforward on an abelian surface. Therefore $\Theta^2=6$ and
+$p_a(\Theta)=4$. Thus $\Theta$ is smooth, and is ample since
+it is an integral curve of positive square on an abelian surface.
+Its type is $(1,3)$. It is symmetric, with the hyperelliptic
+involution induced by $-1$.
+
+We explain why these data vary in one connected family, including
+at special abelian surfaces. Within a fixed polarization class
+all symmetric line bundles differ by translations by elements of
+$A[2]$, since the polarization has odd degree and induces an
+isomorphism on two-torsion. These translations do not change
+$[2]\Theta$. Normalize the linearization of a symmetric
+polarizing bundle to have trace one on its three sections.
+Indeed the trace is odd and has absolute value at most one by
+holomorphic Lefschetz at the sixteen fixed points of $-1$,
+each with denominator four. There are no higher cohomology
+terms. Consequently ten fixed fibres have sign $+1$ and six
+have sign $-1$. At a fixed point on a smooth invariant divisor
+the sign on its defining section must be opposite to that on
+the fibre, by the nonzero first derivative. A smooth invariant
+hyperelliptic divisor as above, containing ten fixed points,
+must therefore be cut out by the unique negative eigensection.
+Conversely if that divisor is smooth it contains exactly the ten
+positive fixed fibres, and is hyperelliptic by Riemann--Hurwitz.
+
+Over the connected Siegel upper half space of marked abelian
+surfaces of type $(1,3)$ one can take the polarizing bundle of
+characteristic zero and its one-dimensional negative eigenspace
+as in \href{https://arxiv.org/abs/1606.09301}{Bor\'owka and Sankaran, Sections~1 and~3}. The locus of smooth
+divisors is a nonempty open set with proper analytic complement,
+hence connected. The preceding uniqueness, up to two-torsion
+translation, places all the configurations under consideration
+in this parameter space.
+
+For the converse construction along this open set, let
+$W=\Theta\cap A[2]$, of cardinality ten. For every nonzero
+$t\in A[2]$, the translate $\Theta+t$ is distinct from $\Theta$,
+since the polarization kernel has odd order. Hence
+\[
+ |W\cap(W+t)|\leq 6,\qquad
+ \sum_{0\ne t\in A[2]}|W\cap(W+t)|=10\cdot9=15\cdot6 .
+\]
+Every intersection thus consists of six distinct transverse
+points, all of order dividing two. It follows that $[2]\Theta$
+has exactly one ordinary tenfold point at $0$ and no other
+singularity. It avoids the remaining two-torsion points, since
+a point of exact order four on $\Theta$ and its negative would
+contradict the intersection calculation. Blow up the sixteen
+two-torsion sections and take the quotient by $-1$. The
+exceptional curves supply $D_0,R$, and the strict transform of
+$[2]\Theta$ descends to $R'$. The ten distinct tangent lines
+at the origin give precisely the transverse intersections of
+$R$ and $R'$.
+
+These constructions give actual local families of smooth
+surfaces. Over a small contractible base the two even divisors
+on the K3 family have square roots. For instance the integral
+half-classes extend topologically, and the exponential sequence
+lifts them to line bundles since twice each class is the Chern
+class of a relative divisor and $H^2(\mathcal O)$ is a complex
+vector space. Over a Stein polydisk $H^1(\mathcal O)=0$ for the
+total K3 family by Leray, so the squares are the specified
+bundles. The normalized fibre product of the two double covers
+is smooth. At $R\cap R'$ it is given by independent square
+roots of two coordinates. Over each component of $D_0$ the two
+local roots have the same branch, giving two disjoint exceptional
+lines of square $-1$ after normalization. They contract in
+families. Explicitly one may first contract $D_0$ on the K3
+family by using the quotient of $\operatorname{Bl}_0 A$ by $-1$,
+then take the Stein factor of the composite. Locally at the
+contracted nodes this is two copies of the ordinary smooth cover
+of a node, times the base. The resulting surfaces are minimal
+since their canonical divisor pulls back, up to a positive
+multiple, from $R+R'$ on the contracted K3 surface, which is
+nef and big. The roots on each K3 fibre are unique since its
+Picard group has no torsion. Hence these local families connect
+the surfaces associated to the original configurations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gen:schoen}]
+Resolve the fifteen nodes in Lemma~\ref{gen:fifteen} and apply
+Lemma~\ref{gen:kum-path}. The intermediate double cover branched
+on $R+R'$ recovers the given $X'$ after contracting the curves
+above the fifteen nodes. The double cover of $X'$ resulting from
+the bidouble construction is smooth and unramified off the forty
+nodes. It agrees with $B\to X'$ by uniqueness. Indeed any two
+such local characters agree on the links of the nodes. Their
+difference descends to $\pi_1(X')$, which is trivial by weak
+Lefschetz, or by smoothing the complete intersection and using
+van Kampen since both node cones and their Milnor fibres are
+simply connected. The same reasoning applies to the symmetric
+Schoen surface of \cite[Section~4.1, Proposition~12]{gen:rrs}.
+The lemma connects the two, as claimed. The degrees follow
+from the subgroups already determined.
+\end{proof}

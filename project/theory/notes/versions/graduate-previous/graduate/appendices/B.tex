@@ -1,0 +1,177 @@
+\lead{The tangent space of a morphism is a space of sections.
+An obstruction to lifting is a class on double overlaps.
+In a family these two spaces may change dimension together.
+We recall how to compute them, which statements commute
+with base change, and how to test vanishing by duality.}
+
+\section{Affine covers}\label{sec:B.1}
+\roadmap{How can we see a lifting obstruction in coordinates?}
+{Choose affine open sets on which lifts exist. The differences on overlaps form a cocycle. On a projective line the resulting quotient of Laurent polynomials has an explicit basis.}
+
+Let $\mathcal F$ be quasi-coherent on a separated scheme
+$X$ with a finite affine cover $(U_i)$. Every finite
+intersection is affine. The Čech complex\ix{Čech cohomology}
+\[
+ \prod_i\mathcal F(U_i)\longrightarrow
+ \prod_{i<j}\mathcal F(U_i\cap U_j)\longrightarrow
+ \prod_{i<j<k}\mathcal F(U_i\cap U_j\cap U_k)\longrightarrow\cdots
+\]
+computes sheaf cohomology by acyclicity of the intersections.
+We use the alternating deletion differential. Thus
+$(d v)_{ij}=v_j-v_i$ after restriction. If local lifts form a torsor under the additive sheaf
+$\mathcal F$,
+the overlap differences are a one-cocycle. A change of
+local lifts adds a coboundary. This calculation produces
+Theorem~\ref{txt:small}.
+
+On $\PP^1$ use the two usual charts with coordinates $z$ and
+$z^{-1}$. In the frame on the first chart the sections of
+$\cO(d)$ on the two opens have images $k[z]$ and $z^d k[z^{-1}]$
+in $k[z,z^{-1}]$. Hence
+\[
+  H^1(\PP^1,\cO(d))=
+          k[z,z^{-1}]/(k[z]+z^d k[z^{-1}]).
+\]
+For $d\le-2$ a basis is $z^{d+1},\ldots,z^{-1}$ and
+otherwise the group vanishes. The intersection of the two
+subspaces gives the sections, of dimension $\max(0,d+1)$.
+In particular a generator of $H^1(\cO(-2))$ is represented
+by $z^{-1}$. Multiplying this cocycle by a parameter produces
+the family of extensions in Chapter~\ref{ch:1}.
+
+The corresponding computation on $\PP^n$, $n\ge1$, uses
+homogeneous Laurent monomials of total degree $d$ on the
+standard affine cover. A monomial can occur on an intersection
+when all variables with negative exponents have been inverted.
+If no exponents are negative it contributes to $H^0$. If
+they are all negative it contributes to $H^n$. For a nonempty
+proper subset of negative exponents the complex of that
+monomial is contractible by inserting an index outside the
+subset. This proves the vanishing of intermediate groups
+and gives the usual bases in degrees zero and $n$.
+
+\section{Proper families}\label{sec:B.2}
+\roadmap{If cohomology has constant dimension on every fibre, can we choose bases in a neighbourhood?}
+{Represent the entire family by a complex of finite free modules. Look first at matrix ranks in the residue fields. Then inspect the same minors as functions on the base to see why nilpotent elements matter.}
+
+Let $p:X\to S$ be proper, flat and of finite presentation
+over a noetherian scheme and let $E$ be a vector bundle.
+The cohomology and base change theorem in its perfect
+complex form gives, locally on $S$, a bounded complex
+$K^\bullet$ of finite free modules computing
+$\mathbf Rp_*E$. For every base change $S'\to S$, the
+pulled-back complex computes $\mathbf Rp'_*E'$.
+We use this form of the theorem from \cite{t:cohbase}.
+The pullback of the complex is term by term since its terms
+are locally free.\ix{cohomology and base change}
+
+Over a point $s$ write $r_i(s)$ for the rank of the
+differential $K^i\to K^{i+1}$ on its residue field. Then
+\[
+         h^i(X_s,E_s)
+                 =\operatorname{rank} K^i-r_{i-1}(s)-r_i(s).
+\]
+Thus $h^i$ is upper semicontinuous by the nonvanishing of
+minors for rank lower bounds. The alternating sum is
+locally constant since the ranks of the differentials
+cancel in it.
+
+\begin{proposition}\label{txt:constantbase}
+On a reduced base, if all the fiber dimensions $h^i$ are
+locally constant then each $R^ip_*E$ is locally free and
+commutes with every base change.
+\end{proposition}
+\begin{proof}
+Starting at the left of the bounded complex, the displayed
+formula determines each $r_i$ successively, so these ranks
+are locally constant. Around a point with an invertible
+minor of size $r_i$, use row and column operations to split
+off an identity block. The remaining entries vanish at
+all points, and vanish as functions by reducedness. Thus
+the images and kernels are locally direct summands. The
+complex splits locally into identity pairs and its
+cohomology modules with zero differential. This proves
+both assertions.
+\end{proof}
+
+\begin{example}
+For $A=k[t]$ take $K=[A\xrightarrow{t}A]$ in degrees
+zero and one. The formation of $H^0$ does not commute
+with taking the fiber at zero. The full base change of the
+complex gives two one-dimensional cohomology groups there.
+Over $A/(t^2)$ all residue-field dimensions are constant
+since there is only one point, yet the cokernel of $t$
+is not free. This is the reason for reducedness in the
+proposition. The minor $t$ vanishes in the residue field
+but is a nonzero function in $k[t]/(t^2)$. It is exactly
+this minor that prevents the differential from splitting off
+a zero block.
+\end{example}
+
+For a geometric application take a line bundle $L$ on
+$\PP^n_S$ whose restrictions to every fiber are trivial
+and let $S$ be reduced. The projective space calculation
+gives $p_*L$ a line bundle compatible with base change.
+The evaluation $p^*p_*L\to L$ is an isomorphism since it
+is so on every residue fiber. This example also holds over
+a nonreduced base. Indeed a perfect complex whose fiber
+at a point is a line in degree zero is itself locally a
+line in that degree. Over the local ring split off all
+invertible entries in the differentials as contractible
+pairs. The remaining differentials have entries in the
+maximal ideal, so the residue complex already lists the
+ranks of the remaining free terms.
+
+\section{The projection formula and traces}\label{sec:B.3}
+\roadmap{How can a cohomology calculation be moved from source to target or into a dual space?}
+{Trivialize the bundle from the target to prove the projection formula. Then combine Leray in low degrees with Serre duality. The dual of a lifting obstruction can often be tested by multiplying sections.}
+
+For a proper map $p:X\to Y$ and a locally free sheaf $E$
+on $Y$, the isomorphism
+\[
+     \mathbf Rp_*(\mathcal F\otimes p^*E)
+                      \simeq(\mathbf Rp_*\mathcal F)\otimes E
+\]
+follows by trivializing $E$ and checking the natural map
+on each open. The same proof with bounded complexes of
+vector bundles gives the derived projection formula for
+perfect $E$. When $p_*\cO_X=\cO_Y$ and $R^1p_*\cO_X=0$,
+Leray in low degrees therefore yields
+\[
+                  H^1(Y,E)\ \simeq\ H^1(X,p^*E).
+\]
+For $E=T_Y$ this can identify the whole obstruction space
+of a map with deformations of its target.
+
+For smooth projective $X$ of dimension $n$ let
+$K_X=\Omega_X^n$. Serre duality\ix{Serre duality} gives
+the perfect pairing of coherent cohomology groups
+\[
+ H^i(X,E)\times H^{n-i}(X,E^\vee\otimes K_X)
+      \longrightarrow H^n(X,K_X)
+                        \xrightarrow{\operatorname{tr}} k.
+\]
+For $E=\Omega_X^j$ the second bundle is $\Omega_X^{n-j}$
+via wedge product. For a morphism $f:X\to Y$ with $Y$ smooth and $E=f^*T_Y$ the dual of the
+obstruction space is $H^{n-1}(X,K_X\otimes f^*\Omega_Y^1)$.
+The latter is exactly the target of the transposed
+semiregularity map in Chapter~\ref{ch:23}. On a singular
+scheme the dualizing complex may have several cohomology
+sheaves, and a top exterior power of Kähler differentials
+need not serve as a dualizing sheaf.
+
+\begin{problems}
+\item\label{problem:B.1} Compute $H^1(\PP^1,\cO(-4))$ and pair its displayed
+basis with the monomial basis of $H^0(\PP^1,\cO(2))$.
+\item\worked{B.2} In the elementary complex $[A\xrightarrow{t}A]$,
+replace $t$ by $t^a$. Which invariants of the residue-field
+complexes change? Which invariants of the cokernel change?
+\item\label{problem:B.3} Prove that a perfect complex with zero derived fiber
+at a point vanishes on an open neighborhood of that point.
+\end{problems}
+\hint{1}{In the chosen trivializations the trace on
+$H^1(\cO(-2))$ extracts the coefficient of $z^{-1}$,
+up to the overall choice of trace generator.}
+\reading{For affine covers, projective space, perfect base
+change and duality see \cite{t:cohbase}. Appendix~\ref{ap:C}
+sets out the complex conventions used in these formulas.}

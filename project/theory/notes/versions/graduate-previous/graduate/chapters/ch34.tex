@@ -1,0 +1,746 @@
+\lead{A curve of genus at least two has enough one-forms to
+generate its function field after one differentiation. A K3
+surface has no one-forms and only one independent two-form.
+A variety of general type can have neither. To choose an
+invariant in higher dimension, first ask which of these
+situations you face.}
+
+\topic{1}
+\roadmap{Can one recognize an unknown K3 target from a
+subspace of the second cohomology of the source?}
+{Use a common ample class to pass to a finite correspondence.
+The holomorphic two-form supplies a volume density. A comparison
+of two metrics then excludes branching of the correspondence.}
+
+We work over $\CC$ and first compare two finite surjections
+$f_i:X\to Y_i$ of smooth connected projective $n$-folds.
+Let $Z$ be the normalization of the image of $(f_1,f_2)$.
+There is a diagram
+\[
+              X\xrightarrow{u} Z
+                   \xrightarrow{\ a_i\ }Y_i,\qquad f_i=a_i u .
+\]
+Both $a_i$ are finite. Indeed the joint image is proper over
+$Y_i$ and its fibres are images of finite sets. Normalization
+is finite as well. The pair $(a_1,a_2)$ is generically one-to-one.
+This last property is why we pass from $X$ to $Z$.
+The original maps are allowed to have ramification in common.
+
+Assume each $Y_i$ has a nowhere vanishing holomorphic
+$n$-form $\theta_i$. Suppose there are ample real divisor
+classes $h_i$ with
+\[
+ f_1^*h_1=f_2^*h_2,\qquad
+       \CC f_1^*\theta_1=\CC f_2^*\theta_2 .
+\]
+Here the first equality is numerical. Equality of the positive
+rays suffices, since we can rescale one class. We can also
+rescale $\theta_2$ to give equality of the forms.
+
+\begin{theorem}[A common unramified cover]\label{txt:unram}
+Under these assumptions both $a_i:Z\to Y_i$ are finite étale.
+If both $Y_i$ are simply connected, there is a unique isomorphism
+$b:Y_1\to Y_2$ such that $f_2=bf_1$.
+\end{theorem}
+\begin{proof}
+We give the proof in three steps. The two geometric inputs are
+Yau's solution of the Calabi conjecture \cite{cor:calabi} and
+purity of the branch locus \cite{cor:purity}.
+
+\smallskip
+\noindent\textit{Choose metrics with matching volumes.}
+Normalize the positive volume densities
+\[
+                 \mu_i=c_i(\sqrt{-1})^{n^2}
+                        \theta_i\wedge\overline{\theta_i}
+\]
+so that $\int_{Y_i}\mu_i=\int_{Y_i}h_i^n$. The constants $c_i$
+are equal. To see this, compute each ratio of integrals on
+$X$, which multiplies its numerator and denominator by the
+same degree. Both pulled-back forms and both pulled-back
+classes agree. By Yau's theorem choose Kähler forms $T_i$
+in the indicated classes such that $T_i^n=\mu_i$.
+\ix{Calabi conjecture}
+
+\smallskip
+\noindent\textit{Pass from volume to length.}
+On $X$ put $P=f_1^*T_1$ and $Q=f_2^*T_2$. On the open set
+where both maps have invertible differential these are positive
+Hermitian forms with $P^n=Q^n$. The eigenvalues of $Q$ relative
+to $P$ are positive with product one. Their arithmetic mean
+is at least one, giving
+\[
+             P^{n-1}\wedge Q
+                =\frac{\operatorname{tr}_P Q}{n}P^n
+                \ \ge\ P^n .
+\]
+Both sides are smooth on $X$ and have the same integral by the
+numerical assumption. Thus equality holds on the open set.
+All the eigenvalues are one, so $P=Q$. The equality descends
+to the unramified open set of $Z$ by local inversion of $u$
+on a dense open set and continuity.
+
+\smallskip
+\noindent\textit{Exclude the meeting of distinct sheets.}
+Suppose $a_1$ branches along a divisor. Near a general point
+of this divisor $Z$ is smooth by normality. In analytic
+coordinates we may write $a_1(t,z)=(t^e,z)$ with $e>1$.
+Indeed the tangential coordinates come from the image divisor
+by generic smoothness. An $e$th root of a unit absorbs the
+unit in the transverse coordinate.
+The holomorphic matrix $L=da_2(da_1)^{-1}$ on the unramified
+open set is an isometry by the preceding step. It is bounded
+in coordinates for the two smooth positive target metrics,
+so extends over the divisor and remains an isometry.
+Moreover
+\[
+                          da_2=L\,da_1,\qquad \nabla L=0 .
+\]
+The second equality uses the connections pulled back from
+the two targets. It holds on the open set because local
+isometries preserve the Levi-Civita connection, and extends
+by continuity.
+
+Let $\sigma(t,z)=(\zeta t,z)$ for a nonidentity $e$th root
+of unity $\zeta$. The pairs $(a_2,L)$ and
+$(a_2\sigma,\sigma^*L)$ solve the same equations over $a_1$.
+They agree at $t=0$. Along each smooth path starting there the
+first equation specifies the velocity of the image and the
+second transports the linear isometry parallel to the path.
+These are smooth first-order ordinary differential equations.
+Uniqueness gives $a_2=a_2\sigma$, contradicting the generic
+injectivity of the pair. The same argument works for $a_2$.
+Purity now makes both finite maps étale, since their targets
+are smooth and their source is normal.
+
+A connected finite étale cover of a simply connected target has
+degree one. In that case take $b=a_2a_1^{-1}$. Surjectivity of
+$f_1$ forces uniqueness.
+\end{proof}
+
+\begin{corollary}[A K3 target]\label{txt:K3-image}
+Among finite surjections from a fixed smooth complex projective
+surface $X$ to K3 surfaces, the rational subspace
+$f^*H^2(Y,\QQ)\subset H^2(X,\QQ)$ determines the map up to
+a unique target isomorphism.
+\end{corollary}
+\begin{proof}
+Take two candidates. Their common rational subspace is a
+Hodge substructure. Its $(2,0)$ part gives the common line
+of top forms. Pull back an ample rational class on $Y_1$.
+On $Y_2$ it comes from a rational $(1,1)$ class, hence a
+rational divisor class by the Lefschetz theorem on $(1,1)$
+classes. This class is ample because its pullback by the
+finite surjection $f_2$ is ample. K3 surfaces are simply
+connected and their nonzero top forms never vanish. Apply
+Theorem~\ref{txt:unram}.
+\end{proof}
+
+The data here live on a known source. The classical K3 theorem
+in Chapter~\ref{ch:21} starts with an integral Hodge isometry
+between two surfaces and controls the ample cone. No such
+isometry of the two proposed targets was given here.
+For arbitrary surjective sources and higher-dimensional
+irreducible holomorphic symplectic targets see \supp{tor:holsymp}.
+
+\topic{2}
+\roadmap{What ambiguity remains if the only input is the
+image of rational cohomology in degree one?}
+{Form a quotient of the Albanese variety of the source using
+the given Hodge substructure. The finite part of the missing
+kernel acts by translations preserving the image.}
+
+Let $X$ be a fixed smooth connected projective variety, now of
+any dimension. For a surjection $f:X\to Y$ to a smooth projective
+variety put
+\[
+                   V=f^*H^1(Y,\QQ)\subset H^1(X,\QQ).
+\]
+Write $a_X:X\to\operatorname{Alb}(X)$ for the Albanese map
+based at a point $x_0$. It integrates one-forms from $x_0$,
+modulo integral periods. The induced map on fundamental
+groups is onto the period lattice. Choose $f(x_0)$ as the
+origin for $a_Y$. The induced homomorphism
+\[
+             f_*:\operatorname{Alb}(X)\longrightarrow
+                          \operatorname{Alb}(Y)
+\]
+is surjective, since the image contains $a_Y(Y)$ and the latter
+generates the Albanese variety.
+
+The rational data recover the identity component $K^0$ of
+$\ker f_*$. Indeed its rational homology is the annihilator of
+$V$ under evaluation. Intersect this subspace with the integral
+lattice modulo torsion. The resulting saturated sublattice is
+the lattice of $K^0$. This follows also by writing $f_*$ as a
+linear map of universal covers carrying one period lattice into
+the other. A rational Hodge substructure ensures that the real
+kernel is a complex subspace. Put
+\[
+ A=\operatorname{Alb}(X)/K^0,\qquad
+ a:X\to A,\qquad T=a(X).
+\]
+The subgroup of translations preserving $T$ is
+\[
+ H=\{b\in A\mid T+b=T\}.
+\]
+All four objects are now known. A change of base point
+translates $T$ and leaves the translation stabilizer $H$
+unchanged.\ix{translation stabilizer}
+
+\begin{lemma}\label{txt:translation-stabilizer}
+The induced isogeny $A\to\operatorname{Alb}(Y)$ has kernel
+$G\subseteq H$. The Albanese image of $Y$ is $T/G$ and its
+translation stabilizer in the quotient abelian variety is $H/G$.
+\end{lemma}
+\begin{proof}
+The isogeny has a finite kernel by construction. Pull it back
+to $Y$ along $a_Y$ to obtain a finite étale cover
+\[
+                  Y_A=Y\times_{\operatorname{Alb}(Y)} A .
+\]
+It is connected. The surjection from $\pi_1(Y)$ onto the
+period lattice is still onto after projecting to the finite
+deck group $G$. Thus the monodromy on a fibre is transitive.
+Being smooth and connected, $Y_A$ is irreducible.
+The map $(f,a):X\to Y_A$ is onto since its image is closed,
+dominates $Y$ and has the same dimension as $Y_A$.
+
+Projection onto $A$ therefore has image $T$. The action of
+$G$ on this cover is by translation in the second coordinate,
+so $T$ is stable under $G$. Its quotient is exactly $a_Y(Y)$.
+The inverse image of this quotient under the isogeny is all of
+$T$. A translation preserves the quotient precisely when any
+lift preserves $T$, giving the last assertion.
+\end{proof}
+
+\begin{theorem}[Recovery from the Albanese image]\label{txt:alb-target}
+Suppose the Albanese map of each proposed target is a closed
+immersion and its image has trivial translation stabilizer.
+Then $X$ and $V$ determine the surjection up to a unique
+isomorphism of targets.
+\end{theorem}
+\begin{proof}
+The lemma gives $G=H$. Thus $Y$ is the known subvariety
+$T/H$ of $A/H$. The morphism is the map $X\to T$ followed
+by the quotient. This construction is the same for every
+candidate.
+\end{proof}
+
+If the Albanese map is finite and birational onto its image,
+take the normalization of $T/H$. If it has generic degree
+greater than one, a second ambiguity occurs. The field of
+the target is then an intermediate field above that of the
+image. The classification in \supp{tor:alb-list-thm} keeps
+both ambiguities. For an abelian target the translation
+stabilizer is the entire variety, and the elliptic example
+of Chapter~\ref{ch:33} reappears.
+
+\topic{3}
+\roadmap{Can the degree argument for curves be used for
+canonical forms in dimension $n$?}
+{Use a Jacobian determinant in place of the derivative of one
+ratio. Cut a smooth model of the common image down to a curve.
+Clifford's theorem on this curve supplies the numerical estimate
+that replaces the genus bound.}
+
+Return to smooth projective varieties of the same dimension
+$n\ge1$. We allow dominant rational maps $f:X\dashrightarrow Y$.
+A regular top form on $Y$ pulls back on the open set where $f$
+is a morphism. The complement has codimension at least two,
+so the form extends uniquely over $X$.
+
+Let $U\subset f^*H^0(Y,K_Y)$ have basis
+$\omega_0,\ldots,\omega_{l-1}$. In this section assume that
+the field generated by the ratios $r_i=\omega_i/\omega_0$
+has transcendence degree $n$. This means that the corresponding
+linear system on the target has an $n$-dimensional image.
+After renumbering, $r_1,\ldots,r_n$ are algebraically independent.
+Put
+\[
+             v=\frac{dr_1\wedge\cdots\wedge dr_n}{\omega_0},
+       \qquad F=\CC(r_1,\ldots,r_{l-1},v).
+\]
+The numerator is nonzero by characteristic zero. In local
+coordinates it is the ordinary Jacobian determinant times the
+coordinate volume form.
+
+Let $B$ be a smooth projective model of $F$. Every candidate
+field contains $F$. As for curves the expression
+$(dr_1\wedge\cdots\wedge dr_n)/v$ gives a rational form on $B$.
+It is regular. To see this, resolve $X\dashrightarrow B$ and
+choose a divisor above a proposed pole, dominating that pole.
+At the generic point, choose a transverse parameter and a
+separating set of coordinates along the divisor. The tangential
+Jacobian is a unit there. Only the transverse derivative changes
+the order, which again transforms as $a\mapsto e(a+1)-1$.
+A pole would persist. This argument works for every form in $U$.
+
+\begin{lemma}[A curve section]\label{txt:clifford-top}
+Let $l$ independent top forms on a smooth projective $n$-fold
+$B$ define a generically finite rational map to projective space.
+On a resolution $B'$ of this system let $M$ be its moving part.
+Then $M^n\ge2(l-n)$.
+\end{lemma}
+\begin{proof}
+Write $K_{B'}\sim M+E$ with $E$ effective, including the
+relative canonical divisor. Cut by $n-1$ general members of
+the free system to obtain a smooth irreducible curve $D$.
+At each cut Bertini applies since the image dimension is
+at least two until the last cut. Take $D=B'$ for $n=1$.
+
+A cut loses at most one independent section. On the current
+variety the kernel of restriction consists of the defining
+section times a global regular function, hence a constant
+multiple of that section. Thus $h^0(D,M|_D)\ge l-n+1$.
+By adjunction
+\[
+                K_D-M|_D\ \sim\ ((n-1)M+E)|_D .
+\]
+This is effective, so $M|_D$ is special. Clifford's inequality
+$2(h^0-1)\le\deg$ on $D$ gives
+$2(l-n)\le\deg M|_D=M^n$.
+\end{proof}
+
+\begin{theorem}[A volume criterion]\label{txt:volume-gap}
+Suppose $f:X\dashrightarrow Y$ has degree $d\ge2$ and
+$p$ is the least prime divisor of $d$. Let $U$ be a space of
+$l$ pulled-back top forms with ratio field of transcendence
+degree $n=\dim X=\dim Y$. If
+\[
+                        2p(l-n)>\operatorname{vol}(K_Y),
+\]
+then $U$ and $d$ determine the arrow up to a birational map
+of targets. For smooth canonically polarized targets the
+conclusion holds up to isomorphism.
+\end{theorem}
+\begin{proof}
+If two distinct fields of index $d$ in $\CC(X)$ contain
+$F$, the compositum argument of Chapter~\ref{ch:33} gives
+$r=[\CC(Y):F]\ge p$, where we use the given embedding of
+$\CC(Y)$. Resolve $Y\dashrightarrow B'$ to obtain a map
+$w:Y'\to B'$ of degree $r$. Ramification makes
+$K_{Y'}-w^*K_{B'}$ effective. Thus $K_{Y'}$ dominates
+$w^*M$, a free divisor. Birational invariance of volume and
+the top intersection formula give
+\[
+               \operatorname{vol}(K_Y)
+                     \ge (w^*M)^n=rM^n\ge2p(l-n).
+\]
+This contradiction proves uniqueness of the field. A smooth
+projective variety with ample canonical bundle is recovered
+as the projective spectrum of its canonical ring.
+\end{proof}
+
+For a curve the inequality reads $p(l-1)>g-1$. For a smooth
+minimal surface of general type it reads $2p(l-2)>K_Y^2$,
+provided the system has two-dimensional image. If $p_g=0$
+there is no nonzero subspace to use. The next argument shows
+what extra information would still suffice in that case.
+
+\subsection*{Allowing higher powers}
+How many sections of $mK_Y$ can be missing? We give an
+elementary bound and leave its uniform refinement to the
+research volume. Choose $a$ with $|aK_Y|$ birational and
+take $m>a$. Put $P_j=h^0(Y,jK_Y)$.
+
+\begin{proposition}\label{txt:half}
+Every nonzero subspace $W\subset H^0(Y,mK_Y)$ of codimension
+$c<P_{m-a}/2$ defines a birational map onto its image.
+\end{proposition}
+\begin{proof}
+Suppose the ratios of members of $W$ generate a proper
+subfield of $\CC(Y)$. Since the ratios from $|aK_Y|$ generate
+the whole field, choose nonzero sections $s,t$ of $aK_Y$
+with $s/t$ outside that subfield. In $H^0(Y,(m-a)K_Y)$ the
+conditions $su\in W$ and $tu\in W$ each impose at most $c$
+linear equations. The strict inequality leaves a nonzero
+solution $u$. Then $s/t=(su)/(tu)$ belongs to the field
+of ratios of $W$, a contradiction.
+\end{proof}
+
+Consequently, pullbacks of these sections determine a
+dominant map to the known target just by taking ratios.
+For an unknown target they recover its field among candidates
+satisfying the same condition. We have paid for this result
+with extra input. A section of $mK_Y$ is a tensor power locally,
+and for $m>1$ an ordinary period point need not specify it.
+
+There is a uniform refinement. In fixed dimension, for a
+fixed degree $d$ with smallest prime divisor $p$, any fixed
+fraction strictly above $1/p$ of the $m$-canonical sections
+suffices to determine the target field for sufficiently
+large $m$. The lower bound on $m$ can be chosen independently
+of the smooth target of general type. Sections need not be
+general. The proof in \supp{tor:unknown-d} combines independent
+reciprocals of sections with a bound on the loss along one
+moving divisor. Unramified covers show why $1/p$ appears.
+
+\topic{4}
+\roadmap{Can the periods of one auxiliary curve determine a
+variety of any dimension, even a variety with no holomorphic
+forms?}
+{Cut by smooth divisors of increasing degrees and use classical
+Torelli on the last curve. The main difficulty is to extend
+an isomorphism from a curve to a surface. Once this is done,
+the Lefschetz theorem takes care of a possible torsion error
+at each higher step.}
+
+Suppose $p_g=q=0$ on a smooth surface. The Hodge decomposition
+of $H^2$ has only type $(1,1)$ and the odd cohomology vanishes.
+The ordinary period map is locally constant. To ask a useful
+Torelli question here we can mark a smooth curve $C$ and
+measure its periods. The experiment now concerns \emph{pairs}
+$(S,C)$, and its success will depend on how we choose $C$.
+\ix{marked curve}
+
+\begin{theorem}[Extension from a curve]\label{txt:markedcurve}
+Let $H_i$ be very ample on a smooth projective surface $S_i$.
+Let $C_i\in|mH_i|$ be smooth connected curves. If
+\[
+                 m\ge4,\qquad m>H_1^2,
+\]
+every isomorphism $C_1\to C_2$ extends to a unique isomorphism
+$u:S_1\to S_2$. Consequently $(m,JC_1,\lambda_{C_1})$
+determines the pair, even when $H_1^2$ is unknown. The class
+of $u^*H_2-H_1$ in $\operatorname{Pic}(S_1)$ is killed by $m$.
+\end{theorem}
+
+Here and below $JC$ denotes the Jacobian with its principal
+polarization $\lambda_C$ understood when specified. The assertion
+about the data follows from classical Torelli. To see what
+extension adds, imagine that we are given the abstract curve
+and two ways to embed it in space. The two hyperplane bundles
+on the curve need not be identified in advance.
+
+\subsection*{Where the numerical condition enters}
+We explain the key degree argument of the proof in
+\supp{st:extend}. Interchange the surfaces if necessary so that
+$H_1^2=D\ge d=H_2^2$ and $m>d$. On $C_1$ consider the
+degree-$md$ line bundle obtained by transporting $H_2|_{C_2}$.
+The difficult step constructs a linear system on $S_1$ that
+gives the specified embedding along $C_1$ and has no fixed
+component. If $N$ is its divisor class, the construction gives
+$NH_1=d$. It starts with a pencil on the curve, then uses
+instability of an associated rank-two bundle. Varying a small
+set of points removed to form the pencil is essential for
+recovering the correct line bundle on the curve.
+
+Why does the resulting rational map land on $S_2$? Equations
+of degrees at most $d$ cut out $S_2$ set-theoretically, by
+linear projection away from any point outside $S_2$. Pulling
+back such an equation of degree $j$ gives a section vanishing
+on $C_1$. After removing $C_1$ its degree against $H_1$ is
+$jd-mD<0$. Hence the section is zero. The image cannot be just
+$C_2$. A general hyperplane would then give at least $md$
+distinct curves in a member of the system, one through each
+of $md$ points on $C_1$, whereas $NH_1=d$.
+
+Resolve the base points, of multiplicities $b_i$. If $e$
+is the degree onto $S_2$, then the index theorem gives
+\[
+          d\ge d^2/D\ge N^2=ed+\sum_i b_i^2\ge d .
+\]
+All inequalities are equalities. There are no base points,
+$e=1$, $D=d$ and $N$ is numerically equivalent to $H_1$.
+Ampleness makes the map finite and normality makes it an
+isomorphism. The equality $u^*C_2=C_1$ now gives the torsion
+assertion. Two extensions agree because their homogeneous
+coordinate minors vanish on $C_1$ and, after removing $C_1$,
+have negative degree. We will use this last argument again.
+
+\begin{example}[Why a strict inequality occurs]
+Two general surfaces of degree $d\ge4$ in $\PP^3$ have a
+smooth common complete intersection curve. With hyperplane
+polarizations, $m=d$ on each. Even the identity of the common
+curve cannot extend between the two surfaces. Indeed the
+minors comparing such an extension with the inclusion into
+$\PP^3$ would have to vanish identically by the same calculation.
+This would make the two surfaces equal.
+\end{example}
+
+\subsection*{An intrinsic linear system on a surface}
+Can one dispense with the choice of a polarization? On a smooth
+minimal projective surface of general type use the canonical
+class $K$. The extension theorem in \supp{st:canonical} says
+that for a fixed $r\ge17$ every isomorphism of smooth connected
+curves in $|rK|$ extends uniquely to the two surfaces. Thus the
+principally polarized Jacobian of the curve determines $(S,C)$.
+Chapter~\ref{ch:12} gives smaller sufficient values in terms of
+$k=K^2$. The value of $k$ is available from the input by
+adjunction,
+\[
+                    k=\frac{2g(C)-2}{r(r+1)} .
+\]
+There are two difficulties in applying the preceding argument.
+First, $K$ can contract curves. Second, the degree of even a
+small pluricanonical multiple grows with $k$. We explain the
+two estimates that allow a uniform choice of $r$.
+
+\smallskip
+\noindent\textit{Lifting the sections.}
+Call the surfaces $S,S'$ and use the isomorphism to identify
+their marked curves with $C$. Put $a=5,4,3$ according as
+$k=1$, $k=2$ or $k\ge3$. The system $|aK_{S'}|$ maps $S'$
+birationally to a surface of degree $d=a^2k$ and embeds the
+complement of the $(-2)$-curves. The marked curve avoids those
+curves. Its induced bundle $A$ is very ample of degree $c=rak$.
+Every section of $A$ comes from $S'$ by vanishing of
+$H^1(S',(a-r)K_{S'})$.
+
+On $S$ we need to extend the same embedding, although we have
+no identification of $A$ with $aK|_C$. It suffices to find an
+inclusion $A\hookrightarrow (r-z)K|_C$ for some $z\ge a$.
+Indeed $H^1(S,-zK)=0$ by duality and vanishing. Lift a basis
+of the sections of $A$ after this inclusion. On the curve
+we have multiplied all coordinates by a common factor, so
+their ratios still give the original map.
+
+Here is how the inclusion arises. Choose a generating pencil
+of $A-B$ for an effective divisor $B$ on $C$ of degree $b$,
+usually zero. Evaluation on $C$ gives an exact sequence on $S$,
+\[
+ 0\longrightarrow E^\vee\longrightarrow\cO_S^2
+     \longrightarrow i_*(A-B)\longrightarrow0,\qquad i:C\hookrightarrow S.
+\]
+Locally the last arrow is a projection followed by restriction
+to a divisor, so $E$ is a vector bundle of rank two. Dualizing
+gives a quotient $E\to i_*(rK|_C-A+B)$ with kernel $\cO_S^2$.
+For the twist by $-aK$ we may therefore add twice
+$\chi(\cO_S(-aK))$ to the Euler characteristic of
+$(r-a)K|_C-A+B$ on the curve. Riemann--Roch gives
+\[
+ \chi(E(-aK))=2\chi(\cO_S)+
+                 \left(\binom{r-2a}{2}-a^2\right)k+b .
+\]
+For $r\ge17$ and $B=0$ this is positive except possibly when
+$k=1$, $r=17$. Positivity gives either a section or a nonzero
+second cohomology class. By duality and $\det E=rK$ we obtain
+a nonzero map $\cO_S(zK)\to E$ for $z=a$ or $z=r-a-1$.
+It stays nonzero in the quotient since $H^0(S,-zK)=0$.
+
+At the boundary $k=1$, $r=17$, take three general points as
+$B$. They raise the lower bound for the Euler characteristic
+from $-2$ to $1$. The argument in \supp{st:canonical} checks
+that $A-B$ is still generated. Put $U=(r-z)K|_C-A$. In both
+possible twists $\deg U\le119$ while $g(C)=154$. Therefore
+$h^0(K_C-U)\ge34$. Three general points impose independent
+conditions on both of these fixed residual systems, so
+Riemann--Roch gives $h^0(U+B)=h^0(U)$. The section obtained
+with the help of $B$ supplies the desired inclusion even in
+this case.
+
+\smallskip
+\noindent\textit{Controlling the degree.}
+Remove the fixed divisors of the lifted system and resolve
+its base points by $\nu:V\to S$. Let $L$ be the resulting
+free class, $L_0$ its pushforward and $l=L_0K$. Nefness of
+$K$ gives $l\le(r-z)k\le(r-a)k$. In the orthogonal basis of
+total exceptional classes $E_i^*$ write
+\[
+ L=\nu^*L_0-\sum_i m_i E_i^*,\qquad
+ \overline C=\nu^*C-\sum_i b_i E_i^* .
+\]
+Here $\overline C$ is the strict transform. Each $b_i$ is
+zero or one according as the centre misses or lies on the
+current transform of the smooth curve. Since $L\overline C=c$,
+\[
+                 \sum_i b_i m_i=r(l-ak),\qquad l\ge ak.
+\]
+Now $m_i^2\ge b_i m_i$ even for an infinitely near centre.
+The index theorem gives
+\[
+     L^2\le l^2/k-r(l-ak)
+               =d+(l-ak)(l/k+a-r)\le d.
+\]
+Both endpoints of $ak\le l\le(r-a)k$ are allowed. Ignoring
+the base points would leave only the much weaker bound $l^2/k$.
+
+The image is a surface. If it were the embedded curve, a
+hyperplane would give $c$ fibres of positive integral degree
+against $\nu^*K$, forcing $l\ge c$. Thus we have two surfaces
+of degrees at most $d$ sharing a curve of degree $c$. To see
+why ambient dimension matters, cut both by a general hyperplane.
+Their section curves meet in at least $c$ points. The arithmetic
+genus of their union therefore exceeds the sum of their genera
+by at least $c-1$. A second hyperplane cuts the union in at most
+$2d$ points. Bounding the Hilbert function of these points from
+below gives an upper bound on that same genus. The detailed
+comparison in \supp{st:canonical} rules out distinct images,
+including the case of points imposing the fewest conditions
+on quadrics.
+
+Once the images coincide, the image degree is $d$ and
+$L^2\le d$ forces the map to be birational. Uniqueness of
+the smooth minimal model gives the isomorphism. For two such
+extensions the coordinate minors vanish on $C$ and leave
+class $(2a-r)K$, of negative canonical degree. This proves
+uniqueness. The differential of the period map requires a
+separate argument in Theorem~\ref{txt:markedlocal}.
+
+\subsection*{Extending an entire diagram}
+What data from a curve determine a finite surjection $f:X\to Y$
+of smooth projective $n$-folds, $n\ge2$? Choose $H$ very ample
+on $Y$ with $f^*H$ very ample on $X$. Mark smooth connected
+flags on both sides,
+\[
+  Y=Y_0\supset\cdots\supset Y_{n-1}=C,\qquad
+  X_i=f^{-1}(Y_i),\qquad X_{n-1}=D.
+\]
+Write $H_j=H|_{Y_j}$. Choose $Y_i\in|m_iH_{i-1}|$ with
+\[
+             m_i\ge4,\qquad
+             m_i>(f^*H)^n\prod_{j<i}m_j .
+\]
+Bertini and connectedness allow these choices successively.
+Let $h:D\to C$ be the restriction.
+
+\begin{theorem}[A finite map from one curve]\label{txt:arrowslice}
+The list of integers $(m_i)$, the principally polarized
+Jacobian of $D$ and the subspace $h^*H^0(C,K_C)$ of
+$H^0(D,K_D)$ determine the two flags and the map up to
+isomorphism. With the degree $e\ge2$ of the map specified,
+the subspace can be replaced by any subspace of it of
+dimension greater than
+$1+\lfloor(g(C)-1)/p\rfloor$, where $p$ is the least
+prime divisor of $e$.
+\end{theorem}
+\begin{proof}
+Recover $D$ by classical Torelli. The ambiguity of sign
+preserves the specified subspace. Theorem~\ref{txt:partial-global}
+and Corollary~\ref{txt:whole-space} recover $C$ and $h$.
+The genus hypothesis holds by adjunction on the last surface.
+In fact the full subspace gives the canonical embedding of
+$C$ after cancelling the common ramification divisor.
+
+Extend each curve isomorphism one step by
+Theorem~\ref{txt:markedcurve}. In higher dimensions use
+\supp{st:higher}. There the Lefschetz theorem lifts the
+torsion discrepancy between the two hyperplane bundles before
+one extends the sections. This recovers both flags, with
+their polarizations determined up to torsion.
+
+Finally two candidates $f,g$ now have numerically equivalent
+pullbacks of $H$. If they agree on $X_i$, the coordinate
+minors on $X_{i-1}$ vanish on $X_i$. The residual class is
+numerically $(2-m_i)f^*H|_{X_{i-1}}$ and has no sections.
+So they agree on $X_{i-1}$. Start with $h$ and repeat.
+\end{proof}
+
+The restriction to a curve and the use of periods on $X$
+itself are different experiments. In the former one must
+be able to choose, mark and keep track of the sections.
+The construction works for every Kodaira dimension.
+
+\topic{5}
+\roadmap{If a pullback functor is known, can we recover the
+finite part of the map without a tensor structure on the
+source category?}
+{Use only the pulled-back powers of a very ample bundle. Compose
+maps between successive powers in two orders. Cancellation
+recovers a graded ring and its structure over the section ring
+of the target.}
+
+Let $f:X\to Y$ be a surjection of integral projective
+varieties and let $L$ be very ample on $Y$. The Stein
+factorization is
+\[
+          X\xrightarrow{u} Z=\operatorname{Spec}_Y(f_*\cO_X)
+                                      \xrightarrow{v}Y .
+\]
+We have $u_*\cO_X=\cO_Z$ and $v$ is finite. By the projection
+formula the graded algebra
+\[
+       R_f=\bigoplus_{j\ge0} H^0(X,f^*L^j)
+           =\bigoplus_{j\ge0} H^0(Z,v^*L^j)
+\]
+recovers $Z$ as its projective spectrum. This uses ampleness
+of $v^*L$. The map from $R_Y=\bigoplus_j H^0(Y,L^j)$
+to $R_f$ gives $v$.
+
+The difficulty is multiplication. A linear functor on a
+category of line bundles knows composition of morphisms.
+How can it know how to multiply a section of degree $i$ by
+a section of degree $j$ without knowing tensor products?
+\ix{Stein factorization}
+
+\begin{theorem}[Recovery from a linear category]\label{txt:lin-ste}
+Suppose $f:X\to Y$ and $g:X'\to Y$ are surjections of
+integral projective varieties. Consider the full linear
+categories on the objects $f^*L^i$ and $g^*L^i$, respectively,
+for $i\ge0$. An equivalence between them, together with a
+natural isomorphism identifying the pullback functors on
+the powers of $L$, determines an isomorphism of their finite
+Stein factors over $Y$. In particular it identifies the two
+arrows when both are finite.
+\end{theorem}
+\begin{proof}
+Use the natural isomorphism to identify the labelled objects.
+A map $f^*L^i\to f^*L^{i+j}$ is a section of $f^*L^j$.
+For each pair $i,j\ge0$ the equivalence therefore gives
+\[
+                    \alpha_{i,j}:(R_f)_j\longrightarrow(R_g)_j .
+\]
+A priori the answer may depend on the starting power $i$.
+Take a nonzero $s\in H^0(Y,L)$. For $z\in(R_f)_j$ compose
+first with $s$ and then with $z$, or in the opposite order.
+Both routes from power $i$ to power $i+j+1$ give the same
+section. Applying the equivalence yields
+\[
+          g^*s\,\alpha_{i+1,j}(z)
+              =\alpha_{i,j+1}(f^*s\,z)
+              =\alpha_{i,j}(z)\,g^*s .
+\]
+Since $g$ is dominant and $X'$ integral, $g^*s$ can be
+cancelled at the generic point. Hence the map is independent
+of $i$. Writing it as $\alpha_j$, preservation of composition
+now says
+$\alpha_{j+k}(zw)=\alpha_j(z)\alpha_k(w)$.
+Naturality identifies the maps from $R_Y$. Taking projective
+spectra completes the proof.
+\end{proof}
+
+This example gives a precise distinction between two questions
+called categorical Torelli. A category can determine its variety
+up to isomorphism. To recover a diagram one also has to compare
+the functors. The small category here determines exactly the
+finite factor. If $X=Y\times F$ with $F$ smooth connected and
+projective, projection to $Y$ gives the same data for every
+choice of $F$. To keep the entire map one can return to the
+tensor functors of Chapter~\ref{ch:25}.
+
+\begin{problems}
+\item\label{problem:34.1} Let $P,Q$ be positive Hermitian forms on a complex
+vector space of dimension $n$ with $P^n=Q^n$. Prove the
+mixed inequality used in Theorem~\ref{txt:unram} by diagonalizing
+$Q$ in a $P$-orthonormal basis. Determine its equality case.
+\item\worked{34.2} Suppose $Y=C_1\times C_2$ with both
+curves of genus at least two. Prove that its Albanese map
+is a closed immersion with trivial translation stabilizer.
+What can one recover from a surjection to such an unknown
+product by retaining the image in rational degree one?
+\item\label{problem:34.3} Assume $|aK_Y|$ is birational. In the argument of
+Proposition~\ref{txt:half}, explain why knowing the values
+of a dominant pullback up to a common scalar suffices.
+Give an example showing that knowing just the image subspace
+cannot distinguish all automorphisms of $Y$.
+\item\label{problem:34.4} For a smooth minimal surface of general type with
+$K_Y^2=9$, suppose $d=6$. Determine the smallest $l$ for
+which the volume criterion applies. What extra condition on
+the chosen forms must be checked?
+\item\label{problem:34.5} Take $n=3$, $(f^*H)^3=5$. Choose the smallest permissible
+$m_1,m_2$ for Theorem~\ref{txt:arrowslice}. Explain why coprime
+multiplicities also remove the torsion ambiguity.
+\item\label{problem:34.6} For $X=Y\times\PP^r$ and projection $f$, compute all
+the morphism spaces between the objects $f^*L^i$. Explain
+why they do not recover $r$.
+\end{problems}
+\hint{2}{A translation preserving an Abel curve induces an
+automorphism acting trivially on all its one-forms. Recall
+the argument at the end of Section~\ref{sec:21.2}.}
+\reading{See \cite{cor:calabi,cor:purity} for the analytic
+and purity inputs. For general sources, partial canonical
+systems and the loss estimate see \supp{tor:topfield},
+\supp{tor:topgap} and \supp{tor:loss}. For the derived
+diagram with a positive target see \cite{BO} and
+\supp{tor:derived-categorical}.}

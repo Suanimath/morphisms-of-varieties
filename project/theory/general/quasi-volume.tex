@@ -1,0 +1,276 @@
+\section{The volume test on a normal target}
+\label{gen:quasi-volume}
+\roadmap{For a normal projective target, when does a volume density determined by cohomology reduce the whole pullback fibre to a quasi-\'etale cover?}{We construct a density on a resolution from holomorphic forms
+whose classes come from the target. A common zero locus of
+codimension at least two on the smooth part suffices for the
+metric comparison at every divisor. After passing to the maximal
+quasi-\'etale intermediate cover, strictness for the weight
+filtration gives an exact additional test for ordinary cohomology.}
+
+A resolution makes holomorphic forms available, but a map
+into the original singular target need not determine the
+pullback of every class on the resolution. We first identify
+the subspace of forms determined by the pure quotient. Top
+forms enjoy a special property here. Every top form on a
+resolution belongs to this subspace.
+
+Let $Y$ be normal projective of dimension $n>0$ and let
+$r:Y'\to Y$ be a smooth projective resolution which is an
+isomorphism over $Y_{\rm reg}$. Put
+\[
+  D^j(Y)=\operatorname{im}\big(P^j(Y)_{\mathbb C}
+                     \to H^j(Y',\mathbb C)\big)^{j,0}
+             \subseteq H^0(Y',\Omega_{Y'}^j) .
+\]
+On any common smooth model, equality of the actions on these
+classes is equality of the corresponding holomorphic forms.
+Indeed the $(j,0)$ summand injects in cohomology. The same
+description is independent of the resolution, by pulling back
+to a common smooth model and using birational invariance of
+holomorphic forms.
+
+\begin{lemma}\label{gen:top-forms}
+One has $D^n(Y)=H^0(Y',K_{Y'})$. When $Y$ has finite quotient
+singularities these forms are precisely the reflexive top forms
+on $Y$, viewed on the resolution.
+\end{lemma}
+\begin{proof}
+Put $F=Y_{\rm sing}$ and $E=r^{-1}(F)$. The restriction of
+a holomorphic top class to $H^n(E,\mathbb C)$ vanishes. In fact it
+restricts to zero on the disjoint union of resolutions of the
+components of $E$, all of dimension less than $n$. The descent
+argument of Proposition~\ref{gen:pure} embeds the weight-$n$
+quotient of $H^n(E)$ in the cohomology of this disjoint union.
+The restriction from $Y'$ has pure image by strictness, and
+hence vanishes already on $E$. The
+class lifts to relative cohomology $H^n(Y',E)$, which is
+$H^n(Y,F)$ since the complements agree and these relative
+groups compute cohomology with compact support of the common
+open set. Thus it comes from $Y$. Strictness gives the assertion
+on Hodge components.
+
+In a finite quotient chart a reflexive top form pulls back to a
+regular form on a smooth local cover, using a chart free outside
+codimension two and Hartogs. On resolving the dominant fibre
+product with $Y'$ the form is still regular. A pole of order
+$k\ge1$ on $Y'$ would give order $-ek+(e-1)<0$ along a prime
+dominating that divisor, with ramification index $e$, which is
+impossible. Conversely restriction to the regular locus gives
+a reflexive form.
+\end{proof}
+
+\subsection{Densities from the cohomology action}
+
+We want a density that gives a smooth positive metric near
+the general point of each divisor on $Y$. Its values must be
+recoverable from classes in $D^j(Y)$. Tensor operations allow
+us to build such a density even when the canonical system does
+not supply one directly.
+
+For $m\ge1$ take finitely many nonzero holomorphic sections
+$\sigma_i$ of $K_{Y'}^{\otimes m}$ obtained from elements of
+the $D^j(Y)$ by natural tensor operations. More precisely one
+may apply linear maps of tensor products of exterior powers of
+the cotangent space to $(\det T^*)^{\otimes m}$, equivariant
+under changes of basis, and take linear combinations. We
+require that the $\sigma_i$ have no common divisorial zero over
+$Y_{\rm reg}$. This condition is unchanged on passing to a
+higher resolution over the singular locus. The basic case
+$m=1$ includes any subspace of the canonical forms without
+a common divisor there, by Lemma~\ref{gen:top-forms}.
+
+The tensor condition permits more than exterior products.
+In dimension six, a three-form $\theta$ gives a map
+\[
+ v\longmapsto(\iota_v\theta)\wedge\theta\in
+       \bigwedge^5T^*\simeq T\otimes\det T^* .
+\]
+The trace of the square of this twisted endomorphism is a section
+of $K^{\otimes2}$. This is the quartic construction for three-forms
+of Hitchin \cite[Section~2]{gen:hitchin}, up to scale. It can
+be used in the test whenever the three-form comes from $D^3$
+and the resulting sections satisfy the indicated condition.
+The point of this construction is functoriality. The pullback
+of the quartic is determined by the pullback of $\theta$.
+For an arbitrary pluricanonical section one would need to
+impose equality of the resulting densities separately.
+
+\begin{theorem}\label{gen:quasi-unram}
+Under the density condition above, suppose $a,b:Z\to Y$ are
+finite surjections from a normal variety, generically one-to-one
+as a pair. Assume $a^*H\equiv b^*H$ for an ample $H$ and that
+the two actions on the classes used to form the $\sigma_i$
+agree on a common resolution. Then both maps are quasi-\'etale.
+More generally any specified pluricanonical sections giving the
+same pulled back density can be used, with that equality as an
+additional hypothesis.
+\end{theorem}
+\begin{proof}
+On $Y'$ set $l=c_1(r^*H)$ and in local coordinates write
+$\sigma_i=f_i(dz_1\wedge\cdots\wedge dz_n)^{\otimes m}$.
+Use the global density
+\[
+ \mu=c\Big(\sum_i|f_i|^2\Big)^{1/m}
+        (\sqrt{-1})^{n^2}\,
+       dz_1\wedge\cdots\wedge dz_n\wedge
+       d\bar z_1\wedge\cdots\wedge d\bar z_n,
+ \qquad \int_{Y'}\mu=\int_{Y'}l^n .
+\]
+The pullbacks agree on a common resolving model by naturality,
+since both differentials are invertible on a dense open set.
+
+The class $l$ is big and has a smooth semipositive representative.
+Its augmented singular locus in the sense of
+\cite[(5.1)]{cor:dp} is contained over $Y_{\rm sing}$.
+Indeed choose a very ample bundle $M$ on $Y'$ and take $k$
+large enough that $r_*M^{-1}\otimes H^k$ is globally generated.
+For each point over $Y_{\rm reg}$ one of these sections pulls
+back to a section of $M^{-1}\otimes r^*H^k$ nonvanishing there,
+because $r$ is an isomorphism locally. Its divisor plus a
+positive representative of $c_1(M)$, divided by $k$, gives
+a K\"ahler current in $l$ smooth at that point. By
+\cite[Theorem~6.1]{cor:dp} there
+is a current in $l$ with bounded local potentials and top
+power $\mu$, smooth and positive outside that exceptional
+set and the common zero set. The density is a positive real
+power of a squared vector bundle norm times a smooth positive
+density, as required there. In dimension one the target is
+smooth and one uses the density itself.
+
+Resolve both rational lifts from $Z$ to $Y'$ on a common
+smooth model. The numerical equality of the two pulled back
+classes holds there. The mixed products of the two currents
+have their cohomological masses by boundedness of their local
+potentials \cite{cor:bt}. On the dense open where both maps
+are unramified and the metrics are positive, their top powers
+agree and carry the entire mass. Indeed the measures defined
+by bounded potentials do not charge the analytic complement.
+For $n>1$, if the metrics are $\omega_1,\omega_2$, the inequality
+$\omega_1^{n-1}\wedge\omega_2\ge\omega_1^n$ on this open
+follows from the arithmetic-geometric mean inequality on the
+relative eigenvalues, whose product is one. Equality of the
+integrals follows from numerical equivalence. Thus equality
+holds pointwise and the two metrics agree, as in
+Lemma~\ref{cor:metric}. In dimension one the common density
+already gives this equality.
+Each prime divisor of $Z$ maps by both finite projections to
+a divisor, whose generic point avoids the singular and common
+zero loci. The differential equation argument of
+Lemma~\ref{cor:remove} applies there on $Z$ itself. Hence there
+is no divisorial ramification and the maps are \'etale over
+$Y_{\rm reg}$ by purity.
+\end{proof}
+
+\subsection{The maximal cover and the exact lower-weight test}
+
+We now separate the information retained by the finite
+intermediate cover from the information that the map out of
+$X$ can erase. The pure quotient detects equality after
+precomposition with any proper surjection. For ordinary
+cohomology the possible loss lies in lower weights and is
+measured by the kernel of that precomposition.
+
+For a proper surjection $f:X\to Y$ with $X$ normal write
+\[
+     X\xrightarrow{c}S\xrightarrow{a}Y_f
+                \xrightarrow{p}Y,\qquad h=ac ,
+\]
+where $c$ is the Stein contraction and $p$ is the maximal
+quasi-\'etale intermediate cover of the finite map $S\to Y$
+from Theorem~\ref{gen:etale-torsor}. Write $R_f^P$ and
+$R_f^{\rm ord}$ for the pure and ordinary pullback fibres,
+and define
+\[
+    K_h^i=\ker\big(h^*:H^i(Y_f,\mathbb Q)
+                                  \to H^i(X,\mathbb Q)\big).
+\]
+
+\begin{theorem}\label{gen:quasi-reduction}
+Under the density condition of Theorem~\ref{gen:quasi-unram},
+precomposition by $h$ gives isomorphisms
+\[
+ \begin{aligned}
+ R_p^P&\ \xrightarrow{\ \sim\ }\ R_f^P,\\
+ \{v\in R_p^P:\ (v^*-p^*)W_{i-1}H^i(Y)\subseteq K_h^i
+                   \text{ for all }i\}
+       &\ \xrightarrow{\ \sim\ }\ R_f^{\rm ord}.
+ \end{aligned}
+\]
+In the second line the condition selects whole connected
+components. Every $v$ on the left is quasi-\'etale.
+In particular the ordinary fibre is $R_p^{\rm ord}$ by this
+identification if $f$ is finite. It is the whole $R_p^P$ when
+$Y$ has pure cohomology, in particular for finite quotient
+singularities, or when $X$ is smooth.
+\end{theorem}
+\begin{proof}
+For $g\in R_f^P$ normalize the joint image of $f,g$.
+Its projections are finite by Theorem~\ref{gen:stein} and
+have equal pullback on $P$ by Proposition~\ref{gen:pure}.
+In particular all needed tensor entries and the ample class
+agree. Theorem~\ref{gen:quasi-unram} makes the two projections
+quasi-\'etale. By maximality, $Y_f$ maps to this normalization
+over the first projection, compatibly with the maps from $S$.
+Composition with the second projection gives the required $v$.
+It is quasi-\'etale since the intervening finite map factors
+the quasi-\'etale map $p$. It belongs to $R_p^P$ by injectivity
+of $P(h)$, and is unique because $h$ is surjective.
+Conversely every $v$ in that fibre gives $vh\in R_f^P$.
+Applying the construction to $vh$ recovers $v$ by uniqueness,
+so every such $v$ is itself quasi-\'etale.
+
+For an arbitrary $v\in R_p^P$ the morphism of mixed Hodge
+structures $v^*-p^*$ in degree $i$ has image contained in
+$W_{i-1}H^i(Y_f)$. In fact strictness gives, for
+$\delta=v^*-p^*$,
+\[
+ \delta(W_{i-1}H^i(Y))
+       = \operatorname{im}(\delta)\cap W_{i-1}H^i(Y_f)
+       = \operatorname{im}(\delta).
+\] Composition with $h^*$ therefore gives
+exactly the displayed test. It is constant on connected
+components by homotopy. The kernel $K_h^i$ itself lies in
+$W_{i-1}H^i(Y_f)$ by Proposition~\ref{gen:pure}. If $h$ is
+finite, its pullback on ordinary cohomology is injective.
+Indeed pass to a normal Galois closure over the normal $Y_f$
+and use invariants under its finite group. This proves the
+finite case. A smooth proper source kills all lower weights,
+and a pure target has none. For finite quotient singularities
+purity follows from rational smoothness and purity of projective
+intersection cohomology.
+
+Finally $Y$ is not uniruled since its smooth model carries
+a nonzero pluricanonical form. A generically finite dominant
+rational parametrization by a ruled variety would contradict
+this by resolution and birational invariance of the plurigenera.
+All the components are therefore smooth by
+Theorem~\ref{gen:component-norm}. Precomposition by $h$ restricts to closed immersions on
+the indicated unions of components by
+Proposition~\ref{gen:closed-descent}. These closed immersions
+are surjective on complex points, so reducedness of the
+target schemes makes them isomorphisms.
+\end{proof}
+
+One can compute precisely which classes the contraction removes.
+The finite arrow $a$ has injective ordinary pullback, and
+\[
+                        K_h^i=(a^*)^{-1}\ker c^* .
+\]
+In the Leray sequence $E_2^{p,q}=H^p(S,R^qc_*\mathbb Q)$
+the term $E_2^{i,0}=H^i(S,\mathbb Q)$ uses connected fibres.
+There are no outgoing differentials. The kernel of $c^*$ is
+the kernel of $E_2^{i,0}\to E_\infty^{i,0}$, obtained by
+successively dividing out the images of
+$d_r:E_r^{i-r,r-1}\to E_r^{i,0}$. Thus the second line of
+Theorem~\ref{gen:quasi-reduction} requires no assumed splitting
+of the weight filtration or of the Leray sequence.
+
+If $p$ is the identity, the pure fibre consists of the target
+automorphisms acting trivially on $P(Y)$, composed with $f$.
+For the ordinary fibre the same lower-weight test remains.
+When the original source is nonnormal one may first pass to
+its normalization to obtain the candidates, impose the closed
+descent conditions, and then test the ordinary lower weights
+on the original source. In this last step the kernel above
+for the normalization need not compute the pullback kernel
+on the original source.

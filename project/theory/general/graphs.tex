@@ -1,0 +1,466 @@
+\section{When is a correspondence a graph?}\label{gen:graphs}
+\roadmap{When does a kernel or a cycle with prescribed pairings represent
+the graph of a morphism?}{For a complex of sheaves we test its derived fibres and recover
+the graph from the annihilator of a single sheaf. For a projective
+cycle the first step is to force the projection to have degree
+one. An intersection calculation then excludes contracted curves,
+using the Hodge--Riemann relations when a divisor on the source
+need not be Cartier.}
+
+There are two ways to present a candidate graph. A kernel
+retains sheaf-theoretic information over each point, including
+nilpotents. A homology class retains pairings with test classes.
+The second presentation requires a separate condition on the
+representative. Throughout the cycle arguments, an
+\emph{integral representative} means one reduced irreducible
+subvariety with multiplicity one.
+
+\subsection{A relative test for kernels}
+
+Over a point of the source, a graph consists of one point of
+the target. We recover the family of these points by pushing
+the kernel to the source. We use derived fibres so that a
+failure of flatness cannot disappear when we specialize.
+
+\begin{proposition}\label{gen:kernel}
+Let $S$ be a locally noetherian $k$-scheme and $Y$ a variety. Write
+$\pi:S\times Y\to S$. For $K\in D^b_{\mathrm{coh}}(S\times Y)$ with
+support proper over $S$, the following conditions are equivalent.
+\begin{enumerate}
+\item Every geometric derived fibre of $K$ over $S$ is a length-one
+skyscraper sheaf concentrated in degree zero.
+\item There is a unique map $f:S\to Y$ with
+$K\simeq(\mathrm{id},f)_*L$ for a line bundle $L$ on $S$, necessarily
+isomorphic to $\mathbf R\pi_*K$.
+\end{enumerate}
+The construction commutes with change of base. Specifying
+$\mathbf R\pi_*K\simeq\mathcal O_S$ removes the line bundle ambiguity.
+\end{proposition}
+\begin{proof}
+The second condition implies the first because a graph with a line
+bundle is flat over its first factor. Conversely the support is
+quasi-finite over $S$. Indeed at a point of the support the highest
+nonzero stalk cohomology survives restriction to the fibre, by the
+top-degree edge of the Tor spectral sequence and Nakayama's lemma.
+Properness makes the support finite, as well as each of its coherent
+nilpotent thickenings. Pushforward is therefore exact and faithful on
+the sheaves supported there.
+
+The bounded coherent complex $E=\mathbf R\pi_*K$ has geometric derived
+fibres one-dimensional in degree zero. Here derived base change holds
+because $\pi$ is flat and quasi-compact separated. It can also be
+checked over affine opens of $S$ on the finite \v Cech complex for an
+affine cover of $Y$, using derived tensor product on each intersection.
+Over each local ring of $S$, take a bounded-above minimal
+free resolution of $E$ with finite ranks. Its differentials
+vanish after tensoring with the residue field. The fibre test
+therefore leaves one free generator in degree zero and none
+in any other degree. Coherence now makes $E$ a line bundle
+$L$ in degree zero. By exactness and faithfulness $K$ is a
+single sheaf $F$. Cut out $Z$ by its annihilator. Then $Z\to S$ is
+finite and the action
+\[
+ \pi_*\mathcal O_Z\lhook\joinrel\longrightarrow
+ \mathcal E nd_{\mathcal O_S}(L)=\mathcal O_S
+\]
+is faithful and contains all scalars. Hence $Z\simeq S$ over $S$ and
+is the graph of the required map. This description gives uniqueness
+and the base change assertion.
+\end{proof}
+
+The line bundle $L$ really is necessary. Tensoring the structure
+sheaf of any graph with a line bundle from the base leaves every
+point of its support and every fibre length unchanged.
+
+Take $S=X_T$ for a family over a locally noetherian base. The integral transform of this kernel
+from $Y$ to $S$ sends a perfect complex $A$ to
+$L\otimes^{\mathbf L}\mathbf Lf^*A$. With the normalization by the
+unit, composition of the transforms is composition of pullbacks.
+This is a relative variant of the point-object argument for
+Fourier--Mukai functors \cite[Section 5]{gen:huybrechts}. It uses the
+actual derived fibres of a specified kernel. Its hypotheses make sense
+also for singular varieties and for nonproper $Y$.
+
+\subsection{One intersection number for a birational projection}
+
+A rational map can have a graph closure whose first projection
+is birational without being an isomorphism. To detect its
+exceptional fibres we compare a hyperplane pulled back from
+the target with its image on the source.
+
+Let $X$ be a normal projective complex variety of dimension $n>0$,
+$Y$ a projective variety, and $W\subset X\times Y$ an integral
+$n$-dimensional subvariety birational over $X$. On the normalization
+$\widetilde W$ write the two projections as $p,q$. Choose very ample
+divisors $A,H$ on $X,Y$, respectively. Take a general member of $|H|$,
+and put $D=p_*q^*H$ as a Weil divisor on $X$.
+
+\begin{lemma}\label{gen:intersection}
+If $D$ is $\mathbb Q$-Cartier, the number
+\[
+ \delta_{A,H}(W)=
+ (p^*D-q^*H)\cdot (p^*A+q^*H)^{n-1}
+\]
+is nonnegative. It is zero precisely when $W$ is the graph of a
+morphism. In particular a single pair of polarizations suffices for
+this test.
+\end{lemma}
+\begin{proof}
+Choose $H$ so that its inverse image contains no $p$-exceptional
+prime divisor and does not contain $\widetilde W$. There are only
+finitely many exceptional primes. Since $p$ is an isomorphism over
+the codimension-one points of the normal variety $X$, the nonexceptional
+coefficients of $p^*D$ and $q^*H$ agree. The pullback of an effective
+$\mathbb Q$-Cartier divisor is effective here. Thus
+$E=p^*D-q^*H$ is effective and exceptional. The sum $p^*A+q^*H$ is
+ample because normalization is finite. Vanishing forces $E=0$.
+A curve contracted by $p$ would then have degree zero for this ample
+sum. Hence $p$ is finite birational and is an isomorphism by normality.
+Its map to the product has image the required graph, with reduced
+structure. The converse follows from the equality $p^*D=q^*H$ on a
+graph.
+\end{proof}
+
+\subsection{Recognition from a homology class}
+
+We next extract the input for the intersection test from the
+proposed action on cohomology. The degree-one condition will
+come from the unit. Multiplicativity will supply the two
+intersection identities that force finiteness.
+
+For a projective complex variety $X$ of dimension $n$ and a
+unital graded
+$\mathbb Q$-algebra homomorphism $\phi:H^*(Y)\to H^*(X)$ define
+$C_\phi\in H_{2n}(X\times Y,\mathbb Q)$ by
+\[
+ \langle a\times b,C_\phi\rangle=\int_X a\smile\phi(b)
+ \qquad (\deg a+\deg b=2n).
+\]
+K\"unneth and the evaluation pairing give existence and uniqueness.
+Here $\int_X$ is evaluation on the fundamental cycle. For smooth $X$
+the assignment $\phi\mapsto C_\phi$ is injective by Poincar\'e duality.
+Write $J_X$ for the homogeneous radical of the top pairing on
+$H^*(X)$, consisting of classes pairing to zero with all complementary
+classes. It is an ideal by associativity. Thus two proposed actions
+give the same class precisely when their composites with
+$H^*(X)\to H^*(X)/J_X$ agree. This explains the ambiguity that
+will remain for a singular source.
+
+We record the facts about intersection cohomology used here and later.
+The ordinary action of $H^*(Z)$ on $IH^*(Z)$ suffices. We do not
+assume that intersection cohomology is a ring or has pullback for
+every map of varieties.
+
+\begin{lemma}\label{gen:ih}
+Let $Z$ be an integral complex projective $n$-fold. The natural map
+$i_Z:H^j(Z)\to IH^j(Z)$ identifies $P^j(Z)$ with a Hodge substructure.
+For complementary degrees the pairing of $i_Z(u)$ and $i_Z(v)$ equals
+$\int_Z u v$. If $\ell$ is ample, $j\le n$, and
+$x\in P^j(Z)_{\mathbb C}$ has one Hodge type and satisfies
+\[
+ \ell^{n-j+1}x=0,\qquad
+ \int_Z x\bar x\,\ell^{n-j}=0,
+\]
+then $x=0$. In the integral any lifts of the classes in $P$ may
+be used.
+\end{lemma}
+\begin{proof}
+The description of the kernel is Weber's
+\cite[Theorems 1.7--1.8]{cor:weber}. The map comes from the
+constant sheaf to the intersection complex and is compatible with
+Hodge structures. In the description via a resolution, the class of
+degree zero maps to the unit and the ordinary cohomology action
+commutes with projection to the intersection summand. Thus the
+map is given by the image of ordinary pullback in the pure summand,
+with the Hodge structure of
+\cite[Theorem 2.2.3(a)]{cor:dcm}. Self-duality of the intersection
+complex makes the ordinary action adjoint to itself with the graded
+signs. Pairing $u\cdot 1$ with $v\cdot 1$ therefore evaluates $uv$
+against the fundamental class, with the normalization fixed on the
+smooth locus. Lower weights give zero in top degree. In particular
+$W_{j-1}H^j(Z)\subseteq J_Z^j$. The first equality in the statement
+makes $i_Z(x)$ primitive, since $i_Z$ respects the ordinary action.
+Now apply the Hodge--Riemann relations
+\cite[Theorem 2.2.3(c),(d)]{cor:dcm} to this single Hodge type.
+\end{proof}
+
+\begin{theorem}\label{gen:integral}
+Let $X,Y$ be projective complex varieties. For every integral
+representative $W$ of $C_\phi$, the first projection $W\to X$ is
+finite birational. In particular the following assertions hold.
+\begin{enumerate}
+\item If $X$ is normal, the integral representatives are exactly
+the graphs of maps with pullback equal to $\phi$ modulo $J_X$.
+\item If $X$ is smooth, the graphs of maps with pullback $\phi$
+are exactly the integral representatives of $C_\phi$.
+\end{enumerate}
+No smoothness or normality assumption on $Y$ is needed. The candidate
+$\phi$ is required to be a unital graded ring map. It need not be
+assumed in advance to preserve Hodge structures.
+\end{theorem}
+\begin{proof}
+Every graph satisfies the pairing formula with its own pullback. For
+the converse let $W$ be an integral representative and denote its
+projections by $p,q$. Pair with the top power of a very ample class
+$a$ on $X$ and $1$ on $Y$. The first projection has degree one by
+unitality, so it is birational. For $n\leq1$ a birational projection
+of integral projective varieties is already finite. We assume $n\ge2$
+in the argument below.
+
+Choose a very ample class $h$ on $Y$. First suppose $X$ is
+$\mathbb Q$-factorial and normal. Use the notation of
+Lemma~\ref{gen:intersection} on the normalization of $W$, taking
+$a=c_1(A)$ and $h=c_1(H)$. By pushforward of the divisor cycle,
+\[
+ \int_X u\,c_1(D)=\int_{\widetilde W}p^*u\,q^*h
+                =\int_X u\,\phi(h)
+ \qquad (u\in H^{2n-2}(X)).
+\]
+For a $\mathbb Q$-Cartier divisor this uses
+$c_1(D)\cap[X]=[D]$ with rational coefficients. Thus $c_1(D)-\phi(h)$
+belongs to $J_X$. Multiplicativity gives
+\[
+ \delta_{A,H}(W)=
+ \int_X\big(c_1(D)-\phi(h)\big)
+          \big(a+\phi(h)\big)^{n-1}=0.
+\]
+This proves the assertion in this case by the elementary test.
+
+For general $X$ a Weil divisor obtained by pushforward need
+not have a first Chern class. We use only the pairing that this
+class would define. Choose a real class $\alpha$
+whose image in $P^2(X)_{\mathbb R}$ is the $(1,1)$ component of
+the image of $\phi(h)$. We claim $\alpha-\phi(h)\in (J_X)_{\mathbb R}$.
+Indeed the functional on $P^{2n-2}(X)$ determined by $\phi(h)$ is
+\[
+ u\longmapsto\int_X u\,\phi(h)=\int_W p^*u\,q^*h .
+\]
+The right hand side pairs trivially with every Hodge type except
+$(n-1,n-1)$, by functoriality of $P$ and the type of $h$.
+On the left only the $(1,1)$ component of $\phi(h)$ can contribute
+on that type. The lower weight pieces contribute nothing. This
+proves the claim without choosing any rational Hodge lift on $X$.
+
+On $W$ set $\ell=p^*a+q^*h$ and $\delta=p^*\alpha-q^*h$.
+The class $\ell$ is ample because it is the restriction of
+a product polarization. We first test $\delta$ against
+$\ell^{n-1}$ to obtain primitivity. We then test its square
+against $\ell^{n-2}$ to apply definiteness. For $i=1,2$, the pairings against $C_\phi$
+and multiplicativity give
+\[
+ \int_W\delta^i\ell^{n-i}
+   =\int_X(\alpha-\phi(h))^i(a+\phi(h))^{n-i}=0 .
+\]
+The image of $\delta$ in $P^2(W)$ has type $(1,1)$. Its product
+with $\ell^{n-1}$ vanishes because evaluation on the fundamental
+class is an isomorphism in top degree. Lemma~\ref{gen:ih} forces
+this image to vanish. Thus $\delta$ has degree zero on every curve,
+as is seen after pullback to its normalization. A $p$-contracted
+curve would have zero degree against $q^*h$ and hence against
+$\ell$. This is impossible, proving finiteness.
+
+When $X$ is normal the projection is now an isomorphism. Its graph
+has pullback equal to $\phi$ modulo $J_X$ by the defining pairings.
+For smooth $X$ the radical vanishes.
+\end{proof}
+
+If $X$ is nonnormal, the normalization of $W$ in this theorem is
+canonically the normalization of $X$ over $X$. Its map to $Y$ comes
+from $X$ precisely when the descent equations of
+Proposition~\ref{gen:closed-descent} hold. In that event $W$ is the
+graph, since both are reduced with the same dense open part.
+
+For smooth projective $X,Y,Z$ the classes also compose. Write
+$\gamma_\phi$ for the Poincar\'e dual of $C_\phi$ and use subscripts
+on projections from $X\times Y\times Z$. For
+$\psi:H^*(Z)\to H^*(Y)$ one has
+\[
+ \gamma_{\phi\psi}
+  =(p_{13})_*\big(p_{12}^*\gamma_\phi\smile p_{23}^*\gamma_\psi\big).
+\]
+Pair successively against $a$ from $X$ and $b$ from $Z$ and integrate
+first along $Z$, then along $Y$. The result is $\int_X a\,\phi(\psi(b))$.
+For actual graphs the intersection of the two inverse images is the
+graph of the composable pair, cut out transversely, and its projection
+is the graph of the composite.
+
+\begin{remark}
+The existence of a rational Hodge class, an algebraic cycle, or even
+an effective cycle with the required pairings leaves a genuine
+realization question. A horizontal and a vertical ruling in
+$\mathbb P^1\times\mathbb P^1$ together represent the diagonal class,
+although their union is not a graph. A stronger example is given below.
+On a nonproper smooth source even integral representatives can fail the
+test if one only uses compactly supported pairings on the source.
+The closure in $\mathbb A^2\times\mathbb P^1$ of the graph of
+$(x,y)\mapsto[x:y]$ is the blowup of the origin. Its proper first
+projection of degree one gives the same pairings with compactly
+supported classes from $\mathbb A^2$ as a constant map. The exceptional
+curve prevents it from being a graph.
+\end{remark}
+
+\begin{example}\label{gen:effective}
+Let $X$ be a smooth projective curve of positive genus and
+$Y=\mathbb P^1$. Send the point class of $Y$ to the point class of
+$X$. This defines a unital integral Hodge ring map. The reduced union
+\[
+ (X\times\{y\})\ \cup\ (\{x\}\times Y)
+\]
+represents its class and has the Hilbert polynomial prescribed for
+a graph, since its two components meet in one reduced point. Yet no
+map realizes this action. Such a map would have degree one and would
+identify $X$ with $\mathbb P^1$. Thus even the Hilbert polynomial
+and effectivity together cannot replace integrality.
+\end{example}
+
+\subsection{Families of representatives}
+
+To recognize a relative graph we have to rule out two defects
+that a fundamental cycle cannot see. A fibre could have embedded
+structure, and the projection could fail to be an isomorphism
+over nilpotents on the base. The Hilbert polynomial detects
+the first defect and flatness excludes the second.
+
+Let $\mathcal X,\mathcal Y$ be projective flat families over a complex
+scheme $B$ of finite type, with integral geometric fibres, and suppose
+$\mathcal X/B$ smooth of relative dimension $n$. Choose relatively very
+ample bundles with classes $a$ and $h$, respectively. For a proposed
+action $\phi_b$ on a complex fibre put
+\[
+ Q_{\phi_b}(t)=\int_{X_b}
+   \exp\big(t(a_b+\phi_b(h_b))\big)\operatorname{td}(T_{X_b}).
+\]
+When the action is realized this is the Hilbert polynomial of its
+graph by Hirzebruch--Riemann--Roch.
+
+\begin{proposition}\label{gen:relative-graphs}
+Suppose $Z\subset\mathcal X\times_B\mathcal Y$ is a flat closed
+family whose complex fibres have dimension $n$, Hilbert polynomial
+$Q_{\phi_b}$, and top-dimensional fundamental cycle equal to a single
+integral subvariety with multiplicity one and class $C_{\phi_b}$.
+Here each $\phi_b$ is a unital graded algebra map. Then $Z$ is the
+graph of a unique $B$-map with the indicated actions. The assertion
+holds over nonreduced $B$ and commutes with any base change.
+\end{proposition}
+\begin{proof}
+In a complex fibre the reduced top component is a graph by
+Theorem~\ref{gen:integral}. The surjection from the structure sheaf
+of the fibre onto that of the graph has kernel with zero Hilbert
+polynomial, hence zero. This rules out embedded structure and any
+additional components of smaller dimension. The first projection
+$Z\to\mathcal X$ is proper and quasi-finite, since the exceptional
+locus of non-quasi-finiteness would have a closed point. It is
+therefore finite. The homomorphism from $\mathcal O_{\mathcal X}$
+to the finite direct image is an isomorphism on all complex fibres.
+Its cokernel vanishes by Nakayama's lemma. Flatness of the finite
+direct image over $B$ follows from the flatness of $Z/B$ on affine
+opens. Consequently the inclusion of the kernel remains injective
+after tensoring with the residue fields of $B$. It has zero
+image there. A second application of Nakayama's lemma kills
+the kernel, even at points above a nonreduced base. Thus the first projection
+is an isomorphism.
+\end{proof}
+
+\subsection{Testing on a smooth model}
+
+A smooth projective modification removes the radical in the
+pairing on the source. We can therefore reconstruct an actual
+map upstairs. We then ask separately whether it descends and
+whether it has the prescribed action in weights below the
+cohomological degree.
+
+\begin{theorem}\label{gen:resolved}
+Let $X$ be a proper complex variety, $Y$ projective, and
+$r:M\to X$ a smooth projective modification. For a unital graded
+algebra map $\psi:P(Y)\to P(X)$ set
+\[
+ \psi_M:H^*(Y)\longrightarrow P(Y)\xrightarrow{\psi}P(X)
+                  \xrightarrow{P(r)} H^*(M).
+\]
+If $X$ is normal, the maps $f:X\to Y$ with $P(f)=\psi$ correspond
+bijectively to the integral representatives of $C_{\psi_M}$ in
+$M\times Y$. For arbitrary $X$ retain precisely those representatives
+satisfying the descent equations of Proposition~\ref{gen:closed-descent}.
+If a full action $\phi:H^*(Y)\to H^*(X)$ in mixed Hodge structures
+is specified, take $\psi=\operatorname{Gr}^W_{\deg}\phi$ and in
+addition compare all the lower weight actions of the descended maps.
+This last test is automatic for smooth $Y$.
+\end{theorem}
+\begin{proof}
+An integral representative is a graph of $h:M\to Y$ by
+Theorem~\ref{gen:integral}. For a very ample class $b$ on $Y$,
+$h^*b$ is pulled back from $H^2(X)$, by lifting the element
+$\psi([b])$ of the quotient. Thus $h$ contracts every curve contracted
+by $r$. If $X$ is normal, $r_*\mathcal O_M=\mathcal O_X$, so
+Theorem~\ref{gen:stein} gives $h=f r$. In general the descent tests
+are necessary and sufficient. Injectivity of $P(r)$ now forces
+$P(f)=\psi$. Conversely the graph of $fr$ has the required class
+by purity of $H^*(M)$. The assertions for full pullback follow from
+strictness as in Proposition~\ref{gen:pure}.
+\end{proof}
+
+This test is independent of the choice of modification. Both sets of
+representatives are identified with the same set of maps. On a common
+smooth refinement the identification is the ordinary pullback of graphs
+along the first factor. It requires neither a choice of exceptional
+divisor basis nor a functorial pullback on intersection cohomology.
+
+\begin{example}\label{gen:weights-example}
+We construct a normal projective surface $X$ with an involution acting
+trivially on $P(X)$ and nontrivially on $H^2(X)$. Let $C$ be a smooth
+projective curve of positive genus and $p\in C$. Blow up
+$C\times\mathbb P^1$ at $(p,0)$ and $(p,\infty)$, obtaining $M$.
+Write $s$ for the pullback of a section $C\times\{t\}$, $l$ for
+that of $\{p\}\times\mathbb P^1$, and $e_0,e_\infty$ for the exceptional
+curves. The disjoint strict transforms $E_0,E_\infty$ of the two
+distinguished sections have classes $s-e_0,s-e_\infty$.
+
+For clarity, the contraction to a projective surface can be constructed
+directly. Put $D=3s+l-e_0-e_\infty$ and choose $b$ large enough that
+$\mathcal O_C(bp)$ is very ample. In bidegree
+$(\mathcal O_C(bp),\mathcal O_{\mathbb P^1}(3b))$ use the monomials
+of exponents $0,3b$ in the affine coordinate $t$ with coefficient
+the section vanishing to order $b$ at $p$. For exponents $b,2b$ use
+all coefficients from $H^0(C,\mathcal O_C(bp))$. These sections
+lift to $bD$. They have no common zero away from the two blown-up
+points. In local parameters $z,t$ at the first point the leading
+terms include $z^b$ and a nonzero multiple of $t^b$, and likewise
+at the other point using $1/t$. Thus there are no base points on
+the exceptional curves either. The map is finite onto its image on
+the open part with $t\ne0,\infty$, since its coordinates recover
+the point of $C$ and $t^b$. It is nonconstant on both exceptional
+curves and contracts precisely $E_0,E_\infty$.
+
+Take the Stein contraction $r:M\to X$. Its target is normal projective
+and $r$ is birational since it has connected fibres and is generically
+finite in characteristic zero. The two sections go to distinct points.
+The involution $t\mapsto1/t$ lifts and descends by
+Theorem~\ref{gen:stein}. The exact sequence for collapsing the two
+sections gives, in positive degrees, the image of $r^*$ as the kernel of
+restriction to $E_0\sqcup E_\infty$. Indeed the pairs obtained by
+marking the two sections upstairs and the two points downstairs have
+isomorphic relative cohomology, by collapsing the marked loci.
+Using Proposition~\ref{gen:pure} we obtain
+\[
+ P^1(X)=0,\qquad
+ P^2(X)\simeq\langle s,l-e_0-e_\infty\rangle,\qquad
+ P^j(X)\simeq H^j(M)\quad(j=3,4).
+\]
+For instance, the restrictions to the two sections in degree
+two are the intersection numbers with $s-e_0$ and $s-e_\infty$.
+Their common kernel has the displayed basis, fixed under
+exchange of $e_0$ and $e_\infty$. In degrees three and four
+the classes come from $C\times\mathbb P^1$, on which inversion
+of the second factor acts trivially on cohomology.
+The part missed by pullback occurs in degree two, where
+the same exact sequence gives
+\[
+ W_1H^2(X)=\ker r^*
+ \simeq \operatorname{coker}\big(H^1(C)\xrightarrow{\mathrm{diag}}
+                              H^1(C)\oplus H^1(C)\big).
+\]
+Exchange of the two factors acts by $-1$. In particular normality
+ensures descent of the map in Theorem~\ref{gen:resolved} but does
+not restore the missing weight information.
+\end{example}
+

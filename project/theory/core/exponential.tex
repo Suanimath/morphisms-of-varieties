@@ -1,0 +1,164 @@
+\section{An exponential bound independent of the source}
+\label{cor:exponentialsection}
+
+We now seek a growth estimate as the numerical degree
+increases. For normal sources in characteristic zero the
+upper bound for component counts and generic multiplicities
+is exponential in the degree, with no dependence on the
+dimension or genus of the original source. We prove this
+by restriction to a curve. Neither the target nor the image
+has to be smooth. The restriction is an open immersion
+on the indicated scheme of maps. This assertion concerns
+neighbourhoods of maps that extend. A Lefschetz problem
+for extension of arbitrary maps from the divisor is treated
+under different hypotheses by Litt \cite{cor:litt}.
+
+Here the numerical datum for $Y\subset\mathbb P^N$ is
+the pullback of $\mathcal O_Y(1)$, up to numerical
+equivalence. The bounds pass immediately to unions of
+connected components, hence to the pullback fibres under
+consideration.
+
+\subsection{Restriction with the numerical class fixed}
+
+For an integral projective
+scheme $S$ and ample globally generated $L$ denote by
+$\mathcal H_L(S,Y)$ the scheme of maps $v$ with
+$v^*H\equiv L$. It is a finite type union of connected
+components. Write
+\[
+                     m=\max(4,r+1).
+\]
+
+\begin{proposition}\label{cor:openrestrict}
+Suppose $S$ is normal projective of dimension at least
+two. For any effective divisor $D\in|L^m|$ restriction
+induces an open immersion
+\[
+       \mathcal H_L(S,Y)\ \longrightarrow\
+                               \operatorname{Hom}(D,Y).
+\]
+A general $D$ is normal integral.
+\end{proposition}
+\begin{proof}
+On $S$ the inverse of any ample bundle $P$ satisfies
+\[
+                        H^1(S,P^{-1})=0 .
+\]
+For a projective resolution $\pi:\widetilde S\to S$
+the group injects into $H^1(\widetilde S,\pi^*P^{-1})$
+by normality and Leray. The latter vanishes by duality
+and Kawamata--Viehweg vanishing for the big nef bundle
+$\pi^*P$ \cite{cor:kv}. Thus $D$ is connected, by the
+restriction sequence. Normality of a general member can
+also be seen from the universal divisor. It is a projective
+bundle over $S$ by global generation, hence normal. Its
+generic fibre over the parameter space is normal by
+localization, geometrically so in characteristic zero.
+Generic flatness and openness of geometric normality
+for proper flat families give normality of the general
+member. Connectedness gives integrality.
+
+For a map $v$ under consideration put $M=v^*H$. Write
+$T=T_{\mathbb P^N}$. We claim
+\[
+       H^i(S,v^*T\otimes L^{-m})=0,\qquad i=0,1 ,
+\]
+where composition with the embedding is understood.
+The Euler sequence gives
+\[
+     0\longrightarrow T\longrightarrow
+       \mathcal O(2)^{\binom{N+1}{2}}
+        \longrightarrow\bigwedge^2 T\longrightarrow0,
+           \qquad
+     \bigwedge^2 T\ \hookrightarrow\
+                   \mathcal O(3)^{\binom{N+1}{3}} .
+\]
+These come from the second and third exterior powers of
+the middle term of the Euler sequence, with locally free
+cokernels. After pullback and twisting, the line bundles
+$M^2\otimes L^{-m}$ and $M^3\otimes L^{-m}$ are
+anti-ample by numerical equivalence. Both have no
+sections and the first has zero first cohomology. The
+claim follows.
+
+First consider deformations into projective space.
+Given a small extension of local Artin algebras, a lift
+on $D$ of the restriction of a deformation on $S$ extends
+uniquely to a lift on $S$. On affine opens local lifts
+matching the prescribed lift exist by smoothness of
+projective space, applied to the union of the old source
+and the lifted divisor. On overlaps the differences lie
+in $v^*T\otimes L^{-m}$ tensored with the kernel of
+the small extension. The two vanishings give gluing
+after correction and uniqueness. The lift lands in $Y$
+if the old map and the given restriction do. Indeed a
+defining form of degree $i\le r$ then gives an error in
+$H^0(S,M^i\otimes L^{-m})$ tensored with the same
+kernel, hence zero. Smoothness of $Y$ has not been used.
+
+Restriction therefore induces isomorphisms of completed
+local rings at closed points, and is \'etale. It is
+injective on geometric points. For two maps agreeing
+on $D$, the cross-products of their coordinates give
+sections of $M_1\otimes M_2\otimes L^{-m}$, where
+$M_1,M_2$ are their pulled-back hyperplane bundles.
+This line bundle too is anti-ample. Thus the maps agree
+on $S$. An \'etale map injective on geometric points is
+an open immersion.
+\end{proof}
+
+\begin{theorem}[Uniform exponential estimate]\label{cor:uniformexp}
+Let $X$ be normal projective over an algebraically closed field
+of characteristic zero, $Y\subset\mathbb P^N$ projective with
+equations of degrees at most $r\ge2$, and $f:X\to Y$
+nonconstant. Write $X\to S\xrightarrow{u}Y$ for Stein
+factorization and put
+\[
+    k=\dim S,\qquad b=(u^*H)^k,\qquad
+          \delta=\max(4,r+1)^{k-1}b .
+\]
+Let $\mathcal F$ be the scheme of all maps with
+$g^*H\equiv f^*H$, or any union of its connected
+components. There is an open immersion of $\mathcal F$
+into $\operatorname{Hom}_\delta(C,Y)$ for a smooth integral
+projective curve $C$. In particular
+\[
+                \boxed{\displaystyle
+                 \mu(\mathcal F)\le r^{2(N+1)(\delta+2)-1}.}
+\]
+For a fixed projective target this is at most $C_Y^b$.
+For a surjection with finite Stein degree $d$ one has
+$b=d\deg Y$, so the estimate is at most $C_1(Y)^d$.
+\end{theorem}
+\begin{proof}
+All maps with that numerical class descend through the
+same contraction $X\to S$, since they contract the same
+curves. Numerical equivalence descends by multisections
+over curves. This is an identification of schemes at the
+level needed here. For example, precomposition is
+injective on geometric points, and every local Artin
+deformation descends uniquely. On underlying spaces it
+is the old map, and the equality of the direct image of
+the structure sheaf with $\mathcal O_S$ persists over
+the Artin base. Thus precomposition is a surjective
+\'etale monomorphism onto the numerical fibre.
+Now $L=u^*H$ is ample globally generated on the normal
+$S$. Cut successively by general members of $|L^m|$
+on each current variety, writing $L$ also for its
+restriction. Proposition~\ref{cor:openrestrict} applies
+at each step. The final curve is smooth by normality.
+For $k=1$ take $C=S$. The degree on $C$ is
+$m^{k-1}b$ by intersection. Every component meeting an
+open immersion contributes its original generic length.
+Apply Theorem~\ref{cor:curveexp}.
+\end{proof}
+
+The estimate applies to ordinary and pure pullback
+fibres for complex varieties. For a nonnormal integral
+source, normalization still gives an injection of the
+sets of maps. Thus the point bound persists whenever
+the numerical fibre on the normalization is zero
+dimensional. For a positive-dimensional numerical fibre
+on the normalization, counting components of its
+subschemes requires a separate argument.

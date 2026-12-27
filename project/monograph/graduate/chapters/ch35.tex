@@ -1,0 +1,856 @@
+\lead{A hyperelliptic curve of genus $g$ has $g-2$ tangent
+directions invisible to its periods. Retain the double cover of
+the line and all these directions disappear. A different map
+can move while both endpoints remain fixed. We begin with the
+tangent sequence that accounts for both phenomena.}
+
+\topic{1}
+\roadmap{Which implications hold among infinitesimal, local and
+global Torelli?}
+{Compare elementary analytic germs, then compute the differential
+at a hyperelliptic curve by multiplication of one-forms.}
+
+On a small simply connected complex base mark the cohomology of
+a smooth projective family by parallel transport. The period map
+records its Hodge filtration on one fixed vector space. For a
+family of arrows $f_s:X_s\to Y_s$ the linear pullback is constant
+in these markings. Its domain and range have varying filtrations.
+One can retain the source periods alone, or both endpoint periods
+and the linear map.
+
+For such a map $P$ we distinguish three questions.
+\begin{enumerate}
+\item Is $dP$ injective at the point in question?
+This is infinitesimal Torelli\ix{infinitesimal Torelli}.
+\item Is $P$ a local embedding, or is it at least one-to-one
+on a neighborhood? These are two versions of local
+Torelli\ix{local Torelli}.
+\item Do equal data imply isomorphic objects without any
+neighborhood restriction? This is global Torelli\ix{global Torelli}.
+\end{enumerate}
+The marking convention matters. Passing to a quotient can change
+the local ring at a point.
+
+\begin{example}
+The map $z\mapsto(z^2,z^3)$ is injective but has zero derivative
+at zero. The exponential is locally invertible with infinite
+fibers. For $z\mapsto z^2$ the fiber at zero has local ring
+$\CC\{z\}/(z^2)$, supported at one point with a nonzero nilpotent.
+After quotienting the source by $z\mapsto-z$ the map is an
+isomorphism, since the invariant series are precisely the series
+in $z^2$.
+\end{example}
+
+An injective differential into a smooth analytic germ does imply
+a local embedding. Embed the source minimally in $\CC^e$, $e$
+its tangent dimension. Choose $e$ target coordinates whose pullbacks
+give a cotangent basis and lift these functions to the ambient
+$\CC^e$. Their derivative is invertible. By the inverse function
+theorem they are local coordinates, so the map followed by this
+coordinate projection is a closed embedding of germs. The original
+map is then a closed embedding as well, even for a nonreduced source.
+
+\subsection*{The curve differential}
+
+For a genus-$g$ curve $C$, $g\ge2$, Chapter~\ref{ch:23} gives
+the period differential by contracting a one-form $\alpha$ with
+$\xi\in H^1(C,T_C)$. Pairing the result with $\beta$ by Serre
+duality gives the pairing of $\xi$ with $\alpha\beta$. Thus the
+dual of the polarized differential is
+\[
+              \operatorname{Sym}^2H^0(C,K_C)\to H^0(C,2K_C)
+\]
+by multiplication \cite[Theorem~4.3]{tor:landinf}. For
+nonhyperelliptic curves this is onto by Max Noether's theorem.
+
+For a hyperelliptic double cover $\pi:C\to\PP^1$, $K_C$ is
+the pullback of $\cO(g-1)$ and the involution negates all
+one-forms. Using $\pi_*\cO_C=\cO\oplus\cO(-g-1)$ gives
+\[
+ \begin{aligned}
+ H^0(C,2K_C)^+&=H^0(\PP^1,\cO(2g-2)),\\
+ H^0(C,2K_C)^-&=H^0(\PP^1,\cO(g-3)).
+ \end{aligned}
+\]
+Every binary monomial of degree $2g-2$ factors into two of degree
+$g-1$. Hence products fill exactly the positive summand, of
+dimension $2g-1$. By duality the kernel of the differential is
+$H^1(T_C)^-$ of dimension $g-2$. Global curve Torelli still
+recovers $C$ from its polarized Jacobian.
+
+\topic{2}
+\roadmap{What can move in a diagram when its source deformation
+is trivial?}
+{Compare local corrections to the map on overlaps. A normalized
+trace detects every change of target, leaving a quotient of the
+space of fields along the map.}
+
+Let $f:X\to Y$ be a surjection of smooth connected complex projective
+varieties. Denote by $T_{\rm arr}(f)$ the space of isomorphism
+classes of deformations of the arrow over $\CC[\epsilon]/(\epsilon^2)$,
+with both endpoints allowed to vary. A comparison induces the
+identity on the special diagram. If the endpoint coordinates
+are held fixed instead, the tangent space to the space of maps
+is $H^0(X,f^*T_Y)$.
+
+\begin{proposition}\label{txt:arr-tan}
+There is an exact sequence
+\[
+\begin{aligned}
+ H^0(T_X)\oplus H^0(T_Y)&\xrightarrow{df-f^*}H^0(f^*T_Y)
+                           \to T_{\rm arr}(f)\\
+ &\to H^1(T_X)\oplus H^1(T_Y)
+                           \xrightarrow{df-f^*}H^1(f^*T_Y).
+\end{aligned}
+\]
+The kernel of projection to $H^1(T_X)$ is
+\[
+           E(f)=H^0(f^*T_Y)/
+                         \big(df\,H^0(T_X)+f^*H^0(T_Y)\big).
+\]
+If a chosen period differential on $X$ is injective, $E(f)$ is
+also the kernel on $T_{\rm arr}(f)$ for the source periods and
+for the periods of both endpoints.
+\end{proposition}
+\begin{proof}
+Local trivializations of the endpoints differ by vector fields
+representing $\xi_X,\xi_Y$. In those coordinates a correction
+to $f$ is a field along $f$. On overlaps the differences of
+the corrections must represent $df\,\xi_X-f^*\xi_Y$, by the
+chain rule as in Chapter~\ref{ch:17}. A vanishing class permits
+gluing after choosing primitives. With trivial endpoint classes
+the remaining choices are global fields along $f$, modulo the
+changes induced by coordinate fields on the two endpoints.
+This proves exactness.
+
+Let $d$ be the degree of the finite part of the Stein factorization.
+Field trace maps integral elements to integral elements, hence to
+regular functions by normality of $Y$. Dividing by $d$ splits
+$\cO_Y\to f_*\cO_X$. Tensor with $T_Y$ and apply the projection
+formula. In
+\[
+ H^1(Y,T_Y)\to H^1(Y,f_*f^*T_Y)\to H^1(X,f^*T_Y)
+\]
+the first map is split injective and the second is injective by
+the low-degree Leray sequence. Thus $\xi_X=0$ forces $\xi_Y=0$.
+The kernel is the asserted quotient. If source periods detect
+$\xi_X$, this is all that remains, and each representative has
+both endpoints stationary.
+\end{proof}
+
+For the identity of an abelian variety all translation fields
+occur in the numerator of $E(f)$. They also come from coordinate
+changes on the target, so $E(f)=0$. Keeping both coordinate
+systems fixed would retain all those motions.
+
+\begin{proposition}\label{txt:hyper-restored}
+The source periods embed the marked local deformation germ of a
+hyperelliptic double cover $\pi:C\to\PP^1$ for $g(C)\ge2$.
+\end{proposition}
+\begin{proof}
+The target is rigid. Its tangent bundle pulls back to a bundle
+whose space of sections is $H^0(\PP^1,T_{\PP^1})$, since the
+other summand is $H^0(\PP^1,\cO(1-g))=0$. Thus $E(\pi)=0$.
+The image of the arrow tangent space is the kernel of
+\[
+                  H^1(T_C)\to H^1(\pi^*T_{\PP^1}).
+\]
+This map is onto since the sheaf cokernel of $d\pi$ is supported
+at the ramification points. Its target is
+$H^1(\PP^1,\cO(1-g))$, of dimension $g-2$, entirely of negative
+sign. By equivariance and the dimension computed in
+Section~\ref{sec:35.1}, it is an isomorphism on the negative
+summand of $H^1(T_C)$. The surviving tangent space is precisely
+the positive summand, disjoint from the period kernel. Use the
+local chart of distinct branch points modulo projective coordinates
+and the embedding argument of that section.
+\end{proof}
+
+In Chapter~\ref{ch:26} the question was which deformations of
+the source admit a lift of the map. Here we keep only those that
+admit the lift, and ask whether periods distinguish them.
+
+\topic{3}
+\roadmap{When does the degree alone force $E(f)=0$?}
+{Move fields along the map to an intermediate \'etale cover.
+A field that fails to descend gives a nontrivial orbit and hence
+a cyclotomic factor on an integral lattice.}
+
+Let $n=\dim Y\ge1$, $\kappa=\kappa(Y)\ge0$ and $d$ the degree
+of the finite Stein part. Let $p(d)$ be the least prime divisor,
+with $p(1)=+\infty$. We use the following consequences of Hwang,
+Kebekus and Peternell \cite[Theorem~1.2 and Corollary~1.3]{cor:hkp}.
+\begin{enumerate}
+\item The map factors through a connected finite \'etale cover
+$Z\to Y$ such that every field along $f$ comes from a global
+vector field on $Z$. Its degree divides $d$ by the tower law.
+\item For a connected finite \'etale cover $W\to Y$,
+$A=\operatorname{Aut}^0(W)$ is an abelian variety of dimension
+at most $n-\kappa$, with Lie algebra $H^0(W,T_W)$.
+\end{enumerate}
+For the second assertion apply the theorem to the identity on $W$,
+using invariance of Kodaira dimension under finite \'etale cover.
+
+\begin{proposition}\label{txt:prime-test}
+Each of the following conditions implies $E(f)=0$.
+\begin{enumerate}
+\item The map is finite of prime degree.
+\item $p(d)>2\min\{n-1,n-\kappa\}+1$.
+\end{enumerate}
+Thus an injective period differential on the source detects every
+first-order deformation of the arrow under either condition.
+\end{proposition}
+\begin{proof}
+For a finite map of prime degree, either $Z=Y$ or $X\to Z$ is
+finite birational, hence an isomorphism. Every field then comes
+from one of the endpoints.
+
+For the second criterion take the connected Galois closure
+$W\to Y$ of $Z\to Y$, with group $G$ and subgroup $H$ fixing $Z$.
+A field from $Z$ gives an $H$-invariant $v\in\operatorname{Lie}A$.
+If $v$ is not invariant under $G$, its orbit has size greater
+than one dividing $[G:H]$, hence dividing $d$. Any prime $p$
+in that size also divides the order of the linear image of $G$.
+
+Conjugation gives group automorphisms of $A$, determined both by
+their derivative and by their action on the period lattice. Thus
+the linear image acts faithfully on $H_1(A,\QQ)$ of dimension
+$2r$, $r=\dim A$. By Cauchy's theorem it contains an element of
+order $p$. Its minimal polynomial contains
+$1+t+\cdots+t^{p-1}$, irreducible by shifting $t$ by one and
+applying Eisenstein. Thus $p-1\le2r$. For $r<n$ we are done.
+
+Suppose $r=n$. A very general point of $W$ has finite stabilizer.
+Otherwise the fixed sets of positive-dimensional abelian subvarieties
+would cover $W$. There are only countably many such subvarieties
+by their rational homology subspaces, and each fixed set is proper
+by faithfulness. This is impossible over $\CC$. The orbit of the
+chosen point is closed by properness and has full dimension. Thus
+it equals $W$. Since $A$ is commutative the stabilizer fixes all
+of $W$, hence is trivial. Identify $W$ with $A$.
+
+Lift the chosen element of the linear image to a deck transformation
+$x\mapsto Lx+b$. It has no fixed point, so $1-L$ cannot be an
+isogeny. Thus $L$ has eigenvalue one on the complex tangent space,
+giving at least two fixed dimensions on rational homology. This
+improves the estimate to $p-1\le2n-2$, and here $\kappa=0$.
+In both cases the estimate contradicts the lower bound on $p(d)$.
+All fields descend to $Y$, as required.
+\end{proof}
+
+For targets of general type the second test applies in every degree.
+For a surface of Kodaira dimension zero or one, two and three are
+the only possible obstructing primes. The first test covers finite
+maps of those prime degrees. Four is the first finite degree to
+examine for an example of a nonzero $E(f)$.
+
+\subsection*{The universal degree range}
+
+Fix $m=\dim X\ge n$, $\kappa$ and $d$. Put
+$b=\min(n-1,n-\kappa)$. Assume that the top period differential
+on $X$ is injective, that is, contraction gives an injection
+\[
+ H^1(T_X)\to\operatorname{Hom}
+                  \bigl(H^0(K_X),H^1(\Omega_X^{m-1})\bigr).
+\]
+For $H^0(K_X)=0$ this requires $H^1(T_X)=0$. The exact conditions
+for injectivity on the arrows of \emph{every} member of the
+indicated class are as follows, by \supp{tor:exact-local} and
+\supp{gx:exact}.
+\[
+\begin{array}{l|l}
+ \text{class}&\text{condition}\\ \hline
+ \text{finite maps}&p(d)>2b+1\ \text{or }d\text{ prime}\\
+ \text{all surjections},\ m=n&p(d)>2b+1\ \text{or}\\
+       & d\text{ prime and }(n,\kappa)=(2,1)\\
+ \text{surjections},\ m>n&p(d)>2b+1
+\end{array}
+\]
+Failure means that a counterexample exists in the class.
+
+The finite hypothesis in the first row prevents $X\to Z$ from
+being a blowup. For instance let $W=E_1\times E_2$ be an abelian
+surface and take the free involution $(x,y)\mapsto(-x,y+b_2)$
+for $0\ne b_2\in E_2[2]$. Blow up the origin before taking the
+map to the quotient. The two translation fields account for
+every motion of the center, so the blowup still satisfies top
+infinitesimal Torelli by \supp{gx:onepoint}. Neither field lifts
+to the blowup. Only the second descends to the quotient, leaving
+the first as a motion of the map.
+
+For a surface of Kodaira dimension one, the \'etale cover has at
+most one independent vector field. Blowing up a point leaves a
+motion of the center undetected by top periods, violating the
+source hypothesis. This accounts for the exception in the second row.
+\topic{4}
+\roadmap{Can a nonzero period kernel give an actual family of
+maps, or just an infinitesimal deformation?}
+{Use translations on an intermediate cover for the first case.
+A hyperelliptic involution gives a period fiber with square-zero
+maximal ideal in the second.}
+
+Let $E$ be elliptic and $C$ a curve with a free involution $\iota$
+whose quotient has genus at least two. A connected unramified
+double cover of a genus-two curve will do. Put $W=E\times C$ and
+\[
+         \sigma(x,y)=(-x,\iota y),\qquad
+                    \beta:W\to Y=W/\langle\sigma\rangle .
+\]
+The map $\beta$ is \'etale of degree two and $\kappa(Y)=\kappa(W)=1$.
+The only vector fields on $W$ are translations along $E$. Their
+space is negated by $\sigma$, so $H^0(Y,T_Y)=0$. For the map
+$\beta$ itself this field is a change of source coordinates.
+
+\begin{example}\label{txt:four-family}
+Choose a very ample $H$ on $W$ and for sufficiently large $k$
+take the double cover $\rho:X\to W$ defined by a general section
+of $H^{2k}$. Bertini gives simple smooth branch. The local equation
+$t^2=z_1$ gives smoothness and Eisenstein gives connectedness.
+By the canonical bundle formula $K_X=\rho^*(K_W\otimes H^k)$
+is ample. Thus $\operatorname{Aut}(X)$ is finite.
+
+For infinitesimal Torelli on $X$ we need a further theorem.
+Pardini's result \cite[Theorem~4.1]{tor:pardini} applies for
+sufficiently large $k$. The required vanishings follow from
+Serre vanishing, and the multiplication conditions follow by
+using the diagonal ideal on $W\times W$. The checks are given
+in \supp{tor:high-cover}.
+
+For $z\in E$ let $\tau_z$ be translation along the first factor.
+The maps
+\[
+                          f_z=\beta\tau_z\rho
+\]
+have degree four. A connected family with fixed endpoints has
+constant integral cohomology pullback. Differentiation in $z$
+gives a nonzero field along $f_z$ since $\beta$ is \'etale.
+Neither endpoint has a vector field, so its class survives in
+$E(f_z)$.
+\end{example}
+
+If $f_{z'}=\gamma f_z$ with $\gamma\in\operatorname{Aut}(Y)$,
+surjectivity gives $\beta\tau_{z'-z}=\gamma\beta$.
+The translation must normalize the order-two deck group, hence
+commute with $\sigma$. Thus $2(z'-z)=0$. Allowing automorphisms
+of $X$ adds only finitely many choices. Indeed for each such
+automorphism any two resulting parameters differ by a two-torsion
+point by the same calculation. Infinitely many arrow isomorphism
+classes occur.
+
+\subsection*{A diagram whose two endpoints both fail}
+
+For a finite \'etale quotient $X\to X/G$,
+Proposition~\ref{txt:arr-tan} identifies the arrow tangent space
+with $H^1(X,T_X)^G$, as in Exercise 35.2. It suffices that the
+source period kernel contain no invariant vector. This can happen
+even if both endpoints fail infinitesimal Torelli.
+
+For instance \supp{gt:bothfail} uses $G=(\ZZ/2)^3$ with basis
+$a,b,c$. Take two $G$-covers of $\PP^1$ with inertia generators
+\[
+\begin{array}{c|l}
+ C&c,\ c,\ a,\ b,\ a+b\\
+ D&c+a,\ c+a,\ c+b,\ c+b,\ c+a+b,\ c+a+b .
+\end{array}
+\]
+The rows generate $G$ and each sums to zero. The covers have genera
+three and five by Riemann--Hurwitz, and the action on $X=C\times D$
+is free since the two lists are disjoint. On $C$ the element $c$
+fixes eight points, hence is the hyperelliptic involution. On $D$
+there is no hyperelliptic involution, as Exercise 35.8 verifies.
+
+Since neither curve has vector fields, K\"unneth splits the tangent
+space of $X$ into the curve summands. The sole missing weight-one
+direction comes from $C$ and changes sign under $c$. It kills the
+other periods as well by K\"unneth. On $Y=X/G$ the irregularity
+vanishes since both curve quotients are rational. Moreover
+$\chi(\cO_Y)=(3-1)(5-1)/8=1$, so $p_g(Y)=0$ and all periods
+are stationary. Yet the marked diagram has dimension
+$(5-3)+(6-3)=5$, obtained by moving the two sets of branch points
+modulo projective coordinates. Its source periods in degree one
+give a local embedding. Both canonical bundles are ample.
+
+\subsection*{An isolated fiber with a tangent space}
+
+Let $f:X\to Y$ now be a map of curves of degree $d$ with
+$G=g(X)\ge2$, $g=g(Y)\ge1$ and ramification degree $R$.
+Write $K(f)$ for the source period kernel on $T_{\rm arr}(f)$.
+Then $E(f)=0$ by negativity for $g\ge2$ and triviality of $T_Y$
+for $g=1$. If $X$ is nonhyperelliptic, $K(f)=0$. Otherwise
+\[
+                  \dim K(f)=g-2+R/2=G-2-(d-1)(g-1).
+\]
+
+To prove the formula, push forward the conjugate pairs of the
+hyperelliptic pencil. Their images move in a linear system of
+degree two without fixed points. Thus the involution on $X$
+descends to the involution on $Y$ defined by this pencil.
+Since $H^0(T_X)=0$ and $N_f=\operatorname{coker}(df)$ has finite
+support, the tangent sequence becomes
+\[
+ 0\to H^0(T_Y)\to H^0(N_f)\to T_{\rm arr}(f)
+                                    \to H^1(T_Y)\to0 .
+\]
+Take negative eigenspaces. Since projection to the source is
+injective, the negative summand of $T_{\rm arr}(f)$ is exactly
+$K(f)$. At exchanged ramification points the two signs have equal
+multiplicity. At a fixed ramification point use local parameters
+negated by the involutions. The local map is odd, so its ramification
+index $a$ is odd. The $a-1$ local basis elements of $N_f$ have
+alternating signs. Thus the negative dimension from $N_f$ is
+$R/2$. The two terms of $Y$ together contribute $g-2$.
+For $g=1$, $H^1(T_Y)$ has positive sign and the translation
+field contributes $-1$. This proves the first equality. The
+second is Riemann--Hurwitz. See \supp{gt:hurwitz} also for
+rational targets.
+
+There is a sharper assertion for the marked period fiber. Its
+analytic local ring is
+\[
+                   \CC\oplus K(f)^\vee,\qquad
+                              (K(f)^\vee)^2=0 .
+\]
+Indeed the diagram germ embeds in the source germ by $E(f)=0$.
+For a hyperelliptic source, Oort and Steenbrink's local Torelli
+theorem, in the form used in \supp{gt:square}, gives an embedding
+after taking the quotient by the hyperelliptic involution.
+In linearized coordinates $u$ of positive and $v$ of negative
+sign the invariants are generated by the $u_i$ and the $v_i v_j$.
+Restrict to the diagram germ, stable under the simultaneous
+involution. The central fiber kills every $u_i$ and every product
+$v_i v_j$. Its maximal ideal is therefore square-zero and is the
+dual of its tangent space. The length is $1+\dim K(f)$.
+
+\begin{example}
+For the identity of a hyperelliptic curve of genus four, $d=1$
+and $\dim K(f)=2$. The local ring is
+$\CC[v_1,v_2]/(v_1^2,v_1v_2,v_2^2)$. The unique point makes
+the fiber irreducible. Its two nonzero nilpotent generators
+show that it is nonreduced.
+\end{example}
+
+\topic{5}
+\roadmap{If periods separate deformations of the arrow, must
+the Hodge condition on its pullback decide when the map lifts?}
+{Compare two tangent spaces. One consists of existing deformations,
+the other of endpoint changes that pass a period test.}
+
+Let $f:X\to C$ be nonconstant with $X$ smooth connected projective
+and $g=g(C)\ge2$. Existing arrows give a source period kernel
+inside $T_{\rm arr}(f)$. For independent endpoint changes form
+\[
+                o_f(\xi_X,\xi_C)=df\,\xi_X-f^*\xi_C
+                                      \in H^1(X,f^*T_C).
+\]
+The map lifts to first order if and only if $o_f=0$. The Hodge
+equations require only $\mu_f(o_f)=0$, where $\mu_f$ contracts
+with forms as in Section~\ref{sec:23.2}. Thus the quotient of
+the endpoint tangents satisfying the Hodge equations by those
+admitting a lift is
+\[
+                         \operatorname{im}(o_f)\cap\ker\mu_f
+\]
+by Theorem~\ref{txt:tangentgap}.
+
+\begin{proposition}\label{txt:twotests}
+Let $f:X\to C$ be an \'etale cover of curves of degree $d$ with
+$g(C)=2$. Source periods embed the marked deformation germ of
+$f$, and the quotient of endpoint tangents above has dimension
+$d-1$.
+\end{proposition}
+\begin{proof}
+Since $df$ is an isomorphism, the tangent space of the arrow
+identifies with $H^1(C,T_C)$, acting on the source by pullback.
+A class killing the source periods kills the periods of $C$.
+Indeed contract with pulled back forms and use injectivity of
+$f^*$ on $H^1(\cO_C)$ by trace. The genus-two differential is
+injective, proving the embedding.
+
+On the other hand varying $X$ alone makes $o_f$ surjective.
+The canonical evaluation bundle $Q_C$ in
+Proposition~\ref{txt:targetcurve} has rank one and determinant
+$K_C$. Hence $f^*Q_C=K_X$ and the kernel of $\mu_f$ has dimension
+$h^0(K_X)-2=d-1$ by Riemann--Hurwitz.
+\end{proof}
+
+\subsection*{The contribution of the finite map}
+
+For arbitrary source dimension write the Stein factorization
+$X\xrightarrow{p}Z\xrightarrow{h}C$ and put $d=\deg h$, $G=g(Z)$.
+Section~\ref{sec:23.5} identifies $\ker\mu_f$ with the dual
+of the cokernel of multiplication
+\[
+     H^0(Z,K_Z)\otimes H^0(C,K_C)\to H^0(Z,K_Z\otimes h^*K_C).
+\]
+The second factor is evaluated in $h^*K_C$ before applying $dh$.
+The target has dimension $G-1+2d(g-1)$ by Riemann--Roch.
+
+In the dual evaluation description the kernel has dimension
+$h^0(Z,h^*Q_C)-g$. The bundle $Q_C$ is semistable of rank $g-1$
+and slope two, and its pullback remains semistable in characteristic
+zero with slope $2d\le2G-2$. Clifford's inequality for semistable
+bundles gives
+\[
+        h^0(Z,h^*Q_C)\le(g-1)(1+d),\qquad
+                          \dim\ker\mu_f\le d(g-1)-1 .
+\]
+The sharpness and equality analysis in \supp{tor:missbound} gives
+exactly two possibilities for equality, allowing overlap. Either
+$Z$ is hyperelliptic, or $g=2$ and $h$ is \'etale. In any given
+family only the part meeting the actual obstruction image counts.
+
+\subsection*{Deforming the quotient with the source}
+
+For a surjection $p:X\to Z$ from a normal projective source onto
+a positive-dimensional smooth projective variety of general type
+with $p_*\cO_X=\cO_Z$, the formal deformation problems of $p$ and
+of $X$ are equivalent by \supp{tor:conn}. For a smooth source and
+$Z=C$ the first-order calculation follows from
+\[
+ 0\to H^1(C,T_C)\to H^1(X,p^*T_C)
+                           \to H^0(C,T_C\otimes R^1p_*\cO_X).
+\]
+The final term vanishes. By \supp{tor:r1} the sheaf $R^1p_*\cO_X$
+is torsion-free with nef dual. A map from this dual to the
+negative line $T_C$ is zero. Thus each $\xi_X$ has a unique
+compatible $\xi_C$, and there are no vector fields along $p$.
+
+Across a small extension the obstruction to lifting functions
+downstairs is a derivation with values in $R^1p_*\cO_X$ tensored
+with the small ideal. The same vanishing kills it. For a map
+with disconnected fibers and smooth Stein variety of general type,
+one first deforms $p$ and then tests the finite map from the
+resulting deformation of $Z$, as in \supp{tor:steindeformthm}.
+\topic{6}
+\roadmap{Can a Hodge equation on a smooth source characterize
+the deformations of a contraction to a singular surface?}
+{Use two maps out of the obstruction group for the exceptional
+curve. Their duals are restriction and multiplication of sections.}
+
+Let $\pi:X\to Y$ contract one smooth connected curve $C$ on a
+smooth projective complex surface to a point of a normal projective
+surface and be an isomorphism elsewhere. Section~\ref{sec:23.5}
+gives
+\[
+                  U=\pi^*H^2(Y,\QQ)=[C]^\perp .
+\]
+Since $C^2<0$, its line $U^\perp$ contains the class of at most
+one irreducible curve. Indeed another would be a positive rational
+multiple by pairing with an ample class and would meet $C$
+negatively. Thus $X,U$ recover the curve and the contraction up
+to isomorphism of the normal target. In families it suffices to
+transport this line on the smooth surface, avoiding any assumption
+of local constancy of the cohomology of a singular target.
+
+\begin{theorem}\label{txt:negative-period}
+Put $g=g(C)\ge1$ and $F=\cO_C(-C)$. Suppose $-C^2\ge2g-1$
+and the restriction
+$H^0(X,K_X)\to H^0(C,K_X|_C)$ is surjective. For $g\ge2$ exclude
+$F=K_C(x)$ for $x\in C$ and, when $C$ is hyperelliptic with
+degree-two pencil $A$, also $F=K_C\otimes A$. In a smooth
+projective family of sources over a smooth complex base the
+formal locus of deformations admitting a lift of $\pi$ with
+varying target equals the locus on which $U^\perp$ remains of
+type $(1,1)$. The lifted contraction is unique up to unique
+isomorphism over the source.
+\end{theorem}
+\begin{proof}
+Work over a small extension of local Artin algebras with kernel
+$I$ killed by the maximal ideal. Suppose the curve has lifted
+over the smaller base. The obstruction to lifting it one step
+further lies in
+\[
+                          e\in H^1(C,F^\vee)\otimes I .
+\]
+We compare two images of this class.
+
+The boundary of the divisor sequence maps $e$ to the obstruction
+to lifting $\cO_X(C)$ in $H^2(X,\cO_X)\otimes I$. Its dual is the
+assumed surjective canonical restriction, so the boundary is
+injective. By the exponential sequence a line bundle of this
+class exists exactly when the class vanishes in $H^2(\cO)$,
+the formal Hodge equations for $[C]$. One can lift the specified
+bundle on the smaller base as well, since the difference of
+two choices with the same class comes from $H^1(\cO)$, which
+commutes with base change.
+
+For the contraction consider functions vanishing at the contracted
+point, modulo second order along $C$. A coefficient
+$s\in H^0(C,F)$ tests $e$ by $es\in H^1(C,\cO_C)\otimes I$.
+The lifting criterion of \supp{tor:contractstep} applies since
+$H^1(C,F^j)=0$ for every $j\ge1$. It gives existence of a lift
+precisely when all these products vanish, and uniqueness of such
+a lift. The joint dual test is
+\[
+                H^0(F)\otimes H^0(K_C)\to H^0(F\otimes K_C).
+\]
+For $g=1$ this is onto since $K_C$ is trivial. For $g\ge2$
+surjectivity follows from \supp{tq:lines} under the stated
+exclusions. Thus the second test also detects $e$.
+
+The normal bundle has negative degree, so the curve lifts uniquely
+whenever it lifts. The target is recovered by pushing forward
+functions. Induction on small extensions identifies the two
+conditions on all Artin points, hence their formal ideals.
+\end{proof}
+
+For $F=K_C(x)$ the inclusion $H^0(K_C)\to H^0(F)$ is an
+isomorphism by Riemann--Roch. Every section of $F$ therefore
+vanishes at $x$, and the products miss the value there. This
+shows why one test fails. To separate the two formal loci one
+would still have to realize an obstruction in the missed direction.
+
+\topic{7}
+\roadmap{If a marked curve recovers its surface globally, what
+can its periods miss to first order?}
+{Compute the kernel on a smooth pair. For pluricanonical curves,
+Serre duality turns a normal obstruction map into a residue
+calculation on the exceptional curves.}
+
+Let $C$ be a smooth connected nonhyperelliptic curve of genus at
+least three on a smooth projective surface $S$. In coordinates
+$C=(z=0)$ the fields tangent to $C$ are generated by
+$z\partial_z,\partial_w$. Their sheaf is $T_S(-\log C)$ and
+restriction gives
+\[
+                 0\to T_S(-C)\to T_S(-\log C)\to T_C\to0 .
+\]
+The tangent space of the pair is $H^1(T_S(-\log C))$ by gluing
+local trivializations. Since $H^0(T_C)=0$ and the curve period
+differential is injective, the kernel for the pair is
+$H^1(S,T_S(-C))$. At this stage we have imposed no linear
+equivalence on the moving divisor.
+
+\subsection*{Very ample markings}
+
+Suppose $C\in|mH|$, with $H$ very ample, $m\ge4$ and $m>H^2$.
+Then both $H^0$ and $H^1$ of $T_S(-C)$ vanish by \supp{st:negative}.
+Indeed twist the ambient Euler sequence by $-mH$. The last step
+in degree one on a surface is dual to surjectivity of
+\[
+          H^0(H)\otimes H^0(K_S+(m-1)H)\to H^0(K_S+mH).
+\]
+Choose three sections of $H$ without common zero. Their Koszul
+complex twisted by $K_S+mH$ gives surjectivity by Kodaira vanishing
+for $K_S+(m-2)H$ and $K_S+(m-3)H$. The twisted normal bundle
+has no sections, since equations of degree at most $H^2$ have
+differentials spanning the conormal spaces. For this last assertion,
+project as in Theorem~\ref{txt:markedcurve}, choosing the center
+also to avoid the secant cone at the given point and the span
+of its tangent plane with a prescribed transverse direction.
+This makes the projection locally an embedding there and its
+hypersurface equation detects the chosen direction.
+
+In the situation of Theorem~\ref{txt:arrowslice} require both
+polarized flags and the finite arrow to deform with the same
+multiples, retaining the inverse-image flag and the identification
+on the special fiber. Then the periods of the last source curve
+$D$ alone give formal uniqueness by \supp{st:formal}. Indeed,
+across a small extension identify $D$ by infinitesimal Torelli.
+Trace detects the target curve class and negativity of $T_C$
+gives equality of the restricted maps. At each higher step local
+comparisons differ by fields vanishing on the divisor. The two
+vanishings just discussed, and their analogues in higher dimensions,
+give existence and uniqueness of the comparison. The subspace
+of forms used globally selected the initial map, which here is
+already given.
+
+\subsection*{Pluricanonical markings}
+
+Let $S$ be minimal of general type, $K=K_S$, and $C\in|rK|$
+smooth and connected. We consider smooth proper deformations with
+special fiber identified and the relation $C\sim rK$ preserved.
+There is no requirement that a specified ample line bundle lift.
+Let $\pi:S\to W$ be the canonical contraction and
+$E_1,\ldots,E_N$ the individual exceptional $(-2)$-curves.
+
+\begin{theorem}\label{txt:markedlocal}
+For $r\ge11$ the differential of $(S,C)\mapsto(JC,\lambda_C)$
+has kernel naturally isomorphic to
+\[
+          H^1(S,T_S(-C))\simeq
+                      \bigoplus_{j=1}^N H^1(E_j,N_{E_j/S}).
+\]
+Each summand has dimension one. Thus the differential is injective
+exactly when $K$ is ample. Requiring the $E_j$ to lift as labeled
+relative divisors with simple normal crossings gives formal
+uniqueness even for nonample $K$.
+\end{theorem}
+\begin{proof}
+Each $E_j$ misses $C$ by $CE_j=rKE_j=0$. The system $|(r+1)K|$
+embeds $C$ by a subsystem of its canonical series, since on the
+canonical model these multiples embed the smooth locus. In
+particular $C$ is nonhyperelliptic. For unrestricted pairs the
+preceding tangent calculation applies.
+
+Put $B=K_W$, so $K=\pi^*B$. We use the uniform vanishing in
+\supp{st:eleven},
+\[
+       H^i(W,(\pi_*\Omega_S^1)(tB))=0
+                   \qquad(i=1,2,\ t\ge12).
+\]
+The estimate uses sections of several canonical powers. In a
+local frame a section $s$ of degree $e$ supplies the column
+$(es,ds)$. Replacing $s$ by $h^es$ changes the second entry,
+after dividing by $h^e$, by $es\,dh/h$. Thus on the relations
+of the first row the differential entries define a global map.
+The use of these weighted columns yields the stated uniform
+range even for $K^2=1$.
+
+We explain the local term. The holomorphic de Rham resolution
+gives a spectral sequence
+\[
+                  R^q\pi_*\Omega_S^p\Longrightarrow
+                                      R^{p+q}\pi_*\CC_S .
+\]
+In bidegree $(1,1)$ the adjacent terms $R^1\pi_*\cO_S$ and
+$R^1\pi_*K$ vanish by rationality of the singularities and the
+projection formula. No higher differential reaches or leaves
+this bidegree. Thus at a singular point the dimension of
+$R^1\pi_*\Omega_S^1$ is bounded by the second Betti number of
+the exceptional fiber, the number of its components. Logarithmic
+differentials of the transition functions of $\cO_S(E_i)$
+restrict, after trace on the $E_j$, to the intersection matrix
+$(E_iE_j)$. This matrix is negative definite, hence nonsingular.
+Restriction is therefore an isomorphism onto the sum of the
+one-dimensional spaces $H^1(E_j,\Omega^1_{E_j})$ supported at
+the image points.
+
+Taking $t=r+1$ and using Leray gives
+\[
+  H^1(S,\Omega_S^1(K+C))\simeq
+     \bigoplus_j H^1(E_j,\Omega^1_{E_j}\otimes\cO_{E_j}(K+C)).
+\]
+The dual of the normal restriction map in the theorem is the
+boundary of the residue sequence
+\[
+         \bigoplus_j H^0(E_j,\cO_{E_j}(K+C))
+                           \to H^1(S,\Omega_S^1(K+C)).
+\]
+Locally lift residue one by $dz/z$ for an equation $z$ of $E_j$.
+Differences give the logarithmic transition classes just used.
+Trivialize $K+C$ from downstairs near each exceptional fiber.
+The boundary followed by restriction has the same nonsingular
+intersection matrices as blocks. This proves the displayed
+normal isomorphism.
+
+The calculation also holds with $2C$ in place of $C$.
+The natural map from $H^1(T_S(-2C))$ to $H^1(T_S(-C))$ induces
+the identity on all the normal summands, since $C$ misses them.
+Consequently a kernel class has gluing fields vanishing to second
+order on $C$. Both the curve and its normal bundle are stationary.
+Adjunction shows that $\cO_S(C-rK)|_C$ remains trivial. Its
+infinitesimal class on $S$ vanishes since
+$H^1(\cO_S)\to H^1(\cO_C)$ is injective by $H^1(-C)=0$.
+Thus imposing the pluricanonical relation leaves the computed
+kernel unchanged.
+
+Each normal component of the gluing fields is exactly the
+obstruction to matching local lifts of $E_j$. Its normal bundle
+is $\cO_{\PP^1}(-2)$, with $h^1=1$ and $h^0=0$. Requiring these
+lifts removes the whole kernel. More explicitly, with $E=\bigcup E_j$
+the normal sequence gives $H^1(T_S(-\log E)(-C))=0$.
+Degree zero vanishes as well since $S$ has no vector fields.
+Over small extensions, relative crossing coordinates supply local
+comparisons preserving the labels. The same gluing argument as
+for very ample markings gives a unique global comparison. See
+\supp{st:kernel}.
+\end{proof}
+
+Already at $r=11$ Section~\ref{sec:34.4} gives global recovery.
+For a surface whose canonical model has a single node, one direction
+is still invisible to first order. Lifting an auxiliary ample
+class is a different constraint, calculated in \supp{st:polarized}.
+
+\subsection*{Ten smaller exponents}
+
+The threshold is a uniform one. In the weighted projective space
+$\PP(1,1,2,5)$ take
+\[
+                F=x^{10}+y^{10}+z^5+w^2 .
+\]
+The surface $S_0=(F=0)$ misses the two singular coordinate points
+and has smooth affine cone away from the vertex. Weighted adjunction
+gives $K=\cO(1)$ ample with $K^2=1$. For $1\le r\le10$ choose a
+general weighted form $U$ of degree $r$ and one $V$ of degree
+$10-r$, taking $V=1$ when $r=10$. The pencil
+\[
+                S_b=(F+bUV=0),\qquad C=(F=U=0)
+\]
+keeps a curve of $|rK|$ fixed on the open set of smooth members
+missing the singular points. The curve is smooth by Bertini off
+$x=y=0$. On $S_0$ the latter is one point with $zw\ne0$ and
+parameters $x,y$ in a local frame. For even $r$ use $z^{r/2}$
+to avoid the point, and for odd $r$ the term $xz^{(r-1)/2}$
+has nonzero differential. Connectedness follows by vanishing.
+
+The degree-ten part of the Jacobian ideal $(x^9,y^9,z^4,w)$
+does not contain $x^5y^5$. This monomial factors in every pair
+of degrees $r,10-r$, so a general $UV$ lies outside the ideal.
+A first-order trivialization of the surface would induce one of
+its canonical ring, the weighted polynomial ring modulo its
+degree-ten equation. Since the generators have smaller degree,
+their images lift to an infinitesimal change of weighted variables.
+Differentiating the equation places $UV$ in the Jacobian ideal,
+a contradiction. Thus the surface moves while the curve is fixed,
+although there are no exceptional curves. The full orbit argument
+in \supp{st:tenth} gives infinitely many isomorphism classes for
+each of the ten choices of exponent.
+
+Finally let $f:X\to Y$ be finite \'etale between smooth minimal
+surfaces of general type. Mark a smooth connected $C\in|rK_Y|$
+for $r\ge11$ and its inverse image $D$. The cover lifts uniquely
+over nilpotent deformations of $Y$. Trace on the curves then shows
+that periods of $D$ miss one direction for each $(-2)$-curve
+on $Y$. Globally the polarized Jacobian of $D$ together with
+the subspace of forms pulled back from $C$ determines the whole
+marked arrow, including $r$, by \supp{st:etalearrow}.
+
+\begin{problems}
+\item\label{problem:35.1} Compute $E(f)$ for a nonconstant map
+from a smooth connected projective variety to a positive-genus
+curve. Treat genus one separately.
+\item\worked{35.2} For a finite \'etale Galois cover $f:X\to Y$
+of group $G$, identify $T_{\rm arr}(f)$ with $H^1(X,T_X)^G$.
+Give a necessary and sufficient condition for injectivity of
+the source period differential on this space.
+\item\label{problem:35.3} For each $1\le d\le15$ decide whether
+Proposition~\ref{txt:prime-test} applies to every finite map of
+degree $d$ onto a surface of Kodaira dimension one.
+\item\label{problem:35.4} In Example~\ref{txt:four-family}, use
+$\rho_*\cO_X=\cO_W\oplus H^{-k}$ to compute $h^0(X,f_z^*T_Y)$.
+Find the exact kernel dimension on the arrow space.
+\item\label{problem:35.5} For a genus-three hyperelliptic curve
+compare the period kernel on all curve deformations with that on
+deformations of the double cover of a line. What does forgetting
+the map change?
+\item\label{problem:35.6} For a connected \'etale cover of degree
+five of a genus-two curve find the source genus and both quantities
+in Proposition~\ref{txt:twotests}. Explain their compatibility.
+\item\label{problem:35.7} A canonical surface has a unique singularity
+of type $A_3$. On its minimal resolution mark a smooth connected
+curve in $|22K|$. Compute the dimension of the period kernel.
+Why would a count of singular points give a different result?
+\item\worked{35.8} In the two-row construction of Section~\ref{sec:35.4}
+prove that $D$ is nonhyperelliptic. Show directly that the
+weight-one source periods detect every first-order deformation
+of the quotient arrow.
+\end{problems}
+\hint{1}{For genus at least two a section of $f^*T_C$ would give
+a section of a negative line on a curve dominating $C$ through
+a general point. In genus one compare with translations.}
+\hint{3}{Here $2b+1=3$. Separate $d=1$, the primes and the
+remaining integers according to their least prime divisor.}
+\hint{4}{Write $T_W=\cO_W\oplus\operatorname{pr}_C^*T_C$.
+Restrict the summands twisted by $H^{-k}$ to the elliptic fibers.}
+\hint{5}{The target of $H^1(d\pi)$ has dimension one and negative
+sign. Compare it with the missing period direction.}
+\hint{6}{Use $G-1=5(g-1)$. Distinguish compatible diagram tangents
+from arbitrary endpoint changes.}
+\hint{7}{Recall the exceptional chain in Example~\ref{txt:srfcyclic}
+and use one normal obstruction per component.}
+\reading{For curve periods see \cite{tor:landinf}. The complete
+curve-target calculation is in \supp{gt:hurwitz}. For the \'etale
+factorization see \cite{cor:hkp}. The sharp degree range and the
+analytic meaning of the marked local embedding are discussed
+in \supp{tor:exact-local} and \supp{tor:local}.}

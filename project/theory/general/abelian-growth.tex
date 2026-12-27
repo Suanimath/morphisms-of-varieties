@@ -1,0 +1,678 @@
+\section{The maximal order for self-maps of an abelian quotient}
+\label{gen:abelian-growth}
+\roadmap{For a fixed abelian quotient, how fast can the largest pullback fibre grow as the allowed degree increases?}{The connected group of ratios of admissible isogenies is a torus
+whose weights turn integrality at each prime into a lattice
+point problem. We combine these local bounds and realize
+matching families at split primes by using generators of
+principal ideals with prescribed congruences. For free actions
+with trivial canonical bundle, the weight relations also give
+sharp dimension bounds.}
+
+Keep a \emph{fixed} positive-dimensional
+$\mathbb Q$-abelian target $B=A/H$ with the faithful linear deck
+action of Section~\ref{gen:abelian-quotients}. Let $c_d(B)$ be
+the maximum number of connected components of a fibre of the
+full rational cohomology action among surjective self-maps of
+degree $d$. Put $c_d(B)=0$ if there is no such map, and set
+\[
+                     C_B(D)=\max_{1\le d\le D}c_d(B).
+\]
+The degree of an individual map is visible on top cohomology.
+The maximum in $C_B(D)$ ranges first over actions and then over
+degrees. These two choices matter, since the largest examples
+use a product of many primes and need not occur at a prescribed
+degree. We will obtain a separate estimate for powers of one
+prime. When $q(B)=0$ all these component counts are counts of
+maps, by Theorem~\ref{gen:abq-uniform}.
+
+\subsection{A torus and two kinds of infinitesimal stabilizer}
+
+Before counting integral points we identify the connected
+algebraic group in which their ratios lie. A self-map must
+respect the deck action. The following calculation isolates
+this extra requirement from the condition of fixing invariant
+cohomology.
+
+Let $\mathbf N$ be the algebraic group over $\mathbb Q$ whose
+rational points are $\mathcal N$ in
+Theorem~\ref{gen:abq-uniform}. Thus its defining conditions are
+normalization of the linear deck group and pointwise invariance
+of the deck-invariant exterior algebra. Put $T=\mathbf N^0$ and
+$r=\dim T$. Write $U=T_0 A$ for the complex tangent representation
+and $V_1=H_1(A,\mathbb Q)$. Fix an $H$-invariant polarization.
+It identifies $\overline U$ with the dual of $U$ as a unitary
+representation. A priori, killing the invariant exterior algebra
+by a derivation does not require commuting with $H$. This
+distinction will affect the least dimension in which growth can
+occur.
+
+\begin{lemma}\label{gen:compact-torus}
+The group $T$ is an algebraic torus with compact real points.
+It acts by scalars on each $H$-isotypical summand of $U$ and
+also on each $H$-isotypical summand of the \emph{whole}
+$\bigwedge^\bullet U$. In particular $r=\dim_{\mathbb Q}
+\mathfrak n$. For an arbitrary $X\in\operatorname{End}^0(A)$
+the condition that its derivation kill all $H$-invariant
+cohomology is equivalent to both of the following conditions.
+\begin{enumerate}
+\item $X$ on $U$ is skew-Hermitian for the chosen polarization.
+\item The derivation of $\bigwedge^\bullet U$ induced by $X$
+commutes with $\operatorname{End}_H(\bigwedge^\bullet U)$.
+\end{enumerate}
+For $\mathfrak n$ one must impose the additional condition
+$[X,R_h]=0$ for all $h$.
+\end{lemma}
+\begin{proof}
+A real element of $\mathbf N$ preserves the polarization class
+and commutes with the complex
+structure by membership in
+$\operatorname{End}^0(A)\otimes\mathbb R$. Hence it is unitary.
+In particular the closed real group is compact. The infinitesimal
+version gives the skew-Hermitian condition even without
+normalization of the deck group.
+
+At this point we can pass from invariant cohomology to
+invariant homology, including for $X$ that do not commute
+with $H$. The polarization identifies homology in degree
+one with its dual $H$-equivariantly. Under this identification
+the transpose of a symplectic operator corresponds to its
+inverse, and the transpose of an infinitesimal symplectic
+operator corresponds to its negative. Taking exterior
+powers or their derivations therefore preserves the
+pointwise fixing or annihilation tests on invariant tensors.
+For a concrete description, use the complex splitting
+$V_1\otimes\mathbb C=U\oplus\overline U$. The Hermitian form
+identifies the second factor with $U^*$, giving unitary
+equivariant isomorphisms
+\[
+ \bigwedge\nolimits^\bullet (V_1\otimes\mathbb C)
+ \simeq\bigwedge\nolimits^\bullet U\otimes
+             (\bigwedge\nolimits^\bullet U)^*
+ \simeq\operatorname{End}(\bigwedge\nolimits^\bullet U).
+\]
+The last action is by conjugation. In this model the invariant
+tensors form $\operatorname{End}_H(\bigwedge^\bullet U)$.
+Differentiating conjugation gives the commutator with the
+induced derivation, which proves the test for $X$.
+
+The real
+points of $T$ centralize $H$ by connectedness of the algebraic
+group and finiteness of the deck group. Thus their action on
+$\bigwedge^\bullet U$ lies in the center of its $H$-equivariant
+endomorphism algebra. This proves the scalar assertion, including
+for copies of an irreducible representation in different degrees.
+The real points are Zariski dense in $T$ since it is smooth and
+connected over a field of characteristic zero with a real
+identity neighbourhood of full dimension. Over $\mathbb C$ the
+faithful representation on $V_1\otimes\mathbb C$ therefore puts
+$T$ in a diagonal torus. This proves the lemma.
+\end{proof}
+
+\subsection{The weight lattice and the limit}
+
+At a fixed prime, a ratio can have a denominator in a weight
+space only to the extent that the reference isogeny is divisible
+there. Record this divisibility by nonnegative integers $n_\chi$.
+Each unit of divisibility costs $b_\chi$ units in the valuation
+of the degree. The optimal rate will be the logarithm of the
+number of possible ratios per unit of this cost.
+
+Write $\Lambda=X_*(T_{\overline{\mathbb Q}})$ for the lattice of
+cocharacters, the algebraic homomorphisms from $\mathbb G_m$.
+Let $\mathcal W$ be the set of distinct nonzero weights of $T$
+on $V_1$ over a splitting field, with multiplicities $b_\chi$.
+The weights occur in opposite pairs by the polarization. They
+span the rational character space by faithfulness. For
+$\mathbf n=(n_\chi)_{\chi\in\mathcal W}$ a tuple of nonnegative
+integers put
+\[
+ \begin{aligned}
+   w(\mathbf n)&=\sum_{\chi\in\mathcal W} b_\chi n_\chi,\\
+   P(\mathbf n)&=\{\ell\in\Lambda:
+      \langle\chi,\ell\rangle\ge -n_\chi\quad(\chi\in\mathcal W)\},\\
+   B(\mathbf n)&=|P(\mathbf n)| .
+ \end{aligned}
+\]
+When a zero weight is present we always put $n_0=0$ in these
+definitions. Define
+\[
+   \alpha_B=\max_{w(\mathbf n)>0}
+           \frac{\log B(\mathbf n)}{w(\mathbf n)}
+       \quad (r>0),\qquad \alpha_B=0\quad(r=0).
+\]
+The maximum exists. For each pair of opposite weights the
+possible integer values of $\langle\chi,\ell\rangle$ lie between
+$-n_\chi$ and $n_{-\chi}$. Evaluation on $r$ independent weights
+is injective, so $B(\mathbf n)\le(1+w(\mathbf n))^r$. The ratio
+therefore tends to zero as $w(\mathbf n)$ grows. Taking all
+$n_\chi$ sufficiently large gives a positive ratio when $r>0$.
+Thus the computation reduces to a finite search after any
+positive lower bound has been obtained.
+
+\begin{theorem}\label{gen:abq-growth}
+For the fixed target $B$, as the degree bound varies, one has
+\[
+           \lim_{D\to\infty}
+                \frac{\log C_B(D)\,\log\log D}{\log D}
+                                =\alpha_B .
+\]
+If $r=0$ the numbers $C_B(D)$ are bounded. If $r>0$ there is
+a positive integer $w_0$ and a set of rational primes of positive
+density for which
+\[
+                  c_{p^{w_0 v}}(B)\asymp_B(1+v)^r
+                       \qquad(v=1,2,\ldots).
+\]
+The constants in this prime power estimate are independent of
+$p$ in the indicated set. The limit concerns the running maximum.
+It does not prescribe a lower bound for every degree or for
+each pullback action.
+\end{theorem}
+
+\begin{proof}
+The bounded case is Theorem~\ref{gen:abq-uniform}, so assume
+$r>0$. We give the local upper bound and the global construction
+separately.
+
+\emph{Valuations at one prime.}
+Choose a finite Galois extension $K/\mathbb Q$ splitting $T$,
+enlarging it to be totally imaginary. Diagonalize the action on
+$V_1\otimes K$ in a fixed basis. Outside a finite set of rational
+primes the basis change and its inverse are integral at every
+place over the prime, relative to $H_1(A,\mathbb Z)$. Enlarge
+the exceptional set by the primes ramified in $K$.
+
+In one nonempty fibre choose its admissible linear parts as in
+Lemma~\ref{gen:abq-self}. They have determinant $d$ on $V_1$,
+since the degree of the lift equals the degree of the descended
+map. Their ratios are in $\mathbf N(\mathbb Q)$, so the linear
+parts lie in at most $|\pi_0(\mathbf N_{\overline{\mathbb Q}})|$
+left $T(\mathbb Q)$-orbits in $\operatorname{End}^0(A)^\times$.
+In each occupied orbit choose one of the actual integral
+linear parts $S$. Count the $R\in T(\mathbb Q)$ for which
+$RS$ is integral. There are at most $a_H$ components contributed
+by each such linear part.
+
+For a prime $p$ choose a place $v\mid p$ of $K$ and take the
+integer-valued valuation $\nu_v$. For $R\in T(\mathbb Q)$ the
+homomorphism
+\[
+          \chi\longmapsto\nu_v(\chi(R))
+\]
+on all characters is a cocharacter $\ell_p(R)\in\Lambda$.
+For a good $p$ put $n_\chi$ equal to the minimum valuation of
+the entries in all rows of $S$ of weight $\chi\ne0$ in the
+chosen basis. These minima are nonnegative. Each of the
+$b_\chi$ rows contributes at least $n_\chi$ to the valuation of
+each nonzero determinant term. Left multiplication by $R$
+changes the valuation of every entry in these rows by
+$\langle\chi,\ell_p(R)\rangle$. Integrality of $RS$ therefore
+gives the second of the inequalities
+\[
+           w(\mathbf n)\le\nu_p(d),\qquad
+           \ell_p(R)\in P(\mathbf n).
+\]
+In particular the logarithm of the number of possibilities at
+this prime is at most $\alpha_B\nu_p(d)$, and also at most
+$r\log(1+\nu_p(d))$.
+
+At a bad prime the fixed basis change and its inverse may have
+denominators. These bound the valuations of the entries of both
+$S$ and $RS$ from below by a fixed $-c_v$. Use
+the actual row minima plus $c_v$ for the new $n_\chi$. The
+same inequalities on $\ell_p(R)$ hold, with
+$w(\mathbf n)\le e_v\nu_p(d)+2(\dim A)c_v$ by the determinant,
+including possible negative minima in the zero-weight rows.
+Here $e_v$ is the ramification index. Thus this prime contributes
+at most $O_B((1+\nu_p(d))^r)$ choices.
+
+\emph{Combining the upper bounds.}
+For a given tuple of these cocharacters the number of possible
+$R$ is bounded independently of $d$. Indeed two choices have a
+ratio whose values on all weights are units of $K$. Testing one
+place above each $p$ suffices because the two elements are
+rational and the set of weights is Galois stable. All conjugates
+of these units have absolute value one by compactness at the real
+place. There are only finitely many such units, by discreteness
+of the integer lattice in the archimedean embeddings of $K$.
+The representation is faithful.
+
+This proves the prime power upper estimate. For the running
+maximum, fix $0<\eta<1$. The primes
+$p\le(\log D)^{1-\eta}$, including all exceptional primes for
+large $D$, contribute
+$O_B((\log D)^{1-\eta}\log\log D)$ to the logarithm of the
+bound, by the polynomial estimate. For the remaining primes
+$\sum_p\nu_p(d)\le\log D/((1-\eta)\log\log D)$ whenever $d\le D$.
+Letting $\eta$ decrease to zero proves the desired upper limit.
+
+\emph{Simultaneous integral realization.}
+For the reverse inequality we need all the points of
+$P(\mathbf n)$ to occur in a \emph{single} pullback fibre. We
+first scale each weight space over the splitting field and
+then take a product of Galois conjugates to descend to
+$\mathbb Q$.
+
+Let $P_\chi$ denote the projectors on the weight spaces, now
+including the zero weight if present. These belong to
+$\operatorname{End}^0(A)\otimes K$. Indeed distinct characters
+of the split torus are linearly independent functions, so the
+projectors are $K$-linear combinations of the matrices of
+elements of $T(K)$. They commute with $\Gamma=R(H)$.
+Choose an integer $c>0$ clearing their denominators in
+$\operatorname{End}(A)\otimes\mathcal O_K$ and set
+$M=c|H|$. As in Lemma~\ref{gen:abq-self}, take the origin so
+that all deck translations are killed by $|H|$.
+
+There is a positive-density set of good rational primes $p$
+splitting completely in $K$, with a chosen place $\mathfrak p$
+having a generator $\beta\in\mathcal O_K$ congruent to $1$
+modulo $M\mathcal O_K$. In fact take primes splitting completely
+in a Galois closure over $\mathbb Q$ of the ray class field of
+$K$ for that modulus. The ray class field existence and
+reciprocity theorems \cite[Chapter V, Theorems 3.5 and 3.6]{gen:cft}
+make the corresponding prime ideal trivial in the ray class
+group. This gives the required generator. The prime asymptotic follows from
+Chebotarev \cite[Theorem 3.4]{gen:cheb}. Discard the finitely
+many bad primes and those dividing $M$.
+
+Fix $\mathbf n$ and let $\ell\in P(\mathbf n)$. Define
+\[
+ \begin{aligned}
+ D_\ell(\beta)&=\sum_\chi
+           \beta^{\,n_\chi+\langle\chi,\ell\rangle}P_\chi,\\
+ S_{\ell,p}&=\prod_{\sigma\in\operatorname{Gal}(K/\mathbb Q)}
+                         \sigma\big(D_\ell(\beta)\big).
+ \end{aligned}
+\]
+All exponents in the first line are nonnegative. All the factors
+in the second line commute since Galois automorphisms permute the
+weight projectors. Each factor is congruent to $1$ modulo
+$|H|$ in the integral endomorphism ring tensored with
+$\mathcal O_K$, by the choice of $M$ and $\sum P_\chi=1$.
+The product is Galois invariant, hence belongs to
+$\operatorname{End}(A)$ and is congruent to $1$ modulo $|H|$.
+It commutes with the linear and affine deck actions. Also
+\[
+ \det S_{\ell,p}=p^{w(\mathbf n)},\qquad
+ S_{\ell,p}S_{0,p}^{-1}=
+       \prod_\sigma\sigma\big(\ell(\beta)\big)\in T(\mathbb Q).
+\]
+Indeed the weights of the torus sum to zero with multiplicities,
+and $N_{K/\mathbb Q}(\beta)=p$. The cocharacter of this ratio
+at $\mathfrak p$ is exactly $\ell$, since among the conjugates
+of $\beta$ only $\beta$ itself has positive valuation there,
+equal to one. At places away from $p$ its cocharacter is zero.
+
+Thus the $B(\mathbf n)$ choices give distinct integral isogenies
+of the specified degree, all inducing the same action on invariant
+cohomology and all descending to $B$. Choices at distinct selected
+primes multiply independently, since the products are diagonal
+in the same weight decomposition and the cocharacter at each
+selected prime recovers the choice at that prime. In passing
+to components we lose at most the fixed factor $|H|$, by the
+description following Lemma~\ref{gen:abq-self}.
+
+Take first $\mathbf n$ with every nonzero weight assigned the
+integer $v$. The degree is $p^{w_0v}$ for
+$w_0=\sum_{\chi\in\mathcal W} b_\chi$. The lattice points are
+those in the $v$-fold dilation of a bounded polytope containing
+a neighbourhood of zero in $\Lambda\otimes\mathbb R$. Comparison
+with two cubes in lattice coordinates gives the prime power
+lower bound.
+
+Finally take $\mathbf n$ realizing the maximum defining
+$\alpha_B$ and use the first $s$ selected primes $p_1,\ldots,p_s$.
+The common degree $d_s$ and the component count satisfy
+\[
+ \log d_s=w(\mathbf n)\sum_{i=1}^s\log p_i
+             \sim w(\mathbf n)s\log s,\qquad
+ c_{d_s}(B)\ge B(\mathbf n)^s/|H|.
+\]
+Here $p_i$ is asymptotic to a positive constant times $i\log i$
+by the same prime theorem. Since $\log d_{s+1}/\log d_s\to1$,
+monotonicity of $C_B$ gives the matching lower limit for all
+$D\to\infty$.
+\end{proof}
+
+\subsection{Freeness and the trivial canonical class}
+
+We now ask which weight lists can arise from smooth quotients.
+Freeness forces every individual deck transformation to fix a
+tangent direction in its linear action. The equality between
+even and odd exterior characters will force that direction
+to occur already in the zero-weight space of $T$. Triviality
+of the canonical bundle gives a separate relation, the vanishing
+of the sum of the holomorphic weights.
+
+Assume for the remainder of the section that $H$ acts freely,
+so $B$ is smooth and $A\to B$ is \'etale. Put
+$g=\dim A$, $U_0=U^T$, $s=\dim U_0$ and $m=g-s$. Thus $m$
+counts the nonzero weights in the \emph{holomorphic} tangent
+space, with multiplicity. Write $q=q(B)=\dim U^H$.
+
+\begin{proposition}\label{gen:abq-minimum}
+One has $s\ge\max(1,q)$, and $s\ge3$ if $q=0$.
+If $K_B\simeq\mathcal O_B$ and $r>0$, then $m\ge2$ and
+$r\le m-1$. Consequently an unbounded number of components of
+the self-map fibres with $K_B$ trivial requires $g\ge3$.
+If also $q=0$ it requires $g\ge5$.
+\end{proposition}
+\begin{proof}
+Every $R_h$ has eigenvalue one. Otherwise $1-R_h$ is an isogeny
+and the affine deck transformation has a fixed point. Hence
+$\det(1-R_h)=0$ on $U$ for every $h$. Expanding by exterior
+powers gives an $H$-module isomorphism
+$\bigwedge^{\rm even}U\simeq\bigwedge^{\rm odd}U$ by equality
+of characters. By Lemma~\ref{gen:compact-torus} the same
+intertwiner is $T$-equivariant, since equal irreducibles in
+different degrees have the same scalar. Consequently
+$\det(1-tR_h)=0$ for each $h$ and $t\in T(\mathbb C)$.
+For fixed $h$, choose $t$ off the finitely many proper character
+level sets for which $tR_h$ has eigenvalue one on a nonzero
+weight space. It follows that every $R_h$ has eigenvalue one
+already on $U_0$. Also $U^H\subseteq U_0$ because the trivial
+representation occurs in exterior degree zero.
+
+When $q=0$, dimension one for $U_0$ is impossible. If it has
+dimension two the same exterior character argument now gives
+$U_0\simeq\mathbf 1\oplus\det U_0$, again impossible.
+Finally triviality of $K_B$ means that a holomorphic volume form
+on $A$ is $H$-invariant. It is fixed by $T$, so the nonzero
+weights in $U$ sum to zero with multiplicity. If $T$ has positive
+dimension these weights span the rational character space,
+because together with their negatives they give all nonzero
+weights of a faithful representation. This proves the inequalities.
+\end{proof}
+
+The vanishing sum places the weight evaluations in a
+hyperplane. To count its intersection with the box of allowed
+values, we need an estimate uniform in the widths. We use the
+width convention that $[0,u]\cap\mathbb Z$ has width $u$ and
+contains $u+1$ points.
+
+\begin{lemma}\label{gen:abq-box}
+Let $m\ge2$, let $u_i\ge0$ be integer widths with
+$\sum_{i=1}^m u_i=w>0$, and write
+$A_m=\binom{m}{\lfloor m/2\rfloor}$. In the product of $m$
+integer intervals of respective widths $u_i$ the number of
+points with prescribed sum of coordinates is at most
+$A_m^{w/m}$.
+\end{lemma}
+\begin{proof}
+Write $P_a=1+x+\cdots+x^a$. The count is a coefficient of
+$\prod_i P_{u_i}$. The numbers $A_m^{1/m}$ increase with $m$.
+Indeed $A_{2j+2}=2A_{2j+1}$ and
+$A_{2j+1}/A_{2j}=2(1-1/(2j+2))$. For $j\ge3$,
+\[
+ A_{2j}/4^j=\prod_{h=1}^j(1-1/(2h))
+ \le5/16 < e^{-1} \le (1-1/(2j+2))^{2j},
+\]
+and $j=1,2$ give the comparison directly. The case $w\le m$
+follows by coefficientwise comparison with $(1+x)^w$.
+
+For $m\ge10$ one has $A_m^{1/m}\ge\sqrt3$.
+Every factor of width $a\ge2$ has sum of coefficients
+$a+1\le3^{a/2}$. The product of the factors of width one has
+largest coefficient $A_h$ for their number $h$ (put $A_0=1$).
+Using $A_h\le A_m^{h/m}$ proves the bound.
+
+For clarity we supply the finite checks for $2\le m\le9$.
+Replacing two widths $a\ge b+2$ by $a-1,b+1$ increases the
+product coefficientwise, since
+$P_{a-1}P_{b+1}-P_aP_b=x^{b+1}+\cdots+x^{a-1}$.
+It suffices to use the balanced widths $a$ and $a+1$, where
+$w=ma+h$, $0\le h<m$. For $w\ge6m$ every balanced width
+$u$ satisfies $u+1\le2^{u/2}$, as needed.
+Let $b_{m,w}$ be the largest coefficient for balanced widths.
+The maximizing $w$ for $b_{m,w}^{1/w}$ in $m<w<6m$ and the
+corresponding coefficient are as follows.
+\[
+\begin{array}{c|rrrrrrrr}
+ m&2&3&4&5&6&7&8&9\\ \hline
+ w&4&4&5&6&7&8&9&10\\
+ b_{m,w}&3&4&7&14&25&50&91&182
+\end{array}
+\]
+Here is reproducible integer pseudocode for the small table
+and the inequalities. The coefficient vector is extended by
+zero outside its current range.
+\begin{verbatim}
+for m = 2,...,9:
+    (b0,w0) = (1,1)
+    for w = m+1,...,6*m-1:
+        (a,h) = divmod(w,m)
+        c = [1]
+        for i = 1,...,m:
+            u = a + indicator(i <= h)
+            c = [sum(c[j-t] for t = 0,...,u)
+                 for j = 0,...,length(c)+u-1]
+        b = max(c)
+        assert b^m <= binomial(m,floor(m/2))^w
+        if b^w0 > b0^w: (b0,w0) = (b,w)
+    output (m,w0,b0)
+\end{verbatim}
+This completes the count.
+\end{proof}
+
+\begin{corollary}\label{gen:abq-dimension}
+For $K_B$ trivial and $r>0$ the limit constant satisfies
+\[
+                \alpha_B\le
+              \frac1m\log\binom{m}{\lfloor m/2\rfloor}.
+\]
+In particular one may replace $m$ by $g-1$, or by $g-3$ if
+$q=0$. Without any canonical class assumption the inequality
+$\alpha_B\le\log 2$ holds for every $\mathbb Q$-abelian target.
+\end{corollary}
+\begin{proof}
+List the nonzero weights in $U$ as $\xi_1,\ldots,\xi_m$.
+The coordinates $\langle \xi_i,\ell\rangle$ determine
+$\ell$ and lie in the intervals $[-n_{\xi_i},n_{-\xi_i}]$.
+The sum of the widths is exactly $w(\mathbf n)$ since
+$V_1\otimes\mathbb C=U\oplus\overline U$. The coordinate
+sum is zero in the trivial canonical case, so the previous
+lemma applies. Dropping that condition, each width $u$ still
+gives at most $u+1\le 2^u$ possibilities. This argument does
+not require freeness.
+\end{proof}
+
+\subsection{Sharpness and the role of the deck action}
+
+We will realize the largest rate by affine actions on products
+of elliptic curves. The linear parts determine which monomials
+are invariant. The translation parts will ensure freeness
+without changing this calculation. A simple two-coordinate
+test explains why commutation with the deck group matters.
+
+If an element $h$ acts on $U$ by
+$\zeta,\zeta^{-1},1,\ldots,1$ with $\zeta$ of order at least
+three, then
+\[
+                        X=R_h-R_{h}^{-1}
+\]
+is nonzero and its exterior derivation kills all $H$-invariants.
+Indeed on $V_1\otimes\mathbb C$ the two nontrivial eigenspaces
+each have dimension two. In an $h$-invariant exterior monomial
+the difference between the numbers of factors from these two
+spaces has absolute value at most two and is divisible by the
+order of $\zeta$. Thus the numbers agree. The eigenvalues of $X$
+on the two spaces are opposite, proving the claim. For a central
+$h$ this supplies a direction in $\mathfrak n$. The next family
+gives arbitrarily large dimensions of this kernel.
+
+\begin{theorem}\label{gen:abq-attain}
+For every $g\ge3$ the largest value of $\alpha_B$ among smooth
+$g$-dimensional free abelian-variety quotients with $K_B$ trivial
+is
+\[
+                \frac1{g-1}\log
+                \binom{g-1}{\lfloor(g-1)/2\rfloor}.
+\]
+It is achieved by a target with $q=1$ and $r=g-2$. In the
+subclass with $q=0$ the least dimension in which $r>0$ occurs
+is five. For every $g\ge6$ there are also examples with
+$q=0$ and $r=g-5$.
+\end{theorem}
+\begin{proof}
+\emph{One invariant direction.}
+Let $\zeta$ be a primitive cube root, $E=\mathbb C/\mathbb Z[\zeta]$,
+and choose $0\ne t\in\ker(1-\zeta)$ on $E$.
+Let $F$ be an elliptic curve with a point $u$ of order three.
+For $m=g-1\ge2$ set
+\[
+ A=E^m\times F,\qquad H=\{a\in\mathbb F_3^m:\sum a_i=0\}.
+\]
+With $a_{m+1}=0$ the affine action is
+\[
+      x_i\longmapsto\zeta^{a_i}x_i+a_{i+1}t,\qquad
+      z\longmapsto z+a_1u .
+\]
+The translation terms add since $\zeta t=t$. The first
+nonzero $a_j$ gives a nonzero pure translation on $F$ if
+$j=1$, and on the preceding coordinate otherwise. Thus the
+action is free. The characters give a faithful linear action,
+determinant one and $q=1$.
+
+Take the norm-one torus of $\mathbb Q(\zeta)/\mathbb Q$ on
+each of the first $m$ elliptic factors, acting by rational
+complex multiplications, and impose that the product of its
+$m$ entries be one. This is a subtorus of $T$. To see this,
+for each exterior monomial let $d_i\in\{-1,0,1\}$ be the
+difference of the numbers of holomorphic and antiholomorphic
+factors from the $i$th elliptic curve. Invariance under $H$
+requires all $d_i$ to coincide modulo three, hence to be equal
+as integers. The product condition makes the subtorus fix that
+monomial. Its dimension $m-1$ is maximal by
+Proposition~\ref{gen:abq-minimum}, so it equals $T$.
+
+Its cocharacter lattice over the splitting field is
+$\{(l_i)\in\mathbb Z^m:\sum l_i=0\}$, with holomorphic weights
+the coordinate evaluations. For $m\ge3$ these weights are
+distinct up to sign. In the definition of $P(\mathbf n)$ take
+$\lfloor m/2\rfloor$ coordinate intervals $[-1,0]$ and
+the others $[0,1]$. For $m=2$ these two opposite intervals
+are also compatible since the two weights are negatives of one
+another. Then $w(\mathbf n)=m$ and the number of points is
+$A_m$, by translating to zero-one vectors of prescribed sum.
+Corollary~\ref{gen:abq-dimension} gives the optimum. In the
+least dimension three one may simply take
+$(x,y,z)\mapsto(\zeta x,\zeta^{-1}y,z+u)$ as generator,
+since the extra translation in the first factor can be
+removed by changing its origin.
+
+\emph{No invariant direction in dimension five.}
+The previous construction used an elliptic factor on which the
+linear action was trivial. To remove it we use a threefold with
+a free affine action and no common invariant direction. Its
+lattice has separate real and imaginary parts so that adding a
+real translation preserves the obstruction to a fixed point in
+the imaginary coordinates.
+
+Let $V=(\mathbb Z/2)^2$ act by its regular permutation action
+on four coordinates. Put
+\[
+ W=\{x\in\mathbb R^4:\sum x_i=0\},\quad
+ L=W\cap\mathbb Z^4,\quad
+ L'=\mathbb Z v_1+\mathbb Z v_2+\mathbb Z v_3 ,
+\]
+where the $v_i$ are the sign vectors of the three nontrivial
+characters of $V$, ordered by the exponents $a,b,a+b$ on
+$(a,b)\in V$. They span $W$ and $L'\subseteq L$ has finite
+index. Thus
+\[
+       A_0=(W\otimes_{\mathbb R}\mathbb C)/(L+iL')
+\]
+is isogenous to a product of three copies of
+$E_i=\mathbb C/\mathbb Z[i]$ and is projective. Keep the
+permutation linear action of $(a,b)$ and add the translation
+\[
+                     \tfrac i2(bv_1+av_2+av_3).
+\]
+These translations give an action because signs do not affect
+half-periods modulo $iL'$. Each nonzero element has one of
+the three imaginary directions fixed linearly and translated
+by a half-period, which rules out a fixed point. Independently
+the real class
+$\tau=(1,1,1,-3)/4\bmod L$ has order four and is invariant under
+all permutations. Let $V$ act trivially on two extra copies of
+$E_i$, and let a generator of a commuting $C_4$ act on
+$A=A_0\times E_i^2$ by
+\[
+                   (x,y,z)\longmapsto(x+\tau,iy,-iz).
+\]
+For elements with nonidentity $V$-part the imaginary half-period
+still prevents fixed points. The other nonidentity elements have
+nonzero real translation on $A_0$. The linear action of
+$V\times C_4$ is faithful of determinant one without invariants.
+The central order-four generator gives a nonzero direction in
+$\mathfrak n$ by the preceding mechanism. In fact $r=1$ by
+Proposition~\ref{gen:abq-minimum}. This also proves minimality.
+
+\emph{No invariant direction in higher dimensions.}
+Here four initial coordinates guarantee freeness whenever the
+first parameter is nonzero. They also force every infinitesimal
+stabilizer to act trivially on those four coordinates.
+
+For $m\ge2$ use $A=E^{m+4}$ and the additive group
+\[
+ H=\{(a,b,c_1,\ldots,c_m)\in\mathbb F_3^{m+2}:
+                                  \textstyle\sum c_j=-b\}.
+\]
+On each coordinate use the map $x_i\mapsto
+\zeta^{\epsilon_i}x_i+\tau_i t$ for
+\[
+ \begin{aligned}
+ \epsilon&=(a,b,a+b,a-b,c_1,\ldots,c_m),\\
+ \tau&=(c_1,a,a,a,c_2,\ldots,c_m,0).
+ \end{aligned}
+\]
+The exponents sum to zero, are nontrivial characters, and
+separate the elements of $H$. For $a\ne0$ one of $b,a+b,a-b$
+is zero and its corresponding translation nonzero. For $a=0$
+a nonidentity element has a first nonzero $c_j$. This makes
+the first coordinate a nonzero translation if $j=1$ and the
+preceding $c$-coordinate a nonzero translation otherwise.
+The quotient is therefore smooth with $K_B$ trivial and $q=0$.
+
+The subgroup $a=b=0$ gives the same product-one torus of
+dimension $m-1$ on the final $m$ factors by the monomial
+calculation. To see that this is the whole connected group,
+write $x_i$ for the scalars of an infinitesimal element on the
+holomorphic coordinates. The characters are distinct. Invariance
+of the exterior monomials given by the character relations
+among the first four gives
+\[
+ x_3=x_1+x_2,\qquad x_4=x_1-x_2,\qquad
+ x_1+x_3+x_4=0,\qquad x_2+x_3-x_4=0 .
+\]
+Negative signs use the antiholomorphic coordinates. These
+equations force the first four $x_i$ to vanish. The volume
+form forces the remaining sum to vanish. This proves
+$r=m-1=g-5$.
+\end{proof}
+
+\begin{example}\label{gen:abq-dihedral}
+The preceding bounds concern self-maps. If we impose only
+vanishing of the derivation on invariant cohomology, the
+least dimension for a
+nonzero derivation kernel with $K_B$ trivial and $q=0$ is three.
+Use the free action of the order-eight dihedral group on an
+abelian threefold in Catanese and Demleitner
+\cite[Theorem 1.1]{gen:cd}. Its rotation and reflection have
+linear parts
+\[
+  R(z_1,z_2,z_3)=(z_2,-z_1,z_3),\qquad
+  S(z_1,z_2,z_3)=(z_2,z_1,-z_3).
+\]
+Both have determinant one and they have no common invariant
+direction. The rotation gives $X=R-R^{-1}\ne0$ killing all
+invariants, yet $SXS^{-1}=-X$. Thus
+$\mathfrak n=0$ by Proposition~\ref{gen:abq-minimum} while the
+kernel without commutation is nonzero. This distinguishes the
+self-map condition from the test on arbitrary sources in
+Theorem~\ref{gen:abq-variable}. In dimensions one and two every
+finite-order matrix with eigenvalue one and determinant one is
+the identity. A faithful linear deck action in these dimensions
+with $K_B$ trivial and free affine action is therefore trivial.
+\end{example}

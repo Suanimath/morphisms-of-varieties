@@ -1,0 +1,322 @@
+\section{Relative classes of realizations on finite covers}
+\label{srf:releff}
+\roadmap{If a pullback is realized only after a finite cover, does it still
+determine a relative graph and maps on the fibres?}{Assume that the target is a normal rational homology manifold and
+every simple constituent of its direct image contributes to
+hypercohomology. Average over a Galois cover before resolving it,
+then compare the separate sheets on smooth refinements. A split
+inclusion of the intersection complex identifies the quotient of
+fibre cohomology on which the result is independent of the cover.}
+
+Keep projective structure maps $p:Y\to B$ and $v:X\to B$.
+In this section $n=\dim X$. A \emph{realization over $B$}
+of an action $\phi:P(Y)\to P(X)$ consists of
+\[
+       X\xleftarrow{\ b\ }U\xrightarrow{\ q\ }Y,\qquad
+       p q=v b,\qquad P(q)=P(b)\phi ,
+\]
+where $U$ is normal, $b$ finite surjective and $q$ surjective.
+The joint image $W$ is contained in $X\times_B Y$. Its
+projection to $X$ has degree $e_W$. The absolute class
+$[W]/e_W$ is fixed by $\phi$. We ask whether this is true in
+the homology of the fibre product, before pushing to the
+ordinary product. We also ask what pullback a realization
+induces on singular fibres when it does not descend to a
+morphism on $X$.
+
+\subsection{A relative action and its graph}
+A finite cover has an ordinary trace over its unramified locus. At
+a singular point this alone does not give the comparison we need.
+Instead we split off the intermediate extension of the constant
+subsystem, keeping the normalization of its inclusion fixed on the
+unramified locus.
+
+Let $X$ be normal and let $Y$ be a normal rational homology
+manifold. Suppose every simple perverse constituent of
+$\mathbf Rp_*\operatorname{IC}_Y$ has nonzero hypercohomology
+in some degree. This concerns every support, including
+proper closed supports. Write
+\[
+ K_Y=\mathbf Rp_*\mathbb Q_Y,\qquad
+ K_X=\mathbf Rv_*\mathbb Q_X,\qquad
+ I_X=\mathbf Rv_*\operatorname{IC}_X[-n],\qquad
+ j:K_X\longrightarrow I_X
+\]
+for the natural comparison with the intersection complex.
+
+If $d:S\to X$ is a projective generically finite surjection
+from a smooth $n$-fold, there is a split inclusion
+\begin{equation}\label{srf:normalinc}
+ \operatorname{IC}_X[-n]\xrightarrow{\ \iota_d\ }
+                                  \mathbf Rd_*\mathbb Q_S
+\end{equation}
+which on a dense open takes a scalar to the constant function
+on the finite fibre. Indeed this subsystem splits by normalized
+trace on a finite \'etale open, and one takes its intermediate
+extension in the decomposition theorem. For every such choice,
+composition with $\mathbb Q_X\to\operatorname{IC}_X[-n]$ is
+the adjunction unit, since the composite is determined by a
+scalar in $H^0(S,\mathbb Q)$. We use only inclusions with this
+normalization.
+
+\begin{theorem}[Recovery on finite covers]\label{srf:relvirtual}
+Suppose $\phi$ has a realization over $B$.
+\begin{enumerate}
+\item There is a unique arrow $\Phi_B:K_Y\to I_X$ with the
+following property. For every realization $(b,q)$ and every
+projective resolution $r:S\to U$, putting $d=br$, we have
+\begin{equation}\label{srf:relfactor}
+                (\mathbf Rv_*\iota_d)\Phi_B=u_{q r}
+\end{equation}
+for every choice in \eqref{srf:normalinc}.
+\item All joint images of realizations give the same class
+\[
+        \frac{[W]}{e_W}\in H_{2n}(X\times_B Y,\mathbb Q).
+\]
+Its pushforward to $X\times Y$ is $C_\phi$.
+\item For every algebraic base change $T\to B$, $\Phi_B$
+induces a unital graded ring map
+\[
+ H^*(Y_T,\mathbb Q)\longrightarrow
+ \operatorname{im}\bigl(H^*(X_T,\mathbb Q)
+                   \longrightarrow H^*(\widetilde X_T,\mathbb Q)\bigr)
+\]
+for any projective resolution $\widetilde X\to X$ of the
+total space. The image algebra, viewed as a quotient of
+$H^*(X_T)$, is independent of the resolution. For $T=B$
+the map is $\phi$.
+\item If $X$ is a rational homology manifold, $\Phi_B$ is
+an arrow $K_Y\to K_X$ preserving unit and cup product in the
+derived category. In this case the target in the third
+assertion is all of $H^*(X_T)$, even for singular fibres.
+The arrow corresponds to the class in the second assertion
+by the duality of Proposition~\ref{srf:relativegraph}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Averaging before resolution.}
+First take a realizing diagram with $b:U\to X$ Galois, of
+group $\Gamma$. Such a diagram exists by normalization in a
+Galois closure. All conjugates $q\sigma$, $\sigma\in\Gamma$,
+are over $B$. Their arrows have an average which factors as
+\[
+ \frac{1}{|\Gamma|}\sum_{\sigma\in\Gamma}u_{q\sigma}
+                 = u_b A,\qquad A:K_Y\longrightarrow K_X .
+\]
+In fact $\mathbf Rb_*\mathbb Q_U=b_*\mathbb Q_U$ and the
+averaging projector onto its invariants splits through
+$\mathbb Q_X$, since $X=U/\Gamma$. This identity uses ordinary
+constant sheaves on the finite model.
+
+On any projective resolution $r:S\to U$, the maps $q\sigma r$
+have equal ordinary pullbacks. Indeed their pure pullbacks
+agree and $S,Y$ have pure cohomology. Theorem~\ref{srf:universal}
+gives equality of all their derived arrows. Therefore
+\[
+      u_{q r}=u_{b r}A=(\mathbf Rv_*\iota_{b r})jA .
+\]
+This proves the desired identity on this model with
+$\Phi_B=jA$. In particular the factorization is independent
+of the chosen normalized inclusion. The argument does not
+assume equality of the ordinary derived arrows on the possibly
+singular $U$.
+
+\emph{Common refinements.}
+For two Galois diagrams use the normalization in a common
+finite Galois extension. Resolve this model so that it maps
+to the chosen resolutions of both original diagrams. The
+maps to $Y$ have equal ordinary pullbacks there, and hence
+equal arrows again. The averaging calculation on this common
+model works for each map. More explicitly, if an average was
+first taken on a lower finite model, its composite with
+pullback to the common smooth model is still the single
+arrow there. For a fixed normalized inclusion on the common
+model, its composition with either $jA$ is this same arrow.
+Split injectivity proves independence.
+
+For an arbitrary diagram and a resolution $r:S\to U$, take
+a smooth refinement of a Galois closure mapping to $S$ by
+$k:S'\to S$. The inclusion for $d=br$ followed by pullback
+along $k$ is a normalized split inclusion for $dk$. Indeed
+the pullback along $k$ splits by trace between smooth spaces
+of equal dimension, or by \eqref{srf:normalinc} for $k$.
+The identity on the refinement now implies
+\eqref{srf:relfactor} on $S$. Split injectivity also proves
+uniqueness.
+
+\emph{The class.}
+Take a common smooth refinement $S$ with $d:S\to X$ of
+degree $D$ and maps $q_1,q_2:S\to Y$ giving two of the joint
+images. Their relative graphs in $S\times_B Y$ are homologous
+by Proposition~\ref{srf:relativegraph}. Pushing forward by
+$d\times_B\operatorname{id}_Y$ gives
+\[
+                  (D/e_{W_1})[W_1]=(D/e_{W_2})[W_2] .
+\]
+The formula on the ordinary product follows from evaluation
+on products and the projection formula.
+
+\emph{Base change and multiplication.}
+Pull the arrows back along $T\to B$ and take hypercohomology. By proper base change and \eqref{srf:normalinc}, pullback from $H^*(X_T)$ to $H^*(S_T)$ factors as the map induced by $j$ followed by a split injection. Its kernel is therefore the kernel of $j$ on this base change. Taking $S=\widetilde X$ gives the same kernel. This proves independence of the quotient, including when singularities appear after the base change.
+
+Since $\Phi_B=jA$, its map on hypercohomology lands in this
+quotient. To check the unit and product identities, embed the
+quotient into $H^*(S_T)$ by pullback. By \eqref{srf:relfactor} the
+composite is the ordinary pullback by $(qr)_T$, which satisfies
+both identities. Taking $T=B$ recovers $\phi$ by injectivity of
+pure pullback.
+
+For $X$ a rational homology manifold, $j$ is an isomorphism.
+Then $u_d$ is a split monomorphism and $u_d\Phi_B=u_{q r}$
+under this identification. The two arrows $u_d,u_{q r}$
+preserve the unit and multiplication of the derived direct
+images of constant sheaves. Postcomposition with the split
+monomorphism $u_d$ proves the same for $\Phi_B$. Under the
+duality of Proposition~\ref{srf:relativegraph}, the identity
+$u_d\Phi_B=u_{q r}$ gives the indicated normalized relative
+class. Indeed pairing with the pullback of any class on
+$X\times_B Y$ multiplies the functional for $\Phi_B$ by
+$\deg d$ by the projection formula on $X$, whereas the graph
+of $q r$ pushes to $(\deg d/e_W)[W]$.
+\end{proof}
+
+\begin{remark}
+For a singular total space $X$ the quotient in the theorem
+uses a resolution chosen \emph{before} base change.
+The space $\widetilde X_T$ need not be smooth. The quotient
+has not been identified with $P(X_T)$ or with intersection
+cohomology of $X_T$. The construction uses no multiplication
+on $\operatorname{IC}_X$.
+\end{remark}
+
+\begin{corollary}[Composition]\label{srf:relcompose}
+For diagrams over the same base, let $\phi:P(Y)\to P(X)$ and
+$\psi:P(Z)\to P(Y)$ be realizable after finite covers over
+$B$. Suppose the hypotheses on the target of
+Theorem~\ref{srf:relvirtual} hold for both $Y$ and $Z$.
+Then the relative arrow of $\phi\psi$ is $\Phi_B\Psi_B$.
+\end{corollary}
+\begin{proof}
+Take finite covers realizing the two actions and projective
+resolutions $S_X,S_Y$ of the covers. Each has a map to $Y$,
+one surjective and the other generically finite surjective.
+A component of $S_X\times_Y S_Y$ dominating $S_X$ also
+dominates $S_Y$, by looking over the generic point of $Y$.
+Resolve it to $S$. This is a smooth model of a component of
+the composite finite diagram, since the resolutions are
+birational at the generic points. Its map $d:S\to X$ is
+generically finite. Pulling \eqref{srf:relfactor} for $\phi$
+to $S$ and composing with $\Psi_B$ gives the ordinary arrow
+from the composite map $S\to Z$ by \eqref{srf:relfactor}
+for $\psi$. The inclusion used for $d$ can be taken to be
+the one from $S_X$ followed by pullback to $S$, as in the
+proof of the theorem. Split injectivity proves the claim.
+\end{proof}
+
+\subsection{Effective representatives and the condition on the base}
+An effective representative in the ordinary product supplies
+candidate correspondences. For a realization over $B$ each one must
+also lie in the fibre product. We first impose this condition on
+the support and then ask how much of it follows from equality on
+classes pulled back from $B$.
+
+\begin{corollary}\label{srf:relpositive}
+Suppose the hypotheses of Theorems~\ref{srf:radlift}
+and~\ref{srf:relvirtual} on $X,Y,p$ hold. Let $C_\phi$ be
+effective for an action satisfying \eqref{cor:surjphi}, and
+let $\psi$ be the unique realizable lift modulo $R_X$.
+If a positive representative of $c C_\phi$ is supported on
+$X\times_B Y$, every component realizes $\psi$ there after
+normalization. All such representatives have the same class
+after division by $c$ already in $H_{2n}(X\times_B Y)$.
+All produce the same relative arrow for $\psi$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{srf:radlift} to each representative on the
+ordinary product. Its components are joint images for $\psi$
+over $B$, with weighted sum of degrees $c$. Apply
+Theorem~\ref{srf:relvirtual} and add the resulting classes.
+\end{proof}
+
+A condition on the pullback from the base need not fix the
+maps to the base. The following observation specifies precisely
+where the finite quotient of the base intervenes.
+
+\begin{proposition}\label{srf:basequotient}
+Let $B$ be normal projective and $p,v$ surjective. Assume that
+$B$ has the finite bound in Theorem~\ref{cor:finite}, with
+universal quotient $u:B\to Q$. Let
+$\psi:P(Y)\to P(X)$ be realizable after a finite cover by a
+surjection. Then
+\[
+  \psi P(p)=P(v)\quad\Longleftrightarrow\quad
+      u p q=u v b\quad\text{for every realization }(b,q).
+\]
+In particular the support condition in
+Corollary~\ref{srf:relpositive} is automatic over $Q$ under the
+equality on the left. To obtain the corresponding relative
+arrow over $Q$, the condition on all simple constituents is
+to be imposed on $u p$. If $M_B=1$ one can take $Q=B$.
+\end{proposition}
+\begin{proof}
+Pull the left equality back along $b$ and apply
+Theorem~\ref{cor:finite} to the two surjections $p q,v b$.
+The converse uses the same theorem and injectivity of $P(b)$.
+\end{proof}
+
+\subsection{Which sheets lie over the prescribed base?}
+We next impose the base condition on individual sheets, even when
+the maps to the base cannot be distinguished by their pullbacks.
+Comparing the two embeddings of the base function field singles out
+one coset. Its orbits give precisely the allowed degrees.
+
+Now suppose $X,Y,B$ normal, $p,v$ surjective, and keep
+$\psi$ as in Proposition~\ref{srf:basequotient}, without
+assuming $M_B$ finite. Mark any sheet as in
+Theorem~\ref{cor:descentaction}. Regard
+$K=\mathbb C(Y)$ as a subfield of $\Omega\subset\overline F$,
+where $F=\mathbb C(X)$, and use the groups $G,H,J$ there.
+Write
+\[
+ G_p=\{\sigma\in G:\sigma p^*=p^*
+                                  \text{ on }\mathbb C(B)\},
+ \qquad
+ E_{p,v}=\{\sigma\in G:\sigma p^*=v^*
+                                  \text{ on }\mathbb C(B)\}.
+\]
+Both equations compare embeddings into $\overline F$.
+Here $G_p$ is an open subgroup containing $H$.
+
+\begin{proposition}\label{srf:relcosets}
+The set of sheets over $B$ is $E_{p,v}/H$.
+It is nonempty precisely when $\psi$ has a realization over
+$B$. If $\sigma_0\in E_{p,v}$, put
+$J'=\sigma_0^{-1}J\sigma_0\subset G_p$. The sheets over $B$
+are then identified with $G_p/H$ with action through $J'$,
+and the actual maps on $X$ over $B$ are its $J'$-fixed points.
+The possible finite cover degrees for realizations over $B$
+are the positive multiples of the individual integers
+\[
+       [J':J'\cap\gamma H\gamma^{-1}],
+                          \qquad\gamma\in J'\backslash G_p/H .
+\]
+Under the hypotheses of Corollary~\ref{srf:relpositive},
+these integers are also the multipliers for integral
+subvarieties supported on the fibre product representing a
+positive multiple of $C_\phi$. The possible multipliers for
+effective integral-coefficient cycles supported there are
+their nonzero additive combinations.
+\end{proposition}
+\begin{proof}
+Two morphisms from the same integral model to the separated base agree if and only if the two field embeddings agree. Right multiplication by $H$ preserves the first embedding. Left multiplication by $J$ fixes the copy $v^*\mathbb C(B)$ whenever $E_{p,v}$ is nonempty. For a chosen $\sigma_0\in E_{p,v}$ we obtain
+\[
+ \sigma p^*=v^*
+ \quad\Longleftrightarrow\quad
+ \sigma_0^{-1}\sigma\in G_p .
+\]
+Consequently $E_{p,v}=\sigma_0G_p$, and left translation by $\sigma_0^{-1}$ conjugates the $J$-action to the $J'$-action on $G_p/H$. The orbit of $\gamma H$ has stabilizer $J'\cap\gamma H\gamma^{-1}$. The orbit and degree arguments of Corollary~\ref{cor:degrees} now apply to this subset. For the last assertion use
+Theorem~\ref{srf:radlift} to identify all admissible components
+with joint images for $\psi$, and retain exactly the orbits
+satisfying the base condition.
+\end{proof}

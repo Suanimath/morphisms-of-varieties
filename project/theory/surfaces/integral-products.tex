@@ -1,0 +1,287 @@
+\section{Residual central automorphisms of products}
+\label{ia:products}
+\roadmap{When does a central deck transformation on one factor
+move a line bundle on a free diagonal quotient?}
+{Use line bundles on the factors with opposite obstructions
+to linearization. Their product descends. Commuting a lift of
+the central element past the descent maps then gives a
+character. For a test on first homology, lift the two orbifold
+monodromies to a common central extension instead.}
+
+Let $C,D$ be smooth projective complex curves of genus at least
+two, each with a faithful action of a finite group $G$. Assume
+the diagonal action is free and put $S=(C\times D)/\Delta G$.
+The projections give two fibrations with connected fibres over
+$C/G$ and $D/G$. Write $h_z$ for the automorphism induced by
+$(z,1)$, where $z\in Z(G)$. Let $\mathcal L_\chi$ be the
+descent of the trivial bundle with a linearization given by
+$\chi:G\to\mathbb C^*$. These bundles distinguish characters.
+Indeed any equivariant isomorphism upstairs is given by an
+invertible function on a connected projective variety, hence by
+a constant.
+
+For $\alpha\in H^2(G,\mathbb C^*)$, represented by a central
+extension, write
+\[
+                    e_z(\alpha)(g)=[\widehat z,\widehat g].
+\]
+This is a character independent of the lifts and additive in
+$\alpha$ in character-group notation. The subgroup of $Z(G)$
+on which all these characters of the second argument are
+trivial is the epicentre of $G$. We use only this description.
+For finite groups it agrees with the intersection of the
+images of centres of all central extensions. Indeed a nonzero
+commutator of lifts in an abelian kernel can be detected by
+a character of that kernel into $\mathbb C^*$, and one can
+push the extension out by this character.
+
+\begin{proposition}[A commutator formula for the Picard action]\label{ia:schur}
+Let $P_{\rm ext}\subseteq\operatorname{Pic}(S)$ consist of
+classes whose pullback to $C\times D$ is an external product.
+Then
+\[
+          (h_z^*-1)P_{\rm ext}
+           =\{\mathcal L_{e_z(\alpha)}:
+                             \alpha\in H^2(G,\mathbb C^*)\}.
+\]
+If $q(S)=0$, every element of $\operatorname{Aut}_{\mathbb Z}(S)$
+is some $h_z$ with $z$ in the epicentre. If in addition
+$p_g(S)=0$, the integral kernel equals this subgroup.
+\end{proposition}
+\begin{proof}
+Recall the obstruction sequence for linearizations, in
+particular the surjection
+\[
+            \operatorname{Pic}(C)^G\longrightarrow H^2(G,\mathbb C^*)
+\]
+of Dolgachev \cite[Proposition~2.2]{ia:dolg}. It also follows
+from $H^1(G,\operatorname{Div}(C))=0$ for the permutation module
+of divisors and $H^2(G,\mathbb C(C)^*)=0$ by Tsen's theorem for
+the quotient curve, using the two divisor sequences. The same
+holds for $D$. The use of opposite obstructions in constructing
+line bundles on these quotients occurs, for example, in Lee
+and Shabalin \cite{ia:lee}.
+
+For an external product with a diagonal linearization both
+factor classes are invariant, by restricting to slices.
+Choose isomorphisms lifting each group element separately on
+both bundles. Their scalar factor sets multiply to a coboundary,
+since the product has a linearization. Conversely, given any
+$\alpha$ and its negative as the two obstructions, rescaling
+the chosen maps makes their products a linearization. Lifting
+$z$ on the first bundle now changes the descent isomorphism
+for $g$ by exactly the scalar commutator, up to inversion
+according to the convention for pullback. Inversion does not
+change the image subgroup. Other linearizations differ by
+characters, which do not change these commutators.
+
+If $q=0$, both bases are projective lines and the Chern class
+map on the Picard group is injective. An automorphism in the
+integral kernel preserves each of the two fibre pencils since
+a full fibre defines the complete pencil by connectedness.
+Each reduced multiple fibre is the unique effective member
+of its own linear system. Indeed a function with poles bounded
+by that fibre is constant on the general complete fibre,
+hence comes from the base, and even a simple pole on the base
+would exceed the bound. Thus the induced automorphisms fix all
+branch points individually. Each base has at least three by
+Riemann--Hurwitz, so the action is over the product of the bases.
+Such automorphisms are exactly
+\[
+             N_{G\times G}(\Delta G)/\Delta G\simeq Z(G)
+\]
+by the Galois correspondence on function fields. The formula
+on $P_{\rm ext}$ now gives the inclusion.
+
+If also $p_g=0$, the equality $K_S^2=8\chi(\mathcal O_S)$
+for free product quotients and Noether's formula give $b_2=2$.
+The two fibre classes span rational degree two, so the mixed
+component of the Chern class of a pulled-back line bundle
+is zero, even integrally since the product has torsion-free
+cohomology. Removing the two restrictions to slices leaves a
+topologically trivial bundle. Such a bundle on a product of
+curves is external. Thus $P_{\rm ext}=\operatorname{Pic}(S)$.
+The exponential sequence identifies this group with integral
+$H^2$. Its action determines that on $H_2$ by duality and
+hence on $H^3$ by the universal coefficient sequence since
+$H_3=0$. This proves equality.
+\end{proof}
+
+\begin{lemma}[Two tests when one base is elliptic]\label{ia:twotests}
+Suppose $C/G=\mathbb P^1$ and $D/G=E$ is elliptic. Let
+$\Pi_C,\Pi_D$ be the orbifold groups with their monodromy
+epimorphisms to $G$. Either of the following detects
+$h_z\notin\operatorname{Aut}_{\mathbb Z}(S)$.
+\begin{enumerate}
+\item For some $\alpha$, $e_z(\alpha)$ is nontrivial on
+an inertia subgroup of $D\to E$.
+\item Both monodromies lift to the same central extension
+$\widehat G\to G$ with abelian kernel, and a lift of $z$
+fails to commute with some lift of an element of $G$.
+\end{enumerate}
+In the first case $H^2(S,\mathbb Z)$ detects the automorphism,
+and in the second $H_1(S,\mathbb Z)$ does.
+\end{lemma}
+\begin{proof}
+The pullback $\operatorname{Pic}^0(E)\to\operatorname{Pic}^0(S)$
+is onto, since it has finite kernel and both dimensions are
+one. A character bundle in $\operatorname{Pic}^0(S)$ thus
+pulls back to a bundle from $E$ with its natural linearization
+on $C\times D$. Restricting the resulting trivial line bundle
+from $D$ to any inertia point on $D$ shows that the character
+is trivial on that inertia group. More explicitly, a
+trivialization on $D$ pulls back to one on $C\times D$ and
+differs from the character trivialization by a constant.
+Apply Proposition~\ref{ia:schur}.
+
+For the second test, on $\Pi_C\times_G\Pi_D=\pi_1(S)$ take the
+ratio of the two lifted monodromies. It is a homomorphism to
+the central kernel. Conjugating the first coordinate by a
+preimage of $z$ in $\Pi_C$ induces $h_z$ up to inner
+automorphism, and changes this homomorphism by the commutator
+character of the common monodromy. This monodromy is onto.
+The change detects a nontrivial action on the abelianization.
+\end{proof}
+
+\begin{corollary}[The twelve unmixed cases]\label{ia:regular}
+Every smooth surface isogenous to a product of unmixed type
+with $p_g=q=0$ has trivial $\operatorname{Aut}_{\mathbb Z}$.
+\end{corollary}
+\begin{proof}
+Use the list of groups in Bauer, Catanese and Grunewald
+\cite[Theorem~0.1 and Section~6]{ia:bcg} for a presentation
+faithful on each factor. We check that every nonidentity
+central element is detected by some commutator in
+Proposition~\ref{ia:schur}.
+
+The groups $A_5,S_4$ have trivial centre. For an elementary
+abelian group of rank at least two use a projection onto
+$C_p^2$ carrying the chosen element to a basis vector. In the
+projective representation by cyclic shift and the diagonal
+matrix of successive $p$-th roots of unity, lifts of the two
+generators commute up to a primitive root. The same argument
+applies to $S_4\times C_2$ by the sign and second projections.
+In $D_4=\langle r,s:r^4=s^2=(sr)^2=1\rangle$ of order eight,
+use the dihedral group of order sixteen covering it. A lift
+of $r^2$ anticommutes with a lift of $s$ after the central
+involution is identified with $-1$. These two tests together
+handle $D_4\times C_2$.
+
+For clarity use the presentations of
+\cite[Remark~14]{srf:CF}. In $G(32)$ the central involutions
+$x_4=[x_1,x_2]$ and $x_5=[x_1,x_3]$ generate the centre.
+Send the three noncentral generators to $(s,sr,1)$ and
+$(s,1,sr)$ in $D_4$. The two quotient maps detect $x_4$ and
+$x_5$ separately. In $G(16)$ the centre is generated by
+$x^2,y$ with $y=[z,x]$. The two maps given on $(x,z,y)$ by
+$(r,s,r^2)$ and $(s,sr,r^2)$ respect the defining relations.
+On the centre the first sends both generators to $r^2$ and
+the second kills only the first generator. In both presentations
+the assertion about the centre follows by commuting a word
+with each generator. This exhausts the list.
+\end{proof}
+
+\subsection{The dihedral product and the half-fibre}
+
+The conclusion of Corollary~\ref{ia:regular} differs in one
+family from Theorems~4 and~16 of the version
+\href{https://arxiv.org/abs/2601.18389v1}{arXiv:2601.18389v1}
+of \cite{srf:CF}. We specify the moved line bundle and the
+point of descent. This concerns the integral kernel. The
+evenness of the lattice in this family also follows by a
+separate argument in \cite[Section~9]{ia:ckkl}, and the
+rational count in Theorem~\ref{srf:384} uses a different
+assertion of \cite{srf:CF}.
+
+\begin{proposition}[A class moved by the central involution]\label{ia:dihedral}
+Take $G=D_4\times\langle a\rangle$, $a^2=1$, and the two
+spherical generating vectors of \cite[Remark~14(vii)]{srf:CF}
+\[
+            (a,sa,rs,r),\qquad (s,sra,sr^2,sra,r^2a,r^2a).
+\]
+Set $z=r^2$. Then $h_z$ acts trivially on $H_1(S,\mathbb Z)$
+and on rational cohomology, but
+\[
+       (h_z^*-1)H^2(S,\mathbb Z)
+                       =\langle c_1(\mathcal L_{\chi_s})\rangle
+                       \simeq C_2 ,
+\]
+where $\chi_s(s)=-1$ and $\chi_s(r)=\chi_s(a)=1$.
+The free intersection lattice is the even hyperbolic plane.
+\end{proposition}
+\begin{proof}
+Both vectors have product one and generate. The nonidentity
+central inertia elements in the first and second covers are
+respectively $a,z$ and $za$. The two reflection classes have
+opposite $a$-coordinates in the two lists. Thus the diagonal
+action is free. The genera are three and nine, giving $p_g=q=0$.
+The two fibre classes span rational degree two and are fixed.
+
+Any commutator character $e_z(\alpha)$ is trivial on $r$
+since $z=r^2$. It is trivial on $a$ as well, because the
+commutator of lifts of $r$ and $a$ is central and has square
+one. Hence Proposition~\ref{ia:schur} limits the image to the
+indicated character. The dihedral extension already proves it
+occurs. We exhibit the divisor class explicitly.
+
+The quotient $B=C/\langle a\rangle$ has genus zero, being
+a $D_4$-cover of signature $(2,2,4)$. In a coordinate $t$
+take $r(t)=-it$ and $s(t)=1/t$. Write $H$ for the pullback
+of $\mathcal O_B(1)$ to $C$. For $\zeta=\exp(2\pi i/8)$ put
+\[
+ R=\operatorname{diag}(\zeta,\zeta^3),\qquad
+ T=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad A=iI .
+\]
+These matrices generate a group $\widehat G$ of order $32$,
+with $TRT=R^3$ and $R^4=A^2=-I$. Indeed the diagonal subgroup
+has order $16$. Modulo $\{\pm I\}$ the group is $G$, with
+$R,T,A$ lifting $r,s,a$. Its projective action on $B$ gives
+$H$ a linearization with $-I$ acting by $-1$.
+
+The six lifts $-T,TRA,TR^2,TRA,R^2A,R^2A$ have order two
+and product one. They generate $\widehat G$ since their images
+generate $G$ and every lift of $a$ has square $-I$. Riemann
+existence, with the original branch points, gives a connected
+cover factoring through an \'etale double cover of $D$.
+Indeed inertia intersects the central kernel trivially.
+The anti-invariant line bundle $L$ of that double cover is
+two-torsion and has a $\widehat G$-linearization with $-I$
+acting by $-1$. Thus $H\boxtimes L$ descends to a bundle $M$
+on $S$. The matrix $R^2$ commutes with $R,A$ and anticommutes
+with $T$. Hence $h_z^*M=M\otimes\mathcal L_{\chi_s}$.
+The character gives a nontrivial line bundle and $c_1$ is
+an isomorphism here. A reduced second-factor orbit gives
+a descended divisor with pullback of bidegree $(0,8)$.
+Together with $M$ of bidegree $(2,0)$ the two squares are
+zero and the intersection is $2\cdot8/16=1$, proving the
+lattice assertion.
+
+Finally let $\Pi_C,\Pi_D$ be the orbifold groups and
+$N=\ker(\Pi_C\to G)$. In $\Pi_C/[\Pi_C,N]$ use the elements
+$A_0=x_1$, $T_0=x_2x_1$, $R_0=x_4$ in the first vector's
+order. Then $x_3=T_0R_0^{-1}$,
+$A_0T_0A_0=T_0^{-1}$ and
+$T_0R_0T_0^{-1}=T_0^2R_0^{-1}$.
+Both $T_0^2$ and $[R_0,A_0]$ are central of order dividing
+two, by their images and conjugation by $A_0$. It follows
+that $R_0^2$ is central. Since the fibre product group
+$\Pi_C\times_G\Pi_D$ projects onto $\Pi_C$, the subgroup
+$[\Pi_C,N]\times1$ dies in its abelianization. Conjugating
+the first coordinate by $x_4^2$ thus acts trivially on
+$H_1(S,\mathbb Z)$.
+\end{proof}
+
+\begin{remark}[The failed descent]\label{ia:descent}
+On page~11 of the cited version of \cite{srf:CF}, the assertion
+$s^*L\simeq L$ on the intermediate quotient by
+$\langle r,a\rangle$ uses equivalence of two half-orbits
+upstairs. They are the fibres over $0,\infty$ of the
+hyperelliptic map to $B$, times $D$. Every function with
+their difference as divisor is a scalar times $t$ or
+$t^{-1}$, with the choice fixed by the order of the difference.
+Under $r$ it has a nontrivial character of order four.
+No such function descends to the intermediate quotient.
+Thus the proposed equivalence there fails before the step
+using a cyclic theta group. The independent construction
+above keeps track of the linearizations.
+\end{remark}

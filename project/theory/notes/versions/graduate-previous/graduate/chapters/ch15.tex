@@ -1,0 +1,322 @@
+\lead{A canonical model is intrinsic to a birational class of general
+type. Does a finite map between two smooth minimal varieties induce
+a morphism of their canonical models? A cyclic cover of a surface
+containing a line will answer this for every degree greater than one.}
+
+\topic{1}
+\roadmap{How can a calculation on a resolution detect the severity of a singularity downstairs?}
+{Choose a common rational top form and measure the change
+of its divisor along each exceptional prime. Compute the effect
+of a boundary by subtracting its total transform.}
+
+
+The resolution of $uv=t^r$ in Example~\ref{txt:srfcyclic}
+added no exceptional term to the canonical divisor. The scalar
+quotient of order three added a term with coefficient $-1/3$.
+These numbers can be compared because we used the same
+rational form before and after each resolution. We now set
+up this comparison for arbitrary dimension and allow a divisor
+on the original variety as extra data.
+A pair\ix{log pair} $(X,\Delta)$ here consists of a normal
+variety, an effective rational divisor $\Delta$, and the assumption
+that $K_X+\Delta$ is $\QQ$-Cartier. The last condition permits
+pullback by first taking a Cartier multiple. Choose canonical
+divisors using a single rational top form on the common field.
+For a smooth birational model $p:V\to X$ write
+\[
+            K_V=p^*(K_X+\Delta)+\sum_E a(E,X,\Delta)E.
+\]
+The sum includes the strict transforms of the boundary as
+well as exceptional divisors. The coefficient $a(E,X,\Delta)$
+is the discrepancy\ix{discrepancy}
+of the divisorial valuation associated to $E$. Comparing on
+another smooth model dominating $V$ shows that it is independent
+of the model exhibiting this divisor. A strict transform of a
+boundary component has discrepancy minus its coefficient.
+
+The pair is \emph{log canonical} if every such discrepancy is
+at least $-1$, and \emph{Kawamata log terminal} (klt) if every
+one is greater than $-1$. For $\Delta=0$, \emph{canonical}
+and \emph{terminal} require, respectively, nonnegative and
+positive discrepancies on exceptional divisors. We use these
+latter names here only for varieties without boundary. See
+\cite{t:km} for the criteria using a log resolution, where the
+total boundary and exceptional divisors have simple normal crossings.
+
+\begin{example}
+Blow up a smooth centre of codimension $c\ge2$ in a smooth $X$.
+In one chart write $x_1=u$, $x_i=uv_i$ for $2\le i\le c$,
+and leave the other coordinates unchanged. The Jacobian has
+factor $u^{c-1}$, so
+\[
+                K_V=p^*K_X+(c-1)E .
+\]
+If the boundary components have coefficients $b_i$ and generic
+multiplicities $m_i$ along the center, then
+$a(E,X,\Delta)=c-1-\sum b_i m_i$. At a transverse intersection
+of two curves on a smooth surface, both with coefficient one,
+the exceptional coefficient is $-1$. A third smooth branch
+through the same point with coefficient one would reduce it to
+$-2$. This single valuation rules out log canonicity for the
+three branches together. A favourable value for just one
+valuation would be insufficient to prove log canonicity.
+\end{example}
+
+A normal variety is $\QQ$-factorial if each Weil divisor has a
+positive Cartier multiple. This condition concerns all divisors.
+The definition of the pair needed the condition only on one
+linear combination.
+
+\topic{2}
+\roadmap{Which curves can be contracted in one step of the minimal model program?}
+{Locate a negative extremal ray and invoke its contraction
+theorem. Distinguish divisorial from small contractions.
+The two small resolutions of a node show why a model can
+change even when no divisor disappears.}
+
+
+Let $N_1(X)_{\RR}$ denote real curve classes modulo numerical
+equivalence, dual to $N^1(X)_{\RR}$. The closed cone generated
+by effective curves is $\overline{\operatorname{NE}}(X)$.
+A ray $R$ is extremal\ix{extremal ray} if $x+y\in R$ for
+$x,y$ in the cone forces both to lie in $R$. For a projective
+klt pair the cone and contraction theorems describe the
+$(K_X+\Delta)$-negative part by rational curve rays and
+provide for each such extremal ray a projective contraction
+$c:X\to Z$ onto a normal variety with connected fibers.
+A curve is contracted exactly when its class is on the ray
+\cite{t:km}. One can likewise contract suitable supported faces.
+The same test by curves used in Chapter~\ref{ch:5} now
+determines the arrow in a step of the minimal model program.
+
+For example on $\PP^1\times\PP^1$ both ruling rays are
+$K_X$-negative. The two projections are their contractions.
+On $\operatorname{Bl}_o\PP^2$ the class of the exceptional
+curve generates a negative ray since $K_X\cdot E=-1$.
+Contracting it gives a birational morphism.
+
+A contraction with $\dim Z<\dim X$ is of fibre type. A birational
+one is divisorial if it contracts a divisor and small if its
+exceptional locus has codimension at least two. A flip\ix{flip}
+of a small negative contraction replaces $X$ by a small model
+$X^+\to Z$ on which $K_{X^+}+\Delta^+$ is relatively ample.
+The induced birational map identifies the varieties away from
+codimension at least two. Where the relative canonical algebra
+is finitely generated, the flip is its relative Proj, using
+divisible Cartier powers. A flop\ix{flop} is a related replacement
+in the canonical degree-zero case, with a chosen auxiliary
+divisor changing sign relatively.
+
+\begin{example}[The two small resolutions]
+The affine threefold $xy-zw=0$ parametrizes singular matrices
+\[
+                    \begin{pmatrix}x&z\\w&y\end{pmatrix}.
+\]
+Record a line in the kernel. For each line the matrices factor
+through a fixed one-dimensional quotient of $\CC^2$. This gives
+the total space of $\cO_{\PP^1}(-1)^{\oplus2}$ over the space
+of lines. The projection to the threefold is projective and an
+isomorphism off zero. Its exceptional set is the zero section.
+Recording a line containing the image gives the other small
+resolution. The canonical bundle of either total space is
+trivial by the formula for the total space of a vector bundle.
+Away from zero the matrix determines both kernel and image,
+which identifies the two resolutions on that open. Keeping the kernel fixed while varying the
+image and sending the matrix to zero gives different possible
+limits over the same point of the first resolution. Thus the
+birational identification has no regular extension there.
+It is the local ordinary flop. Under the natural duality
+between image and annihilator, transposition exchanges the
+two choices. In particular a
+symmetry of the singular model may exchange its resolutions.
+\end{example}
+
+A minimal model in the usual higher-dimensional setting has nef
+canonical divisor, with specified singularity and factoriality
+conditions. For smooth projective varieties of general type,
+existence of a minimal model and finite generation of the canonical
+ring follow from Birkar, Cascini, Hacon and McKernan
+\cite{t:bchm}. We will use these results where stated, without
+assuming that an arbitrary sequence of choices in the program
+terminates.
+
+\topic{3}
+\roadmap{When does a group action survive a chosen contraction and the flip that follows it?}
+{Check the set of contracted curves, then use uniqueness of
+descent. For a flip act on the relative graded algebra so
+that the induced action on its projective spectrum is regular.}
+
+
+Let a group $G$ act by automorphisms preserving the boundary.
+The induced action on the curve cone preserves the pairing
+with $K_X+\Delta$. A choice of one negative ray might still
+break the symmetry. For instance, on the blowup of two points
+of the plane an involution exchanging the points exchanges the
+two exceptional rays.
+
+\begin{proposition}\label{txt:equiv}
+Let $G$ act on a projective klt pair $(X,\Delta)$, preserving
+$\Delta$, and let $c:X\to Z$ be an extremal contraction.
+If the set of curves contracted by $c$ is stable under $G$,
+each element of $G$ descends uniquely to $Z$.
+If $c$ is small and has a flip, the induced action on the flip
+is regular. In particular an action trivial on $N^1(X)_{\RR}$
+preserves each individual extremal contraction for a preserved
+pair.
+\end{proposition}
+\begin{proof}
+The composite $cg$ contracts every curve contracted by $c$.
+Apply Proposition~\ref{txt:stein} and $c_*\cO_X=\cO_Z$. Apply
+the same argument to $g^{-1}$ and use uniqueness to obtain an
+action by automorphisms. For the flip, pullback acts on the
+relative algebra of divisible powers of the log canonical
+sheaf over the induced action on $Z$. Relative Proj gives the
+action on $X^+$. The last assertion follows from the duality of
+curve and divisor classes.
+\end{proof}
+
+In the example of the plane with two points blown up, neither
+single blowdown is equivariant for the involution. The map
+contracting both exceptional curves is. Notice the difference
+between an invariant ray and an invariant set of curves.
+
+For a surjective endomorphism $v$ it is enough for descent that
+$v$ carry every contracted curve to a point or another contracted
+curve. The same proof gives an endomorphism of $Z$. It is a
+separate question whether the needed rays are preserved, perhaps
+after iteration. A theorem of Meng and Zhang
+\cite[Theorem 1.1]{t:mz} gives equivariance of any fixed finite
+minimal model program with zero boundary on a $\QQ$-factorial
+normal projective variety admitting an int-amplified endomorphism.
+Here one passes to a submonoid of finite index in the monoid
+of surjective endomorphisms. In the sense of that theorem
+this means a finite chain of submonoids, each the kernel of
+a homomorphism from the next one to a finite group. In
+particular a positive iterate of any given endomorphism
+belongs to the final submonoid, by taking powers successively.
+Chapter~\ref{ch:27} describes the positivity assumption.
+
+\topic{4}
+\roadmap{Does a finite morphism between smooth minimal varieties of general type induce a morphism of canonical models?}
+{Apply the curve test to the two canonical contractions.
+For a finite map the condition becomes an intersection with
+ramification. Construct a cyclic cover for which that
+intersection is negative on a contracted curve.}
+
+
+An automorphism acts on every pluricanonical system.
+Consequently it acts on the canonical model. Why does the same
+argument fail for a finite surjection? Pullback of top forms
+can have a common zero on the ramification divisor. We must
+check that the resulting rational map is regular after the
+canonical contraction.
+
+For a smooth projective variety of general type write
+\[
+    R(X,K_X)=\bigoplus_{j\ge0} H^0(X,jK_X),\qquad
+               X_{\rm can}=\operatorname{Proj}R(X,K_X).
+\]
+A birational morphism between smooth models induces an isomorphism
+of canonical rings.\ix{canonical ring} Pullback of a pluriform is
+regular by the Jacobian formula. Conversely a pluriform upstairs
+is regular on the isomorphism open downstairs, whose complement
+has codimension at least two, and extends there by local freeness
+and normality. A common resolution proves birational invariance.
+For $K_X$ nef and big the base point free theorem makes a
+sufficiently divisible multiple globally generated, giving
+$c_X:X\to X_{\rm can}$ with connected fibers. Its contracted
+curves are exactly those of canonical degree zero.
+
+\begin{proposition}\label{txt:candesc}
+Suppose $X,Y$ are smooth projective with big and nef canonical
+classes and $f:X\to Y$ is a morphism. A morphism
+$\overline f:X_{\rm can}\to Y_{\rm can}$ with
+$c_Y f=\overline f c_X$ exists if and only if
+\[
+                 K_X C=0\quad\Longrightarrow\quad
+                            f^*K_Y\cdot C=0
+\]
+for every integral curve $C$ in $X$. This condition is
+constant in a fiber of numerical pullbacks. For a finite
+surjection of equal dimensions it is equivalent to $\operatorname{Ram}_f\cdot C=0$
+on these curves, with $\operatorname{Ram}_f$ the ramification
+divisor.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{txt:stein} to $c_X$ and $c_Y f$.
+For the last assertion use $K_X=f^*K_Y+\operatorname{Ram}_f$.
+\end{proof}
+
+In particular a finite étale map descends. So does a finite map with nef
+ramification divisor, since both summands of $K_X$ have
+nonnegative degree on every curve. An effective divisor can
+have negative intersection with a curve it contains. We next
+arrange exactly this for ramification.
+
+\begin{example}[Failure in every degree]\label{txt:branchnull}
+Fix $m\ge2$. Let $Y$ be a smooth surface of degree $2m+2$ in
+$\PP^3$ containing a line $E$. Such surfaces exist. A general
+equation $x_0F+x_1G$ with $F,G$ of degree $2m+1$ is smooth
+off the line by Bertini and on it because the two restrictions
+have no common zero. Write $H$ for the hyperplane class.
+Adjunction gives
+\[
+             K_Y=(2m-2)H,\qquad E^2=-2m .
+\]
+Put $A=2mH+E$. It is globally generated off $E$ by the
+subsystem with fixed part $E$. Since $A|_E$ is trivial and
+$H^1(Y,2mH)=0$ by the hypersurface sequence, a further section
+is nonzero everywhere on $E$. Hence $A$ is globally generated, and
+$A^2=4m^2(2m+2)+2m>0$, so it is nef and big. A
+general $D\in|(m-1)A|$ is smooth and misses $E$. Now
+\[
+                  E+D\sim mL,\qquad L=(2m-2)H+E .
+\]
+Take the cyclic cover of degree $m$ defined by the $m$th root
+of that section of $mL$. It is smooth since the branch divisor
+is smooth, and connected by the order-one vanishing on $E$.
+The formula for ramification gives
+\[
+              K_X=f^*(K_Y+(m-1)L)=f^*((m-1)A).
+\]
+This is big and nef, so $X$ is a smooth minimal surface of general
+type. For the reduced inverse image $\widetilde E$ the equality
+$f^*E=m\widetilde E$ gives $\widetilde E^2=-2$. Its canonical
+degree on $X$ is zero. But
+$f^*K_Y\cdot\widetilde E=2m-2$. Proposition~\ref{txt:candesc}
+rules out the morphism of canonical models.
+\end{example}
+
+Taking products with a common smooth variety with ample canonical
+bundle gives the same failure in every dimension at least two.
+Indeed a copy of $\widetilde E$ over a point of the extra
+factor has exactly the same two intersection numbers. This
+identifies the obstruction on the higher-dimensional example
+without having to compute its full canonical ring.
+
+\begin{problems}
+\item\worked{15.1} Compute the discrepancy after blowing up a smooth point
+where a boundary curve of coefficient $b$ has multiplicity
+three. For which $b$ does this single valuation rule out klt?
+\item\label{problem:15.2} On the blowup of two distinct points of $\PP^2$ compute
+the classes of both exceptional curves and the line through the
+points. Which negative rays does the swapping involution fix?
+\item\label{problem:15.3} Show that in Example~\ref{txt:branchnull} the only curve
+of $A$-degree zero on $Y$ is $E$. Identify the exceptional set
+of the canonical morphism of $X$.
+\item\label{problem:15.4} Under the hypotheses of Proposition~\ref{txt:candesc}
+suppose the ramification divisor is nef. Show that the induced
+map of canonical models is finite for a finite surjection if
+the two null loci have the same curves after pullback. Give the
+argument testing both directions of the curve criterion.
+\end{problems}
+\hint{4}{For descent use nonnegativity of both summands of
+$K_X$ on a contracted curve. For finiteness lift any putative
+contracted curve on $X_{\rm can}$ to a curve on $X$ dominating
+it and use the reverse implication.}
+\reading{For the foundations of discrepancies and negative rays
+see \cite{t:km,t:bchm}. For a birational modification on which
+numerical pullbacks determine all surjections see
+\supp{srf:pointmodel}. The corresponding equivariance problem
+with prescribed finite ambiguity appears in
+\supp{gen:graph-product}.}

@@ -1,0 +1,414 @@
+\section{An exponential lower bound from first derivatives}
+\label{cor:squarezero}
+\roadmap{How much of the local length of a morphism scheme is forced by the tangent space and the generic rank of its evaluations?}
+{We require the ideal of differences on the source to have square zero. The resulting quadratic equations give an exponential lower bound by a Hilbert series estimate. To obtain a sharp upper bound we cut the family of evaluation spaces by general hyperplanes and reduce to a polynomial whose square vanishes.}
+
+We work over an algebraically closed field in any
+characteristic. The construction gives a finite subscheme
+even when the morphism lies on a positive-dimensional
+component. The estimate from below also applies to the
+whole local ring when the point is isolated.
+
+Let $f:X\to Y$ be a surjection of integral projective
+varieties with $X$ normal. Let $D$ be the degree of its
+finite Stein part. Write
+\[
+ \begin{split}
+ W&=\operatorname{Hom}_X(f^*\Omega^1_{Y/k},\mathcal O_X),
+       \qquad h=\dim_k W,\\
+ U&=\operatorname{Hom}_X(f^*\operatorname{Sym}^2\Omega^1_{Y/k},
+                                  \mathcal O_X).
+ \end{split}
+\]
+Thus $W$ is the tangent space of the scheme of maps at
+$f$. The target is allowed to be singular. Let $N_f$ be
+the subfunctor of maps $g$ for which $(f,g)$ factors
+through the first infinitesimal neighbourhood of the
+diagonal in $Y\times Y$. In this definition $f$ is held
+constant over each test scheme. Equivalently the square
+of the image ideal of the diagonal is zero on the product
+of $X$ with that test scheme.
+
+\begin{theorem}\label{cor:squarelength}
+There is a constant $C_Y\ge1$ depending only on $Y$ with
+$h,\dim_k U\le C_Y D$. The functor $N_f$ is represented by a
+finite local closed subscheme of the morphism scheme supported
+at $f$. It has the full tangent space $W$. Its algebra is
+graded, generated in degree one, and for $h>0$ its length
+satisfies
+\[
+     \boxed{\displaystyle
+       \exp\!\left(\frac{h^2}{4 C_Y D}\right)
+                   \ \le\ \operatorname{length}N_f\ \le\ 2^h .}
+\]
+For $h=0$ the length is one. The upper bound is an
+equality precisely if $h\le1$ or if the characteristic
+is two and the images of $W$ in the tangent space over
+$k(X)$ span at most one direction. In these cases
+\[
+             N_f\simeq\operatorname{Spec}
+                      k[z_1,\ldots,z_h]/(z_1^2,\ldots,z_h^2).
+\]
+In particular this last assertion holds in characteristic
+two for all smooth surface targets with no effective
+positive power of $-K_Y$, including surfaces of Kodaira
+dimension one or two.
+\end{theorem}
+
+\begin{proof}
+For either coherent sheaf on $Y$ in the definition choose
+a quotient presentation from a direct sum of copies of
+$B^{-1}$ for some very ample $B$. After pullback and
+dualization the Hom space embeds in a fixed number of
+copies of $H^0(X,f^*B)$. By Stein factorization and the
+degree argument of Proposition~\ref{cor:tangentupper}
+each copy has dimension at most $D B^{\dim Y}+\dim Y$.
+This gives the asserted constant.
+
+On an affine test scheme with algebra $A$, the condition
+on the ideal implies $g$ and $f$ have the same underlying
+continuous map. On each affine chart the difference
+$g^\#-f^\#$ is a derivation because products of two
+differences vanish. Conversely adding such a derivation
+to $f^\#$ gives a ring map by the product rule. The
+local maps glue since lifts of units modulo a square-zero
+ideal are units. All derivations over the test scheme
+form the module $W\otimes_k A$ by flat base change over $k$.
+The condition on products is exactly that the quadratic
+map
+\[
+           W\longrightarrow U,\qquad
+           v\longmapsto\big(\alpha\beta\mapsto
+                                  v(\alpha)v(\beta)\big)
+\]
+vanish over $A$. This formula uses the dual of the
+symmetric square and works also in characteristic two.
+Thus the coordinate algebra is the polynomial algebra on
+$W^\vee$ modulo $s\le\dim U$ homogeneous quadrics.
+
+Point evaluations of $v$ on local forms span $W^\vee$.
+Indeed they separate nonzero sections on the reduced
+source, already over the inverse image of the smooth
+locus. Choose a basis $z_1,\ldots,z_h$ among the evaluations.
+Applying the equation to the square of each such form at
+the chosen point shows that the ideal contains all $z_i^2$.
+This proves finiteness, the upper bound and the tangent
+assertion. The resulting map to the morphism scheme is a
+closed immersion. For instance it is a finite monomorphism
+since the test scheme is now finite over $k$ and the
+functor is a subfunctor. If $p=2$ and the generic span
+has rank one, the mixed coefficients in each equation
+vanish generically by proportionality and hence everywhere.
+The ideal in that case is exactly the ideal of squares.
+Conversely suppose $h\ge2$. If the characteristic differs
+from two, take two vectors of the basis dual to the chosen
+coordinates. At the generic point a form nonzero on
+both gives a nonzero mixed coefficient by squaring.
+In characteristic two and generic rank at least two,
+take a generically independent pair of basis vectors.
+Two dual forms at the generic point give a product with
+nonzero mixed coefficient. Such a coefficient gives a
+relation outside the span of the squares, so the upper
+bound is strict. For $h\le1$ there are no mixed terms.
+Apply Theorem~\ref{cor:surftangent} for the surface assertion.
+
+For the lower bound evaluate Hilbert series at $0<t<1$.
+Imposing one homogeneous quadric on a graded algebra $A_0$
+gives a Hilbert series at least $(1-t^2)H_{A_0}(t)$ by
+the multiplication sequence, since the kernel contributes
+a nonnegative series. Starting with the polynomial ring
+gives
+\[
+               \operatorname{length}N_f\ge
+                 (1-t)^{-h}(1-t^2)^s .
+\]
+Take the quadrics independent, so $h\le s\le C_Y D$.
+Set $t=h/(2s-h)$, taking a limit from below when $s=h$.
+The logarithm of the right hand side then equals
+\[
+  \frac{2s-h}{2}\big((1+t)\log(1+t)+(1-t)\log(1-t)\big)
+         \ \ge\ \frac{h^2}{2(2s-h)}\ \ge\ \frac{h^2}{4C_YD}.
+\]
+For the first inequality the expression in parentheses is
+at least $t^2$ by comparing second derivatives and using
+equality of values and first derivatives at zero.
+\end{proof}
+
+\begin{remark}\label{cor:squarezero:remark-1}
+The square-zero condition concerns the ideal of differences
+\emph{on the source}. The maximal ideal of the coordinate
+algebra of $N_f$ can have nonzero powers up to order $h$.
+The first infinitesimal neighbourhood of the point in the
+morphism scheme itself has length $1+h$. In particular on
+any sequence of isolated maps with $h\ge cD$ the full
+local rings have lengths at least
+$\exp(c^2D/(4C_Y))$, since every fibre defined as a union
+of components contains the corresponding $N_f$.
+\end{remark}
+
+\subsection{A sharp bound at each generic rank}
+
+The bound $2^h$ treats the evaluation of one form at one
+point at a time. We will use that all products of evaluations
+at the \emph{same} point vanish. If the evaluation rank is
+$r$, this will allow us to eliminate $r-1$ coordinates
+from every term of degree at least two.
+
+Write $A_f$ for the graded algebra of $N_f$. Suppose $h>0$
+and let $r$ be the dimension of the span of $W$ over $k(X)$
+at the generic point. Thus $1\le r\le h$. Let $F_i$ be the
+Fibonacci numbers with $F_0=0$, $F_1=1$.
+
+\begin{theorem}\label{ps:squarerank}
+Put $m=h-r+1$. For every $j\ge2$,
+\[
+ \begin{aligned}
+ \dim_k(A_f)_j&\ \le
+ \begin{cases}
+          \binom{m}{j},&\operatorname{char} k=2,\\[2pt]
+          \binom{m-j+1}{j},&\operatorname{char} k\ne2,
+  \end{cases}\\
+  \operatorname{length}N_f&\ \le
+ \begin{cases}
+          r-1+2^m,&\operatorname{char} k=2,\\
+          r-1+F_{m+2},&\operatorname{char} k\ne2.
+ \end{cases}
+\end{aligned}
+\]
+A binomial coefficient is zero if its top entry is smaller
+than its bottom entry. For each $h\ge r\ge1$ and each
+characteristic, one identity map of a smooth projective
+variety attains all the corresponding bounds at once.
+\end{theorem}
+
+\begin{proof}
+\emph{Cutting the space of evaluations.}
+On a dense open of $X$ above the smooth locus of $Y$,
+let $U_x\subset W^\vee$ be the space of evaluations of
+tangent vectors on forms at $x$. Shrink the open so that
+these spaces form a bundle of rank $r$. Their union spans
+$W^\vee$ by generic injectivity of the map from $W$ to
+the space of rational sections. Let $Z$ be the closure of
+the union of their projectivizations in $\mathbb P(W^\vee)$,
+where projectivization means lines. It is irreducible and
+nondegenerate.
+
+We claim there is a subspace $P\subset W^\vee$ of dimension
+$m$ such that $U_x\cap P$ is a line for general $x$ and
+these lines span $P$. For $r=1$ take $P=W^\vee$. For $h=r$
+take any line. Otherwise $\dim Z\ge r$, since equality
+$\dim Z=r-1$ would force all the projective $(r-1)$-planes
+to coincide. Cut by $r-1$ general hyperplanes. The reduced
+section is irreducible and spans $\mathbb P(P)$. Indeed
+each hyperplane cuts an irreducible variety of dimension
+at least two, so the irreducibility follows by Bertini
+\cite[Lemma~37.32.3]{ps:bertini}. To see nondegeneracy at
+each step, suppose a linear form vanishes on the reduced
+hyperplane section. Its ratio to the cutting form has no
+pole on the normalization. The general hyperplane is
+transverse at the generic points of its intersection with
+the smooth locus and contains no divisorial component of
+the singular locus. A prime of the normalization maps
+onto a prime, so these observations check all possible
+poles. By projectivity the ratio is constant.
+
+To relate this section to actual evaluations, consider
+triples $(x,[v],P)$ with $[v]\in\mathbb P(U_x)\cap\mathbb P(P)$,
+where $P$ varies in the Grassmannian. This incidence is
+irreducible, being a Grassmann bundle over the projective
+bundle of evaluation lines. It dominates the incidence
+of $([v],P)$ with $[v]\in Z\cap\mathbb P(P)$, by density
+of the actual evaluations in $Z$. The open condition
+$\dim(U_x\cap P)=1$ is nonempty, since it holds for general
+$P$ at a fixed $x$. Its image therefore contains a dense
+open of the latter incidence. Over general $P$ this gives
+a dense set of the irreducible section. This proves the
+claim.
+
+\emph{Eliminating variables.}
+Choose a basis $z_1,\ldots,z_m$ of $P$ and complete it by
+$y_1,\ldots,y_{r-1}$ to one of $W^\vee$. Over $K=k(X)$
+the space of evaluations has a basis
+\[
+      L=\sum_{j=1}^m a_jz_j,\qquad
+      M_i=y_i+\sum_{j=1}^m b_{ij}z_j\quad(1\le i<r).
+\]
+The elements $a_j\in K$ are linearly independent over $k$
+by the spanning assertion. In $A_f\otimes_k K$ all products
+of these linear forms vanish by the construction of $N_f$.
+Apply $k$-linear functionals on the coefficient field to
+$LM_i=0$, selecting one $a_j$ at a time. This expresses
+$y_i z_j$ as a quadratic in the $z$'s. Applying a functional
+with value one on $1$ to $M_iM_{i'}=0$ then eliminates
+$y_i y_{i'}$ as well. Thus all degrees at least two are
+spanned by polynomials in the $z$'s. Among their relations
+are all scalar coefficients of $L^2=0$.
+
+In characteristic two the $a_j^2$ are independent over $k$,
+so these relations give $z_j^2=0$ and the first estimate.
+In other characteristics choose a valuation of $K$ trivial
+on $k$ with residue field $k$, for instance the valuation
+from the lexicographically first monomial in completed
+parameters at a smooth closed point, extended to fractions.
+Its successive leading terms are one-dimensional over $k$.
+We may choose a new basis of the finite span of the $a_i$
+with strictly increasing values
+$\alpha_1<\cdots<\alpha_m$, changing the $z_i$ dually.
+Indeed start with the least value in a basis and take
+the kernel of the leading coefficient at that value,
+then repeat.
+
+Order monomials first by degree, then by the sum of the
+$\alpha_i$ with multiplicities, with larger value larger,
+and break ties by reverse lexicographic order, preferring
+the smaller exponent at the largest index where they
+differ. This is a multiplicative term order since there
+are only finitely many monomials of each degree. The
+initial ideal contains
+\[
+                 z_i^2\quad(1\le i\le m),\qquad
+                 z_i z_{i+1}\quad(1\le i<m).
+\]
+Indeed for either displayed monomial of weight $\alpha$,
+apply to $L^2$ a linear functional on the span of the
+products $a_i a_j$ killing all elements of value strictly
+above $\alpha$ and nonzero on the chosen coefficient.
+This is possible since the coefficient has value $\alpha$,
+using $2\ne0$ for a mixed term. At equal weight any other
+pair must have strictly larger last index, so the displayed
+monomial leads. We can therefore span degree $j$ by
+square-free products with no adjacent indices. There are
+$\binom{m-j+1}{j}$ such products, by subtracting
+$0,1,\ldots,j-1$ from the increasing list of indices.
+The total number including the empty product is $F_{m+2}$,
+by distinguishing whether the last index occurs. Adding
+back the $r-1$ extra linear terms proves both length bounds.
+
+\emph{Attainment.}
+First take a family of evaluation lines with coordinates
+$1,t,\ldots,t^{m-1}$ for a nonconstant parameter $t$. Its
+algebra has precisely the relations given by all the
+coefficients of
+\[
+                      (z_1+z_2t+\cdots+z_m t^{m-1})^2.
+\]
+In characteristic two these are the squares. In other
+characteristics we give the dimension calculation to
+ensure it also holds for small odd primes. Over $\mathbb C$
+this algebra and its basis occur in Feigin and Feigin
+\cite[Proposition~1.1, with parameter one]{ps:feigin}.
+Write $Z(t)=\sum_{i=1}^m z_i t^{i-1}$. A functional $\phi$
+on the homogeneous polynomials of degree $j$ is encoded by
+the symmetric polynomial
+\[
+                 \phi\big(Z(t_1)\cdots Z(t_j)\big).
+\]
+Every symmetric polynomial of individual degrees at most
+$m-1$ occurs uniquely, by comparing coefficients of ordered
+monomials without dividing by $j!$. The functional kills
+the degree-$j$ relations exactly when this polynomial
+vanishes on all diagonals $t_i=t_{i'}$. Symmetry and
+$2\ne0$ then give divisibility by
+$\prod_{i<i'}(t_i-t_{i'})^2$. The quotient is symmetric
+of individual degrees at most $m-1-2(j-1)$. Counting its
+monomial orbits gives precisely $\binom{m-j+1}{j}$.
+
+For $m=1$ use the identity of an abelian variety of
+dimension $r$. Its evaluations span the entire dual space
+at every point, so all quadratics vanish. For $m\ge2$
+put $a=m-1$ and compactify the total space of
+$\mathcal O_{\mathbb P^1}(a)$ by the infinity section.
+Blow up three points of this section over distinct base
+points. At the first of these blow up once more, in a
+direction transverse to both the section and the fibre.
+Denote the resulting smooth projective surface by $S$.
+
+We check its vector fields. A field on a point blowup
+descends off the point and extends there since the original
+surface is smooth. It lifts precisely when it vanishes at
+the centre, as seen by differentiating the coordinate
+ratio on a blowup chart. Projecting a field of the original
+ruling to the base gives a field on $\mathbb P^1$, since
+the fibres have only constant functions. Vanishing at
+three points kills this field. In a fibre coordinate $u$
+on the line bundle a vertical field has
+\[
+                  D(u)=P(t)+b u+c(t)u^2 .
+\]
+The three coefficients are sections of $\mathcal O(a)$,
+$\mathcal O$ and $\mathcal O(-a)$, respectively, by the
+linear coordinate changes, so $c=0$. At the first centre
+take a base parameter $x$ and let $v=1/u$. The field has
+$D(v)=-bv-P(t)v^2$. On the exceptional curve with parameter
+$v/x$ it induces $D(v/x)=-b(v/x)$. The extra centre therefore
+forces $b=0$ and imposes no condition on $P$. The remaining
+$m$ fields are translations with evaluations proportional
+to $(1,t,\ldots,t^{m-1})$.
+
+Take the identity of $S$ times an abelian variety of
+dimension $r-1$, allowing a point. Its tangent space of
+maps is the direct sum of the preceding fields and $r-1$
+constant directions. The latter contribute precisely the
+relations killing every product involving one of their
+variables. Indeed the equations may be tested at the
+generic point by injectivity on sections, and there the
+evaluation space is the direct sum of the evaluation line
+and the full dual of the constant directions. This gives
+equality in every degree and completes the proof.
+\end{proof}
+
+\subsection{The three possibilities on a surface}
+
+For smooth surfaces with no effective anticanonical power,
+the unique-line criterion turns the two estimates into a
+trichotomy. In the unbounded case we can specify both
+degrees of the finite part, even when almost all of the
+degree is inseparable.
+
+\begin{corollary}\label{cor:squaretrichotomy}
+For such a smooth projective surface $Y$ in characteristic
+$p>0$ define $\nu_Y(D)$ as the
+supremum of the lengths of $N_f$ over surjections from
+normal projective sources of Stein degree $D$. The following
+cases exhaust the possibilities. We also consider
+$\nu_Y(D,b)$ obtained by prescribing the inseparable
+degree $p^b$, where $p^b\mid D$.
+\begin{enumerate}
+\item With no saturated line in $T_Y$ effective up to a
+power, $\nu_Y(D)=1$ for every $D$.
+\item With such a line $L$ of Iitaka dimension zero,
+$\nu_Y(D)=2$ when $m_0\mid D$ and $\nu_Y(D)=1$ otherwise.
+For $\nu_Y(D,b)=2$ the condition is $m_0\mid D$ and
+$b\ge v_p(m_0)$. In every other case $\nu_Y(D,b)=1$.
+\item With such a line of positive Iitaka dimension, put
+$g=\gcd I(L)$. For some constants $A,B>1$, all sufficiently
+large $D$ and every admissible $b$,
+\[
+ \begin{cases}
+    A^D\le\nu_Y(D,b)\le B^D,& g\mid D,\ b\ge v_p(g),\\
+    \nu_Y(D,b)=1,&\text{otherwise}.
+ \end{cases}
+\]
+In particular $\nu_Y(D)$ grows exponentially on the multiples
+of $g$ and equals one off those multiples.
+\end{enumerate}
+The upper exponential bound holds in all degrees.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{cor:surftangent},
+\ref{cor:linethreshold} and~\ref{cor:squarelength}.
+The degree-completion argument in the proof of
+Theorem~\ref{cor:linethreshold} gives covers for each
+pair $D,b$. In the middle case its distinguished
+degree-$m_0$ field has inseparable degree exactly
+$p^{v_p(m_0)}$. Indeed it is generated by an $m_0$-th
+root and has the full degree of that equation. The two
+divisibilities in the assertion are therefore necessary
+and suffice by completing the degrees over that field.
+The tangent space then has dimension one and $N_f$ has
+length two. In the last case
+Theorem~\ref{cor:linethreshold}(3) gives a uniform positive
+linear lower bound for the tangent dimension for all
+the indicated pairs. The same theorem excludes a nonzero
+tangent for the remaining pairs.
+\end{proof}

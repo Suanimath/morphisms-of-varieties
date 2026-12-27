@@ -1,0 +1,444 @@
+\lead{Which fibration of a surface must an automorphism preserve?
+On $\PP^1\times\PP^1$ the factors can be exchanged. On
+$B\times\PP^1$ with $g(B)>0$ a single rational curve already
+identifies a fibre of the projection to $B$. We will find a second way to
+recognize a fibration, using pluricanonical sections. A quotient
+of a product will then show how much freedom can remain along
+the fibres.}
+
+\topic{1}
+\roadmap{Which information about a surface and its maps survives
+the passage to a minimal model?}
+{Compute the effect of blowing up a point on sections and on
+cohomology. The pluricanonical sections give an intrinsic
+dimension and sometimes a preferred map. We will use the
+classification of complex projective surfaces to locate the
+cases in which this happens.}
+
+Let $S$ be a smooth connected projective surface over $\CC$.
+We use additive notation for line bundles, so $mK_S$ denotes
+the $m$th tensor power of the bundle of two-forms. Put
+\[
+ p_g=h^0(S,K_S),\qquad q=h^1(S,\cO_S),\qquad
+ \chi=\chi(\cO_S)=1-q+p_g .
+\]
+The first two numbers are the geometric genus\ix{geometric genus}
+and the irregularity\ix{irregularity}. Serre duality gives the
+formula for $\chi$. Hodge symmetry gives the equally useful
+description $q=h^0(S,\Omega_S^1)$.
+
+Blow up a point by $\beta:S'\to S$ and denote the exceptional
+curve by $E$. It has normal bundle $\cO_{\PP^1}(-1)$, hence
+$E^2=-1$. In the chart $(u,v)\mapsto (u,uv)$ a local volume
+form pulls back to $u\,du\wedge dv$. The factor $u$ accounts
+for the first correction below.
+\[
+ K_{S'}=\beta^*K_S+E,\qquad
+ K_{S'}^2=K_S^2-1,\qquad e(S')=e(S)+1 .
+\]
+Indeed $\beta^*K_S$ has degree zero on $E$, and the blowup
+replaces a point by a projective line. In integral cohomology
+we get an orthogonal direct sum
+\[
+ H^2(S',\ZZ)=\beta^*H^2(S,\ZZ)\oplus\ZZ[E].
+\]
+An automorphism of $S$ lifts over $\beta$ exactly when it fixes
+the centre. Blowing up several distinct points together allows
+an automorphism to permute the centres. For example, exchanging
+two coordinate vertices of $\PP^2$ acts trivially on its
+cohomology. On the blowup of those two points the lift
+exchanges the exceptional classes.
+
+The spaces of one-forms and of sections of $mK_S$ behave more
+simply. Pullback is injective since $\beta$ is an isomorphism
+off $E$. A section upstairs gives a section downstairs off the
+centre. In a local frame its coefficients extend over the point
+by Hartogs' theorem. Pulling back this extension gives the
+original section because the two agree on a dense open set.
+Factorization of birational maps of smooth projective surfaces
+into point blowups and their inverses now gives birational
+invariance of $q$, $p_g$ and every plurigenus
+$P_m=h^0(S,mK_S)$.
+
+\begin{definition}
+The Kodaira dimension\ix{Kodaira dimension} $\kappa(S)$ is
+$-\infty$ if every $P_m$ for $m>0$ vanishes. Otherwise it is
+the largest dimension of the image of a pluricanonical map
+\[
+       \phi_m:S\dashrightarrow\PP(H^0(S,mK_S)^\vee).
+\]
+Here a point outside the base locus gives the line of evaluation
+functionals after choosing any trivialization at that point.
+\end{definition}
+
+Pullback by an automorphism acts linearly on sections. It carries
+the hyperplane of sections vanishing at one point to the
+corresponding hyperplane at its inverse image. Hence it permutes
+the fibres of $\phi_m$ wherever this map is defined. This is
+particularly useful when the image is a curve.
+
+A surface is minimal\ix{minimal surface} if it has no smooth
+rational curve of square $-1$. Castelnuovo's contraction theorem
+identifies any such curve as the exceptional curve of a point
+blowup. Each contraction decreases $b_2$ by one, so the process
+terminates. When $\kappa\ge0$, every birational map between two
+smooth minimal models is an isomorphism. We use this result and
+the following form of the Enriques--Kodaira classification
+\cite{txt:srfBeauville,txt:srfBarth}.
+
+\begin{center}
+\begin{tabular}{cl}
+$\kappa$ & Geometry of a minimal projective surface\\ \hline
+$-\infty$ & The plane or a ruled surface\\
+$0$ & Abelian, bielliptic, K3 or Enriques surfaces\\
+$1$ & A pluricanonical genus-one fibration\\
+$2$ & A surface of general type
+\end{tabular}
+\end{center}
+
+In the last three rows $K_S$ is nef, meaning $K_SC\ge0$ for
+every integral curve $C$. To see this, take an effective
+$D\in|mK_S|$ with $m>0$. If $K_SC<0$, then $DC<0$. Distinct
+integral curves have nonnegative intersection, so $C$ occurs in
+$D$ and $C^2<0$. Adjunction gives
+\[
+            K_SC+C^2=2p_a(C)-2\ge-2.
+\]
+The two negative integers must both be $-1$. The equality
+$p_a(C)=0$ forces $C$ to be smooth and rational, contradicting
+minimality. In the last row $K_S$ is also big. We will exploit
+its positive square in Chapter~\ref{ch:12}.
+
+\topic{2}
+\roadmap{How much of an automorphism of a ruled surface can
+cohomology detect?}
+{For a base of positive genus, rational curves determine the
+ruling and the projective bundle formula reduces the test to
+the base. Over the projective line we will identify the ruling
+by a negative section. An elementary transformation will explain
+why this section depends on the model.}
+
+Consider a ruled surface\ix{ruled surface}
+$\pi:S=\PP_B(\mathcal E)\to B$, where $B$ is a smooth connected
+projective curve and $\mathcal E$ has rank two. We parametrize
+one-dimensional quotients. A section $C$ amounts to a quotient
+$\mathcal E\to L$ onto a line bundle with kernel $M$. Locally a
+small variation of the quotient changes its value on $M$ by a
+map $M\to L$. This describes the relative tangent bundle along
+the section, which is its normal bundle. Thus
+\[
+ N_{C/S}=M^\vee\otimes L,\qquad C^2=2\deg L-\deg\mathcal E.
+\]
+Write $\xi=c_1(\cO_S(1))$ and $F$ for the class of a fibre.
+The projective bundle formula says that $H^*(S,\QQ)$ is free
+over $H^*(B,\QQ)$ with basis $1,\xi$, subject to the relation
+$\xi^2=\pi^*c_1(\mathcal E)\xi$. In particular $H^1(S)$ comes
+entirely from $B$, and $\xi F=1$.
+
+\begin{proposition}
+If $g(B)>0$, every automorphism $u$ of $S$ induces an
+automorphism $v$ of $B$. The action of $u$ on rational
+cohomology is trivial precisely when $v^*$ fixes $H^1(B,\QQ)$
+pointwise.
+\end{proposition}
+\begin{proof}
+By Riemann--Hurwitz, every map $\PP^1\to B$ is constant.
+Hence $\pi u$ is constant on each fibre. To see that the
+resulting map on $B$ is regular, compose $\pi u$ with a
+section. A point on the generic projective line gives a
+rational section, which extends by properness over the smooth
+base curve. Applying the argument to $u^{-1}$ gives the inverse
+of $v$.
+
+We have $u^*F=F$. The class $u^*\xi$ has degree one on a
+fibre, so it equals $\xi+cF$ for some $c\in\QQ$. Squaring
+and using preservation of intersection numbers gives
+$\xi^2=\xi^2+2c$, hence $c=0$. All that remains is the action
+on the base, where degrees zero and two are fixed.
+\end{proof}
+
+For $g(B)\ge2$ the action on $H^1(B)$ determines $v$ by the
+curve argument of Chapter~\ref{ch:6}. For $g(B)=1$ translations
+are invisible. On the product $B\times\PP^1$ every base translation lifts,
+and the entire $\operatorname{PGL}_2$ acting on the second
+factor is also invisible.
+
+On $\PP^1$ every vector bundle splits into line bundles.
+Tensoring both summands by the same line bundle preserves the
+projective bundle, so we arrive at
+\[
+              \FF_e=\PP_{\PP^1}(\cO\oplus\cO(e)),\qquad e\ge0 .
+\]
+The quotient to $\cO$ gives a section $C_0$ with square $-e$.
+The classes $C_0,F$ form a basis, with $C_0F=1$ and $F^2=0$.
+For an integral curve $D\ne C_0$ of class $aC_0+bF$ we have
+\[
+ a=DF\ge0,\qquad b-ae=DC_0\ge0,\qquad
+ D^2=a(2b-ae)\ge0 .
+\]
+Only $\FF_1$ is nonminimal. If $e>0$, every automorphism fixes
+the unique negative curve $C_0$. An image of $F$ must satisfy
+$b-ae=1$ and $a(2b-ae)=0$. Substitution gives $a=0,b=1$.
+Thus every automorphism acts trivially on cohomology and
+preserves the ruling $|F|$. On $\FF_0$ exchanging factors
+exchanges the two ruling classes.
+
+\begin{example}[An elementary transformation]
+Blow up a point $P$ of a fibre and contract the strict transform
+of that fibre, now of square $-1$. This elementary
+transformation\ix{elementary transformation} produces another
+projective line bundle. To check the assertion, take the kernel
+of $\mathcal E\to L_P$, where $L_P$ is the one-dimensional
+quotient at $P$, viewed as a sheaf supported at $\pi(P)$.
+In a local frame with parameter $t$ on $B$ the kernel has basis
+$t e_1,e_2$ if the quotient selects the first coordinate.
+Restriction to this kernel gives the rational map
+\[
+              (t,[x:y])\longmapsto(t,[t x:y]).
+\]
+Its base point is $t=y=0$. In the chart $x=1$ the ratio $[t:y]$
+is exactly the coordinate added by blowing up this point.
+The exceptional line maps isomorphically to the new fibre.
+The rest of the old fibre maps to $[0:1]$.
+
+On $\FF_e$, if $P\in C_0$, the section loses one in square on
+the blowup and misses the curve being contracted. Its final
+square $-e-1$ identifies the new surface as $\FF_{e+1}$.
+If $P\notin C_0$ and $e\ge1$, the section meets the contracted
+curve once and gains one in square, giving $\FF_{e-1}$.
+For the last step at $e=1$ observe that a section of square
+zero cannot occur on $\FF_d$ with $d>0$. Any section other than
+the negative one has class $C_0+bF$ with $b\ge d$, hence square
+at least $d$. In particular two different minimal rational
+surfaces can be related by these birational operations.
+\end{example}
+
+\topic{3}
+\roadmap{Can an automorphism be detected when all one-forms
+vanish and the canonical bundle is torsion?}
+{On a K3 surface a volume form controls the tangent weights at
+fixed points. Comparing the topological and holomorphic traces
+will prove faithfulness in degree two. For an Enriques surface
+we will identify exactly which classes its K3 cover adds to the
+test.}
+
+On a minimal complex projective surface with $\kappa=0$ the
+canonical bundle is torsion. The last column below gives its
+order in the Picard group. The Euler numbers follow from
+Noether's formula $12\chi=K_S^2+e(S)$ and $K_S^2=0$.
+\[
+\begin{array}{l|cccc}
+            &q&p_g&e(S)&\operatorname{ord}(K_S)\\ \hline
+ \text{abelian}      &2&1&0&1\\
+ \text{bielliptic}   &1&0&0&2,3,4,6\\
+ \text{K3}           &0&1&24&1\\
+ \text{Enriques}     &0&0&12&2
+\end{array}
+\]
+In the first row one-forms recover the linear part of an
+automorphism and leave the freedom to translate. In the second
+row the example of Chapter~\ref{ch:8} shows how several
+components of the kernel can arise. In the last two rows
+$H^1(S,\QQ)=0$. The key feature of a K3 surface\ix{K3 surface}
+is the nowhere vanishing two-form supplied by $K_S\simeq\cO_S$.
+
+\begin{theorem}\label{txt:srfk3}
+An automorphism of a complex projective K3 surface acting
+trivially on $H^2(S,\QQ)$ is the identity.
+\end{theorem}
+\begin{proof}
+Let $u$ be such an automorphism. Since $H^1$ and $H^3$ vanish,
+$u$ acts trivially in every degree. By
+Proposition~\ref{txt:srfkernel} this kernel has only finitely
+many connected components. Contraction with a volume form
+identifies $T_S$ with $\Omega_S^1$, so $H^0(S,T_S)=0$. The
+identity component has zero tangent space and is a point.
+Thus $u$ has finite order, which allows us to linearize it near
+each fixed point.
+
+Suppose $u\ne1$. It fixes the volume form since it fixes
+$H^{2,0}(S)$. Its derivative at a fixed point has determinant
+one. If one eigenvalue were one, both would be one. A finite
+order matrix with these eigenvalues is the identity, so
+linearization would give the identity on a neighbourhood and
+then on all of $S$. Thus all fixed points are isolated, with
+weights $\lambda,\lambda^{-1}$ and $|\lambda|=1$.
+
+The topological trace is $e(S)=24$, so there are $24$ fixed
+points. By \eqref{txt:srfptindex} each contributes
+\[
+       \frac{1}{(1-\lambda)(1-\lambda^{-1})}
+          =\frac{1}{|1-\lambda|^2}\ge\frac14
+\]
+to the structure sheaf index. Their sum is at least six.
+Yet $u$ fixes $H^0(S,\cO_S)$ and
+$H^2(S,\cO_S)=H^{0,2}(S)$, both one-dimensional, and
+$H^1(S,\cO_S)=0$. The index is two, a contradiction.
+\end{proof}
+
+This proves uniqueness of an automorphism with a given action.
+Existence of a map inducing a prescribed isometry is a separate
+question, addressed by Theorem~\ref{txt:k3tor}. There is also
+a version in which the target is unknown. Given a smooth
+connected projective source $X$ and a surjection to an unknown
+K3 surface, the subspace $f^*H^2(S,\QQ)\subseteq H^2(X,\QQ)$
+determines the surjection up to a unique target isomorphism
+by \supp{tor:holsymp}. Keeping only the subspace necessarily
+allows a change of target coordinates.
+
+For an Enriques surface\ix{Enriques surface} the nontrivial
+two-torsion bundle $K_S$ defines an unramified double cover
+by the algebra $\cO_S\oplus K_S^{-1}$, using a trivialization
+of $2K_S$. The cover is connected, since a split cover would
+have trivial trace-zero bundle. Its canonical bundle is trivial
+and its holomorphic Euler characteristic is two. Hence it has
+$q=0$ and is a K3 surface. Every automorphism of $S$ lifts.
+Indeed it preserves $K_S$ and a scalar adjustment makes the
+induced isomorphism respect the chosen square trivialization.
+
+How much of the action of a lift do we know? Pullback identifies
+$H^2(S,\QQ)$ with the invariant subspace of the deck involution.
+This has dimension $12-2=10$, while the K3 surface has second
+Betti number $24-2=22$. Even if the action downstairs is trivial,
+we still have a twelve-dimensional complementary space to
+check before applying Theorem~\ref{txt:srfk3} upstairs.
+
+\topic{4}
+\roadmap{How can a fibration be intrinsic to a surface and still
+leave infinitely many automorphisms undetected?}
+{The canonical bundle formula puts the pluricanonical map on the
+base of a genus-one fibration. We will interpret the generic
+fibre as a torsor and use a free quotient of a product to produce
+multiple fibres. Translations on the product then give a family
+with identical pullbacks.}
+
+A genus-one fibration\ix{genus-one fibration} here is a
+surjection $\pi:S\to B$ to a smooth projective curve with
+connected fibres and smooth general fibre of genus one. Assume
+it is relatively minimal, so no fibre contains a smooth
+rational curve of square $-1$. At a point $b_i$ where the
+component multiplicities have greatest common divisor $m_i>1$,
+write $\pi^*b_i=m_iF_i$. The coefficients of $F_i$ have
+greatest common divisor one. Individual coefficients may still
+exceed one.
+
+The canonical bundle formula over $\CC$ \cite{txt:srfBarth,cor:ss}
+gives
+\[
+       K_S\sim\pi^*(K_B+L)+\sum_i(m_i-1)F_i,\qquad
+              L=(R^1\pi_*\cO_S)^\vee .
+\]
+Here $R^1\pi_*\cO_S$ is a line bundle. Since
+$\pi_*\cO_S=\cO_B$, Leray and Riemann--Roch on $B$ give
+\[
+      \chi(\cO_S)=\chi(\cO_B)-\chi(L^{-1})=\deg L .
+\]
+For any $m$ divisible by all $m_i$ the divisor $mK_S$ is
+pulled back from a divisor on $B$ of degree $m\delta$, where
+\[
+        \delta=2g(B)-2+\chi(\cO_S)+\sum_i(1-1/m_i).
+\]
+It follows that $K_S^2=0$. If $\delta>0$, the divisor on $B$
+is very ample for all large divisible $m$. Every section of
+its pullback comes from $B$ by the projection formula. Thus
+$\phi_m$ recovers $\pi$ followed by an embedding of $B$.
+If $\delta\le0$, these multiples have at most one section.
+Any two independent sections at another level would yield two
+independent powers at a divisible level, so $\kappa=1$ forces
+$\delta>0$. This explains why every automorphism in the third
+row of the classification preserves the fibration up to an
+automorphism of $B$.
+
+Let $C$ be the generic fibre over $K=\CC(B)$. Its
+Jacobian\ix{Jacobian fibration} $J=\operatorname{Pic}^0(C)$ is
+an elliptic curve over $K$. The curve $C$ is a torsor under
+$J$, meaning that the group acts simply transitively on
+geometric points. Over $\overline K$ an origin $O$ identifies
+$C$ with $J$ by $P\mapsto\cO(P-O)$. Changing $O$ translates
+the identification. The resulting action of $J$ on $C$ is
+independent of that translation and descends to $K$. To choose
+an origin over $K$ we need a $K$-point, equivalently a section
+of $\pi$ by properness over the smooth base.
+
+\begin{example}[A missing section and many translations]
+Take a hyperelliptic curve $D$ of genus $g\ge2$ with involution
+$\iota$, and a nonzero point $a$ of order two on an elliptic
+curve $E$. The action defining
+\[
+          S=(D\times E)/\langle(\iota,t_a)\rangle,\qquad
+          t_a(y)=y+a ,
+\]
+is free because $t_a$ has no fixed point. The quotient map is
+therefore \'etale. Projection to $D/\iota=\PP^1$ gives a
+genus-one fibration. Over each of the $2g+2$ branch values we
+get twice a smooth elliptic curve. Indeed the base map upstairs
+is locally $t\mapsto t^2$ and the \'etale quotient preserves
+the multiplicity. A section would meet this fibre in degree
+one, impossible for twice an integral divisor.
+
+The generic Jacobian is constant, since the gluing on $E$ uses
+translations and these act trivially on $\operatorname{Pic}^0(E)$.
+The product has $\chi(\cO)=0$, hence so does its \'etale
+quotient. A rational curve would lift after normalization to
+the product because $\PP^1$ has no connected \'etale cover of
+degree greater than one. Neither factor admits a nonconstant
+map from $\PP^1$, so the surface is minimal. Substitution gives
+$\delta=-2+(2g+2)/2=g-1>0$ and $\kappa(S)=1$.
+Every translation on $E$ commutes with the defining involution.
+These translations descend to distinct maps, as can be seen on
+a general fibre. Their pullbacks coincide since they form a
+connected family.
+
+We can even compute the whole rational cohomology ring. The
+invariant part of $H^1(D,\QQ)$ is $H^1(\PP^1,\QQ)=0$ and the
+involution fixes degrees zero and two. Translation on $E$ acts
+trivially. The quotient theorem and K\"unneth formula give
+\[
+           H^*(S,\QQ)\simeq
+              H^*(\PP^1,\QQ)\otimes H^*(E,\QQ).
+\]
+The ruled surface $\PP^1\times E$ has exactly this algebra and
+Kodaira dimension $-\infty$. Thus the rational cohomology
+algebra alone need not even determine the row of the
+classification.
+\end{example}
+
+Finally, a translation on each individual fibre need not act
+trivially on the total space. On $B\times E$ let $h:B\to E$
+be a section in product coordinates. The map
+$(b,y)\mapsto (b,y+h(b))$ pulls a nonzero invariant one-form
+$\theta$ on $E$ back to
+\[
+       \operatorname{pr}_2^*\theta+\operatorname{pr}_1^*h^*\theta .
+\]
+The second term is zero on every fibre. On the surface it
+vanishes exactly when $h$ is constant. Thus a test on every fibre can still miss the
+variation of a map in the direction of the base.
+
+\begin{problems}
+\item\label{problem:11.1} Compute $K_{\FF_e}$ by pairing it with $F$ and $C_0$.
+Determine the integers $e\ge0$ for which $-K_{\FF_e}$ is ample.
+\item\label{problem:11.2} Starting on $\FF_2$, make two elementary transformations
+away from the successive negative sections. Track their squares.
+Why can the resulting birational identification with $\FF_0$
+never be an isomorphism?
+\item\worked{11.3} A nonidentity symplectic involution of a K3 surface fixes
+the holomorphic two-form. Determine its number of fixed points
+and its trace on $H^2$. Which step of Theorem~\ref{txt:srfk3}
+changes?
+\item\label{problem:11.4} Prove that $g(B)\le q(S)\le g(B)+1$ for a genus-one
+fibration. Why does the upper bound concern restriction to a
+single general fibre?
+\end{problems}
+\hint{4}{Holomorphic one-forms on $S$ are closed, hence restrict
+to flat cohomology classes on the smooth fibres. If the class
+vanishes on one general fibre it vanishes on all smooth fibres.
+The form then comes from the base on its smooth open. A pole of
+order $k\ge1$ at a missing value would have order
+$-mk+m-1<0$ upstairs along a component of multiplicity $m$.}
+\reading{Beauville \cite{txt:srfBeauville} gives a concise route
+through the algebraic classification. For genus-one fibrations
+and elliptic surfaces see \cite{txt:srfBarth,cor:ss}.
+Chapter~\ref{ch:21} treats the stronger problem of realizing
+a Hodge isometry of K3 surfaces. For estimates valid on both
+minimal surfaces and their blowups, see \supp{srf:affineclassification}.}

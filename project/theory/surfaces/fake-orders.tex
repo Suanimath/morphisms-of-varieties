@@ -1,0 +1,166 @@
+\section{The two possible cyclic orders on a fake quadric}
+\label{srf:fq}
+\roadmap{For which $r\ge2$ can a cyclic action of order $2^r$ act
+nontrivially on the cohomology of a fake quadric?}{The unique involution in the cyclic group has four fixed points,
+and Lefschetz traces determine the local weights at those points. Bicanonical evaluation
+excludes orders at least sixteen. We then turn the remaining orders
+into lifting tests on prescribed quotient surfaces, keeping the
+order-eight existence question separate.}
+
+Here a fake quadric is a smooth minimal complex projective surface
+of general type with $p_g=q=0$ and $K_S^2=8$. Unlike the elliptic
+ramification curve at $K_S^2=7$, the possible fixed loci for the
+actions below are finite. We give the local calculation from
+\cite[pp.~6--8]{srf:FQ} to identify precisely when the Du Val
+analysis applies.
+
+\begin{proposition}\label{srf:eight}
+Let $S$ be a fake quadric and $g$ an automorphism of order
+$m=2^r\geq4$ acting nontrivially on cohomology. Then $m=4$ or $8$.
+The quotient map is quasi-\'etale. For $m=4$ one obtains exactly the
+covers of Corollary~\ref{srf:rankone} with $t=2$ and $K_T$ ample.
+For $m=8$ the quotient has
+\[
+ K_T\text{ ample},\qquad K_T^2=1,\qquad b_2(T)=1,\qquad
+ \operatorname{Sing}(T)=2\cdot\tfrac18(1,5)+A_3 .
+\]
+Here $\tfrac18(1,5)$ denotes the cyclic quotient with generator
+$(x,y)\mapsto(\zeta x,\zeta^5y)$ for $\zeta$ primitive of order eight.
+
+Conversely, fix a normal projective $T$ with the indicated invariants
+for $m=8$, with minimal resolution $W$ having $p_g=q=0$.
+Use the groups of \eqref{srf:picseq}. Let $h$ be the number of cyclic
+order-eight subgroups $D'\subseteq D$ projecting onto each local factor
+for which the restriction of \eqref{srf:picseq} to $D'$ splits.
+Let $\mathcal C_8(T)$ be the set of isomorphism classes over $T$
+of connected smooth cyclic covers of degree eight, unmarked and
+\'etale over $T_{\rm reg}$. Then
+\[
+ 0\leq h\leq 2,\qquad
+ \#\mathcal C_8(T)=h\,|\operatorname{Pic}(W)[8]|.
+\]
+Each source is a fake quadric, and all four generators of its deck
+group induce the same nonidentity action on cohomology.
+\end{proposition}
+
+\begin{proof}
+Set $s=g^{m/2}$. Then $s\in A_S$ by Lemma~\ref{srf:small}.
+Its fixed divisor has square zero by \eqref{srf:involution}, and its
+class lies in the $g$-invariant line spanned by $K_S$, so it is zero.
+The four fixed points of $s$ contain the fixed set of every nonidentity
+power of $g$. By the traces on $H^2$, odd powers fix two points
+$p_1,p_2$ and nonidentity even powers fix all four. Write $q_1,q_2$
+for the two points exchanged.
+
+Let $(a,b),(c,d)$ be the tangent weights of $g$ at $p_1,p_2$.
+All are primitive since their $m/2$-th powers are $-1$.
+Put $A=a+b$, $B=c+d$, $u=ab$, $v=cd$.
+The holomorphic formulas for $g$ and $gs$ give
+$(u-A)(v-B)=(u+A)(v+B)=1$. Thus $uB+vA=0$ and $uv+AB=1$. Divide the
+first equation by $uv$ and use $\bar A=A/u$ and $\bar B=B/v$ to
+obtain $A=-B$. If $A\ne0$, then $u=v$ and $u-u^{-1}=|A|^2$. This is
+impossible, since the left side is purely imaginary and the right
+side strictly positive. Hence $A=B=0$ and $uv=1$, giving the pairs
+$(\zeta,-\zeta),(\zeta^{-1},-\zeta^{-1})$ after interchanging
+weights if necessary.
+The weights of $g^2$ at both $q_j$ agree. Writing them as
+$(\alpha,\beta)$, the formula for $g^2$ yields
+$(1-\alpha)(1-\beta)=(1-\zeta^2)(1-\zeta^{-2})$.
+Conjugation gives $\alpha\beta=1$, so the weights are
+$(\zeta^2,\zeta^{-2})$.
+
+For a character $\chi(g)=\zeta$ and $\epsilon=\chi^{m/2}$,
+substitution in \eqref{srf:local} for all nonidentity powers gives
+\[
+ [H^0(S,2K_S)]
+ =1+2\epsilon+(1+\epsilon)(\chi+\chi^{-1})
+            +\epsilon(\chi^2+\chi^{-2}).
+\]
+Indeed, for $z=\zeta^j$ the trace at $g^j$ is $-1-z^2-z^{-2}$
+when $j$ is odd and $3+2(z+z^{-1})+z^2+z^{-2}$ when $j$ is even.
+At the identity this gives the dimension nine. Evaluation at $p_1$
+requires the weight $\chi^4$, since the weight of the canonical
+line there is $-\zeta^2$. The bicanonical system is base point free
+by Reider's theorem \cite{srf:Reider}. Indeed $K_S$ is nef,
+$K_S^2\geq5$, and both exceptional pairs $(K_SD,D^2)=(0,-1),(1,0)$
+contradict the evenness of $K_SD+D^2$. A section nonzero at $p_1$
+therefore forces this character to occur, whereas it is absent when
+$m\geq16$.
+
+For $m=4$ the weights give two $A_3$ points and one $A_1$.
+For $m=8$ the two full stabilizers have weights of type
+$\tfrac18(1,5)$ and the remaining orbit has type $A_3$.
+The ampleness assertion of \cite[p.~1]{srf:FQ} also follows here
+from the action. By Lemma~\ref{srf:small} the lattice is even, and
+the only possible classes of curves of canonical degree zero are
+the two opposite roots $\pm(L_1-L_2)$, by adjunction and the index
+theorem. The action interchanges them. They cannot both be
+effective, so $K_S$ is ample by Nakai--Moishezon. Ampleness
+descends under finite pullback.
+The invariant rank is one. The resolution of the quotient has
+$p_g=q=0$ by rationality of quotient singularities.
+
+For the converse with $m=8$, the exceptional lattice has two chains
+of self-intersections $(-2,-3,-2)$, since $8/5=[2,3,2]$ in the
+negative continued fraction convention, and one negative $A_3$.
+The proof of Lemma~\ref{srf:pic} still gives the short exact sequence
+and the local projections. Only the parity assertion about the
+quadratic form is dropped. We have
+\[
+ R^\vee/R\simeq C_8^2\times C_4,\qquad
+ |D|^2\leq |R^\vee/R|=256
+\]
+by integrality of $\overline R$ and the determinant formula.
+The exponent divides eight. If $D$ contains a cyclic subgroup
+of order eight it is either $C_8$ or $C_8\times C_2$. The latter
+has two cyclic subgroups of order eight. A smooth cover must have
+full projection at each singularity. Projection at just one of the
+two order-eight points already makes the map of its character group
+to $D$ injective. Conversely a splitting over such a $D'$ produces a
+smooth connected cover by exactly the local argument of
+Theorem~\ref{srf:splitting}, with the indicated weights in the local
+action. Distinct splittings give distinct images, proving the count.
+
+For the source, $K_S^2=8$, $K_S$ is ample, and
+$e(S)=8(3-2\cdot7/8-3/4)=4$. Thus $\chi(\mathcal O_S)=1$.
+Rank one gives $q=0$ by the real argument of
+Lemma~\ref{srf:isotropy}, and $b_2(S)=2$ forces nontrivial action.
+The same reasoning or Corollary~\ref{srf:rankone} proves the converse
+at $m=4$.
+\end{proof}
+
+\begin{remark}
+The criterion for order eight tests a prescribed normal target. It
+does not construct one. The exclusion of a nontrivial involution on
+cohomology in \cite[Proposition~2.2]{srf:FQ} is a separate
+involution theorem. The proof above starts at order four, where the
+terminal involution already acts trivially by the lattice calculation.
+\end{remark}
+
+\begin{remark}[The two order-four actions]
+\label{srf:characters}
+For a generator $g$ with normal weight $i$ along the elliptic curve
+in Theorem~\ref{srf:camp}, the virtual character of
+$\sum_j(-1)^j H^j(S,T_S)$ has multiplicities $(0,1,2,1)$ on the
+characters with values $(1,-1,i,-i)$. In the order-four fake quadric
+case the multiplicities are $(1,1,2,2)$.
+Indeed a fixed elliptic curve of square $-1$ with normal weight
+$\lambda$ contributes
+\[
+ -\frac{\lambda^{-1}}{1-\lambda}
+       +\frac{(1+\lambda^{-1})\lambda}{(1-\lambda)^2}
+\]
+by applying the curve formula to the tangent and normal lines with
+pullback weights $1,\lambda^{-1}$. The three mixed points give zero.
+At $g^2$ the curve contributes $1/2$ and the five points each
+$-1/2$. Hence the traces at $1,g,g^2,g^3$ are
+$(4,-1+i,-2,-1-i)$, respectively. For the fake quadric they are
+$(6,0,-2,0)$ by the preceding calculation.
+These are differences of multiplicities, and alone give no positive
+lower bound for the tangent space in either case. An independent
+calculation of $H^2(S,T_S)$, dually $H^0(S,\Omega^1_S\otimes K_S)$,
+would separate the tangent multiplicities. For the invariant part
+of the rational construction see Theorem~\ref{cor:clusterrigid}. No
+general unobstructedness conclusion follows from the character
+calculation.
+\end{remark}

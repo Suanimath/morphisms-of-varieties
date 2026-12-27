@@ -1,0 +1,133 @@
+\section{How many general points suffice?}
+\label{cor:markedpairs}
+\roadmap{How many general target values force two surjections
+with the same pullback to agree?}
+{When pair degrees are bounded we lift both maps to the
+fixed Galois cover of a finite quotient of the target.
+Coincidence at each marked value requires an automorphism
+to take a chosen lift into its deck orbit. We bound the
+number of such conditions needed to force a deck transformation.}
+
+Here we prescribe the points on the target. A different
+source point witnessing each coincidence may be chosen
+after the two maps are given. The same target points work
+for every source, even when the space of maps has positive
+dimension. Theorem~\ref{srf:pointmodel} treats special
+centres without a boundedness assumption.
+
+Fix the diagram of Theorem~\ref{cor:paircriterion}, put
+$B=B_p$ and $F=\operatorname{Aut}(T/Q)$, and write
+$\delta$ for the dimension of the stabilizer in $B$ of a
+general point of $T$. Define $l(B,F)$ as the least positive
+integer $l$ such that, on a nonempty open of $T^l$,
+\begin{equation}\label{cor:markedgroup}
+   \{b\in B : b t_i\in F t_i\quad(1\le i\le l)\}=F .
+\end{equation}
+Only geometric points are used.
+
+\begin{lemma}\label{cor:markeddim}
+For an algebraic group of finite type acting faithfully on
+an integral variety and a finite subgroup $F$, one has
+\[
+                  l(B,F)\le\min\{\dim B+1,\ \delta+2\}.
+\]
+If the action is free at a general point then $l(B,F)=1$.
+These conclusions hold over any algebraically closed field,
+using reduced groups and faithfulness on geometric points.
+\end{lemma}
+\begin{proof}
+For a fixed $b\notin F$ the points with $bt\in Ft$ lie
+in a finite union of proper closed subsets, the fixed
+loci of $c^{-1}b$ for $c\in F$. The incidence variety of
+such $b$ with $l$ points thus has dimension at most
+$\dim B+l(\dim T-1)$. Its projection is not dense for
+$l>\dim B$. Alternatively fix the first point generally.
+The candidates for $b$ then lie in finitely many translates
+of a group of dimension $\delta$. The same argument for
+the remaining points gives the second bound, by the fibre
+dimension theorem over the open of first points. The
+free case follows by cancelling the action on one point.
+\end{proof}
+
+For instance a faithful action of a semiabelian variety
+has trivial stabilizer at a general point. At a geometric
+generic point a nontrivial stabilizer on geometric points
+would contain a nonidentity torsion point. This is clear
+for a finite subgroup, and a positive-dimensional reduced
+identity component is semiabelian and has prime-to-the-
+characteristic torsion. All torsion points are defined
+over the original algebraically closed field by finiteness
+of the multiplication kernels. Such a point would then
+fix the whole variety. Constructibility of the locus of
+nontrivial stabilizers on points gives the assertion on an
+open set.
+
+\begin{theorem}[Recovery from coincidences]\label{cor:markedrecovery}
+Let $Y$ be normal projective with $J_2(Y)<\infty$. For
+$l=l(B,F)$ general points $y_1,\ldots,y_l$ of $Y$, any
+two surjections $f,g:X\to Y$ from one integral projective
+source with $P(f)=P(g)$ coincide
+if for each $i$ some $x_i$ satisfies
+\[
+                              f(x_i)=g(x_i)=y_i .
+\]
+If $\dim Y\ge2$, blowing up those points gives a model
+$Y'$ with $M_{Y'}=1$. In particular, two general points
+suffice when $B^0$ is semiabelian, and one when $B$ itself
+is semiabelian.
+\end{theorem}
+\begin{proof}
+Choose the $q(y_i)$ in the \'etale locus of $q$ and so
+that every tuple $t_i\in p^{-1}q(y_i)$ satisfies
+\eqref{cor:markedgroup}. The latter condition holds on a
+nonempty open. Indeed the complement of a good open
+in $T^l$ is a proper closed subset, and its image under
+the finite map $p^l$ is closed of smaller dimension in
+$Q^l$. We may also take the $y_i$ smooth and distinct. Lift
+$f,g$ as in the pair criterion. Above each $x_i$ choose
+a point of the common cover and apply $h$ to it to obtain
+$t_i$. Then $pbt_i=pt_i$. The fibres of the Galois
+quotient are $F$-orbits on points, so $b\in F$ and
+$qf=qg$. Two sections of a finite \'etale cover on an
+integral open agreeing at one point agree everywhere
+there. Separatedness gives $f=g$.
+
+For the blowup apply this result to the blowdowns of two
+maps with equal pure pullbacks. On the normalization of
+the source the pulled back exceptional divisors agree by
+Theorem~\ref{cor:negative}. Each gives the required common
+value. The blowup is an isomorphism off the centres,
+so the two maps agree by dominance. The last assertions
+use Lemma~\ref{cor:markeddim} and the observation preceding
+the theorem.
+\end{proof}
+
+\begin{remark}
+In this argument one can use any diagram satisfying the
+pair criterion. Only single coincidences over the prescribed
+values are required. Equality of the orders of both ideals
+in Proposition~\ref{cor:pointcount} gives the more precise
+answer for a specified, possibly exceptional choice of
+centres.
+\end{remark}
+
+\begin{corollary}\label{cor:albpoint}
+If $Y$ admits a morphism $a:Y\to A$ to an abelian variety
+generically finite onto its image and $\dim Y\ge2$, one
+general point $y$ gives $M_{Y_y}=1$, with no hypothesis
+on $J_2$. On the blowup it suffices to compare the actions
+in degree one from $A$ and the numerical exceptional class.
+\end{corollary}
+\begin{proof}
+Over an open of $a(Y)$ the map to its image is finite
+\'etale. Choose $y$ over it. For any two surjections to
+$Y_y$ with the same action in degree one from $A$, the
+composites to $A$ differ by a translation. Check this on
+a resolution of the source using invariant one-forms. A
+common value over $y$ kills that translation. The two
+blowdowns then agree by separation of sheets over the
+chosen open. Thus for distinct maps the two inverse images
+of the exceptional divisor are disjoint, and the argument
+with negative intersections in Theorem~\ref{cor:onepointfinite}
+applies.
+\end{proof}

@@ -1,0 +1,434 @@
+\section{Morphisms and the information retained by pullback}\label{gen:foundations}
+\roadmap{Which part of a morphism can one recover from its pullback on
+cohomology, even when the source or the image is singular?}{We first separate the problem of realizing an
+operator from that of describing its fibre in the space of maps.
+For a proper source, the pullback of one ample class identifies
+the curves that the map contracts. Stein factorization then
+reduces recovery to finite morphisms, and the weight filtration
+specifies when passing to a smooth cover loses information.}
+
+We start with morphisms over a field. In the purely algebraic
+statements, a variety is an integral separated scheme of
+finite type over an algebraically closed field $k$. For a test scheme $T$, write
+\[
+ \mathrm{Mor}(X,Y)(T)=\mathrm{Hom}_T(X_T,Y_T),\qquad X_T=X\times_k T.
+\]
+The symbol $\mathrm{Mor}(X,Y)$ denotes a functor before we
+know whether a scheme represents it. In particular we may test
+it on $T=\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ to study
+first order deformations. When introducing cohomology, we take
+$k=\mathbb C$ and use ordinary rational Betti cohomology unless
+we specify coefficients.
+
+\subsection{What is the inverse problem?}
+Suppose we know how an unknown map $f:X\to Y$ acts on an
+invariant $I$. We want to find every map with that same action.
+To keep track of the direction of the arrows, suppose $I$ is
+contravariant. For a proposed action
+$u:I(Y)\to I(X)$ put
+\[
+ R_I(X,Y;u)=\{f:X\longrightarrow Y\mid I(f)=u\}.
+\]
+\emph{Realization} asks whether $R_I(X,Y;u)$ is nonempty.
+\emph{Recovery} asks how its members vary, and which of them
+differ by automorphisms of the source or the target. A singleton
+answers the set-theoretic uniqueness question. A nonzero tangent
+space at its only point would still indicate ambiguity over
+the dual numbers.
+
+To pose either question for families, we must say how to
+transport $u$. For fixed varieties and a locally constant
+realization we impose the condition on geometric fibres. Thus
+a family over a nonreduced scheme belongs to the specified
+fibre whenever its reduction does. We retain all the
+infinitesimal structure of the space of maps along this locus.
+
+Composition makes these problems simultaneous. If $v:I(Z)\to I(Y)$,
+there is a map
+\[
+ R_I(X,Y;u)\times R_I(Y,Z;v)\longrightarrow R_I(X,Z;uv).
+\]
+For an endomorphism the iterates have actions $u^d$. Distinct maps in a
+single fibre also have equal actions on all their corresponding iterates.
+Thus adding the powers of an action to the data cannot separate them.
+For a finer contravariant invariant $J$ with $I=FJ$, one has a disjoint
+union over all arrows $w$ with $F(w)=u$ of the fibres $R_J(X,Y;w)$.
+The content of a comparison theorem is to describe the possible $w$ and
+their realizations geometrically.
+
+Two exact descriptions apply without smoothness, dimension or
+properness conditions.
+\begin{enumerate}
+\item Graphs identify the morphisms with closed subschemes of $X\times Y$
+whose first projection is an isomorphism. This holds over every base,
+and composition is the fibre product of graphs over the middle variety
+followed by projection.
+\item Bhatt's tensor reconstruction theorem
+\cite[Theorem 1.5]{gen:bhatt} identifies maps with exact symmetric
+monoidal pullback functors $\mathrm{Perf}(Y)\to\mathrm{Perf}(X)$ in the
+sense of stable $\infty$-categories. For maps over $k$, take the fibre
+over the prescribed structure functor from $\mathrm{Perf}(k)$. For families, apply the same result to the structure functor
+from the base, locally over affine opens of the parameter scheme. An equivalence of underlying triangulated categories carries less
+specified structure.
+\end{enumerate}
+Later we give tests for a kernel or a homology class to come from a
+graph. First we describe the part of a map which can be recovered before
+trying to reconstruct the graph.
+
+\subsection{Two descent statements}
+
+To compare maps it is often convenient to replace $X$ by a
+cover $r:Z\to X$. We must then recognize which maps on $Z$
+come from $X$. There are two potential obstructions. Values
+can disagree over a point of $X$, and a function regular
+upstairs can fail to be regular downstairs. The direct image
+$r_*\mathcal O_Z$ detects the second obstruction.
+
+\begin{lemma}\label{gen:descent}
+Let $r:Z\to X$ be proper surjective with
+$\mathcal O_X\simeq r_*\mathcal O_Z$. For any $k$-scheme $T$, a
+$T$-map $h:Z_T\to Y_T$ descends uniquely along $r_T$ if and only if it
+is constant on the underlying points of every geometric fibre of $r_T$.
+\end{lemma}
+\begin{proof}
+The equality of structure sheaves persists after extension by $T$
+by flat base change over $k$. For a point downstairs choose an affine
+open in $Y$ containing the image of its fibre. The image under $r_T$
+of the complement of the inverse image of this affine open is closed.
+On the complementary neighbourhood downstairs all the affine coordinate
+functions of $h$ therefore descend. They satisfy the defining relations
+because pullback on functions is injective. The resulting local maps
+agree on overlaps, by surjectivity on points and the same injectivity.
+\end{proof}
+
+For a normalization or a finite cover the equality of structure sheaves
+can fail. We give an explicit scheme-theoretic descent test, including
+infinitesimal parameters. The use of fixed varieties over a field in
+the next proposition is essential to the proof.
+
+\begin{proposition}\label{gen:closed-descent}
+Let $X$ be proper over $k$ and let $r:Z\to X$ be proper surjective.
+Precomposition
+\[
+ \mathrm{Mor}(X,Y)\longrightarrow \mathrm{Mor}(Z,Y)
+\]
+is representable by closed immersions. On maps constant on geometric
+fibres, the further equations are the vanishing of coordinate functions
+modulo $\mathcal O_X$ in $r_*\mathcal O_Z$ on affine neighbourhoods.
+\end{proposition}
+\begin{proof}
+Put $\mathcal Q=r_*\mathcal O_Z/\mathcal O_X$. Dominance gives the
+injection used in this quotient. Coherence follows from properness and
+the entire sequence commutes with extension of scalars from $k$.
+Surjectivity and the injection give uniqueness of any descended map,
+even after an arbitrary change of test scheme.
+
+Fix $h:Z_T\to Y_T$. For each pair of $k$-points of $Z$ over a common
+point of $X$, impose equality of the two induced maps $T\to Y$. These
+are closed conditions by separatedness. Intersect them as closed
+subschemes. On this intersection $h$ is constant on geometric fibres.
+Indeed the $k$-points of $Z\times_X Z$ remain dense in the underlying
+space after any extension to an algebraically closed field. On affine
+opens this follows by expanding the coefficients of a function in a
+$k$-linearly independent set and applying the Nullstellensatz on the
+reduction. We henceforth replace $T$ by the intersection.
+
+Work near $t\in T$, with $T=\operatorname{Spec} B$. Near each point of
+$X_t$, properness of $r_T$ as in Lemma~\ref{gen:descent} gives a
+principal open $D(s)\subset U\times T$, where $U=\operatorname{Spec} A$
+and $s\in A\otimes_k B$, such that $h$ on $r_T^{-1}D(s)$ takes values
+in an affine open $V$ of $Y$. Set $M=\mathcal Q(U)$. We explain how
+to shrink $U$ and $T$ around the points in question so that for
+\emph{every} $B$-algebra $B'$ the map
+\[
+ M\otimes_k B'\longrightarrow (M\otimes_k B')_s
+\]
+is injective.
+
+Take a finite prime filtration of the finite $A$-module $M$. Discard
+the factors $A/\mathfrak p$ whose supports miss the projected point
+of $U$ by shrinking to a principal neighbourhood. For each remaining
+factor the expansion of $s$ in a $k$-basis of $A/\mathfrak p$ has a
+coefficient nonzero at $t$, since $s$ is nonzero at our point of $X_t$.
+Invert one such coefficient for each factor on $T$. Multiplication by
+$s$ is now injective on $(A/\mathfrak p)\otimes_k B'$. To see this,
+any proposed relation is defined over a finitely generated
+$k$-subalgebra of $B'$ containing the coefficients and the chosen
+inverses. Filter that algebra by a prime filtration as a module over
+itself. On each quotient the tensor product with $A/\mathfrak p$ is
+a domain, since $k$ is algebraically closed, and $s$ is nonzero by the
+unit coefficient. Exactness over $k$ gives the assertion through both
+filtrations, and hence the required localization injection.
+
+For each of finitely many coordinate generators of $V$ its image
+modulo functions from downstairs on $D(s)$ is some $m/s^a$ with
+$m\in M\otimes_k B$. After base change to $B'$ it vanishes precisely
+when $m$ does, a closed condition given by the coefficients of $m$ in
+a $k$-basis of $M$. Take finitely many such patches covering $X_t$.
+After shrinking $T$ again they cover $X_T$ by properness of $X$.
+On the resulting closed subscheme the coordinates descend, satisfy
+all relations, and glue uniquely as in Lemma~\ref{gen:descent}. These
+conditions are necessary after every base change, so the local closed
+subschemes glue by their universal property.
+\end{proof}
+
+\begin{example}
+Let $r:\mathbb P^1\to X$ normalize a cuspidal cubic and
+take $h=1_{\mathbb P^1}$. Every geometric fibre of $r$ has only
+one underlying point, so $h$ passes the first test. Near the cusp
+the inclusion of local rings is
+\[
+           k[t^2,t^3]_{(t^2,t^3)}\subset k[t]_{(t)} .
+\]
+The coordinate $t$ has nonzero image in the quotient. Thus
+$h$ fails the second test, and $r$ has no inverse morphism.
+\end{example}
+
+\subsection{Weights and the information lost on a resolution}
+
+A resolution lets us use smooth geometry, but pulling a class
+back to a resolution can kill it. To measure this loss, let
+$W_\bullet$ denote Deligne's weight filtration. For a proper
+complex variety $X$ define the graded algebra
+\[
+ P^i(X)=H^i(X)/W_{i-1}H^i(X)=\operatorname{Gr}^W_i H^i(X),
+ \qquad P(X)=\bigoplus_i P^i(X).
+\]
+The weights on $H^i(X)$ are at most $i$, and cup product respects
+weights, so the discarded spaces form a graded ideal. Here and below
+an arrow on these quotients is written $P(f)$.
+
+\begin{proposition}\label{gen:pure}
+Let $r:Z\to X$ be a surjection of proper complex varieties.
+Then $P(r)$ is injective. If $Z$ is smooth, its image in $H^i(Z)$
+is the equalizer of the two pullbacks to $H^i(Z\times_X Z)$.
+For maps $f,g:X\to Y$ with $X,Y$ proper, equality $P(f)=P(g)$
+is equivalent to $f^*=g^*$ whenever at least one of $X,Y$ is smooth.
+If $X$ is proper and $Y$ is smooth, possibly open, the equality of
+the pullbacks can always be tested after any such $r$.
+\end{proposition}
+\begin{proof}
+For $Z$ smooth and proper, Deligne's descent sequence
+\cite[III, Propositions 8.2.4--8.2.5]{gen:deligne} is exact at
+the first two nonzero terms of
+\[
+  0\longrightarrow P^i(X)\xrightarrow{\,r^*\,} H^i(Z)
+       \xrightarrow{\mathrm{pr}_1^*-\mathrm{pr}_2^*}
+                                  H^i(Z\times_X Z).
+\]
+In particular both copies of a class must agree on the full
+fibre product, including over the exceptional locus. For general $Z$, compose
+with a smooth projective modification of $Z$, using Chow's lemma and
+resolution of singularities \cite{gen:stacks,gen:hironaka}. The composite
+is injective on the quotient, so the first pullback is injective there.
+
+A morphism of mixed Hodge structures is strict for the weight filtration.
+In particular it vanishes if every map on its weight graded pieces
+vanishes, by applying strictness to its image. Apply this to $f^*-g^*$.
+When $X$ or $Y$ is smooth proper the only possible common weight
+in degree $i$ is $i$. When $Y$ is smooth and open its weights are
+at least $i$, and the same conclusion holds for $X$ proper. Vanishing
+after $r$ can be tested on the graded piece of weight $i$ by the first
+assertion.
+\end{proof}
+
+\begin{remark}
+When both ends are singular and proper, equality of all
+$\operatorname{Gr}^W_j(f^*)$ suffices by the same strictness argument.
+Discarding $j<i$ can change the answer even for a normal projective
+surface, as shown in Example~\ref{gen:weights-example}.
+The functor $P$ has the advantage that every proper surjection acts
+injectively. Among graded quotients of ordinary cohomology with this
+property which agree with cohomology on smooth projective varieties it
+is forced. Indeed, pull back to a smooth projective modification. The
+kernel of the quotient must equal the kernel of this pullback, which
+is exactly $W_{i-1}$.
+\end{remark}
+
+\subsection{Recovering the contraction}
+
+Our first recovery step uses just the degree of a line bundle
+on each complete curve. We will show that these numbers determine
+the contraction in Stein factorization, leaving the finite arrow
+as the remaining unknown.
+
+For a map $f$ write $\mathcal C_f$ for the set of complete integral
+curves in its source that it contracts. Degrees on these curves define
+numerical equivalence for line bundles. We write $[L]$ for the resulting
+numerical class. For a proper map take its Stein factorization
+\cite[Tag 03GX]{gen:stacks}
+\[
+ X\xrightarrow{c_f}S_f=
+ \operatorname{Spec}_Y(f_*\mathcal O_X)\xrightarrow{u_f}Y.
+\]
+Here $c_f$ is proper surjective with geometrically connected fibres
+and $(c_f)_*\mathcal O_X=\mathcal O_{S_f}$, and $u_f$ is finite.
+The factorization includes the closed image of $f$ in the finite
+arrow. It is defined without a dominance hypothesis.
+
+\begin{theorem}\label{gen:stein}
+Let $f:X\to Y$ be proper and let $g:X\to Y'$ be any morphism.
+\begin{enumerate}
+\item $g$ factors through $c_f$ if and only if
+$\mathcal C_f\subseteq\mathcal C_g$. If $g$ is proper as well, equality
+of these sets is equivalent to the unique identification of the two
+Stein factorizations at the contraction stage, over which the two
+remaining maps are finite.
+\item If $X$ is proper, $Y$ is quasi-projective, and $H$ is ample on
+$Y$, put $c=c_f$, $S=S_f$, $u=u_f$,
+$D=[f^*H]$, $d=[u^*H]$. Then $S$ is projective. It is normal if
+$X$ is normal. Precomposition gives an isomorphism of functors
+\[
+ \{v:S\to Y\mid [v^*H]=d\}\ \xrightarrow{\ \sim\ }\
+ \{g:X\to Y\mid [g^*H]=D\}.
+\]
+The conditions in braces are imposed fibrewise on families. Every
+geometric map on the left is finite.
+\item Under the assumptions of (2), over $\mathbb C$, the
+ordinary pullback fibre through $f$
+corresponds on the left to $c^*v^*=f^*$. For $Y$ proper the fibre
+of $P(f)$ corresponds to $P(v)=P(u)$. If $Y$ is smooth, the ordinary
+fibre corresponds to $v^*=u^*$, including when $Y$ is open.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $g$ is nonconstant on the underlying points of a closed
+fibre of $c_f$. Since the fibre is proper and connected, at least
+one irreducible component has positive-dimensional image. We
+claim that $g$ is already nonconstant on a complete curve in it. Take a curve in a projective modification of the
+image which meets the isomorphism locus, then take a multisection in
+a projective modification of a dominating component of the corresponding
+fibre product. Its image in the original fibre is the required curve.
+Such a curve would lie in $\mathcal C_f\setminus\mathcal C_g$.
+Thus the inclusion of contracted curves makes $g$ constant on
+the points of every closed fibre. The two maps to $Y'$ on
+$X\times_{S_f}X$ agree on all closed points, hence on the
+reduction by separatedness. This gives constancy on geometric
+fibres as required in Lemma~\ref{gen:descent}. Conversely a
+factorization through $c_f$ plainly gives the inclusion, since
+the finite map $u_f$ contracts no curve. Applying
+the same argument to $c_g$ and $c_f$ in both directions gives inverse
+isomorphisms by uniqueness.
+
+For the second assertion $S$ is proper as a surjective image of $X$,
+and $u^*H$ is ample by finiteness. When $X$ is normal, sections on
+the inverse image of any nonempty affine open of $S$ form an
+integrally closed domain in their fraction field, which proves
+normality. A curve is contracted exactly when the degree of the pulled
+back ample bundle is zero. Thus the first assertion gives the desired
+factorization fibrewise. In a family, $c_T$ still satisfies
+Lemma~\ref{gen:descent}, so factorization holds over $T$ itself.
+Numerical pullback by $c$ is injective, since every curve downstairs
+is dominated by a complete curve upstairs by the multisection
+argument. Hence $[v^*H]=d$. This is an ample numerical class, so $v$
+contracts no curve. A proper map with this property is quasi-finite,
+hence finite. These proofs work on every geometric fibre.
+
+Finally the numerical class in the second assertion is fixed by
+ordinary pullback. It is fixed by pure pullback as well, since the
+degree of a divisor on a curve can be tested on its smooth
+normalization. The remaining statements follow from functoriality
+and Proposition~\ref{gen:pure}.
+\end{proof}
+
+In particular a fibre of the action does not in general fix the
+image inside the target. The finite arrow records this positioning.
+On the automorphism locus, by contrast, the fibre through an
+automorphism is a coset of the kernel of the action. For a surjective
+endomorphism of a projective variety, numerical pullback on
+$N^1(X)_{\mathbb R}$ is injective by the multisection argument and
+therefore surjective. A contracted curve would pair trivially with
+every divisor, contradicting ampleness. Such an endomorphism is
+finite, with no restriction on the order of its iterates.
+
+\begin{theorem}\label{gen:finitetype}
+For a proper complex variety $X$ and a quasi-projective $Y$, the functor
+$\mathrm{Mor}(X,Y)$ is a scheme locally of finite type. Each fixed
+numerical pullback class of one very ample bundle on $Y$ selects an
+open and closed quasi-projective subscheme of finite type. So does
+each fixed ordinary cohomology pullback, and likewise each fixed
+pure pullback when $Y$ is projective.
+\end{theorem}
+\begin{proof}
+For a smooth projective source $Z$ choose a very ample $A$ and
+embed $Y$ by a very ample bundle $H$ into a projective closure.
+Graphs in the product form an open subfunctor of the Hilbert functor
+\cite[Tags 0D1A, 0D1B]{gen:stacks}. Avoiding the boundary is open by
+properness of the graphs. The Hilbert polynomial in the product
+polarization is
+\[
+ t\longmapsto \chi(Z,(A\otimes g^*H)^{\otimes t}).
+\]
+It is determined by $[g^*H]$ by Riemann--Roch. This numerical class
+is constant on connected components by constancy of degrees on
+curves. A fixed class thus selects a union of components in one
+quasi-projective scheme of finite type.
+
+For general $X$, choose a smooth projective modification $r:Z\to X$.
+Use the closed immersion of Proposition~\ref{gen:closed-descent} and
+injectivity of $r^*$ on numerical classes. On a connected complex
+family of maps between fixed varieties the cohomological pullback is
+constant, by evaluating the family along paths in the analytification
+of the reduced parameter space. For a nonempty prescribed pullback
+fibre, choose one member to fix the numerical class as in
+Theorem~\ref{gen:stein}. The desired locus is a union of connected
+components in the resulting finite type scheme, with their full
+scheme structures.
+\end{proof}
+
+\subsection{Open varieties and boundary data}
+
+For a nonproper source, part of the map can escape detection by
+ordinary cohomology at the boundary. We first describe how to
+extend an individual map to suitable proper models. Two examples
+then show why this description alone does not bound a pullback
+fibre.
+
+\begin{proposition}\label{gen:open}
+Choose proper compactifications $X\subset\overline X$ and
+$Y\subset\overline Y$. Direct the proper modifications
+$p:X'\to\overline X$ which are isomorphisms over $X$ by domination,
+using integral $X'$. There is a canonical bijection
+\[
+ \varinjlim_p\{\bar f:X'\to\overline Y\mid \bar f(X)\subset Y\}
+ \ \simeq\ \mathrm{Hom}_k(X,Y).
+\]
+An individual $\bar f$ descends to $\overline X$ by the tests of
+Lemma~\ref{gen:descent} or Proposition~\ref{gen:closed-descent}, as
+applicable. In particular, if $\overline X$ is normal and the image under
+$\bar f$ of each fibre of $p$ contains no complete integral curve,
+then $\bar f$ descends. In characteristic zero the same conclusion
+holds when $\overline X$ is smooth and the projective target
+$\overline Y$ contains no rational curves.
+\end{proposition}
+\begin{proof}
+Compactifications exist by Nagata's theorem \cite{gen:stacks}. The
+reduced closure of the graph in $\overline X\times\overline Y$
+supplies a model for each map. The reduced closure of $X$ in a fibre
+product of any two models supplies a common refinement. Maps agreeing
+on $X$ agree on it by separatedness and reducedness. For the last
+claim, a proper birational map to a normal variety has direct image
+of the structure sheaf equal to the structure sheaf. Apply the curve
+criterion to $p$.
+
+In the smooth case resolve the rational map to $\overline Y$
+by principalizing its base ideal, using a sequence of blowups
+with smooth centres \cite[Theorem~1.0.1]{gen:hironaka}. Each
+nontrivial fibre of the last blowup is a projective space. Its
+lines must map to points, so Lemma~\ref{gen:descent} gives a map
+on the previous model. Descend successively and compare with
+$\bar f$ on the dense open $X$.
+\end{proof}
+
+For smooth complex $Y$, $W_iH^i(Y)$ is the image from a smooth proper
+compactification \cite[II, Corollary 3.2.17]{gen:deligne}. Higher weights
+can already matter on a torus. The maps $z\mapsto z^d$ on
+$\mathbb G_m$ act by $d$ on $H^1$ of weight two, while the part of
+$H^1$ coming from $\mathbb P^1$ vanishes. At the other extreme every
+polynomial $\mathbb A^1\to\mathbb A^1$ has the same ordinary
+cohomology action. The tangent space at even the zero map contains
+all polynomials, by considering $\epsilon h(t)$ over
+$k[\epsilon]/(\epsilon^2)$. This fibre cannot be represented by a
+scheme locally of finite type. The pointwise colimit above need not
+control families by a single fixed modification.
+

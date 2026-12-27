@@ -1,0 +1,889 @@
+\section{Comparing rational realizations in positive characteristic}
+\label{gen:positive}
+\roadmap{Over an algebraically closed field of characteristic $p>0$, which equalities of pullbacks survive a change between rational \'etale and rigid cohomology?}{We first specialize smooth projective diagrams to a finite field and use common traces to compare products and projectors. Proper hypercovers express the ranks for singular varieties in terms of smooth projective diagrams. Finally we construct a normal target on which two closed immersions test the vanishing of a prescribed cycle class, reducing the unrestricted question to a comparison of homological equivalences.}
+
+Fix an algebraically closed field $k$ of characteristic $p>0$.
+The realizations under consideration, in all degrees, are
+\[
+ \begin{split}
+ H_\ell(V)&=H^*_{\rm et}(V,\mathbb Q_\ell)\qquad(\ell\ne p),\\
+ H_{\rm rig}(V)&=H^*_{\rm rig}(V/K_0),\qquad K_0=W(k)[1/p].
+ \end{split}
+\]
+On smooth proper schemes the second agrees with crystalline
+cohomology after inverting $p$. Write $R$ for a realization, $E_R$
+for its coefficient field, $H_R$ for its cohomology and $P_R$ for
+the quotient by classes killed on some projective surjection, as in
+Section~\ref{cor:poschar}. Tate twists on geometric vector spaces
+are implicit. All statements about cycle relations compare the
+kernels of the class maps \emph{on cycles with rational coefficients}.
+They require no identification of the coefficient fields or of the
+cohomology spaces. In particular, a comparison of rational relations
+alone gives no formal comparison of linear dependencies with
+arbitrary coefficients in $E_R$.
+
+For example, an idempotent is determined to be zero by its trace,
+whereas a general difference of two pullbacks can be nonzero and
+nilpotent. This distinction accounts for the different conclusions
+below. The assertions for finite quotients of smooth projective
+varieties are unconditional. The comparison for \emph{all} morphisms
+to normal projective varieties is as hard as a conjectural assertion
+about cycles. Its proof uses maps whose images have positive
+codimension.
+
+\subsection{The rational \texorpdfstring{$p$}{p}-adic quotient}
+
+We need three properties of rigid cohomology to use the field
+description of a pullback fibre. A smooth alteration must detect
+the quotient, finite universal homeomorphisms must induce
+isomorphisms, and finite group quotients must give invariants.
+The first property follows from a degree computation, the other
+two from descent.
+
+\begin{lemma}\label{gen:rigalter}
+Lemma~\ref{cor:alter}, Theorem~\ref{cor:perfectquot} and
+Corollary~\ref{cor:etactual} hold for $H_{\rm rig},P_{\rm rig}$.
+\end{lemma}
+\begin{proof}
+The smooth projective arguments use the Weil cohomology properties
+of rational crystalline cohomology
+\cite[Examples 1.2--1.3 and 3.8]{gen:vddb}. In particular
+$u_*u^*=(\deg u)1$ for a generically finite surjection of smooth
+projective varieties of equal dimension. This uses the total degree.
+Multisections and alterations therefore give the same identification
+of $P_{\rm rig}(V)$ with the image on any smooth projective
+alteration. In particular every projective surjection induces an
+injection on $P_{\rm rig}$.
+
+For a finite universal homeomorphism the proper \v Cech nerve
+has all its terms equal to the source after reduction. Nilpotent
+invariance and proper descent for rigid cohomology
+\cite[Theorem 4.5.1]{gen:tsuzuki} give an isomorphism on ordinary
+cohomology. For a finite constant group $F$ acting on projective $V$,
+use the invariant formula for cohomology with compact supports
+\cite[Proposition 2.1]{gen:kloosterman}. The affine covering
+hypothesis holds by taking affine hyperplane complements containing
+each given orbit and intersecting all their translates. Properness
+identifies compactly supported cohomology with ordinary cohomology
+here. To pass to $P_{\rm rig}$, lift an invariant class to ordinary
+cohomology on $V$ and average the lift over $F$. The averaged
+class descends, and its image on the quotient pulls back to the
+class we started with. Since pullback by a projective surjection
+is injective on $P_{\rm rig}$, this gives
+\[
+                   P_{\rm rig}(V/F)=P_{\rm rig}(V)^F .
+\]
+The coefficient field has characteristic zero even if $p$ divides
+$|F|$. These facts and the numerical test by first Chern classes on
+smooth alterations supply every cohomological input to the indicated
+proofs, including the assertion about ordinary pullbacks from a
+smooth projective source.
+\end{proof}
+
+\begin{remark}[Descent over an open base]\label{gen:posnerve}
+We record the version of proper descent needed in
+Lemma~\ref{gen:posinject}. Let $q:T\to B$ be a finite surjection
+of normal integral varieties with $B$ possibly nonproper.
+Normalize a proper compactification
+of $B$ to obtain $\overline B$ and let $\overline T$ be its
+normalization in $k(T)$. These normalizations are finite over
+their respective bases. Since $T$ is normal and finite over $B$,
+the full inverse image of $B$ in $\overline T$ is $T$.
+Take the \v Cech nerve of $\overline T\to\overline B$, with terms
+$\overline T_a$, and its restriction with terms $T_a$. This is
+a proper hypercovering of pairs. Each compactified term is
+proper over $\overline B$, and strictness follows by base change
+\[
+                  T_a=\overline T_a\times_{\overline B}B.
+\]
+The matching maps on the opens are proper surjections since
+the initial map is $q$ and all subsequent maps are isomorphisms.
+
+Thus the ordinary rigid cohomology spectral sequence is
+\[
+ E_1^{a,b}=H_{\rm rig}^b(T_a/K_0)
+                  \quad\Longrightarrow\quad H_{\rm rig}^{a+b}(B/K_0)
+\]
+with first differential the alternating sum of face pullbacks.
+For Tsuzuki's theorem \cite[Theorem 4.5.1]{gen:tsuzuki} we use
+the formulation and proof in \cite[Proposition 9.2, Corollary
+10.12, Proposition 10.13 and Remarks 10.15(2)]{gen:nakkajima}.
+The last reference explains the issue with the auxiliary assertion
+4.5.2 in the original proof and how it is avoided. When $q$ is
+Galois and \'etale, the group cochain description applies on
+the opens $T_a$ alone. No \'etaleness along the boundary is
+required. For a finite universal homeomorphism the reduced
+open nerve is constant, giving the same descent argument as
+above. In both cases the abutment computes the cohomology of $B$.
+\end{remark}
+
+\begin{remark}[Which Frobenius acts?]\label{gen:whichfrob}
+The absolute Frobenius of $V$ lies over the Frobenius of $k$.
+On rigid cohomology its operation is semilinear for
+$\sigma=W(\operatorname{Frob}_k)$ on $K_0$. The relative Frobenius
+$V\to V^{(p)}$ is a $k$-map. On a smooth projective variety its
+linear pullback has source
+\[
+ H_{\rm rig}^i(V^{(p)})=
+ K_0\otimes_{\sigma,K_0} H_{\rm rig}^i(V)
+\]
+by crystalline base change. It is the linearization of that semilinear
+operation. A model over $\mathbb F_q$ also gives a $k$-endomorphism
+by base extension of the $q$-power map of the model. Its characteristic
+polynomial as a linear operator is meaningful. An arbitrary semilinear
+operator over $K_0$ has no such ordinary characteristic polynomial.
+Invariance under a universal homeomorphism means invertibility of
+pullback. For example, the $k$-endomorphism $[x:y]\mapsto[x^p:y^p]$
+of $\mathbb P^1$ pulls the hyperplane class back to $p$ times that
+class in both realizations. Thus invariance does not mean that the operator is the identity.
+Throughout we retain the entire rational crystalline vector space,
+including every slope.
+\end{remark}
+
+\subsection{Specialization and the radical of correspondences}
+
+To compare operators over different coefficient fields we start
+with a number that makes sense in both fields, the trace of a
+rational correspondence. We will preserve it term by term while
+specializing a diagram. We can preserve ranks within each
+realization during this step, although equality of ranks
+\emph{between} realizations will require a separate argument.
+
+For smooth projective connected $A,B$ write
+\[
+ {\rm Corr}^0(A,B)={\rm CH}^{\dim A}(A\times B)_{\mathbb Q}.
+\]
+Such a correspondence takes $H_R^i(A)$ to $H_R^i(B)$. The transpose
+of the graph of $f:B\to A$ acts by $f^*$. Disjoint unions give matrices
+with the indicated blocks, also when the dimensions vary.
+
+\begin{lemma}[Specializing a finite diagram]\label{gen:posspread}
+For any finite diagram of these matrices over $k$ there is a diagram
+over $\overline{\mathbb F}_p$ realizing, in each $R$ separately,
+the same ranks degree by degree and the same traces of endomorphisms.
+This includes all rational sums and products with compatible blocks.
+In particular, for a rational endocorrespondence the characteristic
+polynomial on each $H_R^i$ belongs to $\mathbb Q[t]$ and is independent
+of $R$.
+\end{lemma}
+\begin{proof}
+For each integral cycle in a representative, take a smooth projective
+alteration of its support, of degree $m$, with projections
+$u:T\to A$, $v:T\to B$. We have $\dim T=\dim B$ and its operator
+is $m^{-1}v_*u^*$. Thus we need only specialize smooth projective
+varieties, pullbacks, products and the duality pairings. For each
+connected variety of dimension $d$, include a finite projection to
+$\mathbb P^d$. Pullback of the point class divided by the degree
+gives the generator of trace one. This describes the normalization
+of all the pairings by operations in the diagram.
+
+Spread out the finite list over a smooth geometrically connected
+affine base $S$ over a finite field $\mathbb F_q$. Shrink and enlarge
+the constant field so that the families are smooth projective with
+geometrically connected fibres, the projections are finite of the
+specified degrees and $S$ has a rational point. After further shrinking, choose an \'etale chart on $S$ and
+lift its standard \'etale presentation to get a smooth affine
+lift over $W(\mathbb F_q)$. If necessary choose a closed point on
+this last open and extend the finite constant field once more so
+that it is rational.
+The given $k$-point above the generic point and a geometric closed
+point will be compared. For \'etale cohomology use smooth proper base
+change. The maps are maps of lisse sheaves, whose ranks and traces
+are constant.
+
+Here are details of the crystalline step. Write $D$ for the $p$-adic
+completion of the coordinate ring of the lift. For each smooth proper
+family the rational relative crystalline cohomology of the structure
+crystal is an isocrystal on $S$. On the lift its realization is a
+finite locally free $D[1/p]$-module with connection. Morphisms have
+locally free kernels, images and cokernels in this description
+\cite[Theorems 1.22, 1.23, 3.1 and I]{gen:crspread}. For a point
+over a perfect extension $k'$ of $\mathbb F_q$, lift the point to
+$W(k')$ by formal smoothness. Crystalline base change for the flat
+structure crystal \cite[Setting 2.1 and Theorem 2.14(b)]{gen:crspread}
+identifies the specialization with the cohomology of the fibre over
+$W(k')[1/p]$. Indeed, after inverting $p$, local freeness in every
+degree makes derived base change ordinary on cohomology. The ring $D[1/p]$ is a domain. Indeed each nonzero element of
+$D$ has a finite order of divisibility by $p$ by separatedness.
+The orders add in a product since $D/pD$ is a domain and $D$ has
+no $p$-torsion. In particular the ranks of the locally free images
+are constant on the lift. Traces are
+endomorphisms of the unit, thus scalars in $W(\mathbb F_q)[1/p]$
+by the rational point and \cite[Theorem 1.23]{gen:crspread}.
+
+Pullbacks and cup products are functorial throughout. For the
+normalization by projective space one may use the constant family
+and the generator of its top cohomology. The resulting pairings are
+perfect by duality at one fibre and the constant rank property.
+Thus the adjoints $v_*$ specialize as required. Each specialized
+operator is again given by a rational correspondence, using the
+same projection formula even if an image drops dimension.
+This proves the assertions within each realization.
+
+Over $\overline{\mathbb F}_p$ the K\"unneth projectors on a smooth
+projective variety can be realized simultaneously by rational
+correspondences using Frobenius \cite{gen:km}. The trace formula
+applied with these projectors, also to powers, gives the last
+assertion \cite[Corollary 1.15 and Remark 4.4]{gen:vddb}. For a
+matrix we sum the traces of the diagonal blocks. Constancy in the
+chosen family gives the assertion over $k$.
+\end{proof}
+
+The characteristic polynomial alone does not give the rank of a
+general operator. The following consequence uses all trace pairings
+simultaneously.
+
+\begin{theorem}[Transfer of products]\label{gen:posradical}
+Fix smooth projective varieties $A_1,\ldots,A_s$ and a degree $i$.
+Put $V_R=\bigoplus_j H_R^i(A_j)$, $b=\dim V_R$, and let
+$\mathcal A_R\subseteq{\rm End}_{E_R}(V_R)$ be the $E_R$-span
+of all rational correspondence matrices. For a rational matrix $d$
+the following conditions are equivalent.
+\begin{enumerate}
+\item $\operatorname{Tr}(cd\mid V_R)=0$ for every rational matrix
+$c$ in one realization.
+\item The action of $d$ lies in the Jacobson radical of
+$\mathcal A_R$ in every realization.
+\end{enumerate}
+In particular take a product in which at least $\max(1,b)$ factors
+each act by zero in some realization in degree $i$, possibly different
+ones for different factors. The whole product acts by zero in every
+realization in that degree. Between these factors one may insert arbitrary degree-zero
+correspondence matrices on the same list of varieties.
+\end{theorem}
+\begin{proof}
+The traces in (1) are rational and common by
+Lemma~\ref{gen:posspread}. Linear extension in $c$ establishes the
+same condition throughout each algebra. For an arbitrary $c\in\mathcal A_R$ and $m\ge1$, substitute
+$(cd)^{m-1}c$ for the test element. This gives zero trace for
+$(cd)^m$. Newton's identities give nilpotence
+of $cd$, so $1-cd$ is invertible in the algebra by a finite geometric
+sum. This is the radical criterion. Conversely the radical of a
+finite-dimensional algebra is nilpotent, which gives (1). Finally
+the radical takes each term of a composition series of $V_R$ into
+the preceding one. Every other factor preserves the series, of
+length at most $b$.
+\end{proof}
+
+Consequently a single zero transfers to any realization in which
+this image algebra is semisimple. Ranks of simultaneous projectors
+transfer unconditionally by their traces. For an action of a finite
+group on a smooth projective variety the kernels on $H^i$ therefore
+agree, by the projector averaging the cyclic subgroup generated by
+each element. This also applies to groups of order divisible by $p$.
+For arbitrary $f,g:B\to A$ between smooth projective varieties,
+equality in all degrees says exactly that
+$[{}^t\Gamma_f]-[{}^t\Gamma_g]$ has zero class, by K\"unneth and
+Poincar\'e duality. It implies numerical triviality. Equality of
+numerical and homological equivalence in the second realization
+in this codimension on $A\times B$ suffices for transfer to that
+realization. No such standard conjecture enters the product theorem.
+
+\subsection{Finite quotients and the common part of the stabilizers}
+
+For a singular variety the cohomological image of an alteration
+need not come with a chosen complement. We first explain when one
+correspondence can select this image in every realization. We then
+use the resulting rank comparison to test subgroups containing
+the field stabilizer with finite index.
+
+Say that a normal projective $Y$ has a simultaneous image projector
+if for some smooth projective alteration $a:A\to Y$ a single
+$e\in{\rm Corr}^0(A,A)$ acts in every realization as a projector
+onto $a^*P_R(Y)\subset H_R(A)$. Here $a^*$ denotes the injection
+from the quotient. Idempotence is required only on cohomology.
+
+\begin{proposition}\label{gen:posprojector}
+If $Y$ has a simultaneous image projector and $q:Y\to Q$ is a
+finite surjection to a normal projective variety, then $Q$ has
+one on the same $A$ with alteration $qa$. Consequently the ranks
+of $P_R^i(Y)$ and $P_R^i(Q)$ are independent of $R$. In particular,
+whether $P_R(q)$ is an isomorphism is independent of $R$. The
+hypothesis on $Y$ holds for every normal projective variety admitting
+a finite surjection from a smooth projective variety.
+\end{proposition}
+\begin{proof}
+Write $N=k(Q)$, $K=k(Y)$ and let $K_s$ be the maximal separable
+subextension over $N$. Take a Galois closure $L_s/N$ of $K_s/N$,
+and $L=L_s^{1/p^t}$ for $t$ sufficiently large that
+$K^{p^t}\subseteq K_s$. Then $K\subseteq L$ and $L/N$ is finite,
+since the finitely generated extension $L_s$ of the perfect field
+$k$ has finite $p$-basis. The group
+$F={\rm Gal}(L_s/N)$ acts on $L$ by the unique extensions. On the
+normalization $T$ of $Q$ in $L$ it acts by regular automorphisms.
+We have a finite map $b:T\to Y$ over $Q$, and $T/F\to Q$ is a
+finite universal homeomorphism since $L^F=N^{1/p^t}$ and the
+models are normal. Thus
+\[
+                b^*q^*P_R(Q)=P_R(T)^F\subset b^*P_R(Y).
+\]
+
+Take a common smooth projective alteration $h:U\to T$ with lifts
+$u_\gamma:U\to A$ satisfying $a u_\gamma=b\gamma h$ for every
+$\gamma\in F$. Use the fibre product over $T$ of the base changes
+of $a$ by $b\gamma$, take one component dominating $T$ and alter
+it. Each $u_\gamma$ is dominant and generically finite. On $H_R(A)$
+use the rational correspondence with action
+\[
+              \frac{1}{|F|\deg u_1}
+              (u_1)_*\left(\sum_{\gamma\in F}u_\gamma^*\right)e .
+\]
+For $ex=a^*y$ the average inside this expression is
+$h^*(|F|^{-1}\sum_\gamma\gamma^* b^*y)$. It lies in
+$u_1^*a^*q^*P_R(Q)$ and is $u_1^*x$ for $x\in a^*q^*P_R(Q)$.
+Applying $(u_1)_*/\deg u_1$ now fixes the desired subspace
+pointwise and takes every class into that subspace. This proves
+idempotence on cohomology without requiring an idempotent in the
+Chow ring. Apply
+Lemma~\ref{gen:posspread} to both projectors and use injectivity
+of $q^*$ on the quotients. Starting with the identity of a smooth
+projective variety proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Self-maps]\label{gen:posself}
+Let $Y$ have a simultaneous image projector. The characteristic
+polynomial of any rational combination of pullbacks of self-maps
+on $P_R^i(Y)$ belongs to $\mathbb Q[t]$ and is independent of $R$.
+For two surjective self-maps $f,g$ whose pullbacks agree in a
+given degree in one realization, the operator
+\[
+                  P_R^i(f)^{-1}P_R^i(g)
+\]
+is unipotent in every realization in that degree. Consequently
+the equality transfers if the maps commute and have a common
+positive power. Equality with the full action of a given
+automorphism transfers for \emph{every} self-map.
+\end{corollary}
+\begin{proof}
+Use $a:A\to Y$ and $e$ as in the definition. For any self-map
+$f$ take a smooth projective alteration $u:T\to A$ and a map
+$v:T\to A$ with $av=fau$. Choose a closed point of the nonempty
+generic fibre of the pullback of $a$ by $fa$, close it and
+alter. The rational correspondence
+\[
+                         (\deg u)^{-1}u_*v^*e
+\]
+acts as $P_R(f)$ on the image of $e$ and kills its kernel.
+Thus Lemma~\ref{gen:posspread} gives the characteristic polynomial
+assertion after removing the known zero block. The same holds
+for words involving inverses of surjective pullbacks. Indeed they
+are invertible on $P_R^i$ by injectivity and finite dimensionality,
+and Cayley--Hamilton gives each inverse by a common polynomial
+on that subspace. Hence an operator of the displayed form which
+is the identity in one realization has only eigenvalue one in
+all. If the maps commute and $f^m=g^m$, the ratio has finite
+order, so is the identity.
+
+For the last assertion compose with the inverse automorphism to
+reduce to a self-map $h$ acting trivially in all degrees in one
+realization. Its pullback preserves the numerical class of an
+ample bundle by the curve test in Theorem~\ref{cor:perfectquot}.
+Hence $h$ is finite of degree one by ampleness and top
+intersection, and is an automorphism by normality. Its powers
+belong to the finite type stabilizer of that numerical class
+\cite[Lemma 2.2]{gen:brionnum}. Some positive power belongs to
+the reduced identity component $G$. The group $G$ is smooth
+over the perfect field $k$. Pull ordinary classes back by the
+map $G\times A\to Y$ sending $(z,x)$ to $z\cdot a(x)$.
+K\"unneth on the two smooth factors
+\cite{cor:milne-et,gen:kedrig} shows that restriction to
+$\{z\}\times A$ is independent of $z\in G(k)$, as $G$ is
+connected. Thus $a^*z^*=a^*$, and injectivity of $a^*$ on
+$P_R(Y)$ gives trivial action there. The induced operators
+therefore have finite order, and the preceding unipotence
+result applies.
+\end{proof}
+
+\begin{corollary}\label{gen:posfinite}
+For such a $Y$, use the fixed field marking of
+Theorem~\ref{cor:perfectquot}. Write $H={\rm Aut}(\Omega/k(Y))$,
+$G_R$ for the stabilizer of $P_R(Y)$ and $M_R=[G_R:H]$. For any
+subgroup $J$ containing $H$ with $[J:H]<\infty$, the condition
+$J\subseteq G_R$ is independent of $R$. In particular, all the
+$G_R$ of finite index over $H$ coincide with one another and lie
+in every $G_R$. For any two realizations in which $M_R$ is finite, the minimum
+quotients, the numbers $M_R$ and the equality tests on all
+projective surjections are the same.
+\end{corollary}
+\begin{proof}
+Suppose $J\subseteq G_R$ for one realization. The finite group
+and normalization construction in Theorem~\ref{cor:perfectquot}
+works verbatim with $J$ in place of $G_R$. Indeed only finiteness
+of the orbit of the marked field and pointwise fixation of its
+cohomology are used in constructing the quotient. It gives a finite
+$q:Y\to Q$ with $J={\rm Aut}(\Omega/k(Q))$ and $P_R(q)$ invertible.
+By Proposition~\ref{gen:posprojector} this holds in every realization.
+Hence $J$ fixes every copy of $P_R(Y)$, as claimed. Apply this to
+each $G_R$ of finite index over $H$. The formula
+$k(Y)\cap\Omega^{G_R}$ gives the same minimum quotient, including
+its inseparable part.
+\end{proof}
+
+For instance, consider surjections $f,g:X\to Y$ which agree after
+some finite $q_0:Y\to Q_0$ with normal projective target. Then their
+equality of $P_R$-pullbacks is independent of $R$ under the hypothesis
+of Proposition~\ref{gen:posprojector}. Indeed mark the two embeddings
+of $k(Y)$ over $k(Q_0)$ in the algebraic closure of the latter
+field inside an algebraic closure of $k(X)$. An automorphism taking
+the first embedding to the second can be chosen over $k(Q_0)$.
+Together with $H$ it generates a subgroup finite over $H$.
+Equality of pullbacks says precisely that this subgroup lies in
+$G_R$. This follows either by taking a common normal Stein source
+after normalizing $X$, or by injecting the common marked model into
+the cohomology of a smooth projective alteration of its graph with
+$X$. Corollary~\ref{gen:posfinite} applies. The argument leaves open
+the possibility of a larger stabilizer of infinite index over $H$ in
+a different realization.
+
+\subsection{Ordinary pullbacks and all the weight pieces}
+
+On an alteration the quotient $P_R$ sits in a single row of a
+descent spectral sequence. Ordinary cohomology also involves the
+other rows. To prove that ranks add across these rows, we encode an
+entire matrix of pullbacks in a second simplicial direction. This is
+necessary since strictness of the summands alone does not imply
+strictness of their sum.
+
+For finite lists of integral projective
+$X_u,Y_v$ consider a matrix
+\[
+  M^i_R:\bigoplus_v H^i_R(Y_v)\longrightarrow
+               \bigoplus_u H^i_R(X_u),\qquad
+  (M^i_R)_{uv}=\sum_{f:X_u\to Y_v}a_{uvf} f^*,\quad
+  a_{uvf}\in\mathbb Q ,
+\]
+with finite support. Use the same notation on $P$ with a subscript
+$P$ added. In particular a single difference $f^*-g^*$ is allowed.
+
+\begin{lemma}\label{gen:posmulti}
+For a simplicial or bisimplicial scheme $B$ with smooth projective
+terms over $k$, use the total cohomology of the diagram, \'etale or
+rational crystalline respectively. The spectral sequence
+\[
+ E_1^{a,b}=\bigoplus_{|\nu|=a}H_R^b(B_\nu)
+                  \ \Longrightarrow\ H_R^{a+b}(B)
+\]
+with alternating face differentials degenerates at $E_2$. Here
+$|\nu|$ is the sum of the simplicial indices.
+For a split proper hypercover $V_\bullet\to V$ by such terms, the
+abutment is ordinary $H_R^*(V)$ functorially. We can choose these
+hypercovers compatibly with every arrow of the matrix, with
+$V_0\to V$ a smooth projective alteration for each $V$.
+\end{lemma}
+\begin{proof}
+For the crystalline assertion use Nakkajima's multisimplicial
+spectral sequence with both divisors empty
+\cite[(5.1.1)--(5.1.3) and Theorem 5.6(1)]{gen:nakkajima}.
+In this specialization only the stratum of order zero remains,
+so the filtration is the total simplicial filtration. The
+comparison with rigid cohomology on a proper hypercover follows
+from \cite[Theorem 11.6, Corollary 11.7(1) and
+Theorem-Definition 12.1]{gen:nakkajima} with empty boundary.
+We use good split proper hypercovers and the auxiliary simplicial
+affine open coverings there. The latter exist by
+\cite[Proposition 9.8]{gen:nakkajima}.
+
+For \'etale cohomology use proper descent
+\cite[Example 3.7]{gen:vddb}. For degeneration, in any bounded
+range spread a sufficiently large finite truncation of the diagram
+over a smooth connected base over a finite field. The spectral
+sequence of the relative diagram has lisse first terms by smooth
+proper base change. Its further terms remain lisse since they are
+subquotients in the category of lisse sheaves. Formation of the
+spectral sequence thus commutes with restriction to geometric
+fibres. At a closed point the terms on row $b$ are pure of weight
+$b$ by the Weil conjectures. A differential of order at least two
+between different rows is zero there, hence zero throughout. The
+argument needs only finitely many terms for each given differential
+in this first quadrant spectral sequence.
+
+For existence, first choose hypercovers for the $Y_v$ by the
+alteration construction in \cite[Propositions 9.1--9.2]{gen:nakkajima}.
+For each $X_u$, impose all its outgoing arrows simultaneously,
+regarding the two lists as separate even if some objects coincide.
+Take the product over $X_u$ of the pulled back target hypercovers.
+This is a proper hypercover, by the matching object description.
+Refine it by a split smooth projective hypercover. Explicitly at
+level zero choose one dominating component, cut to a generically
+finite multisection and alter. At the next levels pull the terms
+back along the new matching objects, cover all components by
+alterations and adjoin the required degenerate terms. At each level the pullback to the new matching object is
+surjective by base change, and the chosen alterations still cover
+it. The composite is therefore a proper surjection. This proves
+the hypercover property without requiring the chosen multisection
+to cover every component of the level-zero fibre product. This construction gives
+the required simplicial lifts of the arrows.
+\end{proof}
+
+For a hypercover as above put $C_b(V)^a=H_R^b(V_a)$ with its
+alternating face differential. Write $M_b$ for the resulting
+cochain map between direct sums of these complexes. By the edge
+map and Lemmas~\ref{cor:alter} and~\ref{gen:rigalter},
+\begin{equation}\label{gen:posimage}
+ P_R^i(V)=\operatorname{im}\big(H_R^i(V)\longrightarrow H_R^i(V_0)\big)
+   =H^0(C_i(V))
+   =\ker\big(d_0^*-d_1^*:H_R^i(V_0)\to H_R^i(V_1)\big).
+\end{equation}
+Indeed the edge image is $E_\infty^{0,i}=E_2^{0,i}$. There is no
+incoming differential in column zero, so the first two face maps
+alone describe the image, even for singular $V$.
+
+\begin{theorem}[Ranks from smooth projective diagrams]
+\label{gen:posmatrix}
+For the finite rational matrix of pullbacks above, in every
+realization one has
+\[
+ \operatorname{rk}M_R^i
+   =\sum_{a+b=i}\operatorname{rk}H^a(M_b),\qquad
+ \operatorname{rk}M_{R,P}^i
+   =\operatorname{rk}H^0(M_i).
+\]
+Thus for each $i$ both ranks are computable by sums and differences
+of ranks of finitely many rational degree-zero correspondence
+matrices on smooth projective schemes. The same diagrams work in
+all realizations.
+\end{theorem}
+\begin{proof}
+The second formula follows from \eqref{gen:posimage}. To prove the
+first, clear denominators and repeat entries so that each row is a
+signed sum of pullbacks. Omit empty rows on both sides of the proposed rank identity,
+which leaves the ranks unchanged. We describe a second
+simplicial direction on the hypercovers. Its nondegenerate terms
+are a vertex, a collection of edges and a collection of triangles.
+The vertex is the constant point. The edges include each
+$Y_{v,\bullet}$, with both endpoints the point. For a row with
+$m$ signed summands include $m-1$ additional edges
+$X_{u,\bullet}$ with variables $y_1,\ldots,y_{m-1}$. Write
+$y_0=y_m=0$. For each summand take a triangle $X_{u,\bullet}$,
+with face maps encoding
+\[
+       y_{j-1}+\epsilon_j f_j^*x_{v(j)}-y_j=0,\qquad
+       1\le j\le m,\qquad\epsilon_j\in\{1,-1\}.
+\]
+For a positive sign use the faces to the preceding edge, the
+following edge and the indicated $Y$-edge, in that order. For a
+negative sign use the $Y$-edge, the preceding edge and the following
+edge, giving the negative of the displayed equation. The auxiliary
+maps are identities, and an absent edge means the degenerate edge
+at the point. All composites to the vertex agree. For example, a two-term row $f^*-g^*$ gives the equations
+$f^*x-y_1=0$ and $y_1-g^*x=0$ up to the signs of the rows.
+The auxiliary edge thus stores a partial sum. Adjoining formal
+degeneracies gives a split bisimplicial scheme $B$ with smooth
+projective terms. In each bidegree only finitely many disjoint
+summands occur.
+
+Normalize the new simplicial direction. This removes degenerate
+summands by the usual normalization of cosimplicial cochains.
+Taking total cohomology in the old direction first gives in the
+new direction three columns. The vertex contributes only $E_R$ in
+degree zero, with zero outgoing first differential. From edges to
+triangles in degree $i$ the differential $D_i$ is the displayed
+system of equations on ordinary cohomology by functorial descent.
+A potential second differential from the vertex has target of
+negative cohomological degree. Therefore for $i\ge0$
+\[
+ \dim H_R^{i+1}(B)=\dim\ker D_i+\dim\operatorname{coker}D_{i-1},
+ \qquad D_{-1}:0\longrightarrow0.
+\]
+Successively solving for $y_1,\ldots,y_{m-1}$ shows that $D_i$ is
+equivalent by invertible row and column operations to $M_R^i$
+plus identity blocks. In particular their kernels and cokernels
+have equal dimensions.
+
+On the other hand, Lemma~\ref{gen:posmulti} computes the same
+dimension by summing cohomology dimensions of the total simplicial
+complexes at fixed $b$. Normalizing in the new direction and first
+taking cohomology in the old direction gives the identical three
+columns with $H^a(C_b(V))$ in place of ordinary cohomology. The
+vertex now occurs only for $(a,b)=(0,0)$, again with zero outgoing
+differentials. The same elimination gives
+\[
+ \dim H_R^{i+1}(B)
+  =\sum_{a+b=i}\dim\ker H^a(M_b)
+       +\sum_{a+b=i-1}\dim\operatorname{coker}H^a(M_b).
+\]
+For clarity put $\delta_i=\operatorname{rk}M_R^i-
+\sum_{a+b=i}\operatorname{rk}H^a(M_b)$ and set $\delta_{-1}=0$.
+In each degree the source and target dimensions equal the sums of
+their graded dimensions by Lemma~\ref{gen:posmulti}. Subtracting
+the two expressions for $\dim H_R^{i+1}(B)$ therefore gives
+$\delta_i+\delta_{i-1}=0$. Induction proves the first formula.
+
+Finally for a cochain map $L:C\to D$, the rank in cohomology in
+degree $a$ equals
+\[
+ \operatorname{rk}
+ \begin{pmatrix}d_C^a&0\\L^a&d_D^{a-1}\end{pmatrix}
+ -\operatorname{rk}d_C^a-\operatorname{rk}d_D^{a-1}.
+\]
+Indeed the residual image is the image of $L^a(\ker d_C^a)$
+modulo the boundaries of $D$. Every block for $C_b$ is a matrix
+of rational combinations of graph pullbacks.
+\end{proof}
+
+\subsection{A normal target for the cycle comparison}
+
+We now work backwards from equality of pullbacks to a statement
+about an arbitrary cycle of dimension $r$. The cycle is detected
+by pairing with classes of degree $2r$. To separate this pairing
+from all lower degrees, we embed the ambient variety into a normal
+target. A contraction restricts the lower-degree classes to powers
+of a hyperplane class, while a primitive lift leaves degree $2r$
+unrestricted.
+
+\begin{lemma}\label{gen:postest}
+Let $M$ be smooth connected projective of dimension $n$ with
+very ample class $h$. Given $0<r<n$ there exist a normal projective
+$Y$ and a closed immersion $j:M\hookrightarrow Y$ with image in
+$Y_{\rm reg}$ such that simultaneously for all $R$
+\[
+ \begin{aligned}
+  j^*H_R^i(Y)&\subseteq E_R h^{i/2}
+        &&(i<2r\text{ even}),\\
+  j^*H_R^i(Y)&=0 &&(i<2r\text{ odd}),\\
+  j^*H_R^{2r}(Y)&=H_R^{2r}(M).
+ \end{aligned}
+\]
+The same image statements hold with $P_R$ on the left.
+The target is smooth outside a copy of $\mathbb P^{2r-2}$ of
+codimension $n+2$. It has a projective resolution, isomorphic
+off that copy, with fibres of dimension at most one.
+\end{lemma}
+\begin{proof}
+Set $W=M\times\mathbb P^{2r}$, let $\xi$ be the second hyperplane
+class and write $L=h+\xi$ for the exterior very ample class. Fix
+a slice $M\times\{o\}$. General sections $t_1,\ldots,t_{n+1}$ of
+$L$ cut out a smooth integral complete intersection $D$ of dimension
+$2r-1$ disjoint from the slice. Indeed successive general sections
+are smooth and integral by projective Bertini down to positive
+dimension, and $n+1$ such sections have empty common zero locus
+on the slice. Choose $2r-1$ further general sections
+$u_0,\ldots,u_{2r-2}$ of $2L$. Their common zero locus on $D$ is
+a finite nonempty reduced set $C$, since $L|_D$ is very ample.
+For a basis $(s_b)$ of sections of $L$ form the rational map with
+all coordinates
+\[
+                         u_i,\qquad t_a s_b .
+\]
+Its base ideal is the ideal of $C$, since some $s_b$ is nonzero
+at each point. Thus the graph closure is the smooth blowup
+$\widetilde W={\rm Bl}_C W$. Let $Y$ be the normalization of the
+reduced image closure. The map from $\widetilde W$ lifts to $Y$.
+
+On each image chart where the coordinate indexed by $t_a s_b$
+is nonzero, ratios with fixed $a$ recover the coordinates $(s_c)$
+of a point of $W$. Together with the given image point this gives
+the inverse to the graph projection on that chart. Indeed the
+closed embedding of $W$ and the closed graph equations hold by
+density, as do the two inverse identities. Hence these charts are
+already smooth before normalization. The open $U=W\setminus D$
+in the graph maps isomorphically onto an open of $Y$, and the
+slice gives the required closed immersion by properness.
+
+The inverse image in the graph of the complementary linear space
+is the strict transform $\widetilde D={\rm Bl}_C D$ set-theoretically.
+At each base point the $t_a,u_i$ are a regular parameter system
+in local trivializations, so on the exceptional projective space
+this assertion just sets the $t_a$-directions equal to zero.
+The system $(u_i)$ maps $\widetilde D$ onto $\mathbb P^{2r-2}$,
+since the fibre above any base point in $D$ maps isomorphically
+to that projective space. Choosing one point of $C$ gives a section, including when $r=1$
+and the projective space is a point. The reduced image $R_D$ of $\widetilde D$ in
+$Y$ is finite over $\mathbb P^{2r-2}$. The same section gives
+a section of $R_D\to\mathbb P^{2r-2}$. Its closed image has full
+dimension in the integral $R_D$, proving this map is an isomorphism.
+Each fibre of $\widetilde D\to R_D$ has dimension at most one.
+Otherwise its image in $D$ would contain a projective subvariety
+of dimension at least two on which $2r-2$ independent combinations
+of the $u_i$ vanish. The remaining section of $2L$ would vanish
+on a positive-dimensional subset there, contradicting finiteness
+of $C$. Here the exceptional fibres of the blowup contribute at
+most one point each to the given fibre. This proves the asserted
+resolution and the codimension formula.
+
+Suppress $R$ for the cohomological argument. Restriction across
+the complement of a finite set in a smooth $d$-fold is an
+isomorphism through degree $2d-2$ and injective in degree $2d-1$
+by localization with compact supports and duality. For $i<2r$
+a class on $Y$ therefore pulls back on $W\setminus C$ to a unique
+class from $W$. Its restriction to $D\setminus C$ is a multiple
+of a power of $L$ in even degree, and zero in odd degree, by the
+factorization through $\mathbb P^{2r-2}$ just proved, whose
+hyperplane class pulls back to $2L$ on $D\setminus C$. Restriction
+from $D$ to $D\setminus C$ is injective in this range. Weak Lefschetz along the successive sections makes restriction
+from $W$ to $D$ injective in the same range, including the last
+degree $2r-1=\dim D$. Hence the class on $W$ itself is a multiple
+of $L^{i/2}$ in even degree and zero in odd degree. On the slice
+we have $L|_M=h$, as required.
+
+For the assertion in degree $2r$, first let $\alpha\in H^{2r}(W)$
+be primitive for $L$. With $i_D:D\to W$ the inclusion, we have
+\[
+              (i_D)_* i_D^*\alpha=L^{n+1}\alpha=0 .
+\]
+Here $\dim W=n+2r$. The pushforward on $H^{2r}(D)$ is injective
+by duality since restriction in degree $2r-2$ is an isomorphism
+by weak Lefschetz. Thus $\alpha$ comes from $H_c^{2r}(U)$ by
+localization for $U\subset W$. Extend the latter class by zero
+along $U\subset Y$ to get a class on $Y$ with the same restriction
+to the slice.
+
+It remains to show that the primitive classes so used restrict
+onto the desired group. We use only linear algebra in each separate
+realization. Hard and weak Lefschetz for the smooth projective
+varieties here are as in \cite[Examples 1.2--1.3]{gen:vddb}.
+On a Lefschetz string $h^j w$ on $M$, for primitive $w$ of degree
+$s$, define
+\[
+       \Lambda_M(h^j w)=j(n-s-j+1)h^{j-1}w
+\]
+with value zero at $j=0$. This is defined on all cohomology by
+hard Lefschetz. Define $\Lambda_{\mathbb P}$ with $\xi,2r$ in place
+of $h,n$. On the product set
+$\Lambda=\Lambda_M\otimes 1+1\otimes\Lambda_{\mathbb P}$.
+On degree $d$ one directly gets
+$[\Lambda,L]=(n+2r-d)1$. If $\Lambda z=0$ in degree $2r$, then
+$\Lambda L^j z=j(n-j+1)L^{j-1}z$. Taking $j$ one larger than
+the last nonzero power on $z\ne0$ gives $L^{n+1}z=0$.
+For any $v\in H^{2r}(M)$ set
+\[
+ z=\sum_{j=0}^r c_j\,(\Lambda_M^j v)\xi^j,\qquad
+ c_0=1,\qquad c_{j+1}=-\frac{c_j}{(j+1)(2r-j)}\quad(0\le j<r).
+\]
+Indeed the coefficient of
+$(\Lambda_M^{j+1}v)\xi^j$ in $\Lambda z$ is
+$c_j+(j+1)(2r-j)c_{j+1}=0$, and the remaining term vanishes
+since $\Lambda_M^{r+1}v=0$ by degree. The denominators are
+nonzero even for $R={\rm rig}$, since the coefficient field has
+characteristic zero. On the slice only the term $j=0$ survives.
+Thus this primitive $z$ restricts to $v$. We have used no algebraicity assertion for either lowering
+operator. Finally all restrictions to $M$ factor through $P_R(Y)$
+since $M$ is smooth projective.
+\end{proof}
+
+\begin{theorem}[Equivalence with rational cycle comparison]
+\label{gen:posequiv}
+Fix two realizations $R,R'$ from the beginning of this section
+and any integer $b\ge 1$.
+The following assertions over $k$ are equivalent.
+\begin{enumerate}
+\item For every smooth projective $M$ and every codimension $c$ the
+two maps on $\mathrm{CH}^c(M)_{\mathbb Q}$ taking cycles to cohomology
+have the same kernel.
+\item In every degree all rational degree-zero correspondence
+matrices between smooth projective schemes have the same ranks
+in the two realizations.
+\item Every finite rational matrix of pullbacks between projective
+varieties has the same ranks degree by degree, both on ordinary
+cohomology and on $P$.
+\item For all pairs of morphisms of integral projective varieties
+$f,g:X\to Y$,
+\[
+                    P_R(f)=P_R(g)
+        \quad\Longleftrightarrow\quad P_{R'}(f)=P_{R'}(g).
+\]
+\item The equivalence in (4) holds for disjoint closed immersions
+of a smooth projective $X$ into a normal projective $Y$ with
+both images in $Y_{\rm reg}$.
+\item The test in (5) holds even when restricted to targets smooth
+outside a closed subset of codimension greater than $b$, with
+the two images disjoint from this subset, and admitting a smooth
+projective resolution isomorphic off the subset with fibres of
+dimension at most one.
+\end{enumerate}
+All six are also equivalent to (1) over $\overline{\mathbb F}_p$
+for the corresponding realizations. In (4)--(6) one can replace
+$P$ throughout by ordinary cohomology.
+\end{theorem}
+\begin{proof}
+Assume (1). Restrict it first to smooth projective varieties and
+rational cycles over $\overline{\mathbb F}_p$. The kernels for
+these cycles are preserved on extending the ground field to $k$
+by smooth proper base change, respectively crystalline base change
+after inverting $p$ as in Lemma~\ref{gen:posspread}. Over
+$\overline{\mathbb F}_p$ the implication from cycle kernels to
+ranks is van Dobben de Bruyn's theorem
+\cite[Theorem 4.6, especially (1) and (2b)]{gen:vddb}.
+Its proof for these conditions uses simultaneous K\"unneth
+projectors there and exterior or symmetric powers
+\cite[Theorem 5.1]{gen:vddb}. Apply Lemma~\ref{gen:posspread}
+to the finite list of representatives of any matrix over $k$ to
+obtain (2). This also proves that the condition over
+$\overline{\mathbb F}_p$ alone suffices. Theorem~\ref{gen:posmatrix}
+gives (3), which implies (4) by taking a single difference, and
+hence (5) and (6). On a smooth projective source $P$ detects
+exactly the ordinary pullback, giving the implications from (3) to the three tests also for
+ordinary cohomology. In particular no comparison of extension
+classes in a weight filtration has been assumed.
+
+It remains to deduce (1) from (6). Work on a connected
+smooth projective $M$ of dimension $n$. Use cycles of dimension
+$r=n-c$. For $r=0,n$ the claim follows from the degree and the
+fundamental class. Otherwise take a class $\beta$ in the first
+kernel. We can arrange $n+2>b$ by replacing $M$ by
+$M\times\mathbb P^m$ and $\beta$ by its pullback. Restriction to
+a slice recovers the old class and $0<r<n$ still holds with the
+new dimensions. After clearing denominators we can write
+\[
+                         \beta=[Z_1]-[Z_2]
+\]
+with integral $r$-dimensional subvarieties of $M$ by
+\cite[Corollary 7.5]{gen:vddb}, since the field is algebraically
+closed. For any very ample $h$ they have the same positive
+$h$-degree $e$ by the assumed vanishing. Choose finite linear
+projections $\pi_j:Z_j\to\mathbb P^r$ for this embedding. Both
+have total degree $e$ and pull the hyperplane bundle back to
+the specified bundle on $Z_j$.
+
+Take the normalization $X_0$ of any component of
+$Z_1\times_{\mathbb P^r}Z_2$ dominating $\mathbb P^r$.
+Both projections to $Z_j$ are finite surjections. Choose a smooth
+projective alteration $X\to X_0$. Composing with the projections
+gives maps $p_j:X\to Z_j$ of the same total degree $d$. Indeed
+$e\deg p_1=\deg(\pi_1p_1)=\deg(\pi_2p_2)=e\deg p_2$,
+including inseparable factors. Here we need only one reduced
+dominating component of the fibre product. Use $Y$ and the immersion from Lemma~\ref{gen:postest} and
+compose the $p_j$ with the inclusions into $M$ and then $Y$.
+Denote these two maps by $f_1,f_2$.
+
+In degrees below $2r$ their pullbacks agree in either realization
+because the two pullbacks of $h$ agree. Higher degrees than $2r$
+vanish on $X$. In degree $2r$, for a class restricting to $v$ on
+$M$, the difference of its integrals on $X$ is
+\[
+        d\int_M v\smile\big({\rm cl}([Z_1])-{\rm cl}([Z_2])\big).
+\]
+This is the projection formula for the two maps to $M$. The
+restriction $v$ ranges over the entire $H^{2r}(M)$. Duality on
+$M$ and the trace isomorphism on $X$ show that equality of these
+two pullbacks is equivalent, in each realization separately, to
+vanishing of $\mathrm{cl}(\beta)$.
+
+To obtain exactly the tests in (6), embed $X$ into $\mathbb P^s$
+and compose with two disjoint linear embeddings of $\mathbb P^s$
+in $\mathbb P^{2s+1}$, obtaining $\iota_1,\iota_2$. Replace the
+two maps by
+\[
+ (f_j,\iota_j):X\hookrightarrow Y\times\mathbb P^{2s+1}.
+\]
+These are disjoint closed immersions. The resolution in
+Lemma~\ref{gen:postest} times the projective space satisfies (6).
+The new pullbacks agree exactly when the old ones do, by the
+projective space formula and equality of the two pulled back
+hyperplane bundles. For singular $Y$ the formula follows also
+by taking the product of a proper hypercover with the projective
+space and applying K\"unneth on each smooth term. Thus (6) gives
+vanishing in the second realization. Interchanging the realizations
+gives the other inclusion. This proof uses precisely the same test
+with ordinary cohomology, since the source is smooth.
+\end{proof}
+
+The new reduction here uses the equalizer for $P$, the diagram of
+triangles for ordinary pullbacks and the normal target in
+Lemma~\ref{gen:postest}. The equivalence of (1) and correspondence
+rank comparisons over the algebraic closure of a finite field and
+the representation by two integral cycles are the cited results of
+van Dobben de Bruyn. The argument does not prove independence of
+homological equivalence. The restriction to dominant maps alone
+would remove the tests used in the converse, leaving a different
+problem.

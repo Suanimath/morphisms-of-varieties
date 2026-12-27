@@ -1,0 +1,73 @@
+\subsection{A stronger estimate when the common map has full rank}
+
+\begin{proposition}[Descent of differentials]\label{cor:descforms}
+Let $Y$ be smooth projective. Suppose $M_Y=[G:H]$ is finite
+and take the finite quotient $q:Y\to Q$ of
+Theorem~\ref{cor:finite}. For every smooth projective model $Q'$
+of $Q$ and every $p$ the induced rational map gives an isomorphism
+\[
+           H^0(Q',\Omega_{Q'}^p)\ \xrightarrow{\ \sim\ }\
+                                H^0(Y,\Omega_Y^p).
+\]
+If $K_Y$ is nef and the canonical map has image of dimension $n$,
+then $M_Y$ is finite and
+\[
+                 |R_f|\le M_Y\le \frac{K_Y^n}{2(p_g(Y)-n)}
+\]
+for every surjection to $Y$ from a normal projective source.
+\end{proposition}
+
+\begin{proof}
+Take a transcendence basis $z_1,\ldots,z_n$ in the fixed field
+$\Omega^G=\mathbb C(Q)$. Write a holomorphic $p$-form on $Y$ as
+$\sum_I c_I\,dz_I$ in rational differentials, with $dz_I$ the
+exterior products. For every $\sigma\in G$ the two pullbacks on
+a common smooth model agree as holomorphic forms, by Hodge theory
+and the definition of $G$. The differentials $dz_I$ remain a
+basis after a finite field extension in characteristic zero.
+Thus $\sigma c_I=c_I$ and the form descends rationally.
+
+It descends regularly on $Q'$. Resolve the map $Y\dashrightarrow Q'$
+and suppose the descended form has a pole of order $m\ge1$ on a
+prime divisor of $Q'$. At its generic point write the form as
+$t^{-m}(dt\wedge\gamma+\delta)$ in a local parameter $t$ and
+tangential differentials, with $\gamma,\delta$ regular there and
+at least one nonzero modulo $t$. Choose a prime divisor above it
+on the resolution. Such a divisor exists by properness and the
+principal ideal theorem. The residue extension is generically
+separable. For ramification index $e$, a nonzero tangential part
+modulo $t$ gives order $-em$ on pullback. Otherwise the normal
+term has order $-em+e-1<0$, and the remaining part has order at
+least $-em+e$. Both contradict regularity. Conversely holomorphic
+forms pull back through the rational map, by resolution and
+birational invariance. Dominance gives injectivity.
+
+If the canonical map is generically finite, its field is fixed
+by $G$ from Lemma~\ref{cor:form}, so the index is finite. By
+the first part the canonical maps on $Y$ and $Q'$ have the same
+image, and the former factors through the latter with degree
+multiplier $M_Y$. Resolve the canonical system on $Q'$ and let
+$P$ be the free moving divisor on the resolution $Z$, with
+$K_Z-P$ effective. If $B$ denotes the common canonical image,
+comparison with the free moving part on a resolution of $Y$
+gives
+\[
+ K_Y^n\ \ge\ \deg(\varphi_Y)\deg B
+   =M_Y\deg(\varphi_{Q'})\deg B=M_YP^n .
+\]
+Indeed the two nef systems on the resolution of $Y$ differ by
+an effective fixed divisor. No nefness on $Q'$ is required.
+Cut $Z$ by $n-1$ general members of $|P|$ to obtain a smooth
+irreducible curve $C$ by Bertini, using generic finiteness at
+each step. The restriction sequence at each cut loses at most
+one independent section, so
+$h^0(C,P|_C)\ge p_g(Y)-n+1$. Adjunction gives
+$K_C-P|_C=(K_Z+(n-2)P)|_C$, which is effective since $K_Z-P$
+is effective. Clifford's theorem gives $P^n\ge 2(p_g(Y)-n)$.
+\end{proof}
+
+For example, even if the canonical map is onto a projective space,
+the common finite quotient must carry the canonical forms on its
+smooth models. It cannot itself be rational when $p_g(Y)>0$.
+This is the reason one can improve a count obtained only by
+evaluation in a general fibre of the canonical map.

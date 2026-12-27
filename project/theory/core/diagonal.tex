@@ -1,0 +1,250 @@
+\section{Irreducible representatives of multiples of the diagonal}
+\label{cor:diag}
+
+Keep $Y,K,\Omega,G,H$ from Section~\ref{cor:field}. There is a
+geometric description of the double cosets which removes the
+choice of field markings. It also gives an intersection-theoretic
+test for equality of pullbacks.
+
+\begin{definition}
+Let $\mathcal C(Y)$ be the set of integral closed subvarieties
+$D\subset Y\times Y$ with two finite surjective projections such
+that on the normalization $D^\nu$ the induced maps $a_D,b_D$ have
+the same pullback on $P(Y)$. Write $r_D$ for their common degree.
+The order of the projections matters.
+\end{definition}
+
+\begin{theorem}[Correspondences and lifting]\label{cor:double}
+There is a bijection $H\backslash G/H\to\mathcal C(Y)$ carrying
+inversion to transposition and $r(\sigma)$ to $r_D$. Terms of
+degree one are exactly the graphs of elements of $A_Y^P$. For
+$f=pc$ as above there is a disjoint union of sets
+\[
+ R_f\ \simeq\
+ \coprod_{\substack{D\in\mathcal C(Y)\\r_D\mid d}}
+ \{u:S\to D^\nu\mid a_Du=p\},\qquad u\longmapsto b_Duc.
+\]
+Each summand contains at most $r_D$ elements.
+\end{theorem}
+\begin{proof}
+Normalize $Y$ in $K\,\sigma K$ and take the joint image of the two
+maps from Theorem~\ref{cor:main}. Its field is the compositum, so
+its normalization is the source. Right multiplication by $H$ keeps
+the second embedding, and left multiplication changes the marking
+of the compositum over $K$. Conversely, for a given $D$ embed its
+field in $\Omega$ using $a_D$, and extend the field embedding
+induced by $b_D$ to $\Omega$. The first choice is unique up to
+$H$ on the left and the second up to $H$ on the right. Equality
+in $P$ puts the extension in $G$. Interchanging the embeddings
+gives the inverse double coset.
+
+For $v\in R_p$, normalize the image of $(p,v)$. The factorization
+is unique by dominance and normality. Equality of pullbacks descends
+to this normalization by injectivity on $P$. Conversely $u$ as
+displayed is dominant and gives an element of the fibre, with
+joint image $D$. Distinct lifts induce distinct $K$-embeddings of
+a field of degree $r_D$ into $L$.
+\end{proof}
+
+\begin{proposition}[Composition]\label{cor:compose}
+For $D,E\in\mathcal C(Y)$ form $D^\nu\times_{b_D,Y,a_E}E^\nu$.
+Keep its components dominating the middle copy of $Y$. Push their
+fundamental cycles to the two outer factors. This gives a finite
+positive sum of members of $\mathcal C(Y)$ with weighted sum of
+degrees $r_Dr_E$. Extending additively gives an associative
+composition with identity $\Delta_Y$.
+\end{proposition}
+\begin{proof}
+On a normalization of each retained component the two outer
+pullbacks on $P$ agree through the middle one. Both maps are finite,
+and equality descends to the normalized outer image. At a geometric
+generic point one counts the $r_D$ choices followed by the $r_E$
+choices. The multiplicity of the outer image is the degree onto it.
+All these generic schemes are separable. Counting the same strings
+of three choices in two orders proves associativity, since a cycle
+finite and dominant over the first factor is determined by its
+generic fibre with multiplicities. This convention discards any
+vertical pieces of a fibre product over a singular base.
+\end{proof}
+
+\subsection{A homology test}
+
+We use the top pairing on $P(Y)$, which need not be nondegenerate
+for a singular target. Let $J_Y^j\subset H^j(Y)$ denote the radical
+in degree $j$ of the ordinary top pairing as in
+Section~\ref{gen:graphs}. We first make precise the hypothesis under
+which the diagonal class recovers all the pullbacks on $P$.
+
+\begin{lemma}\label{cor:pairing}
+For a projective integral $n$-fold $Y$ the following conditions are
+equivalent.
+\begin{enumerate}
+\item $J_Y^j=W_{j-1}H^j(Y)$ in all degrees, equivalently the top
+pairing on $P(Y)$ is nondegenerate.
+\item For some ample class $h$ on $Y$, hard Lefschetz holds on $P$,
+that is
+\[
+ h^{n-j}:P^j(Y)\longrightarrow P^{2n-j}(Y)
+ \quad\text{is an isomorphism for every } j\le n.
+\]
+\item Hard Lefschetz holds on $P$ for every ample class.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{gen:ih}, $P$ embeds in intersection cohomology
+compatibly with multiplication by $h$. Thus $h^{n-j}$ is always
+injective on $P^j$ by hard Lefschetz on $IH$
+\cite[Theorem 2.2.3(c)]{cor:dcm}. Nondegeneracy makes the dimensions
+equal, proving the third condition. The third implies the second.
+
+Conversely, under the second condition the usual primitive
+decomposition holds on $P$ by linear algebra. More explicitly, for
+$j\le n$ one subtracts from a class $u\in P^j$ an element $hv$ with
+$h^{n-j+2}v=h^{n-j+1}u$, obtaining a primitive class. Iterate this
+operation and use hard Lefschetz for the degrees above $n$.
+The decomposition is by Hodge substructures up to the shifts of
+type by powers of $h$. For $j\le n$ the form
+$(u,v)\mapsto\int_Y uvh^{n-j}$ pairs distinct primitive strings
+orthogonally, by the defining primitive relation. On the summand
+$h^a P^{j-2a}_{\rm prim}$ the form reduces to the primitive form
+in degree $j-2a$. This is nondegenerate by Lemma~\ref{gen:ih},
+using conjugation on each Hodge type and the fact that the radical
+is a Hodge substructure. Hard Lefschetz now gives nondegeneracy of
+the top pairing in every pair of complementary degrees.
+\end{proof}
+
+Rational homology manifolds satisfy the first condition since
+$H^*(Y)=IH^*(Y)$ is pure and has Poincar\'e duality. This includes
+smooth targets and targets with finite quotient singularities.
+For the latter, the local relative cohomology of a ball modulo a
+finite linear group is the invariant part over $\mathbb Q$, and a
+complex linear transformation preserves real orientation.
+
+\begin{theorem}[The diagonal test]\label{cor:cycle}
+Suppose $Y$ satisfies the equivalent conditions of
+Lemma~\ref{cor:pairing}. For an integral $n$-dimensional subvariety
+$D\subset Y\times Y$ and a positive integer $r$, the following are
+equivalent.
+\begin{enumerate}
+\item $[D]=r[\Delta_Y]$ in $H_{2n}(Y\times Y,\mathbb Q)$.
+\item The projections $a,b:D\to Y$ are finite of degree $r$ and
+$P(a)=P(b)$.
+\item $D\in\mathcal C(Y)$ and $r_D=r$.
+\end{enumerate}
+If in addition $H^*(Y)$ is pure, one may use $a^*=b^*$ in ordinary
+rational cohomology in the second condition. In particular this is
+valid for smooth targets and targets with finite quotient singularities.
+No normality or smoothness of the representative $D$ is needed.
+\end{theorem}
+\begin{proof}
+The second assertion implies the third by pullback to the normalization.
+For the converse implication from the third to the first, evaluate
+$a_D^*u\,b_D^*v$ on $D^\nu$ for complementary classes $u,v$.
+The class $b_D^*v$ may be replaced by $a_D^*v$ because lower weights
+vanish in the top pairing. The result is $r\int_Y uv$. K\"unneth
+and the universal coefficient theorem prove the first assertion.
+
+Assume the first assertion. Let $h$ be ample on $Y$ and put
+$A=a^*h+b^*h$, $\delta=a^*h-b^*h$. The first class is ample.
+The projection degrees are $r$ by the top powers of $h$.
+Substitution on the diagonal gives
+\[
+ \int_D\delta A^{n-1}=0,\qquad
+ \int_D\delta^2 A^{n-2}=0\quad(n\ge2).
+\]
+For $n\ge2$ the first equality makes the image of $\delta$ in
+$P^2(D)$ primitive. The second forces it to vanish by
+Lemma~\ref{gen:ih} in type $(1,1)$. For $n=1$ the degree suffices.
+On every curve in $D$ the two pullbacks of $h$ thus have degree
+equal to half the degree of $A$, by restriction to the normalization
+of that curve. This proves finiteness.
+
+Take a primitive class $\alpha\in P^j(Y)_{\mathbb C}$ of one Hodge
+type for $h$, where $j\le n$. Put $u=P(a)\alpha-P(b)\alpha$.
+Then $(A/2)^{n-j+1}u=0$ in $P(D)$ by equality on $h$.
+Furthermore
+\[
+ \int_D u\,\overline u\,(A/2)^{n-j}=0
+\]
+by taking any ordinary lifts, expanding and restricting to the
+diagonal. Lemma~\ref{gen:ih} yields $u=0$. Apply the primitive
+decomposition of Lemma~\ref{cor:pairing} and equality on $h$ to
+obtain $P(a)=P(b)$. When the source of the pullbacks $H^j(Y)$ is
+pure, strictness for weights upgrades this to equality of ordinary
+pullbacks.
+\end{proof}
+
+\begin{remark}
+For every projective $Y$ the direction from the third assertion to
+the first holds, and the first assertion still implies finiteness
+and equality on all the primitive classes used in the proof. The
+pairing hypothesis is invoked to ensure that their Lefschetz
+strings span $P(Y)$. In particular equality on $P^1(Y)$ and
+$P^2(Y)$ follows unconditionally. Degree one is primitive, and in
+degree two one only needs to subtract a multiple of $h$ to make a
+class primitive when $n\ge2$.
+\end{remark}
+
+\begin{example}\label{cor:cone}
+Purity alone does not suffice in Theorem~\ref{cor:cycle}. Let $C$
+be an elliptic curve embedded by $|3[0]|$ and $Y$ its projective
+cone in $\mathbb P^3$. This cubic hypersurface is normal by
+Serre's criterion, since its singularity is isolated. Inversion
+on $C$ preserves the line bundle and extends via its projective
+linear action to an automorphism $\sigma$ of $Y$ fixing the vertex.
+Choose a linearization of the symmetric bundle so that inversion
+lifts to an involution.
+
+The blowup of the vertex is the ruled surface
+$M=\mathbb P_C(\mathcal O_C\oplus\mathcal O_C(3[0]))$, with one
+section $E$ contracted. Indeed the resolution parametrizes a point
+of $C$ and a point on the line joining it to the vertex. The
+restriction $H^*(M)\to H^*(E)$ is surjective by the bundle
+projection. The exact sequence of the pair and the identification
+of $Y$ with $M/E$ show that in positive degrees $H^j(Y)$ is the
+kernel of this restriction. In particular the groups are pure
+by Proposition~\ref{gen:pure}. The projective bundle formula gives
+\[
+ H^1(Y)=0,\quad H^2(Y)=\mathbb Q h,\quad
+ H^3(Y)\simeq H^1(C)(-1),\quad H^4(Y)=\mathbb Q h^2,
+\]
+where $h$ is the hyperplane class. Thus $\sigma^*$ is $-1$ on
+$H^3(Y)$ and the identity in all other degrees. The complementary
+group $H^1(Y)$ is zero, so the pairings give
+$[\Gamma_\sigma]=[\Delta_Y]$ despite $P(\sigma)\ne\mathrm{id}$.
+This is also an instance of the radical in
+Theorem~\ref{gen:integral}.
+\end{example}
+
+Irreducibility has a separate role. On
+$\mathbb P^1\times\mathbb P^1$ the sum of one fibre in each ruling
+has the class of the diagonal. Neither projection of its support
+is finite.
+
+\begin{corollary}\label{cor:rigid}
+For a normal projective $Y$ satisfying Lemma~\ref{cor:pairing},
+the following statements are equivalent.
+\begin{enumerate}
+\item Every surjective map from a normal projective source to $Y$
+is determined by its pullback on $P(Y)$.
+\item For every positive integer $r$, an integral representative
+of $r[\Delta_Y]$ exists only for $r=1$ and is then $\Delta_Y$.
+\end{enumerate}
+For pure $H^*(Y)$ this concerns ordinary rational pullbacks as
+well. Even without the pairing hypothesis, the second condition
+implies the first. It suffices to rule out other representatives
+up to numerical equivalence. For instance the strong numerical
+rigidity of the diagonal of a very general polarized complex K3
+surface \cite[Theorem 6.9]{cor:lo} gives the first assertion.
+\end{corollary}
+\begin{proof}
+If the second condition holds, apply Theorem~\ref{cor:double} and
+the implication from the third condition to the first in
+Theorem~\ref{cor:cycle}. For the reverse implication use the two
+projections of the normalization of a representative, applying
+the converse direction of the diagonal test. Numerical rigidity
+suffices since equality of homology classes implies numerical
+equivalence for smooth ambient varieties, in particular in the
+K3 application. For singular ambient varieties one can test
+against Chern classes of vector bundles.
+\end{proof}

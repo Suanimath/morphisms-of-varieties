@@ -1,0 +1,220 @@
+\section{Counting unramified maps to arithmetic polydisc quotients}
+\label{cor:trees}
+\roadmap{How many unramified maps of a given degree can have the same source and a fixed arithmetic target?}
+{Mark the source by one cover. Every other map then gives a commensuration of the deck group. At a finite place this commensuration determines a vertex fixed by the marked subgroup. A tripod in the fixed subtree relates the number of choices to the cube root of the index.}
+
+We first allow all finite \'etale maps. Imposing a common pullback will later remove entire blocks of the arithmetic group from the count. This distinction matters even for products of curves.
+
+\subsection{A local estimate}
+
+One fixed vertex is always present. The problem is to bound the extra vertices using the index of a group fixing them all.
+
+Let $k$ be a nonarchimedean local field of characteristic zero,
+with valuation ring $O$, uniformizer $\varpi$ and residue field of
+size $q$. Let $\mathcal T$ be the tree of homothety classes of
+rank-two $O$-lattices in $k^2$, with its usual adjacency given by
+index $q$. The standard vertex is $o=[O^2]$. We use the group
+$K=\operatorname{im}(\mathrm{SL}_2(O)\to\mathrm{PGL}_2(k))$.
+Recall that the sphere of radius $a>0$ at $o$ is
+$\mathbb P^1(O/\varpi^a)$, of size $(q+1)q^{a-1}$. It records a
+primitive rank-one summand modulo $\varpi^a$. The group $K$ acts
+transitively on this sphere by completing primitive vectors to
+determinant-one bases. See \cite{cor:serre} for the lattice tree.
+
+\begin{lemma}[Fixed vertices]\label{cor:tree}
+Let $P$ be an open subgroup of $K$ of index $e$. For residue
+characteristic different from two there is an absolute constant
+$C$ such that
+\[
+             |\mathcal T^P|\le C e^{1/3}.
+\]
+In residue characteristic two the same estimate holds with a
+constant depending on $k$. If there is a second fixed vertex,
+then $e\ge q+1$.
+\end{lemma}
+\begin{proof}
+The fixed vertices form a convex subtree containing $o$. The orbit
+sizes of spheres bound its radius, so it is finite. A fixed neighbour
+of $o$ forces $e\ge q+1$.
+
+Choose a diameter of length $\ell$, and let $r$ be the maximum
+distance to this segment. For a vertex of the segment at position
+$i$ from the left, a branch off the segment has depth at most
+$\min(i,\ell-i,r)$ by maximality of the diameter. Thus
+$\ell\ge2r$, and summing the geometric series of branch sizes gives
+\[
+ |\mathcal T^P|\le C_0(\ell-2r+1)q^r
+\]
+with an absolute $C_0$. Indeed there are at most $q^j$ vertices
+at positive depth $j$ over any interior position, and the two
+tails of the sum over positions decrease geometrically.
+
+All vertex stabilizers in $\operatorname{im}\mathrm{SL}_2(k)$
+have the same volume when the volume at $o$ is one. For adjacent
+vertices the common edge stabilizer has index $q+1$ in both.
+In particular, at any fixed vertex the index of $P$ in this
+stabilizer is again $e$. If $r=0$, transitivity on a sphere about
+one endpoint gives $e\ge q^\ell$. The claim follows. For $r>0$,
+choose a vertex at distance $r$ from the segment and project it to
+a vertex $z$ of the segment. There are three fixed paths from $z$
+of lengths $a,b,r$, with distinct first edges and $a+b=\ell$.
+
+The full $\mathrm{PGL}_2$ vertex stabilizer acts transitively on
+ordered triples of endpoints with these lengths and distinct first
+edges. Lift the three directions to lines in $k^2$ with pairwise
+distinct reductions. The first two primitive vectors are a basis,
+and the third has two unit coordinates, so a change of integral
+basis takes them to the standard triple of lines. There are
+\[
+ (q+1)q(q-1)\,q^{a+b+r-3}
+             =(1-q^{-2})q^{\ell+r}
+\]
+such triples. The subgroup coming from $\mathrm{SL}_2$ has index
+$[O^\times:O^{\times 2}]$ in the full stabilizer, by determinant.
+This is two at odd residue characteristic and finite at dyadic
+places. Consequently $e\ge c_k q^{\ell+r}$, with $c_k$ bounded
+away from zero uniformly at odd places. Combine with the size
+estimate and boundedness of $(s+1)2^{-s/3}$ for $s=\ell-2r\ge0$.
+\end{proof}
+
+\subsection{The arithmetic hypothesis}
+
+We specify the integral structures in order to record all the local index costs in a single product. For finitely many indices $i$ choose a totally real number field
+$F_i$, a quaternion algebra $B_i/F_i$ split at $r_i\ge1$ real
+places and ramified at every other real place, and an order
+$\mathcal O_i$ in $B_i$. Write $\Delta_i$ for the projective image
+of its norm-one units in $\mathrm{PSL}_2(\mathbb R)^{r_i}$, using
+all split real embeddings. Assume these are cocompact lattices.
+Put
+\[
+ m=\sum_i r_i,\qquad \Delta=\prod_i\Delta_i,\qquad
+ Y=\Gamma\backslash\mathbb H^m
+\]
+for a torsion-free finite-index subgroup $\Gamma\subseteq\Delta$.
+Here $\mathbb H$ is the upper half-plane. We work with the resulting
+compact projective manifolds. The invariant product metric induces
+a positive curvature form on $K_Y$, giving projectivity and
+ampleness. A group preserving each factor of the polydisc acts
+coordinatewise.
+
+\begin{theorem}[An upper exponent]\label{cor:upper}
+For every $\varepsilon>0$ there is a constant $C(Y,\varepsilon)$
+such that, for every connected smooth projective $X$ and every
+$d\ge1$, the number of finite \'etale morphisms $X\to Y$ of degree
+$d$ is at most
+\[
+                          C(Y,\varepsilon)d^{1/3+\varepsilon}.
+\]
+The same bound holds for any fibre of rational pullback containing
+such a morphism. The constant is allowed to depend on the fixed
+arithmetic presentation of $Y$.
+\end{theorem}
+
+\begin{proof}
+Choose one such cover to mark
+$X=\Lambda\backslash\mathbb H^m$, with
+$\Lambda\subseteq\Gamma$ and $[\Gamma:\Lambda]=d$. By lifting to
+the universal cover, all the maps are parametrized by the right
+cosets
+\[
+  \Gamma\backslash
+  \{g\in\operatorname{Aut}(\mathbb H^m)\mid
+                               g\Lambda g^{-1}\subseteq\Gamma\}.
+\]
+The maps are algebraic by projectivity. The index is unchanged
+because automorphisms preserve the product volume. The group of
+the polydisc consists of coordinate automorphisms followed by a
+permutation. For example, in the bounded realization one can move
+the origin to the origin. The Schwarz lemma gives a linear
+isometry of the supremum norm as derivative, necessarily monomial
+by duality with the $\ell^1$ ball. The remaining map with identity
+derivative is the identity, since a first higher Taylor term would
+grow linearly under iteration, contradicting boundedness on a
+smaller polydisc.
+
+\emph{Removing permutations.}
+Every eligible $g$ commensurates $\Delta$ since its conjugate of
+$\Lambda$ has finite index. For each occurring permutation fix one
+commensuration $u$ of $\Delta$ with that permutation, independently
+of $\Lambda$. Put
+\[
+        h=gu^{-1},\qquad L=\Delta\cap u\Lambda u^{-1}.
+\]
+Then $[\Delta:L]\le[\Delta:\Delta\cap u\Delta u^{-1}]
+[\Delta:\Gamma]d$, and $hLh^{-1}\subseteq\Delta$. We can count
+such factor-preserving $h$ modulo $\Delta$ on the left and multiply
+by $[\Delta:\Gamma]$ and the fixed number of permutations.
+
+\emph{Rationality of the coordinates.}
+Each block $h_i$ is induced by an element of
+$B_i^\times/F_i^\times$. Here are details to avoid any assumption
+that $L$ is a congruence subgroup. The projection of $L$ to
+$\Delta_i$ has finite index. The lifts of its elements of nonzero
+reduced trace span $B_i$ over $F_i$. In fact, strong approximation
+for the norm-one group, using a split real place
+\cite[Main Theorem 28.4.3]{cor:voight}, makes the norm-one units
+dense in the product of the finite local norm-one groups of the
+order. At any good split finite place the closure of the preimage
+of the finite-index subgroup is open. A neighbourhood of the
+identity of $\mathrm{SL}_2$ over that local field spans the matrix
+algebra, by upper and lower unipotents and diagonal matrices,
+and can be taken of nonzero trace. This proves spanning by extension
+of scalars.
+
+Conjugating the real matrix tuples of these lifts gives lifts of
+elements of $\Delta_i$ up to signs. The signs at the split real
+places agree. Indeed the two squared traces agree in $F_i$, so
+the two nonzero traces agree up to a single global sign. Thus the
+componentwise conjugation induces an $F_i$-algebra automorphism
+of $B_i$. By Skolem--Noether it is inner, and matrices centralizing
+a full matrix algebra are scalar. This gives the asserted projective
+description, also for blocks of more than one real place.
+
+\emph{Counting local choices.}
+Enlarge each order to a maximal order $\mathcal M_i$. At each
+split finite place $v$ of each block identify the maximal order
+with the standard matrix order and take the vertex $o_v$ of its
+lattice tree. We index places by the block as well. Write $K_v$
+for the projective local norm-one group of this maximal order.
+Let $P_v$ be the closure of the projection of $L$ to $K_v$ and
+$e_v=[K_v:P_v]$. Then
+\[
+                           \prod_v e_v\le C_1 d .
+\]
+Indeed the closure of $\Delta$ has fixed finite index in
+$\prod_v K_v$ by the same strong approximation argument, as the
+orders are maximal away from finitely many places. The index of
+the closure of $L$ in that of $\Delta$ is at most $[\Delta:L]$.
+This bounds the product of the indices of the projections, first
+for any finite subproduct and then for all places.
+
+The tuple $h^{-1}o_v$ is fixed by $P_v$ since
+$hLh^{-1}\subseteq\Delta$. Two rational tuples giving the same
+vertices differ on the left by an element normalizing the maximal
+orders at all finite places. At split places this is the lattice
+description of a matrix order. A division quaternion algebra over
+a nonarchimedean local field has a unique maximal order
+\cite[Chapter 23]{cor:voight}. Hence the difference normalizes
+the global maximal orders. The projective normalizer with positive
+determinant at the split real places is discrete in the product
+of the real split groups. Its conjugation action preserves the
+lattice of the order under all archimedean embeddings, and its
+actions at the remaining real places form a bounded set by
+compactness. On a compact set in the split product this leaves
+only finitely many integral lattice matrices. The kernel is
+central before projectivizing. This normalizer contains the
+lattice $\Delta$ with finite index. Thus the multiplicity of
+any given tuple of vertices, modulo $\Delta$, is bounded by a
+fixed constant.
+
+By Lemma~\ref{cor:tree} a place with more than one choice satisfies
+$e_v\ge q_v+1$. There are finitely many dyadic places and finitely
+many places below any fixed norm. For all remaining places absorb
+the absolute constant in the lemma into $e_v^\varepsilon$.
+Taking the product gives the asserted upper bound.
+
+Finally, a map in the same pullback fibre as a finite \'etale map
+is finite, by the ample class. Its ramification divisor has class
+$c_1(K_X)-f^*c_1(K_Y)=0$ and is effective. It is zero by intersection
+with an ample class, so the map is \'etale.
+\end{proof}

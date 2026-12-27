@@ -1,0 +1,440 @@
+\lead{Suppose that an automorphism $g$ of a surface has order four
+and its cohomology operator has order two. The two generators then
+give the same operator. We shall recover the fixed locus of the
+missing involution $g^2$ in two cases and see how bicanonical
+sections can distinguish the generators.}
+
+\topic{1}
+\roadmap{When do numerical divisor classes suffice for testing
+an action on cohomology?}
+{Use the exponential sequence to represent the middle classes,
+then duality to identify the radical of the integral pairing.}
+
+Let $S$ be a smooth connected complex projective surface. Divisors
+are numerically equivalent\ix{numerical equivalence} if their
+intersection numbers with every integral curve agree. Write
+$\operatorname{Num}(S)$ for the resulting group of classes. We
+distinguish the kernel on this group from
+\[
+         A_S=\ker\bigl(\operatorname{Aut}(S)\xrightarrow{\rho_S}
+                                    \operatorname{Aut}H^*(S,\QQ)\bigr),
+              \qquad \rho_S(u)=(u^{-1})^*
+\]
+as in Chapter~\ref{ch:8}. For example, inversion on an abelian
+surface acts by $-1$ in degree one and by $1$ on its exterior
+square in degree two. It fixes every numerical divisor class.
+
+For the next calculations assume
+\[
+ S\ \text{minimal of general type},\qquad
+       p_g=q=0,\qquad K=K_S,\qquad k=K^2.
+\]
+The exact sequence
+\[
+ H^1(S,\cO_S)\to\operatorname{Pic}(S)
+              \xrightarrow{c_1}H^2(S,\ZZ)\to H^2(S,\cO_S)
+\]
+has zero outer terms. Hence every integral class in degree two is
+a divisor class. Torsion pairs to zero with every class, and by
+Poincar\'e duality these are the only such classes. Thus
+\[
+                 \operatorname{Num}(S)=H^2(S,\ZZ)/
+                                              H^2(S,\ZZ)_{\rm tors}.
+\]
+The odd rational groups vanish, and an automorphism preserves
+the complex orientation. Consequently the kernel on
+$\operatorname{Num}(S)$ is exactly $A_S$. The integral kernel
+may be smaller.
+
+Here $\chi(\cO_S)=1$. Since $e(S)=2+b_2(S)$, Noether's formula
+gives
+\[
+                 e(S)=12-k,\qquad b_2(S)=10-k,\qquad 1\le k\le9.
+\]
+The lower bound uses minimality and general type, the upper bound
+the existence of an ample class. For $k=9$ the fixed vector $K$
+spans rational degree two. Every automorphism then lies in $A_S$,
+irrespective of the size of the group.
+
+\topic{2}
+\roadmap{Which integral isometries can preserve $K$ when $k=7,8$?}
+{Reduce the coordinates of $K$ by reflections. The resulting
+small lattices also detect curves of canonical degree zero.}
+
+By duality and the index theorem $\Lambda=\operatorname{Num}(S)$
+is a unimodular lattice\ix{unimodular lattice} of signature
+$(1,9-k)$. Riemann--Roch makes the canonical vector\ix{canonical vector}
+characteristic, that is,
+\[
+                     v^2\equiv Kv\pmod2\qquad(v\in\Lambda).
+\]
+An isometry fixing $K$ is determined by its restriction to
+$K^\perp$, since the corresponding rational spaces span. The
+perpendicular lattice is negative definite. There are only finitely
+many possible images of each basis vector with its prescribed
+square, so the stabilizer is finite.
+
+Recall two cases of the classification \cite{txt:srfLattice}.
+In signature $(1,1)$ an odd unimodular lattice has diagonal form
+$(1,-1)$, and the even one has a basis of two isotropic vectors
+pairing to one. In signature $(1,2)$ the form is odd diagonal.
+Here even means that every square is even. A basis vector of
+square $-1$ need have no effective representative.
+
+\begin{proposition}\label{txt:srfsmall}
+For $k=7,8$ the cohomological image of $\operatorname{Aut}(S)$
+has order at most two.
+\begin{enumerate}
+\item If $k=8$, a nontrivial action requires the even lattice.
+It exchanges the two isotropic basis vectors $L_1,L_2$ with
+$K=2(L_1+L_2)$.
+\item If $k=7$, there is an orthogonal basis $h,e_1,e_2$ of
+squares $1,-1,-1$ with $K=3h-e_1-e_2$. The only possible
+nontrivial action exchanges $e_1,e_2$ and fixes $h$. Its fixed
+plane has no nonzero rational isotropic vector. If it occurs,
+$K$ is ample.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $k=8$ a nonidentity action negates $K^\perp$, so it must be
+\[
+                        v\longmapsto (Kv)K/4-v .
+\]
+In the odd lattice write $K=ah-be$ with $a,b$ positive odd
+integers, changing signs of basis vectors. The factorization
+$(a-b)(a+b)=8$ gives $(a,b)=(3,1)$. But $K/4-e$ is nonintegral,
+so this cannot be the image of $e$. In the even case the two
+coordinates are even and twice their product is eight. A common
+sign change gives $(2,2)$, with the claimed interchange.
+
+For $k=7$ write $K=ah-be_1-ce_2$ with odd coefficients,
+$a>0$ and $b\ge c\ge1$. If $a<b+c$, reflect in
+$w=h-e_1-e_2$ by $v\mapsto v+2(vw)w$. This replaces $a$
+by $3a-2(b+c)$, smaller and positive since
+$b+c\le\sqrt{2(b^2+c^2)}<\sqrt2\,a$. Restore signs and order
+and repeat. Eventually $a\ge b+c$, whence $7\ge2bc$. The
+possibilities for $(b,c)$ are $(1,1)$ and $(3,1)$. The latter
+would give $a^2=17$, proving the asserted normal form.
+
+For $v=xh+ye_1+ze_2$ with $v^2=-1$ and $Kv=1$, eliminate
+$y+z=1-3x$ to find
+\[
+                    (7x-3)^2+7(y-z)^2=16 .
+\]
+The solutions give $e_1,e_2,h-e_1-e_2$. The first two are the
+unique orthogonal pair in this list. Hence the pair is preserved
+and $3h=K+e_1+e_2$ fixed. On the plane fixed by interchange the
+form is $x^2-2y^2$, anisotropic over $\QQ$.
+
+Finally the equations $Kv=0,v^2=-2$ give
+$3x+y+z=0$ and $7x^2+(y-z)^2=4$. Thus the only roots are
+$\pm(e_1-e_2)$. By Chapter~\ref{ch:12} a curve with $KC=0$
+would have one of these classes. Interchange would make both
+opposite classes effective, impossible on pairing with an ample
+divisor. Therefore $K$ is positive on every curve and has positive
+square. Nakai--Moishezon gives ampleness.
+\end{proof}
+
+\topic{3}
+\roadmap{What information about the quotient can be computed
+before constructing it?}
+{The two Lefschetz numbers give the fixed divisor and point
+constraints. A blowup then replaces the isolated stabilizers
+by branch curves.}
+
+Let $s$ be a nonidentity involution. Denote its fixed divisor by
+$R$, possibly zero, and its number of isolated fixed points by $b$.
+Proposition~\ref{txt:srfinvol} gives trace $2-R^2$ on $H^2$.
+Equating this to the dimension $10-k$ gives the criterion
+\begin{equation}\label{txt:srfstest}
+                    s\in A_S\quad\Longleftrightarrow\quad R^2=k-8 .
+\end{equation}
+For every $s$ the same proposition and Chapter~\ref{ch:12} give
+\[
+        b=4+KR,\qquad
+        \operatorname{Tr}(s^*|H^0(2K))=1+KR,\qquad
+        \dim H^0(2K)^-=\frac{k-KR}{2}.
+\]
+Hence $0\le KR\le k$ and $KR\equiv k\bmod2$. The first inequality
+uses nefness. The last two assertions can be informative even for
+$s\in A_S$.
+
+\subsection*{The branch divisor on the resolution}
+
+The local square map along $R$ gives a smooth quotient there.
+The two negative weights at an isolated point give an ordinary
+double point\ix{ordinary double point} on $S/\langle s\rangle$.
+Blow up the $b$ points by $\beta:V\to S$ with exceptional curves
+$E_i$. In the chart $(z,w)\mapsto(z,zw)$ the lift acts by
+$(z,w)\mapsto(-z,w)$. Thus the quotient $\rho:V\to W$ is a
+double cover of a smooth surface.
+
+Write $N_i=\rho(E_i)$ and $B=\rho(\beta^*R)$ for the reduced
+images. From $\rho^*N_i=2E_i$ and $\rho^*B=2\beta^*R$ we get
+$N_i^2=-2$ and $B^2=2R^2$. Hence $W$ is the minimal resolution
+of the quotient, though it could contain other exceptional curves
+of the first kind. The trace-zero summand is $L^{-1}$, where
+\[
+                         2L\sim B+\sum_iN_i .
+\]
+Comparing $K_V=\beta^*K+\sum E_i$ with the ramification formula
+of Chapter~\ref{ch:10} cancels the exceptional terms and gives
+\[
+          \rho^*K_W\sim\beta^*(K-R),\qquad
+                      K_W^2=\frac{k-2KR+R^2}{2}.
+\]
+The $b$ added classes upstairs are invariant. By
+Theorem~\ref{txt:srfquotcoh} the Betti number downstairs is
+\[
+       b_2(W)=b+\dim H^2(S,\QQ)^s=b+\frac{10-k+2-R^2}{2}.
+\]
+For $s\in A_S$ this is $b+10-k$.
+
+For an action of order four with no curves fixed pointwise by any
+nonidentity element, denote the numbers fixed by a generator and
+its square by $n_4,n_2$. There are $n_4$ orbits with stabilizer
+of order four and $(n_2-n_4)/2$ with stabilizer of order two.
+If the stabilizers have reciprocal tangent multipliers, the
+resolution adds $3n_4+(n_2-n_4)/2$ classes by
+Example~\ref{txt:srfcyclic}.
+
+\subsection*{Keeping the torsion}
+
+For an involution $s\in A_S$ with only isolated fixed points,
+put $B_0=S/\langle s\rangle$. The integral cyclic quotient
+formula \supp{ia:prime} specializes to
+\[
+ |(s^*-1)H^2(S,\ZZ)|=\frac{|H_1(S,\ZZ)|}{|H_1(B_0,\ZZ)|}.
+\]
+Indeed the free degree-two lattice has trivial action and the
+complement of small open cones at the quotient points has zero
+rational first Betti number. For the latter, removing finitely
+many balls upstairs preserves degree one and transfer applies to
+the free cover. Both first homology groups in the formula are
+finite. Exercise 13.6 gives the resulting criterion for a
+cohomologically trivial integral action.
+\topic{4}
+\roadmap{If $g$ has order four and $g^*$ has order two, must
+$g^2$ have a fixed curve?}
+{The fixed lattice gives opposite answers in ranks two and three.
+In rank three the imaginary part of a bicanonical trace removes
+the last spurious numerical possibility.}
+
+The following two problems come from \cite{srf:K7,srf:FQ}.
+We determine necessary consequences of an order-four action.
+Existence of a given surface with the action is a separate problem.
+
+At a point fixed by $g$ and isolated for $s=g^2$, both tangent
+multipliers of $g$ square to $-1$. Equation~\eqref{txt:srfptindex}
+gives the structure sheaf contributions
+\[
+\begin{array}{c|ccc}
+ \text{multipliers}&(i,i)&(-i,-i)&(i,-i)\\ \hline
+ \text{contribution}&i/2&-i/2&1/2 .
+\end{array}
+\]
+Thus equality in the upper bound $1/2$ for the real part
+determines the two multipliers.
+
+\begin{theorem}\label{txt:srffour}
+Suppose $g$ has order four and acts nontrivially on rational
+cohomology, with $k=7$ or $8$. Then $s=g^2$ lies in $A_S$
+and $g,g^{-1}$ have identical pullbacks.
+\begin{enumerate}
+\item If $k=8$, $s$ fixes four isolated points and $g$ fixes
+two of them. The quotient by $g$ has two $A_3$ singularities
+and one $A_1$ singularity.
+\item If $k=7$, $s$ fixes a smooth elliptic curve $E$ of square
+$-1$ and five isolated points. The generator fixes $E$ pointwise
+and three of those points.
+\end{enumerate}
+At every isolated fixed point of $g$ the multipliers are $i,-i$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{txt:srfsmall} the cohomological image of $g$
+has order two, proving the initial assertions. The fixed divisor
+$R$ of $s$ is preserved by $g$, since $g$ commutes with $s$.
+
+\emph{Canonical square eight.}
+Such a surface is called a fake quadric\ix{fake quadric}.
+By \eqref{txt:srfstest}, $R^2=0$. But the fixed line of $g$
+is spanned by $K$, of positive square. Hence $[R]=0$, which by
+intersection with an ample class gives $R=0$. The involution
+has four fixed points. Since the middle trace of $g$ is zero,
+the topological formula gives two fixed points of $g$. Their
+structure sheaf terms must sum to one. The table forces both
+pairs to be reciprocal. The remaining two points form one orbit
+with stabilizer of order two. The singularity types follow.
+
+\emph{Canonical square seven.}
+Now $K$ is ample by Proposition~\ref{txt:srfsmall}, $R^2=-1$
+and $t=KR\in\{1,3,5,7\}$. In the fixed plane write
+$R=xh+y(e_1+e_2)$. Then
+\[
+           t=3x+2y,\qquad x^2-2y^2=-1,\qquad
+                           (7x-3t)^2=2t^2+14.
+\]
+For $t=3,7$ the last expression is $32,112$, respectively,
+neither a square. The integral solutions for $t=1,5$ are
+$(t,x,y)=(1,1,-1),(5,1,1)$.
+
+For $t=1$ ampleness implies irreducibility of $R$. For $t=5$
+there are nine isolated points. We use here the geometric
+classification of Chen, Shin and Zhang
+\cite[Theorem~1.3(5),(6)]{srf:CSZ}. In the nine-point cases
+a reducible $B$ has a component of square zero. The corresponding
+component of $R$ then has square zero. The sum of all such
+components is effective, nonzero and invariant under $g$. Since
+the components are disjoint, the sum has square zero, contrary to
+the anisotropy in Proposition~\ref{txt:srfsmall}. Thus $R$ is
+irreducible in either case. Adjunction gives $2g(R)-2=t-1$, so
+the two possible genera are one and three.
+
+\emph{Restriction to $R$.}
+Suppose $g|_R$ is a nontrivial involution. If it fixes any
+points, their number by Riemann--Hurwitz is
+$2g(R)+2-4g(R/\langle g\rangle)$, at least four in either genus.
+Every fixed point of $g$ on $S$ would be isolated, since the only
+possible fixed curve is $R$. Yet its middle trace is one, whence
+$e(S^g)=3$. If instead $g|_R$ is free, its lift to the normal
+bundle squares to the normal action of $s$, which is $-1$.
+Multiply the lift by $i$ to linearize the bundle under the free
+involution. Descent to the quotient curve would make its degree
+even, contradicting $R^2=-1$. Therefore $g$ fixes $R$ pointwise.
+
+\emph{The bicanonical character.}
+Replace $g$ by its inverse if necessary to arrange normal multiplier
+$i$. Equation~\eqref{txt:srfcurveindex} gives the term on $R$ for
+$mK$ as
+\[
+               i^m\left(\frac{mt+1-g(R)}{1-i}-\frac12\right).
+\]
+For $t=5$ the terms for $\cO_S$ and $2K$ are respectively
+$-3/2-i$ and $-7/2-4i$. Every isolated point contributes equally
+to both indices, since its determinant has square one. Subtracting
+the indices and using vanishing for $2K$ therefore gives
+\[
+            \operatorname{Tr}(g^*|H^0(2K))
+                      =1+(-7/2-4i)-(-3/2-i)=-1-3i .
+\]
+But the $i$ and $-i$ eigenspaces together form the negative space
+of $s$, of dimension $(7-5)/2=1$. Their contribution cannot have
+imaginary part $-3$.
+
+Thus $t=1$, $R=E$ is elliptic, and $s$ fixes five isolated points.
+Since $e(E)=0$, $g$ fixes three isolated points. The elliptic
+curve contributes $-1/2$ to the structure sheaf index. The three
+point terms therefore sum to $3/2$, forcing each to equal $1/2$.
+\end{proof}
+
+For $k=8$ the bicanonical trace of $g$ is one, entirely from the
+two points. For $k=7$ the curve contributes $-1/2-i$ for the
+chosen generator. The trace is $1-i$ and for the inverse $1+i$.
+Thus the bicanonical character separates the generators in the
+second case.
+
+For $k=7$ the resolution $W$ of the involution quotient has
+$K_W^2=2$. It is minimal of general type by
+\cite[Theorem~1.3(1)]{srf:CSZ}, with $p_g=q=0$ by pullback to $V$.
+Such a surface is called a numerical Campedelli
+surface\ix{numerical Campedelli surface}. The residual involution
+fixes the image of $E$ and exchanges one pair of the five exceptional
+curves. Since $g$ commutes with $s$, it preserves the trace-zero
+line of the covering algebra. In particular it preserves the actual
+root $L$ required for lifting in Chapter~\ref{ch:10}. For the fake
+quadric the analogous problem concerns a cyclic cover of the smooth
+locus with prescribed local monodromy around three singular points.
+
+\subsection*{Allowing the degree to vary}
+
+We now drop the hypotheses on $p_g,q$. Fix a smooth minimal complex
+projective surface $Y$ of general type. For a positive integer $D$
+let $M_Y(D)$ be the maximum number of distinct surjections to $Y$
+from a common normal projective source with identical rational
+pullbacks and finite Stein degree at most $D$. The source and the
+operator may vary between lists. Proposition~\ref{txt:uniformdeg}
+gives finiteness for each $D$.
+
+Assume that a normal projective surface $Q$ occurs in a diagram
+\[
+              Y\xrightarrow{\rho} Q\xleftarrow{u} E\times C
+\]
+where $\rho$ is finite surjective, $u$ is surjective, $E$ is
+elliptic and $C$ is a smooth connected projective curve. Let
+$P(Q)$ denote the image of rational cohomology on a resolution.
+Suppose $\rho^*:P(Q)\to H^*(Y,\QQ)$ is an isomorphism. We shall
+use the consequence that every class on $Y$ comes from ordinary
+cohomology on $Q$.
+
+Choose translations $t_i$ on the first factor with $ut_i$ distinct,
+$1\le i\le s$. Pull back $\rho$ along these maps and form the
+fiber product over $E\times C$. Normalize a component dominating
+the product. Its maps $v:Z\to E\times C$ and $f_i:Z\to Y$ satisfy
+\[
+                 \rho f_i=ut_i v,\qquad
+                 f_i^*\rho^*\alpha=v^*t_i^*u^*\alpha .
+\]
+The first equality gives distinct surjective lifts. The second
+gives equality of all their pullbacks by connectedness of the
+translations. With $b=\deg u$, $\ell=\deg\rho$, the generic fiber
+has $\deg v\le\ell^s$ and $\ell\deg f_i=b\deg v$. Consequently
+\[
+                         M_Y(b\ell^{s-1})\ge s .
+\]
+Here $\ell\ge2$. Otherwise $\rho$ would be an isomorphism by
+normality. Pulling back pluricanonical forms would make
+$E\times C$ of general type, whereas its canonical divisor comes
+from $C$. This proves at least logarithmic growth.
+
+For $q(Y)\ge1$ or $p_g(Y)\ge2$, \supp{srf:degreefreeappthm}
+establishes a converse. Either the numbers are uniformly bounded
+or there is such a diagram and $M_Y(D)/\log_2D$ tends to a positive
+finite constant. The proof finds an elliptic quotient of the
+general member of a pencil. Comparing translates with disjoint
+branch sets recovers the relation of having the same image on the
+elliptic curve, which then descends to give $Q$. For $q\ge2$
+Chapter~\ref{ch:12} gives $M_Y(D)\le2$. The converse has no
+assertion for $q=0,p_g\le1$, which includes our two order-four
+problems.
+
+\begin{problems}
+\item\label{problem:13.1} For $p_g=q=0$, $k=8$ prove that an
+involution in $A_S$ has $R^2=0$. Why does this leave open the
+possibility $R\ne0$ without the generator in
+Theorem~\ref{txt:srffour}?
+\item\label{problem:13.2} In each case of that theorem compute the
+multiplicities of $1,-1,i,-i$ on $H^0(2K)$. In the second case
+take the normal multiplier to be $i$.
+\item\label{problem:13.3} Compute $e$ and $b_2$ of the full cyclic
+quotient of the fake quadric before and after resolution. Find
+the canonical square of the resolved surface.
+\item\worked{13.4} Under our original assumptions with $k=7$, let
+an involution fix an elliptic curve of square $-1$ and five isolated
+points. Find $L^2,K_WL$ for the branch root on $W$ and check
+the Euler characteristic of the double cover using
+\eqref{txt:srfdoubles}.
+\item\label{problem:13.5} In the construction with $E\times C$,
+justify the successive choices of translations. Prove the degree
+estimate when several components dominate the base.
+\item\worked{13.6} Let $s\in A_S$ be an involution with only
+isolated fixed points on a minimal surface with $p_g=q=0$ of
+general type. Prove that $s$ acts trivially on integral cohomology
+exactly when $H_1(S,\ZZ)\to H_1(S/\langle s\rangle,\ZZ)$ is an
+isomorphism. You may use the cyclic quotient formula above.
+\end{problems}
+\hint{1}{Compare \eqref{txt:srfstest} with the isotropic classes
+in the full rank-two lattice.}
+\hint{2}{The square gives the sum of the two imaginary multiplicities.
+Use the two parts of the generator trace for the differences. The
+answers in order are $(3,2,2,2)$ and $(3,2,1,2)$.}
+\hint{3}{The invariant lattice has rank one. Each exceptional chain
+adds its length to both numbers. The resolutions are crepant.}
+\hint{5}{The stabilizer of $u$ among translations injects into a
+finite generic fiber by evaluation. Count geometric points over
+the generic point before taking a component.}
+\reading{The two surface problems come from \cite{srf:K7,srf:FQ}.
+Chen, Shin and Zhang \cite{srf:CSZ} supply the geometric input in
+the nine-point case. The companion treats the reverse construction
+from branch data and higher powers of two. Only the first of the
+two full cyclic actions satisfies the absence of fixed divisors
+required in \supp{srf:table}.}

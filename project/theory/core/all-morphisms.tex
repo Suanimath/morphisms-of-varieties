@@ -1,0 +1,172 @@
+\section{An exact finiteness criterion with no image prescribed}
+\label{cor:allnonconstant}
+
+Fix an integral projective variety $Y$ over $\mathbb C$ of
+positive dimension. We now allow \emph{all} nonconstant morphisms,
+with no fixed degree, image, source dimension or Kodaira dimension.
+Write $N(Y)$ for the supremum of the sizes of families of distinct
+nonconstant maps from a common integral projective $X$ to $Y$
+having the same rational cohomological pullback. An unbounded
+supremum is denoted by $\infty$. Within each family both endpoints
+are fixed. Write $N^{(1)}(Y)$ for the analogous number testing only
+ordinary $H^1$. Constant maps are excluded because they make the
+answer infinite on every positive-dimensional target.
+
+\subsection{The abelian variety determined by degree one}
+
+Write $\nu:V\to Y$ for normalization. There is a morphism
+$a:V\to A$ to an abelian variety such that
+\begin{equation}\label{cor:abobs}
+             a^*H^1(A,\mathbb Q)=\nu^*H^1(Y,\mathbb Q)
+                              \subset H^1(V,\mathbb Q).
+\end{equation}
+Here $a^*$ is injective. For normal $Y$ take the Albanese morphism
+with the usual choice of an origin. In general take a resolution
+$w:\widetilde V\to V$ and use the rational Hodge substructure
+$(\nu w)^*H^1(Y)$ of $H^1(\widetilde V)$. It defines, up to
+isogeny, a quotient of $\operatorname{Alb}(\widetilde V)$ by
+the subtorus from its annihilator in rational homology
+\cite[Theorem 6.8]{gen:milne}. The map to this quotient is
+constant on fibres of $w$. Indeed on each resolved component of
+a fibre the pullback on degree one vanishes, so the differential
+of the map to the abelian variety vanishes, and the fibres are
+connected. The map descends to $V$. The pullback $w^*$ on $H^1$
+is injective by connected fibres and the low-degree Leray sequence.
+This gives \eqref{cor:abobs}. In the normal case the same argument
+on the resolution identifies the image with the cohomology from
+the Albanese by its universal property. Put $W=a(V)$.
+
+\begin{theorem}[Curve test for all nonconstant maps]\label{cor:curvecriterion}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $N(Y)<\infty$.
+\item There is a uniform finite bound when the source is allowed
+to be any smooth connected projective curve.
+\item $N^{(1)}(Y)<\infty$.
+\item The map $a$ is finite onto $W$ and there are no two integral
+curves $C,D\subset A$ with $C+D\subseteq W$.
+\end{enumerate}
+Here $C+D$ is the image under addition. The two curves need not
+be distinct and their sum is allowed to have dimension one.
+In fact $N(Y)$ itself is unchanged upon restricting to smooth
+projective curve sources or replacing the entire action by the
+actions in degrees one and two together. The same number is
+obtained with $P$ in place of ordinary cohomology on projective
+sources.
+
+When condition 4 holds, embed $A$ projectively, let $D_W=\deg W$,
+$s=\dim W$ and $d_a=\max_{w\in W}\#a^{-1}(w)$, counting distinct
+points. Then
+\[
+                N(Y)\le N^{(1)}(Y)\le d_a D_W^{\,s+1}.
+\]
+The last bound even controls families from integral sources that
+are not proper, testing only $H^1$.
+\end{theorem}
+
+\begin{proof}
+\textit{Reduction to curves.}
+For any finite list of distinct nonconstant maps from a common
+projective variety, resolve the source and take a general smooth
+complete intersection curve there. The restrictions are still
+nonconstant, since the pulled back hyperplanes of the images have
+positive degree on this curve. Distinctness persists since the
+curve is contained in none of the finitely many proper equalizers.
+All given equalities of pullbacks persist. On the curve only the
+first two positive degrees matter. Since pullback to a smooth
+projective curve kills the lower weights, the same reduction works
+with $P$. Taking lists of arbitrary finite length proves all the
+assertions about these suprema. In particular 1 and 2 are equivalent
+and 3 implies 1.
+
+\smallskip\noindent\textit{A curve contracted by $a$.}
+Suppose $a$ is not finite, and let $R\subset V$ be a curve in a
+fibre. On its normalization $R'$ take a nonconstant rational
+function $u:R'\to\mathbb P^1$. Use any finite list of distinct
+automorphisms $\gamma_i$ of $\mathbb P^1$. On the normalization of
+a component dominating $\mathbb P^1$ in the fibre product of the
+covers $\gamma_i u$, we get maps $v_i$ to $R'$ with
+$\gamma_i u v_i$ all equal. They are distinct and of the same
+degree. On composing to $Y$ all degree-one actions vanish by
+\eqref{cor:abobs}, and the degree-two actions agree by degree.
+At most $\deg(R'\to\nu R)$ of these maps can have any one
+composite to $Y$, by counting embeddings of function fields.
+Thus $N(Y)=\infty$.
+
+\smallskip\noindent\textit{A sum of curves.}
+Suppose now $a$ is finite and $C+D\subseteq W$. Normalize the two
+curves to $C',D'$ and pull $V$ back by addition from $C'\times D'$.
+Take the normalization $S$ of a component dominating the product.
+It is a normal projective surface finite over the product. For
+$S\to D'$ take the Stein contraction $S\to B$. Over a dense open
+of $B$ its fibres $F_b$ are smooth connected curves, finite over
+$C'$ of a common degree $e$. Indeed normal surface singularities
+are isolated, generic smoothness applies and degrees are constant
+after shrinking. The pushforwards of $[F_b]$ to $Y$ have a common
+homology class $\xi$ by transport in this smooth family.
+
+Choose arbitrarily many $b_i$ with distinct images $t_i$ in $D$.
+On a common smooth finite cover $L\to C'$ dominating all $F_{b_i}$
+the resulting maps to $V$ have abelian projections equal to the
+same map to $C$ translated by the different $t_i$. They are
+distinct and their composites to $Y$ have identical $H^1$-action
+by \eqref{cor:abobs}. The pushforward of $[L]$ in each case is
+$(\deg(L/C')/e)\xi$, hence the $H^2$-actions also agree. At most
+$\max_y\#\nu^{-1}(y)$ of the distinct maps to $V$ can give the
+same composite, as seen at a general point. This proves that
+condition 2 implies 4.
+
+\smallskip\noindent\textit{Bounding the translations.}
+Suppose condition 4 holds. Given a finite list of maps with the
+same action on $H^1$, make a common finite cover of the source
+on which all maps lift to $V$. This is possible by taking a
+component dominating the source in the fibre product of the
+pullbacks of $\nu$, then normalizing. For a nonproper source use
+a smooth projective model resolving all these maps on a common
+dense open. Equality on degree one persists on this model, since
+restriction of $H^1$ of a smooth variety to a dense open is
+injective. On the smooth projective model all the maps to $A$
+differ by constant translations by \eqref{cor:abobs}, as one sees
+by pulling back invariant one-forms.
+
+Let $U\subseteq W$ be the image of the first abelian projection.
+It has positive dimension by finiteness of $a$ and $\nu$. The
+allowed translations lie in the closed set
+\[
+                      T_U=\bigcap_{u\in U}(W-u).
+\]
+It is finite, for a curve in it and a curve in $U$ would violate
+condition 4. For a fixed translation there are at most $d_a$
+different lifts from the common model to $V$, by evaluation at a
+point avoiding their pairwise equalizers. Hence this also bounds
+the number of distinct original maps for that translation.
+
+Every translate of $W$ has degree $D_W$ since translation is
+homotopic to the identity. We recall the elementary intersection
+bound for the possibly infinite intersection $T_U$. Start with
+one translate of $W$. If an irreducible piece of positive
+dimension is not contained in a further translate, intersect it
+with a hypersurface of degree at most $D_W$ containing that
+translate and missing a point of the piece. Such a hypersurface
+is obtained by general linear projection to $\mathbb P^{s+1}$
+separating the point from the translate, followed by taking the
+equation of the projected hypersurface. One may enlarge the
+ambient projective space first. The existence of the projection
+follows by choosing a general complementary linear space through
+the point disjoint from the translate. Degree does not increase
+under this projection. B\'ezout bounds the sum of the new degrees
+by $D_W$ times the old degree. Discard pieces missing $T_U$.
+All positive-dimensional pieces can be cut this way, and after
+at most $s$ cuts on each branch the number of points is at most
+$D_W^{s+1}$. This proves 3 and the numerical bound.
+\end{proof}
+
+\begin{remark}
+The supremum in the theorem concerns a common source for each
+list, which may vary with its length. A failure of uniformity
+does not by itself produce an infinite set of maps from a single
+fixed source. Allowing the images to move is essential. For
+example, a quotient as in Theorem~\ref{cor:finite} controls the
+surjective part alone. It imposes no finiteness on maps to a
+curve contracted by the Albanese morphism.
+\end{remark}

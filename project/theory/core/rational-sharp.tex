@@ -1,0 +1,981 @@
+\section{The equality case in the dimension estimate}\label{pt:case}
+\roadmap{Can $d+1$ values distinguish all maps in countably many
+families of dimension at most $d$, even if $d<\dim Y$?}
+{A failure of separation forces equality in the incidence
+estimates. The two projections of the resulting parameter
+space give two line directions. If their span is integrable,
+a comparison of one-forms on curves rules out the required
+independent normal covectors. We also isolate a consequence
+of the determinant argument for non-uniruled targets.}
+
+\begin{theorem}[Separation of dominant rational maps]\label{pt:gap}
+Let $X$ be a complex variety and let $Y$ be a projective complex
+variety of dimension $n>0$ that is not uniruled. Consider a
+collection of dominant rational maps $X\dashrightarrow Y$ covered
+by countably many finite type strata of distinct maps as in
+Section~\ref{pt:rational}. Suppose the strata have dimension at
+most $d$, with $0\le d\le n$. At $d+1$ very general points of $X$
+the values, recording $\bot$ at indeterminacy, distinguish all
+members of the collection.
+
+In particular $n+1$ points suffice for all dominant rational maps,
+in all degrees. Here the tuple is chosen in the product $X^{d+1}$ outside a countable union of proper closed subsets. For a finite list of strata it suffices to take the tuple in a single dense open. The same assertions hold for dominant morphisms on
+a fixed open source. For each $n$ and $d$ the bound $d+1$ is best
+possible even for finite morphisms between projective varieties
+with normal target.
+\end{theorem}
+
+For sharpness with $d\ge2$ use Theorem~\ref{pt:signs} in dimension
+$d$. For $d=1$ use translations and inversion on an elliptic
+curve. In either case take products with the identity of a fixed
+smooth projective variety of general type of dimension $n-d$ if
+$d<n$. The projection to that factor gives the bound $d$ on
+stratum dimensions by Proposition~\ref{pt:top}. The examples
+contain a $d$-dimensional family of distinct maps and the failure
+of separation at $d$ prescribed points persists by projection.
+The product remains non-uniruled since a rational curve through a very general point would project to a point on every factor. Distinct translations in the first family give distinct maps, since the group in Theorem~\ref{pt:signs} contains no nonidentity pure translation. For $d=0$ take a product of $n$ curves of genus two. The identity and an involution cannot be separated by an empty tuple.
+
+Even a smooth projective target needs $d+1$ points for rational maps in general. For $d\ge2$ resolve the sign quotient, leaving the free locus unchanged. At a very general $d$-tuple the prescribed translation makes exactly the chosen coordinate zero at each point. No nonidentity even change fixes it, and an odd change has a nonzero shift in that zero coordinate. Thus all the common values are in the free locus, and the induced rational maps still agree at the chosen points. The cases $d=0,1$ already have smooth targets.
+
+We prove the upper bound in this and the next two sections.
+Indeterminacy refers throughout to the original target. Passing
+to a smooth projective model can change the locus of definition,
+so we differentiate an equality of values only on a common open.
+For the other coincidences we use conditions on the parameter
+projections alone.
+
+In the equality case of Lemma~\ref{pt:saturated} we have a
+$(d+1)$-dimensional parameter variety $P$ with $d+1$ independent
+normal covectors. After excluding the integrable case, we use
+global forms on the parameter spaces to put them over a common
+subvariety of an abelian variety. The difficulty when $d<n$ is
+that evaluation at a fixed source point no longer dominates $Y$.
+We shall use dominance of the joint family and transport a
+vanishing condition in a smooth proper family. In the last step
+we pass to a common isogeny along translation orbits and compare
+coincidence divisors there.
+
+\subsection{When a pluricanonical form is available}
+
+We first strengthen Proposition~\ref{pt:top} for families of the
+largest possible dimension. The same argument will be used on a
+smaller variety dominated by an abelian variety.
+
+\begin{proposition}\label{pt:kappa}
+If a family of distinct dominant rational maps to $Y$ has
+dimension $n$, then $\kappa(\widetilde Y)=0$ for any smooth
+projective model. In particular when $\kappa(\widetilde Y)\ne0$
+the bound of $n+1$ points already follows from
+Theorem~\ref{pt:open}.
+
+Moreover, if $u_0:L\dashrightarrow W$ is a dominant generically
+finite rational map from an abelian variety to a smooth
+non-uniruled projective variety, then $\kappa(W)=0$ and $u_0$
+is a local analytic isomorphism off a closed subset of $L$ of
+codimension at least two.
+\end{proposition}
+
+\begin{proof}
+In the first case take a general member on smooth projective
+models. Restrict the source to a smooth general complete
+intersection $X_0$ of dimension $n$ if necessary. The map
+is still dominant. The complement of the domain on this
+slice has codimension at least two, and the extension of the
+rational pullback of $K_{\widetilde Y}$ is trivial by
+Proposition~\ref{pt:top}.
+
+In the second case take $X_0=L$ and write $\widetilde Y=W$ for
+this proof. The Jacobian determinant of $u_0$ is a nonzero
+section of the inverse of the extended pullback of $K_W$, since
+$K_L$ is trivial. The extended pullback is pseudoeffective, by
+pullback on a resolution and pushforward as in
+Proposition~\ref{pt:top}. Thus the determinant has no zero divisor.
+This proves both triviality of the extended pullback and the
+assertion on local isomorphisms.
+
+In either case pulling back pluricanonical sections bounds every
+plurigenus of $\widetilde Y$ by one. To prove nonvanishing, resolve
+the map by blowups with smooth centres,
+\[
+               X_0\xleftarrow{\rho} V
+                             \xrightarrow{u}\widetilde Y .
+\]
+Thus $u^*K_{\widetilde Y}$ is linearly equivalent to a
+$\rho$-exceptional integral divisor $E$. It is also
+pseudoeffective, by \cite{gen:bdpp} and pullback.
+
+We check the sign of the coefficients of $E$. Approximate
+its numerical class by effective real divisors $B_j$.
+The classes of $\rho_*B_j$ tend to zero, as pushforward is
+linear on numerical classes here. One can see this at each
+blowup by splitting off the exceptional class. Therefore
+the classes of their strict transforms tend to zero as
+well. Indeed these effective divisors are bounded above
+by the total pullbacks, whose degrees tend to zero. On a
+smooth projective variety the degree against a fixed ample
+class bounds a norm on the effective cone. For dimension
+at least two, intersect with small ample perturbations of
+one of the factors of that degree and use nondegeneracy
+of the intersection pairing with the remaining ample powers.
+For curves use the ordinary degree. We conclude that $[E]$
+is a limit of nonnegative combinations of the exceptional
+classes. These are independent, by factoring into blowups
+and intersecting with a line in the last exceptional fibre.
+The cone they generate is closed. Hence $E$ itself is effective.
+
+Push the linear equivalence forward under $u$, using the
+norm of a rational function. We obtain a nonzero section
+of $(\deg u)K_{\widetilde Y}$. This proves the assertion.
+\end{proof}
+
+\subsection{Two lines on the parameter space}
+
+For $d=0$ the upper bound is Theorem~\ref{pt:open}. Suppose that
+$d>0$ and consider coincidences at $d+1$ points. For each pair of strata the incidence of a distinct pair with equal records is constructible. It has finitely many locally closed irreducible pieces. If the images of all pieces are nondense, excluding their closures proves separation with the asserted quantifiers. In the contrary case fix one piece dominating $X^{d+1}$. We use
+Lemma~\ref{pt:saturated} and its notation
+$S,T,P,I_i,K_i$. The parameters in each of $S,T$ give
+distinct maps. Write $p=(s,t)$ for the parameter in $P$,
+and $F(s,x),G(t,x)$ for the two maps. We carry out tangent
+calculations at a general simultaneous incidence
+$(p,x_1,\ldots,x_{d+1})$. Each $(p,x_i)$ is then general
+in its own $I_i$. We may shrink all the indicated smooth
+opens. When we pass to projective models we keep this
+common open.
+
+Write $\pi_S,\pi_T$ for the projections from $P$. Set
+\[
+       L_S=\ker d\pi_T,\quad L_T=\ker d\pi_S,\qquad
+       \mathcal D=L_S\oplus L_T\subset T_pP.
+\]
+The subscript indicates the parameter allowed to move.
+These two lines also give subspaces of $T_sS,T_tT$, respectively,
+since $P\subset S\times T$. At a general $(s,x)$ the parameter
+differential $d_sF$ has rank $d$. Indeed
+$(s,x)\mapsto(x,F(s,x))$ is generically finite onto its image
+by Lemma~\ref{pt:rigid}, and we are in characteristic zero.
+The same holds for $d_tG$. In particular both ranks are $d$
+at a general point of each good incidence, by dominance of
+both projections in Lemma~\ref{pt:saturated}(2).
+
+For a good index $i$, both projections of $K_i$ are
+isomorphisms. This follows by generic smoothness from the
+dominant generically finite projections of $I_i$ to
+$S\times X$ and $T\times X$. In particular $K_i$ cuts
+$\mathcal D$ in a line different from its two summands.
+For a bad index both images of $I_i$ have smaller
+dimension, so the differentials of the projections have
+nonzero kernels. Each kernel is a subspace of a line,
+and we obtain $\mathcal D\subset K_i$. Thus the lines
+cut out by the good indices cannot all be the same, by
+independence of the normal covectors.
+
+\begin{lemma}\label{pt:plane}
+The distribution $\mathcal D$ cannot be integrable on a
+dense open. There must be at least three good indices.
+\end{lemma}
+\begin{proof}
+Suppose there is a local integral surface through a general
+point. Its projections have rank one, so locally it is an
+open in a product of curves. Both curve germs are algebraic.
+Indeed each is an open in the image of a fibre of the other
+projection. Take their projective normalizations $B,D$.
+The product maps rationally to $P$, since the defining
+relations of $P$ hold on an analytic open.
+
+Restrict the good incidence divisors to $B\times D\times X$,
+using the components through the chosen general incidence.
+The two projections of each component to $B\times X$ and
+$D\times X$ are dominant and generically finite. This
+follows from transversality of $K_i$ to both line directions.
+For a general $x$ the two maps of curves to $Y$ are
+nonconstant because the two parameter differentials are
+injective at a general pair. They have the same image,
+by the two projections. Its normalization $C_x$ has positive
+genus for very general $x$. Indeed even one fixed general
+parameter of $B$ gives a dominant map of $X$ to $Y$, and
+its value at very general $x$ lies on no rational curve.
+Write $a_x:B\to C_x$, $b_x:D\to C_x$ for the two maps.
+For every good index the general points of the relevant
+coincidence curves have equal images on $C_x$. Their images
+are general on the common image curve, where normalization
+is an isomorphism.
+
+The rational subspace
+\[
+       (a_x^*,-b_x^*)H^1(C_x,\mathbb Q)
+                    \subset H^1(B,\mathbb Q)\oplus H^1(D,\mathbb Q)
+\]
+has only countably many possibilities. For each choose a
+nonzero pair $(\eta,-\xi)$ in its $(1,0)$ part. Both
+components are nonzero by injectivity of pullback. The
+pair vanishes on tangents to the coincidence curves with
+$x$ fixed, for every good index. A single choice therefore
+works on a dense set of $x$ and gives the vanishing on the
+smooth opens of all the selected incidence components.
+To justify this last passage, for a fixed pair the locus
+of nonvanishing on the relative tangent bundle is open
+where projection to $X$ is smooth. If nonempty in one
+such component it projects onto a set containing an open
+of $X$. A countable union of proper closed subsets cannot
+contain very general $x$.
+
+Thus the lines cut out in the product tangent plane by all
+the good $K_i$ are the kernel of this one pair of forms.
+We may avoid the zeros of the forms by moving slightly on
+the product and lifting the motion to the smooth incidences
+over $P$. Independence is open, so this is a contradiction.
+
+If there were just two good indices, the other $d-1$
+hyperplanes would intersect in $\mathcal D$. Hold their
+$x_i$ fixed. The corresponding local incidence equations
+cut out a smooth surface by independence. At nearby
+points on it their tangent spaces still contain the two
+lines. This is an integral surface through a general point.
+The same argument also covers $d=1$, with no equations
+imposed. In this case the contradiction proves separation
+at two points.
+\end{proof}
+
+\section{A common abelian variety for the two families}\label{pt:compare}
+\roadmap{How can two families be compared when their evaluations at
+a fixed source point need not dominate the target?}
+{Invert the differential in $n$ source directions to obtain forms
+on each parameter space. The difference of the two systems has
+rank one along a good incidence. We transport the vanishing of
+its exterior square between fibres and use three independent
+incidence normals to obtain rank one on $P$. A curve quotient
+then supplies the common abelian variety.}
+
+Use smooth projective models of $X,Y,S,T,P$, keeping the same
+notation. For $Y$ we compare values only on the common smooth
+open. The incidences at bad indices are retained as conditions
+on the original graphs. We may resolve the
+projections of the parameter model $P$ to $S,T$. In the next
+argument $d$ is the dimension of either parameter variety,
+whereas $n$ is the dimension of the target.
+
+\subsection{Global forms on the parameter spaces}
+
+We first consider a single stratum. The assertion here is
+independent of the equality case. The determinant argument uses
+the full family on a product, before restricting its line bundle
+to a parameter slice.
+
+\begin{proposition}\label{pt:paramforms}
+Every irreducible stratum $S$ of distinct dominant rational maps
+to $Y$ has a smooth projective model of maximal Albanese
+dimension. More precisely, write $F:S\times X\dashrightarrow Y$
+for the family on smooth projective models. For a general point
+$x\in X$ and a general $n$-plane $V\subset T_xX$, the expression
+\[
+           R^S_{x,V}=(d_xF|_V)^{-1}d_sF
+\]
+defines a global $V$-valued holomorphic one-form on the parameter
+model, of generic rank $\dim S$.
+\end{proposition}
+
+\begin{proof}
+Dominance of the members of the family implies dominance of $F$
+and generic surjectivity of $d_xF$. The extension to $S\times X$
+of the rational pullback of $K_Y$ is a pseudoeffective line bundle
+$\mathcal L$, by the resolution argument of
+Proposition~\ref{pt:top}. Its restriction to $S\times\{x\}$ is
+pseudoeffective. Indeed restriction on numerical divisor classes
+is independent of $x$. Each effective divisor restricts to an
+effective divisor or zero on a general slice, and passage to
+limits gives the assertion.
+
+The joint map is regular off codimension two, hence has this
+property on a general $x$-slice as well. For general $(x,V)$ the
+determinant of $d_xF|_V$ is generically nonzero on that slice.
+After a choice of basis of $V$ it extends to a section of
+$\mathcal L^{-1}|_{S\times\{x\}}$. Pseudoeffectivity of the
+dual of this bundle precludes a zero divisor. Thus the inverse
+in the formula is regular on the indicated open of the slice.
+The resulting one-form extends by smoothness. Its rank follows
+from the generic rank of the parameter differential, by
+Lemma~\ref{pt:rigid}. The components are global one-forms spanning
+the cotangent space at a general point, which proves the
+Albanese assertion.
+\end{proof}
+
+\begin{corollary}\label{pt:ratstein}
+Within one irreducible Hilbert stratum of the graphs in
+Section~\ref{pt:rational}, the relative algebraic closure of
+$f^*\mathbb C(Y)$ in $\mathbb C(X)$ is independent of $f$.
+Thus all members have the same rational factor with connected
+general fibres, up to birational equivalence.
+\end{corollary}
+\begin{proof}
+For general $(x,V)$ the same inverse gives a regular function
+on the complete parameter model with values in a fixed vector
+space,
+\[
+          s\longmapsto (d_xF|_V)^{-1}d_xF
+                          \in\operatorname{Hom}(T_xX,V).
+\]
+Indeed it is regular off codimension two and extends by
+normality. It is constant, so the kernel of $d_xF$ at a
+general pair depends only on $x$.
+
+This identity of rational distributions persists at every
+member of the stratum. To see this, normalize the stratum and pull back its original flat family of graphs, in the product of the fixed smooth source model and the original target. We do this before any modification of the target, since strict transforms of a flat family need not form a flat family. The total graph is integral
+by flatness and geometric integrality of the fibres. Its
+projection to the product of the normalized stratum with the
+smooth source model is proper birational. Near a general
+source point of each member the fibre of this projection is
+zero-dimensional. The projection is therefore locally an
+isomorphism by normality of the product. We can also require
+the value to be in the common smooth target open and the
+source differential to have rank $n$, by dominance. Here
+the kernel is a regular map to a Grassmann bundle, so its
+agreement with the distribution from $X$ persists by
+separatedness wherever both are defined.
+
+Finally, a rational function on $X$ is algebraic over
+$f^*\mathbb C(Y)$ exactly when its differential annihilates
+this kernel at the generic point. This is the criterion by
+relative K\"ahler differentials in characteristic zero.
+\end{proof}
+
+There is an analogous form $R^T_{x,V}$ for $G$. These forms vary
+rationally with $(x,V)$ in the Grassmann bundle of $n$-planes
+in $T_X$. Indeed choose a rational frame of the tautological
+bundle. Coordinates in each fixed space of global one-forms
+can be recovered by evaluating at finitely many general
+parameter points, chosen successively to reduce the kernel
+of evaluation. Only $n$ directions in $X$ are being used,
+even when $\dim X>n$.
+
+\subsection{Transporting the rank condition}
+
+Return to the putative failure of separation. By
+Lemma~\ref{pt:plane} we have $d\ge2$. For a fixed $x$ the
+coincidence only gives information on a divisor of $P$.
+The next step will let us use several such divisors at
+independently chosen points while keeping one system of
+forms fixed.
+
+\begin{lemma}\label{pt:agreeforms}
+For general $(x,V)$ the global $V$-valued one-form
+\[
+        \Delta_{x,V}=\pi_S^*R^S_{x,V}-\pi_T^*R^T_{x,V}
+\]
+has rank one at a general point of $P$.
+\end{lemma}
+\begin{proof}
+Fix a good index $i$. First take $(p,x)$ general in $I_i$ and
+$V\subset T_xX$ general. At the common value in the open of the
+target shared with the smooth model put
+\[
+       A_1=d_sF,\quad A_2=d_tG,\qquad
+       C_1=d_xF|_V,\quad C_2=d_xG|_V .
+\]
+The maps $A_1,A_2$ are injective and $C_1,C_2$ are
+isomorphisms. These rank assertions hold simultaneously
+because $I_i$ dominates both $S\times X$ and $T\times X$.
+On $K_i$ we have $A_1u=A_2v$ for a tangent pair $(u,v)$.
+Since $K_i$ is transverse to both line directions,
+\[
+       A_1L_S=A_2L_T=:\ell,\qquad
+       A_1u-A_2v\in\ell\quad ((u,v)\in T_pP).
+\]
+Indeed $K_i$ cuts the plane $\mathcal D$ in a line transverse
+to both summands, and $K_i+L_S=T_pP$.
+
+For $w\in V$, lift $(0,w)$ under the \'etale projection
+$I_i\to S\times X$ to a vector $(0,v,w)$, necessarily with
+$v\in L_T$. Differentiation gives
+$(C_1-C_2)w=A_2v\in\ell$. Hence
+$C_1^{-1}\ell=C_2^{-1}\ell$ and
+\[
+   \Delta_{x,V}(u,v)=C_1^{-1}
+       \bigl(A_1u-A_2v-(C_1-C_2)C_2^{-1}A_2v\bigr)
+                              \in C_1^{-1}\ell .
+\]
+So far this conclusion holds at points of the incidence.
+
+Take a smooth projective resolution $\widehat I_i$ of the
+closure on our models, with projections
+$\tau_i:\widehat I_i\to P$ and $f_i:\widehat I_i\to X$.
+After restricting $X$ to a connected dense open, all $f_i$
+for good indices are smooth and proper of relative dimension
+$d$. The kernel of
+\[
+ H^2(P,\mathbb C)\longrightarrow H^2(f_i^{-1}(x),\mathbb C),
+       \qquad \alpha\longmapsto(\tau_i^*\alpha)|_{f_i^{-1}(x)}
+\]
+is independent of $x$ on this open. In fact this is the
+fibre of a morphism from a constant local system to
+$R^2(f_i)_*\mathbb C$. Connectedness of the individual
+fibres is unnecessary.
+
+Now fix a general pair $(x,V)$ and let $\omega$ be the wedge
+of any two scalar components of $\Delta_{x,V}$. By the local
+calculation $\tau_i^*\omega$ restricts to zero on $f_i^{-1}(x)$.
+To see that this applies to every component, pull the family
+back to the Grassmann bundle over $X$. The rank calculation
+holds on a dense open of the irreducible total space. The
+complement has dimension less than $d$ in a general fibre,
+whereas every component of that fibre has dimension $d$.
+The assertion follows by regularity. We may make this choice
+simultaneously for all good indices.
+
+Transport the class of this \emph{fixed} $\omega$ by the kernel
+calculation. Its restriction to the fibre at any other point
+$x'$ of the open has zero cohomology class, hence vanishes as
+a holomorphic two-form by Hodge decomposition on the smooth
+projective fibre. At a general simultaneous incidence
+$(p,x'_1,\ldots,x'_{d+1})$, this says that $\omega_p$ vanishes
+on every good $K_i$. We are on the open where each resolution
+agrees with its incidence. A two-form vanishing on a hyperplane
+is divisible in the exterior algebra by its normal covector.
+Three independent such covectors force the two-form to be zero.
+Lemma~\ref{pt:plane} and Lemma~\ref{pt:saturated} supply them.
+These simultaneous incidences dominate $P$, so $\omega=0$.
+All the two-row minors therefore vanish. The rank is one,
+since on each of $L_S,L_T$ the form $\Delta_{x,V}$ is
+generically nonzero by Proposition~\ref{pt:paramforms}.
+\end{proof}
+
+\subsection{A common curve quotient}
+
+The rank-one condition leaves a possible dependence on
+$(x,V)$. We remove it by observing that a fibration over
+a curve of positive genus determines a rational subspace
+of the first cohomology of the fixed parameter model.
+
+\begin{lemma}\label{pt:dualforms}
+There is a single rational map $P\dashrightarrow C_0$ to a
+smooth projective curve of genus at least two such that
+for general $(x,V)$ all the components of
+\[
+              \Delta_{x,V}=\pi_S^* R^S_{x,V}-\pi_T^* R^T_{x,V}
+\]
+vanish along its general fibres.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{pt:agreeforms} the form has rank one generically.
+Its components cannot all be constant multiples of a
+single scalar form. Otherwise the image would be a fixed
+line in $V$. This line lies in the images of $R^S_{x,V}$
+and $R^T_{x,V}$ at general parameters, as seen by evaluating
+on $L_S$ and on $L_T$. Both maps are generically injective.
+The inverse images of the line would give line fields depending
+only on $s$ and only on $t$, respectively. On $P$ their product
+would be precisely $\mathcal D$, which is impossible by
+Lemma~\ref{pt:plane}. Indeed the two local generators on
+the product commute and are tangent to $P$.
+
+Thus there are two linearly independent global forms
+$\omega,\eta$ with zero wedge. We recall the argument of
+Castelnuovo and de Franchis. Their ratio $h=\omega/\eta$
+is a nonconstant rational function. Holomorphic one-forms
+are closed here, so $dh\wedge\eta=0$. Resolve the map $h$
+and take its Stein curve. On the smooth locus of this
+fibration each component of $\Delta_{x,V}$ is a multiple
+of a local differential from the base, with coefficient
+constant on the proper connected fibres. The resulting
+rational differentials on the curve have no poles. A pole
+of order $b\ge1$ would pull back along a component of
+multiplicity $e$ to order $-eb+e-1<0$. The two independent
+forms give genus at least two.
+
+There are only countably many possible kernel distributions.
+Each is recovered from the rational subspace of $H^1(P,\mathbb Q)$
+coming from its curve, by taking the common kernel of the
+$(1,0)$ part at the generic point. This uses birational
+invariance of forms and of $H^1$ on smooth projective
+models. The forms vary rationally with $(x,V)$ in the
+irreducible Grassmann bundle. For each candidate distribution,
+annihilation is an algebraic condition on their coefficients.
+A countable union of proper closed subsets cannot contain
+an open of this bundle. Thus one curve quotient works for
+general $(x,V)$.
+\end{proof}
+
+\subsection{Recovering the translation directions}
+
+A common foliation on $P$ is not yet a group action. We first quotient the two Albanese varieties together by the homology of a fibre. We then recover a translation action from differences of points of the resulting image curve.
+
+\begin{proposition}\label{pt:torus}
+There are an abelian variety $A$, maps $a:S\to A$, $b:T\to A$
+and a curve $\Gamma\subset A$ through zero with the following
+properties.
+\begin{enumerate}
+\item Both maps are generically finite onto the same image $Z$.
+If $H$ is generated by $\Gamma$, then $Z+H=Z$.
+\item The image closure of $P$ in $Z\times Z$ consists of all
+$(z,z')$ with $z-z'\in\Gamma$.
+\item For general $(x,V)$ there is a linear map
+$R_{x,V}:\operatorname{Lie} A\to V$, rational in $(x,V)$,
+such that
+\[
+       R^S_{x,V}=R_{x,V}\,da,\qquad
+       R^T_{x,V}=R_{x,V}\,db .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In $\operatorname{Alb}(S)\times\operatorname{Alb}(T)$
+divide by the abelian subvariety generated by differences
+of images of a general fibre of $P\dashrightarrow C_0$.
+This subvariety is fixed over a dense open of $C_0$.
+Indeed resolve the fibration and restrict to a connected
+open over which it is smooth and proper. The image of the
+rational first homology of a fibre in the fixed rational
+first homology of the product of Albanese varieties is
+locally constant. It determines the abelian subvariety
+generated by the differences, by the universal property of
+the Albanese variety of the fibre. An invariant form
+annihilates this abelian subvariety exactly when its
+restriction to the fibre is zero.
+Let $a,b$ be the maps from the two factors to the quotient
+$A$, taking a minus sign on the second, so the map on $P$
+is $a(s)-b(t)$. The forms $(R^S_{x,V},-R^T_{x,V})$ on the
+product of the two parameter models are induced by invariant
+forms on the product of their Albanese varieties.
+Lemma~\ref{pt:dualforms} says precisely that they annihilate
+the subvariety divided out. This proves (3), with rational
+dependence by inversion of a fixed linear injection.
+
+Both $a,b$ have generic rank $d$. The image of the
+difference on $P$ has dimension at most one, and is a
+curve since the differential is nonzero on $L_T$.
+Translate $b$ by a constant so that this curve $\Gamma$
+contains zero. The difference maps the general curve fibre
+of either projection of $P$ dominantly to $\Gamma$, again
+by the nonzero differential. Thus
+\[
+                 a(S)-\Gamma\subset b(T),\qquad
+                 b(T)+\Gamma\subset a(S).
+\]
+This proves (1). The set in (2) is isomorphic to
+$Z\times\Gamma$, since $Z$ is stable under translation by
+$H$. It is irreducible of dimension $d+1$, the dimension
+of the image of $P$, proving equality.
+\end{proof}
+
+\begin{lemma}\label{pt:flow}
+The normalizations $S',T'$ of $Z$ in the function fields
+of the two parameters are \'etale over $Z_{\rm reg}$.
+\end{lemma}
+\begin{proof}
+We prove this for $S'$. By purity \cite{cor:purity} it
+suffices to check divisors. If there is ramification, at a
+general point of a ramification divisor over $Z_{\rm reg}$
+one can use analytic coordinates in which the map is
+\[
+                 (w,z_2,\ldots,z_d)\mapsto
+                            (w^e,z_2,\ldots,z_d),\qquad e>1.
+\]
+Indeed the restriction to the divisor is generically \'etale
+over the branch divisor, and a local unit admits an analytic
+$e$th root. Use a rational choice $V_x$ of $n$-planes in
+$T_xX$, general at a general point. One can take the span
+of general constant combinations in a rational frame.
+Proposition~\ref{pt:torus} gives
+\[
+                     d_s F=d_xF\, R_{x,V_x}\,da ,
+\]
+where $V_x$ is included in $T_xX$. Use the differential of
+$Z\subset A$ in $da$. This identity holds on the finite
+parameter model and extends across the general ramification
+point for general $x$. The rational map $F$ to a proper
+smooth model is regular in codimension one, and the remaining
+coefficients on the right are regular in a product
+neighbourhood after choosing $x$ generally.
+
+In these coordinates the equation takes the form
+\[
+        \partial_w F=e w^{e-1}d_xF\big(U(x,w^e,z_2,\ldots,z_d)\big)
+\]
+for a holomorphic family of vector fields $U$. Keep the
+other parameters fixed. In the local flow solving
+$dx/dq=-U(x,q,z_2,\ldots,z_d)$ with initial point at $q=0$,
+the chain rule makes $F(w,x(w^e))$ constant in $w$.
+Vary the initial point. The flow is locally invertible
+in this variable, so $F(w,-)=F(\zeta w,-)$ on an open of
+$X$ for every $e$th root of unity $\zeta$. This works
+throughout a neighbourhood in the remaining parameters.
+Two distinct parameters in the original dense open would
+therefore represent the same rational map. This contradicts
+our choice of strata.
+\end{proof}
+
+\section{Coincidence divisors on abelian varieties}\label{pt:collide}
+\roadmap{Could different coincidence divisors supply the
+independent normal directions required by a counterexample?}
+{Restrict to a common abelian fibre of the two parameter spaces.
+We use a pluricanonical form on the common image and compare
+volumes to make a relative determinant constant on each incidence
+component. It prescribes how the divisor moves
+as a point of a curve varies. We show that different determinants
+force disjoint divisors, even where evaluation might be undefined,
+and that disjointness precludes the required normal directions.}
+
+Put $k=\dim H$ and $Z_0=Z/H\subset A/H$ in the notation
+of Proposition~\ref{pt:torus}. Thus $\dim Z_0=d-k$.
+We will use one fixed very general point of $Z_0$ throughout
+the comparison. The source points will still be allowed to
+vary independently.
+
+\subsection{Restricting both parameters to one orbit}
+
+Take a very general $z_0\in Z_0$. The orbit over it in $Z$ lies
+entirely in $Z_{\rm reg}$, since the singular set is
+$H$-invariant. By Lemma~\ref{pt:flow} the inverse images in
+$S',T'$ are finite \'etale covers of the orbit. Their connected
+components, with choices of origins, are abelian varieties
+isogenous to $H$. This follows also from the description by
+finite-index sublattices of a complex torus. Fix the components
+containing the parameters under consideration, and an abelian
+variety $L$ mapping to both by a common refinement of the
+two isogenies. Its dimension is $k$.
+
+Take the closure of the original $P$ on the finite parameter
+models. Over a general $z_0$ the relevant component of the
+fibre has dimension $k+1$. By Proposition~\ref{pt:torus}(2)
+it is a component of the inverse image of the difference
+condition, since the maps to $Z$ are finite. Pull this
+component back to $L\times L$. Choosing a component and
+normalizing the inverse image of the difference curve gives
+a generically finite parametrization
+\[
+           R=L\times B,\qquad
+                   (h,c)\longmapsto(h,h+\gamma(c)).
+\]
+Here $B$ is a smooth projective curve and $\gamma:B\to L$
+is a nonconstant map. Indeed the condition on $L\times L$
+is that the second coordinate minus the first belong to
+the inverse image of a translate of $-\Gamma$. Differences
+of values of $\gamma$ generate $L$, since their image
+under the isogeny generates $H$.
+
+All parameter changes are locally isomorphic at the general
+points used for the tangent calculations. In a local coordinate
+$c$ on $B$ put $v(c)=d\gamma/dc$, with tangents translated
+to $\operatorname{Lie}L$. On $R$ the two lines of
+$\mathcal D$ span the plane generated by
+\[
+                      \partial_c,\qquad v(c)\cdot\partial_h.
+\]
+If $k=1$, this gives an integral surface through a general
+point, contrary to Lemma~\ref{pt:plane}. Hence $k\ge2$.
+
+Take the component $E_i$ in $R\times X$ obtained from
+$I_i$ through the chosen simultaneous incidence.
+These are divisors dominating $R$. More explicitly, start
+on the open where all $I_i\to P$ are smooth, the normals
+are independent, and the good incidences are \'etale over
+$S\times X$ and $T\times X$. The simultaneous incidence
+dominates $P$, so this open meets the fibre over general
+$z_0$. Restrict to that fibre, pull back to $R$ and take
+closures of the selected local components. The smooth
+projections remain smooth near the selected points.
+For a good index both projections
+\[
+      (h,c,x)\mapsto(h,x),\qquad (h,c,x)\mapsto(h+\gamma(c),x)
+\]
+of $E_i$ to $L\times X$ are generically \'etale and dominant,
+since the original projections respect the same base $Z_0$.
+The original normal covectors at the different $x_i$, now
+restricted to $T_{(h,c)}R$, must span its whole dual of
+dimension $k+1$.
+
+For a bad index the restricted normal is zero. Indeed both
+displayed vector fields, holding $x$ fixed, are tangent to
+$E_i$, so their successive brackets are tangent too. These
+give the derivatives $v^{(j)}(c)\cdot\partial_h$. The
+derivatives, including $v(c)$, span $\operatorname{Lie}L$.
+Otherwise a nonzero invariant one-form would vanish to all
+orders along the curve and hence vanish on the curve,
+contrary to generation. Tangency on a dense smooth open
+suffices here.
+
+\subsection{A constant determinant on each good component}
+
+For a good index write the normal at fixed $x$, up to a
+nonzero factor, as
+\[
+                     \ell_i(dh)+b_i\,dc .
+\]
+The two \'etale projections give $b_i\ne0$ and
+$b_i-\ell_i(v(c))\ne0$. On the tangent hyperplane of this
+incidence the relative determinant from the first copy
+of $L$ to the second is
+\begin{equation}\label{pt:det}
+       r_i=\frac{\det d(h+\gamma(c))}{\det dh}
+                         =1-\frac{\ell_i(v(c))}{b_i}.
+\end{equation}
+Indeed substitute $dc=-\ell_i(dh)/b_i$ and take the
+determinant of a rank-one change of the identity.
+
+We now compare all the selected good divisors at the \emph{same}
+very general $x$. Write $E_i^x\subset L\times B$ for the reduced
+fibre over $x$. Every irreducible component has dimension $k$
+and dominates both copies of $L$ in the two projections above.
+Indeed on the irreducible total space both projections to
+$L\times X$ are generically \'etale. The complement of that open
+has dimension at most $k-1$ in a general fibre over $X$.
+We can also require the general point of each component to lie
+on the original locus of equality, since the same dimension
+argument applies to the complement of this locus.
+
+For such an $x$ write $F_x,G_x$ for the two rational maps on $L$.
+Their images have the same closure by the two projections,
+and dimension $k$ by injectivity of the generic parameter
+differential. Use a common smooth projective model $W$ of this
+image. It is not uniruled.
+Indeed the rational curves in $Y$ lie in a countable union
+of proper closed subsets. For each such subset the full
+family dominates $Y$, so on a very general orbit and for
+very general $x$ the image is not contained in the subset.
+This holds for each relevant component of the parameter fibre.
+Indeed the complement of the open of defined values outside
+the prescribed subset is a proper closed subset of the
+irreducible product of the parameter model with $X$. Its fibre
+over a general $(z_0,x)$ has dimension at most $k-1$.
+The same reasoning applies to the open of injective parameter
+differentials. Over the uncountable field these closed
+subsets cannot cover an open of the common image. Every good
+coincidence lifts to equality on $W$ at its general point,
+as it projects dominantly onto both copies of $L$.
+By Proposition~\ref{pt:kappa} we have $\kappa(W)=0$. Also
+there are closed subsets $N_F,N_G\subset L$ of codimension at
+least two outside which the respective rational maps to $W$
+are local analytic isomorphisms.
+
+\begin{lemma}\label{pt:constantdet}
+On each selected good $E_i$ the number $r_i$ is a nonzero
+constant, independent also of $x$.
+\end{lemma}
+\begin{proof}
+First keep $x$ fixed as above. For a suitable integer $a>0$ take
+a nonzero section of $aK_W$. Its rational pullbacks under
+$F_x,G_x$ extend to regular sections of $aK_L$, since they
+are regular off codimension two. They are nonzero by dominance,
+so both are constant multiples of $\theta^{\otimes a}$ for
+a fixed invariant volume form $\theta$ on $L$.
+
+Let $\Sigma$ be a smooth projective resolution of an irreducible
+component of $E_i^x$. The two maps $p_1,p_2:\Sigma\to L$ given
+by $h$ and $h+\gamma(c)$ are dominant and generically finite.
+On a dense open $F_xp_1=G_xp_2$, and by \eqref{pt:det} we have
+$p_2^*\theta=r_i p_1^*\theta$. Comparing the two pullbacks of
+the pluricanonical section shows that $r_i^a$ is constant and
+nonzero on $\Sigma$, hence so is $r_i$. Moreover integration of
+the volume form $\mathrm i^{k^2}\theta\wedge\overline\theta$
+under the two projections gives
+\[
+                    |r_i|^2=\frac{\deg p_2}{\deg p_1}.
+\]
+
+Neither the image model $W$ nor the chosen section has to vary
+in a family. The last identity suffices. The relative determinant
+is a rational function on the irreducible $E_i$, and its absolute
+value squared is rational at very general points. A nonconstant
+holomorphic function on a connected open where it is defined
+cannot have this property. Indeed each locus of prescribed
+absolute value is closed there with empty interior, and the
+excluded proper algebraic subsets are also nowhere dense.
+This contradicts the Baire category theorem. Thus the function
+is constant on $E_i$.
+\end{proof}
+
+\subsection{How a good divisor moves}
+
+The constant determinant constrains the motion in the first
+copy of $L$ as $c$ varies. At determinant one the equation
+has a different form, so we treat this possibility separately.
+The same very general $x$ and the same smooth model $W$ will
+serve for all good indices.
+
+\begin{lemma}\label{pt:translate}
+Every good $r_i$ differs from one. Put
+$\rho_i=1/(r_i-1)$. For the very general common $x$ as above,
+each component of $E_i^x\subset L\times B$ dominates $B$.
+In a small coordinate disc on $B$ it is a family of nonempty
+divisors translated by
+\[
+                    \rho_i\big(\gamma(c)-\gamma(c_0)\big)
+\]
+from the fibre at $c_0$. This formula uses a local lift of
+the difference to $\operatorname{Lie}L$.
+\end{lemma}
+\begin{proof}
+If $r_i\ne1$, \eqref{pt:det} shows that the projection of
+$E_i$ to $B\times X$ is dominant and the field
+\[
+                     \partial_c+\rho_i v(c)\cdot\partial_h
+\]
+is tangent to $E_i$ with $x$ fixed. These statements apply
+to each component of the general $x$-fibre, with the
+projection now to $B$. Indeed the locus where the stated
+generic ranks fail has smaller dimension in $E_i$ and
+cannot contain a component after taking a general fibre
+over $X$. This observation applies also to the two
+projections to $L$. We use the reduced structures here.
+
+In a coordinate disc subtract the indicated translation
+in the first variable. The field becomes $\partial_c$,
+so the divisor is constant there in the new coordinates.
+This holds also over special values of $c$ and at singular
+points. A holomorphic vector field tangent at the smooth
+points of a reduced divisor preserves its local ideal by
+vanishing on a dense smooth open. Its local flow preserves
+the divisor. In the present coordinates this flow is
+explicit, also at critical points of $\gamma$, and the
+local statements agree on overlapping discs. There is
+no need for scalar multiplication by $\rho_i$ to define
+an endomorphism of the abelian variety.
+
+If $r_i=1$, the field $v(c)\cdot\partial_h$ is tangent.
+The projection to $B\times X$ cannot dominate. Otherwise,
+for very general $c,x$ a nonempty proper divisor in $L$
+would be invariant under this field. Its translation
+stabilizer would have Lie algebra containing $v(c)$.
+For very general $c$ the vector $v(c)$ lies in the Lie
+algebra of no proper abelian subvariety. There are only
+countably many such subvarieties, and containment along
+the whole curve would contradict generation by differences.
+
+By dimension, $r_i=1$ would therefore give, at general $x$,
+a whole slice $L\times\{c_0\}$ with
+$F_x(h)=G_x(h+\gamma(c_0))$ as rational maps. Indeed $E_i$
+would be the product of $L$ and its image in $B\times X$.
+Its normal on $R$ is proportional to $dc$. If all good
+indices had this type the normals would not span. Choose
+$j$ with $r_j\ne1$. Its family of translated divisors has
+a nonempty divisor at $c_0$. At a general point $h$ of
+this divisor both $h$ and $h+\gamma(c_0)$ avoid their
+respective bad sets $N_F,N_G$. In a neighbourhood we
+have equality for the slice and for the moving divisor,
+now as maps to $W$ by closedness of the diagonal.
+Local injectivity of $G_x$ would force
+$\gamma(c)=\gamma(c_0)$ for every nearby $c$ by following
+the moving divisor. This is impossible.
+\end{proof}
+
+\subsection{Intersections at indeterminacy}
+
+The next point is the reason for using a smooth model of
+the common image. Near a point where the second map has
+a local inverse, the coincidence in the product of the
+two copies of $L$ is a smooth graph. We must arrange to
+reach such a point even if both maps were originally
+indeterminate along some of the intersections.
+
+\begin{lemma}\label{pt:separate}
+If $r_i\ne r_j$ for two good indices, then for general $c$
+the divisors $E_i^x(c)$ and $E_j^x(c)$ on $L$ are disjoint.
+\end{lemma}
+\begin{proof}
+At a common point outside the inverse images of $N_F,N_G$
+and with $v(c)\ne0$, the equation $F_x(h)=G_x(h')$ cuts
+out a smooth graph of dimension $k$ in the product of
+the two copies of $L$. The map
+\[
+                    (h,c)\longmapsto(h,h+\gamma(c))
+\]
+is a local embedding. Both incidence germs in its image
+have dimension $k$ and lie in this graph by continuity.
+Thus they are the same graph germ, and their relative
+determinants agree. In particular there is no common
+component, since each component dominates both copies of
+$L$ and the curve $B$.
+
+If the general divisors met, an intersection component
+dominating $B$ would have dimension $k-1$, being a proper
+intersection of two divisors in dimension $k+1$. It lies
+in one of the inverse images of $N_F,N_G$. After exchanging
+the projections we can take the first one. This replaces
+$\gamma$ by $-\gamma$ and the relative determinants by their
+reciprocals. Since $\dim N_F\le k-2$, the component must be
+$U\times B$ for a codimension-two component $U$ of $N_F$.
+
+For general $u\in U$ and $c\in B$, the point $u+\gamma(c)$
+avoids $N_G$. In fact $\dim(U+\gamma(B))=k-1$, since
+otherwise all translates of $U$ by this curve would agree,
+contrary to generation. Blow up the smooth open of $U$ in
+the first copy of $L$. Both strict transforms of the
+incidences pass through
+\[
+       \big(u,[v(c)\bmod T_uU],c\big)
+                        \quad\text{in }\operatorname{Bl}_U L\times B .
+\]
+Indeed by Lemma~\ref{pt:translate} the arc
+\[
+       c'\longmapsto
+        \big(u+\rho_i(\gamma(c')-\gamma(c)),c'\big)
+\]
+lies in the first incidence locally. Since $\rho_i\ne0$,
+it gives the displayed normal direction. The arc for $j$
+gives the same projective direction.
+
+For fixed general $u$ these directions are dense in the
+projective normal line $\mathbb P(N_{U/L,u})$. Otherwise
+all $v(c)$ would lie in a fixed proper hyperplane, which
+is impossible by generation. Thus the indicated points
+project densely to the exceptional divisor. The rational
+map to $W$ induced by $F_x$ on the blowup is regular at
+a general point of this divisor by properness of $W$.
+We only need regularity there.
+
+In the product of the blown-up first copy and the original
+second copy the coincidence is again a smooth graph near
+our point, using the local inverse of $G_x$. Write $\pi$
+for the blowup. The map
+$(\widetilde h,c')\mapsto
+(\widetilde h,\pi(\widetilde h)+\gamma(c'))$ is still a
+local embedding since $v(c)\ne0$. The two strict transforms
+therefore give the same graph germ by dimension. Returning
+off the exceptional divisor gives $r_i=r_j$, the desired
+contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:gap}]
+If all the good determinants agree, all the restricted normals
+at the original simultaneous incidence annihilate the same
+vector $\partial_c+\rho_i v(c)\cdot\partial_h$, including
+the zero restrictions at bad indices. This contradicts
+spanning. Take two different determinants. By
+Lemma~\ref{pt:separate} their divisors at the same very
+general $(x,c)$ are disjoint.
+
+Two disjoint irreducible divisors $D_1,D_2$ on an abelian
+variety of dimension $k$ are translates of the same abelian
+subvariety of codimension one. Indeed $D_1-D_2$ is closed
+and misses zero, so has dimension $k-1$. All translates
+$D_1-d$, $d\in D_2$, must therefore agree. The stabilizer
+of $D_1$ contains all differences of points of $D_2$,
+so its identity component has dimension $k-1$. Both divisors
+are cosets of this component.
+
+Apply the observation to each choice of irreducible components
+of the two disjoint divisors. Every other good determinant
+differs from at least one of these two. Thus all the good
+divisors have the same tangent hyperplane after translation
+to the origin. This hyperplane is independent of the very
+general $(x,c)$. In fact on each irreducible $E_i$ the
+translated hyperplane varies rationally and belongs at very
+general points to the countable set of Lie algebras of
+abelian subvarieties of codimension one. It is therefore
+constant. Comparing at the same $(x,c)$ shows that the
+constants agree.
+
+We can now return to the original independent $x_i$.
+All the $\ell_i$ are proportional to one fixed covector
+on $\operatorname{Lie}L$. Including the coefficient of $dc$
+gives a space of dimension at most two. The bad restrictions
+are zero. This contradicts the required dimension $k+1\ge3$.
+\end{proof}
+
+Notice the two roles of generality. The common $x$ let us
+intersect two divisors of the same abelian variety and
+compare the same two maps there. Independence of the original
+points was used to force a spanning set of normal covectors.
+The passage back to those points used constancy on each
+irreducible component, not a simultaneous choice of equal
+and independent points.
+

@@ -1,0 +1,272 @@
+\section{An algebraic description of degree one}\label{cor:possemi}
+\roadmap{Which part of first cohomology of a possibly nonnormal target comes from a single semiabelian variety on its normalization?}
+{On a smooth alteration we record divisor residues by a torus over the Albanese variety. We quotient by the connected subgroups detected by differences on the double relation and descend the degree-one classes. A final isogeny removes the finite ambiguity in the generic value on the normalization.}
+
+We return to separated integral targets of finite type over
+an algebraically closed field $k$ of characteristic $p>0$.
+For all such targets we use $H_\ell$, $\ell\ne p$. For
+projective targets and sources we also use rational rigid
+cohomology. Write $R$ for a realization in this range. No
+identification of coefficient fields is required.
+
+The proofs over $\mathbb C$ used a mixed Hodge substructure of
+the cohomology of a smooth modification. Here we can construct
+the required semiabelian quotient directly from the components
+of one relation. This is related to the description of first
+cohomology by Picard and Albanese $1$-motives in positive
+characteristic \cite{pw:Mannisto}. We detail the construction
+because descent at a nonnormal target matters in the count.
+
+\begin{theorem}\label{cor:posvisible}
+Let $\nu:V\to Y$ be normalization. There is a semiabelian
+variety $A$ over $k$ and a morphism $a:V\to A$ such that
+for every $\ell\ne p$
+\begin{equation}\label{cor:ellvisible}
+                  a^*H_\ell^1(A)=\nu^*H_\ell^1(Y)
+                                   \subset H_\ell^1(V)
+\end{equation}
+with $a^*$ injective. If $Y$ is projective, $A$ is abelian
+and the same assertion holds for $H_{\rm rig}^1$.
+Two morphisms from an integral source to $A$ have equal
+degree-one pullbacks exactly when they differ by a constant
+translation. For this last statement use \'{e}tale cohomology
+in general, and also rigid cohomology when both the source
+and $A$ are projective.
+\end{theorem}
+
+\subsection{A smooth pair}
+We first construct a semiabelian variety whose first
+cohomology accounts for \emph{all} degree-one classes on a
+smooth cover. The open case requires a separate calculation
+at the boundary.
+
+Take a proper surjective generically finite map $u:U\to Y$
+where $U$ is smooth with smooth projective compactification
+$Z$ and simple normal crossings boundary. Apply
+\cite[Theorem~4.1]{cor:dejong} to a compactification and
+its boundary, restricting the alteration over $Y$. We can
+take $U=Z$ in the projective case. Write $w:U\to V$ for
+the induced proper surjection.
+
+Let $A_0=\operatorname{Alb}Z$ and choose a base point in $U$.
+The map $Z\to A_0$ induces an isomorphism on $H^1_\ell$ by
+the Kummer sequence and duality with
+$\operatorname{Pic}^0_{Z/k,\mathrm{red}}$. Indeed the Tate
+module of the Picard group is that of the reduced Picard
+variety, since $\operatorname{NS}(Z)$ is finitely generated.
+For rigid cohomology we first prove injectivity. The image
+of $Z$ generates $A_0$, so sums of differences give a
+surjection $Z^{2s}\to A_0$ for some $s$. Such a surjection
+gives an injection in cohomology by a multisection, an
+alteration and the degree formula on smooth projective
+varieties. Every degree-one class of an abelian variety is
+primitive under addition, by K\"unneth and restriction to
+the axes. A class vanishing on $Z$ therefore vanishes on
+$Z^{2s}$, hence is zero. Equality of the dimensions follows
+from Lemma~\ref{gen:posspread} applied to identities. This
+rational argument does not assume smoothness of the Picard
+scheme.
+
+For an open $U$, write $D_1,\ldots,D_s$ for the divisorial
+boundary. Take a basis $E_j$ of
+\[
+         \ker\bigl(\textstyle\bigoplus_i\mathbb Z D_i
+                            \to\operatorname{NS}(Z)\bigr).
+\]
+The line bundles $\mathcal O_Z(E_j)$ come from algebraically
+trivial bundles $M_j$ on $A_0$ by Albanese--Picard duality.
+Rigidify at the origin, use the extensions of $A_0$ by
+$\mathbb G_m$ underlying $M_j^\times$
+\cite[Chapter~I, Proposition~9.2]{cor:av}, and form their
+fibre product $G$ over $A_0$. Trivializing by the canonical
+rational sections on $U$ gives $b:U\to G$. With empty boundary
+use $G=A_0$.
+
+For clarity, $b^*:H_\ell^1(G)\to H_\ell^1(U)$ is an isomorphism.
+The localization sequence with purity gives
+\[
+ 0\to H^1_\ell(Z)\to H^1_\ell(U)\to
+      \bigoplus_i\mathbb Q_\ell(-1)[D_i]\to H^2_\ell(Z).
+\]
+Intersections of the $D_i$ have codimension at least two and
+do not change this sequence. The kernel at the boundary is
+spanned by the $E_j$, by Kummer injectivity of
+$\operatorname{NS}(Z)\otimes\mathbb Q_\ell$ into
+$H_\ell^2(Z)(1)$ \cite{cor:milne-et}. On each
+$M_j^\times$ the localization sequence for the zero section
+gives a quotient $\mathbb Q_\ell(-1)$, since the connecting
+Chern class vanishes by algebraic triviality. Pull a lift of
+a generator to $G$ by the $j$th projection. The same sequence
+applied one bundle at a time shows that these classes and
+$H_\ell^1(A_0)$ span $H_\ell^1(G)$, with one additional
+dimension per bundle. Under pullback to $U$ the residues of
+the $j$th class are the coefficients of $E_j$. This follows
+in a trivialization near each boundary generic point
+by taking the order of the chosen section. It is unchanged by
+altering the trivialization by a unit there. These residues and
+the assertion on $Z$ prove the isomorphism.
+
+We use two consequences for semiabelian varieties. First,
+$H_\ell^1(G)$ is the dual of $T_\ell G\otimes\mathbb Q_\ell$
+via the compatible torsors $[\ell^m]:G\to G$. Indeed these
+covers are connected, so the monodromy maps onto the finite
+kernels and hence onto the inverse limit. Pullback of
+continuous characters is therefore injective. Dimensions
+agree by the torus bundle calculation and the abelian case.
+Consequently the sequence of a quotient by a connected
+semiabelian subgroup gives an exact sequence in degree one,
+by exactness of Tate modules. For abelian varieties use
+complete reducibility up to isogeny. By K\"unneth each
+nonzero integer multiplication acts by that integer on
+degree one, giving exactness in rigid cohomology.
+
+Second, a dominant map to a smooth
+variety induces an injection on $H_\ell^1$ from that variety.
+Use a generic multisection and restrict to function fields.
+Restriction on continuous characters with values in
+$\mathbb Q_\ell$ is injective for a finite extension, since
+the separable part has finite index and the purely inseparable
+part does not change the \'etale site. On a normal variety
+the absolute Galois group of the function field surjects
+onto the \'etale fundamental group. This last argument also
+proves injectivity of $w^*$ on $H_\ell^1(V)$.
+
+\subsection{Taking differences on a relation}
+To isolate the classes coming from $Y$ we must remove
+variation along the relation of $u$ while allowing constant
+discrepancies on different components. These constants can
+be nontorsion when $Y$ is nonnormal.
+
+Let $R_0=(U\times_Y U)_{\rm red}$. Write $b_i$ for the
+pullback of $b$ by the $i$th projection and put
+$\delta=b_2-b_1$. For each irreducible component take the connected
+algebraic subgroup generated by differences of values of
+$\delta$ on that component. Let $C\subset G$ be the sum of
+these subgroups with reduced structure. They are semiabelian.
+Indeed the images of repeated sums of differences are
+constructible, irreducible and nested, and their closures
+stabilize at a connected subgroup. A dense constructible
+subset contains an open in this subgroup, so an additional
+difference fills the subgroup. Use the quotient $G\to A'=G/C$
+and $b':U\to A'$.
+
+Any class pulled back from $Y$ has equal pullbacks from the
+two projections of the relation. Under the isomorphism on $U$
+it must therefore restrict to zero on $C$. To see this,
+take repeated sums of differences on each component as above.
+Their map to the subgroup is dominant. Primitivity in degree
+one and injectivity under dominance give zero there. For the
+projective rigid case use projective smooth alterations of
+the components and surjectivity onto the generated abelian
+subvarieties. This proves the inclusion
+\[
+               u^*H_R^1(Y)\ \subseteq\ (b')^*H_R^1(A').
+\]
+
+For rigid cohomology in the projective case the reverse
+inclusion is precisely the first equalizer
+\eqref{gen:posimage}. On every component of the first relation
+the difference in $A'$ is constant. This remains true on
+any smooth projective cover of that relation, as needed in
+the equalizer. This proof also works for the projective
+$\ell$-adic case.
+
+Here is a direct \'etale argument valid without properness
+of $Y$. The differences in $A'$ are constant on connected
+components of $R_0$. Their finitely many values generate a
+finitely generated abelian group in $A'(k)$. Multiply $b'$
+by a fixed positive integer killing the torsion of this group,
+so that the new differences generate a free abelian group
+$\Gamma$. For each basis element of $\Gamma$ choose compatible
+$\ell^m$th division points in $A'(k)$. By additivity this
+gives homomorphisms $s_m:\Gamma\to A'(k)$ with
+$\ell^m s_m(\gamma)=\gamma$ and
+$\ell s_{m+1}(\gamma)=s_m(\gamma)$. Over a component
+with difference $\gamma$, translation by $s_m(\gamma)$
+identifies the two pullbacks of the multiplication torsor.
+The cocycle on the triple product holds since the three
+differences add. This gives descent data on the entire
+relation by nilpotent invariance of finite \'{e}tale covers.
+Proper surjectivity of $u$ gives effective \'{e}tale descent
+\cite{pw:descent}. Equivariance under $A'[\ell^m]$ and
+compatibility as $m$ varies descend as well, so we obtain
+the corresponding characters of the fundamental group of
+$Y$. They give the required classes downstairs by the
+Tate module description. The fixed
+integer is invertible on rational cohomology, proving
+\begin{equation}\label{cor:posvisibleu}
+                       u^*H_R^1(Y)=(b')^*H_R^1(A').
+\end{equation}
+
+\subsection{Returning to the normalization}
+To obtain a map on $V$ we still have to make the generic
+value of $b'$ rational over $k(V)$. First remove the
+separable ambiguity by multiplication, then the purely
+inseparable ambiguity by relative Frobenius.
+
+Choose one geometric generic value $z$ over $V$. The
+differences $\sigma z-z$ for
+$\sigma\in\operatorname{Gal}(k(V)^{\rm sep}/k(V))$ acting
+on an algebraic closure belong to the fixed finite set of
+constants just described. They define a homomorphism with
+finite image since $\sigma$ fixes all constants. After
+multiplication by a nonzero integer the point is defined
+over the purely inseparable closure of $k(V)$. A sufficiently
+high relative Frobenius $A'\to (A')^{(p^a)}$ then gives a
+$k(V)$-rational point. Both operations are isogenies and
+preserve the full
+rational degree-one subspace. Denote the resulting group by
+$A$ and the composed map by $b''$.
+
+The reduced image of $(w,b''):U\to V\times A$ is proper over
+$V$ since $w$ is proper. Its fibres are finite since the
+differences take only finitely many values. The generic point
+gives a birational map to $V$ by construction. Thus this image
+is isomorphic to $V$ by normality, and yields $a:V\to A$.
+For $\ell$-adic cohomology \eqref{cor:ellvisible} now follows
+by injectivity of $w^*$.
+
+For projective $V$ the same injectivity holds on rigid $H^1$.
+In a common proper smooth projective hypercover beginning with
+$w$, the kernel on $H^1$ is the first cohomology of the complex
+of degree-zero groups of its terms. Indeed in bidegree $(1,0)$
+no higher differential can enter or leave. These degree-zero
+groups and maps are obtained from the rational vector spaces on
+connected components. Thus this kernel has the same dimension
+as in the \'etale calculation, namely zero. This also proves
+the rigid form of \eqref{cor:ellvisible}.
+
+Finally, if two maps to a semiabelian variety have equal
+degree-one pullbacks, their difference has zero pullback.
+If nonconstant, its image generates after translation
+a positive-dimensional subgroup by sums of differences.
+For \'{e}tale cohomology work on a smooth dense open of
+the source. For rigid cohomology precompose with a smooth
+projective alteration. In either case sums of differences
+give a dominant map to the subgroup which kills the
+restriction of every ambient class. This contradicts the
+surjectivity of restriction and nonzero first cohomology
+of the subgroup. Conversely translations act trivially by
+primitivity of degree-one classes. This proves
+Theorem~\ref{cor:posvisible}.
+
+\begin{corollary}\label{ps:degreeone}
+Let $f,g:X\to Y$ be dominant morphisms from a normal
+variety, and let $f',g':X\to V$ be their lifts to the
+normalization. Then equality of the pullbacks on
+$H^1_\ell(Y)$ for one $\ell\ne p$ is equivalent to
+$a f'-a g'$ being constant, hence to equality for every
+$\ell\ne p$. With both endpoints projective, equality on
+$H^1_{\rm rig}(Y)$ is another equivalent condition.
+\end{corollary}
+\begin{proof}
+Normality and dominance give the lifts. In each realization
+the compositions with $\nu$ test exactly the subspace in
+\eqref{cor:ellvisible}. The translation criterion applies
+to that subspace by Theorem~\ref{cor:posvisible}.
+\end{proof}
+
+For a nonnormal source the same reasoning compares the
+maps \emph{after} normalization. Classes killed by source
+normalization require their own test if one asks for
+equality in ordinary cohomology on the original source.

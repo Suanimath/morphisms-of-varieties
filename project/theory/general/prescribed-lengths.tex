@@ -1,0 +1,393 @@
+\section{Finite fibres of prescribed local structure}
+\label{pl:finite-section}
+\roadmap{How small a smooth target suffices for a prescribed
+finite fibre? Can its length grow rapidly even if one sees a
+single map and a single tangent direction?}
+{Scale an affine embedding of a finite scheme by a section of
+a line bundle with just one section up to scalars. To compare
+length with the degrees of equations, retain successive powers
+as separate coordinates.}
+
+We keep $B$ and $g$ as above. A finite scheme below is finite
+over $k$ and is allowed to be nonreduced.
+
+\begin{theorem}\label{pl:finite}
+Let $D$ be an effective divisor of positive degree on $B$ with
+$h^0(\mathcal O_B(D))=1$. Fix $d\ge 2g+\deg D$. For every
+nonempty finite scheme $P$ admitting a closed immersion into
+$\mathbb A^a$, $a\ge1$, there is a smooth complete intersection
+$V$ of dimension $a+2$ with ample canonical bundle and no
+rational curves such that
+\[
+                      \mathcal H_d(B,V)\simeq P .
+\]
+This is one full cohomological pullback fibre. It is also a
+single scheme fibre of restriction to $D$ within that
+pullback fibre. Restriction to $D+x$ is a closed immersion on
+this fibre for every closed point $x$ of $B$.
+\end{theorem}
+\begin{proof}
+Write $L=\mathcal O_B(D)$ and let $\sigma$ be its canonical
+section. In the total space of $L^{\oplus a}$ take the
+scheme-theoretic image $Z$ of
+\[
+      B\times P\longrightarrow L^{\oplus a},\qquad
+                      (y,p)\longmapsto \sigma(y)p,
+\]
+using the given embedding of $P$. It is finite over $B$, since
+its algebra is a submodule of the finite algebra of $B\times P$
+on the Noetherian base. Its tangent dimensions are bounded by
+$a+1$. Thus $\tau(Z)\le a+2$.
+
+Let $A$ have degree $d$ on $B$. Its pullback to $Z$ is very
+ample. Indeed use sections of $A$ together with the linear
+coordinate functions multiplied by sections of $A(-D)$.
+The first embed $B$ and the latter recover all fibre coordinates
+locally since $A(-D)$ is globally generated. This gives a closed
+immersion since $Z$ is proper.
+
+Degree-$d$ maps to $Z$ are sections over $B$, in families as
+well. Sections of $L^{\oplus a}$ over any parameter scheme are
+exactly $\sigma$ times an $a$-tuple of functions on the parameter
+scheme. Their restriction away from $D$ shows that the tuple
+must belong to $P$ if the section lands in $Z$. This is also
+sufficient by construction. The section vanishes along $D$.
+At $D+x$ the next coefficient at $x$ recovers the entire
+tuple, since in a local frame the first nonzero coefficient of
+$\sigma$ at $x$ is a unit. The required statements now follow
+from Theorems~\ref{pl:main} and~\ref{pl:maps} and
+Lemma~\ref{pl:lefschetz}.
+\end{proof}
+
+For example, take $a=1$ and $P=\operatorname{Spec} k[z]/(z^m)$.
+The smooth target is a threefold for every $m$. For $m\ge2$,
+one closed point and a one-dimensional tangent space allow
+arbitrarily large length even after the prescribed jets are fixed.
+
+\subsection{Length versus the degrees of defining equations}
+
+\begin{proposition}\label{pl:powers}
+Fix $B$ and $d\ge2g+1$. For every $s\ge2$ and every sufficiently
+large integer $M$ there is a smooth complete intersection
+threefold $V\subset\mathbb P^{s+9}$ without rational curves,
+with ample canonical bundle, such that
+\[
+        \mathcal H_d(B,V)\simeq
+                     \operatorname{Spec} k[z]/(z^{M^s}).
+\]
+Its hypersurfaces can all be taken of one degree $\Delta$
+linear in $M$ for fixed $s$. Thus even for a fibre supported
+at one closed immersion with tangent dimension one, there is
+no polynomial bound in the largest equation degree with
+exponent independent of ambient dimension. The source, its
+polarized degree and the target dimension are fixed.
+\end{proposition}
+\begin{proof}
+Embed $B$ in $\mathbb P^3$ by four sections of a very ample
+bundle $A$ of degree $d$, with the first two sections having
+no common zero. This is possible by general projection,
+avoiding secants and tangent lines. Use the finite affine
+scheme
+\[
+     P=\{y_{i+1}=y_i^M\ (1\le i<s),\quad y_s^M=0\}.
+\]
+In $\mathbb P^m$, $m=s+4$, embed $Z=B\times P$ as follows.
+We retain the four $X_j$ and the $s+1$ coefficients $U_i$ of
+the polynomial
+\[
+          (X_0+X_1 T)(y_1+y_2T+\cdots+y_s T^{s-1}).
+\]
+Wherever $X_0$ or $X_1$ is nonzero one recovers the $y_i$ by
+successive division starting at the corresponding end. This
+gives a closed immersion by properness.
+
+Here are explicit bounds on the equations. On $X_h\ne0$ the
+recursion expresses every $y_i$ as a form of degree $s$ divided
+by $X_h^s$. Substitute in the equations of $P$ and the formulas
+for the $U_i$, and clear the denominators. These equations of
+degree at most $sM$ generate the required ideal together with
+the equations of $B$ on the chart in question. They vanish on
+all of $Z$ since they hold on a schematically dense open
+of the product. To exclude points where all $X_j$ vanish
+one needs additional equations. For each $i$, write
+$U_i=X_0 y_{i+1}+X_1y_i$ with missing terms zero.
+Expand $U_i^{2s^2 M}$ on $Z$. Each term has a factor
+$X_h^{s^2 M}$ for at least one $h$. Use the equations of $P$
+to reduce every exponent of each $y_j$ below $M$. The remaining
+total degree in these variables is at most $s(M-1)$. Substituting
+the expressions with denominators $X_h^s$ thus leaves a
+homogeneous polynomial divisible by $X_h$, since
+$s^2(M-1)<s^2 M$. Equating the sum of these polynomials to
+$U_i^{2s^2 M}$ gives an equation valid on $Z$ which reduces
+to $U_i^{2s^2 M}=0$ when $X_0=X_1=0$. Together these equations
+exclude all remaining points, since the coordinates of $B$
+cannot vanish simultaneously with the $U_i$. Hence for large
+$M$ we may take the generator bound $2s^2 M$ in
+Theorem~\ref{pl:main}.
+
+The local rings of $Z$ are complete intersections of dimension
+one, so $\mu=m-1$ in this embedding, $\beta=m$, and
+$\tau(Z)=3$ for $M\ge2$. Take $n=3$, $r=m+2$ and $N=s+9$
+in that theorem. The parameter $b=2g-1$ is fixed. With
+$e=4s^2 M+1$, we can take
+$\delta=N(e+1)+1+3b$, so $\Delta=e+\delta$ is linear in $M$.
+The polarization on $Z$ comes from $A$ on $B$, and the
+argument of Theorem~\ref{pl:universal} applies, since maps
+from $B$ to $P$ in a family factor through the base.
+\end{proof}
+
+\begin{theorem}[Order of the exponent]\label{pl:upper}
+Let $B$ be any smooth projective connected curve of genus $g$,
+let $d\ge2g+1$, and let $Y\subset\mathbb P^N$ be defined
+scheme-theoretically by forms of degrees at most $\Delta\ge1$.
+The sum of the lengths at the isolated points of
+$\mathcal H_d(B,Y)$ is at most
+\[
+       C(B,d)(N+1)^g\,
+               \Delta^{(N+1)(d+1-g)+g-1}.
+\]
+The same bound holds after restriction to any union of
+connected components.
+\end{theorem}
+\begin{proof}
+Put $J=\operatorname{Pic}^d(B)$ and let $\mathcal P$ be a
+normalized Poincar\'e bundle on $B\times J$. Its direct image
+$E$ on $J$ is locally free of rank $d+1-g$ by Riemann--Roch
+and base change. The scheme of degree-$d$ maps to
+$\mathbb P^N$ is the open of base-point-free tuples in
+\[
+         W=\mathbb P_{\rm lines}(E^{\oplus (N+1)})
+                                  \xrightarrow{\pi} J.
+\]
+This description includes families since a line bundle
+inducing a fixed Picard morphism differs from the universal
+one by a bundle from the parameter. Write $\xi$ for the
+dual tautological line bundle, in additive notation, and
+$m=\dim W=(N+1)(d+1-g)+g-1$.
+
+Fix $d\Delta+1$ distinct points on $B$. Substituting the
+universal tuple at a marked point $x$ into an equation of
+degree $j$ gives a section of
+$j(\xi+\pi^*\mathcal P_x)$ on $W$. These sections cut out
+the required scheme on the open. Indeed evaluation at all
+the points on a bundle of degree $dj$ is injective. On $J$
+it is an injection of vector bundles of constant rank,
+since the source is the direct image of $\mathcal P^j$
+and $j\ge1$. It remains injective after any base change,
+which verifies the assertion on nilpotents.
+
+Take a very ample line bundle $A$ on $J$ so positive that
+$E^\vee\otimes A$ and all $2A-\mathcal P_x$ are globally
+generated. This choice is independent of $N,\Delta$ by
+boundedness of the $\mathcal P_x$ as $x$ varies on $B$.
+Then $H=\xi+2\pi^* A$ is very ample, by the relative linear
+embedding from the generators of $E^\vee\otimes A$ on each
+summand and the Segre embedding. Multiply each equation by
+generators of the globally generated bundle
+\[
+           (\Delta-j)H+j\pi^*(2A-\mathcal P_x)
+\]
+to get equations in $\Delta H$ defining the same ideal.
+B\'ezout gives a bound $\Delta^m\int_W H^m$ for the sum of
+isolated lengths, even if there are other components on the
+boundary or in the open. Indeed take $m$ general linear
+combinations. At each isolated point these form a system
+of parameters, by successive dimension drop, so the local
+intersection multiplicity dominates the length of the
+original quotient. For the degree bound one may discard
+components contained in the base locus at each intermediate
+step. A discarded positive-dimensional component cannot
+pass through an isolated point of the base locus.
+
+Finally $\int_W H^m$ is bounded by a constant times $(N+1)^g$.
+By the projective bundle formula the term containing $i$
+factors from $2A$ uses the codimension $g-i$ component of
+$c(E)^{-(N+1)}$. This component is polynomial in $N+1$ of
+degree at most $g-i$, and the binomial coefficient
+$\binom mi$ has degree $i$. This proves the estimate.
+\end{proof}
+
+\subsection{An upper bound with one copy of the target}
+
+The preceding parameter space has dimension about
+$(d+1-g)N$. For a smooth target one can do better. At one
+point of the source record the image and the jets of just
+$n$ functions, where $n$ is the dimension of the target.
+The orders and the number of additional variables will be
+independent of $N$. The cost of recovering the other
+coordinates is controlled by the Jacobian determinant.
+\begin{theorem}\label{pl:jetupper}
+Let $B$ be any smooth projective connected curve of genus $g$,
+$d\ge2g+1$, and $Y\subset\mathbb P^N$ a smooth projective
+variety of dimension $n$ defined scheme-theoretically by forms
+of degrees at most $\Delta\ge1$. Put $c=N-n$. Then
+\[
+ \sum_{f\ {\rm isolated}}
+       \operatorname{length}\mathcal O_{\mathcal H_d(B,Y),f}
+ \ \le\ C(B,d,n)\deg(Y)(c+1)^n
+                           \Delta^{2n+(n+1)d}.
+\]
+The constant is independent of the embedding and the number of
+equations. There is no separability condition on $f$.
+\end{theorem}
+
+\begin{proof}
+There are finitely many isolated maps. Assume this set nonempty.
+Choose $x\in B$ with parameter $t$ and a hyperplane $X_0=0$
+missing all their values at $x$. In the resulting affine space
+choose coordinates so that projection to the first $n$
+coordinates is \'etale on $Y$ at these values. Choose $c$
+linear combinations $F_1,\ldots,F_c$ of the affine equations
+whose Jacobian in the last $c$ variables is invertible there.
+These choices are simultaneous since each is a nonempty open
+condition for finitely many points. Denote the affine
+coordinates by $z$, the indicated square Jacobian by $J(z)$
+and its determinant by $A(z)$. Take $A=1$ for $c=0$.
+
+\smallskip
+\noindent\emph{Local coordinates.}
+For $z\in Y$ with $A(z)\ne0$, an order-$d$ jet with this
+value is specified by $nd$ free entries $u$, the positive
+coefficients of the first $n$ coordinates. The other
+coefficients are recovered recursively from $F_i=0$.
+The selected equations define $Y$ near $z$ by smoothness
+and equality of dimensions. Alternatively one can work
+directly with the formally \'etale projection. For the
+coefficient of $t^j$, $1\le j\le d$, the recovered fractions
+have denominator $A^{2j-1}$ and numerator of degrees at most
+\begin{equation}\label{pl:numdeg}
+                 (2j-1)c(\Delta-1)+1\quad\text{in }z,
+                  \qquad j\quad\text{in }u .
+\end{equation}
+Indeed a product of $a\ge2$ earlier coefficients with orders
+summing to $j$ has denominator $A^{2j-a}$ and is multiplied
+by a polynomial of degree at most $\Delta-a$ in $z$. Clear
+to $A^{2j-2}$ before applying the adjugate of $J$ and dividing
+by $A$. The linear term involving the new free coefficients
+has degree at most $\Delta-1$ in $z$ before clearing.
+This gives \eqref{pl:numdeg} by induction. All expansions use
+coefficients of powers of $t$ and require no division by
+factorials. With the common denominator $A^{2d-1}$, the whole
+jet, including the constant term, thus has numerator of
+bidegree at most
+\[
+                   (R,d),\qquad R=(2d-1)c(\Delta-1)+1 .
+\]
+
+\smallskip
+\noindent\emph{Recovering global sections.}
+Let $S=B^{(d)}$, the smooth projective variety of effective
+divisors of degree $d$. Use the universal divisor on $B\times S$
+with line bundle $\mathcal L$ and canonical section $s_0$.
+A degree-$d$ map in our open has a canonical parameter here,
+the zero divisor of its zeroth coordinate. The remaining
+coordinates are global sections of the corresponding
+$\mathcal L$, with the common scalar fixed by $s_0$.
+This is also the functorial description, since a section
+nonzero on every fibre curve defines a relative effective
+Cartier divisor flat over the base.
+
+Write $E$ and $J_d$ for the direct images on $S$ of
+$\mathcal L$ and its restriction to $(d+1)x\times S$,
+respectively. Restriction $i:E\to J_d$ is an injection of
+vector bundles with locally free cokernel. Indeed
+$\operatorname{rank}E=h=d+1-g$ and on each fibre the sections in the
+kernel are sections of a bundle of degree $d-(d+1)<0$. Take a very ample line bundle
+$M$ on $S$, sufficiently positive in terms of $B,d$ alone.
+There is a bundle map $T:J_d\to E\otimes M$ with $Ti$
+invertible at all divisor parameters of the isolated maps,
+by global generation of $\mathcal Hom(J_d,E)\otimes M$ and
+a simultaneous general choice. Put
+\[
+             \gamma=\det(Ti),\qquad
+             P=\operatorname{adj}(Ti)T:J_d\to E\otimes M^h .
+\]
+Then $Pi=\gamma\,1_E$. Restrict to divisors avoiding $x$ with
+$\gamma\ne0$. Multiply each local coordinate jet by $s_0$ and
+apply $P/\gamma$. This recovers the only possible global
+section with that jet. Require its restriction by $i$ to equal
+the prescribed jet times $s_0$.
+
+\smallskip
+\noindent\emph{The equations and their degrees.}
+Take the smooth parameter space
+\[
+                        Y\times\mathbb P^{nd}\times S
+\]
+using the affine chart for $u$. Homogenize all local numerators
+and their common denominator to bidegree $(R,d)$ on the first
+two factors. Clear the common denominator and $\gamma$ in the
+global sections, multiplying $s_0$ by the same factors.
+The resulting sections have twists $(R,d,M^h)$ in addition
+to $\mathcal L$. The consistency equations under $i$ have
+the same three twists with values in $J_d$.
+
+On the open where the recovered sections generate the line
+bundle, impose the target equations at $d\Delta+1$ distinct
+points of $B$. As in Theorem~\ref{pl:upper}, this imposes
+factorization through $Y$ over any test scheme. Conversely a
+map in the chosen open gives exactly these parameters by its
+divisor and its jet. Both constructions commute with base change
+and are inverse, by the two uniqueness statements for the jet
+and the global lift. In particular we recover the entire local
+scheme at every isolated map.
+
+For an equation of degree $j$ at $w\in B$ the twists are
+$(jR,jd,M^{jh}\otimes\mathcal L_w^j)$. There is a fixed integer
+$k_0$ such that $J_d^\vee\otimes M^{k_0}$ and all
+$\mathcal L_w^{-1}\otimes M^{k_0}$ are generated. Pair the
+consistency equations with the first set of generators and
+multiply the target equations by products of the second.
+After multiplication by further generators all equations have
+the common multidegree
+\[
+           \big(\Delta R,\ \Delta d,\ M^{\Delta(h+k_0)}\big).
+\]
+The integer $k_0$ and the initial choice of $M$ depend only on
+$B,d$, since all bundles being used come from the fixed universal
+divisor and $x$ can be fixed at the outset.
+
+Apply the isolated intersection estimate of
+Theorem~\ref{pl:upper} on this product. The top power of the
+displayed class is
+\[
+ \frac{(n+nd+d)!}{n!(nd)!d!}\deg(Y)
+       (\Delta R)^n(\Delta d)^{nd}
+       \big(\Delta(h+k_0)\big)^d\int_S c_1(M)^d .
+\]
+Since $R\le (2d+1)(c+1)\Delta$, this proves the theorem.
+\end{proof}
+
+\begin{corollary}[Leading coefficient of the exponent]\label{pl:asymptotic}
+For the fixed $B,d$ of Proposition~\ref{pl:powers} let
+$L_N(\Delta)$ be the supremum of the sums of isolated lengths
+over smooth complete intersection threefolds in $\mathbb P^N$
+without rational curves and with ample canonical bundle,
+defined by a regular sequence of degrees at most $\Delta$.
+Include $1$ among the values in taking the supremum. Put
+\[
+  a_N^-=\liminf_{\Delta\to\infty}
+           \frac{\log L_N(\Delta)}{\log\Delta},\qquad
+  a_N^+=\limsup_{\Delta\to\infty}
+           \frac{\log L_N(\Delta)}{\log\Delta}.
+\]
+For every $N\ge11$ one has
+\[
+             N-9\le a_N^-\le a_N^+\le N+3+4d.
+\]
+In particular $\lim_{N\to\infty}a_N^\pm/N=1$. These conclusions
+remain true if one only counts the length of a single pullback
+fibre supported on one closed immersion with one-dimensional
+tangent space.
+\end{corollary}
+\begin{proof}
+The degree is at most $\Delta^{N-3}$, so the upper estimate
+follows from Theorem~\ref{pl:jetupper}. For the lower estimate
+take $s=N-9$ and the largest $M$ allowed by the linear degree
+formula in Proposition~\ref{pl:powers}. It grows linearly
+with $\Delta$ for each fixed $N$.
+\end{proof}
+
+The order of limits is part of the assertion. Neither the
+existence of the inner limit for fixed $N$ nor an optimal
+additive constant is needed for the leading coefficient.

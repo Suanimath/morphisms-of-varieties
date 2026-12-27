@@ -1,0 +1,541 @@
+% Independent manuscript candidate after handover-mixed.tex.
+% The proof uses ia:prime and ia:dolg from the current research volume.
+\subsection{Regular mixed surfaces with arbitrary geometric genus}
+\label{st:regular-mixed}
+
+Let $S=(C\times C)/G$ be a smooth complex projective surface
+isogenous to a product of mixed type in its minimal realization.
+Let $H$ be the factor-preserving subgroup. We use the coordinates
+\[
+ h(x,y)=(hx,\varphi(h)y),\qquad t(x,y)=(y,dx),\qquad
+ d=t^2,\qquad \varphi(h)=tht^{-1}.
+\]
+Here $t\in G\setminus H$, $\varphi^2=\operatorname{Inn}(d)$ and
+$\varphi(d)=d$. Assume $q(S)=0$. Let $r$ be the number of branch
+points of $C\to C/H=\mathbb P^1$, with inertia orders $m_i$.
+Put $X=(C\times C)/H$ and denote by $\tau$ the involution induced
+by $t$. We have
+\[
+ \mu=\sum_{i=1}^r (1-1/m_i)-2>0,\qquad
+ e(X)=|H|\mu^2=2e(S).
+\]
+Both $S$ and $X$ have vanishing first Betti number. We write
+$\operatorname{Aut}_{\mathbb Z}$ for the kernel on integral
+cohomology and likewise for $\mathbb Q$.
+
+\begin{theorem}\label{st:regular-mixed-bound}
+Under the preceding hypotheses $\operatorname{Aut}_{\mathbb Z}(S)=1$
+if either $H$ is abelian or $r\ge6$.
+When $r=5$, the group
+$\operatorname{Aut}_{\mathbb Z}(S)$ is a $2$-group and every
+involution in it acts trivially on the base.
+\end{theorem}
+
+\begin{proof}[Preliminaries]
+Let $f\in\operatorname{Aut}_{\mathbb Z}(S)$ have prime order $p$.
+The bidisc lifting argument gives a representative $(a,b)$ on
+$C\times C$ normalizing $G$. Indeed a lift to the bidisc can
+be made factor preserving by a deck transformation. The intersections
+of the deck group with the two individual factors are the two
+copies of $\pi_1(C)$, by the faithfulness of both $H$-actions.
+The lift normalizes them. We have $ab^{-1}\in H$ by conjugating
+$t$. In particular $a,b$ induce the same $A$ on $\mathbb P^1$.
+The representative gives a unique factor-preserving lift $f'$
+to $X$ and this has order $p$.
+
+We claim that $f'\in\operatorname{Aut}_{\mathbb Q}(X)$.
+The Lefschetz numbers satisfy
+\[
+    L(f')+L(\tau f')=2L(f)=2e(S)=e(X)
+\]
+by transfer. For odd $p$ the second summand vanishes because
+$(\tau f')^p=\tau$ is free. When $p=2$ the differential of
+$\tau f'$ at a fixed point interchanges the two tangent lines
+and squares to the identity. Its fixed locus is therefore a
+union of smooth curves. Each has genus at least two, as is
+seen on the finite \'etale cover by $C\times C$. Thus
+$L(\tau f')\le 0$ by the fixed locus formula for finite order
+maps. Since $b_1(X)=0$, we have $L(f')\le e(X)$, with equality
+exactly when $f'$ acts trivially on rational cohomology.
+This proves the claim and the freeness of $\tau f'$.
+
+If $A\ne 1$, the fixed points of $f'$ lie over the four ordered
+pairs of fixed points of $A$ and are isolated. If $A=1$, multiply
+by an element of $H$ to get a representative
+\[
+       F=(1,c),\qquad c\in Z(H),\quad |c|=p,\quad\varphi(c)=c^{-1}.
+\]
+These conditions follow by conjugating $H$ and $t$.
+The action of $c$ on $C$ is free, since otherwise
+$(c,\varphi(c))$ would have a fixed point. The two coordinates
+of each lift of $f'$ by an element of $H$ cannot include the
+identity if the lift has fixed points. Hence in this case also
+all fixed points of $f'$ are isolated. In both cases their number
+is $e(X)$, and $f$ has exactly $e(S)$ isolated fixed points.
+\end{proof}
+
+\begin{lemma}[Moving branch points]\label{st:regular-moving}
+If $A\ne 1$, at most five branch points occur.
+If $p$ is odd, then $p=3$ and $A$ moves exactly one triple,
+of common inertia order two or three. If $p=2$ and two or
+more pairs are moved, there are exactly two such pairs and
+all four moved points have order two.
+\end{lemma}
+\begin{proof}
+For a branch point $i$ let $D_i$ be its reduced inverse image
+in $C$. The line bundle $\mathcal O(D_i)\boxtimes\mathcal O(D_i)$
+on the product has its natural $G$-linearization from the invariant
+divisor. As $q(S)=0$, the Chern class is injective on
+$\operatorname{Pic}(S)$. In particular $f$ fixes the descended
+bundle. If $i,j$ are in one orbit of $A$, it follows both that
+$D_i-D_j$ is principal and that the product $u(x)u(y)$ of a
+function with this divisor on $C$ and its copy on the other
+factor is $G$-invariant. Indeed triviality on the product
+implies triviality on a slice, and two functions with the
+required divisor on the product differ by a constant.
+The character $\lambda_{ij}$ of $H$ on $u$ thus satisfies
+$\lambda_{ij}\circ\varphi=-\lambda_{ij}$ and
+$\lambda_{ij}(d)=0$, in additive notation in $\mathbb Q/\mathbb Z$.
+Its values on the positive inertia generators are $1/m_i$ at $i$,
+$-1/m_i$ at $j$ and zero elsewhere, up to simultaneous sign.
+
+For any sum $\lambda$ of these characters let $w$ be the number
+of nonzero inertia values. If $w\ge3$, the eigenspace
+$V_\lambda=H^1(C,\mathbb C)_\lambda$ has dimension $w-2$.
+Indeed, triangulate the sphere with the branch points as vertices.
+Each free cell orbit contributes one copy of the character to
+the cochain group, while a branch vertex contributes a copy
+precisely when the inertia value is zero. The nontrivial
+character is absent in degrees zero and two of cohomology.
+Now $V_\lambda\otimes V_\lambda$ lies in $H^2(X,\mathbb C)$
+by $\lambda\circ\varphi=-\lambda$. Triviality of $f'$ implies
+that $a^*$ preserves $V_\lambda$ and acts on it by a scalar.
+This follows already by applying $a^*\otimes b^*$ to pure tensors.
+Consequently the inertia values of $\lambda$ are constant on
+each $A$-orbit.
+
+For $p\ge5$, two disjoint pairs in one moving orbit yield a sum
+supported at exactly four of its points, a contradiction.
+For any two moving orbits, take one pair in each. Constancy
+forces both orbits to have length two and both inertia orders
+to equal two. If $p=3$, the values $(1,1,-2)/m$ in a moving
+triple give the remaining restriction on its order $m$.
+If there are at least three moving pairs, their three characters
+sum to an order-two character supported at six points.
+The double cover of $\mathbb P^1$ cut out by this character
+has genus two. Its entire first cohomology identifies by
+pullback with $V_\lambda$. The automorphism induced by $a$
+on this curve is scalar on differentials, hence trivial on
+the base of the canonical double cover, contradicting $A\ne1$.
+
+An automorphism of prime order of $\mathbb P^1$ fixes exactly
+two points. The only case with $r\ge6$ still possible has two
+moving pairs of order two and two fixed branch points of
+orders $m,n$. The map $X\to\mathbb P^1\times\mathbb P^1$
+has $|H|/(ij)$ points over a pair of inertia orders $i,j$,
+by freeness. Counting fixed points therefore gives
+\[
+      (2-1/m-1/n)^2=\mu^2\le (1/m+1/n)^2 .
+\]
+This forces $m=n=2$. Over either fixed branch point a lift in
+the coset $aH$ fixing a point of $C$ belongs to a cyclic
+stabilizer of order four in $\langle H,a\rangle$ and has
+order four. A lift of $f'$ fixing a point of $C\times C$
+must square to the identity by freeness of $H$, a contradiction.
+\end{proof}
+
+\begin{lemma}[An explicit obstruction from a character]
+\label{st:regular-obstruction}
+Suppose $A=1$. If for some $N$ there exists a homomorphism
+$\lambda:H\to\mathbb Z/N$ with $\lambda(c)\ne0$ and
+$\lambda+\lambda\circ\varphi$ surjective, then $f$ cannot act
+trivially on integral cohomology.
+\end{lemma}
+\begin{proof}
+Write $u=\lambda$, $v=\lambda\circ\varphi$, $D=u(d)=v(d)$
+and take a primitive $N$-th root $\xi$. Realize the cocycle
+$\alpha(g,h)=\xi^{u(g)v(h)}$ as the obstruction of an
+$H$-invariant line bundle $L$ on $C$ by
+\cite[Proposition~2.2]{ia:dolg}. Choose projective bundle lifts
+$P_gP_h=\alpha(g,h)P_{gh}$ by rescaling. On $L\boxtimes L$ put
+\[
+    Q_g=\xi^{u(g)v(g)+D u(g)}P_g\boxtimes P_{\varphi(g)},\qquad
+    T(z\otimes w)=w\otimes P_d z .
+\]
+The polarization of $uv$ shows $Q_gQ_h=Q_{gh}$.
+Moreover $P_dP_gP_d^{-1}=\xi^{D(v(g)-u(g))}P_{\varphi^2(g)}$,
+so $TQ_gT^{-1}=Q_{\varphi(g)}$. Rescale $T$ to have
+$T^2=Q_d$. This gives descent to $S$.
+
+On the intermediate quotient $X$ the pullback by $(1,c)$
+changes the $H$-linearization by the commutator of $P_c$ and
+$P_{\varphi(g)}$ or its inverse. The commutator is
+\[
+       \xi^{u(c)(u(g)+v(g))}.
+\]
+It is nontrivial by hypothesis. No scalar on the product
+identifies the two linearizations, so the line bundles already
+differ on $X$. Thus $f$ changes a line bundle on $S$, which
+proves the assertion by $q(S)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:regular-mixed-bound}
+when $H$ is abelian]
+Write $H$ additively. For each prime $\ell$ dividing $|H|$
+let $\ell^e$ be the exponent of its primary part $H_\ell$
+and put $U=\ell^{e-1}H_\ell$. Project the positive inertia
+generators to $H_\ell$ and multiply by $\ell^{e-1}$ to obtain
+vectors $x_i$ spanning $U$ and summing to zero. Their nonzero
+values are powers of inertia elements. No nonzero $x_i$ lies
+on a line $\langle\varphi(x_j)\rangle$, by freeness of $H$
+on the product. In particular $1+\varphi$ acts nontrivially
+on $U$.
+
+When $A=1$, take $\ell=p$. In the character group with values
+in $\mathbb Z/p^e$, the condition $\lambda(c)=0$ cuts out a
+proper subgroup, as does vanishing on $(1+\varphi)U$.
+Two proper subgroups cannot exhaust a group. A character in
+neither has $\lambda(c)\ne0$ and $\lambda(1+\varphi)$ surjective,
+contradicting Lemma~\ref{st:regular-obstruction}.
+
+We next show $r\ge6$, so that Lemma~\ref{st:regular-moving}
+also rules out $A\ne1$. The order of $H$ is even, since
+otherwise an involution outside $H$ in $G$ would fix a graph.
+Take $\ell=2$ and write $B=1+\varphi$ on $U$. Then $B^2=0$.
+Put $k=\dim U$ and let $n$ count the nonzero $x_i$, so
+$n\ge k+1$. If $\operatorname{rank}B=1$, these vectors all
+lie outside $\ker B$ in its unique other coset. The involution
+$\varphi$ pairs the elements of the coset, and at most one
+element of each pair occurs. Hence $k\le2^{k-2}$, giving
+$k\ge4$. The integer $n$ is even by the sum relation, so
+$n\ge6$. For rank at least two the only other possibility
+with $n\le5$ is $k=4$, $\operatorname{rank}B=2$, $n=5$.
+The five vectors then are distinct by the unique linear
+relation. Their images in $U/\operatorname{im} B$ are all
+nonzero, and each of its three nonzero vectors occurs at
+most twice, again by pairing in each coset. The sum relation
+forces the three multiplicities to have the same parity.
+Their odd sum would consequently be three, a contradiction.
+\end{proof}
+
+\begin{lemma}[Restrictions from the weights at fixed points]
+\label{st:regular-weights}
+Suppose $A=1$. Let $I$ consist of the $i$ for which $p\mid m_i$.
+Choose positive inertia generators $g_i$ and write
+\[
+ u_i=g_i^{m_i/p},\qquad k_i=|\operatorname{Cl}_H(u_i)|,
+\qquad \beta_i=(m_i/p)e_i\in B,
+\]
+\[
+ B=\left(\bigoplus_{i=1}^r\mathbb Z/m_i\right)/
+                    \langle(1,\ldots,1)\rangle
+\]
+for $i\in I$. Let $R_{ij}$ be the set of $(a,b)\in
+(\mathbb F_p^*)^2$ such that $c\varphi(u_i^a)$ is conjugate to
+$u_j^b$ in $H$. Then
+\begin{align}
+ \mu^2&=\sum_{i,j\in I}\frac{|R_{ij}|}{m_i m_j k_i},
+       & |R_{ij}|&\le p-1 . \label{st:regular-count}
+\end{align}
+All the vectors $a\beta_i+b\beta_j$ for these matches are equal
+in $B$, and all the elements $u_i^a$ have the same image in
+$G_{\rm ab}$.
+\end{lemma}
+\begin{proof}
+A fixed point of $f'$ lifts to a point fixed by $Fh$ for a
+unique $h\in H$. The lift has order $p$. Its coordinates act
+by $h$ and $c\varphi(h)$, of order $p$ by the preliminaries.
+On an orbit $H/\langle g_i\rangle$, for a given label $a$ and
+a given $h$ conjugate to $u_i^a$, there are
+$|H|/(m_i k_i)$ points with this label. Indeed the transporter
+is a coset of the centralizer, and the generator at a marked
+point is well defined since the stabilizer is cyclic.
+For a match we have $k_i=k_j$. Multiplying the two counts,
+summing over the $k_i$ choices of $h$ and dividing by $|H|$
+gives the formula using $|\operatorname{Fix}(f')|=|H|\mu^2$.
+
+For a fixed $i,j$ with a match, conjugate the second inertia
+subgroup into $E=\langle c,\varphi(u_i)\rangle\cong(\mathbb Z/p)^2$.
+The lines of $\varphi(u_i)$ and this conjugate are distinct
+by freeness of the product action, and neither is the line of
+$c$. All other conjugations realizing a match differ by the
+normalizer of $E$ since $c$ is central. The normalizer acts on
+$E$ through a group fixing $c$ pointwise. The kernel of its
+action on $E/\langle c\rangle$ in this linear image is trivial.
+Otherwise it contains a transvection acting transitively on
+the lines other than $\langle c\rangle$, contrary to the same
+freeness. Thus the image has order at most $p-1$. For each
+image there is at most one solution $(a,b)$ by independence
+of the two inertia lines.
+
+By Theorem~\ref{ia:prime} the map
+$H_1(S,\mathbb Z)\to H_1(S/f,\mathbb Z)$ is an isomorphism.
+Indeed it is surjective by lifting off the isolated fixed points
+and killing a lift of the generator of the deck group around
+one such point. Both groups are finite. The formula gives the
+opposite inequality between their orders. Every flat line bundle
+of finite order on $S$ therefore pulls back from the quotient.
+For any lift of $f$ to such a line bundle the scalars on the
+fibres at all fixed points are equal, since the pullback lift
+has weight one everywhere and any two holomorphic lifts differ
+by a constant. For the pullback lift one may equivalently work
+with flat local systems and compare connection-preserving lifts.
+
+Use first the finite characters of the orbifold group of
+$C\to\mathbb P^1$, whose abelianization is $B$ by the
+sphere presentation. Any character gives a flat $H$-linearized
+line bundle $L$ on $C$, by restricting to $\pi_1(C)$ and
+retaining the orbifold action. The external square has the
+$G$-linearization with $t(z\otimes w)=w\otimes d z$.
+The map $F$ lifts by the action of $c$ on the second factor.
+At a fixed point with labels $(i,a),(j,b)$ the weight is the
+character evaluated at $a\beta_i+b\beta_j$ up to the common
+convention of inversion. This proves the equality in $B$.
+Finally every character of $G$ is fixed by conjugation by $F$,
+since $\pi_1(S)$ maps onto $G$ and $f$ fixes first homology.
+Extend the character by the value one on $F$ and apply the
+same fixed point argument to its flat line bundle. Its weights
+are the character values on the $u_i^a$, proving the last claim.
+\end{proof}
+
+\begin{lemma}
+When $r=5$, the case $A\ne1$ with $p=3$ is impossible.
+\end{lemma}
+\begin{proof}
+The three moving points have common order $m=2$ or $3$.
+Write $n,l$ for the two fixed orders. In
+$\widetilde H=\langle H,a\rangle$, the stabilizer of a point
+over an $A$-fixed point of order $n$ is cyclic of order $3n$.
+Its projection onto $\widetilde H/H$ is surjective because $H$
+acts transitively on the fibre. If $3\mid n$, there is no
+element of order three in the coset $aH$ fixing this point.
+Otherwise there is exactly one. These elements for the points of
+the fibre form a single $H$-conjugacy class of size $k_n$.
+Use the same convention at the other fixed point, and in the
+second coordinate use $bH=aH$.
+
+When $m=2$ the conjugacy class size in either active fibre
+is at least four. Indeed $a$ acts cyclically on the three nonzero elements
+of the two-dimensional group of order-two characters generated
+by the differences $\lambda_{ij}$ within the triple.
+The corresponding quotient of $H$ has order four, and conjugating
+any element of $aH$ by $H$ gives all four translates modulo the
+kernel since the induced automorphism has no nonzero fixed
+vectors. When $m=3$ we need only the weaker fact that this
+class size exceeds one, which follows already from the movement
+of $\lambda_{ij}$.
+
+Over a pair of active points of orders $n_i,n_j$ the number
+of fixed points of $f'$ is either zero or
+$|H|/(n_i n_j k_{n_i})$. To see this, the lifts of $f'$ form
+a graph over $aH$ intertwining $H$-conjugation with conjugation
+by $\varphi(H)$. Thus the corresponding two conjugacy classes
+either match or are disjoint. For matching classes, count
+the two coordinates independently in each class and divide
+by $|H|$. This gives
+\[
+     3(1-1/m)-1/n-1/l=\mu\le 1/n+1/l
+\]
+with strict inequality for $m=3$ and with the right hand side
+halved for $m=2$. Only $m=n=l=2$ is possible. Equality then
+forces the two order-three classes over the fixed base points
+to coincide, say in a common class $\mathcal A$ of size four.
+
+Let $J$ be the normal closure of $\mathcal A$ in $\widetilde H$.
+On the four elements of $\mathcal A$ each acts as a three-cycle,
+as is seen on the order-four quotient above. Each fixes its own
+label and the labels are distinct. Consequently $J$ acts as
+$A_4$ with central kernel $K$. All four generators of $J$ are
+conjugate in $J$, so $J_{\rm ab}$ is cyclic of order three by
+the quotient to $A_4$. The inverse image $P$ of the normal
+Klein group is therefore $J'$. Since $P/K$ is elementary
+abelian of rank two with $K$ central, $P'$ has order at most
+two, generated by the commutator of lifts of two generators.
+For $z\in\mathcal A$ we have $J=P\langle z\rangle$. On $P/P'$
+the map $z-1$ is surjective since $P=J'$, hence injective.
+Thus $K\subseteq P'$ and $|J|\le24$.
+
+The quotient $C\to C/\widetilde H$ has signature $(6,6,2)$.
+Passing to $\widetilde H/J$ kills the order-three subgroups in
+both order-six stabilizers. The quotient is generated by three
+involutions or identities with product one and has order at
+most four. It follows that $|H|\le32$, hence
+$1+p_g(S)=|H|\mu^2/8\le1$. Theorem~\ref{st:mixed} excludes
+this last case.
+\end{proof}
+
+\begin{lemma}
+When $r=5$, the case $A\ne1$ with $p=2$ is also impossible.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{st:mixed} assume $p_g(S)>0$, so
+$|H|\mu^2\ge16$. There are two moving pairs of order two
+and one fixed branch point of order $n$. The other fixed base
+point is unbranched. The map for
+$\widetilde H=\langle H,a\rangle$ has signature $(2,2n,2,2)$
+and we write $z,w,x,y$ for the corresponding generators,
+with $x,y\in H$. The two moving pairs give independent
+order-two characters $\lambda_1,\lambda_2$, evaluating on
+$x,y$ as the two coordinate functions. They are fixed both by
+$\varphi$ and by conjugation by $a$. Extend them to
+$\widetilde H=H\rtimes\langle z\rangle$ by zero on $z$.
+For odd $n$ the involution $w^n$ has value one for both by
+the sphere relation. Thus $w^n$ and $z$ then represent distinct
+$H$-classes in $aH$.
+
+The graph of lifts of $f'$ together with $H$ is the graph of an
+automorphism $\psi$ of $\widetilde H$ restricting to $\varphi$
+on $H$. Indeed the projection on either factor is an isomorphism
+onto this group. The fibre count in the preceding lemma applies
+with two in place of three. Put $k=|\operatorname{Cl}_H(z)|$.
+If $n$ is even there is just the active class of $z$, giving
+$(1-1/n)^2=1/k$. Thus $n=2$ and $k=4$.
+If $n$ is odd and the two classes match across the two fibres,
+both directions match by symmetry under $\tau$. The equation
+$k=2n/(n-1)^2$ has no integral solution for odd $n\ge3$.
+Otherwise matching is diagonal. For $n\ge5$ the required value
+$(1-1/n)^2$ lies strictly between $1/2+1/n^2$ and one.
+For $n=3$ the equation
+$4=9/k+1/l$, allowing an absent term for an unmatched class,
+forces $k=3$, $l=1$ where $l$ is the class size for $w^3$.
+
+In this last case $w^3$ is central in $\widetilde H$ and
+$\widetilde H=H\times\langle w^3\rangle$. The involution
+$z w^3$ in $H$ has class size three. Its normal closure $J$
+is generated by three involutions permuted transitively by
+conjugation. Either they commute and $J$ is elementary abelian
+of order at most eight, or each swaps the other two and $J$
+is $S_3$. For the latter assertion if $u,v$ are two of them,
+$uvu=vuv$ is the third, so $(uv)^3=1$. Killing $J$ and $w^3$
+leaves a quotient of the triangle group $(3,2,2)$ of order six.
+Hence $36\le |H|\le48$ and $18\mid |H|$ by integrality of
+$\chi(\mathcal O_S)$. Necessarily $|H|=36$ and $J=S_3$, with
+$H/J=S_3$. Since $J$ is centreless with all automorphisms
+inner, $H=J\times C_H(J)\cong S_3\times S_3$.
+The diagonal matching implies that $\psi$ preserves $J$.
+Thus $\varphi$ is inner on $H$. The centralizer of $H$ in
+$G$ then contains an involution outside $H$, contrary to
+freeness.
+
+It remains to consider $n=2$, $k=4$. Now $|H|\ge64$.
+Let $E$ be the subgroup generated by the four conjugates of
+$z$ in $\widetilde H$. It is preserved by $\psi$ by matching.
+Killing $E$ leaves a quotient of the dihedral group $(4,2,2)$
+of order eight. We claim that $E$ is elementary abelian of
+rank four. Indeed each of the four involutions fixes its own
+label and acts on the four labels either trivially or by a
+transposition, with the same case for all four. In the
+transposition case, label one acts by $(34)$, so label two
+also acts by $(34)$ as it is fixed by one and fixes itself.
+Labels three and four must act by $(12)$, since all labels
+are conjugate. The first and third involutions generate the
+others. The square of their product equals the product of
+the commuting first and second involutions. Hence $|E|\le8$,
+too small. In the commuting case $|E|\le16$ and equality is
+necessary, proving the claim.
+
+Consequently $\widetilde H/E$ is dihedral of order eight,
+generated by the two reflections given by $x,y$. Since
+$\lambda_1,\lambda_2$ vanish on $E$ and are fixed on $H$ by
+$\varphi$, the induced automorphism on this dihedral group
+fixes its abelianization and is inner. This last assertion
+follows by looking at the two possible conjugate reflections
+in each of the two reflection classes. Composing $\psi$ with an
+inner automorphism by an element of $H$ we can assume it induces
+the identity on the dihedral quotient, since $H$ maps onto it.
+
+On the four basis elements of $E$ the two reflections act
+transitively together, so at least one, say $x$, is fixed
+point free. Otherwise two transpositions or identities cannot
+act transitively on four letters. Now $\psi(x)=v x$ with
+$v\in E^x$. Since $x$ acts by two disjoint transpositions on
+the basis, $E^x=(1+x)E$ in additive notation. Hence $\psi(x)$
+is conjugate to $x$ in $\widetilde H$. Every such conjugate
+fixes a point of $C$ since $\widetilde H$ acts on $C$.
+This contradicts freeness of the $H$-action on the product,
+as $\psi(x)$ is $H$-conjugate to $\varphi(x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:regular-mixed-bound}
+for the remaining cases]
+Assume $A=1$ and set $n=|I|\ge1$. In the elementary abelian
+group with basis $e_i$ for $i\in I$, the kernel of
+$e_i\mapsto\beta_i$ is a line whose nonzero vectors have support
+\[
+          M=\{i:v_p(m_i)=\max_j v_p(m_j)\}.
+\]
+Indeed the diagonal subgroup by which we quotient has order
+$\operatorname{lcm}(m_1,\ldots,m_r)$, and its elements killed by
+$p$ give exactly this line. All the vectors $a e_i+b e_j$ in
+Lemma~\ref{st:regular-weights} therefore lie on one affine line.
+Each of its $p$ vectors with two nonzero coordinates accounts for
+at most two ordered matches with $i\ne j$. We obtain
+\[
+ \left(\frac r2-2+n\left(\frac12-\frac1p\right)\right)^2
+       \le\mu^2\le\frac{n(p-1)+2p}{p^2}\qquad (r\ge5).
+\]
+
+First let $p$ be odd. For $n=1$ the upper bound improves to
+$(p-1)/p^2$, strictly too small. For $p\ge5$ and $n\ge2$
+the lower bound is at least $(1/2+3n/10)^2$ and the upper
+bound at most $4n/25+2/5$, again impossible. For $p=3$
+and $n\ge2$ a nonzero vector on the line with only one nonzero
+coordinate accounts for at most one match, since $a+b$ is
+then prescribed and nonzero. If zero is absent from the affine
+line, $\mu^2\le6/9<(1/2+n/6)^2$. If zero is present, the upper
+bound is $(2n+4)/9$ and a match with different indices requires
+$|M|=2$. Comparison with $(1/2+n/6)^2$ leaves only $n=2,3$,
+both requiring such a match. For $n=3$ the two maximal orders
+are then at least nine, giving
+$\mu\ge1/2+2(1/2-1/9)+1/6$, too large. For $n=2$ the bound
+$\mu\le\sqrt{8/9}$ forces $r=5$ and orders $(3,3,2,2,2)$.
+Here $9\mu^2=25/4$. The two indices have the same $k_i$ by
+their match, so $25/4$ would be an integer at most eight divided
+by a positive integer. This is impossible.
+
+Now let $p=2$ and $r\ge6$. If zero is absent from the affine
+line, no equal-index match occurs. Then $\mu^2\le 1$ forces
+$r=6$ and all orders two. But the two vectors on the affine
+line differ in all six coordinates, so at most one can have
+support of size two. The upper bound drops to $1/2$.
+If zero is present, there is at most one unordered pair of
+different matching indices, and this requires $|M|=2$.
+When $n=2$ the four or more odd orders already give
+$\mu\ge1+4/6>1$, too large. When $n\ge3$ and $|M|=2$,
+two orders are at least four. Thus
+$\mu^2\ge (r/2-3/2)^2>(r+2)/4$, also too large.
+
+There remain only equal-index matches. Each contributes at
+most $1/4$. For $r\ge7$ we have $(r/2-2)^2>r/4$.
+With $r=6$ an odd order would give
+$\mu^2\ge(7/6)^2>5/4$, while an even order at least four
+gives $\mu^2\ge(5/4)^2>6/4$. Consequently all six orders are
+two and the sum of $1/k_i$ over the matching indices is four.
+If four indices match, their inertias are central. If five match,
+at least three inertias are central. In either case $H$ is
+abelian. Indeed at most three noncentral involutions remain
+and their product is a central involution or the identity.
+This forces any two of them to commute.
+
+If all six match, their images coincide in $G_{\rm ab}$ by
+Lemma~\ref{st:regular-weights}. The group $V=H_{\rm ab}$ is
+elementary abelian and $V/(\varphi-1)V$ embeds in $G_{\rm ab}$,
+since $[G,G]$ is generated modulo $[H,H]$ by these differences.
+Thus $\dim V/(\varphi-1)V\le1$. Since $(\varphi-1)^2=0$,
+$\dim V\le2$. At least two of the six involutions are central
+by the sum of reciprocals. Each other one has conjugacy class
+of size at least two. If there are at least three central ones
+we are done as before. Otherwise all four noncentral involutions
+have class size two, and hence their commutators with $H$ are
+central of order at most two. Indeed each pair of conjugates
+commutes, and its product is central. Thus $H$ has class at
+most two and is a $2$-group. Choose two of the inertia involutions whose
+images generate $V$, allowing one if $\dim V=1$. Their subgroup
+generates $H$ since the commutator subgroup is central and is
+therefore generated by commutators of these same lifts.
+Two such involutions generate a group of order at most eight,
+with commutator of order at most two. The only nonabelian
+possibility is the dihedral group of order eight, whose unique
+central involution is fixed by $\varphi$. It cannot occur as
+inertia by freeness. This proves the result.
+\end{proof}

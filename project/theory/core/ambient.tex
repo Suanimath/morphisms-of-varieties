@@ -1,0 +1,167 @@
+\section{All images of a given dimension}\label{cor:ambient}
+
+We now allow the image in $Y$ to vary. The target can be any
+integral projective variety. The key change is to mark only
+the classes inherited from $Y$. This section gives a criterion
+for uniformity with no bound on the complexity of the source
+and no assumption of dominance. We work with normal projective
+sources and the pure quotient $P$.
+
+\subsection{Equivalence of images}
+
+Fix $0<r\le\dim Y$. For each integral $r$-fold $Z$ in $Y$ put
+$V_Z=Z^\nu$, write $i_Z:V_Z\to Y$ for the natural finite map,
+and let $\theta_Z=P(i_Z)$. Declare $Z\sim Z'$ when there are
+finite surjections from a common normal variety $a:T\to V_Z$,
+$b:T\to V_{Z'}$ with
+\[
+                       P(a)\theta_Z=P(b)\theta_{Z'} .
+\]
+This is an equivalence relation. For transitivity normalize
+a component of the relevant finite fibre product dominating
+the common middle image. Equivalently, two images are related
+just when they occur in one pure pullback fibre on some normal
+projective source. In this direction take the common Stein
+contraction and lift the induced finite maps to the normalized
+images.
+
+Choose a class $\mathcal B$ and one member $Z_0$. Mark the field
+of $V_{Z_0}$ in its algebraic closure $\Omega$ and let
+\[
+ \eta=j_{V_{Z_0}}\theta_{Z_0}:P(Y)\to\mathcal H(\Omega),\qquad
+ G_\eta=\operatorname{Stab}_{\rm pt}(\eta(P(Y))).
+\]
+By Theorem~\ref{gen:image-fields}, for $Z\in\mathcal B$ the set
+of markings with $j_{V_Z}\theta_Z=\eta$ is a transitive
+$G_\eta$-set $E_Z=G_\eta/H_Z$ for a compact open $H_Z$, unique
+up to conjugation. Write
+\[
+                        E_{\mathcal B}=\coprod_{Z\in\mathcal B} E_Z.
+\]
+The tags $Z$ are essential even when two stabilizers coincide.
+A change of initial marking transports the whole diagram.
+
+\begin{theorem}[Realization with moving image]\label{cor:allimages}
+Fix $\mathcal B$ as above. Allow sources $X$ of any dimension.
+Suppose $\phi:P(Y)\to P(X)$ is realized after a finite cover
+by a map with image in $\mathcal B$. Then the following hold.
+\begin{enumerate}
+\item The possible images after further finite covers are precisely
+the members of $\mathcal B$. There is a canonical contraction
+$c:X\to S$ with $c_*\mathcal O_X=\mathcal O_S$ and $\dim S=r$.
+All actual realizations factor through it by maps finite onto
+their images. All virtual realizations on finite normal covers
+have Stein contractions over $S$.
+\item The pair $(S,\psi)$ with $\phi=P(c)\psi$ corresponds to a
+transitive $G_\eta$-set with compact open stabilizer $J$. The
+fibre of actual realizations is naturally
+\[
+       \operatorname{Hom}_{G_\eta}(G_\eta/J,E_{\mathcal B})
+                \simeq E_{\mathcal B}^{J}.
+\]
+Every compact open $J$ occurs for such a pair.
+\item Arrows of sources compatible with the observations induce
+on the contractions precisely the equivariant maps of the
+associated transitive sets, in the sense of
+Theorem~\ref{cor:compactopen}. Every equivariant map is realized
+between the corresponding contracted objects.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+An initial realization lifts onto $V_Z$ by normality. Passing to a
+common cover as in the definition of $\sim$ produces any prescribed
+equivalent image, by taking the dominant component of the base
+change and normalizing. Conversely, on a common finite cover
+two realizations have equal action. Both descend through its
+Stein contraction to finite maps to their normalized images,
+so these images are equivalent.
+
+For precision apply the construction of
+Theorem~\ref{cor:compactopen} with a finite realization into
+$V_{Z_0}$ and with $\theta_{Z_0}$ inserted before its pullback.
+An object in dimension $r$ requires a diagram
+\[
+       S\xleftarrow{b} T\xrightarrow{a} V_{Z_0},\qquad
+       P(b)\psi=P(a)\theta_{Z_0}
+\]
+with both arrows finite surjective. The class $\theta_{Z_0}(h)$
+is ample for any ample $h$ on $Y$. This is all that is needed
+to turn compatible field embeddings into finite morphisms.
+For a compact open $J\subset G_\eta$, take the core in $J$ of
+the intersection with $H_{Z_0}$. On the associated normalization
+of $V_{Z_0}$ the group modulo the core acts regularly because
+it fixes the pulled back ample class. Its invariants contain the
+marked image of $P(Y)$, which therefore descends. This proves
+the equivalence in dimension $r$ without requiring surjectivity
+of $\theta_{Z_0}$. In particular the object $(V_Z,\theta_Z)$
+corresponds to $E_Z$.
+
+In higher dimension the Galois descent of the Stein contraction
+in Theorem~\ref{cor:virtualstein} uses only the same ample class
+and injectivity along surjections. The resulting pair $(S,\psi)$
+has the finite diagram above. On finite normal covers the
+contractions map finitely to $S$ by the same argument on curves.
+Every actual map to $Y$ lifts uniquely to its normalized image
+and therefore gives precisely an arrow to one of the objects
+$(V_Z,\theta_Z)$. This gives the displayed formula and proves
+the assertions about change of source.
+\end{proof}
+
+\subsection{Uniformity and a quotient of the normalized images}
+
+\begin{theorem}[Uniformity for a class of images]\label{cor:uniformimages}
+For a fixed $\mathcal B$, the optimal uniform bound on the number
+of maps in a single pure pullback fibre, with arbitrary normal
+projective source and images in $\mathcal B$, is
+\[
+         M_{\mathcal B}=\sum_{Z\in\mathcal B}[G_\eta:H_Z]
+                    \quad\text{in }\mathbb N\cup\{\infty\}.
+\]
+The bound is unchanged on restricting to smooth sources of
+dimension $r$. It is finite precisely when $\mathcal B$ is finite
+and $G_\eta$ is compact. In that case there is a normal
+projective $r$-fold $Q_{\mathcal B}$ with finite maps
+\[
+              u_Z:V_Z\to Q_{\mathcal B},\qquad
+              \deg u_Z=[G_\eta:H_Z],
+\]
+and an action $\theta_{\mathcal B}:P(Y)\to P(Q_{\mathcal B})$
+satisfying $P(u_Z)\theta_{\mathcal B}=\theta_Z$.
+For two maps $f,g$ from a common normal source with images
+$Z,Z'\in\mathcal B$, write $\widehat f,\widehat g$ for their
+lifts. Then
+\[
+    P(f)=P(g)\quad\Longleftrightarrow\quad
+       u_Z\widehat f=u_{Z'}\widehat g .
+\]
+The quotient is terminal among the finite realization objects
+in this class. If $G_\eta$ is compact but $\mathcal B$ is infinite,
+the same terminal quotient and the equivalence still hold.
+\end{theorem}
+\begin{proof}
+The cardinality of $E_{\mathcal B}$ bounds the answer by
+Theorem~\ref{cor:allimages}. Every nonempty finite subset is
+fixed by the intersection of the corresponding compact open
+stabilizers. That intersection is compact open, and its object
+therefore realizes the entire subset simultaneously. Resolving
+the source preserves the equality and the distinctness of all
+these maps. This proves optimality. A compact open subgroup has
+finite index if and only if the ambient group is compact.
+If $G_\eta$ is compact, its one-point set is an object and is
+terminal. The unique maps to it give the indicated quotients
+and degree formula. The forward implication follows by applying
+uniqueness to the common contracted object, and the reverse
+by pulling back $\theta_{\mathcal B}$.
+\end{proof}
+
+Taking the supremum over the equivalence classes gives the exact
+answer for all maps of image dimension $r$ into $Y$. For $r=0$
+all constant maps have the same pullback and are parametrized
+by $Y$. For $r=\dim Y$ and $Y$ normal we recover
+Theorem~\ref{cor:finite}. In intermediate dimensions the quotient
+is defined on the normalized images and need not descend to
+their union. The classification in this section is at the level
+of points and finite arrows. Sections~\ref{gen:images} and
+\ref{gen:periods} supply the additional structure required for
+families and first-order deformations.

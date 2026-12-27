@@ -1,0 +1,449 @@
+\lead{You know the Jacobian of a curve $C$ and have found several
+one-forms on it that came from a second curve. The second curve,
+the map to it and even its Jacobian are missing. We will recover
+a common quotient by differentiating a ratio. The prime divisors
+of the degree will tell us when this quotient leaves room for
+only one answer.}
+
+\topic{1}
+\roadmap{Which part of a map to a curve is visible if we remember
+a space of differentials but forget the target?}
+{Use Torelli once, on the source. Identify each possible target
+with a subfield of its function field. An example with an elliptic
+target will explain both the equivalence relation and the genus
+restriction.}
+
+Work over $\CC$. Throughout this chapter our curves are smooth,
+connected and projective. A nonconstant morphism $f:C\to Y$ is
+a finite surjection. Write
+\[
+        F(C)=H^0(C,K_C),\qquad V_f=f^*F(Y)\subseteq F(C).
+\]
+Pullback is injective. Indeed, on the complement of the branch
+values the map is locally an isomorphism on each sheet. Thus
+$\dim V_f=g(Y)$.
+
+Suppose we know the following three pieces of information.
+\begin{enumerate}
+\item We have the principally polarized Jacobian $(J(C),\lambda_C)$.
+\item Inside its cotangent space at the origin we have an actual
+subspace $U$, with the promise that $U\subseteq V_f$.
+\item We know the degree $d$ of $f$.
+\end{enumerate}
+The cotangent space in the second item is canonically $F(C)$
+by the description of the Jacobian in Chapter~\ref{ch:21}.
+Neither a basis of $U$ nor a map from a named vector space to $U$
+is specified. We can still distinguish two lines inside $F(C)$.
+Knowing only the number $\dim U$ would lose this distinction.
+
+How do we compare two possible answers when even their sources
+are initially unknown? Theorem~\ref{txt:curvetorelli} supplies an
+isomorphism of the sources inducing the given polarized
+identification up to sign. We use it when the genus of the
+source is at least two, as holds automatically if $g(Y)\ge2$.
+The sign preserves every linear subspace, so it has no effect
+on $U$. After transporting one map we have a single source.
+Our task is now to compare
+\[
+                   f_1:C\to Y_1,\qquad f_2:C\to Y_2.
+\]
+For a fixed source we regard them as the same answer if there
+is an isomorphism $b:Y_1\to Y_2$ with $f_2=b f_1$.
+We say that $U$ \emph{descends} along $f_i$ if $U\subseteq V_{f_i}$.
+\ix{descent of one-forms}
+
+\begin{lemma}[The field that remembers a map]\label{txt:recover-field}
+Put $L=\CC(C)$ and $K_i=f_i^*\CC(Y_i)\subseteq L$. Then
+$f_1,f_2$ are the same answer for the fixed source if and only
+if $K_1=K_2$. Moreover $[L:K_i]=\deg f_i$.
+\end{lemma}
+\begin{proof}
+A target isomorphism does not change the image field. Conversely
+if the images are equal then
+$(f_1^*)^{-1}f_2^*:\CC(Y_2)\to\CC(Y_1)$ is a field isomorphism.
+It gives a birational map $b:Y_1\dashrightarrow Y_2$. A rational
+map from a smooth curve to a proper variety extends across every
+point by the valuative criterion. Applying this also to the
+inverse shows that $b$ is an isomorphism. The equality of the
+two composites on fields gives $bf_1=f_2$ on a dense open set
+and hence everywhere. The degree formula is the dimension of
+the generic fibre algebra.
+\end{proof}
+
+Two distinctions will recur. A target automorphism can change
+the map to an identified target without changing its field. An
+abstract isomorphism $K_1\simeq K_2$ can hold without equality
+of the two subfields of $L$. It is the position inside $L$ that
+remembers which functions are constant along a general fibre.
+
+\begin{example}[A line does not determine an elliptic quotient]
+On a complex elliptic curve $E$, choose two distinct subgroups
+$H_1,H_2$ of order two. The quotient maps to $E/H_i$ have
+degree two and both pullback spaces are the whole line $F(E)$.
+Yet the fibres over the origins are distinct subgroups. More
+intrinsically, two points lie in one fibre exactly when their
+difference belongs to $H_i$. No change of target can identify
+the two equivalence relations. Both quotients have genus one.
+\end{example}
+
+The example suggests using at least two independent forms.
+Their ratio is a nonconstant function. We next see why one
+should differentiate that function before taking the image.
+
+\topic{2}
+\roadmap{Given a space $U$ of at least two forms on $C$, can we
+find one curve through which all its possible targets map?}
+{Divide by a chosen form to obtain functions. Differentiate one
+nonconstant ratio and divide once more. The resulting field
+recovers the original forms, and a local calculation excludes
+poles on its smooth model.}
+
+Choose a basis $\omega_0,\ldots,\omega_{l-1}$ of $U$, with
+$l\ge2$. In a coordinate $t$, write $\omega_i=a_i(t)\,dt$.
+The quotient $a_i/a_0$ is independent of the coordinate. At
+zeros of $a_0$ it can have a pole, which is harmless for the
+construction of a function field. Set
+\[
+          r_i=\frac{\omega_i}{\omega_0}\quad(1\le i<l),
+               \qquad v=\frac{dr_1}{\omega_0}.
+\]
+Independence of $\omega_0,\omega_1$ makes $r_1$ nonconstant.
+We use characteristic zero here. The differential of a
+nonconstant function is nonzero, so $v$ is a nonzero rational
+function.
+
+\begin{example}[The missing coordinate of a double cover]\label{txt:hyper-ratio}
+Take the smooth model of $y^2=P(x)$ with $P$ squarefree of
+degree $2g+2$, $g\ge2$. The forms $dx/y$ and $x\,dx/y$
+are regular. At a simple root of $P$, the parameter $y$ shows
+that the zero of $dx$ cancels the denominator. At infinity
+$dx/y$ has order $g-1$ and $x\,dx/y$ has order $g-2$.
+For this pair we obtain
+\[
+                    r_1=x,\qquad v=y .
+\]
+The ratio alone gives the rational line. Every regular one-form
+on that line vanishes. The derivative divided by the original
+form recovers the second coordinate of the double cover.
+\end{example}
+
+\begin{proposition}[The smallest field of descent]\label{txt:minimal-curve}
+The subfield
+\[
+               K_U=\CC(r_1,\ldots,r_{l-1},v)\subseteq L
+\]
+is independent of the chosen basis. Let $B$ be its smooth
+projective curve and $u:C\to B$ the induced map. Then $U$
+descends along $u$, and $g(B)\ge l$. For every nonconstant
+$f:C\to Y$ we have
+\[
+       U\subseteq V_f
+            \quad\Longleftrightarrow\quad
+       K_U\subseteq f^*\CC(Y)
+            \quad\Longleftrightarrow\quad
+       u=b f\ \text{for a map }b:Y\to B.
+\]
+\end{proposition}
+\begin{proof}
+If the $\omega_i$ come from $Y$, their ratios and the quotient
+$dr_1/\omega_0$ also come from $Y$, because differentiation
+commutes with pullback. This proves the first implication.
+The inclusion of fields is precisely the last factorization
+by the correspondence used in Lemma~\ref{txt:recover-field}.
+
+It remains to show that $U$ descends to $B$. As rational
+differentials the candidates on $B$ are explicit,
+\[
+                       \eta_0=dr_1/v,\qquad
+                       \eta_i=r_i\,\eta_0.
+\]
+They pull back to our $\omega_i$. If $z$ is a local coordinate
+downstairs and $z=t^e$ upstairs, a differential
+$z^a h(z)\,dz$ with $h(0)\ne0$ has pullback
+\[
+                  e\,t^{ea+e-1}h(t^e)\,dt .
+\]
+For $a<0$ its order $e(a+1)-1$ is still negative.
+A pole downstairs would contradict regularity upstairs.
+Thus each $\eta_i$ is holomorphic. Their independence follows
+by pulling back, which also proves $g(B)\ge l$.
+Whenever $u=bf$, the forms $b^*\eta_i$ prove descent along $f$.
+The field we constructed is consequently the smallest possible
+field, a characterization independent of the basis.
+\end{proof}
+
+There is now a finite procedure in terms of fields. Find the
+intermediate fields of the finite extension $L/K_U$. Keep the
+ones of index $d$ in $L$. Each one gives a map to its smooth
+projective curve, with no further regularity test. Finiteness
+follows from the finite number of subgroups of the Galois group
+of a normal closure. This asserts a reduction to a finite list
+once the extension is given. It does not assert efficient
+computation from numerical approximations of periods.
+
+\subsection*{A numerical example}
+How could a list of candidates be empty even though the forms
+certainly descend somewhere? In Example~\ref{txt:hyper-ratio}
+the two forms generate the whole function field by this
+procedure. The only candidate has degree one. Pull the pair
+back along a connected cover $C'\to C$ of degree six. The
+smallest field is now the embedded copy of $\CC(C)$ in
+$\CC(C')$. There is exactly one candidate of degree six,
+none of degree four, and there may or may not be one of degree
+three. Such a candidate amounts to a quadratic intermediate
+extension of $\CC(C)$ in $\CC(C')$.
+
+For a higher-dimensional source, two one-forms need not even be
+proportional over the function field. The condition to test is
+that their exterior product vanish. For several independent
+forms all pairwise products must vanish. The closedness of
+holomorphic forms then makes the same ratio construction work.
+This is the calculation in the Castelnuovo--de Franchis
+theorem \cite[Chapter~4]{tor:cast}. A proof retaining the
+intermediate fields is given in \supp{tor:field}.
+
+\topic{3}
+\roadmap{How many independent forms force the list to have at
+most one member of degree $d$?}
+{If two fields have the same index, their compositum gives a
+nontrivial divisor of that index. The least prime divisor of
+$d$ then bounds the degree from a proposed target to the
+common curve. Apply Riemann--Hurwitz on the target.}
+
+Let $g\ge2$ be the genus of one target and $d\ge2$ the degree.
+Write $p$ for the least prime divisor of $d$. Define
+\[
+                h(g,d)=1+\left\lfloor\frac{g-1}{p}\right\rfloor .
+\]
+The threshold depends on the genus of the \emph{target}.
+The source can have arbitrarily large genus.
+
+\begin{theorem}[Partial global Torelli for maps to curves]\label{txt:partial-global}
+Let $f:C\to Y$ have degree $d\ge2$, with $g(Y)=g\ge2$.
+Let $p$ be the smallest prime dividing $d$. If
+\[
+          U\subset f^*H^0(Y,K_Y),\qquad
+          \dim U>1+\left\lfloor(g-1)/p\right\rfloor ,
+\]
+then $((J(C),\lambda_C),U,d)$ determines the map up to
+isomorphisms of source and target preserving the data.
+For the fixed source the map is unique up to isomorphism
+of target. The genus of a competing target can be arbitrary.
+\end{theorem}
+\begin{proof}
+Use the polarized Torelli theorem on the source as in
+Section~\ref{sec:33.1}. We can now fix $C$. By the strict
+inequality $l=\dim U\ge2$, so Proposition~\ref{txt:minimal-curve}
+gives the bottom field in the tower
+\[
+             \CC(B)\ \subseteq\ K_i\ \subseteq\ L=\CC(C)
+                       \qquad (i=1,2).
+\]
+Let $K_1=f^*\CC(Y)$ and suppose $K_2$ gives a competing map
+of degree $d$. Both $K_i$ have the same degree, say $r$, over
+$\CC(B)$. If they are different, neither contains the other.
+The compositum $K_1K_2$ is an intermediate field between
+$K_1$ and $L$. Hence
+\[
+                 1<[K_1K_2:K_1]\mid d .
+\]
+A basis of $K_2$ over $\CC(B)$ spans $K_1K_2$ over $K_1$,
+although linear independence may be lost. We obtain
+\[
+                p\le [K_1K_2:K_1]\le r .
+\]
+The map $Y\to B$ has degree $r$. Nonnegativity of ramification
+and $g(B)\ge l$ give
+\[
+                   g-1\ge r(g(B)-1)\ge p(l-1).
+\]
+This contradicts the hypothesis. Thus $K_1=K_2$, which
+proves the result by Lemma~\ref{txt:recover-field}.
+\end{proof}
+
+Notice which integer divides $d$. It is the degree of the
+compositum over $K_1$. We have not used any assertion that
+$r$ divides $d$. In particular the proof applies to
+non-Galois covers.\ix{compositum of fields}
+
+For a target of genus eight, five forms suffice in degree six,
+whereas two suffice in degree eleven. In the second case a
+second answer would force a degree of at least eleven from
+the given target onto a curve of genus at least two. Its
+ramification formula would read $7\ge11$, an impossibility.
+
+\subsection*{How ambiguity first appears}
+What happens if the strict inequality is replaced by equality?
+The smallest instructive case is $g=3$ and $d=2$. Then $h=2$.
+Choose a genus-two curve $B$ and two independent homomorphisms
+\[
+                  H_1(B,\mathbb F_2)\longrightarrow\mathbb F_2 .
+\]
+They give two connected unramified double covers of $B$.
+The product homomorphism is onto, so their fibre product $C$
+is a connected unramified cover with group
+$G=(\ZZ/2\ZZ)^2$. Write $u:C\to B$. Riemann--Hurwitz gives
+$g(C)-1=4(g(B)-1)$, hence $g(C)=5$.
+
+Each of the three subgroups of order two in $G$ gives a
+quotient $C\to Y_i$ of degree two. Each $Y_i\to B$ is also
+an unramified double cover, hence $g(Y_i)=3$. All three
+pullback spaces contain the same two-dimensional space
+$U=u^*F(B)$. The fixed fields are distinct by Galois theory.
+Moreover there are no other answers of degree two. Indeed
+the smallest field for $U$ lies in $\CC(B)$ and its curve
+has genus at least two. By Riemann--Hurwitz the map from $B$
+to this curve has degree one. Thus the classification is exactly
+the list of intermediate fields of this four-sheeted cover.
+
+The same idea works in every degree. Start with a base of
+genus $h=h(g,d)$ and put $t=g-1-p(h-1)$. Then $0\le t<p$.
+Two independent degree-$p$ covers of the base, each with
+total ramification $2t$, give two genus-$g$ targets.
+Take a further cover of degree $d/p$ of their connected smooth
+fibre product. The resulting maps have degree $d$ and share the
+$h$ forms from the base. The details matter when $h=1$, or
+when an automorphism of the source might exchange the maps.
+The construction with these symmetries controlled is in
+\supp{tor:boundary}. It shows that the uniform threshold in
+Theorem~\ref{txt:partial-global} is best possible.
+
+\begin{corollary}[The whole space]\label{txt:whole-space}
+For a nonconstant map $f:C\to Y$ with $g(Y)\ge2$, the polarized
+source Jacobian and $V_f$ identified as the entire pullback
+space determine the arrow up to isomorphism. Its degree and
+target genus can both be omitted.
+\end{corollary}
+\begin{proof}
+We know $g=g(Y)=\dim V_f$. Taking $U=V_f$ produces a map from
+$Y$ onto a curve of genus at least $g$. Riemann--Hurwitz forces
+degree one. Thus $K_U=f^*\CC(Y)$.
+\end{proof}
+
+\topic{4}
+\roadmap{How much of the same information is carried by the
+Prym variety of a cover?}
+{First identify the trace-zero subspace as an orthogonal
+complement. Then ask when an abstract abelian variety has a
+unique possible position in the source Jacobian.}
+
+A finite map $f:C\to Y$ induces the norm
+$\operatorname{Nm}_f:J(C)\to J(Y)$ by pushforward of degree-zero
+divisors. The image of the principal divisor of a function is
+the principal divisor of its field norm, so this is well defined.
+Since $\operatorname{Nm}_f\circ f^*=[\deg f]$ on $J(Y)$, the
+norm is onto. Define the Prym variety\ix{Prym variety} by
+\[
+                     P_f=(\ker\operatorname{Nm}_f)^0 .
+\]
+The superscript means the connected component of the identity.
+Writing $G=g(C)$ and $g=g(Y)$, we have $\dim P_f=G-g$.
+A finite group can separate components of the norm kernel.
+It does not contribute to its tangent space over $\CC$.
+
+\subsection*{Remembering the position}
+How does the polarization give access to $V_f$? The trace on
+one-forms sums the local inverse branches above the unramified
+open set. It extends across a branch value. In a chart $z=t^e$
+the trace of $t^jdt$ for $j\ge0$ is zero unless $e$ divides
+$j+1$, in which case it is $z^{(j+1)/e-1}\,dz$. The exponent
+is then nonnegative. With the Hermitian metric
+\[
+       \langle\alpha,\beta\rangle_C
+                      =\frac{\sqrt{-1}}2\int_C\alpha\wedge\bar\beta
+\]
+we have
+$\langle f^*\alpha,\beta\rangle_C=
+\langle\alpha,\operatorname{Tr}_f\beta\rangle_Y$.
+Indeed the equality follows over evenly covered discs by
+change of variables, and the finite branch set has measure
+zero. Hence $W_f=\ker\operatorname{Tr}_f=V_f^\perp$.
+
+If we know the embedded trace-zero space we therefore know
+the entire pullback space. Even part of $W_f$ may suffice.
+If two distinct fields of degree $d$ and target genus $g$
+occur, Theorem~\ref{txt:partial-global} gives
+\[
+\begin{aligned}
+ \dim(W_{f_1}\cap W_{f_2})
+     &=G-\dim(V_{f_1}+V_{f_2})\\
+     &=G-2g+\dim(V_{f_1}\cap V_{f_2})\\
+     &\le G-2g+h(g,d).
+\end{aligned}
+\]
+The last line is a bound on common trace-zero data. In the
+genus-five example the right side is one, so two independent
+trace-zero forms distinguish the three quotients.
+
+\subsection*{Forgetting the position}
+Can we retain only the isogeny class of $P_f$, with no
+embedding into $J(C)$? The following sufficient condition
+illustrates the role of repeated isogeny factors.
+
+\begin{proposition}\label{txt:prym}
+Assume $g(Y)\ge2$ and
+$\operatorname{Hom}(P_f,J(Y))=0$. The principally polarized
+source Jacobian and the isogeny class of $P_f$ determine the
+arrow up to isomorphism.
+\end{proposition}
+\begin{proof}
+Identify the sources by Torelli. If $P_{f'}$ is isogenous to
+$P_f$, every homomorphism $P_{f'}\to J(Y)$ is zero by
+precomposition with an isogeny from $P_f$. In particular the
+norm for $f$ vanishes on $P_{f'}$. Connectedness gives
+$P_{f'}\subseteq P_f$, and equality follows by dimension.
+
+The cotangent vectors on $J(C)$ vanishing on the tangent space
+of $P_f$ are exactly the pullbacks by the norm. Under the Abel
+identification these are $V_f$, since pushforward of the class
+of $x-x_0$ is the class of $f(x)-f(x_0)$. Thus $V_{f'}=V_f$.
+Apply Corollary~\ref{txt:whole-space}.
+\end{proof}
+
+Classical Prym--Torelli asks for a cover from a polarized Prym
+when the ambient Jacobian has also been forgotten. For example,
+Naranjo and Ortega prove a global result for double covers
+with six or more branch points \cite{tor:prymram}.
+Our hypothesis retains the polarized ambient Jacobian and
+asks whether a complementary factor can be located inside it.
+It is important to specify which of the two reconstruction
+problems a proposed example addresses.
+
+\begin{problems}
+\item\label{problem:33.1} For a map of degree $15$ to a genus-$13$ curve, compute
+the least number of independent pullback forms guaranteed by
+Theorem~\ref{txt:partial-global} to suffice. Repeat for degree
+$17$. Explain why the dimension of $U$ cannot determine the
+target by itself.
+\item\worked{33.2} Let $u:C\to B$ be a connected unramified
+cover with group $(\ZZ/p\ZZ)^2$ for a prime $p$, where
+$g(B)=b\ge2$. For $U=u^*F(B)$, classify all degree-$p$
+answers with the fixed source. Compute their target genus
+and compare $\dim U$ with the threshold.
+\item\label{problem:33.3} Prove that $U$ determines a genus-$g$ target without
+any degree data if $g\ge2$ is fixed and
+$\dim U>1+\lfloor(g-1)/2\rfloor$.
+\item\label{problem:33.4} Suppose $f$ is unramified of degree two and $J(Y)$
+is simple with $g(Y)\ge2$. Show that among unramified
+double covers the polarized source Jacobian alone determines
+the map. Where is simplicity used?
+\item\label{problem:33.5} On a hyperelliptic curve of genus $g\ge3$, repeat the
+calculation in Example~\ref{txt:hyper-ratio} with the pair
+$dx/y,x^2dx/y$. Show that the answer depends on whether
+$P(x)$ is even.
+\end{problems}
+\hint{5}{The field is generated by $x^2$ and $2xy$.
+Write $P(x)=A(x^2)+xB(x^2)$ and recover $P(x)$ from the
+two generators. If $B=0$, find a nontrivial involution
+that fixes both generators.}
+\reading{The use of Torelli on the source follows
+\cite[Theorem~12.1]{gen:milnejac}. For common quotients of
+correspondences see \cite{cor:krish}. For the classification
+with a single differential see \supp{tor:curve-class}.
+The counting problem starts in \supp{tor:number}. For the
+finite orbit test and the complete boundary count when $h\ge2$
+see \supp{tor:orbit} and \supp{tor:all-boundary}. For degree
+two onto a curve of genus two, one common differential allows
+up to four quotient fields. The bound is attained on a source
+of genus three, as proved in \supp{tor:four-max}.
+For comparison with the Prym problem see \cite{tor:prymram,tor:prym}.}

@@ -1,0 +1,321 @@
+\section{What counts as recovery?}\label{tor:orientation}
+\roadmap{How does a theorem recovering a variety from periods enter the recovery of a morphism?}
+{Separate reconstruction of the endpoints, realization of a proposed pullback, and uniqueness inside a pullback fibre. Then ask whether the data on the source alone can perform two or even all three tasks.}
+
+A useful first example is a nonconstant map of smooth projective
+complex curves $C\to D$. Suppose one is handed the two principally
+polarized Jacobians and a homomorphism between them. Torelli
+recovers the two curves, up to isomorphism. Does the homomorphism
+come from a map of curves? For $D$ of genus at least two, the
+zero homomorphism cannot do so, since a nonconstant map induces
+an injection on rational first cohomology by pullback. This
+is a realization question. Even when realization is given, one
+still has to prove uniqueness.
+
+Write an invariant contravariantly as $I$. Fix a class of arrows.
+A global Torelli assertion for this class asks whether an isomorphism
+of diagrams
+\[
+\begin{array}{ccc}
+ I(Y)&\xrightarrow{I(f)}&I(X)\\
+ \downarrow\wr&&\downarrow\wr\\
+ I(Y')&\xrightarrow{I(f')}&I(X')
+\end{array}
+\]
+implies an isomorphism of arrows. A stronger assertion asks whether
+the \emph{given} vertical arrows are induced by a unique compatible
+pair of isomorphisms. In applications the invariant may also retain a
+polarization, a cone or an orientation. Its isomorphisms must then
+preserve that extra structure.
+
+\begin{proposition}[A reduction for marked diagrams]\label{tor:reduce}
+Suppose the two vertical arrows are induced by specified isomorphisms
+$u:X'\to X$ and $v:Y'\to Y$. Then the diagram commutes if and
+only if $fu$ and $vf'$ belong to the same pullback fibre for
+$X',Y$. If that fibre is a singleton and each of $u,v$ is
+uniquely induced, the marked diagram determines a unique isomorphism
+of arrows. If the endpoint lifts exist but are ambiguous, the
+remaining test is an orbit test under the two kernels of the
+automorphism actions on $I$.
+\end{proposition}
+\begin{proof}
+Contravariance gives $I(fu)=I(u)I(f)$ and
+$I(vf')=I(f')I(v)$. Once one lift of each vertical map has been
+chosen, every other lift differs by composition with an element
+of the corresponding kernel. The possible equalities $fu=vf'$
+are therefore exactly the indicated orbit test.
+\end{proof}
+
+The hypothesis on vertical arrows can be strong. For a curve,
+a polarized Jacobian isomorphism may require a sign before it is
+induced by an isomorphism of curves. For a complex K3 surface, an
+integral Hodge isometry in degree two taking a K\"ahler class to a
+K\"ahler class comes from a unique isomorphism
+\cite[Chapter~7, Theorem~5.3]{tor:k3}. The local theorem there,
+Proposition~2.8 of the same chapter, identifies the marked
+deformation germ with an open germ in the period domain. Neither
+assertion extends without conditions to all surfaces of general
+type. For a failure of global Torelli at $K^2=p_g=1$ see
+Catanese \cite{tor:cat}.
+
+\subsection{A guide to the literature and to the claims below}
+Which statements here use a classical Torelli theorem, and which
+are deductions about maps? The distinction can be read from the
+input in each question.
+
+\begin{itemize}
+\item The strong Torelli theorem for curves
+\cite[Theorem~12.1]{gen:milnejac} and the vanishing for a
+correspondence without a core \cite[Corollary~8.12]{cor:krish}
+are inputs. Theorem~\ref{tor:gap} measures how many pullback
+forms suffice when the \emph{target} Jacobian is absent. Its
+sharpness uses two independent covers. Theorem~\ref{tor:topgap}
+gives a higher-dimensional sufficient condition using volume.
+\item Prym--Torelli asks for a cover from a polarized part of the
+Jacobian. There are global results for certain ramified double
+covers \cite{tor:prymram}, and a recent preprint on generic
+recovery for cyclic \'etale covers \cite{tor:prym}. In
+Section~\ref{tor:prym-section} we keep the ambient Jacobian
+and can discard much of the Prym information. These are different
+inputs and give different conclusions.
+\item For a categorical invariant, the reconstruction theorem of
+Bondal and Orlov \cite{tor:bo} and the theorem for the Kuznetsov
+component of a cubic threefold \cite{tor:cubic} concern the
+object. Section~\ref{tor:cat-section} recovers the Stein
+factor by using the composition law between pulled-back objects.
+\item For the local question, the infinitesimal Torelli theorem
+for curves \cite{tor:land,tor:landinf} identifies the obstruction
+on the source. The theorem on deformations of maps to
+non-uniruled targets \cite{cor:hkp} identifies the remaining
+vector fields. Theorems~\ref{tor:prime} and~\ref{tor:exact-local}
+use those fields to obtain and test an explicit degree criterion.
+\item The last chapter treats positive characteristic separately.
+It uses rational cohomology for the global subspace problem and
+deformations of $p$-divisible groups for the local problem.
+Example~\ref{tor:as-example} explains why replacing rational
+cohomology by regular differentials changes the conclusion.
+\end{itemize}
+
+The deductions are presented with proofs for scrutiny. This is a
+selection of results relevant to the particular invariants used
+here. Neither an exhaustive survey nor priority for the resulting
+formulations is claimed.
+
+\section{Global recovery using a volume form and an ample ray}\label{tor:metric}
+\roadmap{Can one eliminate the unknown target from the data of a global Torelli problem?}
+{Place two possible targets on the two sides of the normalized joint image. One common ample ray makes both projections finite. Common volume forms then force an isometry of their metrics away from a set of codimension two, and hence a common étale cover.}
+
+For a surjection $f:X\to Y$ of smooth connected complex projective
+varieties, let $n=\dim Y>0$. Keep on $X$ just
+\[
+          \mathbb R_{>0} f^*h,\qquad
+          f^*V\subset H^0(X,\Omega_X^n),
+\]
+where $h$ is an ample real divisor class and
+$0\ne V\subset H^0(Y,K_Y)$ has no fixed divisor. The first entry
+is taken in the real space of numerical divisor classes. The
+second is a subspace, with no choice of basis.
+
+\begin{theorem}[Two possible targets]\label{tor:metric-two}
+Suppose $f_i:X\to Y_i$, $i=1,2$, give the same data, with both
+targets of dimension $n$. Then the normalization $Z$ of the
+joint image has finite \'etale projections $a_i:Z\to Y_i$. In
+particular the two arrows are isomorphic over $X$ if both
+targets have no nontrivial connected finite \'etale cover.
+It also suffices that both $(f_i)_*$ on fundamental groups be
+surjective.
+\end{theorem}
+\begin{proof}
+Rescale the ample classes so the two pullbacks are numerically
+equal. A curve is contracted by $f_1$ exactly when it is contracted
+by $f_2$. Both joint projections are finite. Indeed a curve in a
+positive-dimensional fibre of one would lift, after taking a
+multisection, to a curve contracted by one map and not the other.
+Here one uses that normalization is finite over the joint image.
+The map $X\to Z$ is regular by normality. Lifting curves again
+gives $a_1^*h_1\equiv a_2^*h_2$.
+
+Choose bases of $V_i$ pulling back to the same basis on $X$.
+The pulled-back forms agree on a resolution $\widetilde Z$,
+as seen in the function fields by injectivity of pullback of
+rational differentials under a dominant map in characteristic
+zero. Let $\mu_i$ be the sums of squared norms of these bases
+as volume densities, with the convention of
+Section~\ref{cor:vol}. Before normalizing, their pullbacks to
+$\widetilde Z$ coincide. The factors needed to normalize
+$\int_{Y_i}\mu_i=\int_{Y_i} h_i^n$ are the same, since on both
+sides the volumes are multiplied by $\deg a_i$ on pullback and
+the pulled-back numerical classes agree.
+
+Solve the corresponding volume equations on the two targets
+as in Lemma~\ref{cor:metric}. On $\widetilde Z$ the two
+pulled-back metrics have equal determinants on the common
+regular open. The mixed integral equals the top self-intersection,
+so the same arithmetic--geometric mean argument gives equality of
+the metrics there. Lemma~\ref{cor:remove} applies to these two
+different targets: its equations use the connection on the
+first target on the domain side of the linear isometry and the
+connection on the second on its range. The uniqueness of the
+differential system is unchanged. A ramification divisor would
+therefore lie over the base set of one of the two systems. As the
+projections are finite, both inverse base sets have codimension
+at least two. Purity now gives the asserted finite \'etale maps.
+
+Under either final hypothesis both projections have degree one.
+For the second, the image of $(f_i)_*$ is contained in the
+subgroup corresponding to the connected cover $a_i$. Thus
+$a_2a_1^{-1}$ is the required isomorphism, unique by surjectivity.
+\end{proof}
+
+\begin{corollary}[One rational subspace for a symplectic target]\label{tor:holsymp}
+Let $X$ be given. Among surjections to projective irreducible
+holomorphic symplectic manifolds of a prescribed dimension,
+the rational subspace $f^*H^2(Y,\mathbb Q)\subset H^2(X,\mathbb Q)$
+determines the map up to a unique isomorphism of targets.
+This includes K3 surfaces. Neither the integral lattice nor a
+polarization of the unknown target need be supplied.
+\end{corollary}
+\begin{proof}
+Take two candidates and an ample rational class on the first.
+Its pullback comes from a rational $(1,1)$ class on the second,
+hence from a rational divisor. It is ample there. To check this,
+for any irreducible positive-dimensional subvariety of the second
+target lift a generically finite multisection to $X$. The first
+and second maps contract the same curves, since that property
+can be tested against the entire common subspace and each target
+has an ample class. The first map is therefore generically finite
+on the lifted multisection as well. Otherwise through a general
+point there would be a contracted curve where the second map is
+quasi-finite. The appropriate top intersection on the subvariety
+is consequently positive. Apply Nakai--Moishezon.
+
+The $(2,0)$ part of the common subspace is the line of the pulled-back
+symplectic forms. Its top exterior power is the common volume
+line, with no base locus on either target. Such targets are simply
+connected by definition. Apply Theorem~\ref{tor:metric-two}.
+\end{proof}
+
+This corollary concerns a subspace on a known source. The ordinary
+global Torelli theorem for K3 surfaces concerns the integral Hodge
+lattice of the unknown surface itself. The assumptions cannot be
+interchanged. In particular, for higher-dimensional symplectic
+manifolds we have used no assertion that every Hodge isometry is
+geometric.
+
+\subsection{Why an étale ambiguity remains}
+What can go wrong if neither of the last hypotheses in the theorem
+holds? On an elliptic curve $E$ choose two distinct subgroups of
+the same prime order. The quotient maps have identical pulled-back
+ample rays and identical spaces of canonical forms. An isomorphism
+of their targets over $E$ would identify the two kernel subgroups.
+Here the common \'etale cover is real geometric information that
+the two measurements forget.
+
+\section{What the categorical arrow determines}\label{tor:cat-section}
+\roadmap{If the source category is known only up to linear equivalence, how much of a surjective map survives in its pullback functor?}
+{Use all nonnegative powers of one ample line bundle on the target. Composition between their pullbacks recovers multiplication in the section algebra of the Stein factor. Naturality with respect to a single nonzero section removes the uncertainty caused by shifting the pair of powers.}
+
+A categorical Torelli theorem can identify an object without
+providing every geometric isomorphism. For instance an equivalence
+of the Kuznetsov components of smooth complex cubic threefolds
+recovers the isomorphism class of the threefolds
+\cite[Theorem~1.1]{tor:cubic}. It does not by itself give an
+equivalence of diagrams of arbitrary functors into those
+components. Chapter~\ref{chap:category} asked when a specified
+kernel is a graph. Here the functor is already a geometric
+pullback. We wish to recover the geometry after forgetting the
+presentation of its source.
+
+\begin{theorem}[Stein factor from linear categorical data]\label{tor:cat-stein}
+Let $f_i:X_i\to Y$ be surjective morphisms of integral projective
+varieties over a field, and let $L$ be very ample on $Y$.
+For each $i$ retain the full linear subcategory with objects
+$f_i^*L^j$, $j\ge0$, and the functor into it from the subcategory
+of the powers of $L$. Morphisms here are ordinary degree-zero
+morphisms of line bundles, equivalently degree-zero morphisms
+in the perfect derived categories.
+
+An equivalence of these diagrams identifying the objects by
+their indices and commuting with the target functors up to
+natural isomorphism determines an isomorphism of the finite
+Stein factors over $Y$. For finite $f_i$ it follows that the two
+arrows are isomorphic over $Y$. No tensor structure on the
+equivalence of the source categories is needed.
+\end{theorem}
+\begin{proof}
+Use the natural isomorphism to identify corresponding objects.
+Write
+\[
+    R_j=H^0(X_1,f_1^*L^j),\qquad R'_j=H^0(X_2,f_2^*L^j).
+\]
+The equivalence on maps from object $i$ to object $i+j$ gives
+an isomorphism $\alpha_{i,j}:R_j\to R'_j$ for each $i,j\ge0$.
+It carries pulled-back sections to the same pulled-back sections.
+A priori these maps can depend on $i$.
+
+Take a nonzero section $s$ of $L$. For $u\in R_j$, the product
+$us$ has two expressions as a composition, according as the
+step of length one comes before or after that of length $j$.
+Preserving composition gives
+\[
+       \alpha_{i,j}(u) f_2^*s
+              =\alpha_{i,j+1}(u f_1^*s)
+              =f_2^*s\,\alpha_{i+1,j}(u).
+\]
+Cancel the nonzero section at the generic point of the integral
+source. Thus $\alpha_{i,j}$ is independent of $i$.
+Composition now identifies the entire graded section rings $R,R'$
+over the graded section ring of $Y$.
+
+If $X_1\to Z_1\xrightarrow{v_1}Y$ is the Stein factorization,
+the projection formula gives
+$R_j=H^0(Z_1,v_1^*L^j)$. The pullback $v_1^*L$ is ample since
+$v_1$ is finite. Consequently $\operatorname{Proj} R=Z_1$ and
+the graded homomorphism from the section ring of $Y$ is the
+map $v_1$ on projective spectra. The same calculation on the other
+side proves the theorem.
+\end{proof}
+
+\begin{corollary}[Derived diagrams with a positive target]\label{tor:derived-categorical}
+Suppose $f_i:X_i\to Y_i$ are surjections of smooth connected
+complex projective varieties, with $K_{Y_1}$ or its inverse
+ample. If exact $\mathbb C$-linear equivalences $\Phi_X,\Phi_Y$
+of the respective bounded derived categories make
+\[
+              \Phi_X\circ{\bf L}f_1^*
+                         \simeq {\bf L}f_2^*\circ\Phi_Y ,
+\]
+then the finite Stein factors are isomorphic over a geometric
+isomorphism of targets. In particular the arrows are isomorphic
+if finite. The sources need no positivity hypothesis.
+\end{corollary}
+\begin{proof}
+Bondal--Orlov reconstruction and their autoequivalence theorem
+\cite[Theorems~2.5 and~3.1]{tor:bo} identify the targets and
+express the target equivalence as a geometric equivalence
+followed by tensoring with a line bundle and a shift. Undo that
+line bundle and shift on the second source by their pullbacks.
+The resulting equivalence identifies the diagram on the powers
+of an ample bundle, so the theorem applies.
+\end{proof}
+
+\begin{remark}[How many powers have to be kept?]
+If both section rings have graded presentations by generators in
+degrees at most $b$ and relations in degrees at most $c$, powers
+through degree $\max(b,c)$ suffice to identify them as graded
+rings. The cancellation argument compares all pairs inside
+that finite range. The truncated multiplication then transports
+the generators and all defining relations and gives inverse
+homomorphisms. To see that the resulting isomorphism is over $Y$
+it suffices to check the pulled-back sections of $L$ itself,
+since $L$ embeds $Y$. The numbers $b,c$ depend on the section
+rings. The sharp finite test for a \emph{graph kernel} in
+Theorem~\ref{cor:ktest} is a different assertion.
+\end{remark}
+
+A proper map with connected fibres to a normal target has Stein
+factor the identity of the target. Thus the restricted categorical
+diagram here discards much of the geometry of a fibration. The
+full mapping stack and its tangent complex in
+Chapter~\ref{chap:families} retain deformation information that
+the section algebra alone cannot see.

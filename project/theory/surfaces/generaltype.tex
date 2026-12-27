@@ -1,0 +1,452 @@
+\section{Surjections onto minimal surfaces of general type}
+\label{srf:generaltype}
+\roadmap{When is every surjection to a minimal surface of general type
+determined up to a cohomologically trivial automorphism of the
+target?}{The diagonal gives a coincidence point, so the Albanese projections
+agree without a translation. We then use the dimension of the
+Albanese image or the canonical map to choose between volume
+estimates and a comparison of differentials on curves. When only
+one differential remains, elliptic quotients of the fibres can
+produce logarithmically many maps.}
+
+Let $Y$ now be a smooth minimal complex projective surface of
+general type, and write
+\[
+\begin{gathered}
+  p=p_g(Y),\quad q=q(Y),\quad \chi=1-q+p,\quad k=K_Y^2,\\
+  A_Y=\ker\big(\operatorname{Aut}(Y)\to
+                   \operatorname{GL}(H^*(Y,\mathbb Q))\big).
+\end{gathered}
+\]
+For a surjection $f:X\to Y$ from a normal projective variety, let
+$d$ be the degree of its finite Stein part. Write $R_f$ for the set
+of surjections from $X$ to $Y$ that induce the same rational
+cohomology pullback as $f$. The case $f=\operatorname{id}_Y$
+recovers the kernel $A_Y$ studied in the surface manuscripts. We
+now let the source, its dimension and the finite degree vary,
+without prescribing the branch locus. The supremum $M_Y$ of the
+cardinalities is attained whenever it is finite, by
+Theorem~\ref{cor:finite}.
+
+We will use three numerical facts
+\[
+            k>0,\qquad e(Y)=12\chi-k,\qquad k\le9\chi .
+\]
+The last is the Bogomolov--Miyaoka--Yau inequality. In particular
+$e(Y)>0$. By Theorem~\ref{cor:commonalb} any two maps in $R_f$
+have a coincidence point and give exactly the same map to the
+Albanese variety. For a finite surface source the intersection
+number giving the coincidence is $d\,e(Y)$. To see it directly,
+pull back the K\"unneth expansion of the diagonal of $Y$ along
+the pair. Replacing the second pullback by the first preserves
+that number and gives the self-intersection of the diagonal
+multiplied by $d$. This also explains why no translation
+parameter is allowed on the Albanese variety.
+
+\subsection{All irregularities at least two}
+If $q\ge2$, the image of the Albanese map determines the argument.
+A curve of genus at least two lets us apply recovery over a common
+base. In maximal Albanese dimension the Severi inequality controls
+the degree of the largest common quotient. In either case the last
+step is an automorphism problem on the original surface.
+
+\begin{theorem}[Recovery up to an automorphism]\label{srf:qbig}
+If $q\ge2$, then for every $f$ as above
+\[
+             R_f=\{\alpha f:\alpha\in A_Y\},\qquad
+                                M_Y=|A_Y|\le2 .
+\]
+The maps are unique if the Albanese image is a curve, or if
+$q\ge3$. In the remaining case there are two precisely for
+the surfaces of \cite[Example~4.6]{srf:CLZ}, and one otherwise.
+The exceptional surfaces have $q=2$, $k=8\chi$, and are
+isogenous to a product of unmixed type.
+\end{theorem}
+
+\begin{proof}
+If the Albanese image is a curve, take its Stein factorization
+$Y\to B\to\operatorname{Alb}(Y)$. The genus of $B$ is $q$,
+since all one-forms come from the Albanese variety, and forms
+on $B$ pull back injectively. The maps to $B$ agree by the
+curve argument using $H^1$. The general fibre has genus at least
+two since $K_Y$ is big. Apply Corollaries~\ref{srf:curvebase}
+and~\ref{srf:overbase}. In fact equality of pullbacks in
+degrees one and two suffices here.
+
+Suppose the Albanese map is generically finite onto its image.
+That common map gives a degree-independent bound, hence the
+finite quotient $\rho:Y\to Q$ of Theorem~\ref{cor:finite}.
+Let $Q'$ be a smooth minimal model of $Q$. By
+Proposition~\ref{cor:descforms} one has
+$\chi(\mathcal O_{Q'})=\chi$, and $Q'$ still has maximal
+Albanese dimension. Indeed a nonzero wedge of two one-forms
+on $Y$ descends. The Severi inequality
+\cite[Theorem~2.1]{srf:Pardini} gives $K_{Q'}^2\ge4\chi$.
+In particular $Q'$ is of general type. Comparison of volumes
+on a resolution of $Y\dashrightarrow Q'$ gives
+\[
+                 9\chi\ge k\ge M_Y K_{Q'}^2\ge4\chi M_Y .
+\]
+For the middle inequality, the canonical divisor on the resolution
+is the pullback of $K_{Q'}$ plus effective ramification, and its
+volume is $k$. Thus $M_Y\le2$. A normal finite double cover is
+a quotient by its involution, which here belongs to $A_Y$
+by Theorem~\ref{cor:finite}. The orbit of every surjection under
+postcomposition by $A_Y$ has cardinality $|A_Y|$, so it fills
+the fibre in both cases.
+
+For the description of $A_Y$ apply
+\cite[Theorems~1.1 and 1.3]{srf:CLZ} and
+\cite[Theorem~0.1]{srf:Liu2}. These results classify the
+automorphism exception. The volume argument is what permits
+their use for \emph{all} surjections.
+\end{proof}
+
+\subsection{An elliptic Albanese base}
+An elliptic base has no positive canonical degree to use in the
+trace estimate. We instead use the ample part of the direct image
+of the relative dualizing sheaf. Two independent forms in that part
+give a common ratio on the fibres. With just one form, the location
+of its zeros becomes decisive.
+
+Suppose $q=1$. Write $\pi:Y\to B$ for the Albanese fibration.
+Its fibres are connected. Indeed the curve of its Stein
+factorization has genus one, and pullback from the Picard
+variety of this curve is injective by connected fibres, hence
+is an isomorphism onto $\operatorname{Pic}^0(Y)$. Denote the
+general fibre by $F$, of genus $g\ge2$. Use the Fujita
+decomposition \cite[Theorem~1]{srf:CD}
+\[
+   \pi_*\omega_{Y/B}=\mathcal A\oplus\mathcal U,\qquad
+    a=\operatorname{rk}\mathcal A,\qquad
+    \deg\mathcal A=\chi .
+\]
+Here $\mathcal A$ is ample and $\mathcal U$ is unitary flat.
+The degree identity follows by relative duality and
+Riemann--Roch on the elliptic base. In particular $a\ge1$.
+
+\begin{theorem}\label{srf:qone}
+If $q=1$ then $|R_f|\le8(1+\lambda(d))$. The following more
+precise statements hold.
+\begin{enumerate}
+\item If $a\ge2$, then
+\[
+                   M_Y\le\frac{9a}{4(a-1)} .
+\]
+In particular $M_Y\le4$. If $a\ge5$, all maps in each fibre
+are obtained by postcomposition with $A_Y$.
+\item If $a=1$, write $K_Y\sim\pi^*\mathcal A+Z$ using the
+evaluation of this line subbundle. Then $g\le5$. If $Z$ has
+a horizontal component $D$ with $D^2<0$, of multiplicity
+$m_D$, then
+\[
+             M_Y\le (1+m_D)D F\le 4g-4 .
+\]
+If no such component exists, $g\le3$.
+\end{enumerate}
+In particular an infinite $M_Y$ requires $a=1$, $g\le3$ and
+a relative differential on the general fibre coming from an
+elliptic curve.
+\end{theorem}
+
+\begin{proof}
+All maps have the same composition with $\pi$. On a general
+fibre their pullbacks agree on $\mathcal A_t$ by
+Proposition~\ref{srf:tracebundle}, applied on a resolution.
+When $a\ge2$, evaluation gives a common rational map to the
+projective bundle of one-dimensional quotients of $\mathcal A$.
+Indeed the evaluation kernels agree at a general point because
+the maps of fibres are submersive there. This rational map is
+generically finite onto its image, since two independent forms
+on a curve have nonconstant ratio. Thus $M_Y$ is finite.
+
+Let $\rho:Y\to Q$ be the maximal finite quotient and $Q'$
+a smooth minimal model. The map to $B$ factors rationally
+through $Q$ by Theorem~\ref{cor:rat}. On $Q'$ it is a morphism
+since the base is elliptic. Its general fibre is connected by
+connectedness for $\pi$. We claim that its genus $g'$ is at
+least $a$. Take the normal closure of
+$\mathbb C(Y)/\mathbb C(Q)$ and a common smooth resolution of
+all conjugate maps to $Y$. These maps have identical pullbacks
+by Theorem~\ref{cor:finite}. On general fibres over $B$ they
+therefore pull back the $a$ relative forms in a rational frame
+of $\mathcal A$ identically. These forms descend to the generic
+fibre of $Q'$ since rational differentials relative to
+$\mathbb C(B)$ commute with finite separable extension and
+the resulting forms are Galois invariant. They are regular
+there, as a pole of order $m\ge1$ would still have order
+$em-e+1\ge1$ at a preimage of ramification index $e$.
+This proves the claim.
+
+We have $\chi(\mathcal O_{Q'})=\chi>0$ by
+Proposition~\ref{cor:descforms}. By the slope inequality
+\cite[Theorem~2.2]{srf:Pardini} on the relatively minimal
+fibration over $B$,
+\[
+                 K_{Q'}^2\ge 4(1-1/g')\chi .
+\]
+The relative Euler characteristic is $\chi$, excluding a
+smooth isotrivial bundle. As in Theorem~\ref{srf:qbig},
+comparison of volumes proves the asserted bound.
+For $a\ge5$ it is strictly less than three and we again use the
+double-cover argument.
+
+Now let $a=1$. The evaluation has the stated effective zero
+divisor $Z$. Since $K_Y$ is nef,
+\[
+              9\chi\ge k=(2g-2)\chi+K_YZ .
+\]
+This gives $g\le5$. If $D$ is a horizontal component of negative
+square, all maps on a common normal finite source pull back
+$D$ to the same divisor by Theorem~\ref{cor:negative}.
+On a general fibre component of the source choose one point
+mapping to $D\cap F$ by one map. Every other map then takes it
+to this same finite set. Each of the $DF$ points is a zero of
+order $m_D$ of the relative differential, since the fibre is
+general. Use the marked-point estimate of
+Theorem~\ref{srf:logcurve} and $m_D(D F)\le ZF=2g-2$.
+This bound is uniform in the degree and gives the stated
+bound on $M_Y$.
+
+Otherwise each horizontal component $D$ satisfies
+$K_YD=\chi FD+ZD\ge\chi FD$. The vertical components have
+nonnegative canonical degree. Therefore
+$K_YZ\ge(2g-2)\chi$, so that $4g-4\le9$ and $g\le3$.
+Apply Corollary~\ref{srf:logfib}, including its elliptic
+exception. For $d\ge2$ the uniform bound $4g-4\le16$ in the
+marked case is also at most $8(1+\lambda(d))$. For $d=1$
+the fibre is an $A_Y$-orbit and $|A_Y|\le4$ by
+\cite[Theorem~0.1]{srf:CL}.
+\end{proof}
+
+
+\subsection{Regular surfaces and canonical pencils}
+With $q=0$ we replace the Albanese projection by the ratios of
+canonical forms. For a pencil the common ratios recover the map to
+its base. We then look for a point on a general fibre whose images
+must lie in a fixed finite set.
+
+Suppose $q=0$ and $p\ge2$. If the canonical image is a surface, necessarily $p\ge3$. Proposition~\ref{cor:descforms} then gives
+\[
+            M_Y\le \frac{k}{2p-4}
+                 \le\frac{9(p+1)}{2p-4}\le18 .
+\]
+For a pencil the two sources of marked points are its base locus and the horizontal components of negative square in its fixed divisor.
+
+\begin{theorem}[The canonical pencil]\label{srf:regpencil}
+Let $q=0$, $p\ge2$ and suppose the canonical image is a curve.
+Write $Z$ for the divisorial fixed part of $|K_Y|$, $F$ for
+the closure of a general connected fibre of the pencil, and
+$g$ for the genus of its normalization. Put $a=p-1$. Then
+$K_Y\sim aF+Z$ and
+\begin{enumerate}
+\item If $F^2>0$, then $M_Y\le K_YF+2F^2\le81$.
+\item If $F^2=0$ and some horizontal component $D$ of $Z$
+has negative square, then $M_Y\le4g-4\le54$.
+\item In all remaining cases one has
+\[
+              4a(g-1)\le k,\qquad
+              |R_f|\le24(1+\lambda(d)).
+\]
+If $M_Y$ is infinite, the differential on a general fibre
+obtained from a canonical form comes from an elliptic curve.
+\end{enumerate}
+In particular, for every smooth minimal surface of general type
+with $p_g\ge2$ and every surjection as above,
+\[
+                   |R_f|\le\max\{81,\ 24(1+\lambda(d))\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Resolve the canonical pencil and take its Stein factorization.
+Its base is $\mathbb P^1$ by regularity. Removing the fixed
+divisor of the complete pulled-back system gives a complete
+free system pulled back from the base. Its degree there is
+$p-1$, since the fibres are connected. Thus the canonical
+map on the base is a Veronese embedding, and the pencil itself
+is common to all maps in $R_f$. Pushing down gives the claimed
+linear equivalence. We have
+\[
+           K_Y F\le k/a,\qquad F^2\le k/a^2,\qquad
+                        2g-2\le K_YF+F^2 .
+\]
+The first two use nefness and the index theorem, and the third
+is adjunction with the genus drop at singularities. In
+particular the general fibre has genus at least two by bigness
+of the canonical divisor on the resolution.
+
+Suppose $F^2>0$. The pencil has a nonempty finite base set
+$P_0$ on $Y$, after removing its divisorial fixed part. For
+every finite map from a normal surface the indeterminacy set
+of the composite with the pencil is the inverse image of
+$P_0$. Indeed at a base point two local entries of the pencil
+have common zero set of codimension two, and this persists
+under a finite map. If their ratio or its inverse were regular,
+their ideal would be principal there, contrary to the principal
+ideal theorem. Thus those inverse images coincide as sets for
+all maps on the common finite source.
+
+The inverse image $P$ of $P_0$ on the normalization of $F$ has
+at most $F^2$ elements, by intersecting with a different general
+member. In the common resolution used for
+Corollary~\ref{srf:logfib}, choose a point of a general source
+fibre component mapping to $P$ by one map. Downstairs this
+point maps to the common indeterminacy set, so every restricted
+map sends it to $P$. The marked-point estimate gives
+\[
+             |R_f|\le F^2+2g-2
+                \le k/a+2k/a^2\le81
+\]
+using $k\le9(p+1)$. This holds for every $d$.
+
+If $F^2=0$ the pencil is a morphism. Its horizontal fixed
+components cut out the zeros of the differential on a general
+fibre, with their given multiplicities. In the second case
+use Theorem~\ref{cor:negative} and the same marked-point
+argument as for an elliptic base. In the third, each horizontal
+component $D$ satisfies $K_YD\ge aFD$ and $K_Y$ is nef on
+vertical components. Thus $K_Y Z\ge aF Z=a(2g-2)$ and
+$k\ge 4a(g-1)$. This bounds $2g-2$ by $9(p+1)/(2(p-1))\le27/2$. It
+is even, hence at most twelve. Apply Corollary~\ref{srf:logfib}. In
+the second case we had only $2g-2\le k/a\le27$, which gives
+$4g-4\le54$. The last assertion combines these results with
+Theorems~\ref{srf:qbig} and~\ref{srf:qone}.
+\end{proof}
+
+For $q=0$ and $p=0$ or $1$ the canonical system supplies
+no nonconstant ratio. In these two cases $k\le9$ and $k\le18$,
+respectively. Theorem~\ref{cor:u} still gives the explicit
+bound $U(2,d,25k)$ using the birational system $|5K_Y|$
+\cite{cor:bomb}. In this use of the theorem the common
+numerical pullback is that of $5K_Y$ itself. A logarithmic
+degree estimate for the preceding fibrations does not by
+itself extend to these targets.
+
+
+\subsection{Sharp growth with positive geometric genus}
+We now construct a fixed target for which the logarithm of the
+degree is the right scale. Start with a quotient of a product of
+curves whose mixed cohomology sees just one elliptic quotient of
+the first factor. Vary translations on that elliptic curve and
+count the independent double covers needed to realize them
+simultaneously.
+
+\begin{theorem}[The optimal logarithmic coefficient]\label{srf:logsharp}
+Fix $q\in\{0,1\}$ and an integer $p\ge1$. There is a smooth
+minimal surface $Y$ of general type with $q(Y)=q$, $p_g(Y)=p$
+and ample canonical class such that for every $N\ge1$ a smooth
+minimal surface $X_N$ of general type admits at least $8N$
+distinct finite surjections
+\[
+                         X_N\longrightarrow Y
+\]
+of degree $2^{N+2}$ with identical rational pullback.
+
+Let $B_{p,q}(d)$ be the supremum for these fixed invariants
+of the target, among smooth minimal general-type surfaces at
+both ends, with no group divided out. Then
+\[
+             \limsup_{d\to\infty}
+                    \frac{B_{p,q}(d)}{\log_2 d}=8
+ \quad\text{if }q=1,\quad\text{or if }q=0,\ p\ge8 .
+\]
+In each of these cases the same equality holds if the target is
+fixed to be the one constructed below. Even after identifying
+maps under automorphisms of that target the count is unbounded.
+\end{theorem}
+
+\begin{proof}
+The upper bound for $q=1$ follows from
+Theorem~\ref{srf:qone}. For $q=0$, $p\ge8$, the only
+degree-dependent case of Theorem~\ref{srf:regpencil} has
+$2g-2\le9(p+1)/(2(p-1))<6$, hence $g\le3$.
+This gives the same upper coefficient.
+
+Write the elementary abelian group $G=C_2^3$ additively, with
+basis $a,b,c$. Use connected $G$-covers of two curves, with
+the following local monodromies at distinct marked points.
+\begin{itemize}
+\item For $F\to\mathbb P^1$ take $a,a,b,c,b+c$.
+\item For $D\to B$ with $g(B)=q$ take $a+b$ and $a+c$
+each $2(1-q)$ times, and $a+b+c$ a total of $2(p+1-q)$ times.
+For $q=1$ take the two handle generators to $a+b$ and $a+c$.
+\end{itemize}
+These prescriptions satisfy the product relation and generate
+$G$, so they give the covers by the Riemann existence theorem.
+The nonzero inertia sets are disjoint, and the action on
+$F\times D$ is free. Riemann--Hurwitz gives $g(F)=3$ and
+$g(D)=1+4(p+1-q)$. Thus $Y=(F\times D)/G$ has ample $K_Y$,
+irregularity $q$ and $\chi(\mathcal O_Y)=p+1-q$.
+
+For a nontrivial character, write $(i,j,k)\in\mathbb F_2^3$
+for its exponents in the given basis. On a $G$-cover of a
+genus-$q_0$ curve its multiplicity in holomorphic one-forms
+is $q_0-1+w/2$, where $w$ counts the marked points with
+nontrivial character. This follows by taking the intermediate
+double cover and subtracting the invariant part. On $F$ the
+three contributing characters are $(1,1,0)$, $(1,0,1)$,
+$(1,1,1)$, each once. Of these, only $\lambda=(1,1,1)$
+contributes on $D$. Moreover
+\[
+     E=F/\langle b+c\rangle,\qquad \epsilon:F\to E
+\]
+is an elliptic quotient since the invariant differentials are
+precisely the $\lambda$-line. To see what the ordinary rational
+pullback can detect, take $G$-invariants in the K\"unneth
+decomposition. Since every character has order at most two, a mixed
+tensor is invariant exactly on the matching character summands.
+Complex conjugation preserves these characters. Thus only
+$\epsilon^*H^1(E,\mathbb Q)$ on the first factor contributes to the
+mixed term of $H^2(F\times D,\mathbb Q)^G$.
+
+We may arrange that the four branch points of $\epsilon$
+form a translate of $E[2]$. Indeed the residual group on $E$
+is generated, after choosing an origin, by inversion and
+translation by some nonzero $\tau\in E[2]$. This follows
+because the images of $a,b$ are distinct involutions with
+fixed points. The marked point of inertia $b+c$ has trivial
+image in the residual group. It is therefore free to vary
+without changing the residual cover. Choose it to be the
+image of $z$ with $2z\in E[2]\setminus\{0,\tau\}$. The orbit
+of $z$ is free and is precisely $z+E[2]$.
+
+Every translation by $E[2]$ now lifts to $F$. In fact it
+preserves the branch divisor and the degree-two line bundle
+whose square defines the double cover, as translation by $t$
+acts on $\operatorname{Pic}^2(E)$ by translation by $\pm2t$.
+An isomorphism of the bundles may be rescaled to identify the
+branch sections. The two lifts of each translation give a group
+$J$ of order eight acting trivially on $\epsilon^*H^1(E)$.
+
+Choose $N$ translates $\epsilon_i:F\to E$ of $\epsilon$ with
+pairwise disjoint branch sets, and take their fibre product
+$C_N$ over $E$. This curve is smooth, since at most one factor
+ramifies over any point, and connected. Indeed the corresponding
+quadratic function-field extensions are independent, as a
+nonempty product of their square classes has odd valuation at
+a branch point belonging to just one chosen factor. Each
+projection $h_i:C_N\to F$ has degree $2^{N-1}$. The composites
+$\epsilon h_i$ all differ by translations. Set $X_N=C_N\times D$,
+again smooth with ample canonical class. For each $i$ and $u\in J$
+take
+\[
+          X_N\xrightarrow{(uh_i,\operatorname{id}_D)}
+            F\times D\longrightarrow Y .
+\]
+These maps have degree $8\cdot 2^{N-1}=2^{N+2}$. The first
+factor of their pullbacks agrees on $H^2(F)$ by degree and
+on $\epsilon^*H^1(E)$ by translation invariance. The invariant
+K\"unneth description proves equality in all degrees.
+
+They are distinct. Equality after the free quotient would require
+a single element of $G$ relating the two lifts, since $X_N$ is
+connected. The unchanged $D$-coordinate forces that element
+to be the identity. For distinct indices even the maps to $E$
+cannot be made equal by translations in $E[2]$, as the chosen
+branch sets are disjoint. For a fixed index use surjectivity
+of $h_i$. This proves the count and the lower coefficient.
+Since the target has finite automorphism group, its quotient
+can reduce the count by at most a fixed factor.
+\end{proof}
+

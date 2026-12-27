@@ -1,0 +1,335 @@
+\lead{Suppose someone hands us an isomorphism of cohomology
+rings and asks for the map that induced it. We try this on two
+ruled surfaces. A single curve rules out the map. Following
+that curve in a family reveals a second obstruction, this time
+to deforming an identity map.}
+
+\topic{1}
+\roadmap{What do we have to specify before asking whether a
+pullback determines a map?}
+{Fix the source, target and invariant. Compare the fibres of
+the resulting function on maps. Then try the same experiment
+with isomorphisms and with maps in a family.}
+
+Take $X=Y=\PP^1$. The maps $z\mapsto z^2$ and $z\mapsto z^2+1$
+agree on cohomology. Both preserve $1$ and multiply the point
+class by two. Replacing $1$ in the second formula by any complex
+number already gives a whole family of answers. If we prescribe
+multiplication by $-2$ instead, we get none. The inverse image
+of a general point has nonnegative degree.
+
+\begin{definition}[Realization and recovery]\label{txt:fibre}
+Fix smooth projective varieties $X,Y$. A contravariant invariant
+$I$ assigns a morphism $I(f):I(Y)\to I(X)$ to $f:X\to Y$,
+reversing composition. For a proposed $u:I(Y)\to I(X)$ its
+\emph{fibre} is the set
+\[
+               R_I(u)=\{f:X\to Y\mid I(f)=u\}.
+\]
+We call a member of this set a \emph{realization} of $u$.
+\ix{realization}\ix{recovery of a morphism}
+\end{definition}
+
+Realization asks whether $R_I(u)$ is nonempty. Recovery asks
+whether we can identify a given member from $u$, or at least
+describe all the remaining choices. Deformation asks whether
+that member extends when the data vary. Two members of the same
+fibre can behave differently under this last test.
+
+For an automorphism $f$ the other automorphisms $g$ with
+$g^*=f^*$ are precisely the composites $hf$ with $h^*=1$.
+Indeed $(gf^{-1})^*=1$. Thus a kernel describes every nonempty
+fibre on the automorphism group. To compare two degree-two maps
+we cannot form $gf^{-1}$. Chapter~\ref{ch:5} uses the joint map
+$(f,g)$ and the two projected function fields in its place.
+
+\subsection*{Three choices of invariant}
+How does the problem change when we give ourselves more data?
+For a first reading, keep only cohomology and return to the last
+two choices after Chapter~\ref{ch:24}.
+
+A global Torelli theorem recovers an object up to isomorphism
+from suitable periods. A stronger statement can lift a
+specified isomorphism of invariants. For complex K3 surfaces,
+an integral Hodge isometry in degree two carrying a Kähler
+class to a Kähler class comes from a unique isomorphism
+\cite{tor:k3}. The cone hypothesis matters. In the next section
+we will test one possible substitute for it.
+
+Categorical Torelli uses an equivalence between specified
+categories. For example, the derived category of a smooth
+projective variety with ample canonical or anticanonical bundle
+determines the variety \cite{BO}. For a smooth cubic threefold
+even its Kuznetsov component suffices \cite{Cubic}. But a given
+equivalence may have no geometric pullback inducing it. The
+shift functor\ix{shift functor} moves the structure sheaf out
+of degree zero.
+
+There is a choice for which the full realization and uniqueness
+problem has an answer. Write $\Perf(X)$ for the stable
+$\infty$-category of perfect complexes. Remember the tensor
+product and the action of the base field. Bhatt's theorem
+\cite[Theorem 1.5]{gen:bhatt} gives
+\[
+ \Mor(X,Y)(\CC)\simeq
+ \operatorname{Fun}^{\otimes,\mathrm{ex}}_{\Perf(\CC)}
+        (\Perf(Y),\Perf(X))^{\simeq}.
+\]
+The right side is the space of exact symmetric monoidal functors
+over the base and their equivalences. Each component is
+contractible and contains a functor $Lf^*$ for a unique $f$.
+In Chapter~\ref{ch:25} we will recover a map to projective space
+from a small piece of this structure.
+
+\topic{2}
+\roadmap{Are the ring, the Hodge structure, the canonical class
+and positivity enough to recognize a pullback?}
+{Match the two intersection lattices. Check the nef cones in
+the direction of pullback. Then test an effective divisor
+outside the nef cone.}
+
+We use the Hirzebruch surface\ix{Hirzebruch surface}
+\[
+          \FF_n=\PP_{\PP^1}(\cO\oplus\cO(n)).
+\]
+A point of a fibre is a one-dimensional quotient. The quotient
+onto $\cO$ gives a section $S$ with normal line bundle
+$\operatorname{Hom}(\cO(n),\cO)=\cO(-n)$. Thus $S^2=-n$.
+Write $F$ for a fibre. The section meets $F$ once, and two
+distinct fibres are disjoint. These observations give the
+intersection tables for $Y=\FF_2$ and $X=\FF_0=\PP^1\times\PP^1$,
+where $A,B$ denote the two rulings of $X$,
+\[
+ S^2=-2,\quad SF=1,\quad F^2=0,\qquad
+ A^2=B^2=0,\quad AB=1.
+\]
+Both lattices are even, so neither surface contains a curve
+of square $-1$. They are minimal in the classical surface sense.
+
+\begin{proposition}\label{ruled}
+There is an integral graded Hodge ring isomorphism
+$u:H^*(Y,\ZZ)\to H^*(X,\ZZ)$ preserving the point and canonical
+classes and sending nef classes to nef classes and ample classes
+to ample classes. No morphism $X\to Y$ induces $u$.
+\end{proposition}
+\begin{proof}
+Match the isotropic class $F$ with $A$. To pair to one with $A$,
+the image of $S$ must be $B+tA$. Squaring gives $2t=-2$.
+We have found the only possibility with our choice of ruling,
+\[
+                    u(F)=A,\qquad u(S)=B-A.
+\]
+This change of basis is unimodular. The projective bundle
+formula gives the full ring, with only diagonal Hodge types.
+Preserving products sends the point to the point. Adjunction
+on $S$ and $F$ gives $K_Y=-2S-4F$, so $u(K_Y)=-2A-2B=K_X$.
+
+A class is nef\ix{nef cone} if it has nonnegative degree on
+every curve. On $Y$ both $F$ and $S+2F$ are globally generated.
+The second is the tautological class, as one checks by
+restriction to $F$ and $S$. Conversely, testing $xS+yF$ on
+these two curves gives $x\ge0$ and $y\ge2x$. The two nef
+generators therefore go to $A$ and $A+B$. A combination with
+both coefficients positive is ample on $X$.
+
+Finally a realizing map would have degree one by its action on
+the point class. It would be dominant, so the defining section
+of $S$ would pull back to a nonzero section. Its zero divisor
+would be effective. But $(B-A)B=-1$ and $B$ is nef.
+\end{proof}
+
+Notice which implication we tested. The image of the nef cone
+is a proper subcone of the nef cone of $X$. For instance $B$ has no nef preimage. An isomorphism
+of surfaces would carry the two cones onto one another.
+
+\topic{3}
+\roadmap{If a proposed pullback passes these tests, where can
+we look for all its realizations?}
+{Represent the map by its graph. One numerical divisor class
+fixes the Hilbert polynomial, so a single Hilbert scheme
+contains all the graphs. Vanishing of a tangent space will
+then turn boundedness into finiteness.}
+
+For $f:X\to Y$, let $\Gamma_f$ be its graph and $p_X,p_Y$ the
+two projections. Using rational cohomology, one has
+\[
+             f^*b=(p_X)_*([\Gamma_f]\smile p_Y^*b).
+\]
+Conversely the numbers $\int_X a\smile f^*b$ pair the graph
+with all product classes. By Künneth and Poincaré duality they
+determine $[\Gamma_f]\in H^{2\dim Y}(X\times Y)$. Two maps have
+the same pullback in every degree precisely when their graphs
+have the same cohomology class. Their graphs as subvarieties
+may of course differ.
+
+\begin{theorem}\label{finite}
+Let $X,Y$ be smooth projective. Fix a very ample line bundle $L$
+on $Y$ and a numerical divisor class $D$ on $X$. The locus of maps
+with $[f^*L]=D$ is an open and closed subscheme of $\Mor(X,Y)$
+of finite type. If $H^0(X,f^*T_Y)=0$ for every such map, this
+locus is finite and reduced.
+\end{theorem}
+\begin{proof}
+We use two properties of the scheme of maps proved or recalled
+in Chapter~\ref{ch:4}. It is locally of finite type and its
+tangent space at $f$ is $H^0(X,f^*T_Y)$. The degree of a line
+bundle on each fixed curve is locally constant in a family.
+Consequently the numerical class of $f^*L$ is constant on each
+connected component. The components are open because the scheme
+is locally Noetherian.
+
+Choose a very ample bundle $M$ on $X$. The product polarization
+$M\boxtimes L$ restricts on the graph\ix{graph} to $M\otimes f^*L$
+under $\Gamma_f\simeq X$. Thus Hirzebruch--Riemann--Roch gives
+the same Hilbert polynomial for all our graphs,
+\[
+ P(t)=\int_X\exp\big(t(c_1(M)+D)\big)\operatorname{td}(T_X).
+\]
+The integral takes the term of codimension $\dim X$. Each
+intersection number depends only on the numerical class of $D$.
+The graphs form an open subscheme of the Hilbert scheme for $P$
+\cite{Stacks}. It has finite type. So does the chosen union of
+its connected components.
+
+At a closed point the dual of the tangent space is
+$\mathfrak m/\mathfrak m^2$. If this vanishes, Nakayama's
+lemma gives $\mathfrak m=0$. When the condition holds at
+every closed point, only finitely many reduced points remain.
+\end{proof}
+
+A whole cohomological action specifies a union of these
+components, since homotopic maps have identical pullback.
+The first example of the chapter shows why finite type alone
+cannot suffice for a finite count.
+
+\topic{4}
+\roadmap{When should two actual maps count as one answer in a
+moduli problem?}
+{Calculate the orbits under allowed changes of coordinates.
+Compare independent changes on the endpoints with a single
+change on a self-map. Keep the stabilizer to record which
+symmetries survive.}
+
+The group $\operatorname{Aut}(X)\times\operatorname{Aut}(Y)$
+acts on maps with fixed endpoints by
+\[
+                    (a,b)\cdot f=b\circ f\circ a^{-1}.
+\]
+Its orbits are the isomorphism classes of arrows with these
+endpoints.\ix{moduli of arrows} For an endomorphism of a single
+marked variety, only $a=b$ is allowed. All isomorphisms of
+$\PP^1$ form a single orbit under independent changes. Under
+conjugation the identity has an orbit of its own.
+
+\begin{example}[A marked generator]\label{txt:marked-generator}
+Suppose a surface $S$ has automorphism group
+$\langle g\rangle\simeq C_4$ and the kernel on rational
+cohomology is $\langle g^2\rangle$. Sending a fixed generator
+of an abstract $C_4$ to $g$ or $g^{-1}$ gives two actions on
+$S$. The operators are equal since $(g^*)^2=1$. No automorphism
+conjugates $g$ to $g^{-1}$, since the group is abelian.
+Forgetting the generator leaves a single subgroup.
+\end{example}
+
+In a family one can forget the chosen automorphism in a pair
+$(S,g)$. Its stabilizer before forgetting is the centralizer of
+$g$ in $\operatorname{Aut}(S)$. A moduli stack\ix{moduli stack}
+retains that group at the corresponding point. See Li \cite{Li}
+for the construction with a fixed Hilbert polynomial for
+Gorenstein canonical models. We next study the same forgetful
+operation at the level of first-order deformations.
+
+\topic{5}
+\roadmap{Can the pullback of the identity survive a deformation
+even when the identity itself has no lift?}
+{Compare two orders of gluing local maps. Their difference is
+a cohomology class. Compute this class for a family joining
+the two ruled surfaces of Section~\ref{sec:1.2}.}
+
+Let $\xi_X\in H^1(X,T_X)$ and $\xi_Y\in H^1(Y,T_Y)$ specify
+deformations over $\CC[\epsilon]/(\epsilon^2)$. A map $f$ lifts
+to these two chosen deformations precisely when
+\[
+           df_*(\xi_X)-f^*(\xi_Y)=0
+                     \quad\text{in }H^1(X,f^*T_Y).
+\]
+To see the two terms, trivialize both deformations on affine
+opens and refine the source cover so each open maps into a
+target chart. On an overlap, first change source coordinates
+and then apply $f$. The correction is the source cocycle acted
+on by $df$. In the opposite order we obtain the target cocycle
+evaluated along $f$. Changing each local lift adds a coboundary.
+Their difference can therefore be cancelled precisely when
+the displayed obstruction class\ix{obstruction class} vanishes.
+The choices of lifts then form a torsor under $H^0(X,f^*T_Y)$
+with the endpoint deformations fixed.
+
+\begin{example}[Deforming a ruled surface]\label{family}
+On $\PP^1$ take the extensions
+\[
+                 0\to\cO\to E_t\to\cO(2)\to0
+\]
+with class $t\eta$, where $\eta$ generates $H^1(\cO(-2))$.
+At zero the bundle splits. All nonzero classes differ by
+rescaling. The twisted Euler sequence gives one nonsplit
+extension with middle term $\cO(1)^{\oplus2}$. Thus $\PP(E_t)$
+deforms $\FF_2$ to $\FF_0$.
+
+Vary the source in this family and hold the target $\FF_2$
+fixed. The identity on the central fibre gives an integral
+Hodge identification throughout a small disc. Indeed the
+ruling and tautological classes extend and generate cohomology.
+The tautological class specializes to $S+2F$ and becomes
+$A+B$ on a nearby fibre. The transported operator is exactly
+$u$ in Proposition~\ref{ruled}. It has no realization there.
+
+Even the first-order lift fails. For $E_0=\cO\oplus\cO(2)$
+the relative Euler sequence and $H^1(\cO_{\FF_2})=
+H^2(\cO_{\FF_2})=0$ give
+\[
+ H^1(T_{\FF_2/\PP^1})\simeq H^1(\PP^1,\operatorname{End}E_0).
+\]
+The cocycle $\eta$ occupies the $\cO(-2)$ entry in
+$\operatorname{End}E_0$. Differentiating the projective
+transition functions gives its class on the left. It remains
+nonzero in $H^1(T_{\FF_2})$, because all vector fields on
+$\PP^1$ lift via the $\mathrm{SL}_2$-action on the split bundle.
+The connecting map from these vector fields is therefore zero.
+In the lifting equation $df$ is the identity, $\xi_X\ne0$ and
+$\xi_Y=0$.
+\end{example}
+
+\subsection*{What derived geometry adds}
+Can an obstruction group predict a failure to lift? For fixed
+smooth endpoints the tangent complex of the derived mapping
+stack\ix{derived mapping stack} at $f$ is \cite{Toen}
+\[
+ \mathbb T_{\mathbf R\operatorname{Map}(X,Y),f}
+                          \simeq R\Gamma(X,f^*T_Y).
+\]
+Degree zero describes infinitesimal choices and degree one
+contains possible obstructions. A nonzero obstruction space
+alone proves no failure of lifting. In Example~\ref{family}
+we had to calculate an actual class, using the motions of the
+endpoints. Chapter~\ref{ch:26} treats the cotangent complex
+needed for singular targets. For the comparison with derived
+period maps see \cite{Period}.
+
+\begin{problems}
+\item\label{problem:1.1} Compute $u^{-1}(B)$. Find a curve on $Y$ witnessing that this class is not nef.
+\item\worked{1.2} Replace $\FF_2$ by $\FF_{2r}$ for $r>0$. Find the analogue of $u$ and check all four assertions of Proposition~\ref{ruled}.
+\item\label{problem:1.3} Describe the scheme of degree $d$ maps $\PP^1\to\PP^1$ for $d>0$ as an open subset of projective space. Compare its dimension with Theorem~\ref{finite}.
+\item\label{problem:1.4} Let $S$ be a surface with $p_g=q=0$. Show that its second cohomology has only type $(1,1)$. For an automorphism $g$, identify the first-order deformations of $S$ on which $g$ lifts as an automorphism of the same deformation.
+\end{problems}
+\hint{2}{Use $u(F)=A$ and $u(S)=B-rA$. Test the proposed image of $S$ against $B$.}
+\subsection*{Research problem}
+Which marked isometries of a surface lattice lift to automorphisms?
+Choose a smooth projective family with $p_g=q=0$ and a local
+marking of the lattice. First use the obstruction equation to
+compute the tangent directions along which a chosen automorphism
+lifts. Then compare the actual locus of realizations with the
+locus where its isometry preserves the effective cone. Every
+realization preserves the cone. Is the converse true in the
+family you chose?
+
+\reading{The three comparisons in this chapter return in Chapters 6, 21, and 25. For a graph test including the role of effectivity see \supp{gen:integral} and \supp{cor:realize}.}

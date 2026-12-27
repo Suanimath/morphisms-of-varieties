@@ -1,0 +1,496 @@
+\section{Components, separable covers and wild ramification}
+\label{cor:posbranches}
+\roadmap{Under a bounded pair hypothesis, which part of a joint field determines whether pullback fibres have uniformly many connected components?}
+{We partition each fibre by the isomorphism class of a translated separable cover. Uniform equations for the purely inseparable lift give a bounded number of components over each class. A tower of intermediate covers then distinguishes the steps controlled by the branch divisor from those that can contribute powers of the separable degree.}
+
+Use normal projective $Y$ and $P_R$ as in
+Section~\ref{cor:posjoints}. Assume $r=J_2<\infty$ and
+choose the diagram constructed in Theorem~\ref{cor:pospair}.
+From here on we compose automorphisms as maps of varieties.
+Write $B=B_\pi$, $F=\operatorname{Aut}(T/Q)$ and form
+\[
+ \begin{array}{ccccc}
+ W &\multicolumn{3}{c}{\xrightarrow{\hspace{12mm}u\hspace{12mm}}}& Y\\
+ {\scriptstyle \lambda}\downarrow &&&&\downarrow{\scriptstyle q}\\
+ W_s&\xrightarrow{\quad v_s\quad}&T&\xrightarrow{\quad\pi\quad}& Q
+ \end{array}
+ \qquad q u=\pi v_s\lambda .
+\]
+Here $W$ normalizes the dominating component of $Y\times_Q T$,
+$v=v_s\lambda$ is its projection to $T$, and $W_s$ normalizes
+$T$ in the maximal separable subfield of $k(W)/k(T)$.
+The map $\lambda$ is finite radicial. Linear disjointness
+gives
+\[
+ \deg v=e=\deg q,\qquad \deg v_s=e_s=\deg_{\rm sep}q .
+\]
+Also $u$ is Galois with group $F$, acting compatibly and
+faithfully on $W,W_s,T$. Define
+\[
+ \begin{split}
+ \widetilde C_s
+   &=\{(b,\beta)\in B\times\operatorname{Aut}(W_s):
+                         v_s\beta=bv_s\},\\
+ C_s&=\operatorname{im}(\widetilde C_s\to B).
+ \end{split}
+\]
+We use reduced structures on parameter groups. Both groups
+are algebraic of finite type, and $C_s$ is closed and contains
+$F$. Indeed the projection to $B$ is finite
+by the proof of Proposition~\ref{gen:finite-post}, valid over
+$k$. Every lift in the morphism scheme has degree one and
+is finite by the displayed equation, hence is invertible.
+The right cosets $C_s b$ parametrize the isomorphism classes
+over $T$ of the covers $b^{-1}v_s$.
+
+The sources will also be normal and projective. As in
+Section~\ref{cor:branchgrowth}, let $c_Y(d)$ be the supremum of
+the numbers of connected components of $\mathcal R_f$ for
+surjections of Stein degree $d$. Write $C_Y(d)$ for the
+supremum over degrees at most $d$. When these suprema are
+finite they are maxima, since finite extensions of any given
+degree exist by Eisenstein's criterion at a divisorial
+valuation. Let $\nu(e_s)$ be the number of prime factors with
+multiplicity, with $\nu(1)=0$.
+
+\begin{theorem}[The orbit of the separable cover]\label{cor:posgrowth}
+For a surjection $f$ as above let $d_s$ be the separable
+degree of the finite Stein part. For a constant $A$ depending
+only on the fixed diagram one has
+\[
+                     \#\pi_0(\mathcal R_f)
+                                   \le A\, d_s^{\,\nu(e_s)} .
+\]
+The following are equivalent.
+\begin{enumerate}
+\item $J_\infty$ is finite.
+\item The numbers $c_Y(d)$ are bounded independently of $d$.
+\item The set $C_s\backslash B$ is finite.
+\end{enumerate}
+If these fail, then $e_s\ge2$, $r\ge2$ and
+\[
+            C_Y(d)\ \ge\ 1+\max\{\lfloor\log_r d\rfloor,
+                                \lfloor\log_e(d/|F|)\rfloor\}.
+\]
+Only the separable cover enters the orbit condition. The
+set of lifts from $W_s$ to $W$ may still depend on the
+source.
+\end{theorem}
+
+\subsection{How many subfields of fixed degree?}
+
+We will count covers embedded in a fixed extension. A
+primitive extension of prescribed degree costs at most a
+linear factor in the degree of the ambient extension. For
+a tower we can apply the same estimate at each step.
+
+\begin{lemma}\label{cor:intercount}
+In a finite separable extension of degree $D$, the number
+of intermediate fields of degree $a$ over the bottom field
+is at most $A_a D^{\nu(a)}$, with a constant depending
+only on $a$. More precisely one can use the maximum length
+of an unrefinable chain from the bottom to such a field
+in place of $\nu(a)$.
+\end{lemma}
+\begin{proof}
+Use a Galois closure, writing $U\le V$ for the finite
+groups of the top and bottom fields, with $[V:U]=D$.
+First consider maximal proper subgroups $M$ of $V$
+containing $U$, of index $a>1$. The permutation representation
+$\mathbb C[V/M]$ injects into $\mathbb C[V/U]$. Choose any
+nontrivial irreducible constituent $E$ of the former.
+Its kernel $N_E$ fixes a nonzero $M$-fixed vector, which
+exists by reciprocity. Thus $MN_E\ne V$ and maximality
+gives $N_E\subseteq M$. Conversely the kernel of the
+permutation action lies in $N_E$, so $N_E$ equals the core
+of $M$. In particular $[V:N_E]\le a!$. There are at most
+$D$ choices of the constituent up to isomorphism. For each,
+there are at most $2^{a!}$ possibilities for $M/N_E$.
+This proves a linear bound for the first step.
+
+For an arbitrary subgroup of index $a$ choose a chain of
+maximal inclusions ending at it, and specify the ordered
+factorization of $a$ by the successive indices. At each
+stage the current group still contains $U$ with index at
+most $D$. Apply the linear estimate at each step, then sum
+over the finitely many factorizations. For $a=1$ the claim
+is immediate.
+\end{proof}
+
+\subsection{A finite partition of each fibre}
+
+The field count will bound the number of parts of a
+partition. To use it for connected components, we must also
+verify that the part of a map is locally constant in families.
+
+Replace $f$ by its finite Stein part $f:S\to Y$ with $S$ normal.
+Normalize $S$ in $k(S)k(T)$, obtaining $a:S'\to S$ Galois
+with group $I\le F$, and $z:S'\to T$ finite. We have
+\[
+                 \pi z=qfa,\qquad
+                 \deg_{\rm sep} z=e_s d_s |I|/|F|.
+\]
+For each $g\in\mathcal R_f(k)$ use the field of the joint
+image inside $k(S)$, marking its first copy of $K$ by $f$.
+The proof of Theorem~\ref{cor:pospair} gives $b\in B$ with
+\[
+                           qga=\pi b z
+\]
+on this \emph{same} $S'$, because the extension by $k(T)$
+uses only $f$. This $b$ is unique up to left multiplication
+by $F$, by the Galois property and dominance. The pair
+$(ga,bz)$ lifts
+to $w:S'\to W$ by normality and generic integrality of
+the product. Put $w_s=\lambda w$. Then
+\[
+                            z=b^{-1}v_s w_s .
+\]
+The resulting subfield $w_s^*k(W_s)$ has separable degree
+$e_s$ over $z^*k(T)$ and is separable over that field.
+Its isomorphism class over $k(T)$ determines $C_s b$, since
+the normal cover is recovered by normalization. By
+Lemma~\ref{cor:intercount} the number of occurring cosets is
+at most a constant times $d_s^{\nu(e_s)}$. Here we use the
+maximal separable subextension of $k(S')/k(T)$, of degree
+$e_s d_s|I|/|F|\le e_s d_s$.
+
+Each of these cosets cuts out a closed and open subset of
+$\mathcal R_f$. In fact $b\mapsto \pi b z$ is finite on
+$B$ by the closed immersion for pullback along $z$ and
+finiteness of postcomposition, as in
+Propositions~\ref{gen:closed-descent} and~\ref{gen:finite-post}.
+Their proofs use normality as stated and work over $k$.
+The image of each closed coset is closed, and one pulls
+it back by $g\mapsto qga$. The pieces are disjoint and
+only finitely many occur, proving the assertion.
+
+\subsection{Uniformly many components over one coset}
+
+Within a part, two conditions remain. The map to $W_s$
+must lift through $\lambda$, and its composite to $Y$
+must descend to $S$. We show that the first problem uses
+only linear relations in a fixed list of functions, while
+the second uses subgroups of the fixed deck group $F$.
+
+\begin{lemma}\label{cor:radlift}
+The number of connected components contributed by a given
+coset $C_s b$ is bounded independently of $f$ and $b$.
+\end{lemma}
+\begin{proof}
+There are at most $e_s$ orbits of the relevant $w_s$ under
+$\widetilde C_s$. Indeed, if $v_s w_s=cbz$ with $c\in C_s$,
+compose $w_s$ with the inverse of a lift of $c$. This gives
+one of at most $e_s$ lifts of $bz$. In each contributing
+orbit choose a map $w_0:S'\to W_s$ admitting a lift
+$w':S'\to W$ with $uw'$ descended to $S$. Since $u$ is
+Galois and $w'$ dominant, the relation $uw'\gamma=uw'$
+determines a unique member $\rho(\gamma)$ of $F$ for every
+$\gamma\in I$. This defines a homomorphism $\rho:I\to F$
+with
+with
+\[
+          w'\gamma=\rho(\gamma)w',\qquad
+          w_0\gamma=\rho(\gamma)w_0 .
+\]
+
+A translate $\beta w_0$ by $(c,\beta)\in\widetilde C_s$
+admits at most one lift $w$ to $W$, by radiciality. When
+it does, descent of $uw$ is equivalent to
+\begin{equation}\label{cor:radnorm}
+             \beta\rho(I)\beta^{-1}\subseteq F
+                      \quad\text{in }\operatorname{Aut}(W_s).
+\end{equation}
+Necessity follows by comparing lifts along $u$. In the
+reverse direction use uniqueness along $\lambda$ to lift
+the equivariance to $W$, then descend by $S=S'/I$.
+Condition~\eqref{cor:radnorm} comes from a finite list of
+closed subsets of $\widetilde C_s$, as $\rho(I)$ runs over
+subgroups of the fixed $F$.
+
+It remains to bound uniformly the complexity of the lift
+condition along $\lambda$. Choose generators of $k(W)$ over
+$k(W_s)$ whose $P'$-th powers are $R_1,\ldots,R_l\in k(W_s)$,
+where $P'$ is a fixed power of $p$ killing the purely inseparable
+extension. The necessary and sufficient conditions are
+\[
+                w_0^*\beta^*R_j\in k(S')^{P'}
+                          \qquad(1\le j\le l).
+\]
+Indeed there is exactly one extension of the field embedding
+to the purely inseparable field inside an algebraic closure.
+Its image lies in $k(S')$ precisely under these conditions.
+The field lift extends to $S'$ by normality and finiteness
+of $\lambda$.
+
+Use a fixed finite affine open cover of $\widetilde C_s$
+on each member of which the rational functions $\beta^*R_j$
+can be written as $N_j/D_j$, finite sums in numerator and
+denominator of products of regular parameter functions and
+fixed rational functions on $W_s$. Require that $D_j$ be
+nonzero on the generic point of every fibre. To see that
+such charts exist, at any parameter the action carries the
+generic point to the domain of $R_j$. On a product of
+affines one can represent the pullback there by a quotient
+with denominator nonzero at that point, then shrink the
+parameter to keep one coefficient of the denominator
+nonzero in a linearly independent list. Use quasi-compactness
+and the finite number of generators.
+
+On each chart it is equivalent to test
+\[
+                 w_0^*(N_jD_j^{P'-1})\in k(S')^{P'} .
+\]
+Expand the left side in a fixed finite list of regular
+functions of the parameter. The coefficients in $k(S')$
+depend on $w_0$. Since $k$ is perfect, passage to the
+$k$-vector space $k(S')/k(S')^{P'}$ gives homogeneous
+linear conditions on that fixed list of functions. These
+conditions vary in a finite union of Grassmannians.
+Together with \eqref{cor:radnorm} they therefore give
+fibres of finitely many fixed finite type families.
+The number of irreducible components of such fibres is
+bounded, for instance by embedding the affine charts in
+affine space and applying the degree bound for intersections
+to the fixed equations with varying coefficients.
+
+Finally these parameter counts bound actual connected
+components, even though a family of roots may fail to vary
+regularly over the given parameters. Over the reduced allowed
+locus take the scheme of lifts by $\lambda$. It is finite by
+Proposition~\ref{gen:finite-post} and surjective because
+its closed image contains every closed point. It is universally
+injective since $\lambda$ is radicial and $S'$ stays reduced
+over any field extension. Hence it is a universal
+homeomorphism. On its reduction the universal map to $W$
+gives an $I$-invariant family after applying $u$,
+product with $S'$ is reduced. The finite quotient descends
+this family to $S$ over the parameter space. Formation of
+the invariants here commutes with scalar extension from $k$
+by flatness, even when $p$ divides $|I|$. All descended maps
+lie in $\mathcal R_f$ by the pair criterion. Their images
+cover the required closed points as we range over the
+bounded number of charts and orbits. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:posgrowth}]
+The finite partition and Lemma~\ref{cor:radlift} give the
+polynomial bound and show that (3) implies (2).
+If there are finitely many cosets, the fields of all covers
+$b^{-1}v_s$ in an algebraic closure of $k(T)$ form a finite
+set, since each isomorphism class admits only finitely
+many embeddings. Their compositum is finite over $k(T)$.
+Every lift along $\lambda$ uses only a fixed further
+purely inseparable height. Adjoining all roots of this
+height to the compositum still gives a finite extension
+since $k$ is perfect and the fields are finitely generated.
+The factorization $z=b^{-1}v_s\lambda w$ on each normalized
+joint image realizes all its translated fields in this same
+extension of $k(T)$. More explicitly one first adjoins $k(T)$
+to the joint field via the first map. Each subsequent copy of
+$K$ then lies in an embedded field of $b^{-1}v$ over this
+$k(T)$, hence in the stated extension. The compositum with
+$k(T)$ has bounded degree over $K$ since $[k(T):k(Q)]$ is
+fixed and $k(Q)\subseteq K$. This proves (1).
+
+Conversely if the orbit is infinite, take $b_1=1$ and
+$s-1$ further representatives of distinct cosets.
+Form a compositum of the fields of $b_i^{-1}v$ over
+$k(T)$ and normalize $T$ in it. The $s$ induced projections
+to $W$ followed by $u$ give maps to $Y$ with equal pullbacks.
+The first map has total degree at most $|F|e^{s-1}$.
+The maps belong to distinct components by the finite partition,
+using the first projection to mark $k(T)$. One can also
+normalize the joint image. Its degree is at most $r^{s-1}$.
+On adjoining $k(T)$ via the first projection the equations
+$qg_i=\pi b_i z$ still hold, since all their entries already
+belong to the smaller compositum. Thus the chosen cosets
+still distinguish the components. Since
+$e_s=1$ would make $v_s$ an isomorphism and $r=1$ would
+give $J_\infty=1$, both numbers are at least two in this
+case. Maximizing $s$ under the two degree estimates proves
+the lower bound. In fact with $r_s=J_2^{\rm sep}$, we
+also have $r_s\ge e_s\ge2$ and
+\[
+ C_Y(d)\ \ge\ 1+\max\{\lfloor\log_{r_s}(d/\delta)\rfloor,
+             \lfloor\log_{e_s}(d/(\delta |F|))\rfloor\}.
+\]
+For the normalized joint image, its separable degree is at
+most $\min(r_s^{s-1},|F|e_s^{s-1})$, by the separable
+joint degree estimate and the same compositum construction.
+Now use Theorem~\ref{cor:sharptarget} for the inseparable
+factor. In particular (2) fails. Also (1) fails,
+since the normalized joint images have unbounded degrees
+by the polynomial upper estimate and the $s$ different
+components. This proves the equivalences.
+\end{proof}
+
+\subsection{When the divisor suffices}
+
+The separable cover is partly visible in its branch
+locus. We first give conditions under which the divisor
+determines the orbit up to finitely many choices.
+Write $D=\bigcup_{j=1}^h D_j$ for the reduced divisorial
+branch locus of $v_s$ and set
+\[
+ U=T_{\rm reg}\setminus D,\qquad
+ C=\operatorname{Stab}_B(D)^0,\qquad
+ t=\min\Big\{|J|:
+       \Big(\bigcap_{j\in J}\operatorname{Stab}_B(D_j)\Big)^0=C\Big\}.
+\]
+As before we take reduced identity components. The cover
+over $U$ is \'etale by purity \cite{cor:purity}.
+Call it curve-tame if its pullback to every smooth curve
+over $k$ is tamely ramified at the omitted points of the
+smooth completion.
+
+\begin{theorem}\label{cor:postame}
+Suppose $C$ is proper or the cover over $U$ is curve-tame.
+Then $J_\infty<\infty$ if and only if $D$ has finite orbit
+under $B$. For a constant $A'$ depending on the diagram,
+\[
+               \#\pi_0(\mathcal R_f)\le A'(1+\log d_s)^t .
+\]
+The conclusion holds in particular if $e_s<p$, hence if
+$J_2<p$ for the diagram constructed above.
+\end{theorem}
+
+\begin{proof}
+We claim $C\subseteq C_s$. Pull the cover on $U$ back by
+the action $C\times U\to U$. When $C$ is proper, use the
+product formula for the \'etale fundamental group
+from the homotopy sequence for the proper projection
+to $U$ \cite{pw:pi1proper}. Indeed the other projection
+retracts the kernel onto $\pi_1(C)$ and the section at the
+identity splits off $\pi_1(U)$. These two subgroups commute
+by applying the retraction to their commutators.
+In the curve-tame case, the pullback
+remains curve-tame by its definition. Apply the product
+formula for the tame fundamental group of smooth varieties
+\cite[Theorem A.1]{pw:dejongtame}, using smoothness of the
+reduced group over $k$. In either product, inclusions of
+the second factor at two points of $C$ give the same
+restriction functor up to isomorphism, by identifying
+base points via a path in the first factor. Thus each
+element lifts over $U$, and the isomorphism extends by
+normality. Conversely $C_s$ preserves $D$, so $C=C_s^0$.
+
+We record the count of divisors even without the extra
+hypothesis on $C$. The intermediate covers in the partition
+have, in total, at most
+$h\lfloor\log_2(e_s d_s)\rfloor$ distinct branch primes.
+Indeed adjoin their fields successively, choosing each time
+a cover with some previously unrecorded prime, and stop when
+all primes are recorded. A new prime requires an increase by
+at least two in separable degree,
+since the compositum of extensions \'etale over a discrete
+valuation ring is \'etale there. Choose the $t$ primes
+in the definition of $t$. Their ordered inverse images
+under $b$ leave at most a fixed number of cosets of $C$,
+hence of $C_s$. Lemma~\ref{cor:radlift} proves the estimate,
+and the orbit statement follows from $C=C_s^0$.
+Finally the permutation monodromy of a degree $e_s$ cover
+embeds in the symmetric group on $e_s$ letters. If
+$e_s<p$ its order is prime to $p$, so all curve restrictions
+are tame.
+\end{proof}
+
+In particular the same bound holds when $B^0$ is an abelian
+variety, with no assumption on the ramification indices.
+When $B^0$ is affine, an unchanged branch divisor can leave
+room for a family of distinct wild covers.
+
+\subsection{Separating the steps of a tower}
+
+If only part of the cover is tame, counting every prime factor
+of $e_s$ can overestimate the polynomial contribution. We first
+record the branch primes on $T$, then refine the count one
+primitive field extension at a time. A step where the connected
+stabilizer stays unchanged costs only a bounded factor.
+
+Choose an unrefinable tower of intermediate fields for $v_s$
+and take the corresponding normal varieties
+\[
+          W_s=T_l\longrightarrow T_{l-1}\longrightarrow
+                  \cdots\longrightarrow T_0=T.
+\]
+Write $\theta_i:T_i\to T$ for the composites,
+$a_i=[k(T_i):k(T_{i-1})]$ and $U_i=\theta_i^{-1}U$.
+Each $U_i\to U$ is finite \'etale, since intermediate fields
+of a connected finite \'etale cover of a normal base correspond
+to intermediate covers of its \'etale Galois closure. Put
+\[
+ \begin{split}
+ H_0&=C,\\
+ H_i&=\{b\in H_{i-1}: b^{-1}\theta_i
+                       \text{ is isomorphic to }\theta_i
+                       \text{ over }T\},\\
+ \omega&=\#\{1\le i\le l:H_i^0\ne H_{i-1}^0\}.
+ \end{split}
+\]
+These are closed reduced subgroups by the same finite lift
+construction as for $C_s$. The conditions ask for individual
+lifts to the $T_i$. No choice of a compatible system of
+automorphisms is part of the definition.
+
+\begin{proposition}\label{ps:wildsteps}
+For the chosen tower there is a constant $A''$ such that
+\[
+ \#\pi_0(\mathcal R_f)\le A''(1+\log d_s)^t d_s^{\,\omega},
+ \qquad
+ \omega\le \min\{\dim C-\dim C_s^0,\ \lfloor\log_p e_s\rfloor\}.
+\]
+A step $U_i\to U_{i-1}$ which is curve-tame does not
+contribute to $\omega$. In particular the power of $d_s$
+is at most the number of indices with $a_i\ge p$.
+\end{proposition}
+
+\begin{proof}
+We begin with the count for $H_0=C$. The branch-prime
+argument in Theorem~\ref{cor:postame} bounds the number of
+occurring right cosets $Cb$ by a constant times
+$(1+\log d_s)^t$. This part of the argument uses only the
+definition of $C$. For the induction step, consider all
+parameters of the partition satisfying
+\[
+                    v_s w_s=bz
+\]
+for some $w_s:S'\to W_s$ as above. Fix one occurring coset
+$H_{i-1}b_0$. When $H_i^0=H_{i-1}^0$ it contains at most
+$[H_{i-1}:H_i]$ right cosets of $H_i$, a fixed finite number.
+
+Otherwise write $b=c b_0$ with $c\in H_{i-1}$. Composing the
+map $S'\to T_{i-1}$ induced by $w_s$ with the inverse of a
+lift of $c$ on $T_{i-1}$ produces a lift of $b_0z$. This
+does not change the subfield of $k(S')$ represented by
+$T_{i-1}$. There are at most $\deg\theta_{i-1}$ such lifts.
+Over each resulting subfield the image of $k(T_i)$ is a
+primitive separable extension of degree $a_i$. It lies in
+the maximal separable subextension of $k(S')/z^*k(T)$.
+By the first-step estimate in Lemma~\ref{cor:intercount}
+there are at most a constant times $d_s$ such possibilities.
+A given image field determines the isomorphism class of
+$b^{-1}\theta_i$ over $T$. For any two such $b,b'$ in the
+fixed coset, the element $b'b^{-1}$ consequently lifts to
+$T_i$ and belongs to $H_{i-1}$, so belongs to $H_i$. This
+gives the required refinement bound. At the end $H_l\subseteq
+C_s$. Apply Lemma~\ref{cor:radlift} to the resulting cosets.
+
+In fact $H_l^0=C_s^0$. The latter group preserves $D$ and
+moves the isomorphism class of each intermediate cover
+through a finite set, since $k(W_s)/k(T)$ is finite separable.
+Its stabilizer of each class is closed and of finite index,
+hence is the entire connected group. Thus each counted drop
+uses at least one dimension of $\dim C-\dim C_s^0$.
+
+For a curve-tame step, take the reduced group of lifts of
+$H_{i-1}^0$ to $T_{i-1}$. It is finite and surjective over
+$H_{i-1}^0$, so its identity component still surjects. It
+acts on $U_{i-1}$ because $H_{i-1}$ preserves $U$. Apply
+the product argument of Theorem~\ref{cor:postame} to this
+connected group acting on $U_{i-1}$ and to the cover
+$U_i\to U_{i-1}$. Each element lifts, and normality extends
+the lift to $T_i$. Therefore $H_i^0=H_{i-1}^0$. Every step
+with $a_i<p$ is curve-tame by the permutation monodromy
+bound. Since $\prod_i a_i=e_s$, this proves the remaining
+inequalities, including the empty tower when $e_s=1$.
+\end{proof}

@@ -1,0 +1,423 @@
+\section{Exponentially many reduced isolated maps}
+\label{cor:ruledexp}
+
+An exponential bound for all projective targets cannot
+in general be replaced by a subexponential one, even for
+the \emph{number of isolated reduced points}. The same
+target works for all sufficiently large degrees. It is a
+ruled surface. Thus the example leaves open the optimal
+growth for targets of general type.
+
+\begin{theorem}\label{cor:sharpisolated}
+There is a fixed smooth projective ruled surface $Y$
+over $\mathbb C$ such that for every sufficiently large
+integer $D$ there exist a smooth projective surface $X$
+with $K_X$ ample and at least
+\[
+                2^{2m+1-r},\qquad D=4m+r,\quad 0\le r<4,
+\]
+distinct finite surjections $X\to Y$ of degree $D$ with
+the same pullback on all rational cohomology. Each is a
+reduced isolated point of the scheme of maps. Such
+targets and sources exist in every dimension at least two,
+with the same estimate. In each dimension, among maps
+to this fixed target from normal projective sources,
+the largest number of isolated reduced points in one
+pullback fibre of Stein degree $D$ lies between $c^D$
+and $C^D$, for constants $1<c\le C$ and all large $D$.
+\end{theorem}
+
+A pencil on a curve can always move by changing coordinates
+on its target line. We remove these three parameters by
+using a finite group and gluing pairs of points. At a node
+the requirement of equivariance is just one quadratic
+equation. Point conditions on extra components allow us
+to prescribe the residue of the degree. We give the
+algebraic details, including the hypotheses that will be
+needed for the separate positive characteristic result.
+
+\subsection{Interpolation with a finite group}
+
+Let $G$ be a finite subgroup of $\operatorname{PGL}_2(k)$
+over an algebraically closed field and put $a=|G|$.
+Let $\rho:\mathbb P^1\to P=\mathbb P^1/G$ be the quotient.
+The curve $P$ is a projective line. Assume $a\ge3$ and
+\begin{equation}\label{cor:groupconditions}
+   (\rho_* T_{\mathbb P^1})^G\simeq\mathcal O_P(-1),
+   \qquad
+   \frac{|G_x|-1}{a-1}<\frac12\quad(x\in\mathbb P^1),
+\end{equation}
+where $G_x$ denotes a point stabilizer. For the smoothing
+argument assume in addition that either $a$ is invertible
+in $k$, or $G=\operatorname{PGL}_2(\mathbb F_q)$ acting
+in its standard coordinates for a finite subfield of
+cardinality $q>2$. The first
+condition concerns a sheaf on the quotient. In particular
+there is no nonzero invariant global vector field.
+When the characteristic is zero we use
+\[
+                G=\langle z\mapsto-z,\ z\mapsto1/z\rangle .
+\]
+This is a four group with three branch orbits of
+stabilizer order two. Invariant vector fields descend
+to vector fields vanishing at the three branch points,
+as seen by differentiating $z^2$ in a local parameter.
+Thus the sheaf is $\mathcal O(2-3)$ and both conditions
+hold.
+
+Let $D=am+r$ with $0\le r<a$, and put $l=2m+1-r$.
+Use a list $\gamma_1,\ldots,\gamma_l$ cycling through
+the nonidentity elements of $G$. Take $m$ large enough
+that each occurs at least three times and
+\[
+        \#\{i:\gamma_i x=x\}\le m\quad
+                                  \text{for every }x .
+\]
+This is possible by \eqref{cor:groupconditions} since the
+left side is at most
+$\lceil l/(a-1)\rceil(|G_x|-1)$, uniformly in the
+finitely many choices of $r$.
+
+\begin{lemma}\label{cor:gluecount}
+For general independent pairs $(P_i,Q_i)$, $1\le i\le l$,
+and $(R_j,b_j)$, $1\le j\le r$, of points on projective
+lines, the conditions
+\[
+        h(P_i)=\gamma_i h(Q_i),\qquad h(R_j)=b_j
+\]
+on maps $h:\mathbb P^1\to\mathbb P^1$ of degree $m$
+give exactly $2^l$ solutions. They are separable and
+have zero tangent space with these conditions imposed.
+One may require all $P_i,Q_i,R_j$ distinct, and the
+$b_j$ to have trivial stabilizers.
+\end{lemma}
+
+\begin{proof}
+Use the projective space of pairs of binary forms of
+degree $m$. It has dimension $n=2m+1=l+r$. The equations
+are $l$ determinants of degree two and $r$ linear
+forms. Allow the data to vary in a product of $n$ pairs
+of lines, of dimension $2n$.
+
+First exclude boundary tuples. For a fixed tuple with
+nonconstant ratio each equation cuts a proper closed
+subset of its own pair of lines, even when the forms
+have common zeros. Thus tuples in a proper closed
+subset of the parameter space of forms, with nonconstant
+ratio, can account for data of dimension at most $2n-1$.
+For a tuple of constant ratio $x$, a failed equality of
+values requires a zero of the common factor at one of
+the source points of that equation. For general choices
+of the $b_j$, the number of equalities holding at $x$
+before using such zeros is at most $m$. Indeed a point
+with a nontrivial stabilizer is none of the $b_j$,
+and a point with trivial stabilizer can satisfy at most
+one point condition. At least $m+1$ distinct common
+zeros would be required. This is impossible.
+
+We may therefore work with separable maps such that the
+branch set and all its distinct nontrivial translates
+are disjoint, with no branch value fixed by any
+nonidentity element. This is a nonempty open condition.
+Separable maps of degree $m$ exist in every characteristic,
+and a general change of target coordinates places the
+finitely many branch values in distinct free orbits.
+Openness follows also by projecting the incidence of
+pairs of ramification points with related values.
+For such $h$ the curve of pairs $h(P)=\gamma h(Q)$
+is smooth, by disjointness of the branch sets.
+It is integral, since a smooth divisor of bidegree
+$(m,m)$ on the product of lines is connected.
+The curve of pairs $h(R)=b$ is a graph. For this fixed
+$h$ the space of data satisfying the equations is
+therefore irreducible of dimension $n$.
+
+We check the rank of the equations in the $h$ variables
+on this space of data. The tangent space
+$V=H^0(\mathbb P^1,h^*T_{\mathbb P^1})$ has dimension
+$n$. As a pair with $h(P)=\gamma h(Q)$ varies, its
+row in the differential, up to a scalar, is
+\[
+                    v\longmapsto v(P)-d\gamma\,v(Q).
+\]
+The common kernel of all these rows is
+$h^*H^0(\mathbb P^1,T_{\mathbb P^1})^\gamma$, where the
+superscript acts on the target vector fields. Indeed
+the equation for all pairs makes $v$ constant over a
+general fibre of $h$ by keeping $Q$ fixed. Separability
+gives descent to a rational vector field on the target.
+Poles are impossible since their pullbacks would be
+poles of $v$ as a section of the pulled-back line.
+The equation is then precisely invariance. For a point
+condition the rows are evaluations and span $V^\vee$.
+
+The span for any nonempty set of rows, allowing each
+datum to vary, has dimension at least $n-3$. For a
+set of more than $n-3$ rows the span is all of $V^\vee$.
+Indeed it either contains a point condition or contains
+every nonidentity group element, by our repetitions.
+Use \eqref{cor:groupconditions}. Thus one can choose
+independent rows. Here is the elementary selection
+argument. If every sublist of a list of sets of vectors
+spans at least its size, choose independent representatives
+by induction. For a proper nonempty sublist with equality
+choose its representatives first and pass to the quotient
+by their span. If no such sublist exists, choose any
+nonzero vector of the first set and pass to the quotient
+by its line. The inequalities persist in each case.
+
+It follows that the locus of dependent rows has dimension
+at most $n-1$ in the incidence over each good $h$.
+Its total image has dimension at most $2n-1$ in the
+data space. Thus for general data every solution is
+isolated and reduced. The $n$ homogeneous equations in
+$\mathbb P^n$ have nonempty intersection by the dimension
+theorem. Their intersection is now proper, and B\'ezout
+gives exactly $2^l$ solutions. This calculation avoids
+a generic smoothness assertion for the projection of
+the incidence.
+\end{proof}
+
+\subsection{Smoothing the same source for all the maps}
+
+\begin{proposition}\label{cor:equivariantpencils}
+Under \eqref{cor:groupconditions} and the supplementary
+assumption on $G$ immediately following it, for each sufficiently
+large $D=am+r$ there exists a smooth connected projective
+curve $C$ of genus at least two with a $G$-action and at
+least $2^{2m+1-r}$ distinct equivariant separable maps
+$u:C\to\mathbb P^1$ of degree $D$ such that
+\[
+                     H^0(C,u^*T_{\mathbb P^1})^G=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Use one set of data from Lemma~\ref{cor:gluecount}.
+Start with projective lines $C_g$ indexed by $g\in G$,
+permuted by left multiplication with their coordinates
+unchanged. For each $i$ identify the point $P_i$ of
+$C_g$ with the point $Q_i$ of $C_{g\gamma_i}$, for all
+$g$. For each $j$ add a single projective line $A_j$
+with the given action of $G$ on the target line. Identify
+$R_j$ of $C_g$ with $g b_j$ on $A_j$ for all $g$.
+These pairwise identifications at distinct smooth points
+give a connected projective nodal curve $C_0$. Connectedness
+follows already from the generators among the $\gamma_i$.
+Every node has trivial stabilizer. The $a+r$ rational
+components and $a(l+r)$ nodes give arithmetic genus
+$1+2am-r$.
+
+Each solution $h$ gives an equivariant map $u_0$ by
+using $g h$ on $C_g$ and the identity on $A_j$.
+The gluing equations are exactly those of the lemma.
+The total degree is $am+r$. Let $\pi:C_0\to T_0=C_0/G$
+be the quotient. It is a torsor on the free locus.
+The normalization of $T_0$ consists of the main line
+and $r$ copies of $P$, with $l$ pairs identified on
+the main line and $r$ attachment nodes. Put
+\[
+                E=(\pi_*u_0^*T_{\mathbb P^1})^G .
+\]
+Write $\nu$ for this normalization. There is an exact
+sequence
+\[
+ 0\longrightarrow E\longrightarrow
+   \nu_*\left(\mathcal O_{\mathbb P^1}(2m)
+               \oplus\bigoplus_{j=1}^r\mathcal O_P(-1)\right)
+     \longrightarrow\bigoplus_{\text{nodes }z}k_z
+     \longrightarrow 0 .
+\]
+In the middle we use the indicated sheaf separately on
+each component. At a node, taking invariants in the
+matching sequence is exact because each orbit there
+is free. Away from the nodes the formula is precisely
+\eqref{cor:groupconditions} on the additional components.
+Thus no exactness of invariants at a ramified point is
+needed. The map on global sections is the square matrix
+of the linearized equations of the lemma, after choosing
+frames. It is invertible. Consequently
+\begin{equation}\label{cor:glueunobstructed}
+                       H^0(T_0,E)=H^1(T_0,E)=0 .
+\end{equation}
+
+We detail the equivariant smoothing because later the
+group order may vanish in the field. Take a projective
+smoothing of $T_0$ over $k[[t]]$ with smooth generic
+fibre \cite{cor:smootht}. On $C_0$ let $U$ be the free
+locus with additional smooth free orbits removed so that
+the complement meets every component. Let $V$ be the
+complement of the nodes. Both opens and their intersection
+are invariant affine curves, since the omitted finite
+sets meet every component. The quotient opens are affine
+as well. Over each $k[t]/(t^s)$ lift $U$ using the unique
+finite \'etale lift of the torsor on $U/G$ to the
+corresponding open of the smoothing \cite[Tag 0BQB]{gen:stacks}.
+On $V$ take the constant deformation with its action.
+These choices glue compatibly to all orders. On the
+overlap the quotient is smooth affine, so the two
+deformations there are isomorphic lifting the previous
+isomorphism by formal smoothness. A lift of an
+isomorphism is again an isomorphism by flatness and
+the filtration by powers of $t$. The torsor
+isomorphism then lifts uniquely. There is just one
+overlap to consider.
+
+This gives a compatible system of flat proper curves.
+Properness holds at each order since it holds on the
+reduction. An ample line bundle on $C_0$ lifts successively
+since $H^2(C_0,\mathcal O_{C_0})=0$. Grothendieck
+algebraization gives a projective curve family
+\cite{cor:algnode}. The compatible automorphisms and
+the maps constructed below give actual maps by the
+relative scheme of morphisms. Indeed all thickenings
+factor through one affine chart containing the given
+closed point, and $k[[t]]=\varprojlim_s k[t]/(t^s)$.
+This also preserves composition and the group relations.
+The family is flat by the formal criterion at the
+special fibre. Its generic fibre is smooth. At smooth
+points of the special fibre this follows from flatness,
+and at each node the completed local family is the one
+from the smoothing of $T_0$, by \'etaleness. In particular
+the relative singular locus there is supported over $t=0$.
+Properness excludes any other generic singularities.
+The generic fibre is geometrically connected, by
+semicontinuity of the dimension of global functions.
+
+Lift each $u_0$ on this one system of curves. Over $U$
+a lift from order $s$ to order $s+1$ is a lift of a
+section of the associated projective-line bundle over
+the affine quotient. It exists by smoothness and
+affineness. Over $V$ one can keep the original map
+constant at the first step. At subsequent steps one
+must lift the map already chosen. In particular, if
+the group order is not invertible, affineness alone
+would not justify an equivariant lift on this open.
+We use the following choice of corrections.
+
+On the main components of $V$ the action permutes copies
+freely, so choose any lift on the identity copy and
+translate it. On the open of $A_j$ in $V$ we are lifting a
+deformation of the identity. It maps into that same
+open because the base is Artinian. If $a$ is invertible,
+average a lift in the affine space of lifts. In the other
+case every invariant regular vector field $v$ on this open
+has a formal equivariant map with that first derivative.
+Here is an explicit construction. In an affine coordinate
+$x$, write $v=v(x)\partial_x$ and put
+\[
+                x'=x+\frac{t v(x)}
+                               {1-t v(x)/(x-x^q)} .
+\]
+At a point with $x\ne x^q$, regard $x^q$ as a fixed
+point at infinity for the affine coordinate
+$y\mapsto 1/(y-x^q)$. In this coordinate the formula
+adds $t$ times the tangent vector at $x$. This description
+is unchanged by projective coordinate transformations
+carrying the chosen infinity to the new infinity, since
+changes between the affine coordinates are affine linear.
+The choice $x\mapsto x^q$ commutes with $G$. At each
+$\mathbb F_q$-point in the open, $v$ vanishes since the
+stabilizer contains a homothety of multiplier different
+from one. The denominator $x-x^q$ has a simple zero,
+so every coefficient is regular. Use $1/x$ at infinity.
+Thus the expression gives compatible equivariant
+automorphisms modulo every power of $t$, reducing to the
+identity. Every finite order deformation of the identity
+can be matched by a product of such automorphisms. After
+matching through order $i-1$ the discrepancy in order $i$
+is an invariant vector field, corrected by the formula
+with $t^i$ in place of $t$. This proves the required
+lifting property on $V$.
+
+The two lifts on the overlap differ by an invariant
+section of $u_0^*T_{\mathbb P^1}$ there, times $t^s$.
+The two-open affine cover of $T_0$ computes the
+cohomology of $E$, so \eqref{cor:glueunobstructed} lets
+us correct the lifts on $U$ and $V$ by invariant sections
+and glue. This works separately for every map on the
+same lifted curve. Passing to the algebraized family
+preserves equivariance.
+
+On the geometric generic fibre the maps have degree $D$
+by flatness, remain distinct by separatedness, and are
+separable by the existence of a nonzero differential on
+a smooth open of the special fibre. The invariant tangent
+space stays zero. For instance any nonzero invariant
+section on the generic fibre could be multiplied by a
+power of $t$ to give a global section with nonzero
+reduction, by properness, finiteness of the section
+module and the exact sequence for reduction modulo $t$.
+Invariance persists because that module is torsion
+free. Formation of the invariant space commutes with
+field extensions as a kernel.
+
+Finally the smooth curve, action and finite list of maps
+over the generic field spread out to a nonempty open of
+an integral base of finite type over $k$. We can arrange
+a smooth proper family of geometrically connected curves,
+and preserve the group relations, degree, distinctness
+and separability by shrinking. To preserve vanishing of
+the invariant spaces first arrange base change in degree
+zero and then use the open rank condition on the map of
+vector bundles with entries $\gamma-1$, $\gamma\in G$.
+Specialize to a closed point of this open. This returns
+all the data over the original algebraically closed field.
+\end{proof}
+
+\subsection{Isolated maps in one fibre}
+
+We use a smooth connected projective curve $B$ of genus
+at least two with a free action of $G$. To recall existence,
+take a projective space on sufficiently many copies of
+the regular representation. The fixed locus of each
+nonidentity element is a union of projective eigenspaces
+of codimension at least two. The quotient has a smooth
+open with finite \'etale torsor complementary to a set of
+codimension at least two. Intersect general sufficiently
+ample hypersurfaces downstairs to obtain a smooth curve
+in that open. Its inverse image is a smooth complete
+intersection curve in the projective space, connected
+by the complete intersection connectedness theorem,
+and of genus at least two by adjunction. This argument
+also works when $a$ is divisible by the characteristic,
+since the constant group scheme is \'etale.
+
+Use the free diagonal actions to form
+\[
+         X=(C\times B)/G,\qquad Y=(\mathbb P^1\times B)/G.
+\]
+Both are smooth projective and $K_X$ is ample by finite
+\'etale pullback. The second is a projective-line
+fibration over $B/G$ and is ruled, for instance by
+Tsen's theorem over the function field of the base.
+Each $u$ of Proposition~\ref{cor:equivariantpencils}
+gives a finite separable map $f_u:X\to Y$ of degree $D$.
+Indeed base change from $B/G$ to $B$ recovers
+$u\times\operatorname{id}_B$. This also proves distinctness.
+For rational cohomology all these product maps have the
+same pullback, since the action in degree two on the
+projective line is determined by $D$. Pullback along
+$C\times B\to X$ is injective by trace, so the same holds
+downstairs. Descent of sections along the torsor gives
+\[
+       H^0(X,f_u^*T_Y)=H^0(C,u^*T_{\mathbb P^1})^G
+                                   \oplus H^0(B,T_B)^G=0 .
+\]
+Thus each is an isolated reduced point.
+
+\begin{proof}[Proof of Theorem~\ref{cor:sharpisolated}]
+Use the four group above. To obtain higher dimensions
+take products on both sides with the same fixed smooth
+curves of genus at least two, and the identity on each.
+Neither the degree nor the tangent calculation changes.
+The lower bound is exponential since $r<4$ and
+$m=(D-r)/4$. The upper estimate is
+Theorem~\ref{cor:uniformexp}. This proves the claim.
+\end{proof}
+
+In this example the coding of the degree by $am+r$ is
+important. The main components alone would only give
+degrees divisible by the group order. Each additional
+component supplies one more degree and replaces one
+quadratic equation by a linear equation.

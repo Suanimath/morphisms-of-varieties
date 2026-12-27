@@ -1,0 +1,436 @@
+\section{Uniqueness for finite maps and an infinite surjective count}
+\label{srf:weightinfitext}
+\roadmap{Can ordinary cohomology distinguish every finite surjection to a
+normal surface even when it fails to bound the number of arbitrary
+surjections?}{Contract three fibres of positive genus and follow their degree-one
+classes into the weight-one part of the second cohomology. For
+finite maps, functoriality of the boundary map lets us compare a
+single holomorphic form on two fibres of a common resolution.
+Products and a finite quotient then move the first weight that
+gives uniqueness to any prescribed level.}
+
+Theorem~\ref{cor:weightgap} separated two ways of counting maps.
+Here the distinction will be between one and infinity. The source
+can have dimension two in both counts. What changes is whether a
+curve on it is allowed to map to a singular point of the target.
+
+\begin{theorem}\label{srf:weightinfinite}
+There exists a normal complex projective surface $Y$ with
+exactly three singular points such that
+\[
+               M_\infty^{\rm fin}(Y)=1,\qquad
+               M_\infty^{\rm sur}(Y)=M_0^{\rm fin}(Y)=\infty .
+\]
+For finite surjections it suffices to compare ordinary $H^1$
+and the restriction of the ordinary pullback to $W_1H^2(Y)$.
+Arbitrarily large lists of distinct surjections with identical
+ordinary pullback occur on smooth projective surface sources.
+\end{theorem}
+
+\begin{proof}
+\emph{Three exceptional curves of positive genus.}
+Choose an elliptic curve $E$ with a point $\epsilon$ of order
+two, a hyperelliptic curve $C$ of genus at least two with
+involution $\iota$, and a fixed point $p$ of $\iota$. Set
+\[
+ A=E/\langle\epsilon\rangle,\qquad
+ Q=(E\times C)/\langle(e,c)\mapsto(e+\epsilon,\iota c)\rangle .
+\]
+Write $\ell:E\to A$ for the isogeny. The smooth surface $Q$
+has a fibration over $A$ whose base change to $E$ is $E\times C$.
+Choose distinct $a_1,a_2,a_3$ in $A$ and lifts $e_j$ in $E$.
+Blow up $Q$ at the three points represented by $(e_j,p)$
+to get $S$. The three strict transforms $\Gamma_j$ of the
+fibres over $a_j$ are disjoint copies of $C$ of square $-1$.
+Fix the identifications with $C$ using these particular $e_j$.
+
+There is a projective birational contraction
+$\rho:S\to Y$ of precisely the $\Gamma_j$ to distinct points
+$y_j$ on a normal projective surface. We verify projectivity.
+Upstairs on $E\times C$ let $D_E$ be the sum of the six
+points of $E$ over the $a_j$. Blow up $(e,p)$ for these six
+values of $e$ and denote the exceptional curves by $F_e$.
+Use the pullback of
+\[
+            L\boxtimes\mathcal O_C(bp)
+\]
+twisted by $-b\sum_e F_e$, where $b\ge2g(C)$ and
+$\deg L>6b+1$. The system is free. The defining section
+of $bp$ times sections of $L$ generates off $E\times\{p\}$
+away from the exceptional curves. Sections from
+$L(-bD_E)\boxtimes\mathcal O_C(bp)$ generate away from the
+six fibres. At each centre the two systems give the pure
+$b$th powers of the two parameters on the exceptional line.
+For a curve $T$ on the product other than the six fibres,
+the multiplicity at each centre is at most $T\cdot D$,
+where $D$ is the numerical class of a fibre over $E$.
+Thus its strict transform has degree at least
+\[
+          (\deg L-6b)D\cdot T+b(E\times\{p\})\cdot T>0.
+\]
+Each exceptional line has degree $b$. Since the line bundle has
+square $2b\deg L-6b^2>0$, its morphism has two-dimensional image.
+In the Stein factorization the first map is then birational and
+contracts exactly the six strict fibres.
+The projection to $E$ and the involution both descend, since
+the contracted fibres are preserved as a collection and
+the contraction has normal target and connected fibres.
+The involution is still free by its action on $E$. Taking
+the finite quotient gives $\rho$ and a map $u:Y\to A$.
+Each $y_j$ is singular since a curve contracted to a smooth
+surface point by a birational morphism of smooth surfaces
+is rational. Off the three points $\rho$ is an isomorphism.
+
+\emph{Cohomology and unrestricted surjections.}
+With $\Gamma=\coprod_j\Gamma_j$, restriction
+$H^1(S)\to H^1(\Gamma)$ vanishes. Indeed
+$H^1(S)$ comes from $A$ since $H^1(C)^\iota=0$.
+The sequence of the contraction, as in
+Theorem~\ref{cor:weightgap}, gives
+\[
+        H^1(Y)=u^*H^1(A),\qquad
+        \partial:H^1(\Gamma)\xrightarrow{\ \sim\ }W_1H^2(Y).
+\]
+The boundary map for $(S,\Gamma)$ gives the isomorphism
+via the identifications
+\[
+            H^2(S,\Gamma)\simeq
+          H^2(Y,\{y_1,y_2,y_3\})\simeq H^2(Y).
+\]
+
+To see what cohomology misses, fix $l>0$. Choose a function $v:C\to\mathbb P^1$ with pole divisor $mp$, using Riemann--Roch for $m$ large. Choose distinct constants $b_i$ and normalize a component of the fibre product of the maps $v+b_i$ that dominates $\mathbb P^1$. Denote the resulting smooth curve by $D$ and its projections by $h_i:D\to C$. The functions $v h_i+b_i$ are all the same, say $w$. Thus no two $h_i$ coincide, while
+\[
+                       m h_i^*p=w^*(\infty)
+\]
+is independent of $i$. In particular the $h_i$ have equal degree. The resulting maps
+$E\times D\to Q$, given by $(e,t)\mapsto[e,h_i(t)]$,
+are distinct surjections with the same pullback. Indeed
+\[
+                H^*(Q)=H^*(E)\otimes H^*(C)^\iota
+\]
+via pullback to the product. The inverse ideals of the
+three blowup centres are the same for all $i$. Near either
+lift of a centre they are generated by a parameter at the
+chosen point of $E$ and an equation of $h_i^*p$.
+On a common smooth projective resolution of their lifts to
+$S$ the exceptional classes therefore also have identical
+pullbacks. The blowup formula gives equality in every degree.
+Composing with $\rho$ preserves distinctness and yields
+surjections to $Y$. This proves the infinite counts by
+Theorem~\ref{cor:weightcounts}.
+
+\emph{Common elliptic coordinate up to translation.}
+Let $f_1,f_2:X\to Y$ be finite surjections from an integral
+normal projective surface satisfying the two equalities in
+the theorem. Then $u f_2=u f_1+t$ for some $t\in A$.
+Indeed their difference pulls back no invariant differential
+on a resolution, so is constant. Choose a connected component
+$X'$ of the finite \'etale base change of $X$ by $\ell$
+using $u f_1$. It is normal, finite and surjective over $X$.
+Keep the notation $f_i$ for the resulting finite maps to $Y$.
+Write $a:X'\to E$ for the chosen lift of $u f_1$, and take
+any $\widetilde t$ above $t$, choosing zero if $t=0$.
+The two lifts to $E$ are then $a,a+\widetilde t$.
+
+Choose a projective resolution $r:Z\to X'$ resolving also
+the rational lifts of $f_i$ to $S$. Write $g_i:Z\to S$ for
+the resulting morphisms, so $\rho g_i=f_i r$. Via
+$Q\times_A E=E\times C$, the composites to $Q$ lift to
+\[
+                 (a,h_1),\qquad (a+\widetilde t,h_2)
+                         \quad\text{on }Z,
+\]
+where $a$ also denotes its composite with $r$.
+Both maps to the product are dominant, since their composites
+with the finite projection to $Q$ are dominant.
+The special case $t=0$ uses the very same $E$-coordinate,
+which fixes the identification of both copies of $C$ over $e_1$.
+
+
+\emph{The exact sequence on the common resolution.}
+The support on which we compare the two maps must be the same for
+both of them. Choose a finite set $\Sigma\subset X'$ containing the
+images of all exceptional curves of $r$ and all $f_i^{-1}(y_j)$.
+Here finiteness is essential. A surjection contracting a curve to
+$y_j$ would require that entire curve in $\Sigma$. Set
+\[
+ F=(r^{-1}\Sigma)_{\rm red},\quad
+ \Sigma_i=\{y_1,y_2,y_3\}\cup f_i(\Sigma),\quad
+ \Gamma^{(i)}=(\rho^{-1}\Sigma_i)_{\rm red}.
+\]
+The latter set is $\Gamma$ with at most finitely many isolated
+points added. For each $i$ use the diagram of pairs
+\[
+ \begin{array}{ccc}
+ (Z,F)&\xrightarrow{g_i}&(S,\Gamma^{(i)})\\
+ {\scriptstyle r}\downarrow &&\downarrow{\scriptstyle\rho}\\
+ (X',\Sigma)&\xrightarrow{f_i}&(Y,\Sigma_i).
+ \end{array}
+\]
+On relative cohomology the vertical arrows induce isomorphisms
+because both identify the open complements. The degree-two
+relative groups on the bottom row identify with absolute
+cohomology because the indicated subsets are finite.
+The resulting naturality diagram of exact sequences is
+\[
+ \begin{array}{ccccccl}
+ H^1(S)&\to&H^1(\Gamma^{(i)})&\to&H^2(S,\Gamma^{(i)})&\to&H^2(S)\\
+ \downarrow&&\downarrow&&\downarrow&&\downarrow\\
+ H^1(Z)&\to&H^1(F)&\to&H^2(Z,F)&\to&H^2(Z).
+ \end{array}
+\]
+The third vertical arrow is $f_i^*$ under the identifications
+above. Restriction from $\Gamma^{(i)}$ to $\Gamma$ identifies
+their $H^1$ and preserves the boundary map to $H^2(Y)$ by
+naturality under enlargement of the finite set.
+
+Fix $\alpha\in H^0(C,\omega_C)$. On $\Gamma$ put $\alpha$
+on $\Gamma_1$ and zero on the other two curves, obtaining
+$\gamma\in H^1(\Gamma,\mathbb C)$. Since the $f_i^*$ agree
+on $\partial\gamma$, exactness gives a class in
+$H^1(Z,\mathbb C)$ restricting to
+$g_1^*\gamma-g_2^*\gamma$ on $F$, using the preceding
+identifications. Take its $(1,0)$-part $\beta$ on the smooth
+surface $Z$. For each irreducible component $T$ of dimension one in
+$F$, pull further to its normalization. We obtain
+\begin{equation}\label{srf:weightrestriction}
+             \beta|_T=(g_1^*\gamma-g_2^*\gamma)|_T .
+\end{equation}
+Indeed on that smooth curve both terms on the right have type
+$(1,0)$, with a constant map contributing zero. This argument
+does not assume purity of $H^1(F)$.
+
+\emph{Comparison on different fibres.}
+For holomorphic one-forms $\eta,\xi$ on $Z$ write
+\[
+     (\eta,\xi)_e=
+         \sum_T m_T\int_{\widetilde T}
+                      i\eta|_{\widetilde T}\wedge
+                          \overline{\xi|_{\widetilde T}},
+          \qquad a^*e=\sum_T m_T T ,
+\]
+Indeed this sum pairs the closed form $i\eta\wedge\overline{\xi}$
+with the cycle class of $a^*e$. It is independent of $e$ because
+all points of $E$ have the same cohomology class. For $\eta=\xi$
+each summand is nonnegative. Even a nonreduced fibre presents no
+difficulty here. Its multiplicities $m_T$ are positive, so the sum
+vanishes exactly when the restriction vanishes on the normalization
+of every component. This also covers disconnected fibres.
+
+If $e$ lies above any $a_j$ and $h_1$ is nonconstant on a
+component $T$ of $a^*e$, then $g_1(T)=\Gamma_j$. Indeed
+the only other component over $a_j$ in $S$ is the exceptional
+line over the blown-up point and has constant $C$-coordinate.
+As $f_1$ is finite and $\rho$ contracts $\Gamma_j$,
+$r(T)$ is a point above $y_j$ and $T\subset F$. The same
+observation applies to $h_2$ when $\ell(e)+t$ is a mark.
+At $e=e_1$ we have
+\[
+                   (g_1^*\gamma)|_T=(h_1^*\alpha)|_T
+                              \quad(T\subset F\cap a^{-1}(e_1)).
+\]
+For $t=0$ the identical formula holds for $g_2,h_2$.
+At fibres with $\ell(e)\ne a_1$ the $g_1$ term is zero
+on every such $T$, and with $\ell(e)+t\ne a_1$ the $g_2$
+term is zero. Thus the calculation never identifies an
+unspecified lift with the fixed $e_1$.
+
+Suppose first that $t\ne0$. Choose $j\in\{2,3\}$ with
+$a_j+t\ne a_1$. By \eqref{srf:weightrestriction},
+\[
+                (\beta,h_1^*\alpha)_{e_j}=0 .
+\]
+Indeed each component where $h_1$ is nonconstant lies in $F$
+and neither term contributes there. At $e_1$ only the first
+term can contribute, giving
+\[
+       (\beta,h_1^*\alpha)_{e_1}
+                     =(h_1^*\alpha,h_1^*\alpha)_{e_1}.
+\]
+The last number is positive for $\alpha\ne0$, by computing
+on a general fibre and using dominance of $(a,h_1)$.
+This contradicts constancy and proves $t=0$.
+
+Now set $\xi=h_1^*\alpha-h_2^*\alpha$. At both $e_1$ and $e_2$
+every component on which $\xi$ can be nonzero is in $F$.
+Hence
+\[
+               0=(\beta,\xi)_{e_2}
+                 =(\beta,\xi)_{e_1}=(\xi,\xi)_{e_1}.
+\]
+On a general smooth fibre of $a$ the two maps therefore
+pull back all holomorphic one-forms identically. On each of
+its components the restrictions are nonconstant. Indeed
+the complements of the finite loci of the two dominant maps
+to the product have dimension at most one in $Z$, so contain
+no general fibre component. The maps to $C$ on each component
+coincide by the curve argument in Theorem~\ref{cor:weightgap},
+using complex conjugation for the other half of $H^1$.
+Thus $h_1=h_2$ on $Z$. The common $E$-coordinate gives equal
+maps to $Q$, hence to $Y$ by birationality and dominance.
+Equality descends along $Z\to X'\to X$. Normalizing first
+gives the identical uniqueness conclusion for an integral
+nonnormal source as well.
+\end{proof}
+
+
+\subsection{Products and the position of the first finite count}
+The surface above has one decisive step in its weight filtration.
+To place the same step at a higher weight, we need to know exactly
+how independent choices of maps behave under products. The
+essential point is that the separate Stein factorizations still
+give a finite surjection onto their product.
+
+\begin{proposition}[Products of finite-map fibres]\label{srf:weightproducts}
+Let $Y_i$ be finitely many normal projective varieties over
+$\mathbb C$. For a finite surjection $f:X\to\prod_iY_i$ with
+$X$ normal and integral, write $f_i=p_i c_i$ for the Stein
+factorizations of its coordinates, $c_i:X\to S_i$.
+For each $0\le j\le\infty$, the fibre of the $P_j$-action
+of $f$ among finite surjections is naturally the product of
+the fibres of the $P_j$-actions of the finite maps $p_i$.
+In particular, for $\ast$ equal to $\mathrm{fin}$ or $\mathrm{sur}$,
+\[
+             M_j^{\ast}\bigl(\textstyle\prod_iY_i\bigr)
+                           =\prod_i M_j^{\ast}(Y_i).
+\]
+\end{proposition}
+\begin{proof}
+The map $c=(c_i):X\to\prod_i S_i$ is finite, since $f$ is finite
+and $c$ is proper with finite fibres. It is surjective since
+$\dim X=\sum_i\dim S_i$. For any competitor $g$ with the same
+$P_j$-action, its coordinates have the same $P$-actions as those
+of $f$. Thus $g_i=q_i c_i$ with $q_i:S_i\to Y_i$ finite by
+the common Stein factorization. Since pullback by $c$ is
+injective on $P_j$ by Theorem~\ref{cor:weightcounts},
+the two product maps $(p_i)$ and $(q_i)$ agree on $P_j$.
+Restricting to classes from a single coordinate gives the
+required equality for that coordinate. Conversely such
+coordinate equalities give equality on $P_j$ of the products
+by K\"unneth and multiplicativity. Indeed the quotient
+algebra is generated by the pullbacks of the factor algebras.
+Composing with $c$ gives every required competitor, with
+distinct tuples giving distinct maps. This proves the
+fibre formula. Products of independent lists on the factors
+give the matching lower bound for the optimum. The surjective
+formula follows by using the finite formula for $j=0$ and
+Theorem~\ref{cor:weightcounts}. The optimal counts still allow
+nonnormal integral sources by that theorem.
+\end{proof}
+
+\begin{theorem}[An arbitrary first finite weight test]
+\label{srf:weightjump}
+For every $r\ge1$ there is a normal projective variety $V_r$
+of dimension $2r$ with
+\[
+           M_j^{\rm fin}(V_r)=
+                 \begin{cases}
+                    \infty & 0\le j<r,\\
+                    1      & r\le j\le\infty ,
+                 \end{cases}
+       \qquad M_j^{\rm sur}(V_r)=\infty .
+\]
+\end{theorem}
+\begin{proof}
+Write $Y_*$ for the surface of Theorem~\ref{srf:weightinfinite}.
+It has an involution $\sigma$ induced by $(e,c)\mapsto(e,\iota c)$.
+This involution preserves the three centres and their contracted
+fibres. On $Q$ it acts trivially on cohomology by the product
+calculation, and it fixes the exceptional classes of $S$.
+It therefore acts trivially on $P(Y_*)$. On $W_1H^2(Y_*)$
+it acts by $-1$, by the three copies of $H^1(C)$. These are
+all the lower weights. Indeed the restriction $H^2(S)\to
+H^2(\Gamma)$ is onto by the exceptional classes at the three
+centres, just as in Theorem~\ref{cor:weightgap}.
+
+Let $Y_2$ denote the surface of Theorem~\ref{cor:weightgap}
+for $m=2$. Its involution has the same description on the
+weights. Form
+\[
+       T=Y_*\times Y_2^{r-1},\qquad
+       K=\ker\big((\mu_2)^r\xrightarrow{\mathrm{product}}\mu_2\big),
+                      \qquad V_r=T/K .
+\]
+For $r=1$ this is the preceding example. For a class in degree $i$
+of weight $w$ call $i-w$ its weight difference. In each factor the
+trivial character has difference zero and the sign character has
+difference one. In the tensor product a character is trivial on $K$
+precisely when its signs are all trivial or all nontrivial. Taking
+$K$-invariants leaves differences $0,r$ on $V_r$.
+for $j<r$ one has $P_j(V_r)=P(V_r)$. Products of arbitrarily
+long lists of finite surjections with equal $P$ into $Y_*$
+and the identity on $Y_2^{r-1}$, followed by the quotient,
+remain distinct. Indeed no nonidentity element of $K$ acts
+trivially on all the last $r-1$ factors, whose general
+points have trivial stabilizer. This proves the infinite
+counts.
+
+For $j\ge r$ we have $P_j(V_r)=H^*(V_r)$. Consider two
+finite surjections from a common normal integral projective
+source with the same ordinary pullback. After one common
+finite surjective base change of the source with normal
+integral total space $X$, lift them to $T$. To do so, take
+a component of the fibre product of the two pullbacks of
+$T\to V_r$ dominating the source and normalize it. Both lifts
+are finite and surjective by finiteness of the original
+maps and the dimension equality. Their $P$-actions agree,
+since the quotient is a $P$-isomorphism.
+
+On each of the last $r-1$ coordinates the two lifted maps
+differ by a sign, by Theorem~\ref{cor:weightgap} applied to
+surjections. Prescribe these $r-1$ signs and put their
+product in the first coordinate. This gives an element of
+$K$. Composing the second lift with it aligns all the last
+coordinates without changing the map to $V_r$. Write
+$B=Y_2^{r-1}$, denote the common map to $B$ by $h$, and write
+the first coordinates as $d_1 c,d_2 c$ with common connected
+Stein part $c:X\to S$ and $d_i:S\to Y_*$ finite surjective.
+As in Proposition~\ref{srf:weightproducts},
+\[
+                        (c,h):X\longrightarrow S\times B
+\]
+is a finite surjection. In particular pullback along it is
+injective on \emph{ordinary} cohomology, so that $d_1,d_2$
+agree on $H^1(Y_*)$ by the invariance of these classes.
+
+Take a nonzero rational tensor
+$\xi\in W_1H^2(Y_2)^{\otimes(r-1)}\subset H^{2r-2}(B)$.
+For every $\gamma\in W_1H^2(Y_*)$ the class
+$\gamma\boxtimes\xi$ is invariant under $K$ and hence pulls
+back from $V_r$. We obtain
+\[
+          (c,h)^*\big((d_1^*\gamma-d_2^*\gamma)
+                                     \boxtimes\xi\big)=0 .
+\]
+Injectivity and K\"unneth give $d_1^*\gamma=d_2^*\gamma$.
+Theorem~\ref{srf:weightinfinite} now gives $d_1=d_2$.
+Projecting back to the quotient and descending equality along
+the finite base change proves uniqueness.
+\end{proof}
+
+\begin{corollary}[The possible sequences]\label{srf:weightpatterns}
+A sequence indexed by $0,1,\ldots,\infty$ occurs as
+$\big(M_j^{\rm fin}(Y)\big)_j$ for a normal complex projective
+variety precisely in one of the following cases.
+\begin{enumerate}
+\item All entries are infinite.
+\item An initial segment of infinite entries, possibly empty,
+is followed by positive integers, each dividing its predecessor
+among the finite entries. The sequence is eventually constant
+with eventual value equal to the entry at $\infty$.
+\end{enumerate}
+In both cases $M_j^{\rm sur}(Y)=M_0^{\rm fin}(Y)$ for every $j$.
+\end{corollary}
+\begin{proof}
+Necessity follows from the nested subgroups of
+Theorem~\ref{cor:weightcounts} and boundedness of the weight
+filtration on the finitely many cohomology groups of $Y$.
+The projective line realizes the first case by automorphisms.
+For the second case replace the infinite entries by the first
+finite integer, and apply Theorem~\ref{cor:weightprofile}
+to the resulting finite-valued sequence, taking successive
+ratios as the factors and the last value as the constant
+factor. If there were $r>0$ infinite entries, take the product
+with $V_r$ by Proposition~\ref{srf:weightproducts}.
+\end{proof}
+

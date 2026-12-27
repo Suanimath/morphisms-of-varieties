@@ -1,0 +1,396 @@
+\section{All images, including inseparable ones}\label{cor:posall}
+\roadmap{How many nonconstant maps can share one pullback when the target or its image is singular and the maps can be inseparable?}
+{We count distinct lifts over translates of the generic point of the projected image. For projective sources we must also transport integration on curves, which uses total degree. We normalize a reduced geometric generic curve and spread its maps before comparing the resulting functionals.}
+
+Let $Y$ have positive dimension $n$. Keep $\nu:V\to Y$
+and $a:V\to A$ from Theorem~\ref{cor:posvisible}. Write
+$W=a(V)$ for the constructible image and put
+\[
+ E=\{v\in V:\dim_v a^{-1}(a(v))>0\}.
+\]
+Thus $a$ is quasi-finite outside $E$. We write
+$T+D\subseteq_{\rm gen}W$ if the addition map sends a
+dense open of $T\times D$ into $W$. The closure of $W$
+alone would lose this condition. For a closed integral
+$r$-fold $T\subset A$ with generic point in $W$, put
+$\Omega_T=\overline{k(T)}$, write $\eta_T$ for its
+chosen geometric generic point and define
+\[
+ \mathcal L_T=
+ \{\,\nu(y): y\in V(\Omega_T),\
+              a(y)=\eta_T+t\text{ for some }t\in A(k)\,\}.
+\]
+The set records distinct values on $Y$. For a curve $T$ and
+projective $Y$ define the functional $\xi_{z,R}$ on $H_R^2(Y)$
+for $z\in\mathcal L_T$ by
+\begin{equation}\label{cor:posxi}
+          \xi_{z,R}(\gamma)=
+          \frac{\int_B f_z^*\gamma}{[k(B):k(T)]}.
+\end{equation}
+Here $B$ is the smooth projective curve of a finite field of
+definition and $f_z:B\to Y$ extends $z$. Trace takes values
+in the appropriate Tate line. The denominator is the full
+field degree, since trace after pullback multiplies by this
+degree. This also proves independence of the choice of $B$.
+
+Let $B_{r,\ell}(Y)$ denote the supremum of the sizes of
+sets of distinct maps with equal $H_\ell^1$-pullback and
+image dimension at least $r$, allowing any common integral
+source. On projective $Y$ we can also restrict to projective
+sources and use either realization $R$. In that setting let
+$N_R(Y)$ be the supremum for agreement in \emph{all}
+positive degrees on all nonconstant maps. Recall that
+$P_R$ on projective varieties is the quotient by the classes
+killed on a projective surjection. As before an unbounded
+supremum is denoted by infinity.
+
+\begin{theorem}\label{cor:poscount}
+For every $1\le r\le n$ the following hold.
+\begin{enumerate}
+\item $B_{r,\ell}(Y)$ is independent of $\ell$. It is unchanged
+if one uses only smooth affine $r$-fold sources and rank $r$.
+For projective $Y$ the same number is obtained on smooth
+projective $r$-folds using $H_R^1$ or $P_R^1$ for any $R$,
+and on arbitrary projective sources using either test.
+\item The number is finite exactly when $\dim E<r$ and there
+is no integral $r$-fold $T$ and integral curve $D$ in $A$
+with $T+D\subseteq_{\rm gen} W$. When $\dim E<r$ it equals
+$\sup_T\#\mathcal L_T$, allowing infinity. In all cases,
+with $q=\dim A$,
+\[
+ B_{r,\ell}(Y)=\infty\quad(q\le n),\qquad
+ B_{r,\ell}(Y)\ge 1+\left\lfloor\frac{n-r}{q-n}\right\rfloor
+                      \quad(q>n).
+\]
+\item For arbitrary sources, including open ones, the
+supremum for the full $H_\ell$-action on nonconstant maps
+is $B_{1,\ell}(Y)$.
+\item For projective $Y$ the number $N_R(Y)$ is unchanged by
+testing only degrees one and two, by replacing ordinary
+cohomology by $P_R$, or by using only smooth projective
+curve sources. It is finite precisely when $B_{1,\ell}(Y)$
+is finite. If $a$ is finite onto its image, then
+\[
+              N_R(Y)=\sup_{T,\xi}
+                   \#\{z\in\mathcal L_T:\xi_{z,R}=\xi\}.
+\]
+For a normal projective target this is equivalently
+\[
+       \sup_{T,\xi}\ \sum_{t\in A(k)}
+         \ \sum_{\substack{Z\subset Y\ \mathrm{integral\ curve}\\
+                a(Z)=T+t,\ [Z]_R/e_Z=\xi}}
+                          e_Z^{\rm sep}.
+\]
+Here $[Z]_R$ means integration on the normalization of $Z$,
+$e_Z=[k(Z):k(T+t)]$ and $e_Z^{\rm sep}$ is the separable
+degree.
+\end{enumerate}
+\end{theorem}
+
+The two degrees in the last line have different roles. The
+number of choices is separable. The normalization of a
+cohomological class uses the total degree. Even the degree-one
+part of the result involves no separability assumption on the
+individual morphisms.
+
+\begin{proof}[Proof of the rank and open-source assertions]
+We may work one finite list at a time since all suprema
+are taken in the extended natural numbers. To reduce image
+dimensions at least $r$ to exactly $r$, use the dimension
+argument from Theorem~\ref{cor:markother}. Intersect a smooth
+quasi-projective dense open by successive general hyperplanes
+and shrink to an affine open at the end. Distinctness persists
+by avoiding containment in finitely many proper equalizers.
+This procedure also works starting from projective sources
+and maps equal on $P_\ell^1$, since one can first take a
+smooth projective alteration. For projective endpoints in
+either realization start with such an alteration and cut
+to dimension $r$ by smooth projective hyperplanes.
+
+After lifting to $V$ on a common cover, the composites with
+$a$ are translates by Theorem~\ref{cor:posvisible}. Such
+lifts need not exist on the original source, since the image
+may lie in the nonnormal locus. For each generic value choose
+a geometric point over it in the finite normalization. All
+these choices are defined over a common finite extension of
+the source field, possibly inseparable. Work on a smooth
+affine open of a model of this extension. For projective
+endpoints take the closure of the simultaneous graph and
+a smooth projective alteration. Conversely a finite list of points of
+$\mathcal L_T$ can be defined, with its lifts, over a common
+finite extension of $k(T)$. Realize it on a smooth affine
+model, or on a common smooth projective alteration of the
+graph closure in the projective case. The projections to $A$
+differ by translations there. This gives equal first
+cohomology actions for the indicated realizations.
+
+If $\dim E<r$, every rank-$r$ image on $V$ retains dimension
+$r$ on $A$. Taking $T$ to be the closure of the first
+projected image, the source field after slicing is finite
+over $k(T)$, so the procedures give exactly the formula
+with $\mathcal L_T$. We next bound the translations in
+the absence of $T+D\subseteq_{\rm gen}W$.
+For completeness, decompose $W$ into finitely many locally
+closed sets $Z_j\setminus B_j$. The translations in question
+for one piece form
+\[
+   \bigcap_{x\in T(k)}(Z_j-x)
+               \ \smallsetminus\
+   \bigcap_{x\in T(k)}(B_j-x).
+\]
+A positive-dimensional piece of this set supplies the curve
+$D$. Isolated points are uniformly bounded by the degrees of
+the $Z_j$ in the equivariant projective bundle compactification
+and the successive hypersurface cuts of
+Theorem~\ref{cor:quasicriterion}. That proof uses only
+proper intersections with hypersurfaces and preservation
+of degree by a connected group, both valid here. The number
+of lifts above a generic translate is bounded by quasi-finiteness
+off $E$. Conversely any generic sum gives arbitrarily many
+lifts by translating a generic point of $T$. One may first
+translate $T$ by a fixed general point of $D$ so its own
+generic point belongs to $W$. The finite map $\nu$ can
+identify at most a bounded number at a time.
+
+If $\dim E\ge r$, take an integral $r$-fold in $V$ whose
+image in $A$ has dimension $<r$. Indeed a component of $E$
+of dimension at least $r$ has positive general fibre dimension
+$h$ over its image. Through a general point of that component
+a positive-dimensional irreducible piece of the fibre lies
+entirely in $E$, hence in that component. If $h\ge r$, cut
+inside a fibre. Otherwise restrict over a subvariety of
+dimension $r-h$ in the constant fibre dimension locus and
+take a component dominating it. Choose a relative
+transcendence basis of this
+$r$-fold over its image. Translations of one variable of the
+basis and a common finite extension of the resulting fields
+give arbitrarily many distinct maps with the same projection
+to $A$. This is the function field argument of
+Theorem~\ref{cor:rankonecriterion}, valid also when some
+extensions are purely inseparable. Passing through $\nu$
+again has bounded loss.
+
+For the numerical lower bound we may thus suppose
+$\dim E<r$. On the product of $l$ copies of an open of
+$V$ where $a$ is quasi-finite and $\nu$ is injective,
+take all differences from the first projected coordinate.
+The general fibre has dimension at least $ln-(l-1)q$,
+and each of its projections is quasi-finite since the
+differences are fixed. A component meeting the open of
+pairwise distinct values can be sliced to dimension $r$
+whenever $ln-(l-1)q\ge r$. The resulting maps have equal
+degree-one pullback by translation. Taking arbitrary $l$
+for $q\le n$, or the largest such $l$ otherwise, proves
+the bound and finishes assertions 1 and 2.
+
+Finally a smooth affine curve has zero ordinary $\ell$-adic
+cohomology above degree one, by duality and vanishing of
+degree-zero compactly supported cohomology. The rank-one
+reduction gives assertion 3.
+\end{proof}
+
+\subsection{Transporting degree two without generic smoothness}
+For projective sources we also have to compare the pullback
+on $H_R^2$. A general fibre of a proper map in characteristic
+$p$ can be nonreduced even when both endpoints are smooth.
+We will normalize a reduced geometric generic curve and
+spread it out. First we check that a smooth proper family
+of curves transports the relevant linear functional, even
+over a singular base.
+
+\begin{lemma}\label{cor:familycurve}
+Let $\mathcal C\to B$ be a smooth projective family of
+geometrically integral curves with $B$ an integral variety.
+For a map $h:\mathcal C\to Y$ to a projective variety,
+the functionals $\gamma\mapsto\int_{\mathcal C_b}h_b^*\gamma$
+on $H_R^2(Y)$ are constant at all closed points of $B$.
+\end{lemma}
+\begin{proof}
+Any two closed points on an integral affine variety of
+positive dimension lie on an integral curve. Indeed use
+successive general sections of high degree through the
+points. The system embeds the complement of the two
+points, so Bertini irreducibility applies there. The
+dimension theorem places the specified points in the
+closure of each positive-dimensional cut, and one may
+take reduced structures. On an arbitrary integral variety,
+connect two points by a chain of such curves using affine
+neighbourhoods and a closed point in their intersection.
+The case of dimension zero is immediate.
+
+Pull the family back to the normalization of one of these
+curves. Its total space is now a smooth surface and the
+maps are still defined on it. Compactify the graph over a
+smooth completion of the base, and resolve this surface
+without modifying its smooth open \cite{pw:surface}.
+The two smooth fibres on the resulting smooth projective
+surface have the same cohomology class, since each is
+the pullback of a point of the base. Cup with the pullback
+of $\gamma$ and integrate. The projection formula for
+the fibre inclusions proves the assertion in both
+realizations, even for singular $Y$.
+\end{proof}
+
+\begin{proof}[Proof of assertion 4 of Theorem~\ref{cor:poscount}]
+A smooth projective alteration followed by a general complete
+intersection curve preserves a finite list of distinct
+nonconstant maps. Equalities on $P_R$ persist on this smooth
+curve, where $P_R=H_R$ and all degrees above two vanish.
+Conversely equality on all of $H_R$ implies equality on its
+functorial quotient $P_R$. This gives the reductions of the
+supremum, including the version starting from degrees one
+and two alone.
+
+If $a$ is finite, place the generic points and their lifts
+over a common finite field extension of $k(T)$. On its smooth
+projective curve model the integral for each point equals
+its functional in \eqref{cor:posxi} multiplied by the same
+degree over $k(T)$. Equality on $H_R^2$ is therefore exactly
+equality of these functionals. For normal $Y$ a specified
+$Z$ gives $e_Z^{\rm sep}$ geometric generic values, each
+with functional $[Z]_R/e_Z$. The projected value determines
+$t$ and the closure of the value in $Y$ determines $Z$,
+so no value is counted twice.
+
+If $a$ contracts a curve, take its smooth projective model,
+choose a nonconstant function on it, and compare covers
+obtained by postcomposition with many distinct automorphisms
+of $\mathbb P^1$. On a common finite cover of $\mathbb P^1$
+the maps back to this curve are distinct, of equal total
+degree. Their degree-one pullbacks from $Y$ vanish and the
+degree-two pullbacks agree. Composition with $\nu$ has bounded
+loss as before.
+
+It remains to prove unboundedness when $a$ is finite and
+$C+D\subset W$ for two curves. Normalize $C,D$ to obtain
+$C',D'$, and pull $V$ back to $C'\times D'$ by addition.
+Over an algebraic closure of $k(D')$ take a component
+dominating $C'$ and normalize its reduction. This is a
+smooth projective curve mapping finitely onto $C'$ and
+mapping to $V$. The curve and maps descend to a finite,
+possibly inseparable extension of $k(D')$. Spread them over
+an open of the normalization of $D'$ in this extension.
+After shrinking we have a smooth projective family as in
+Lemma~\ref{cor:familycurve}. The degrees over $C'$ are
+constant by the lemma applied to a point class. The maps
+to $Y$ have identical functionals as well.
+Take many members over distinct points of $D$ and use a
+common finite cover of $C'$ dominating them. The degrees
+from that cover to the members are equal. Their projections
+to $A$ are translates by distinct constants. The degree-one
+actions therefore agree by Theorem~\ref{cor:posvisible},
+and the degree-two actions agree by the lemma. Projection
+by $\nu$ identifies at most a bounded number of maps,
+since its geometric fibres have uniformly bounded size.
+This proves unboundedness and the remaining equivalence.
+\end{proof}
+
+\subsection{A lower bound that survives inseparability}
+In degree one the difference map gave a lower bound by a
+dimension count. To retain degree two on projective sources,
+we arrange that a permutation of the target factors moves
+the chosen curve inside a family on which the integration
+functionals are constant.
+
+\begin{corollary}\label{cor:poslower}
+For projective $Y$ write $q=\dim A$. If $q\le n$ then
+$N_R(Y)=\infty$. If $q>n$ then
+\[
+                   N_R(Y)\ \ge\
+                   \left\lceil\frac{n}{q-n}\right\rceil .
+\]
+In particular uniqueness in all positive image dimensions
+requires $q\ge2n$.
+\end{corollary}
+\begin{proof}
+Assume $a$ finite. On $V^l$ consider the difference map of
+Theorem~\ref{cor:diffbound}. It suffices to show that a
+positive generic fibre dimension $h$ gives at least $l$
+distinct maps from a single smooth projective curve with
+equal actions. Here $l\ge2$, and we use that the generic
+point of $V^l$ gives pairwise distinct values in $Y$.
+
+To account for possible inseparability, let $B$ be the
+normalization of the image in the relative algebraic closure
+of its field in $k(V^l)$. The map from $V^l$ factors through
+$B$ by normality. The geometric generic fibre over $B$
+has irreducible support. Indeed the generic field contains
+no new separable algebraic elements of the base, so tensoring
+with a separable closure leaves it integral. The remaining
+extension is purely inseparable and preserves irreducibility.
+Permutations act on $B$ since they change the list of
+differences by an invertible integral transformation.
+
+Choose a permutation-invariant very ample bundle on $V^l$.
+Use $h-1$ independent hyperplanes in its complete system,
+with ordered parameter space $P$. On the reduced geometric
+generic fibre the resulting generic section curve is integral
+after reduction by Bertini irreducibility. Each projection
+has one-dimensional image since $a$ is finite and all
+differences are fixed. The curve meets the distinct-value
+open since that open is dense in the geometric generic
+fibre. The normalization of this curve and its maps to
+$V^l$ spread to a smooth projective family over a dominant
+generically finite cover of an open of $B\times P$.
+We may take this cover integral. After shrinking the base,
+its closed fibres map birationally to the reduced section
+curves. For details, take the reduction of the total
+section after the finite extension of the function field
+of the base and passage to the indicated cover. This
+preserves all fibre supports. Its generic fibre is the
+reduced section, so the isomorphism on dense opens of
+the two generic curves spreads to an isomorphism of opens
+of the total spaces. The closed complements have generic
+dimension at most zero, hence dimension at most zero on
+fibres over a smaller open by properness. On that open
+the section supports have dimension at most one.
+To see purity in dimension one after shrinking, use
+generic flatness for $V^l\to B$ and the dimension formula
+on its equidimensional fibres, then the lower dimension
+bound for $h-1$ hyperplane cuts. Thus the smooth curve
+dominates the entire reduced section birationally, and
+is its normalization.
+
+By Lemma~\ref{cor:familycurve} the integrals along the $l$
+maps to $Y$ are each constant in the family on a dense open.
+Its image contains a dense open of $B\times P$. Intersect
+this latter open with its finitely many permutation translates.
+A section curve there and its permuted section have canonically
+isomorphic normalizations with the maps permuted. Consequently
+all $l$ constant functionals coincide. The degree-one
+equalities follow from translation, so this supplies the
+required list. Now $h\ge ln-(l-1)q$ and the same arithmetic
+as in Theorem~\ref{cor:diffbound} finishes the proof.
+\end{proof}
+
+\begin{corollary}[A criterion using divisors]\label{ps:degreecount}
+Assume $Y$ projective and $a$ finite. In a realization $R$,
+suppose the subspace $\nu^*H_R^2(Y)$ on $V$ is spanned by
+pullbacks of divisor classes of $Y$ and products of the
+classes in \eqref{cor:ellvisible}, using the corresponding
+version for $R$. Then the partition by $\xi_{z,R}$ is
+obtained by comparing the numbers
+\[
+                \frac{\deg_B f_z^*M}{[k(B):k(T)]},
+                    \qquad M\in\operatorname{Pic}(Y).
+\]
+In particular $N_R(Y)$ agrees for any two realizations
+satisfying this spanning condition. If products alone
+suffice, $N_R(Y)=B_{1,\ell}(Y)$.
+\end{corollary}
+\begin{proof}
+Take a common curve model on which the points and their
+lifts to $V$ are defined. The degree-one pullbacks coincide
+by translation, hence so do their products. Divisor classes
+integrate to the displayed normalized degrees. Conversely
+equality on $H_R^2(Y)$ includes equality on those classes.
+The formula in Theorem~\ref{cor:poscount} gives the claims.
+\end{proof}
+
+\begin{remark}\label{cor:posall:remark-1}
+The degree-one count, finiteness criterion and lower bound
+hold simultaneously for all stated realizations. Without
+a spanning assumption, the partition by $\xi_{z,R}$ involves
+relations among one-cycles. The proof gives no independence
+assertion for those individual relations.
+\end{remark}

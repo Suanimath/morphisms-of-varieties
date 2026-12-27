@@ -1,0 +1,347 @@
+\section{A finite test on the sheets of the targets}\label{tor:short-test}
+\roadmap{Can we compute a maximum for all degrees and at least two common forms without enumerating covers of the source degree?}
+{First bound the genus of the curve carrying the forms and the degrees of the possible targets over that curve. Mark one sheet on each target. The orbit of the marked tuple tests whether the covers can be pulled back to a single source of the required degree.}
+
+Work over $\mathbb C$. Let $d,g\ge2$ and $0\le l\le g$.
+Write $\mathcal N(g,d,l)$ for the largest possible number of
+distinct subfields of index $d$ and genus $g$ in the function
+field of a smooth connected projective curve $C$, subject to a
+common $l$-plane $U\subset F(C)=H^0(C,K_C)$ of differentials
+descending to each field. We vary $C$ and $U$.
+This counts maps modulo target isomorphisms. We do not divide
+by source automorphisms. For now we allow an infinite supremum.
+We first give a topological algorithm for $l\ge2$. Later we give
+an algebraic one even for $l=0,1$.
+
+The difference between the degree of a source and the degrees
+of the target covers can be substantial. If $g=8$ and $l=4$,
+any common curve carrying the given forms has genus at least
+four. A target of genus eight has degree at most two over this
+curve, no matter how large $d$ is. This follows from
+Riemann--Hurwitz. The test below uses permutations of at most
+two letters in this example.
+
+\subsection{A bound on the number of blocks}
+Why can a search over unknown numbers of targets be finite?
+Denote by $p$ the least prime dividing $d$. Let $\Omega(d)$
+count the prime factors of $d$ with multiplicity.
+
+\begin{lemma}\label{tor:blocks}
+Suppose $C\to B$ has degree $rd$ and let $k$ be the number of
+intermediate fields of index $d$ in $\mathbb C(C)$ containing
+$\mathbb C(B)$. Then
+\[
+ k\le \min\left\{
+ \left\lfloor\frac{\binom{rd-1}{d/p}}{\binom{d-1}{d/p}}\right\rfloor,
+ \ \sum_{j=0}^{\Omega(d)}\binom{rd-1}{j}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Label one sheet of a general fibre. Write the sheet set as
+$G/H$ with $G$ the monodromy group and $H$ the stabilizer of
+that sheet. An intermediate field gives a subgroup $J\supset H$
+with $[J:H]=d$. The block $J/H$ containing the chosen sheet
+determines $J$.
+
+For two different such subgroups the intersection of their
+blocks has size $d/[J_1:J_1\cap J_2]$. The denominator is a
+divisor of $d$ greater than one. Remove the chosen sheet.
+No subset of size $d/p$ can now belong to two blocks. Counting
+these subsets gives the first bound.
+
+For the second, start with $H$ and adjoin one element of $J$
+outside the current subgroup until reaching $J$. Each step
+uses at least one prime factor of the index $d$. The cosets
+of these elements modulo $H$ determine the generated group
+regardless of order. This gives the second bound.
+\end{proof}
+
+\subsection{An orbit test}
+Which collections of smaller covers have a common source?
+For a permutation $\sigma$ on $r$ letters, put
+$\iota(\sigma)=r-\#\{\text{cycles of }\sigma\}$, including
+the fixed letters as cycles. Write $\Gamma_{b,s}$ for a surface
+group of genus $b$ with $s$ punctures. Its generators are
+$\alpha_i,\beta_i$ for $1\le i\le b$ and puncture loops
+$\gamma_j$ for $1\le j\le s$, with relation
+\[
+          \prod_{i=1}^b[\alpha_i,\beta_i]\prod_{j=1}^s\gamma_j=1 .
+\]
+
+\begin{theorem}[Testing a proposed count]\label{tor:orbit}
+Let $l\ge2$. Then $\mathcal N(g,d,l)\ge k$ for a positive
+integer $k$ if and only if the following finite test succeeds
+for at least one choice of the parameters.
+\begin{enumerate}
+\item Choose $l\le b\le g$ and $1\le r\le(g-1)/(b-1)$.
+Put $R=2(g-1-r(b-1))$. Choose $0\le s\le kR$.
+\item Choose $k$ transitive actions of $\Gamma_{b,s}$ on
+$r$ letters, and one marked letter for each. Require
+$\sum_j\iota(\gamma_j)=R$ in each action.
+\item For the simultaneous action, let $M$ be the size of the
+orbit of the marked tuple. Require $M\mid rd$ and require that
+the projection of this orbit onto any pair of distinct
+coordinates have more than $r$ elements.
+\end{enumerate}
+For each $r$, one need only try $k$ up to the bound of
+Lemma~\ref{tor:blocks}.
+\end{theorem}
+\begin{proof}
+For any actual configuration use the minimal field
+$K_U$ of Proposition~\ref{tor:field}. Its curve $B$ has genus
+$b\ge l$. All the target curves have the same degree $r$ over
+$B$ by the tower law. Riemann--Hurwitz gives the stated $R$,
+and the union of their branch sets has size at most $kR$.
+On a general fibre, a point of $C$ marks one letter in each
+coordinate. The resulting orbit describes the normalization
+of the joint image. Its field is the compositum of the chosen
+fields, so $M\mid rd$. Two fields of the same degree are
+distinct precisely when their compositum has larger degree.
+This gives the pair test.
+
+Conversely take a curve of genus $b$ with $s$ distinct marked
+points. By the Riemann existence theorem \cite{gen:riemann}
+the transitive actions give connected covers of its punctured
+open. Compactify by filling in one point for each local
+cycle, of ramification index that cycle's length. The
+punctures where the permutation is trivial simply fill in
+unramified points. The target curves now have genus $g$.
+
+Use the orbit of the marked tuple for a further connected
+cover of degree $M$. Its projections to the target covers
+extend to their smooth completions. The pair test makes the
+corresponding function fields distinct. Enlarge this common
+source by a connected cover of degree $rd/M$. Such a cover
+exists, for example by taking an unramified cyclic cover of
+a curve of genus at least two. The degree to each target is
+now $d$. Pulling back any $l$-plane of forms on the base
+gives the desired $U$. It is harmless if this last choice
+happens to descend to a smaller field. The problem prescribes
+the number of common forms and the target genus, and leaves
+their minimal field free. Lemma~\ref{tor:blocks} finishes
+the proof of finiteness.
+\end{proof}
+
+\section{All remaining degrees at the boundary}\label{tor:other-degrees}
+\roadmap{At the last dimension where ambiguity is possible, can the orbit test be made smaller?}
+{Use the fact that every competing degree is less than twice the least prime divisor of the prescribed degree. A large prime cycle forces double transitivity. Counting common neighbours in two coordinates then leaves just a full product or the complement of a matching.}
+
+Return to the boundary notation of Section~\ref{tor:number},
+\[
+              g-1=p(h-1)+t,\qquad 0\le t<p,\qquad l=h\ge2 .
+\]
+With at least two candidate fields the minimal base has genus
+$h$. By Section~\ref{tor:boundary} two candidates really can
+occur for $r=p$. We therefore need only decide how many more
+can occur for each of the following finitely many values,
+\[
+ p<r\le p+\left\lfloor\frac{t}{h-1}\right\rfloor<2p,
+           \qquad t_r=t-(r-p)(h-1).
+\]
+A target cover of the minimal base has degree $r$ and total
+ramification $2t_r$.
+
+\begin{lemma}[Two possible pair orbits]\label{tor:pair-orbit}
+For distinct candidates of degree $r$ over the minimal base,
+the two-coordinate orbit has size $rq$ with $q$ a prime
+dividing $d$. Either $q=r$, or $q=r-1$. In the latter case
+the two $r$-letter actions are doubly transitive and admit
+a unique equivariant identification. Under this identification
+the orbit is the set of ordered pairs of distinct letters.
+\end{lemma}
+\begin{proof}
+The two-coordinate field has relative degree $q>1$ over
+either coordinate. Thus $q\mid d$ and $q\le r<2p$. It follows
+that $q$ is prime and $q>r/2$. Suppose $q<r$.
+
+In the second action the stabilizer of the first marked letter
+has an orbit of size $q$. Its image therefore contains an
+element of order $q$. Since $2q>r$ this element is a single
+$q$-cycle. The whole second action is primitive. Indeed a
+nontrivial block system would have both block size and number
+of blocks at most $r/2$. An element of order $q$ would act
+trivially on the blocks and then trivially inside every block.
+
+Consider all supports of $q$-cycles in this action. Each
+letter lies in the same number of supports. The relation
+of belonging to exactly the same supports is invariant.
+By primitivity and $0<q<r$ its classes are singletons.
+For every $y\ne x$ there is therefore a support containing
+$y$ but missing $x$. All supports missing $x$ meet one
+another since $q>r/2$. The corresponding cycles generate a
+subgroup fixing $x$ and acting transitively on the remaining
+letters. This proves double transitivity. The same argument
+applies to the first action.
+
+View the orbit as incidence between two sets of $r$ letters,
+each of valency $q$. Any two distinct letters on the first
+side have a constant number $\lambda$ of common neighbours
+by double transitivity. Counting length-two paths from one
+letter gives
+\[
+                           (r-1)\lambda=q(q-1).
+\]
+If $q<r-1$, then $q<r-1<2q$, so $r-1$ is coprime to $q$
+and would divide $q-1$. Hence $q=r-1$. The missing edges
+give an equivariant perfect matching. It is unique, since
+the stabilizer of a letter in a doubly transitive action
+of degree at least three fixes just that letter.
+\end{proof}
+
+\subsection{Composite degrees and primes greater than three}
+Which of the two pair orbits survives for each degree?
+For the computation of the maximum we may discard a value
+of $r$ that can give at most one field. This convention
+avoids having to test existence of isolated candidates.
+
+\begin{theorem}\label{tor:other-table}
+For $p<r<2p$ in the preceding range the following rules
+compute the contribution to the maximum.
+\begin{enumerate}
+\item If $r$ is composite, discard it unless $r-1$ is a prime
+dividing $d$. Otherwise list doubly transitive actions of
+$\Gamma_{h,s}$ on $r$ letters, for $0\le s\le2t_r$, with
+$\sum_j\iota(\gamma_j)=2t_r$. In one such action take an
+ordered tuple of distinct letters whose orbit has size
+dividing $rd$. Keep the largest length, over all these
+choices. In particular the count is at most $r$.
+\item If $r$ is prime and $r\ge5$, discard it unless $r\mid d$.
+Otherwise use the unramified or ramified rule of
+Theorem~\ref{tor:unram-exact} or~\ref{tor:ram-exact},
+replacing $p,a,t$ there by $r,1+v_r(d),t_r$.
+\end{enumerate}
+The only degree still to treat is $r=3$.
+\end{theorem}
+\begin{proof}
+If $r$ is composite, Lemma~\ref{tor:pair-orbit} forces every
+pair to give the complement of a matching. All coordinate
+actions can be identified with the first one. The
+identifications are unique, so the markings become distinct
+letters in this one action. All actions have the same branch
+set, hence $s\le2t_r$. Conversely such a tuple passes the
+pair tests since $r(r-1)>r$. Apply Theorem~\ref{tor:orbit},
+taking $U$ to be all the base forms. Their minimal field is
+the full base field by Proposition~\ref{tor:field} and
+Riemann--Hurwitz.
+
+For a prime $r\ge5$, the integer $r-1$ is composite. Thus
+every pair has joint degree $r^2$ and $r\mid d$.
+We must justify the use of the prime-degree rules since $d$
+can have a prime divisor smaller than $r$.
+In Lemma~\ref{tor:costlemma} the pair degree alone proves
+incomparability of the kernels, independence of nonaffine
+coordinates and independence of translation spaces for
+different affine characters. Consequently the only factor
+of the simultaneous orbit size remaining after its $r$-part
+divides the order of the joint image of the multiplicative
+characters. All its prime divisors would divide $r-1$.
+Each such prime is at most $(r-1)/2<p$. None divides $rd$.
+The orbit size is therefore a power of $r$ in this case as
+well. The degree formula and its converse apply with
+$1+v_r(d)$ available units of rank. The local computations
+require $0\le t_r<r$, which holds. This proves the second rule.
+\end{proof}
+
+\subsection{The three-sheeted exception}
+Why does the preceding prime rule fail for three letters?
+Two copies of the same affine action, with different markings,
+can have an orbit of size six. The extra factor two can now
+divide $d$. The range for $r=3$ forces $p=2$, $h=2$, $t=1$,
+$t_r=0$. Thus $g=4$ and all the three-sheeted target covers
+of the genus-two base are unramified.
+
+Put
+\[
+            \Xi=\operatorname{Hom}(\Gamma_{2,0},\{1,-1\})
+                         \simeq\mathbb F_2^4 .
+\]
+Use multiplicative notation for its characters, with $1$
+the trivial character. Recall $L_3(u)=(3^u-1)/2$.
+
+\begin{proposition}\label{tor:three-sheet}
+The largest contribution from $r=3$ is
+\[
+ \max_{J,(u_\chi)}
+ \left(
+ L_3(u_1)+\sum_{\chi\ne1}
+        (1+2\mathbf 1_{\chi\in J}) L_3(u_\chi)
+ \right).
+\]
+Here $J\le\Xi$ has dimension at most $v_2(d)$, and the
+integer ranks satisfy
+\[
+ 0\le u_1\le4,\qquad 0\le u_\chi\le2\ \ (\chi\ne1),\qquad
+                  \sum_\chi u_\chi\le 1+v_3(d).
+\]
+\end{proposition}
+\begin{proof}
+Every transitive group of degree three is affine. For a given
+character $\chi$ let $u_\chi$ be the dimension of the span
+of its cocycle classes. Choose representatives of a basis
+and express all the cocycles as their linear combinations
+after translating each coordinate origin to remove the
+coboundaries. Retain the marked starting tuple $v_\chi$ in
+the new coordinates. The simultaneous image of the translations
+in these coordinates is a subspace $V_\chi$ of dimension
+$u_\chi$. Indeed restriction to the common kernel of the
+characters is injective on cocycle classes as in
+Lemma~\ref{tor:costlemma}. Also the chosen linear combinations
+imply that \emph{every} translation term in the affine
+formulas belongs to $V_\chi$.
+
+Modulo $V_\chi$ the starting coset is therefore multiplied by
+$\chi$. A nonzero coset is fixed precisely when this sign is
+positive. Write $J$ for the span of the characters with
+$v_\chi\notin V_\chi$. The size of the simultaneous orbit is
+\[
+                       3^{\sum_\chi u_\chi}\,2^{\dim J}.
+\]
+This explains both divisibility constraints. The individual
+rank bounds come from the closed-surface calculation in
+Theorem~\ref{tor:unram-exact}.
+
+One cocycle line with trivial character gives the same
+stabilizer for every starting letter. For a nontrivial character
+its image is $S_3$, so there are three possible point
+stabilizers. If a line occurs twice with different stabilizers,
+scale its coordinates to use the same cocycle. Their marked
+letters must be different. All translations on these two
+coordinates agree, so $v_\chi\notin V_\chi$. This proves
+the upper bound.
+
+Conversely choose the stated spans and all their lines.
+For $\chi\in J$ nontrivial, use each of the three starting
+letters on each line. Otherwise take the zero starting letter.
+The character span contributing a factor of two is contained
+in $J$, so the orbit size divides $3d$. Distinct lines for a
+fixed character, and lines for different characters, give a
+two-coordinate translation orbit of size nine. The same
+nontrivial line with two different starting letters gives
+an orbit of size six. The pair test holds in every case.
+Theorem~\ref{tor:orbit} realizes the configuration.
+\end{proof}
+
+\begin{corollary}[The complete boundary calculation for $h\ge2$]\label{tor:all-boundary}
+For $g-1=p(h-1)+t$, $0\le t<p$, $h\ge2$ and $p$ the least
+prime divisor of $d$, the exact value of $\mathcal N(g,d,h)$
+is the maximum of the prime rule for $r=p$ and the applicable
+rules in Theorem~\ref{tor:other-table} and
+Proposition~\ref{tor:three-sheet} for $p<r\le p+\lfloor t/(h-1)\rfloor$.
+\end{corollary}
+\begin{proof}
+The minimal field fixes a single common degree for any
+configuration with at least two entries. Every such degree
+has been exhausted, and each retained count is realized with
+that minimal field by the constructions above.
+\end{proof}
+
+\begin{example}[Two different degrees contribute]
+For $g=4,d=6,l=2$, we have $p=h=2$, $t=1$ and $a=2$.
+The ramified rule for $r=2$ gives three. For $r=3$ we have
+two units of rank and at most one independent nontrivial sign.
+Using both units in the same nontrivial character gives
+$3L_3(2)=12$. No distribution into two ranks of size one
+can give more. Thus the exact answer is twelve. Adding the
+answers for the two degrees would count incompatible choices
+of the minimal field.
+\end{example}

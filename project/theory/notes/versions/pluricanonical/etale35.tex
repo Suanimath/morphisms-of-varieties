@@ -1,0 +1,61 @@
+\subsection{A single curve for an \'etale arrow}
+
+For a finite \'etale map the canonical class pulls back exactly.
+This makes the pluricanonical marking compatible with the arrow.
+We use the same exponent on both sides, independently of the
+degree. All the exceptional directions occur on the target,
+since the cover itself has a unique infinitesimal lift.
+
+\begin{corollary}\label{st:etalearrow}
+Let $f:X\to Y$ be a finite \'etale surjection between smooth
+minimal surfaces of general type. Put $k_X=K_X^2$, $k_Y=K_Y^2$.
+Choose a smooth connected $C\in|rK_Y|$ and put $D=f^{-1}(C)$,
+$h=f|_D$.
+\begin{enumerate}
+\item For the fixed choice $r=35$, the data
+\[
+                       (JD,\lambda_D,V_h)
+\]
+determine the entire marked arrow up to isomorphism. No degree
+or target Jacobian is required. The same holds with any common
+prescribed $r\ge35$, or with $r\ge32$ if $k_Y\ge2$.
+\item Locally it suffices that $r\ge4a(k_Y)+2$. Under the smooth
+proper deformation convention above, the period map of $D$
+alone has kernel of dimension equal to the number of
+$(-2)$-curves on $Y$. If these are required to lift as labelled
+divisors, the period map gives formal uniqueness.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+We have $k_X=(\deg f)k_Y$, so $a(k_X)\le a(k_Y)$. The divisor
+$D\sim rK_X$ is smooth by \'etaleness and connected by vanishing.
+As in Theorem~\ref{st:arrow}, classical Torelli and the
+subspace $V_h$ recover $D,C$ and $h$. For example, adjunction
+and Riemann--Hurwitz read the degree directly from the data,
+\[
+            \deg f=\deg h=\frac{g(D)-1}{\dim V_h-1}.
+\]
+Under the hypotheses of the first assertion,
+Theorem~\ref{st:canonical} recovers both surfaces and extends
+the identifications. To check the maps agree after extension,
+compare their coordinates in $|a(k_Y)K_Y|$. The minors vanish
+along $D$ and are sections of $2a(k_Y)K_X$. Since
+$r>2a(k_Y)$, the minors are zero. The target system is
+birational, so the arrows agree.
+
+A finite \'etale cover has a unique lift up to unique isomorphism
+across a nilpotent thickening, with given identification on
+the reduction. This follows from the invariance of the \'etale
+site, or from the local lifting property for \'etale maps and
+descent. Thus the deformations here are precisely those of
+$(Y,C)$ with the indicated cover on the special fibre.
+The induced map $H^1(C,T_C)\to H^1(D,T_D)$ is injective by
+trace, since $h$ is \'etale. Both curves are nonhyperelliptic
+under the local bound. Infinitesimal Torelli therefore
+identifies the kernel with that for $(Y,C)$ computed in
+Theorem~\ref{st:kernel}. For formal uniqueness, first identify
+the two curve diagrams through small extensions as in
+Theorem~\ref{st:formal}, then apply Theorem~\ref{st:kernel}
+on $Y$ and lift the cover.
+\end{proof}
+

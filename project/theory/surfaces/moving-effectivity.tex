@@ -1,0 +1,287 @@
+\section{Allowing the image to vary}
+\label{srf:moving}
+\roadmap{If an effective multiple of a graph class has components with
+different images, when do they still prescribe a single pullback?}{First compare two sections of a split double cover, where a convex
+combination passes the graph test but cannot come from one map. For
+the positive result, impose extremality of a homology ray and
+nondegeneracy on the restricted cohomology algebras of its images.
+Cutting to the image dimension makes the polarization comparison
+possible on every component.}
+
+For a map to a proper subvariety of $Y$, the target cohomology is
+tested only through its restriction to the image. A convex
+combination of graphs can mix different restrictions. The following
+surface shows why a plentiful supply of one-forms by itself cannot
+prevent this mixing.
+
+\begin{proposition}\label{srf:movingfail}
+There are a smooth projective curve $X$, a smooth projective
+surface $Y$ admitting a finite map to an abelian surface, and a
+unital graded rational Hodge algebra map
+$\phi:H^*(Y)\to H^*(X)$ with the following properties.
+\begin{enumerate}
+\item Every curve in $Y$ is detected by one-forms. A very ample
+class $h$ on $Y$ has ample image.
+\item $3 C_\phi$ is represented by a positive integral combination
+of two graphs, each having the prescribed pullback of $h$.
+\item No finite cover of $X$ admits a map to $Y$ realizing the
+pulled-back action, even with unrestricted image.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take a product $A=E\times E'$ of elliptic curves, a fibre
+$T=E\times\{o\}$, and a sufficiently ample exterior product
+line bundle $L$ on $A$. Choose a section $s$ of $L|_T$ with
+$d=LT>0$ simple zeros. There is a smooth divisor in $|2L|$
+restricting to the divisor of $s^2$ with that prescribed
+section. Indeed restriction is surjective for such $L$, and
+$2L-T$ is globally generated. Varying the lift of $s^2$ by
+sections vanishing on $T$ gives smoothness off $T$ by Bertini,
+and allows a nonzero normal derivative at each of the finitely
+many zeros.
+
+Let $\pi:Y\to A$ be the double cover with this branch and root
+$L$. Then $\pi^{-1}T=T_1+T_2$, with each $T_i$ mapping
+isomorphically to $T$. The two curves meet transversely at
+the zeros of $s$, by the local equations of the two sheets
+over $T$. Hence
+\[
+                T_1T_2=d,\qquad T_1^2=T_2^2=-d .
+\]
+The second assertion follows from $(\pi^*T)T_i=0$.
+The splitting $\pi_*\mathcal O_Y=\mathcal O_A\oplus L^{-1}$
+and Kodaira vanishing with duality give
+$H^1(Y,\mathbb Q)=\pi^*H^1(A,\mathbb Q)$.
+Every curve in $Y$ maps nontrivially to $A$, so some invariant
+one-form on $A$ restricts nontrivially to its normalization.
+
+Put $X=T$, and let $i_j:X\to Y$ denote the two inclusions using
+the identifications just made. Set
+\[
+                         \phi=(i_1^*+2i_2^*)/3 .
+\]
+To verify multiplicativity we need only check a product of two
+degree-one classes, since every product of larger positive total
+degree vanishes on the curve. Both inclusions give the same map on
+$H^1$, so their weighted average gives that same product. Take $h$
+to be a sufficiently divisible multiple of the pullback of an ample
+class from $A$. Its degree on both curves is the same, and
+$3 C_\phi=[\Gamma_{i_1}]+2[\Gamma_{i_2}]$.
+
+Suppose $b:V\to X$ is a finite cover with $v:V\to Y$ realizing
+$b^*\phi$. Normalize a component dominating $X$. Then $v$ is
+nonconstant by the degree of $h$. The equality
+\[
+              \deg v^*\mathcal O_Y(T_2)=-(\deg b)d/3
+\]
+forces the image to be $T_2$. Testing $h$ gives
+$\deg(V\to T_2)=\deg b$, so the same left hand side must be
+$-(\deg b)d$, a contradiction.
+\end{proof}
+
+\subsection{A criterion on a single homology ray}
+The obstruction in the example is visible in homology. The proposed
+image class lies between two different rays. We now insist that
+every component of maximal image dimension lie on the same ray, and
+use a differential to rule out components of smaller image
+dimension.
+
+Let $X,Y$ be normal projective varieties, $n=\dim X$, and let
+$\phi:P(Y)\to P(X)$ be a unital graded rational algebra map.
+As in Section~\ref{cor:virtual}, define $C_\phi$ by the top pairing,
+and put $M=\phi(h)$ for very ample classes $a,h$ on $X,Y$.
+Suppose $M$ is the class of a nef rational divisor and put
+\[
+ r=\max\{j:\textstyle\int_X a^{n-j}M^j\ne0\}>0,\qquad
+ \gamma=q_*\bigl(p^*a^{n-r}\cap C_\phi\bigr)\in H_{2r}(Y,\mathbb Q),
+\]
+where $p,q$ are the projections. For an integral $r$-fold
+$i_T:T\hookrightarrow Y$ let
+\[
+                   \mathcal A_T=\operatorname{im}\big(P(Y)\to P(T)\big)
+\]
+with its top pairing. This pairing is evaluation of products
+on $[T]$. We use this restricted algebra because the dimension
+of the image may be smaller than that of the target.
+
+\begin{theorem}[A sufficient condition for varying images]
+\label{srf:movingtest}
+Assume the following three conditions.
+\begin{enumerate}
+\item The class $\gamma$ spans an extremal ray of the cone
+of homology classes of effective $r$-cycles on $Y$, without closure.
+\item For some $\theta\in D^r(Y)$ one has
+$\langle i^{r^2}\theta\overline\theta,\gamma\rangle>0$,
+where $i=\sqrt{-1}$.
+\item For every integral $T$ with $[T]\in\mathbb R_{>0}\gamma$
+the top pairing on $\mathcal A_T$ is nondegenerate.
+\end{enumerate}
+Then the equivalences and uniqueness in
+Theorem~\ref{srf:radlift} hold with maps $v:V\to Y$ of
+image dimension $r$ in place of surjections. In every positive
+representative of a multiple of $C_\phi$, each component $W$
+projects finitely onto $X$, its image $T$ in $Y$ has dimension
+$r$ and class on the given ray, and
+\[
+       P(q_W)=P(p_W)\psi,\qquad [W]=(\deg p_W) C_\phi .
+\]
+Here $\psi$ is the unique lift of $\phi$ modulo $R_X$ that
+is realized after a finite cover. If the pairing on $P(X)$
+is nondegenerate one has $\psi=\phi$.
+\end{theorem}
+
+\begin{proof}
+We begin by locating all possible images of the components,
+including any components that fail to dominate the source. Suppose
+$Z=\sum t_j W_j$ with $t_j>0$ represents $c C_\phi$,
+$c>0$. Write $p_j,q_j$ for the two projections of $W_j$,
+$T_j=q_j(W_j)$, $e_j$ for the degree over $X$, zero if the
+projection is not dominant, and
+\[
+        A_j=p_j^*a,\qquad L_j=p_j^*M,\qquad N_j=q_j^*h .
+\]
+For $s=\dim T_j$ we have
+$\int_{W_j}A_j^{n-s}N_j^s>0$ because $p_j$ embeds each
+fibre of $q_j$. Other components contribute nonnegatively,
+so $s\le r$. The classes
+\[
+                 \gamma_j=(q_j)_*(A_j^{n-r}\cap[W_j])
+\]
+are zero for $s<r$ and positive multiples of $[T_j]$ when $s=r$.
+Since $\sum t_j\gamma_j=c\gamma$, extremality gives
+$\gamma_j=c_j\gamma$ with $c_j\ge0$.
+
+\emph{The degrees and the projections.}
+Put $\eta=(\phi\theta)^{r,0}$. As in
+Theorem~\ref{srf:radlift}, $\eta-\phi\theta$ lies in the
+complexified radical of the source and
+$P(p_j)\eta=P(q_j)\theta$ for every component. Hence
+\[
+ \begin{aligned}
+ c_j\langle\theta\overline\theta,\gamma\rangle
+ &=\int_{W_j} A_j^{n-r}q_j^*(\theta\overline\theta)\\
+ &=e_j\int_X a^{n-r}\eta\overline\eta
+   =e_j\langle\theta\overline\theta,\gamma\rangle .
+ \end{aligned}
+\]
+All integrals here use the pure quotient. The second hypothesis
+gives $c_j=e_j$, so
+$\int_{W_j}A_j^{n-r}N_j^r=e_j\int_Xa^{n-r}M^r$.
+
+For $e_j>0$ restrict to a general complete intersection of
+$n-r$ members pulled back from $|a|$ on a resolution of
+$W_j$. It is integral by successive Bertini for systems
+generically finite onto an image of dimension at least two
+before each cut, and smooth. The restrictions of $L_j,N_j$
+are big and nef with equal top degree. Khovanskii--Teissier
+gives
+\[
+           \int_{W_j}A_j^{n-r}L_j^{r-1}N_j
+                              \ge e_j\int_X a^{n-r}M^r .
+\]
+Summing the left sides with coefficients $t_j$ gives exactly $c\int_Xa^{n-r}M^r$ by multiplicativity of $\phi$. This is also the weighted sum of the right sides because $\sum t_j e_j=c$. Every term from a component with $e_j=0$ is nonnegative. Thus each dominant component gives equality. On its cut the classes are proportional by \cite[Theorem~D]{gen:bfj}, with proportionality factor one by equal top degree. For $r=1$ the degree alone gives the conclusion.
+In particular for $u+v\le r$ the mixed numbers
+$\int_{W_j}A_j^{n-u-v}L_j^uN_j^v$ of each dominant component
+are $e_j\int_Xa^{n-u-v}M^{u+v}$.
+For $u=0$ and each $v\le r$, summing those dominant contributions
+exhausts the full mixed degree. A non-dominant component would have
+a strictly positive contribution for $v=\dim T_j$, a contradiction.
+Thus all $e_j>0$. For $u+v>r$ every mixed number vanishes by
+nonnegativity and the definition of $r$. Expanding the powers of
+the ample class $A_j+N_j$, we find that $L_j-N_j$ has zero first
+and second intersection moments against this class. The degree-two
+primitive test in Lemma~\ref{gen:ih} now gives equality in
+$P^2(W_j)$, or we use degree if $n=1$. A curve contracted by $p_j$
+would have $L_j$-degree zero and positive $N_j$-degree since
+$W_j\subset X\times Y$. Hence $p_j$ is finite. As $c_j=e_j>0$, each
+$T_j$ has dimension $r$.
+
+\emph{The common algebra.}
+Define an ideal in $P(Y)$ by
+\[
+       I_\gamma=\{x:\langle xy,\gamma\rangle=0
+                          \text{ for every complementary }y\},
+       \qquad \mathcal A_\gamma=P(Y)/I_\gamma ,
+\]
+where the degrees in the pairing add to $2r$. Equivalently
+take the homogeneous radical of that pairing, including all
+degrees above $2r$. For every $T_j$ the kernel of restriction
+is exactly $I_\gamma$. One inclusion follows by integration,
+and the reverse follows from the third hypothesis, since
+$[T_j]$ is a positive multiple of $\gamma$. Thus all the
+$\mathcal A_{T_j}$ are canonically identified with $\mathcal A_\gamma$, including
+the Hodge structures and the class of $h$. The top integrals
+differ only by positive factors.
+
+The algebra $\mathcal A_\gamma$ satisfies hard Lefschetz for that class.
+Indeed cup product by $h^{r-k}$ in degree $k\le r$ is injective
+by embedding $\mathcal A_{T_j}$ in $IH^*(T_j)$ as in Lemma~\ref{gen:ih}.
+The dimensions in opposite degrees agree by nondegeneracy.
+This yields a common primitive decomposition, with no
+identification of the varieties $T_j$ themselves.
+
+\emph{Equality on a common cover.}
+Take a finite normal Galois cover $b:V\to X$ dominating the
+components. Write $v_s:V\to Y$ for the sheets and
+$\lambda_s=t_j/c$ on the $e_j$ sheets coming from $W_j$.
+The invariant average of $P(v_s)$ is $P(b)\psi$ for a real
+linear map $\psi$ agreeing with $\phi$ modulo $R_X$, by the
+pairing calculation of Theorem~\ref{srf:radlift}. Every
+$P(v_s)$ factors through $\mathcal A_\gamma$ and has the same value
+$L=P(b)M$ on $h$. In particular the joint image $D$ of two
+sheets has finite projections to both of their images. Indeed
+they contract exactly the same curves, so the other projection
+is constant on the connected components of each fibre.
+The common polarization $l$ on $D$ is ample and pulls back
+to $L$, since equality in $P$ may be tested on the common cover.
+
+For a primitive class $x\in \mathcal A_\gamma^k$ of Hodge type $(u,v)$,
+$k\le r$, choose a lift $\alpha$ of the same type in $P^k(Y)$
+over $\mathbb C$. Write $z_s=P(v_s)\alpha$. The difference
+$z_s-z_t$ is pulled back from a primitive class on $D$, since
+each restriction of $x$ in the common algebra is killed by
+$h^{r-k+1}$. Hence
+\[
+     (-1)^{k(k-1)/2} i^{u-v}
+       \int_V (z_s-z_t)\overline{(z_s-z_t)}\,
+                           L^{r-k}(b^*a)^{n-r}
+\]
+is positive unless $z_s=z_t$. This is Hodge--Riemann on
+$IH(D)$ multiplied by the positive degree of $(b^*a)^{n-r}$
+on the general fibre. The sum with weights
+$\lambda_s\lambda_t$ vanishes. Expanding gives twice the
+signed integral of
+$\psi(\alpha\overline\alpha)-\psi(\alpha)\psi(\overline\alpha)$
+against $M^{r-k}a^{n-r}$, multiplied by $\deg b$, and the
+difference belongs to $R_X$. Thus all sheets agree. Primitive
+decomposition in $\mathcal A_\gamma$ gives equality in every degree.
+Descent, rationality of $\psi$ and uniqueness follow as in
+Theorem~\ref{srf:radlift}, by pulling back injectively to $V$
+and comparing any two realizations on the sum of their images.
+Conversely the joint image of a realization of $\psi$ has class
+a positive integral multiple of $C_\phi$ by the projection
+formula.
+\end{proof}
+
+\begin{remark}[The restricted pairing]\label{srf:movCI}
+For curves $T$, the third hypothesis holds automatically because
+the degree-one image is a Hodge substructure of the
+cohomology of the normalization and its cup pairing is
+nondegenerate by polarization. In higher dimension a useful
+case is a smooth complete intersection $T$ in a smooth $Y$ of
+divisors that are positive multiples of $h$. Below the middle
+degree, weak Lefschetz gives the full cohomology of $T$.
+Above it the same follows by hard Lefschetz on $T$. In the
+middle degree the restricted pairing is a positive multiple
+of the pairing on $H^r(Y)$ with $h^{\dim Y-r}$ inserted,
+hence nondegenerate. This verifies the pairing for these
+images. To produce a common action for the components of one
+specified cycle it suffices to check the third hypothesis
+on its actual images. To deduce uniqueness across arbitrary
+representatives by this proof, the check must include the
+images occurring in the other representatives as well.
+The complete intersection calculation alone does not verify
+it for every subvariety with the same homology class.
+\end{remark}
+

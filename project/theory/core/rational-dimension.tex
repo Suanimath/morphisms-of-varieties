@@ -1,0 +1,317 @@
+\section{Bounds from the target and the geometry of a stratum}
+\label{pt:dimension}
+\roadmap{How can one choose the number of points before finding the families of maps?}
+{On a general parameter slice the differential in the source directions trivializes the pulled-back tangent bundle away from codimension two. Certain line bundles then come entirely from the source. A transverse complete intersection bounds their section growth. The same calculation identifies quotients of the target on which a family is constant.}
+
+Theorem~\ref{pt:gap} uses the dimension of a family. In applications
+this number can be as hard to find as the maps themselves.
+We give several bounds using the target alone. We also record
+what the proof tells us about a single parameter space, without
+requiring a second family with the same values.
+
+Throughout this section let $Y$ be a smooth projective complex
+$n$-fold which is not uniruled, $X$ a smooth projective model of
+the source and $S$ a smooth projective model of one irreducible
+stratum of distinct dominant rational maps. Write $s=\dim S$ and
+$F:S\times X\dashrightarrow Y$ for the joint map. If the original
+target was singular, we use its smooth projective model here.
+The dimension of a family of dominant rational maps is unchanged
+by this replacement on a dense open.
+
+\subsection{Line bundles pulled back from the source}
+
+For a line bundle $D$ on $Y$ write $F^{[*]}D$ for the extension of
+its pullback from the domain of $F$. This extension exists and is
+unique since the product is smooth and the missing set has
+codimension at least two. We use this notation only for the given
+map. Rational pullback so defined need not commute with composition.
+
+\begin{theorem}\label{pt:tensorbound}
+Suppose $D$ is a pseudoeffective line bundle on $Y$ admitting a
+nonzero homomorphism to a finite direct sum of tensor products
+of $T_Y$ and $\Omega^1_Y$. This includes $D=K_Y$. Then
+\begin{enumerate}
+\item $F^{[*]}D\simeq p_X^*M$ for a line bundle $M$ on $X$.
+\item For each fixed line bundle $A$ on $Y$ there is a constant
+$C$ independent of the integer $j\ge1$ such that
+\[
+                      h^0(Y,A\otimes D^{\otimes j})
+                                  \le C(1+j)^{n-s}.
+\]
+\item The rational map given by any subsystem of any power
+of $D$ has the same composite with every member of the original
+irreducible graph stratum, as a rational map from $X$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix a general $x\in X$ and a general $n$-plane $V\subset T_xX$.
+The proof of Proposition~\ref{pt:paramforms} shows that
+$d_xF|_V$ is an isomorphism on an open of $S\times\{x\}$
+with complement of codimension at least two. Thus on this open
+$F^*T_Y$ and its dual are trivial. The given homomorphism pulls
+back to one that is nonzero at the generic point of this slice,
+by dominance of $F$. Its components extend to sections of the
+dual of $(F^{[*]}D)|_{S\times\{x\}}$. The latter restricted
+line bundle is pseudoeffective by the resolution and restriction
+argument in Proposition~\ref{pt:paramforms}. A nonzero section
+of its dual therefore has no zeros. This proves triviality.
+
+The restrictions define a morphism $X\to\operatorname{Pic}(S)$.
+It is zero on a dense open, hence everywhere. The see-saw principle
+gives the line bundle $M$. Equivalently the direct image under
+$p_X$ is a line bundle by cohomology and base change, and evaluation
+is an isomorphism on each fibre. For $K_Y$ use pseudoeffectivity
+by \cite{gen:bdpp} and the alternating inclusion into
+$(\Omega^1_Y)^{\otimes n}$.
+
+To prove (2), take a general complete intersection $T\subset X$ of
+dimension $n-s$, using a general point if $s=n$.
+We can arrange that the restriction
+\[
+                   F_T:S\times T\dashrightarrow Y
+\]
+is dominant and generically finite. Indeed $d_sF$ has rank $s$
+at a general pair and $d_xF$ surjects. A general tangent
+$(n-s)$-plane at $x$ maps onto the quotient by the image of
+$d_sF$. Hyperplane sections through a point of a very ample
+embedding realize general tangent planes, and the incidence
+of a point on the sections is irreducible. The rank condition
+is open on that incidence, so general sections work. If
+$\dim X=n-s$ take $T=X$. The complement of the domain of $F$
+meets $S\times T$ in codimension at least two or is missed,
+by successive general hyperplane sections in $X$. An irreducible
+component over a point of $X$ is missed as soon as one cuts.
+
+Pulling sections back and extending over this complement gives
+an injection
+\[
+ H^0(Y,A\otimes D^{\otimes j})\ \hookrightarrow\
+ H^0\bigl(S\times T,(F_T^{[*]}A)\otimes p_T^*(M|_T)^{\otimes j}\bigr).
+\]
+Choose very ample bundles $A_S,A_T$ sufficiently positive that
+$F_T^{[*]}A$ injects into $A_S\boxtimes A_T$. Also embed $M|_T$
+in a fixed very ample bundle $B_T$. The right side has dimension
+at most
+\[
+            h^0(S,A_S)\,h^0(T,A_T\otimes B_T^{\otimes j}),
+\]
+which gives (2) by the Hilbert polynomial, enlarging $C$ for
+small $j$.
+
+By (1) all pulled-back sections of a fixed power of $D$ come
+from $X$, since $S$ is complete and connected. Their ratios
+therefore give the same rational map for general parameters.
+At any other member, use the original flat graph over the
+normalization of the stratum, as in Corollary~\ref{pt:ratstein}.
+Near a general source point that graph is an isomorphism over the
+product. The value is in the common target open where the subsystem
+defines a map since the member is dominant. Separatedness extends
+the equality there. This proves (3).
+\end{proof}
+
+The same result applies to a tensor product of finitely many such
+line bundles. A further source of examples is the determinant of
+a subsheaf of one of the indicated tensor bundles when that
+determinant is pseudoeffective. Indeed the determinant map to an
+exterior power extends across codimension two by smoothness of
+$Y$, and an exterior power embeds in a tensor power in
+characteristic zero.
+
+\begin{corollary}[A point bound from section growth]\label{pt:sigma}
+Let $\kappa_\sigma(D)$ be the largest nonnegative integer $a$
+for which, for some ample $A$,
+\[
+           \limsup_{j\to\infty}
+                 j^{-a} h^0(Y,A\otimes D^{\otimes j})>0.
+\]
+Use zero as a trivial bound if there is no such $a$.
+For any $D$ as in Theorem~\ref{pt:tensorbound},
+\[
+                  s\le n-\kappa_\sigma(D).
+\]
+Consequently $n-\kappa_\sigma(D)+1$ very general values suffice
+for all dominant rational maps to the original projective
+target, with the original convention at indeterminacy.
+In particular one may use $\kappa_\sigma(K_Y)$. If
+$\kappa(Y)\ge0$, one may also use the ordinary Kodaira dimension
+in this last bound.
+\end{corollary}
+\begin{proof}
+Apply (2) to each stratum, then Theorem~\ref{pt:gap}.
+Multiplying by a fixed nonzero section of a very ample $A$
+shows $\kappa_\sigma(K_Y)\ge\kappa(Y)$ when the latter is
+nonnegative.
+\end{proof}
+
+We use the section-growth convention for integral divisors
+\cite[Definition~1]{pt:sigma-ref}. No equivalence among different
+definitions of numerical dimension is needed. For comparison,
+Hwang, Kebekus and Peternell give the Kodaira-dimension bound
+for the dimension of a component of surjective morphisms to a
+smooth projective target \cite[Corollary~1.3]{cor:hkp}.
+Here the graphs need only be graphs of dominant rational maps.
+
+\begin{example}\label{pt:sigmasharp}
+Every value of $a=\kappa_\sigma(K_Y)$ from zero to $n$ occurs
+with sharp bound $n-a+1$ even for rational maps to a smooth
+projective target. Put $d=n-a$ and use the sharpness construction
+of Theorem~\ref{pt:gap}, with a general type factor of dimension
+$a$. For $d\ge2$ take the resolution specified there. The sign
+quotient has canonical singularities by the age calculation
+and its canonical class is torsion, since the cover is
+quasi-\'etale and the covering abelian variety has trivial
+canonical bundle. Explicitly, the square of its invariant
+volume character is trivial, so the square of a translation
+invariant volume form descends on the free locus and extends
+as a reflexive pluricanonical section. The pluricanonical form
+extends to the resolution by canonicity. This gives
+$\kappa(Y)\ge a$ on the product, while the family of dimension
+$d$ and Theorem~\ref{pt:tensorbound} force
+$\kappa_\sigma(K_Y)\le a$. For $d=1$ the elliptic factor has
+trivial canonical bundle. For $d=0$ the entire target is of
+general type. These give the same equality.
+\end{example}
+
+\subsection{Quotients common to all members}
+
+Several small quotients can together give a better bound than
+any of them separately. Their maps need only be rational,
+since the requirement is equality at the generic point.
+
+\begin{proposition}\label{pt:jointtarget}
+Take the image of the product of any finite collection of the
+following rational maps out of $Y$, and let $a$ be its dimension.
+\begin{enumerate}
+\item A dominant rational map to a variety of general type.
+\item A rational map in Theorem~\ref{pt:tensorbound}(3).
+\item The nef reduction of a nef line bundle $D$ satisfying
+the tensor hypothesis of that theorem.
+\item The Albanese map followed by the quotient by the connected
+stabilizer of its image.
+\end{enumerate}
+Then $s\le n-a$ for each stratum. In particular $n-a+1$ very
+general values suffice. If $K_Y$ is nef, one may take for $a$
+the dimension of its nef reduction.
+\end{proposition}
+\begin{proof}
+We show that each composite is independent of the parameter on
+a dense open. In (1) this follows from Kobayashi--Ochiai finiteness
+\cite{cor:ko} as in Proposition~\ref{pt:top}. In (2) it has
+already been proved.
+
+For (3), the nef reduction has the property that a curve through
+a very general point that moves in its base has positive
+$D$-degree \cite[Theorem~2.1]{pt:nef}. If the composite with the
+family varied in the $S$-direction, it would have nonzero
+parameter differential at a very general $(s_0,x)$. We may take
+$F(s_0,x)$ very general by dominance of the joint map. Through
+$s_0$ choose a complete intersection curve in $S$ transverse to
+the kernel, missing the codimension-two complement of the domain
+on the $x$-slice. This is possible by taking general sections
+through $s_0$, or the whole curve if $\dim S=1$. The image
+curve would move in the nef reduction and have degree zero by
+Theorem~\ref{pt:tensorbound}(1), a contradiction.
+
+In (4) the composition with the Albanese map extends on the
+smooth product, and is a sum of maps on the two factors by
+rigidity. Every general member dominates $Y$, so differences of
+the translations preserve the Albanese image. They lie in the
+connected stabilizer by connectedness. This proves independence
+after the quotient.
+
+For a general $x$ the parameter evaluation has dimension $s$
+by Lemma~\ref{pt:rigid}. Its general values lie in a general
+fibre of the product map, of dimension $n-a$, by the
+independence just proved and dominance of a general member.
+This proves the bound. Apply Theorem~\ref{pt:gap}.
+\end{proof}
+
+\subsection{The finite cover of the Albanese image}
+
+The proof of Lemma~\ref{pt:flow} used a quotient chosen from two
+families. For one family we may work with the entire Albanese
+variety. The outcome gives geometric information about parameters
+even if no coincidence of values has been specified.
+
+\begin{proposition}\label{pt:stratum}
+Let $a:S\to A=\operatorname{Alb}(S)$ have image $Z$, and let $S'$
+be the normalization of $Z$ in $\mathbb C(S)$.
+The morphism $S'\to Z$ is finite and \'etale over $Z_{\rm reg}$.
+If $Z=A$, the Albanese map is birational. More generally put
+$H=\operatorname{Stab}(Z)^0$. After an isogeny of the ambient
+abelian variety, each component of the finite cover over a general
+translation orbit family is birational to a product of $H$ and a
+finite cover of a transverse slice.
+\end{proposition}
+\begin{proof}
+The zero-dimensional statement is immediate. Otherwise
+Proposition~\ref{pt:paramforms} gives generic finiteness and
+identifies $R^S_{x,V}$ with the pullback of a $V$-valued invariant
+one-form on $A$. Since the isomorphism on spaces of global forms
+is fixed, the corresponding maps $R_{x,V}:\operatorname{Lie} A
+\to V$ vary rationally with $(x,V)$. Thus
+\[
+                      d_sF=d_xF\, R_{x,V_x}\,da
+\]
+for a general rational choice of $V_x$. The proof of
+Lemma~\ref{pt:flow} now applies to this stratum on its own.
+In particular it uses the distinctness of the maps on the dense
+open of $S'$. This gives the assertion over the regular locus.
+
+If $Z=A$ the connected finite \'etale cover $S'$ is an abelian
+variety after choosing an origin. The map $S\to S'$ exists by
+normalization or Stein factorization. With compatible base points
+it factors through the Albanese map, so the isogeny $S'\to A$
+has a section that is a homomorphism. Equal dimensions force it
+to be an isomorphism.
+
+For the product assertion choose a complementary abelian
+subvariety $A_0$, so addition $H\times A_0\to A$ is an isogeny
+by Poincar\'e reducibility. The inverse image of $Z$ is
+$H\times(Z\cap A_0)$, with the reduced structures. On each
+irreducible component of the second factor take a smooth dense
+open $U$ avoiding the other components. The pullback over
+$H\times U$ is finite \'etale, since the isogeny is \'etale
+and the product is smooth there. Its finite monodromy
+representation restricts on $\pi_1(H)$ to a finite quotient.
+Multiplication by a fixed integer on $H$ kills this image,
+simultaneously for all the finitely many components. On the
+resulting product the representation factors through $\pi_1(U)$.
+Riemann existence now identifies the cover with the pullback of
+its restriction to $\{0\}\times U$. This gives the claimed
+birational products. No splitting over the singular locus of
+the original $Z$ is asserted.
+\end{proof}
+
+\subsection{Recording an open target}
+
+A last point concerns how much of a value has to be retained.
+Replacing every point of a boundary by one symbol can create new
+coincidences. We check explicitly that the dimension argument
+allows them.
+
+\begin{corollary}\label{pt:openboth}
+Let $Y^\circ$ be a quasi-projective variety with a non-uniruled
+projective compactification $\overline Y$. In the setting of
+Theorem~\ref{pt:gap} for dominant rational maps to $Y^\circ$,
+record $\bot$ whenever the map is not defined into $Y^\circ$
+at the chosen point. Then $d+1$ very general values still
+suffice. The bounds from Corollary~\ref{pt:sigma} and
+Proposition~\ref{pt:jointtarget} on a smooth projective model
+are available.
+\end{corollary}
+\begin{proof}
+On the smooth source open used for the graph test, a value is
+defined into $Y^\circ$ precisely when it is defined in
+$\overline Y$ and belongs to $Y^\circ$. Use the projective
+graphs and add the boundary to the bad sets in
+Theorem~\ref{pt:open}. The new set of undefined points is
+constructible and has dimension at most $\dim X-1$ for each
+map, by dominance. A common bad record still projects to a
+nondense set in either parameter space times the source.
+The proof of Lemma~\ref{pt:saturated} applies with these bad
+indices. In the proof of Theorem~\ref{pt:gap} the bad indices
+enter only through the projection ranks, and all differentiations
+of equalities at good indices take place in a common target open.
+This proves the assertion including the new convention.
+\end{proof}

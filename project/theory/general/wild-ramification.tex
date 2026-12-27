@@ -1,0 +1,376 @@
+\section{Ramification of the joint projections}
+\label{gen:wildram}
+\roadmap{Can the ramification above one divisor of a minimal target rule out all companions except those arising from automorphisms?}{For the targets of Section~\ref{cor:allwildlists} we compute the index and residue extension of the joint field at each polar divisor. The local Artin--Schreier equations distinguish a pole of order one from a pole with nontrivial residue extension. Comparing two towers of purely inseparable roots then gives the full local degrees at every height.}
+
+Theorem~\ref{cor:wildtwo} computes how many choices a joint
+field can support. To test whether a particular source can
+contain that field, we now keep track of individual valuations.
+The central curves of the exceptional configurations illustrate
+why the index alone is insufficient. An extension of index one
+can still force a nontrivial purely inseparable residue extension.
+
+Retain the field $K_e$ and put $Q_0=p^{e-1}$. Let $U$ be
+the $\mathbb F_p$-span of the translation parameters relative
+to the first map and $h=\dim_{\mathbb F_p}\psi(U)$, as in
+Section~\ref{cor:allwildlists}. Write $h_B$ for the elliptic
+function in $\theta^p=x+h_B(a)$, and put $q=p^e$, $t=(N+1)/q$.
+On the surface $S_e$ let $D_e,L_i,R_{ij}$ be the reduced inverse
+images of $D_0,H_i,A_{ij}$ on $S$, respectively. Thus $D_e$ lies
+over the strict transform of the pole section, $L_i$ over the
+central curve of a configuration, and $R_{ij}$ over an outer
+curve. For a product with additional curves the same symbols
+denote the products of these divisors with all the extra factors.
+
+Write $E/K_e$ for the joint field marked by the first map and
+$E_{\rm s}$ for its maximal separable subextension. We use
+$(\mathfrak e,f_{\rm i})$ for the ramification index and the inseparable
+degree of the residue field extension. All places considered
+are divisorial, with value group normalized to $\mathbb Z$.
+The usual degree identity holds here also for imperfect residue
+fields. Indeed the normalization of the local discrete valuation
+ring is finite free of rank the field degree. Reducing modulo
+the base uniformizer and computing lengths at the primes above
+it gives the sum of the products of the ramification indices
+and the full residue degrees.
+
+\begin{theorem}\label{gen:wildramtable}
+If $U=0$ the joint field is $K_e$. Otherwise put
+$\epsilon=\min(1,h)$ and $m=\min(e,h)$. Over each of the
+indicated divisors there is exactly one prime in each field,
+with separable residue degree one. The pairs $(\mathfrak e,f_{\rm i})$
+are
+\[
+\begin{array}{c|cc}
+ & E_{\rm s}/K_e & E/K_e\\ \hline
+ D_e\ \text{or}\ R_{ij} & (p^h,1)&(Q_0p^h,1)\\[2pt]
+ L_i & (p^{h-m},p^m)&(p^{h-\epsilon},Q_0p^\epsilon).
+\end{array}
+\]
+The separable subextension is \'etale at every other prime.
+For $e=1$ the two columns agree. In particular, if $e=h=1$,
+the extension at an $L_i$ has index one and purely inseparable
+residue degree $p$.
+\end{theorem}
+
+\subsection{A local Artin--Schreier calculation}
+
+We first handle the separable part. At each step either the
+value group grows by a factor of $p$ or a new $p$-th root enters
+the residue field. A change of variables puts all the remaining
+equations back into the same form. Write $\wp(y)=y^p-y$.
+
+\begin{lemma}\label{gen:wildramlocal}
+Let $T$ have a pole of order $p^a$ in a divisorial discrete
+valuation field containing $k$. If $a>0$, suppose its leading
+coefficient with respect to a uniformizer is not a $p$-th
+power in the residue field. Adjoin roots of
+\[
+                y_j^p-y_j=\lambda_j T+d_j,\qquad 1\le j\le h ,
+\]
+where the $\lambda_j\in k$ are independent over $\mathbb F_p$
+and the $d_j$ are integral at this place. The resulting
+extension has degree $p^h$. The place extends uniquely,
+with ramification index $p^{h-m_a}$ and purely inseparable
+residue degree $p^{m_a}$, where $m_a=\min(a,h)$.
+\end{lemma}
+
+\begin{proof}
+The empty list gives the ground field. Suppose $h>0$. If
+$a=0$, normalize an extended valuation $v'$ to have group
+$\mathbb Z$ and write $\mathfrak e$ for its index. The first
+equation gives $p\,v'(y_1)=-\mathfrak e$, so $p$ divides the
+index. Hence the
+degree and index are $p$ and $y_1$ has a simple pole upstairs.
+For $a>0$ let $\varpi$ be the uniformizer and write
+$c=\overline{\varpi^{p^a}T}$. The integral equation for
+$Y=\varpi^{p^{a-1}}y_1$ reduces to $Y^p=\lambda_1 c$.
+This gives residue degree $p$, so the index is one. The new
+pole order of $y_1$ is $p^{a-1}$ and its leading coefficient
+is not a $p$-th power even in the new residue field. Indeed
+all $p$-th powers in this field belong to the old one, whereas
+the leading coefficient does not. In both cases the degree
+identity gives uniqueness of the prime.
+
+For $j>1$ choose $\mu_j^p=\lambda_j/\lambda_1$ in $k$. Then
+\[
+     \wp(y_j-\mu_j y_1)=(\mu_j-\mu_j^p)y_1+d_j-\mu_j^p d_1 .
+\]
+The new coefficients are independent over $\mathbb F_p$.
+Indeed an $\mathbb F_p$-linear combination of the $\mu_j$
+in $\mathbb F_p$ would, after raising to the $p$-th power and
+multiplying by $\lambda_1$, give a relation among the
+$\lambda_j$. The map $\mu\mapsto\mu-\mu^p$ has kernel exactly
+$\mathbb F_p$.
+Iterating gives first $m_a$ residue extensions and then
+$h-m_a$ totally ramified steps.
+\end{proof}
+
+\subsection{Leading coefficients on the normalization}
+
+The local lemma requires the true order of the pole after
+subtracting an Artin--Schreier coboundary. We compute it first
+on the normalized surface. The additional factors in higher
+dimension will enter only after the calculation on this surface.
+
+\begin{proof}[Proof of Theorem~\ref{gen:wildramtable}]
+If $U=0$ use Theorem~\ref{cor:wildtwo}. Otherwise choose
+a basis $c_1,\ldots,c_h$ of $\psi(U)$ over $\mathbb F_p$.
+By that theorem
+\[
+ E_{\rm s}=K_e(y_1,\ldots,y_h),\quad
+ \wp(y_j)=c_j x,\qquad E=E_{\rm s}(x^{1/Q_0}).
+\]
+In particular the separable part is \'etale wherever $x$ is
+regular. The displayed Artin--Schreier algebras are finite
+\'etale there and their generic tensor product is a field
+by independence. At all the designated divisors $h_B(a)$
+is regular, and
+\[
+           c_j x\equiv c_j^{1/p}\theta-c_j h_B(a)\pmod{\wp(K_e)} .
+\]
+The congruence subtracts $\wp(c_j^{1/p}\theta)$ and leaves
+$\mathbb F_p$-independent coefficients $c_j^{1/p}$. Since the
+other term is integral, only the order and leading coefficient
+of $\theta$ remain to be computed.
+
+First work on the surface. As in \eqref{srf:powerpolar}, over
+the \'etale product chart put
+\[
+       s_0=x^{P/p}/u,\qquad z=\Theta-u/x^{P/q}.
+\]
+The identities, also valid for $e=1$, are
+\[
+     z^q=x-s_0^{-p}+h_B(a),\qquad
+     \theta=s_0^{-1}+z^{Q_0}.
+\]
+The second follows by taking $Q_0$-th powers and using the
+Artin--Schreier equation for $u$. At the generic point of
+the original pole section the first equation induces a
+residue extension of degree $q$. In fact $x-s_0^{-p}$ has
+positive order and $dh_B$ stays nonzero on the \'etale
+elliptic cover. Thus $s_0$ remains a uniformizer and
+$\theta$ has a simple pole over $D_0$. The calculation on
+this \'etale chart suffices since the index of an \'etale
+change is one.
+
+At either of the two centres take $s=s_0\delta$ and $\beta$
+as in \eqref{cor:minwildlocal}, so $s^N=x-s_0^{-p}$ and
+$\beta^N=h_B(a)$. These parameters are available on an
+\'etale neighbourhood of the chosen point. Indeed the two
+units in the expressions of functions of order $N$ have
+$N$-th roots there since $p\nmid N$. This change preserves
+the exceptional lines over the chosen $k$-point. Use
+$l=s/\beta$ and $\xi=1+l^N$. Over an outer exceptional
+curve the chart $\xi=\beta v$ has coordinates $\beta$ and
+$z/\beta^t$, the latter with $q$-th power $v$. Here $l$
+is a unit, so $\theta$ again has a simple pole.
+
+Over a central curve take $y=\beta^t/z$. At its generic
+point we have
+\[
+           \beta=\xi y^q,\qquad z=\xi^t y^N,\qquad
+           \overline{y^q\theta}=\frac{\delta(0)}{l(1+l^N)} .
+\]
+Now $y$ is a uniformizer and $l$ is the parameter on the
+rational residue curve. The last expression is not a
+$p$-th power since the derivative of $l+l^{N+1}$ is $1$.
+Lemma~\ref{gen:wildramlocal} with $a=0$ or $a=e$ gives
+the first column.
+
+For the second column, still on the surface, observe that
+\begin{equation}\label{gen:wildrootfield}
+ K_e(x^{1/Q_0})=K_1^{1/Q_0},\qquad
+ E=\big(K_1(y_1,\ldots,y_h)\big)^{1/Q_0}.
+\end{equation}
+Indeed $x,\theta$ are a $p$-basis of $K_1$. To see this,
+$dh_B\ne0$ makes $k(B)/k(h_B)$ finite separable. With
+$h_B=\theta^p-x$, adjoining $k(B)$ to $k(x,\theta)$ is therefore
+separable, and the equation for $w$ is Artin--Schreier. Thus
+$K_1/k(x,\theta)$ is finite separable.
+The formula for $\theta$ in Section~\ref{cor:allwildlists}
+shows that adjoining $x^{1/Q_0}$ to $K_e$ gives both roots
+$x^{1/Q_0}$ and $\theta^{1/Q_0}$, and conversely these roots
+give $\Theta$. For the second identity the compositum of $K_1^{1/Q_0}$ and
+$K_1(y_1,\ldots,y_h)$ lies in the indicated root field. By
+linear disjointness of the separable and purely inseparable
+extensions its degree over $K_1^{1/Q_0}$ is $p^h$, equal to
+the degree of that root field. This proves equality.
+
+Taking all $Q_0$-th roots of a surface function field has
+index $Q_0$ and purely inseparable residue degree $Q_0$ at
+each prime. Indeed it divides the value group by $Q_0$ and
+takes the same roots of the residue function field of a
+curve. By the first column applied at height one, the
+indices and residue degrees of $K_1(y_1,\ldots,y_h)/K_1$
+are $(p^h,1)$ on the pole and outer curves, and
+$(p^{h-\epsilon},p^\epsilon)$ on the central curves.
+On the other hand $K_e/K_1$ contributes $(1,Q_0)$ on the
+pole and outer curves and $(Q_0,1)$ on the central curves,
+by the charts just computed at the two heights. Multiplying
+in the two towers over $K_1$ proves the second column.
+
+For products with extra curves, take the roots in
+\eqref{gen:wildrootfield} on the surface factor only, then
+form the compositum with the function fields of the other
+factors. The resulting field is $E$ by the same equations.
+Normalization in this field is the product of the normal
+surface model with the extra curves. Indeed the product is
+normal by smooth base change and finite over the target
+with the indicated generic field. The same holds for the
+separable subextension. At the product divisors the indices
+are unchanged and the residue extensions retain their
+degrees and pure inseparability by geometric integrality
+of the extra factors. This proves the table in all dimensions.
+\end{proof}
+
+\begin{remark}\label{gen:wildotherprimes}
+For completeness let $U\ne0$ and let $\nu$ be any other
+prime divisor on the target, including one projecting onto
+the entire surface. Put $a_\nu$ equal to the index of the
+unique extension to $K_e(x^{1/Q_0})$, and put
+\[
+ h_\nu=\dim_{\mathbb F_p}
+      \langle [c_j\bar x]:1\le j\le h\rangle
+               \quad\text{in }\kappa(\nu)/\wp(\kappa(\nu)).
+\]
+There are $p^{h-h_\nu}$ primes in $E$ above $\nu$. Each has
+index $a_\nu$, separable residue degree $p^{h_\nu}$ and
+inseparable residue degree $Q_0/a_\nu$. Indeed base change
+of the \'etale Artin--Schreier algebra to the purely
+inseparable extension of discrete valuation rings is still
+\'etale. The residue classes retain exactly their original
+relations, since a root of a separable polynomial cannot
+first appear in a purely inseparable extension. Splitting
+the equations according to an independent basis gives the
+assertion. On a surface $a_\nu$ is $Q_0$ divided by the
+index of $K_e/K_1$ there. This last rule uses the full
+root extension of the surface field and is not needed
+for divisors dominating the surface.
+\end{remark}
+
+\begin{remark}
+The index $a_\nu$ can itself be computed one root at a time,
+starting with $x$. At a step adjoining $b$ with $b^p=c$, the
+element $c$ is integral at the current place and is not a
+$p$-th power in the current field. Maximize
+$j=\operatorname{ord}(c-d^p)$ over integral $d$ downstairs.
+The maximum exists. Indeed let $A\subset A'$ be the two
+discrete valuation rings and let $\varpi$ be a uniformizer
+of $A$. Unbounded approximation would put $b$ in
+$A+\varpi^l A'$ for every $l$, since $(b-d)^p=c-d^p$.
+Krull intersection on the finite module $A'/A$ would give
+$b\in A$. If $p\nmid j$ the index is $p$ by valuations.
+If $p\mid j$ the residue of $(c-d^p)/\varpi^j$ is not a
+$p$-th power, since otherwise one could improve $d$.
+Thus $(b-d)/\varpi^{j/p}$ gives residue degree $p$ and
+the index is one. Multiply these indices for the $e-1$
+successive roots. This rule applies to all the other primes
+in Remark~\ref{gen:wildotherprimes} and in every dimension.
+\end{remark}
+
+\subsection{The different of the separable part}
+
+The two types of local extension in Lemma~\ref{gen:wildramlocal}
+give different contributions to the different. We choose an
+integral generator for each step so that both contributions can
+be read from a derivative, even for inseparable residue fields.
+
+\begin{corollary}\label{gen:wilddifferent}
+For $U\ne0$ the exponents of the different of $E_{\rm s}/K_e$
+at the places of Theorem~\ref{gen:wildramtable}, measured
+upstairs, are
+\[
+ \begin{array}{c|c}
+ D_e\ \text{or}\ R_{ij} & 2(p^h-1)\\
+ L_i & p^{h-m}(p^e-p^{e-m})+2(p^{h-m}-1).
+ \end{array}
+\]
+At every other prime the exponent is zero.
+\end{corollary}
+
+\begin{proof}
+Use the tower in Lemma~\ref{gen:wildramlocal}. Write
+$F=\lambda_1T+d_1$ at one step. For a pole of order $p^a$
+with $a>0$ the integral generator $Y$ used there satisfies
+\[
+        Y^p-\varpi^{(p-1)p^{a-1}}Y-\varpi^{p^a}F=0 .
+\]
+This generates the full normalization locally. The reduction
+is irreducible, so the finite local domain has maximal ideal
+generated by $\varpi$ and is a discrete valuation ring.
+For a simple pole the generator $Z=1/y_1$ instead satisfies
+the Eisenstein equation
+\[
+                 Z^p+F^{-1}Z^{p-1}-F^{-1}=0 .
+\]
+Here $Z$ generates the maximal ideal and again the ring
+is normal.
+
+For a monogenic separable extension of discrete valuation
+rings with monic minimal polynomial $G$ and generator $z$,
+the different is generated by $G'(z)$. Indeed the trace of
+$g(z)/G'(z)$ is the coefficient of degree $\deg G-1$ in
+the remainder of $g$ modulo $G$, by interpolation at the
+roots. Pairing the power basis with itself by this coefficient
+gives a matrix with ones on the antidiagonal and zeroes
+before it. Thus the inverse different, the trace dual,
+is generated by $1/G'(z)$. Differents multiply in a tower
+by transitivity of trace, since products of the successive
+dual bases are dual to the product basis.
+
+The two displayed equations therefore contribute respectively
+$(p-1)p^{a-1}$ and $2(p-1)$. For the latter, the upstairs
+orders of $F^{-1}$ and $Z$ are $p$ and one, so the derivative
+has order $p+(p-2)$. In the first $m$ steps over
+$L_i$ the index is one, giving a sum $p^e-p^{e-m}$.
+Each remaining step multiplies the previous exponent by
+$p$ and adds $2(p-1)$. Over the other specified divisors
+all steps have this latter form. The remaining primes are
+\'etale by the theorem.
+\end{proof}
+
+\subsection{One place detecting additional maps}
+
+The joint field of a pair of maps is a subfield of the finite
+Stein field of the first map. Its local indices must therefore
+divide those on the actual source, and each of its residue
+extensions must embed in the corresponding one on that source.
+These two tests apply at different divisors.
+
+\begin{corollary}\label{gen:wildtameplace}
+Let $f:X\to V$ be a surjection as in
+Corollary~\ref{cor:wildfibrequotient}, with marked finite
+Stein field $L$. Suppose one of the following holds.
+\begin{enumerate}
+\item Some place of $L$ over $D_e$ or an $R_{ij}$ has
+ramification index prime to $p$.
+\item Some place of $L$ over an $L_i$ has separable residue
+extension.
+\end{enumerate}
+Then every member of the fibre is obtained by postcomposition
+with a cohomologically trivial automorphism of $V$. The
+number of members is $pP^2$ for $e=1$ and $p$ for $e>1$.
+In particular it suffices to have a single tame branch
+above any one of the displayed divisors.
+\end{corollary}
+
+\begin{proof}
+For any second map its joint field with $f$ is contained
+in $L$. Under either assumption the second column of
+Theorem~\ref{gen:wildramtable} forces this field to be
+$K_e$. Indeed at $D_e$ or $R_{ij}$ the index contributed is
+$Q_0p^h$, while at $L_i$ the inseparable residue degree is
+$Q_0p^\epsilon$. For $U\ne0$ either test forces $Q_0=1$
+and $h=0$, in which case the joint degree is one. The case
+$U=0$ is immediate. At height
+one this means the translation lies in $\ker\psi$. At
+higher height it means the translation is zero.
+Proposition~\ref{cor:wildautom} gives precisely the indicated
+automorphisms, and dominance of $f$ distinguishes them.
+\end{proof}
+
+More quantitatively, for a list with $U\ne0$ and any place
+of $L$ over $D_e$ or an $R_{ij}$, its index $\mathfrak e$ satisfies
+$v_p(\mathfrak e)\ge e-1+h$. Thus the inseparable threshold and the
+number of independent Artin--Schreier classes are both
+visible in the ramification required at a single prime.

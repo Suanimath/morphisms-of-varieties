@@ -1,0 +1,128 @@
+\section{A discriminant formula at every prime}
+\label{ia:prime-section}
+\roadmap{Does a change of torsion under a quotient also force
+a nontrivial cohomology action at odd primes?}
+{Delete balls at the fixed points. The intersection pairing
+downstairs is a pairing between two different lattices. Compute
+the index between them on the boundary lens spaces, and compare
+it with the obstruction to lifting a cyclic action to a
+topological line bundle.}
+
+Let $h$ be an orientation-preserving smooth automorphism of
+prime order $p$ on a closed connected oriented smooth real
+four-manifold $M$. Suppose it has finitely many fixed points,
+at least one, and acts trivially on rational cohomology. Write
+$B=M/\langle h\rangle$, $T=H_1(M,\mathbb Z)_{\rm tors}$,
+$T'=H_1(B,\mathbb Z)_{\rm tors}$ and $b=b_1(M;\mathbb Q)$.
+In this section use integral coefficients unless specified.
+Put
+\[
+  D_1=(h_*-1)H_1(M),\qquad D_{1,t}=(h_*-1)T,\qquad
+  D_2=(h^*-1)H^2(M).
+\]
+All three groups are finite.
+
+\begin{theorem}[The torsion lost on passage to the quotient]\label{ia:prime}
+In the above situation
+\[
+             \frac{|D_1|\,|D_2|}{|D_{1,t}|}
+                                \ \ge\ \frac{|T|}{|T'|}.
+\]
+If $h$ fixes $H_1(M)$ and $B$ has torsion-free first homology,
+then $D_2=H^2(M)_{\rm tors}$. In particular, integral
+triviality of $h$ forces the orders of $T$ and $T'$ to be
+equal, and $T\to T'$ is then an isomorphism.
+\end{theorem}
+\begin{proof}
+Write $n$ for the number of fixed points. The local actions
+are linear in invariant coordinates, with no fixed vector.
+Each local index is one and
+\[
+                         n=2-2b+b_2(M;\mathbb Q).
+\]
+Remove disjoint invariant open balls to obtain the free
+cover $\pi:X\to Y$ of compact oriented manifolds with boundary.
+The boundary of $Y$ consists of $n$ lens spaces with first
+homology $C_p$. Removing the balls does not change $H_1$
+or $H^2$ upstairs. The group extension on fundamental
+groups for this cover splits because the inclusion of any
+boundary component maps its fundamental group isomorphically
+onto the deck group under monodromy. Abelianizing gives
+\[
+               H_1(Y)\simeq (H_1(M)/D_1)\oplus C_p .
+\]
+Coning the boundary components individually gives $B$. Thus
+$H_1(B)$ is the quotient by the image $V$ of $H_1(\partial Y)$.
+Writing $|V|=p^a$ gives
+\[
+                       p^a=\frac{p|T|}{|D_1|\,|T'|}.
+\]
+The projection of $V$ to the last $C_p$ is onto.
+
+\smallskip\noindent
+\emph{The intersection lattice.}
+Use the subscript $\mathrm f$ for quotient by torsion.
+Consider the map
+\[
+        j:H^2(Y,\partial Y)_{\rm f}\longrightarrow H^2(Y)_{\rm f}.
+\]
+The two lattices are dual by Poincar\'e--Lefschetz duality
+and the universal coefficient theorem. The map is rationally
+an isomorphism. The image of $H^2(Y)$ in
+$H^2(\partial Y)\simeq C_p^n$ has order $p^{n-a}$, because
+the connecting homomorphism corresponds by cap product to
+$H_1(\partial Y)\to H_1(Y)$. The image of the torsion subgroup
+alone has order $p^a$. Indeed by universal coefficients its
+restriction is the restriction of characters of the torsion
+in $H_1(Y)$ to $V$, and all such characters extend since
+$\mathbb Q/\mathbb Z$ is divisible. Exactness now gives
+\[
+                               |\det j|=p^{n-2a}.
+\]
+
+Put $L=H^2(M)_{\rm f}$, with its unimodular pairing, and let
+$P\subset L$ be the pullback from $H^2(Y)_{\rm f}$. It has
+full rank $b_2=b_2(M;\mathbb Q)$ by rational triviality and
+transfer. Relative and absolute degree-two cohomology upstairs
+identify since the boundary consists of three-spheres.
+Therefore the two pullback matrices are $A j$ and $A$, with
+$A$ the absolute pullback. Pairing them multiplies the pairing
+downstairs by $p$. Taking determinants gives
+\[
+     [L:P]^2 p^{n-2a}=p^{b_2},
+      \qquad [L:P]=p^{b+a-1}
+                       =p^b\frac{|T|}{|D_1|\,|T'|}.
+\]
+
+\smallskip\noindent
+\emph{Lifting the action.}
+Let $K\subset L$ be the image of the invariant integral
+classes on $M$. We claim $[K:P]\le p^b$. A topological
+complex line bundle with invariant Chern class admits a
+unitary lift of the single transformation $h$, by classification
+of line bundles. The $p$-th power of the lift is multiplication
+by an invariant map $\lambda:M\to S^1$. Its class in
+$H^1(M)/pH^1(M)$ is independent of the lift, since changing
+the lift multiplies $\lambda$ by a norm, and $h$ is trivial
+on the free group $H^1(M)$. The obstruction is additive under
+tensor product. When it vanishes, $\lambda$ has a continuous
+$p$-th root. That root is invariant, since the ratio with
+its translate is constant in $\mu_p$ and is one at a fixed
+point. Rescaling the lift gives a cyclic action. Over $X$
+the bundle then descends to $Y$. Thus the image of the
+obstruction kernel in $L$ is contained in $P$, and $P\subset K$
+by pullback and $H^2(M)\simeq H^2(X)$. This proves the claim.
+
+The index $[L:K]$ is the order of $D_2$ divided by the order
+of the image of $h^*-1$ on torsion. That latter order is
+$|D_{1,t}|$ by character duality. Multiplying the two indices
+proves the inequality, in fact the identity
+\[
+           \frac{|D_1|\,|D_2|}{|D_{1,t}|}
+                  =\frac{|T|}{|T'|}\,\frac{p^b}{[K:P]} .
+\]
+The assertions about trivial actions follow from $|D_2|\le
+|T|$ and the formula for $p^a$. In the integrally trivial
+case $a=1$ and $V$ projects isomorphically onto the deck
+summand, so the map from $T$ to $T'$ is an isomorphism.
+\end{proof}

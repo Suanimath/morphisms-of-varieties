@@ -1,0 +1,132 @@
+% An independent graduate text, typeset with XeTeX via Tectonic.
+% Run tools/build.py to rebuild the references and the subject index.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[paperwidth=156mm,paperheight=234mm,inner=19mm,outer=18mm,top=22mm,bottom=19mm,headheight=13pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{multicol}
+\usepackage{pict2e}
+\definecolor{ink}{RGB}{25,28,30}
+\definecolor{slate}{RGB}{51,55,59}
+\definecolor{accent}{RGB}{34,67,81}
+\definecolor{rulegray}{RGB}{129,131,133}
+\definecolor{covergold}{RGB}{255,210,49}
+\definecolor{coverline}{RGB}{128,73,0}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent,pdftitle={Morphisms of Varieties},pdfsubject={Reconstruction, Realization, and Deformation}]{hyperref}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Ku}{\mathcal Ku}
+% Keep the label, heading and link destination on the same page.
+\newcommand{\keeptheorem}[1]{\AddToHook{env/#1/before}{\Needspace{3.8\baselineskip}}}
+\keeptheorem{theorem}\keeptheorem{lemma}\keeptheorem{proposition}
+\keeptheorem{corollary}\keeptheorem{definition}\keeptheorem{remark}
+\keeptheorem{example}\keeptheorem{question}
+\newcommand{\roadmap}[2]{%
+  \par\nobreak\noindent{\color{accent}\bfseries Question.}\enspace
+  {\itshape #1}\par\nobreak\smallskip
+  \noindent{\color{accent}\bfseries Method.}\enspace #2\par\medskip
+  \ignorespaces}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\clubpenalty=8500\widowpenalty=8500
+\let\cleardoublepage\clearpage
+\makeatletter
+\def\@makechapterhead#1{{\parindent\z@\raggedright\normalfont
+  \ifnum\c@secnumdepth>\m@ne\if@mainmatter
+    {\color{accent}\Large\bfseries \@chapapp\ \thechapter\par}
+    \vskip 9pt\fi\fi
+  {\color{ink}\huge\bfseries #1\par}
+  \nobreak\vskip 13pt{\color{accent}\hrule height .7pt}\nobreak\vskip 18pt}}
+\def\@makeschapterhead#1{{\parindent\z@\raggedright\normalfont
+  {\color{ink}\huge\bfseries #1\par}
+  \nobreak\vskip 13pt{\color{accent}\hrule height .7pt}\nobreak\vskip 18pt}}
+\renewcommand\section{\Needspace{9\baselineskip}\@startsection{section}{1}{\z@}{-3.4ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries\raggedright\color{ink}}}
+\renewcommand\subsection{\Needspace{5\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex \@plus -.6ex \@minus -.2ex}{.85ex \@plus .1ex}{\normalfont\normalsize\bfseries\raggedright\color{accent}}}
+\def\ps@grad{%
+ \def\@oddfoot{}\def\@evenfoot{}%
+ \def\@evenhead{\normalfont\small\color{slate}\thepage\quad\color{rulegray}\vrule height 6pt\quad\color{ink}\leftmark\hfil}%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\rightmark\quad\color{rulegray}\vrule height 6pt\quad\color{slate}\thepage}%
+ \let\@mkboth\markboth
+ \def\chaptermark##1{\markboth{\if@mainmatter\thechapter\enspace\fi ##1}{}}%
+ \def\sectionmark##1{\markright{\thesection\enspace ##1}}}
+\newcommand{\ix}[1]{\protected@write\@auxout{}{\string\subjectentry{#1}{\thepage}}}
+\newcommand{\subjectentry}[2]{}
+\makeatother
+
+\newcommand{\lead}[1]{\noindent{\itshape #1}\par\medskip}
+\newcommand{\topic}[1]{\section{\csname topic-\arabic{chapter}-#1\endcsname}\label{sec:\arabic{chapter}.#1}}
+\newenvironment{problems}{\section*{Exercises}\markright{Exercises}\small
+ \begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+ \renewcommand\labelenumi{\textbf{\thechapter.\arabic{enumi}}}}{\end{enumerate}}
+\newcommand{\worked}[1]{\label{problem:#1}%
+  \hyperref[answer:#1]{\textit{\small Solution, p.~\pageref*{answer:#1}.}}\enspace\ignorespaces}
+\newcommand{\answer}[2]{\par\Needspace{6\baselineskip}\medskip\phantomsection
+  \label{answer:#1}\noindent\textbf{#1\quad #2.}\quad
+  {\small\hyperref[problem:#1]{\textit{Exercise on p.~\pageref*{problem:#1}}}}\par
+  \nopagebreak\smallskip\noindent\ignorespaces}
+\newcommand{\hint}[2]{\par\smallskip{\small\noindent\textit{Hint for \thechapter.#1.} #2\par}}
+\newcommand{\reading}[1]{\par\medskip{\small
+ \noindent\textbf{Notes and further reading.} #1\par}}
+\newcommand{\supp}[1]{\textit{Supplement}, \csname sup-#1\endcsname}
+\newcommand{\gradpart}[3]{\clearpage\thispagestyle{empty}
+ \refstepcounter{part}\addcontentsline{toc}{part}{\thepart\texorpdfstring{\enspace}{ }#1}
+ {\color{accent}\noindent\Large\bfseries Part \thepart\par}
+ \vspace{7mm}
+ {\raggedright\color{ink}\noindent\fontsize{23}{27}\selectfont\bfseries #1\par}
+ \vspace{5mm}{\color{accent}\hrule height .8pt}
+ \vspace{8mm}{\raggedright\large\itshape\noindent #2\par}
+ \vspace{8mm}\input{generated/intro-#3}
+ \vfill\input{generated/list-#3}\clearpage}
+\newcommand{\partline}[2]{\par\noindent\hangindent=9mm\hyperref[ch:#1]{\makebox[9mm][l]{\bfseries #1}#2}\hfill\pageref{ch:#1}\par\smallskip}
+\newcommand{\indexrow}[2]{\par\noindent\hangindent=6mm #1\enspace #2\par}
+\newcommand{\indexletter}[1]{\par\medskip\noindent{\large\bfseries\color{accent}#1}\par\nopagebreak\smallskip}
+\newcommand{\idxpage}[1]{\hyperlink{page.#1}{#1}}
+\input{generated/labels}
+\begin{document}
+\frontmatter
+\pagestyle{grad}
+\input{front}
+\tableofcontents
+\mainmatter
+\input{generated/body}
+\appendix
+\input{generated/appendices}
+\backmatter
+\input{solutions}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{99}
+\raggedright
+\input{generated/biblio}
+\end{thebibliography}
+\input{notation}
+\chapter*{Subject Index}
+\markboth{Subject Index}{Subject Index}
+\addcontentsline{toc}{chapter}{Subject Index}
+\begingroup\small\raggedright
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+\input{generated/subject}
+\end{multicols}
+\endgroup
+\end{document}

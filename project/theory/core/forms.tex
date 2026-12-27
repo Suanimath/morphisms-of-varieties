@@ -1,0 +1,227 @@
+\section{Using all holomorphic forms}\label{cor:forms}
+
+A test on two canonical forms compares their ratio. This idea
+appears in Naranjo--Pirola \cite[Sections 4 and 6]{cor:np}, who
+count classes of maps defined using partial Hodge data. For the
+present problem, differentials of \emph{any} order $p$ yield a
+common rational observation, even when there are no canonical
+forms. We use $p$-forms, not tensor powers of forms.
+
+\subsection{Evaluation and the determinant of the image}
+
+Suppose $Y$ is smooth projective of dimension $n$, and let
+$V_p=H^0(Y,\Omega_Y^p)$, $1\le p\le n$. For $V_p\ne0$ let $E_p$
+be the image sheaf of evaluation, of rank $e_p$. On the open set
+of maximal rank one obtains the rational map
+\[
+  \psi_p:Y\dashrightarrow\operatorname{Gr}(e_p,V_p),\qquad
+                       y\longmapsto V_p\twoheadrightarrow E_p(y),
+\]
+where the Grassmannian parametrizes quotients. Write $h_p=\dim V_p$,
+$B_p'$ for the image closure in its Pl\"ucker embedding, and
+$t_p=\dim B_p'$. In this section $B_p'$ is independent of the
+group $B_p$ in Theorem~\ref{cor:main}.
+
+\begin{lemma}\label{cor:form}
+If $f,g:X\to Y$ are surjections with the same pullback in
+degree $p$ and smooth projective source, then
+$\psi_p f=\psi_p g$. The same holds for equality on $P^p$ from
+a singular projective source. Moreover
+\[
+              \deg B_p'\ge\max(1,h_p-e_p+1-t_p).
+\]
+\end{lemma}
+\begin{proof}
+Resolve the source. Equality on cohomology implies equality on
+holomorphic forms by Hodge theory. At a general point the
+differentials of the two maps are surjective, so the two kernels
+of evaluation at their images agree.
+
+The span of the determinant sections coming from
+$\bigwedge^{e_p}V_p$ in $H^0(Y,\det E_p)$ has dimension at least
+$h_p-e_p+1$, where the determinant is the double dual of the
+top exterior power. To see this, work over the function field.
+For rank one the claim is immediate. For rank $e>1$, choose
+$e-1$ sections independent over the field and let $U$ be the
+subspace of sections lying in their field span. Let $W$ be the
+image of the original section space in the one-dimensional
+quotient over the field. The determinants of $e-1$ elements
+of $U$ span a space of dimension at least $\dim U-e+2$ by
+induction. Their products with $W$ give full determinants.
+Two nonzero finite-dimensional spaces of rational functions
+of dimensions $a,b$ have product span of dimension at least
+$a+b-1$. Indeed the kernel of multiplication in their tensor
+product contains no nonzero pure tensor, so its projectivization
+misses the Segre variety of dimension $a+b-2$. This proves the
+claim. The image in its linear span is nondegenerate, and its
+degree is at least its codimension plus one.
+\end{proof}
+
+If the product of any of the $\psi_p$ is generically finite of
+degree $m$, its function field lies in $\Omega^G$ by
+Theorem~\ref{cor:rat} for the smooth target. Thus $M_Y$ of
+Theorem~\ref{cor:finite} is finite and \emph{divides} $m$.
+A birational product gives uniqueness. If $m$ is prime then
+either all maps are determined or the maximal common quotient has
+degree $m$. These assertions concern all surjections, of any
+degree and any source dimension. They require no general-type
+hypothesis.
+
+\begin{proposition}[Bound on the fibre degree]\label{cor:det}
+Suppose $K_Y$ is nef and big. For $k=n-t_p$ and the general
+fibre components $V_j$ of $\psi_p$ as in
+Proposition~\ref{cor:restrict},
+\[
+  \sum_j K_Y^k\cdot V_j\ \le\
+  \frac{\binom{n-1}{p-1}^{t_p}K_Y^n}
+       {\max(1,h_p-e_p+1-t_p)}.
+\]
+\end{proposition}
+\begin{proof}
+Write $b_p=\binom{n-1}{p-1}$, so
+$c_1(\Omega_Y^p)=b_p K_Y$. The class
+$b_pK_Y-c_1(\det E_p)$ is pseudo-effective. In fact the
+torsion-free quotient of $\Omega_Y^p$ by the saturation of
+$E_p$ is a quotient of the $p$-th tensor power of the cotangent
+bundle, and its determinant is pseudo-effective by
+Campana--P\u aun \cite[Theorem 1.3]{cor:cp}. Saturation adds an
+effective divisor to the determinant of the image. The rank-zero
+quotient contributes zero.
+
+On a resolution $\pi:\widetilde Y\to Y$ let $P$ be the free
+moving hyperplane class from the determinant sections, and put
+$K=\pi^*K_Y$. Then $b_pK-P$ is pseudo-effective. Products of
+$n-1$ nef classes pair nonnegatively with such a divisor. Comparing
+powers and intersecting general hyperplanes on $B_p'$ gives
+\[
+  b_p^{t_p} K_Y^n\ \ge\ K^{n-t_p}P^{t_p}
+                   =\deg(B_p')\sum_j K_Y^k\cdot V_j.
+\]
+The final equality uses the projection formula and general
+smoothness over a dense open of the image. Apply Lemma~\ref{cor:form}.
+\end{proof}
+
+\input{core/descent-forms}
+
+\subsection{Uniformity in dimensions two and three}
+
+Let $B_{n,d}$ be the supremum of the numbers of distinct finite
+surjections of degree $d$ in a single fibre of rational pullback,
+allowing both endpoints to range over smooth projective $n$-folds
+with big and nef canonical bundle. No automorphisms are divided out.
+
+\begin{theorem}[Uniform bounds]\label{cor:uniform}
+In all the following upper bounds the source may more generally
+be any normal projective variety and $d$ the degree of the finite
+part of a surjection.
+\begin{enumerate}
+\item In a class of smooth projective $n$-fold targets with $K_Y$
+big and nef, assume for a fixed $c>0$ that
+\[
+              K_Y^n\le c\left(1+\sum_{p=1}^n h^{p,0}(Y)\right).
+\]
+There is a common bound depending only on $n,d,c$.
+\item For smooth minimal targets of general type in dimensions two
+and three, one may take $m_2=m_3=5$ and
+\[
+             B_{2,d}\le T(2,d,27),\qquad
+             B_{3,d}\le T(3,d,192).
+\]
+\end{enumerate}
+In each case the bound can be chosen exponential in $d$.
+In particular there are absolute constants $A_2,A_3$ with
+\[
+                  B_{2,d}\le A_2^d,\qquad B_{3,d}\le A_3^d .
+\]
+The constants $27$ and $192$ control the reduction to positive-dimensional
+fibres. They must not be read as absolute bounds on the number
+of maps when the observation has positive-dimensional fibres.
+\end{theorem}
+\begin{proof}
+In every use of Proposition~\ref{cor:restrict}, one can
+apply Proposition~\ref{cor:relativeexp} with the same $C$
+for the additional exponential estimate.
+For the first assertion choose $p$ maximizing $h_p$, writing
+$h=h_p$. If $h=0$ use the constant observation and $C=\lceil
+c\rceil$. Otherwise set $D_0=\max(1,h-e_p+1-t_p)$ and
+$u_n=\binom n{\lfloor n/2\rfloor}$. Then
+$h\le D_0+u_n+n-1$ and $b_p\le u_n$. Propositions
+\ref{cor:det} and \ref{cor:restrict} allow
+\[
+                 C=\left\lceil c\,u_n^n
+                          \big(1+n(u_n+n)\big)\right\rceil.
+\]
+This gives a formula once a birationality index has been fixed.
+
+For surfaces, $K_Y^2\le9\chi(\mathcal O_Y)\le9(p_g+1)$ by
+Miyaoka--Yau and Noether's formula. If the canonical system is
+generically finite, Proposition~\ref{cor:descforms} gives
+$M_Y\le9(p_g+1)/(2(p_g-2))\le18$. Otherwise use the canonical
+observation when $p_g>0$ and the constant one otherwise. For
+$p_g>0$ we have $(p_g+1)/\max(1,p_g-t_2)\le3$, since $t_2\le1$.
+This gives the required $27$ by Proposition~\ref{cor:det}.
+
+For smooth minimal threefolds the inequality
+\[
+ K_Y^3\le \tfrac83 K_Yc_2(Y)=64\chi(\omega_Y)
+\]
+follows from \cite[Theorem 1.1]{cor:gkpt} and Riemann--Roch,
+as also used in \cite[Section 2]{cor:dh}. Write
+$p=p_g(Y)$ and $q=h^{1,0}(Y)$. Set $t=t_3$ when $p>0$ and
+$t=0$ otherwise. The canonical observation or the constant one
+bounds the sum of general fibre degrees by $K_Y^3/D_0$ for
+$D_0=\max(1,p-t)$, using Proposition~\ref{cor:det}. When $t=3$
+we may instead bound the number of maps by $K_Y^3/(2D_0)$.
+
+First suppose $q\le1$ or the generic evaluation rank of one-forms
+is at least two. Then $\chi(\omega_Y)=p+q-h^{2,0}-1\le p$.
+For the rank assertion take a nonzero form $\sigma$ and the
+subspace $U$ of global one-forms rationally proportional to it.
+The wedge map
+$U\otimes(H^0(\Omega_Y^1)/U)\to H^0(\Omega_Y^2)$ kills no nonzero
+pure tensor, and the two spaces on the left are nonzero. As in
+Lemma~\ref{cor:form} we obtain $h^{2,0}\ge q-1$.
+Now $p/D_0\le3$ if $t\le2$, and $p/(2D_0)\le2$ if $t=3$.
+
+It remains to treat $q\ge2$ with generic evaluation rank one.
+The Albanese image is a curve. Let $\pi:Y\to C$ be its Stein
+factorization onto a smooth curve. All holomorphic one-forms
+on $Y$ come from the Albanese variety and hence from $C$, so
+$g(C)=q$. All $\pi f_i$ are equal by the curve argument below.
+The differential of $\pi$ gives a generically injective map
+$\pi^*K_C\to\Omega_Y^1$. The same determinant argument as in
+Proposition~\ref{cor:det} shows $K_Y-\pi^*K_C$ pseudo-effective.
+For a general fibre $F$ this gives
+\[
+                    K_Y^3\ge(2q-2) K_Y^2\cdot F .
+\]
+Choose whichever of the canonical and curve observations gives
+the larger denominator $D=\max(D_0,2q-2)$. We have
+$D\ge2$ and
+$\chi(\omega_Y)\le p+q-1\le \tfrac32 D+t\le3D$.
+Thus $192$ suffices, including when $p=0$. Compare the general
+threefold geography estimates in \cite{cor:ch}.
+
+The required birationality indices in these dimensions are
+provided by \cite{cor:bomb} and \cite[Theorem 1.1]{cor:ccz}.
+\end{proof}
+
+\begin{remark}
+For curves of genus at least two, equality already follows from
+pullback on $H^1$. After resolving the source, compose both maps
+with the Abel--Jacobi embedding. Their difference in the Jacobian
+has zero differential and hence is constant. A translation
+preserving the curve induces an automorphism trivial on all
+holomorphic one-forms. The quotient by the cyclic group it
+generates has the same genus by invariance of differentials.
+Riemann--Hurwitz forces the automorphism to be the identity.
+Thus $B_{1,d}=1$ for all $d$, with existence for instance from
+cyclic \'etale covers.
+\end{remark}
+
+The sufficient hypothesis of the first assertion has not been
+established here for all smooth minimal targets in dimension at
+least four. It can be replaced by a bound for the fibre degrees
+of \emph{any} common observation. A bound on the number of all
+maps from a fixed source, an estimate involving its volume, and
+the two-endpoint supremum $B_{n,d}$ have different quantifiers.

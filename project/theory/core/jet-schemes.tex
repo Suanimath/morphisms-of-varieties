@@ -1,0 +1,226 @@
+\section{When jet evaluation is a monomorphism}\label{sj:scheme}
+\roadmap{Once a jet distinguishes the maps, does it distinguish
+their infinitesimal deformations as well?}
+{Away from ramification a variation projects to a constant
+vector field on an abelian variety. On the ramification locus
+we detect unbounded families by rescaling maps. For cyclic
+covers the resulting condition on the branch divisor is exact.}
+
+In this section $X$ is smooth, connected and projective over
+$\mathbb C$. For a projective $Y$ let $\mathcal H(X,Y)$ denote
+the scheme of morphisms, without reduction. A jet at $x$ gives
+a morphism of schemes
+\[
+    e_{x,q}:\mathcal H(X,Y)\longrightarrow
+                     \mathcal H(X_x[q],Y).
+\]
+A monomorphism here means injectivity on families over every
+test scheme. Even if it is a monomorphism, the union over
+unbounded degrees need not be a closed subscheme of the target.
+
+\subsection{Which abelian subvarieties can occur?}
+
+Let $a:X\to J=\operatorname{Alb}(X)$ be based at a point and
+let $A$ be an abelian variety. Every map $u:X\to A$ is uniquely
+$t+\lambda a$ with $t\in A$ and $\lambda:J\to A$ a homomorphism.
+Our criterion uses the source as well as the special subvarieties
+of the target.
+
+\begin{lemma}[Unbounded homomorphisms]\label{sj:rescale}
+For a closed subvariety $D\subset A$, the following are equivalent.
+\begin{enumerate}
+\item Infinitely many homomorphisms $\lambda:J\to A$ admit a
+translate of $\lambda a(X)$ contained in $D$.
+\item $D$ contains a translate of a positive-dimensional abelian
+subvariety $B\subset A$ with $\operatorname{Hom}(J,B)\ne0$.
+\end{enumerate}
+In (2) one may require that $B$ be a quotient of $J$.
+\end{lemma}
+\begin{proof}
+A nonzero map $J\to B$ supplies all its positive multiples.
+Conversely, identify the homomorphisms with their differentials
+on the Lie algebras. They form a lattice in their real span,
+since they act integrally on the period lattices. Choose a
+sequence of allowable $\lambda_i$ with norms $c_i$ tending to
+infinity and
+\[
+                         c_i^{-1}d\lambda_i\longrightarrow T,
+                   \qquad \|T\|=1.
+\]
+Write $u_i=t_i+\lambda_i a$ with image in $D$.
+
+For any $(x,v)\in TX$, take a holomorphic disc $\gamma$ through
+$x$ with derivative $v$. On passing to a subsequence depending on
+$(x,v)$ we have $u_i(x)\to y\in D$. On every compact disc in
+the complex plane,
+\[
+  u_i(\gamma(z/c_i))\ \longrightarrow\
+               y+\exp_A\!\bigl(z\,T(da_x v)\bigr)
+\]
+uniformly. Indeed lift $a\gamma$ near the origin to the universal
+cover of $J$. After applying $d\lambda_i$ the remainder has size
+$O(|z|^2/c_i)$. Thus the limit lies in $D$. The Zariski closure
+of a complex one-parameter subgroup is a connected closed
+algebraic subgroup. We have found a translate in $D$ of an
+abelian subvariety whose Lie algebra contains $T(da_xv)$,
+allowing the zero group when that vector is zero.
+
+There are only countably many abelian subvarieties of $A$,
+as their rational first homology subspaces distinguish them.
+For each such $B$ having a translate in $D$, the condition
+$T(da_xv)\in\operatorname{Lie}B$ is closed algebraic on $TX$,
+using translation to identify tangent spaces. These loci cover
+$TX$. Irreducibility and uncountability give one $B$ for which
+the condition holds everywhere. The vectors $da_xv$ span
+$\operatorname{Lie}J$, by injectivity of pullback of invariant
+one-forms. Hence $T$ has image in $\operatorname{Lie}B$.
+
+The linear map induced by $A\to A/B$ on the real spans of
+homomorphisms is defined over $\mathbb Q$. Its kernel contains
+$T\ne0$, so it contains a nonzero integral homomorphism after
+clearing denominators. This factors through $B$. Replacing $B$
+by its image gives the last assertion.
+\end{proof}
+
+\subsection{The exact criterion for a cyclic cover}
+
+Let $p:Y\to A$ be finite with $Y$ smooth and projective. Use the
+reduced closed set $R$ where $dp$ fails to be injective, and put
+$D=p(R)$ with reduced structure. We allow a finite map onto a
+proper subvariety. A cyclic cover in the next statement means
+\[
+               w^e=\sigma,\qquad
+               \sigma\in H^0(A,L^e),\quad e\ge2,
+\]
+with $L$ ample and $(\sigma=0)$ a smooth nonempty divisor.
+
+\begin{theorem}[Detection on test schemes]\label{sj:mono}
+Suppose $D$ contains no translate of a positive-dimensional
+quotient of $J$ embedded as an abelian subvariety of $A$.
+Then some $q$, independent of $x$, makes $e_{x,q}$ a
+monomorphism for every $x\in X$. On each finite union of
+components of $\mathcal H(X,Y)$ it is a closed immersion.
+
+For a cyclic cover the condition is also necessary. If it
+fails, restriction to \emph{any} fixed finite subscheme of $X$
+fails to be injective on tangent vectors in some degree.
+In particular for cyclic covers the criterion for every smooth
+projective source, with the order allowed to depend on the
+source, is that $D$ contain no positive-dimensional abelian
+translate.
+\end{theorem}
+\begin{proof}
+Take the order of Theorem~\ref{sj:main} which works at every
+point of the fixed source. It remains to obtain injectivity on
+tangent spaces. A tangent vector at $f$ is a section of
+$f^*T_Y$. Its projection to $A$ is a constant section of
+$\mathcal O_X\otimes\operatorname{Lie}A$ by properness.
+Vanishing at $x$ kills this projection. If $f(X)$ is not
+contained in $R$, injectivity on a dense open kills the section.
+
+For $f(X)\subset R$, Lemma~\ref{sj:rescale} leaves only finitely
+many possible homomorphisms for $pf$. The corresponding maps $f$
+belong to a bounded family. Indeed for an ample $H$ on $A$ the
+line bundles $f^*p^*H$ have finitely many numerical classes by
+translation invariance. Using $p^*H$ ample on $Y$ and a fixed
+polarization on $X$, Riemann--Roch gives finitely many Hilbert
+polynomials for their graphs. These pieces of the scheme of maps
+are of finite type.
+
+Over such pieces stratify the parameter space with reduced
+structure so that sections of the pulled back tangent bundle
+commute with base change and form vector bundles. This follows
+from cohomology and base change and noetherian induction. On the
+projectivization of each bundle times $X$ impose vanishing of
+the universal section through order $j$ at the variable point.
+These are descending closed sets, using principal parts on the
+smooth $X$. Their intersection is empty by the Krull intersection
+theorem and integrality. Noetherianity gives a uniform order.
+
+We now have injectivity on complex points and on their tangent
+spaces. Since the schemes are locally of finite type, the sheaf
+of relative differentials vanishes and the complement of the
+diagonal in the fibre product is empty, as both assertions can
+be checked at closed points. The diagonal is a surjective open
+immersion, giving a monomorphism \cite{sj:mono-ref}. The target
+$Y$ contains no rational curve. Each piece of fixed graph
+polynomial is proper by the extension argument of
+Corollary~\ref{pt:allchar-values}, which compactifies the reduced
+pieces inside the scheme of maps. Nilpotent thickenings preserve
+properness. A proper monomorphism is a closed immersion.
+
+In the cyclic case the reduced ramification divisor is $D$ and
+the kernel of $dp$ along it is $L|_D$, by differentiating the
+equation in the total space of $L$. If a translate $t+B$ as
+above occurs, choose a surjection $\lambda:J\to B$ and put
+$u_m=t+[m]\lambda a:X\to D$. Use the lift $f_m$ with $w=0$.
+The vertical tangent space contains $H^0(X,u_m^*L)$. Its dimension
+is unbounded. Identify $t+B$ with $B$ by translation.
+On $V=\lambda a(X)$ the restriction of
+$[m]^*(L|_{t+B})$ has class $m^2$ times the fixed ample class.
+Its number of sections grows at least as a positive constant
+times $m^{2\dim V}$, by Serre vanishing uniformly in the
+degree-zero twist and the Hilbert polynomial. Indeed the twists
+come from the projective variety $\operatorname{Pic}^0(B)$ and
+one applies relative Serre vanishing and base change to the
+Poincar\'e bundle on the product. These sections inject after
+pullback to $X$. Since $\dim V>0$, restriction to a fixed
+finite subscheme cannot detect all these vectors. Finally a
+translate of any positive-dimensional $B$ is detected by taking
+$X=B$.
+\end{proof}
+
+\subsection{The first possible dimension of failure}
+
+For surfaces one can dispense with the condition on the image
+of the ramification locus. The tangent directions on a curve
+of geometric genus one have to be examined before using
+boundedness.
+
+\begin{theorem}[Smooth targets of dimension at most two]\label{sj:surfmono}
+Let $Y$ be smooth projective of dimension at most two and finite
+over its image in an abelian variety. For each smooth projective
+connected $X$ a single order makes $e_{x,q}$ a monomorphism at
+every point $x$ simultaneously. This also holds if $Y$ admits
+a finite \'etale cover with the indicated property.
+\end{theorem}
+\begin{proof}
+A curve target has genus at least one, so the pullback of its
+tangent line bundle has no nonzero section vanishing at a point.
+For a surface, the rank-drop set $R$ in Theorem~\ref{sj:mono}
+has dimension at most one, by generic separability. Outside it
+the same argument as in that theorem applies. Constant maps
+have trivial pulled back tangent bundle. Any other map with
+image in $R$ factors through the normalization $\nu:C\to Y$
+of one of finitely many curves. If $g(C)\ge2$, only finitely
+many surjections $X\to C$ occur by Kobayashi--Ochiai
+\cite{cor:ko}. Their sections are therefore tested uniformly
+by the descending closed sets used above.
+
+In the remaining case $C$ is elliptic. The morphism $p\nu$
+to the abelian variety is a translated homomorphism with
+nonzero derivative everywhere. Thus $\nu^*dp$ has constant
+rank one and its image is the trivial line generated by the
+tangent direction of $p\nu(C)$. Its kernel is $\nu^*K_Y^{-1}$
+by determinants. This line bundle has nonpositive degree.
+Indeed $K_Y$ is effective since two invariant forms have
+nonzero wedge after pullback. For $C'=\nu(C)$, a negative
+intersection $K_Y\cdot C'$ would imply $(C')^2>0$ by
+adjunction and $p_a(C')\ge1$, which is incompatible with
+effectivity of $K_Y$. On pulling the kernel back along
+$X\to C$, a nonzero section cannot vanish at a point, since
+its effective zero divisor would have positive degree against
+a power of an ample class. This proves injectivity on tangent
+vectors. Theorem~\ref{sj:main} and the diagonal argument of
+Theorem~\ref{sj:mono} finish the proof for $Y$.
+
+For the last assertion let the \'etale cover have degree $b$.
+The simultaneous lifting argument of Corollary~\ref{sj:etale}
+uses covers of $X$ of degree at most $b^2$. Only finitely many
+such connected covers occur up to isomorphism. Use the maximum
+of their every-point orders for the covering target. For a
+single map its tangent vectors pull back to those of the lift
+since the target cover is \'etale, and a section zero after
+surjective pullback is zero. This proves both required
+injectivities downstairs.
+\end{proof}

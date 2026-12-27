@@ -1,0 +1,543 @@
+\lead{A pullback fiber can be empty, a singleton, a finite
+set, or a positive-dimensional scheme. We return to complex varieties and compare what we
+can ask of one action, of one target, and of a varying class
+of varieties. After computing a sharp bound at each image
+dimension for a class of targets we return to the simplest
+possible extra information, the values of a map.}
+
+\topic{1}
+\roadmap{How should we begin with a proposed cohomological action and no map in hand?}
+{Start with the ring, the Hodge structure and the ample
+cone. The Hilbert polynomial of a graph turns the remaining
+existence question into one about a bounded parameter space.
+Only after locating a map do we pass to its local ring.}
+
+
+Suppose we are given smooth projective $X,Y$ and a graded
+rational linear map $u:H^*(Y)\to H^*(X)$. Here is a sequence
+of tests, with the role of each hypothesis made explicit.
+
+First check preservation of the unit and products. Check
+also preservation of the Hodge decomposition and the image
+of the integral lattice modulo torsion. An actual map has
+each property. A choice of very ample classes $a,h$ supplies
+the further test $M=u(h)$ nef. If $n=\dim X$, the largest
+$j$ with $\int_X a^{n-j}M^j>0$ gives the only possible
+image dimension. All curves of degree zero against $M$
+must be contracted. When one realization is known, this
+fixes the contraction in the Stein factorization for all
+the others.\ix{realization of a pullback}
+
+Next form the graph class $C_u$. Theorem~\ref{txt:integral}
+reduces existence to the representation of this class by a
+single integral subvariety. There is a bounded parameter
+space in which to look. A realizing graph must have Hilbert
+polynomial
+\[
+                 \int_X e^{t(a+M)}\operatorname{td}(T_X)
+\]
+for the product polarization. Form the corresponding
+Hilbert scheme, take its open of graphs, and keep the
+connected components with the given pullback. This is a
+finite type construction, even if the full scheme of maps
+has infinitely many components. The requirement on the
+integral representative can be very hard. The construction
+gives a parameter space and does not promise an effective
+decision procedure for arbitrary presentations of periods.
+
+Finally one can study the scheme at any chosen realization.
+Its tangent space is $H^0(X,f^*T_Y)$ for fixed endpoints,
+and an obstruction space is $H^1(X,f^*T_Y)$. Changing the
+endpoints leads to the comparison with periods in
+Theorem~\ref{txt:tangentgap}. If instead one is given the
+derived pullback with its symmetric monoidal structure,
+Chapter~\ref{ch:25} provides a different reconstruction
+theorem. The input remembers tensor multiplication and
+its coherences.
+
+\topic{2}
+\roadmap{How much extra data can eliminate ambiguity even for maps of small image dimension?}
+{First compare surjections with arbitrary maps to the
+same target. Then use logarithmic differentials on a dense
+open. The relevant dimension estimate now takes place on
+the product of two copies of the target.}
+
+
+Consider nonconstant maps. For curves of genus at least
+two as targets, degree one cohomology detects a map from
+a smooth projective curve. For an elliptic target there is
+a family of translations. Theorem~\ref{txt:ellgraphs}
+explains exactly how the ambiguity changes under two
+successive refinements of the class of the graph.
+
+For a smooth projective target $Y$, compare
+$M_Y$ of Chapter~\ref{ch:7}, which counts surjections,
+with $N(Y)$ of Chapter~\ref{ch:6}, which counts all
+nonconstant maps from projective sources. For a projective
+K3 surface $N(Y)=\infty$ by the constant Albanese map.
+Yet $M_Y=1$ by \supp{cor:k3}. The proof of the latter uses
+a reduction to finite étale covers using the holomorphic
+two-form, followed by simple connectedness and faithfulness
+on the second cohomology. An individual affine source can
+again admit infinitely many surjections with the same
+pullback, as in \supp{cor:infinitesurjections}.
+This illustrates the effect of the source condition even
+when the target is left unchanged.
+
+There is a uniform extra observation which works for
+rational maps of arbitrary image dimension. For a nonzero
+rational function $v$ on an integral $X$ let $[v]$ be the class of
+$d\log v/(2\pi i)$ in the direct limit of $H^1(U,\QQ)$
+over dense opens $U$ of $X$. This is the pullback of
+the integral winding class on $\CC^\times$. We have
+\[
+                       [v]=[w]\quad\Longleftrightarrow\quad
+                          v/w\in\CC^\times .
+\]
+Indeed a nonconstant rational function on a smooth projective
+model has a nonzero order at some divisor. A transverse loop
+through a general point of that divisor measures the order
+on every sufficiently small dense open. The converse follows
+because the logarithmic derivative of a constant vanishes.
+\ix{logarithmic differential}
+
+\begin{theorem}\label{txt:units}
+On a suitable dense open of any integral complex $n$-fold,
+$n>0$, there are $2n$ units whose logarithmic classes
+distinguish all nonconstant rational maps with generic
+image in that open. A smaller number of units on a dense
+open cannot do this for arbitrary sources.
+\end{theorem}
+\begin{proof}
+For the lower bound, $q$ units define $a:U\to(\CC^\times)^q$.
+If the general fiber has positive dimension, two variable
+points in that fiber give distinct nonconstant maps with
+the same values on all the units. More explicitly take a
+positive-dimensional component of a fiber and its product
+with itself. Otherwise shrink so that $a$ is quasi-finite.
+The map $(x,y)\mapsto a(x)/a(y)$ has general fiber dimension
+at least $2n-q$. For $q<2n$ a fiber through a general pair
+of distinct points has a positive-dimensional component
+meeting the distinct-point open. Each projection on such
+a fiber is quasi-finite since the ratio is fixed. These
+projections give distinct nonconstant maps with equal
+logarithmic tests.
+
+For the upper bound put $q=2n$, $k=q+1$. Embed a dense
+open in projective space and take $s_0,\ldots,s_q$ general
+forms of degree $2k-1$. Remove their zeros and take the
+units $s_i/s_0$, $1\le i\le q$. Denote the dimension of
+the parameter space of the forms by $P$.
+
+For $k$ pairs $(x_j,y_j)$ with all $2k$ points distinct,
+impose
+\[
+             \frac{s_i(y_j)}{s_0(y_j)}
+                    =c_i\frac{s_i(x_j)}{s_0(x_j)}
+                       \qquad(1\le i\le q),
+\]
+with nonzero values and the same constants $c_i$ for
+all pairs. For fixed pairs and constants these are $kq$
+independent conditions. A form of degree $2k-1$ can
+prescribe arbitrary values at $2k$ distinct points, by
+taking products of hyperplanes through all but one point
+at a time. The incidence therefore has dimension at most
+$P+q+2nk-kq=P+q$.
+
+Two distinct nonconstant maps with equal tests would
+supply a positive-dimensional joint image, generically
+off the diagonal, on which all these equalities hold
+with the same constants. Sampling $k$ points independently
+on it gives a fiber of dimension at least $k$, since the
+two projections are nonconstant and all sampled values
+can be made distinct. Such parameters lie in a constructible
+set of dimension at most $P+q-k=P-1$. General forms avoid
+its closure. This argument works simultaneously for every
+source.
+\end{proof}
+
+One can keep the same forms while allowing images in their
+zero divisors, comparing only the ratios defined at both
+generic images. The missing values impose additional
+vanishing conditions. The detailed count is in
+\supp{cor:markedall}. With a degree bound there is a different
+test using a single inverse divisor as a subscheme. For
+$Y\subseteq\PP^N$ and $A$ very ample on each projective
+source, suppose $0<A^{\dim X-1}f^*H\le b$ for the hyperplane
+class $H$ of $Y$. A single general hypersurface of degree
+at least $64(N+1)^2 b$ works for all such sources. Its
+inverse image even distinguishes infinitesimal families
+under the hypotheses of \supp{cor:markmono}. This test uses
+the actual divisor on the source. Recording its class alone
+would return us to the original problem.
+
+\topic{3}
+\roadmap{How does the largest number of indistinguishable maps depend on the dimension of their image?}
+{Intersect translates of a complete intersection in an
+abelian variety. Interpolation gives a bound uniform in
+the translating points. Weak Lefschetz and a primitive
+class calculation show that the bound is attained for
+full cohomology.}
+
+
+Theorem~\ref{txt:uniformquot} identifies the optimal finite
+uniform bound for surjections to a fixed smooth projective
+target with the degree of a common quotient. Theorem~\ref{txt:sum}
+gives another criterion when images can move. We now compute
+a sharp answer for a class of targets where the image
+dimension can be prescribed.
+
+Let $B$ be a complex abelian variety of dimension $q$, $L$
+a very ample bundle and $Y$ the general intersection of
+$c$ divisors in $|L^b|$, where $0<c<q$. Put $n=q-c$.
+Denote by $N_r(Y)$ the supremum for full cohomology and
+maps of image dimension $r$ with projective sources.
+
+\begin{theorem}\label{txt:sharp}
+For all sufficiently large $b$ and each $1\le r\le n$,
+\[
+                    N_r(Y)=\left\lfloor\frac{q-r}{c}\right\rfloor.
+\]
+The upper bound uses only the action on degree one.
+The lower bound is realized by closed immersions from a
+common smooth projective $r$-fold.
+\end{theorem}
+\begin{proof}
+We first bound intersections of \emph{all} distinct
+translates. For a fixed $l$ between $2$ and $\lceil q/c\rceil$,
+write $t_1=0$ and choose $k=(l-1)q+1$. Let $P$ be the
+dimension of the space of defining tuples. Consider $k$
+points $x_j$ such that all $kl$ points $x_j+t_i$ are distinct
+and belong to $Y$. For $b\ge kl-1$ these impose $ckl$
+independent value conditions by interpolation. The incidence
+dimension, including the translation parameters, is at most
+\[
+                          P+(l-1)q+k(q-lc).
+\]
+If $\bigcap_i(Y-t_i)$ has a component of dimension
+$u>\max(0,q-lc)$, sampling $k$ points on this component
+gives a fiber of dimension at least $ku$. Such tuples of
+defining sections lie in a locus of dimension at most $P-1$.
+Taking the intersection of finitely many good opens proves
+\[
+             \dim\bigcap_i(Y-t_i)\le\max(0,q-lc)
+\]
+for all lists, since longer lists can only decrease the
+intersection. For maps with equal degree-one actions the
+maps into $B$ are translates by Lemma~\ref{txt:translation}
+after taking a common smooth projective model. Their distinct
+translations give the desired upper bound.
+
+For the reverse inequality put $l=\lfloor(q-r)/c\rfloor$.
+The case $l=1$ follows by cutting $Y$ to dimension $r$.
+For $l>1$ take $l$ general translates, one of them $Y$,
+and cut their intersection by $q-lc-r$ further general
+hyperplanes in $B$. We obtain a smooth connected $r$-fold
+$T$. Indeed general translates of the finitely many smooth
+partial intersections are transverse by Kleiman transversality
+\cite{cor:kleiman}. Ample intersection numbers give
+nonemptiness, and weak Lefschetz at successive cuts of
+positive dimension gives connectedness. Translate back
+to get $l$ distinct embeddings $j_i:T\to Y$.
+
+Pullbacks of classes from $B$ agree since translations act
+trivially. Below degree $n$ all classes are induced from $B$
+by weak Lefschetz. Above degree $n$ the same holds by hard
+Lefschetz on $Y$ using $h=c_1(L)|_Y$. In degree $n$ it
+remains to check a primitive class $\alpha$, so $h\alpha=0$.
+Here $r<n$. If $2r<n$ the restriction vanishes by dimension.
+Otherwise every test class of degree $2r-n$ on $T$ is
+pulled back from $Y$ for each $j_i$, by weak Lefschetz
+since $2r-n<r$. The image cycle of each embedding has
+class a multiple of $h^{n-r}$. Thus
+\[
+                  \int_T j_i^*\alpha\,j_i^*\beta
+                    =\int_Y\alpha\,\beta\,[j_i(T)]=0 .
+\]
+Duality on $T$ gives $j_i^*\alpha=0$. This verifies all
+degrees of the action.
+\end{proof}
+
+For $n\ge2$, weak Lefschetz gives $q(Y)=q$. The construction
+has $N(Y)=\lceil n/(q-n)\rceil$. This is the smallest
+possible answer among all smooth projective $n$-folds of
+that irregularity. To see the lower bound, if the Albanese
+map contracts a curve apply Theorem~\ref{txt:sum}.
+Otherwise use the map
+\[
+ Y^l\to\operatorname{Alb}(Y)^{l-1},\qquad
+          (y_i)\mapsto(a(y_i)-a(y_1))_{i>1}.
+\]
+If $ln-(l-1)q>0$, take the connected general fibers of its
+Stein factorization and cut them to curves by a
+permutation-invariant very ample class. The projections
+are translates on the Albanese, and hence agree on degree
+one. The projected curve classes are constant in a smooth
+family of such cuts. Permutation of the factors acts on
+the Stein base and therefore makes these constant classes
+equal across the projections. On a general fiber the
+projections remain distinct and nonconstant. The resulting
+curve maps have equal actions in every degree. Details are
+in \supp{cor:diffbound}. The same argument gives infinity
+if $q\le n$, and shows that $2n$ is the least possible
+irregularity for uniqueness among all nonconstant maps.
+
+\topic{4}
+\roadmap{Can a fixed list of values distinguish all surjections, including maps of unbounded degree?}
+{Lift two connected families to a common finite cover.
+Each point contributes a translation equation. Varying
+the points independently and then bringing them together
+bounds the number of equations that two different maps
+can satisfy.}
+
+
+Suppose that $X$ is a proper complex variety and $Y$ a normal
+projective complex variety of dimension $n>0$ that is not
+uniruled. We ask for a tuple of points of $X$ that we can
+choose \emph{before} we know a surjection $f:X\to Y$.
+A tuple is very general if it lies outside a prescribed
+countable union of proper closed subsets of the corresponding
+power of $X$. In our application this union depends on $X,Y$
+but involves all degrees at once.
+
+\begin{theorem}\label{txt:pointlist}
+For a very general tuple of $n+1$ points the list of values
+determines every surjection $X\to Y$. If $Y$ is smooth,
+two points suffice. For self-maps of $Y$ one point together
+with the action on $H^1(Y,\QQ)$ suffices.
+\end{theorem}
+
+For the self-map assertion recall Theorem~\ref{txt:self-value}
+and its normal version \supp{pt:one}. We give the main
+calculation for the list of points. The geometric reduction
+in \supp{pt:lift} uses the description of connected families
+by translations. On a common finite cover of $X$ the maps in
+two components take the form
+\[
+                       \pi\,tF,\qquad \pi\,uG.
+\]
+Here $\pi:W\to Y$ is a finite Galois cover with group $J$,
+$F,G$ are fixed surjections to $W$, and $t,u$ belong to
+the abelian variety $T=\operatorname{Aut}^0(W)$. The
+dimension $k$ of $T$ is at most $n$, because point
+stabilizers are finite. On a general orbit the action is
+free. The cover is étale outside codimension at least two,
+and étale everywhere when $Y$ is smooth.
+
+At lifts $z_i$ of the specified points, equality requires
+some $\sigma_i\in J$ with $t F(z_i)=\sigma_i u G(z_i)$.
+Write $\rho_i$ for the automorphism of $T$ given by
+conjugation by $\sigma_i$. On a dense open there is a
+unique rational function $c_i$ with values in $T$ such that
+$F(z)=c_i(z)\,\sigma_i G(z)$. Indeed being in the same orbit
+is a closed condition by properness, and the action is
+generically free. There are only countably many component
+pairs and finitely many possible labels for each pair.
+In additive notation the equations become
+\[
+                         t-\rho_i u=-c_i(z_i).
+\]
+A constant $c_i$ would force equality everywhere. Suppose
+the maps are distinct. Let $V_i$ be the abelian subvariety
+generated by differences of values of $c_i$ and put
+$v_i=\dim V_i\ge1$.
+
+The advantage of a very general tuple is that we may now
+vary the points independently, or specialize them all to
+one point. Indeed membership of $(c_i(z_i))_i$ in the image
+$P$ of $(t,u)\mapsto(t-\rho_i u)_i$ is closed on the product
+of the domains. Independence gives $\prod_i V_i\subset P$.
+Specializing all the points to one general point shows that
+the elements $\sigma_1^{-1}\sigma_i$ fix a common point of
+$W$. In the étale case they must all be trivial. Then $P$
+is diagonal, so it cannot contain $V_1\times V_2$.
+
+For the remaining case take $r\ge3$ points. For $i\ne j$
+we have
+\[
+                      V_i+V_j=(\rho_i-\rho_j)T.
+\]
+The inclusion from left to right follows by subtracting two
+coordinates of $P$. For the reverse inclusion compare
+$c_i-c_j$ at two points whose $G$-values differ by translation
+by $s\in T$. Their difference is $(\rho_j-\rho_i)s$.
+Such points exist since the image of the open under $G$
+contains a dense open. With $\Delta T$ the diagonal in
+$T^r$ this gives
+\[
+   d=\dim(P/\Delta T)=\dim\sum_i V_i\le k .
+\]
+For the middle equality, the map from $T$ to the tuple of
+differences has kernel $\bigcap_i\ker(\rho_1-\rho_i)$.
+Choose an inner product on the tangent space of $T$
+invariant under $J$. The sum of the images of the
+differences has the same dimension as the codimension of
+this kernel, by taking orthogonal complements after
+multiplying by $\rho_1^{-1}$.
+
+Put $c=\dim\bigcap_i V_i$. Project the product of the $V_i$
+modulo the diagonal, then bound the dimension of the sum
+by first removing the common tangent space. We get
+\[
+             \sum_i v_i-c\le d\le\sum_i v_i-(r-1)c .
+\]
+Hence $c=0$ and $r\le d\le n$. Taking $r=n+1$ proves the
+assertion for $n\ge2$. A normal curve is smooth, so the
+étale argument already covers $n=1$. For the details and
+the resulting closed immersion on finite unions of
+components see \supp{pt:main}.
+
+\begin{example}[Why $n$ values can fail]\label{txt:pointsigns}
+Take $A=E^n$ for an elliptic curve $E$ and $n\ge2$. Choose
+$\tau\in A[2]$ with every coordinate nonzero. Let each sign
+change act linearly if it changes an even number of signs,
+and follow it by translation by $\tau$ otherwise. These
+operations form a group, since signs fix two-torsion.
+The normal quotient $q:A\to Y$ is not uniruled. Indeed
+every nonidentity element with a fixed point changes at
+least two signs, so the Reid--Tai criterion applies
+\cite[Theorem~2]{pt:kl}.
+
+Let $D_i$ reverse only coordinate $i$, without translation.
+Compare $z\mapsto q(z+a)$ with $z\mapsto q(D_1(z+a))$.
+They are distinct, since $D_1$ alone is not in the group.
+Their rational cohomological pullbacks agree, since $D_1$
+has the same action as an element of the group. Given any
+$n$ points $z_1,\ldots,z_n$, put $a_i=-(z_i)_i$. At the
+$i$th point the even sign change $D_1D_i$ has the same
+effect as $D_1$. Thus the two maps agree at all the marked
+points.
+\end{example}
+
+A value can be replaced by a jet\ix{jet of a morphism}.
+The jet of order $d$ is the restriction of a map to the
+subscheme cut out by $\mathfrak m_x^{d+1}$. For smooth $Y$
+the first jet at one very general point suffices. The
+reason is that after an étale lift equality of first jets
+forces $dc_i=0$ at the point. In characteristic zero a
+nonconstant $c_i$ has nonzero differential at a general
+point. At a singular value we may need higher orders before
+an invariant polynomial detects the derivative upstairs.
+The least uniform order for normal surface targets under
+our hypotheses is twelve. It drops to six if the action on
+$H^2$ is given. For each $n\ge3$ there even exist targets
+requiring order $2n^2-n$ on one cohomological fibre.
+See \supp{pt:jet}, \supp{pb:surface} and \supp{pb:quadraticorder}.
+The last number is exact for those targets.
+
+Finally suppose that the maps are only dominant rational
+maps. We may allow a nonproper source, and the projective
+target need not be normal. Count an undefined value as a
+separate symbol. The bound $n+1$ still holds. For a first proof with
+one extra point see \supp{pt:open}. There one fixes a value
+outside all rational curves and rules out a moving family
+through that point by rigidity. If the target has a top
+form on a smooth model, a short argument with hyperplanes
+excludes the equality case in the dimension estimate
+(\supp{pt:pg}). For the general proof see \supp{pt:gap}.
+It compares coincidence divisors on an abelian variety
+obtained from two parameter spaces.
+
+\topic{5}
+\roadmap{Which parts of these reconstruction results are still sensitive to the hypotheses?}
+{Change one feature at a time. Vary the endpoints or
+specialize the family, then compare degree one with all
+degrees and count scheme lengths as well as points.
+Each question below identifies the estimate that would
+have to improve.}
+
+
+Four problems indicate how the hypotheses continue to
+matter in characteristic zero.
+
+\begin{question}
+For fixed $n\ge4$ and $d$, is there a uniform bound for the size of
+a pullback fiber of surjections of Stein degree $d$ to
+smooth general type $n$-folds with nef canonical bundle?
+\end{question}
+Here both ends vary. Proposition~\ref{txt:uniformdeg}
+requires a bounded target polarization. The estimates in
+\supp{cor:uniform} remove this dependence in certain
+dimensions, using inequalities between canonical volume
+and spaces of differential forms. Theorem~\ref{txt:slicemaps}
+then gives an exponential upper estimate as $d$ grows,
+after the reduction in \supp{cor:relativeexp}. At $d=1$ the question
+already concerns cohomologically trivial automorphisms.
+
+\begin{question}
+Which conditions on a family ensure that two distinct
+geometric realizations of a transported action stay
+distinct under specialization?
+\end{question}
+On a finite unramified realization space the diagonal
+is open and closed, so there is such a conclusion for
+two sections over a connected base. A proper realization
+space can still have intersecting branches. Tangent
+directions and higher obstructions enter before the
+numerical estimates on the number of maps do.
+
+\begin{question}
+At fixed image dimension $r>1$, when do all the translations
+permitted by degree one survive the higher cohomology tests?
+\end{question}
+The primitive calculation in Theorem~\ref{txt:sharp} supplies
+one sufficient mechanism. For an arbitrary subvariety of an
+abelian variety the restriction of a primitive class can
+depend on the particular translate. For an open source,
+some of those classes disappear on removing divisors.
+A useful criterion would explain these changes in terms
+of the images and their normal bundles.
+
+\begin{question}
+For integral projective sources of dimension at least two,
+can the factor $\log(b+2)$ be removed from the exponent
+in the estimates following Proposition~\ref{txt:curveaffine}?
+\end{question}
+For a normal complex source and a fixed numerical pullback
+of an ample class, slicing already gives the smaller
+exponent for generic lengths. The topology of the open
+set left by slicing is harder to control. In the other
+direction, when the source is allowed to be singular
+and nonnormal, descent from the normalization imposes
+additional equations. For a fixed normal target not
+covered by rational curves, \supp{cor:conductorfamily}
+bounds the possible descent schemes on a single component.
+An answer for arbitrary targets would have to accommodate
+both effects.
+
+The common starting point of these questions is the arrow.
+A proposed action gives equations on its graph. A known
+map supplies a point at which to study those equations.
+A family tests how much of that point can be transported.
+Each passage uses different geometric data, which is why
+the precise formulation of the inverse problem matters.
+
+\begin{problems}
+\item\worked{32.1} Let $q=7,c=2$. Compute all five values in
+Theorem~\ref{txt:sharp}. At which rank does uniqueness
+first hold?
+\item\label{problem:32.2} For a rational function on an integral variety prove
+the logarithmic test for constants using a normal projective
+model in place of a smooth one.
+\item\label{problem:32.3} Repeat the upper-bound argument of Theorem~\ref{txt:units}
+for maps of rank at least $r$. Show that $2n-r+1$ units
+suffice and obtain the matching lower bound.
+\item\label{problem:32.4} For a fixed matrix $u$, distinguish an empty realization
+scheme, a nonempty scheme with no global section over a
+base, and a scheme supported at one point with a
+nonzero tangent space. Locate the relevant tests in Chapters
+17--23.
+\end{problems}
+\hint{3}{For the upper bound, $k$ independent samples from
+the joint image contribute at least $kr$ parameters. For
+the lower bound first consider a positive-dimensional
+general fibre of $a$. Then a component of $U\times_{a(U)} U$
+off the diagonal dominates $U$ under both projections.
+If $a$ is generically finite, shrink $U$ and use a fibre of
+the ratio map through a general pair, with its two
+quasi-finite projections.}
+\reading{The corresponding bounds for arbitrary sources,
+for moving images, and for varying degree are developed in
+\supp{cor:markedsharp}, \supp{cor:rankopt} and \supp{cor:u}.
+For cohomologically trivial automorphisms in higher dimension
+compare \cite{cor:jlz}.}

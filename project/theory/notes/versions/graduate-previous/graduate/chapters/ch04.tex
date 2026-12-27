@@ -1,0 +1,333 @@
+\lead{Counting maps requires two decisions. We have to put the maps
+in a parameter space of finite type, and then determine which
+components are points. We will see a scheme with just one
+point that still admits a first-order motion. This distinction
+will matter again in local Torelli.}
+
+\topic{1}
+\roadmap{Which points of a Hilbert scheme represent graphs, including over a parameter scheme with nilpotents?}
+{Test the first projection. Properness lets us make it finite
+near a graph. Flatness then upgrades the isomorphism on one
+fibre to an isomorphism over a neighbourhood.}
+
+
+Throughout the chapter $X,Y$ are integral projective varieties
+over $\CC$, possibly singular. Write $X_T=X\times T$. For a
+family of closed subschemes $G\subset X_T\times_T Y_T$ we can
+make two tests. Is each geometric fibre a graph? Is the family
+itself a graph over $T$? The implication from the first to the
+second will use flatness over $T$.
+
+Recall the Hilbert functor\ix{Hilbert scheme} of $X\times Y$. On a
+test scheme $T$ it classifies closed subschemes of $X\times Y\times T$
+flat over $T$ with a specified fiber Hilbert polynomial for a chosen
+product polarization. The Hilbert scheme theorem gives a projective
+scheme representing this functor. We allow all polynomials by taking
+the disjoint union of the representing schemes \cite{cor:nitsure}.
+
+A map over $T$ from $X_T$ to $Y_T$ has closed graph by separatedness.
+The graph is isomorphic to $X_T$, hence flat over $T$. Conversely,
+if a family of subschemes $G$ has first projection
+$p:G\to X_T$ an isomorphism, the second projection composed with
+$p^{-1}$ gives a map. Both constructions commute with every base
+change. It remains to interpret the isomorphism condition.
+
+\begin{lemma}\label{txt:graphopen}
+For the universal flat family $G$ on the Hilbert scheme of
+$X\times Y$, let $p$ be the projection to the product of $X$
+with the parameter scheme. The locus of $t$ for which $p_t$ is
+an isomorphism is open. Over this open $p$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+Work locally on a finite type piece of the Hilbert scheme and
+fix such a $t$. The locus in $G$ where the proper map $p$ fails
+to be quasi-finite is closed. Its image on the base is closed
+and misses $t$. After removing that image, $p$ is finite. The
+cokernel of $\cO_{X_T}\to p_*\cO_G$ restricts to zero on the
+fiber at $t$ by finite base change. Nakayama's lemma and properness
+of $X_T\to T$ remove its support after further shrinking.
+
+Now the map of sheaves is onto. Its target is flat over $T$ since
+$p$ is finite and $G$ is flat over $T$. Thus the kernel also
+restricts to zero at $t$. Remove its support in the same way.
+A finite map inducing this isomorphism of algebras is itself an
+isomorphism.
+\end{proof}
+
+To see precisely what could go wrong, take
+$T=\operatorname{Spec}\CC[\epsilon]/(\epsilon^2)$ and the closed
+family $G=X\times T_{\rm red}\times\{y\}$ in $X\times T\times Y$.
+Its only geometric fibre is the graph of the constant map to $y$.
+The projection $G\to X_T$ kills $\epsilon$. On the closed fibre,
+the ideal $(\epsilon)$ maps to zero in the ambient ring after
+tensoring with $\CC$, even though
+$(\epsilon)\otimes_{\cO_T}\CC\simeq\CC$. This failure of left
+exactness is exactly what the flatness step excludes.
+
+\topic{2}
+\roadmap{Why does a construction on individual maps define an algebraic operation on the parameter space?}
+{Apply the construction to a universal family. Evaluation,
+composition and inversion then act on families over every
+test scheme. A calculation on the projective line shows what
+the family condition adds.}
+
+
+Denote the open from Lemma~\ref{txt:graphopen} by $\Mor(X,Y)$.
+Its universal graph and the construction of a graph from a
+family of maps are inverse and commute with base change.
+Thus $\Mor(X,Y)$ represents
+\[
+             T\longmapsto\operatorname{Hom}_T(X_T,Y_T).
+\]
+It is separated and locally of finite type. It need not be
+quasi-compact. For the projective line the loci of maps of
+each degree are pairwise disjoint nonempty opens and together
+exhaust the scheme.
+
+The universal map is evaluation\ix{evaluation map}
+\[
+                 \operatorname{ev}:X\times\Mor(X,Y)\to Y.
+\]
+Evaluation first into $Y$ and then into $Z$ on the product of
+the two parameter spaces gives a morphism
+\[
+           \Mor(Y,Z)\times\Mor(X,Y)\longrightarrow\Mor(X,Z).
+\]
+Its associativity holds on every test scheme, so the equality
+is scheme-theoretic. In particular $\Mor(X,X)$ is a monoid scheme.
+The open where the second projection of the graph is also an
+isomorphism is the automorphism group scheme.\ix{automorphism group scheme}
+Its inverse map is given by interchanging the factors.
+
+\begin{example}
+The degree-$d$ maps $\PP^1\to\PP^m$ of Chapter~\ref{ch:2} form the
+open of base-point-free tuples in a projective space of dimension
+$(m+1)(d+1)-1$. To see this as a statement about families, let $L$
+be the pulled-back hyperplane bundle on $\PP^1_T$ and let $\pi$
+be the structure map. After tensoring by $\cO(-d)$ the restrictions
+to fibers are trivial. Cohomology and base change show that
+$\pi_*L(-d)$ is a line bundle and the evaluation map
+$\pi^*\pi_*L(-d)\to L(-d)$ is an isomorphism. Thus the coefficients
+of the tuple are sections of one line bundle on $T$ with no common
+zero there. They give precisely a map from $T$ to the stated open.
+For $d=0$ this construction gives $Y=\PP^m$, the constant maps.
+\end{example}
+
+Why require the source to be projective here? The
+tangent space of the functor of maps $\mathbb A^1\to\mathbb A^1$
+at zero contains a direction $\epsilon p(x)$ for every polynomial
+$p$. It cannot be the tangent space of a scheme locally of finite
+type at a rational point. Questions about individual maps or
+bounded subfunctors still make sense.
+
+\topic{3}
+\roadmap{Can one bound the maps by just one mixed degree, even on a singular source?}
+{Use the index inequality to bound integral divisor classes
+on a resolution. Descend the numerical information to the
+source and show that only finitely many Hilbert polynomials
+can occur.}
+
+
+Fix very ample classes $a,h$ on $X,Y$, respectively. For
+$n=\dim X>0$ put
+\[
+                  \delta(f)=a^{n-1} f^*h.
+\]
+A line bundle on $X\times T$ has constant degrees on each fixed
+integral curve in $X$ as $t$ varies in a connected base of finite
+type. This follows by restricting to the curve and using the
+Hilbert polynomial. In particular $\delta$ and the entire numerical
+class of $f^*h$ are constant on a connected component of
+$\Mor(X,Y)$. Components are open because the scheme is locally
+Noetherian.
+
+\begin{theorem}\label{txt:onebound}
+For integral projective $X,Y$ with $n=\dim X>0$, fix very ample
+classes $a,h$ on $X,Y$. For every integer $D\ge0$ the locus
+$\delta(f)=a^{n-1}f^*h\le D$ is open
+and closed and of finite type. Each prescribed rational cohomological
+action cuts out an open and closed subscheme of finite type with
+its full infinitesimal structure.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Bound the possible numerical classes.}
+First suppose $X$ smooth and $n\ge2$. Write $B=f^*h$ and decompose
+$B=ta+v$ with $va^{n-1}=0$. On this primitive subspace of real
+divisor classes put $\|v\|^2=-v^2a^{n-2}$. This is positive
+definite by Corollary~\ref{txt:index}. The number $\delta(f)$ controls the coefficient along $a$.
+Nefness bounds the remaining coordinates in terms of this one,
+since
+\[
+    0\le t=\delta(f)/a^n\le D/a^n,\qquad
+    0\le B^2a^{n-2}=t^2a^n-\|v\|^2.
+\]
+Hence all the possible $B$ lie in a bounded region of $H^2(X,\RR)$.
+They are integral modulo torsion. Only finitely many occur. When
+$n=1$ the degree alone suffices.
+
+For singular $X$, choose a projective resolution $\pi:U\to X$
+and a very ample class $b$ on $U$. For some $m>0$ the class
+$m\pi^*a-b$ is effective. Indeed the pushforward of $\cO_U(-b)$
+is nonzero of generic rank one, and twisting it by a high power
+of $a$ gives a nonzero section. Products of nef classes against
+an effective divisor are nonnegative. Subtract powers, factoring
+the difference by $m\pi^*a-b$, to get
+\[
+              b^{n-1}\pi^*B\le m^{n-1}a^{n-1}B.
+\]
+The smooth case gives finitely many possibilities on $U$.
+Numerical pullback to $U$ is injective. Over any curve in $X$
+one can cut down a component of its inverse image dominating the
+curve to a curve of positive degree over it. This detects the
+original degree. Thus only finitely many numerical classes occur
+on $X$ as well.
+
+\emph{Step 2. Pass from classes to polynomials.}
+For a line bundle
+$L$ on any projective $X$, $\chi(X,L^j)$ depends only on its
+numerical class. Here is a reduction to smooth Riemann--Roch.
+In the Grothendieck group of coherent sheaves, structure sheaves
+of integral closed subvarieties generate. One proves this by
+taking generic ranks along each component, using a filtration
+at the generic points, and continuing on smaller closed subsets.
+For an integral subvariety $Z$ with resolution $r:U_Z\to Z$,
+\[
+              [\cO_Z]-\sum_i(-1)^i [R^i r_*\cO_{U_Z}]
+\]
+is represented by classes supported in smaller dimension, by
+restriction to the open of isomorphism and localization. Induction,
+the projection formula, and Leray therefore express $\chi(X,L^j)$
+as a fixed integral combination of Euler characteristics of
+pullbacks to smooth projective varieties. Their Riemann--Roch
+formulas use only numerical intersections.
+
+Apply this to the restriction of the product polarization to
+the graph, of class $a+B$. Only finitely many Hilbert polynomials
+occur. Inside the resulting finite type open of graphs our locus
+is a union of components and hence of finite type.
+
+\emph{Step 3. Select the required components.}
+The universal map along a continuous path in the analytic
+parameter space gives a homotopy. Each connected finite type complex
+component is analytically path connected. Thus the action on
+cohomology is constant there. Prescribing the action fixes the
+numerical pullback of $h$ by testing on curves and hence fixes
+$\delta$. The indicated union of components has all the claimed
+properties.
+\end{proof}
+
+The bound concerns a scheme and its components. For a given action
+even one positive-dimensional component already gives infinitely
+many maps. The case $\dim X=0$ is simpler. The whole scheme of
+maps is $Y$. Since $Y$ is connected, all the point inclusions
+induce the same pullback.
+
+Here is why the converse to constancy on components fails.
+On $X=\PP^1\times\PP^1$, bundles of bidegree $(d,0)$ and
+$(0,d)$ have the same mixed degree for $a=(1,1)$, but lie in
+different numerical classes for $d>0$. Exercise~4.2 describes
+the two resulting components. Chapter~\ref{ch:8} gives
+examples where even a full cohomological action leaves a
+choice of components.
+
+\topic{4}
+\roadmap{Can a scheme parametrizing just one map still have a nonzero tangent vector?}
+{Write a first-order lifting as a derivation. For a section
+of a ruled surface compute both the set of degree-zero
+quotients and its tangent space. A second-order calculation
+will identify the local ring.}
+
+
+A tangent vector at a map $f$ is a family of maps over
+$\operatorname{Spec}\CC[\epsilon]/(\epsilon^2)$ restricting to
+$f$ at its closed point. Write $\Omega^1_Y$ for Kähler
+differentials. An infinitesimal
+change of a map $f$ with endpoints fixed is given locally by
+$f^\# +\epsilon d$, where $\epsilon^2=0$. Multiplicativity is
+exactly the derivation rule for $d$ with coefficients in
+$\cO_X$ via $f^\#$. The rule commutes with restriction. Thus
+the Zariski tangent space\ix{Zariski tangent space} is
+\[
+       T_f\Mor(X,Y)=\operatorname{Hom}_{\cO_X}(f^*\Omega^1_Y,\cO_X).
+\]
+For smooth $Y$ it is $H^0(X,f^*T_Y)$. For any of the open
+and closed fibers just considered it is still the whole space.
+Ordinary cohomology cannot detect the difference between two
+maps that agree on the reduction of an infinitesimal base.
+
+\begin{example}[An isolated infinitesimal direction]
+Let $B$ be an elliptic curve and take a nonsplit extension
+$0\to\cO_B\to E\to\cO_B\to0$. The quotient gives a section of
+$\PP_B(E)$. Consider the closed subscheme of maps which are
+sections, namely the fiber of composition with the bundle
+projection over $\operatorname{id}_B$. Nearby sections are
+quotients onto degree-zero line bundles $M$. For $M\ne\cO_B$,
+applying $\operatorname{Hom}(-,M)$ to the extension gives
+$\operatorname{Hom}(E,M)=0$. For $M=\cO_B$ the space of maps
+has dimension one, since the connecting map on constants sends
+$1$ to the nonzero extension class. There is just one section of
+this degree as a point.
+
+Its relative tangent space is nevertheless one-dimensional. For
+a quotient with kernel $K$ and quotient line $M$, the relative
+tangent bundle along the section is $\mathcal Hom(K,M)$, here
+$\cO_B$. The scheme of sections of this degree is supported at one
+point. Its local ring $A$ is Artinian, with
+$\dim_\CC\mathfrak m_A/\mathfrak m_A^2=1$. Thus
+$\mathfrak m_A$ is generated by one nilpotent element $z$.
+Successive powers of $z$ show that $A\simeq\CC[z]/(z^r)$ for
+some $r\ge2$. The scheme is irreducible because it has only
+one point. It is nonreduced because $z$ is nonzero and
+nilpotent.\ix{nonreduced scheme}\ix{irreducible scheme}
+
+We can even decide $r$. If $r\ge3$ the tangent vector $z\mapsto
+\epsilon$ lifts to $\CC[\epsilon]/(\epsilon^3)$. In local
+coordinates near the section the transitions have the form
+$z_j=z_i/(1+a_{ij}z_i)$, where $(a_{ij})$ represents the
+extension. Substituting $z_i=\epsilon c+\epsilon^2 b_i$ gives
+\[
+                        b_j-b_i=-c^2 a_{ij}.
+\]
+For $c\ne0$ this contradicts the nonsplitting of $E$.
+Consequently $r=2$. Exercise~4.4 derives the transition functions.
+Chapter~\ref{ch:17} generalizes the calculation.
+\end{example}
+
+\begin{corollary}
+A nonempty pullback fiber $R_f$ is finite as a set if and only if
+its reduction has zero tangent space at every closed point. It is
+finite and reduced if and only if the displayed space of derivations
+vanishes at every closed point of $R_f$.
+\end{corollary}
+\begin{proof}
+A finite type scheme over $\CC$ has finitely many closed points
+precisely in dimension zero. Apply Nakayama's lemma to the local
+maximal ideals, first on the reduction and then on the scheme.
+\end{proof}
+
+\begin{problems}
+\item\label{problem:4.1} Show directly on families that constant maps form a copy
+of $Y$ in $\Mor(X,Y)$ for any integral projective $X$. Use
+$H^0(X,\cO_X)=\CC$ and properness to treat maps to an affine
+target chart.
+\item\worked{4.2} On $\PP^1\times\PP^1$ prescribe $\delta(f)=d$ for maps to
+$\PP^1$, using the Segre polarization. Determine the components
+and their dimensions for $d>0$.
+\item\label{problem:4.3} Prove that the locus where a projective map is finite
+onto its image is open in the scheme of maps. Explain why
+it is also closed for the fixed endpoints of this chapter.
+\item\label{problem:4.4} In the extension example derive the transition functions
+for a coordinate near the quotient section. Verify directly
+that the second-order obstruction vanishes for a split
+extension and describe the corresponding space of sections.
+\end{problems}
+\hint{4}{Use frames $(e_1,e_{2,i})$ with
+$e_{2,j}=e_{2,i}+a_{ij}e_1$. The ratio of the images of $e_1$
+and $e_{2,i}$ changes by $z_j=z_i/(1+a_{ij}z_i)$. A lift of
+$z_i=\epsilon c$ would make $c^2(a_{ij})$ a coboundary.}
+\reading{For the graph construction see \cite{Stacks,cor:nitsure}.
+The dévissage in the proof of Theorem~\ref{txt:onebound} uses the
+localization sequence for coherent sheaves, as in \cite{gen:fulton}.
+To allow the source to vary, see \supp{cor:onepower}. It constructs
+a single power of a polarization through which every map of bounded
+mixed degree factors, including infinitesimal families.}

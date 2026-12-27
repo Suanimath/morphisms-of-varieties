@@ -1,0 +1,248 @@
+\subsection{An unbounded difference in dimension two}
+
+The number of embeddings is insensitive to a purely
+inseparable change of field. The field on which all the
+embeddings agree can nevertheless become much smaller.
+We calculate the discrepancy first for the involution of
+Theorem~\ref{srf:radicialexample}.
+
+\begin{theorem}\label{cor:radgap}
+Over an algebraically closed field of any characteristic
+$p>0$, for each $e\ge1$ there is a normal rational projective
+surface $Y_e$ with the following properties, for every
+rational realization $R$ of Section~\ref{gen:positive}.
+\begin{enumerate}
+\item The optimal bound for equal pullbacks of surjections
+from integral projective sources is two, both for $P_R$
+and for ordinary $H_R$.
+\item The minimum degree of a finite quotient testing this
+equality is $2p^e$. Its separable degree is two.
+\item No nonidentity automorphism acts trivially on cohomology.
+Two distinct maps with equal action can be realized by finite
+radicial maps of degree $p^e$ with a common smooth source.
+Every generically finite map from a normal projective surface
+to $Y_e$ with a second realization has degree divisible by $p^e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the smooth surface $T$ and involution of
+Theorem~\ref{srf:radicialexample}. Its assertion holds
+for rational rigid cohomology too. Indeed localization
+for the successive point blowups gives the same basis
+of divisor classes, fixed by the involution, and the
+numerical test on curves gives the reverse implication.
+In coordinates $L=k(T)=k(x,y)$ we have
+$\sigma(y)=y$ and
+\[
+  \begin{array}{c|cc}
+       &\sigma(x)& M_0=L^\sigma\\ \hline
+       p>2&-x & k(x^2,y)\\
+       p=2&x+1&k(x^2+x,y)
+  \end{array}
+\]
+The only joint images on $T$ are the two graphs. In an
+algebraic closure $\Omega$ of $L$ its group $G$ is
+$\operatorname{Aut}(\Omega/M_0)$. Indeed this latter group
+contains $\operatorname{Aut}(\Omega/L)$ with index two and
+is generated over it by a lift of the involution. Choose
+coordinates interchanged by $\sigma$ as follows.
+\[
+       (u,v)=
+       \begin{cases}
+          (y+x,y-x)&p>2,\\
+          (xy,(x+1)y)&p=2 .
+       \end{cases}
+\]
+They generate $L$ in both cases. In characteristic two
+we recover $y=u+v$ and $x=u/(u+v)$. Write $d=p^e$ and take
+\[
+             K=k(u,v^d),\qquad L^d\subset K\subset L.
+\]
+For $p>2$ this also equals $k(x^d,y+x)$.
+Let $Y_e$ be the normalization of the Frobenius twist $T^{(d)}$
+in $K$. Thus $T\to Y_e$ is finite radicial. Pullback
+identifies $H_R(Y_e)$ and $P_R(Y_e)$ with $H_R(T)$ by
+invariance under universal homeomorphisms, using
+Lemma~\ref{gen:rigalter} for rigid cohomology. The groups
+$G,H$ remain unchanged.
+
+In either characteristic we have
+\[
+ K=k(u,v^d),\qquad \sigma K=k(u^d,v),\qquad
+              K\cap\sigma K=L^d,\quad K\cdot\sigma K=L .
+\]
+For the intersection use the basis $u^iv^j$, $0\le i,j<d$,
+over $L^d$. The fixed field inside $K$ is therefore
+\[
+             N=K\cap\Omega^G=K\cap M_0
+                =L^d\cap M_0=M_0^d .
+\]
+The second equality uses the restriction of $G$ to $L$.
+For the last one an invariant $d$-th power has invariant
+root by injectivity of Frobenius. We obtain
+\[
+               [K:N]=[K:L^d][L^d:M_0^d]=2d .
+\]
+Apply Theorem~\ref{cor:perfectquot}, with the same
+universal homeomorphism argument for the rigid test.
+For the ordinary test, minimality also follows because
+the two maps from the smooth $T$ have
+equal ordinary pullback and already force the quotient field
+to lie in $N$. These maps are the radicial map to $Y_e$ and
+its composite with $\sigma$. They correspond to the two
+embeddings of $K$. Since $\sigma K\ne K$, the second cannot
+be realized by an automorphism of $Y_e$. A field realizing
+both necessarily contains $K\cdot\sigma K=L$, proving the
+degree assertion.
+\end{proof}
+
+On $Y_e$ even a degree-one map illustrates the problem with
+using only stabilizers of fields. Both cosets are fixed by
+$H$ because its index is two, yet only the identity embedding
+has image in $K$. Passing to perfect closures would identify
+the two possible image fields and lose this distinction.
+
+\subsection{Independent differentials along a free orbit}
+
+The involution permits only a pair of distinct markings.
+We next prescribe the growth of the joint field at all
+lengths. We choose rational functions whose translates
+have independent differentials up to the dimension of
+the variety. The resulting degree formula depends on
+the length of a list of distinct maps alone.
+
+\begin{theorem}\label{ps:independentmarks}
+Let $T$ be a smooth projective $n$-fold, $n\ge2$, and
+let $F$ be a finite group of automorphisms of order $m>1$.
+Suppose the fibre of every surjection to $T$ from a smooth
+projective source, for a fixed rational realization $R$,
+consists precisely of its translates by $F$. Let $d=p^e$,
+$e\ge1$, and choose $1\le r\le\lfloor n/2\rfloor$.
+There is a finite radicial map $T\to Y$ of degree $d^{n-r}$
+to a normal projective variety such that the following
+hold for both ordinary $H_R$ and $P_R$.
+\begin{enumerate}
+\item The optimum on integral projective sources is $m$,
+and the minimum degree of a finite quotient testing equality
+of pullbacks of surjections is $m d^r$. No nonidentity
+automorphism of $Y$ acts trivially on this cohomology.
+\item For every list of $s$ \emph{distinct} surjections to
+$Y$ with equal pullbacks, $1\le s\le m$, all projections
+of its joint image are purely inseparable on function fields
+and have degree
+\[
+                         d^{\,\min(rs,n)-r}.
+\]
+Every such length occurs on $T$. At prescribed total
+Stein degree $D$ on normal sources, the maximal number of
+maps is the largest $s\le m$ for which this degree divides
+$D$. If the inseparable degree $D_i$ is also prescribed,
+use the same test with $D_i$ in place of $D$.
+\end{enumerate}
+One construction works for all realizations satisfying
+the hypothesis on $T$.
+\end{theorem}
+
+\begin{proof}
+Put $L=k(T)$ and take a point $t$ with free $F$-orbit,
+outside the finitely many proper fixed loci. Choose
+$w_1,\ldots,w_r\in L$ regular at this orbit so that any
+at most $n$ of the $mr$ differentials
+\[
+                  d(\gamma^* w_i)|_t,\quad
+                      \gamma\in F,\quad 1\le i\le r
+\]
+are independent. Such a list of covectors exists by
+Vandermonde determinants over the infinite field $k$.
+The differentials of each $\gamma$ at $t$ are invertible,
+so these are independent prescriptions of first jets at
+distinct points, one prescription per function at each
+point. Work on an affine neighbourhood of the finite orbit
+and apply the Chinese remainder theorem to the squares
+of the maximal ideals.
+
+Consequently each such sublist of functions extends to
+a $p$-basis of $L$ over $k$, by independence of the
+differentials at the generic point. For a full $p$-basis
+the monomials with exponents less than $d$ form an
+$L^d$-basis, by iterating the same assertion for $p$.
+Put
+\[
+             K=L^d(w_1,\ldots,w_r),\qquad
+             K_\gamma=\gamma^*K .
+\]
+Thus $[K:L^d]=d^r$. For any list $S$ of $s$ distinct group
+elements,
+\[
+       \left[\prod_{\gamma\in S} K_\gamma:L^d\right]
+                  =d^{\min(rs,n)},\qquad
+       K_\gamma\cap K_{\gamma'}=L^d\quad(\gamma\ne\gamma').
+\]
+Here the product is the compositum. For the degree, take
+all the prescribed generators when $rs\le n$ and any $n$
+of them otherwise. For the intersection, the two blocks
+of functions extend together to a $p$-basis since $2r\le n$,
+and their two monomial spans have only the constants over
+$L^d$ in common.
+
+Normalize $T^{(d)}$ in $K$ to obtain $Y$. The map
+$T\to Y$ induces an isomorphism on ordinary cohomology by
+invariance under universal homeomorphisms. In particular
+$H_R(Y)=P_R(Y)$. Every allowed marking of $L$ restricts
+to an element of $F$ by the hypothesis, since a pair of
+markings is realized on a common smooth alteration. Conversely
+every member of $F$ fixes $H_R(T)$ by taking the identity
+as the given map. Passing to $K$ preserves the marked
+cohomology and the pointwise stabilizer of the field in
+$\operatorname{Aut}_k(\Omega)$ by pure inseparability. The
+possible images are therefore exactly the distinct $K_\gamma$,
+each with just one marking from $F$.
+The degree formula for a list now follows, as does the
+assertion on automorphisms. The maps on $T$ realize every
+subset. In the ordinary test, equality for any list also
+follows from the quotient constructed next.
+
+The agreement field inside $K$ is
+\[
+                   K\cap L^F=(L^F)^d .
+\]
+Indeed a fixed element belongs to every $K_\gamma$, hence
+to $L^d$, and its $d$-th root is unique. Its index in $K$
+is $m d^r$. Theorem~\ref{cor:perfectquot} gives the quotient
+of this degree for $P_R$, inducing an isomorphism on $P_R$.
+As $H_R(Y)=P_R(Y)$, the ordinary pullback from the quotient
+is surjective as well, so the quotient tests ordinary
+equality. Minimality already follows from the maps on $T$.
+
+Finally the joint field lies in the finite Stein field,
+so its degree divides even the inseparable part of $D$.
+Conversely start with a list including the identity and
+normalize $Y$ in its joint field. The maps from $T$
+descend to that normalization by the field criterion and
+have the same pullbacks there by the quotient test.
+Complete the degrees with a purely inseparable root
+of a divisorial uniformizer followed by a separable
+Eisenstein equation $T^a-\pi(T+1)$ for any remaining
+factor $a>1$. If only the total degree is prescribed,
+one may use the separable equation for the whole remaining
+factor. Normalize in the resulting field.
+\end{proof}
+
+In particular if $mr\ge n$ then $t=n-r$ in
+Theorem~\ref{cor:sharptarget}, and the first length
+attaining the maximum inseparable degree is $\lceil n/r\rceil$.
+This attains the lower length bound there, and also the
+upper bound when $r=1$. For a faithful affine action on
+$\mathbb A^{n-1}$ one can take $T$ from
+Theorem~\ref{cor:affinefull}. Its cohomological hypothesis
+in characteristic $p$ is verified at the beginning of
+Section~\ref{cor:weightedperm}.
+
+For $n=2$ and a finite subgroup of the affine group of
+the line, take instead $T$ from
+Theorem~\ref{srf:radicialexample}. Here the new $Y$ can
+also be chosen rational. Take $w=(x+c)y$ where
+$b+(1-a)c\ne0$ for every nonidentity $x\mapsto ax+b$
+in the group. Then $w$ and any distinct translate generate
+$L$, since the translate is $aw+(b+(1-a)c)y$. The field
+$L^d(w)=k(w,y^d)$ is rational, and the same proof applies.

@@ -1,0 +1,604 @@
+\section{Factorizations over a profile stratum}
+\label{srf:factorgeometry}
+\roadmap{For a fixed composite of additive maps, when are its projective
+factorizations finite and how do their components vary?}{Use the nilpotent and bijective parts of the semilinear companion
+operator to decide which factorizations are isolated. Over a
+reduced profile stratum, a finite \'etale cover records the bases
+of the bijective part and its monodromy. On the separable stratum,
+a determinant detects the missing factorizations and an incidence
+variety describes its divisor.}
+
+Fix $n\ge1$ and $u,v>0$. Put $d=u+v$ and retain $A=nu$,
+$B=nv$, $C=nd$. For $R\in\mathcal A_d$ of type $c$, write
+$\mathcal D_R$ for the full scheme fibre of the composition
+map \eqref{cor:lrcompositionmap}, allowing the two factor
+profiles to vary. Write $\mathcal C_R$ for the set of all
+projective factorizations of degrees $p^u,p^v$ modulo a
+coordinate change on the middle projective space. There is an
+injection $\mathcal D_R(k)\hookrightarrow\mathcal C_R$ by
+Proposition~\ref{cor:lrprojective}. We first determine when a
+point of the scheme fibre is isolated. Then we let $R$ vary
+and track its geometric components and the exceptional locus
+for the count.
+
+\subsection{Finiteness for an individual composite}
+We begin with one array, allowing both factor profiles to change.
+The bijective summand of a stable plane has finitely many
+possibilities. On each such piece connectedness of the space of
+nilpotent stable planes will decide whether an isolated point can
+occur.
+
+\begin{theorem}\label{srf:factorfinite}
+Let $r$ be the number of positive parts of $c$.
+\begin{enumerate}
+\item A point $(P,Q)$ of $\mathcal D_R$ over $k$ is isolated
+if and only if $r\le1$ or at least one of $P,Q$ is separable.
+\item Suppose $\mathcal C_R$ is nonempty. It is finite if and
+only if $r\le1$. In that case the injection above is a
+bijection. For $r\ge2$ there is a positive-dimensional family
+of inequivalent projective factorizations in the sense of
+Theorem~\ref{cor:lrarbitrary}. If an additive factorization
+exists, such a family already occurs inside $\mathcal D_R$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the companion operator $T$ on $V$, its distinguished
+frame $z$ and the decomposition $V=V_{\rm nil}\oplus
+V_{\rm bij}$. Put $h=|c|$ and
+\[
+     S=\langle T^i z_j:0\le i<u,\ 1\le j\le n\rangle .
+\]
+By Lemma~\ref{cor:lrschopen} the fibre is the open of the
+stable $B$-plane scheme given by $W\cap S=0$. On the
+underlying reduced space, fixing $W_{\rm bij}$ cuts out an
+open and closed piece. Indeed every stable plane splits,
+there are finitely many choices of its bijective summand,
+and for each such choice the possible direct sums before
+the open condition form a closed projective variety.
+For a fixed choice the remaining parameter space before
+the open condition is the reduced variety of stable
+$t$-planes in $V_{\rm nil}$, where
+\[
+             t=\dim W_{\rm nil}=|b|,\qquad h-t=|a|.
+\]
+
+This last projective variety is connected. Consider the
+projective variety of complete stable flags on the nilpotent
+block. When the block has positive dimension this maps onto
+the projective space of lines in the reduced linear kernel.
+Over a line its geometric
+fibre, with the reduced structure, is the complete stable
+flag variety of the quotient. Induction from dimension zero
+gives connectedness, since a proper surjection with connected
+geometric fibres over a connected base has connected source.
+Forgetting all but the $t$-plane is surjective by taking
+stable flags on the plane and the quotient. This proves the
+claim for every $t$.
+
+For $r\ge2$ and $0<t<h$ this connected space has more than
+one point. One can take terminal segments totalling $t$
+in the chains in at least two different ways. Indeed one
+can move one chosen vector from a nonempty segment to a
+different segment with unused capacity, taking the terminal
+segments of the new lengths. Thus there are no isolated
+closed points, a property preserved on passing to an open
+subset. For $t=0,h$ or $r\le1$ the space consists of a
+single point. This proves (1).
+
+For $r\le1$ all factorizations have translation invariant
+relation by Proposition~\ref{cor:lrprojective}, and the count
+is finite. Now let $r\ge2$. If there is a factorization
+whose relation fails translation invariance, its translates
+give the positive-dimensional family of
+Theorem~\ref{cor:lrarbitrary}. It remains to show that the
+existence of any additive factorization implies the existence
+of one with $0<t<h$.
+
+Start with a stable complement $W$ of $S$. If $t=0$, take a
+nonzero $w\in\ker T$. It lies outside $S$ because the full
+frame and $v>0$ make $T$ injective on $S$. In a basis of
+$T$-fixed vectors of $W$ one vector can therefore be
+replaced by $w$ while retaining a basis modulo $S$. The
+result is stable with $t=1$. If $t=h$, choose a hyperplane
+$U\subset V_{\rm nil}$ containing $T V_{\rm nil}$. Then
+$U\oplus W_{\rm bij}$ is stable and disjoint from $S$.
+Since $u>0$, the initial vectors of the full frame belong
+to $S$, so
+\[
+             S+TV=V,\qquad S+U+V_{\rm bij}=V .
+\]
+One can add a fixed vector of $V_{\rm bij}$ to the chosen
+subspace to obtain a complement with $t=h-1$. In either
+case (1) gives a positive-dimensional family. Distinct
+points remain distinct modulo changes of middle coordinates.
+Indeed the map to the Grassmannian of defining linear
+systems of $P$ has singleton geometric fibres by uniqueness
+in Proposition~\ref{cor:lrprojective}.
+\end{proof}
+
+The distinction between an isolated point and a reduced point
+matters here. In a nonempty locus with \emph{fixed} $a,b$ the test
+for finiteness remains $c=a+b$ in Theorem~\ref{cor:lrarbitrary}. In
+the full fibre, isolation refers to the underlying topological
+space and makes no assertion about nilpotents in the local ring.
+For $r\le1$ the lengths are those of Theorem~\ref{cor:lrlength}.
+For $r\ge2$ an isolated point has length one if $Q$ is separable by
+\eqref{cor:lrtangent}, and length $p^{A|c|}$ if $P$ is separable.
+Thus even a single isolated factorization can carry a nontrivial
+infinitesimal structure.
+
+\begin{example}
+An allowed profile need not give a factorization for every
+composite of that profile. For $n=2$ and $u=v=1$ take
+\[
+                  R(x,y)=(x^{p^2}-y,y^{p^2}).
+\]
+The companion has a single chain $x,x^p,y,y^p$ in the
+primitive space. Its only stable two-plane is spanned by
+$y,y^p$, meeting $S=\langle x,y\rangle$. Thus even
+$\mathcal C_R$ is empty.
+\end{example}
+
+\subsection{Monodromy of the components}
+For varying composites two labels occur in the component count.
+Ranks on nilpotent quotients are intrinsic, but an actual subspace
+of the bijective part requires a basis to identify it with a fixed
+finite vector space. We compute the permutation action on the
+second label by constructing the cover of ordered fixed bases.
+
+Let $X_c$ be the reduced stratum of arrays of type $c$ in
+$\mathcal A_d$. It is irreducible by
+Theorem~\ref{cor:allprofiles}. Put $m=C-|c|$. On $X_c$ let
+$\mathcal V$ be the trivial companion bundle and set
+\[
+            \mathcal E=\operatorname{im}
+               (T^C:F^{C*}\mathcal V\longrightarrow\mathcal V),
+\]
+where $F$ is absolute Frobenius and we use the linearization
+of the indicated iterate. This is a rank-$m$ subbundle by
+constant rank on the reduced base. The next iterate has
+image in $\mathcal E$, so $T$ induces a linearization
+$F^*\mathcal E\to\mathcal E$. This map is invertible, as
+can be checked on geometric fibres.
+
+\begin{theorem}\label{srf:factormonodromy}
+The scheme of ordered $T$-fixed bases of $\mathcal E$ is
+an irreducible finite \'etale $\mathrm{GL}_m(\mathbb F_p)$-torsor
+over $X_c$. For every allowed $a,b$, put $B_0=B-|b|$.
+On the geometric generic fibre with these two profiles,
+the irreducible components of the reduced additive
+factorization variety are indexed, after choosing such a
+basis, by pairs
+\[
+       (\gamma,D),\qquad \gamma\ \text{an allowed LR sequence},
+       \qquad D\in\operatorname{Gr}(B_0,\mathbb F_p^m).
+\]
+The geometric monodromy fixes $\gamma$ and acts on $D$
+through the full general linear group, simultaneously for
+all the sequences. For $0<B_0<m$ its permutation image is
+$\mathrm{PGL}_m(\mathbb F_p)$. At either endpoint it is trivial.
+\end{theorem}
+\begin{proof}
+In a local basis the fixed-vector equations are
+$y=M y^{[p]}$ with $M$ invertible. They give a finite
+locally free scheme of rank $p^m$ by monic division after
+multiplication by $M^{-1}$, and the derivative of
+$y-M y^{[p]}$ is the identity. For $m$ such vectors in a
+matrix $Y$ the basis condition is open and closed since
+$\det Y=\det M\,(\det Y)^p$. Lemma~\ref{cor:semilinear}
+shows that the resulting finite
+\'etale cover is a torsor, with the trivial interpretation
+for $m=0$.
+
+Fix one operator $T_*$ of type $c$ and an ordered fixed basis on
+its bijective block. The tuples $z\in V^n$ that give full frames
+form a nonempty open in an affine space, hence an irreducible
+parameter space. Express the companion array and the chosen basis
+in the varying frame. This defines a morphism from that open to the
+torsor.
+
+For surjectivity on geometric points, first conjugate the given
+operator to $T_*$. Any remaining discrepancy in the prescribed
+fixed basis is a matrix in $\mathrm{GL}_m(\mathbb F_p)$. Acting by
+that matrix on the bijective block and by the identity on the
+nilpotent block commutes with $T_*$. Adjusting the conjugation in
+this way produces the required frame. Thus the torsor is
+irreducible. Its function field is Galois over $k(X_c)$ with the
+full indicated group.
+
+By Theorem~\ref{cor:lrfactors} and Lemma~\ref{cor:lrflags}
+every pair $(\gamma,D)$ contributes one component at the
+geometric generic point. The labels refer respectively to
+the ranks of iterates on the successive quotients and to
+the fixed subspace of the bijective part. Both descriptions
+commute with field automorphisms. Hence only the latter
+label moves and its action is exactly that of the torsor.
+For $0<B_0<m$, a linear transformation fixing every
+$B_0$-plane fixes every line, by intersecting all such planes
+through the line. It must be scalar. This identifies the
+permutation image.
+\end{proof}
+
+\subsection{The exceptional divisor of the separable stratum}
+For a separable composite the roots form a finite vector space over
+$\mathbb F_p$. A candidate first factor is now a subspace of that
+root space. We test it by a determinant in the root coordinates and
+study the image of the vanishing locus after forgetting the ordered
+basis.
+
+Now take $c=0$ and denote this open stratum by $X_0$.
+Every factorization is separable on both sides. Write
+\[
+       K_R=\ker R(k),\qquad
+       E_s(x)=(x,x^{[p]},\ldots,x^{[p^{s-1}]})^{\rm col}
+                       \in k^{ns}.
+\]
+Here the blocks are stacked vertically and $K_R$ is an
+$\mathbb F_p$-vector space of dimension $C$. The finite
+\'etale cover $\mathcal G\to X_0$ of $A$-dimensional
+$\mathbb F_p$-subspaces of these kernels has degree
+\[
+                         N=\begin{bmatrix}C\\ A\end{bmatrix}_p .
+\]
+For instance, it is obtained from the cover of ordered
+bases by dividing out by the stabilizer of an $A$-plane.
+The kernel group scheme is finite locally free by monic
+division and \'etale by the invertible linear term. Thus
+the ordered bases and the subspaces indeed define finite
+\'etale covers.
+
+\begin{lemma}\label{srf:factorroots}
+The cover of ordered bases of $K_R$ is isomorphic to the
+affine open
+\[
+   \mathcal U=\{(x_1,\ldots,x_C)\in(k^n)^C:
+        \det [E_d(x_1)\ \cdots\ E_d(x_C)]\ne0\}.
+\]
+Over $X_0$ the scheme of normalized additive factorizations
+is isomorphic to the open of $\mathcal G$ where, for the
+chosen plane $H\subseteq K_R$,
+\begin{equation}\label{srf:factorfullrank}
+                         \langle E_u(H)\rangle_k=k^A .
+\end{equation}
+The complement therefore counts missing projective classes
+in the sense that
+\[
+         N-\#\mathcal C_R
+           =\#\{H\in\mathcal G_R(k):
+                         \dim_k\langle E_u(H)\rangle_k<A\}.
+\]
+\end{lemma}
+\begin{proof}
+On the ordered-basis cover a linear dependence of the rows
+in the determinant would give a nonzero additive polynomial
+of degree less than $p^d$ vanishing on all roots. Since the
+kernel is reduced, this contradicts the basis of monomials
+of individual exponents below $p^d$ in its coordinate ring.
+Conversely on $\mathcal U$ solve for $M_i$ in
+\[
+              x_j^{[p^d]}=\sum_{i=0}^{d-1}M_i x_j^{[p^i]}
+                    \qquad(1\le j\le C).
+\]
+There is a unique solution regular on this open. The $x_j$
+are independent over $\mathbb F_p$, so the resulting
+polynomial map has $p^C$ distinct roots in every geometric
+fibre. This is its full degree. The kernel is therefore
+\'etale, giving the inverse morphism.
+
+Evaluation on the ordered roots identifies the companion
+space with $\operatorname{Hom}_{\mathbb F_p}(K_R,k)$, by
+the same determinant. It identifies $T$ with coordinatewise
+Frobenius in the dual basis. These identifications hold in
+families on $\mathcal U$. The stable $B$-plane scheme there
+is the constant scheme of $\mathbb F_p$-planes in the dual
+space. In each coordinate chart of the Grassmannian its
+matrix satisfies $\psi^{[p]}=\psi$. Such planes correspond
+by annihilators to $A$-planes $H$ in the root space. The
+quotient frame condition is precisely
+\eqref{srf:factorfullrank}, by restriction to $H$. The
+description respects basis changes and descends by
+Lemma~\ref{cor:lrschopen}. The class count follows from
+Proposition~\ref{cor:lrprojective}.
+\end{proof}
+
+In one variable the matrix for a basis of $H$ always
+has full rank. Indeed a polynomial of degree less than
+$p^u$ cannot vanish at the $p^u$ points of $H$ unless it
+is zero. For the classical invariant theory of the
+one-variable root polynomial see \cite{srf:dickson}, and
+for decompositions over finite fields see \cite{pw:GGZ}.
+In higher dimension the loss of classes along a divisor
+can be measured exactly.
+
+\begin{theorem}\label{srf:factordivisor}
+Suppose $n\ge2$. The reduced exceptional locus
+\[
+                \Delta=\{R\in X_0:\#\mathcal C_R<N\}
+\]
+is a nonempty irreducible divisor. Its general point has
+$N-1$ projective classes. The normalization of $\Delta$
+is the incidence variety of $(R,H)\in\mathcal G$ at which
+\eqref{srf:factorfullrank} fails. In particular the number
+of geometric points above any $R\in\Delta$ in this
+normalization is $N-\#\mathcal C_R$.
+\end{theorem}
+\begin{proof}
+Pass to $\mathcal U$ and first take $H$ spanned by the
+first $A$ basis vectors. Its equation in the first $A$
+columns is
+\[
+             D(x_1,\ldots,x_A)
+                    =\det [E_u(x_1)\ \cdots\ E_u(x_A)]=0 .
+\]
+This determinant is a nonzero polynomial since the
+coordinate monomials of $E_u$ are linearly independent
+functions on $k^n$. We show that its affine hypersurface
+is integral and normal.
+
+Parametrize nonzero scalar linear combinations $\phi$ of
+the coordinates of $E_u$ up to scale by $\mathbb P^{A-1}$.
+Let $I\subset\mathbb P^{A-1}\times(k^n)^A$ be given by
+$\phi(x_i)=0$ for $1\le i\le A$. All fibres over the
+parameter space have dimension $(n-1)A$. The geometric
+generic fibre is integral. Indeed, after homogenization
+to degree $p^{u-1}$, the reducible forms are closed by
+the projective multiplication maps. An irreducible member
+is obtained from
+\[
+                      \phi_*(X)=X_1+X_2^{p^{u-1}}.
+\]
+Its homogenization is primitive and linear in $X_1$ over
+the polynomial ring in the other variables and the
+homogenizing variable. Thus the geometric generic affine
+hypersurface is integral, and so is its $A$-fold product.
+It is also smooth, since a general $\phi$ has a nonzero
+ordinary linear term. Each component of $I$ has dimension at least
+$nA-1$ by the $A$ defining equations. A component supported above a
+proper closed subset of $\mathbb P^{A-1}$ would have dimension at
+most $(A-2)+(n-1)A=nA-2$ by the fibre calculation. Every component
+must therefore dominate, and integrality of the geometric generic
+fibre gives a single component. Thus $I$ is irreducible of
+dimension $nA-1$. Its proper image is the support of the
+determinant hypersurface. At this stage we have identified the
+support only. We next prove that the defining determinant has
+multiplicity one.
+
+We check explicitly both its multiplicity and the full
+frame open. On $\phi_*=0$ the values of $E_s$ span a
+space of dimension $ns-(s-u+1)$ for $s\ge u$. Substitution
+of $X_1=-X_2^{p^{u-1}}$ gives exactly $s-u+1$ repeated
+monomials up to sign. For $s=u,d$ the two dimensions are
+$A-1$ and $C-v-1\ge A$, respectively. Thus on the
+irreducible variety $(\phi_*=0)^A$ one can choose $A$ points
+simultaneously realizing ranks $A-1$ and $A$ for these two
+tests, since each condition holds on a nonempty open.
+Extend the $E_d$-columns to a full basis using values
+at additional points of $k^n$. At rank $A-1$ the adjugate
+matrix is a nonzero outer product of a right and a left
+null vector. Consequently the differential of $D$ is a
+nonzero scalar multiple of
+\[
+                   \sum_i w_i\,d\phi(x_i)
+\]
+for a nonzero right null vector $w$ and the unique relation
+$\phi$ up to scale. This differential is nonzero if $\phi$
+has nonzero linear term, as it does at the chosen points.
+It follows that $D$ has multiplicity one and its zero
+scheme is integral. It also meets $\mathcal U$ after the
+remaining columns are included.
+
+Over the locus of rank at most $A-2$ the inverse image in
+$I$ is a proper closed subset, and every fibre of $I$ over
+this locus has dimension at least one. Thus the locus has
+codimension at least two in the hypersurface. Relations
+with zero ordinary linear term lie in a parameter subspace
+of codimension $n$, or form the empty set. By the same
+fibre dimension calculation their image has codimension
+at least $n$ in the hypersurface. The differential test
+therefore proves regularity in codimension one. Normality
+follows by Serre's criterion since a hypersurface is
+Cohen--Macaulay.
+
+Each $A$-plane in $\mathbb F_p^C$ similarly gives a normal
+irreducible divisor on $\mathcal U$. Distinct planes give
+distinct divisors. Choose a basis making both coordinate
+subspaces, by first choosing a basis of their intersection.
+The corresponding irreducible polynomials depend on
+different sets of columns, since setting any participating
+column equal to zero kills the determinant. Their nonempty
+restrictions to the open remain distinct.
+
+The failure incidence in $\mathcal G$ thus becomes the
+disjoint union of these normal divisors over the ordered
+bases. It is normal by \'etale descent, and irreducible
+because $\mathrm{GL}_C(\mathbb F_p)$ permutes the labels
+transitively. Its image in $X_0$ is a divisor by finiteness.
+Away from the images of pairwise intersections of the
+divisors on $\mathcal U$, a proper closed subset of this
+image, precisely one label fails. There the finite incidence
+map to the reduced image is an isomorphism, as is seen
+after the same \'etale base change. The incidence is
+therefore the normalization. Lemma~\ref{srf:factorroots}
+gives both counts.
+\end{proof}
+
+\begin{corollary}\label{srf:factormultiplicity}
+For $R\in\Delta$ put $r_0(H)=0$ and set
+\[
+       r_s(H)=\dim_k\langle E_s(H)\rangle_k,\qquad
+       \delta_s(H)=ns-r_s(H)\quad(1\le s\le u).
+\]
+Then
+\[
+ \operatorname{mult}_R\Delta =
+ \sum_{H\in\mathcal G_R(k)}
+ \left(\delta_u(H)+(p-1)\sum_{s=1}^{u-1}
+                           p^{u-1-s}\delta_s(H)\right).
+\]
+In particular $\Delta$ is smooth at $R$ exactly when a
+single $H$ fails the rank test and its rank is $A-1$.
+\end{corollary}
+\begin{proof}
+Pass to an ordered basis of roots over $R$. This is
+\'etale, so the multiplicity is unchanged. In the smooth
+ambient space $\mathcal U$ the local equation is, up to a
+unit, the product of the distinct reduced determinants
+through the point. Its order is the sum of their orders
+because the associated graded ring is a polynomial ring.
+
+For one determinant use coordinates making $H$ the first
+$A$ columns and write $x_j+y_j$ for a varying column of
+roots. A row of index $(i,\ell)$, with $0\le i<u$ and
+$1\le\ell\le n$, varies by entries $y_{\ell j}^{p^i}$.
+Give this row weight $p^i$. In the determinant expansion
+any monomial in the perturbations identifies the chosen
+rows, the chosen columns and their pairing, since each
+column occurs at most once and the exponent identifies
+$i$. Its coefficient is the complementary minor up to
+sign. Thus the order is the total row weight minus the
+maximum weight of a linearly independent set of constant
+rows. Indeed a nonzero minor on such a set leaves a
+square complementary array in which one can choose any
+pairing of rows and columns.
+
+The last $s$ blocks have rank $r_s(H)$, since they are
+obtained from the first $s$ by a common Frobenius power.
+Starting at the last block and extending an independent
+set to a basis at each step gives a simultaneous maximum
+for the number of selected rows in each terminal group of
+blocks. This maximizes the weight, since each weight is
+one plus the successive increases $p^i-p^{i-1}$ up to
+its block. The unselected weight is therefore
+\[
+       \delta_u(H)+\sum_{s=1}^{u-1}
+                    (p^{u-s}-p^{u-s-1})\delta_s(H).
+\]
+This also vanishes for a plane passing the test.
+
+Finally let $L_s$ be the span of the first $s$ blocks of
+rows, with $L_0=0$. Coordinatewise Frobenius induces a
+semilinear surjection $L_s/L_{s-1}\to L_{s+1}/L_s$ for
+$1\le s<u$, since it takes the newest block onto the
+next one and $k$ is perfect. Thus the increments of $r_s$
+are nonincreasing and those of $\delta_s$ are nonnegative
+and nondecreasing, starting with $\delta_0=0$. If
+$\delta_u=1$, no earlier increment can be positive. This
+proves the smoothness criterion by the multiplicity-one
+test for a hypersurface.
+\end{proof}
+
+\begin{example}
+For $n=2$ and $u=v=1$ the possible deficits
+$N-\#\mathcal C_R$ on $X_0$ are exactly
+\[
+                         0,\quad 1,\quad 2,\quad p+1,\quad p^2+1 .
+\]
+Every $k$-line in $k^2$ meets $K_R$ in dimension at most
+two over $\mathbb F_p$, by applying $E_2$ to independent
+roots. The intersections of dimension two are exactly
+the failing planes. If there are at least two, choose their
+lines as coordinate axes and write
+$K_R=D_1 e_1\oplus D_2 e_2$ with $\dim_{\mathbb F_p}D_i=2$.
+The remaining lines are indexed by $s\in k^\times$ with
+$sD_1=D_2$. If solutions exist, their number is the order
+of the multiplicative group of the field
+$\{t\in k:tD_1\subseteq D_1\}$. This is a field since
+each nonzero such $t$ acts bijectively on $D_1$. Its
+degree over $\mathbb F_p$ divides two.
+
+Conversely any such direct sum gives a root space by
+Lemma~\ref{srf:factorroots}, since the two roots in a basis
+on each axis have independent $E_2$-columns. For
+$D=\langle 1,\theta\rangle_{\mathbb F_p}$ with
+$\theta\notin\mathbb F_{p^2}$, use respectively
+$(\mathbb F_{p^2},D)$, $(D,D)$ and
+$(\mathbb F_{p^2},\mathbb F_{p^2})$ to obtain the last
+three deficits. The first two occur off $\Delta$ and
+at a general point of $\Delta$.
+\end{example}
+
+\subsection{The minimum when one degree is the characteristic}
+If either factor has degree $p$, a direct count of independent
+vectors gives a sharp lower bound valid at every separable
+composite. The equality condition forces the root space to be a
+vector space over a larger finite field. A transpose calculation in the companion space treats the other
+order of the factors.
+
+\begin{corollary}\label{srf:factorminimum}
+Suppose $n\ge2$, $\min(u,v)=1$ and $R\in X_0$. Then
+\[
+          \#\mathcal C_R\ \ge\
+          \prod_{j=0}^{n-1}\frac{p^{dn}-p^{dj}}{p^n-p^j}
+          =\frac{|\mathrm{GL}_n(\mathbb F_{p^d})|}
+                 {|\mathrm{GL}_n(\mathbb F_p)|}.
+\]
+Equality holds exactly for
+$R(x)=x^{[p^d]}-M_0 x$ with $M_0$ invertible. All these
+counts also give the lengths of the normalized additive
+scheme fibres. For $n=1$ the count is always $N$.
+\end{corollary}
+\begin{proof}
+First let $u=1$. By Lemma~\ref{srf:factorroots} we count
+$n$-planes over $\mathbb F_p$ in $K_R$ whose $k$-span is
+$k^n$. Each $j$-dimensional $k$-subspace $L$ of $k^n$
+satisfies
+\[
+                   \dim_{\mathbb F_p}(L\cap K_R)\le dj .
+\]
+Indeed $E_d$ sends any independent list over $\mathbb F_p$
+in $K_R$ to a list independent over $k$ by extension to
+a basis of roots. The images of vectors in $L$ lie in the
+sum of $d$ blocks of dimension $j$, by taking the
+successive Frobenius powers of a basis of $L$. Thus after
+$j$ choices independent over $k$ there are at least
+$p^{dn}-p^{dj}$ choices for the next vector. Dividing by
+the number of ordered $\mathbb F_p$-bases gives the bound.
+
+If equality holds, every $k$-line spanned by a nonzero member
+of $K_R$ meets $K_R$ in dimension $d$ over $\mathbb F_p$.
+Otherwise the second choice would give a strict increase
+for at least one first vector and every subsequent lower
+bound is positive. Pick a basis $h_1,\ldots,h_n$ of $k^n$
+in $K_R$. The spaces $D_i=\{t\in k:t h_i\in K_R\}$ have
+dimension $d$, contain $1$, and give
+$K_R=\bigoplus_i D_i h_i$ by dimension. Applying the line
+condition to $h_i+h_j$ for $i\ne j$ gives $D_i=D_j=D$.
+Applying it to $h_i+t h_j$ for $t\in D\setminus\{0\}$
+gives $D=tD$. Thus $D$ is the field $\mathbb F_{p^d}$.
+Conversely $K_R=L_0\mathbb F_{p^d}^n$ for an invertible
+matrix $L_0$ gives equality at every step. In this case
+the uniqueness in Lemma~\ref{srf:factorroots} gives
+\[
+                      R(x)=x^{[p^d]}-L_0^{[p^d]}L_0^{-1}x .
+\]
+Every polynomial of the asserted form has a root space
+stable under $\mathbb F_{p^d}$, spanning $k^n$ and of
+dimension $n$ over that finite field. This proves the
+equivalence.
+
+For $v=1$ a stable $B$-plane in the companion space has
+dimension $n$. Since $S$ consists of the first $d-1$
+blocks, being complementary to $S$ means that an
+$\mathbb F_p$-basis of its fixed vectors projects to a
+$k$-basis in the last block. Write
+\[
+         R(x)=x^{[p^d]}-\sum_{i=0}^{d-1} M_i x^{[p^i]} .
+\]
+For a fixed vector $y$ of the companion put $t=y_{d-1}$
+in block coordinates indexed from zero. With $y_{-1}=0$
+the equations are
+\[
+   y_i=y_{i-1}^{[p]}+M_i^{\mathsf t}t^{[p]},
+   \qquad
+   t=\sum_{i=0}^{d-1}(M_i^{\mathsf t})^{[p^{d-1-i}]}
+                                      t^{[p^{d-i}]}.
+\]
+Thus projection to $t$ identifies the fixed vectors over
+$\mathbb F_p$ with the full root space of the last
+equation. Since $M_0$ is invertible, this equation can be
+made monic of exponent $d$ with invertible linear term.
+The count is the preceding $u=1$ problem for this new
+polynomial. Its intermediate coefficients vanish exactly
+when $M_i=0$ for $1\le i<d$, as required. Reducedness
+follows from \eqref{cor:lrtangent} and finiteness.
+\end{proof}

@@ -1,0 +1,778 @@
+\section{Primitive degrees at small geometric genus}
+\label{srf:smallsection}
+\roadmap{At geometric genus two or three, how large can the primitive
+elliptic degree and the logarithmic coefficient be?}{For a regular target with unbounded fibres we combine the Euler
+numbers of the multiple fibres with the predicted elliptic
+monodromy. When the pencil is isotrivial, the inertia action on
+holomorphic differentials bounds the remaining possibilities. We
+distinguish necessary numerical conditions from realized cases and
+use a quadratic intermediate cover to obtain a sharp bound for the
+coefficient.}
+
+Keep the hypotheses and notation of
+Theorem~\ref{srf:degreefreeappthm}. We refine the borderline
+case of Corollary~\ref{srf:degreefreeappjoint}. Until the
+final coefficient estimate take $q=0$, $p\ge2$ and
+$M_Y=\infty$. The common
+fibration is the canonical pencil
+$\pi:Y\to\mathbb P^1$, with general fibre $F$ of genus $g$.
+Write $h=g-1$. The primitive elliptic quotient has degree
+$l$ and the linear part of its descent action has order
+$a_0$. Thus $J_s(Y)=a_0l^{s-1}$ for $s\ge2$.
+
+\begin{theorem}\label{srf:smallbound}
+The following assertions hold.
+\begin{enumerate}
+\item For $p\ge3$ one has $a_0=l=2$ and $J_s(Y)=2^s$
+for $s\ge2$. One has $g\le5$ when $p=3$, and $g=3$
+when $p\ge4$.
+\item If $\pi$ is isotrivial and $l>2$, then
+\[
+           p=2,\qquad g=7,\qquad a_0=2,\qquad l=4 .
+\]
+There are surfaces with ample canonical class attaining
+these values. In particular $J_s(Y)=2\cdot4^{s-1}$ occurs.
+\item If $\pi$ is non-isotrivial and $l>2$, then $p=2$.
+Write $s_0$ for the number of points of nontrivial local
+monodromy on the elliptic plane $\mathbb W$. The possible
+triples $(g,s_0,a_0)$ are restricted to
+\[
+                     (4,5,3),\quad (5,5,4),\quad (5,6,2).
+\]
+\end{enumerate}
+The last assertion gives necessary conditions. No existence
+claim for the three triples or explicit upper bound for $l$
+in that case is intended.
+\end{theorem}
+
+\subsection{Counting the multiple fibres}
+The first task is to compare the contributions of the singular
+fibres with the number of points at which the elliptic part has
+monodromy. Equality in the resulting Euler estimate forces smooth
+reduced supports. In those cases a finite base change gives a
+smooth fibration, to which stronger inequalities apply.
+
+By Corollary~\ref{srf:degreefreeappjoint} each fibre of
+$Y$ is of the form $m_x C_x$ with $C_x$ integral. Adjunction
+gives $m_x\mid h$. Write $e_x$ for the order of the elliptic
+monodromy at $x$, so $e_x\mid m_x$ and $a_0$ is the least
+common multiple of the $e_x$. The same corollary and its
+proof give
+\begin{equation}\label{srf:smallfigures}
+ \begin{gathered}
+        a_0\mid l,\qquad
+        e(Y)=2s_0,\qquad
+        3(p+1)\le 2s_0,\qquad
+        4h(p-1)\le K_Y^2=12(p+1)-2s_0,\\
+        l\ge3\quad\Longrightarrow\quad s_0\le 2h .
+ \end{gathered}
+\end{equation}
+Two further computations will be useful.
+
+First, the topological Euler characteristic gives
+\begin{equation}\label{srf:smalleuler}
+  2s_0=-4h+\sum_x
+       \left(2h(1-1/m_x)+2p_a(C_x)-b_1(C_x)\right).
+\end{equation}
+Indeed $e(C_x)=2-b_1(C_x)$ and $p_a(C_x)=1+h/m_x$.
+The difference $2p_a(C_x)-b_1(C_x)$ is nonnegative and vanishes
+precisely when $C_x$ is smooth. This follows by normalizing,
+since a singularity of delta invariant $\delta>0$ with
+$r$ branches adds $r-1\le\delta$ to the first Betti number
+of the normalization and $2\delta$ to twice its genus.
+
+Second, when $a_0=2$ we have
+\begin{equation}\label{srf:smalldouble}
+                          p=s_0/2-1 .
+\end{equation}
+Indeed on the product $E\times B'$ in
+Theorem~\ref{srf:degreefreeproduct}, with $B'$ taken
+Galois over the base, the space of two-forms is
+$H^0(E,K_E)\otimes H^0(B',K_{B'})$. Its invariants have
+dimension $p$ by the finite quotient description of $Q$
+and the $P$-isomorphism from $Y$. A translation on $E$
+depending on the base adds only a base differential,
+which disappears on wedging with the second factor.
+Taking invariants first by the kernel of the sign character
+therefore gives the differentials on the intermediate
+double cover of $\mathbb P^1$. All are anti-invariant
+under its involution. Its genus is $s_0/2-1$.
+
+We record two tests for the case where all $C_x$ are smooth
+and $m_x=e_x$ everywhere. The cyclic cover $B_1$ killing
+the linear monodromy has local ramification indices $m_x$.
+Normalizing the base change gives a smooth fibration
+$Y_1\to B_1$ and a finite \'etale cover $Y_1\to Y$. Locally
+this is the normalization of $z^{m_x}=w^{m_x}$, after absorbing
+a unit. In this situation
+\begin{equation}\label{srf:smalltests}
+          e(Y)>3(p+1),\qquad
+          e(Y)=4(p+1)\ \Longrightarrow\
+                              \pi\text{ is isotrivial}.
+\end{equation}
+Indeed the strict inequality $K_{Y_1}^2<3e(Y_1)$ for a
+smooth non-isotrivial fibration is Liu's theorem
+\cite[Corollary~0.6]{srf:smallliu}. An isotrivial smooth
+fibration of genus at least two is a product after finite
+\'etale base change, so $K_{Y_1}^2=2e(Y_1)$ in that case.
+Here the base has genus at least two by multiplicativity
+of the topological Euler characteristic. The product assertion
+follows also by taking a finite extension trivializing the
+generic fibre. The isomorphism extends between the smooth
+families since every exceptional rational curve on a common
+resolution is vertical and maps to a point on either side.
+Take the extension Galois. Inertia acts trivially on the
+special fibres of the base change, hence on the constant
+curve after trivialization since its automorphism group
+is finite. Quotienting by the normal subgroup generated by
+all inertia groups leaves an unramified trivializing cover.
+
+For the implication in \eqref{srf:smalltests} let $b_1$ be
+the genus of $B_1$. By relative duality and Riemann--Roch
+the Hodge bundle has degree
+\[
+        \chi(\mathcal O_{Y_1})-h(b_1-1)
+                     =a_0\left(p+1-e(Y)/4\right).
+\]
+Degree zero forces the period map to be constant. Indeed
+in a local symplectic marking with normalized period matrix
+$\tau$, the determinant metric is proportional to
+$\det\operatorname{Im}\tau$. Differentiating its negative
+logarithm gives a nonnegative curvature form whose density
+is a positive constant times
+\[
+       \left\|(\operatorname{Im}\tau)^{-1/2}
+                      \tau'(\operatorname{Im}\tau)^{-1/2}
+       \right\|^2
+\]
+for the matrix Hilbert--Schmidt norm. Thus the integral
+vanishes only when $\tau'=0$. Apply Torelli for curves
+\cite[Theorem~12.1]{gen:milnejac}.
+
+\begin{lemma}\label{srf:smallnumerics}
+Suppose $l\ge3$. For $p=3$ one necessarily has $h=4$,
+$a_0=2$, $s_0=8$ and the fibration is isotrivial.
+For $p=2$ the only possibilities with non-isotrivial
+fibration are those in Theorem~\ref{srf:smallbound}(3).
+\end{lemma}
+\begin{proof}
+When $p=3$, \eqref{srf:smallfigures} gives $h=3$ or $4$.
+If $h=3$ then $s_0=6$ and all six local orders are three.
+They exhaust \eqref{srf:smalleuler}, so all supports are
+smooth and there are no other multiple fibres. This gives
+$e(Y)=12$, excluded by \eqref{srf:smalltests}.
+
+If $h=4$, let $v$ count the points of elliptic order four.
+It is even, by the product relation in the cyclic group.
+Equation~\eqref{srf:smalleuler} gives
+\[
+              2s_0\ge-16+4s_0+2v,\qquad s_0+v\le8 .
+\]
+If $v>0$, necessarily $s_0=6$, $v=2$ and equality holds.
+Again \eqref{srf:smalltests} excludes this. If $v=0$, then
+$a_0=2$ and \eqref{srf:smalldouble} gives $s_0=8$.
+Equality again gives smooth supports and $m_x=e_x$.
+Here $e(Y)=16$ gives isotriviality.
+
+When $p=2$ we have $5\le s_0\le 2h$, $h\le6$ by
+\eqref{srf:smallfigures}. The case $h=5$ has no possible
+nontrivial elliptic order. For $h=3$ all orders on the
+support are three. If $s_0=6$ we have equality as above,
+now with $e(Y)=12=4(p+1)$, giving isotriviality. This leaves
+$s_0=5$. For $h=4$, if $v=0$ then $s_0=6$ by
+\eqref{srf:smalldouble}. If $v>0$, then $s_0\le6$
+and $s_0=6$ would again force isotriviality.
+
+Finally for $h=6$ we have $s_0\le6$ by
+\eqref{srf:smallfigures}. If $s_0=5$, the sum in
+\eqref{srf:smalleuler} is $34$. Each of these five points
+costs at least six, and orders three and six cost at
+least eight and ten respectively. Thus the list of
+nontrivial orders is all twos, with at most two replaced
+by threes or one replaced by a six. In every case the
+product of the monodromies in the cyclic group is
+nontrivial. If $s_0=6$, equality forces six double
+fibres with smooth support, all others smooth and
+$m_x=e_x$. Once again \eqref{srf:smalltests} applies.
+\end{proof}
+
+\subsection{The finite group in the isotrivial case}
+In an isotrivial pencil we want to use the two inertia lists of a
+product quotient. We first show that the product calculation
+applies to the given surface, including its multiple fibres. The
+character on the elliptic differential will then single out the
+subgroup whose inertia controls the primitive degree.
+
+Assume that $\pi$ is isotrivial.
+Take a Galois cover $B'\to\mathbb P^1$ trivializing the
+generic fibre and dominating the base change giving the
+product $E\times B'$ for the primitive quotient. The map of
+generic curves $F\to E$, with $F,E$ now constant, is the
+translate of a fixed map. Indeed after subtracting the value
+at one point its map of Jacobians is constant, as one sees
+from the map on integral homology on a connected open.
+The translating point extends to the complete base curve.
+Thus the map
+\[
+                 F\times B'\longrightarrow E\times B'
+\]
+is a finite morphism, being proper with finite fibres.
+As $E\times B'$ is finite over $Q$, the source is exactly
+the normalization of the main component of the base change
+of $Y$, by the function fields and normality.
+
+The Galois action on this product acts on $F$ by a constant
+automorphism for each group element, since $\operatorname{Aut}(F)$
+is finite. Quotienting first by the kernel on $F$ gives
+\begin{equation}\label{srf:smalliso}
+                Y=(F\times C)/G,\qquad C/G=\mathbb P^1 ,
+\end{equation}
+with $G$ faithful on both factors. The action on the product
+is free. Indeed a stabilizer at a point would be cyclic
+and act faithfully on both tangent lines, hence give a
+singular cyclic quotient point. Equivalently its local
+quotient map would be \'etale off that point, impossible
+for a nontrivial such cover of a punctured smooth ball.
+Consequently
+\[
+                   e(Y)=4\chi(\mathcal O_Y)=4(p+1).
+\]
+The inertia generators on $C$ generate $G$, can be chosen
+with product one, have orders $m_x$ at the multiple fibres,
+and act freely on $F$ together with all their nontrivial
+powers. Also $F/G$ has genus zero since $q=0$.
+
+Write $\lambda$ for the character on the holomorphic
+elliptic line, using inverse pullback for a left action,
+and let $K=\ker\lambda$, $n=|K|$. Thus $|G|=a_0 n$.
+On $H^0(F,K_F)$ let $V$ be an invariant complement to
+this line, of dimension $h$. These are the holomorphic
+parts of the two systems $\mathbb W,\mathbb D$, after a
+choice of marking. In particular $V$ contains neither
+$\lambda$ nor $\lambda^{-1}$. Indeed the corresponding
+rank-one local systems each have nonzero intermediate
+extension cohomology, by the Euler formula on the sphere
+and $s_0>2$, whereas the whole system $\mathbb D$ is
+acyclic by Lemma~\ref{srf:degreefreemonodromy}.
+There is no trivial character. Consequently
+\[
+  g(F/K)=1\quad(a_0=2,3),\qquad
+  g(F/K)=1+\dim V^{\ker(\lambda^2)}\quad(a_0=4).
+\]
+
+If $F/K$ has genus one, the map $F\to F/K$ gives the
+elliptic line and its primitive degree is $l$, by uniqueness
+of the connected kernel in the proof of
+Theorem~\ref{srf:degreefreeproduct}. More explicitly,
+\begin{equation}\label{srf:smallinertia}
+  l=|N|,\qquad
+  N=\langle\text{all inertia subgroups of }F\to F/K\rangle
+       \ \triangleleft K,\qquad
+  n\le 4h .
+\end{equation}
+Indeed $F/N\to F/K$ is the maximal intermediate unramified
+cover. For the bound use Riemann--Hurwitz and at least
+one branch point. In this case $a_0\mid l\mid n$. If there
+is just one branch point then $N\subseteq[K,K]$ by the
+relation in the fundamental group of a punctured torus.
+If $g(F/K)=1+d$ with $d>0$, the bound instead is $nd\le h$.
+
+For any inertia generator of order $m$ on $C$, the
+eigenvalues on $H^0(F,K_F)$ are $1$ with multiplicity
+$1+h/m$ and every other $m$-th root of unity with
+multiplicity $h/m$. This is the character formula for
+a free cyclic action. For example the pushforward of
+the canonical bundle under the unramified quotient is
+the sum of the quotient canonical bundle twisted by
+the distinct degree-zero character bundles. Use
+Riemann--Roch, with a section of a degree-zero bundle
+possible only for the trivial one.
+
+\begin{lemma}\label{srf:smallreflection}
+Let $R$ be a finite group acting faithfully on a complex
+vector space and generated by elements of order $b=2$
+or $3$, with the same $b$ for all generators. Suppose
+each generator fixes a hyperplane pointwise. Decompose the
+complement of the invariant part into irreducible summands of
+dimensions $d_i$. Then $R$ is a direct product
+of the groups acting on these summands. A one-dimensional
+factor has order $b$. On a factor of dimension $d_i\ge2$
+the order is at least $b(d_i^2+1)$, except possibly for
+$b=d_i=2$, in which case it is at least six.
+\end{lemma}
+\begin{proof}
+Each generator acts nontrivially on just one summand.
+Those acting on different summands commute, and faithfulness
+gives the product. On a summand of dimension $d_i\ge2$,
+twist its representation by the $b$ powers of the determinant
+character. The trace of a generating reflection on the
+summand is $d_i-1+\zeta$ for a primitive $b$-th root
+$\zeta$. If this trace is nonzero all $b$ twists are
+inequivalent. The sum of squares of their dimensions and
+those of the $b$ characters gives the stated bound.
+The exceptional factor is nonabelian, hence has order
+at least six.
+\end{proof}
+
+\subsection{The smaller fibre genera}
+For $g=4,5$ the inertia generators on the base supply enough
+reflections on the complementary space $V$ to bound the order of
+the group. Comparing that order with the possible ramification of
+$F\to F/K$ will exclude every $l\ge3$.
+
+First observe that the action on $V$ is faithful. Any nonidentity
+element acting trivially there would give
+a quotient of $F$ of genus at least $h$ and degree
+at least two, contrary to $2h<2(2h-2)$.
+
+\emph{The case $h=3$.}
+Only $p=2$ remains by Lemma~\ref{srf:smallnumerics}.
+The six points of elliptic order three already exhaust
+\eqref{srf:smalleuler}. Each inertia generator acts on
+$V$ as a reflection of order three. We have
+$|G|=3n\le36$ and $3\mid n$. By
+Lemma~\ref{srf:smallreflection} a splitting $2+1$
+would require order at least $45$. Three lines give
+$G=C_3^3$. In that case $n=9$ and the branch contribution
+for $F\to F/K$ is $2h/n=2/3$, just one point, impossible
+for an abelian $K$.
+An irreducible representation of dimension three forces
+$|G|\ge30$ and hence $n=12$. There is then a single
+branch point of index two. But $|[K,K]|\le4$ for every
+group of order twelve. A unique Sylow $3$-subgroup gives
+an abelian quotient of order four. If there are four
+Sylow $3$-subgroups, their eight nonidentity elements
+leave just four elements for a unique Sylow $2$-subgroup.
+Now $N\subseteq[K,K]$ would have even order divisible by
+three, a contradiction.
+
+\emph{A calculation in rank four.}
+Suppose $h=4$, $g(F/K)=1$ and $K$ lies in a group $R$
+of order $2n$ generated on $V$ by reflections of order
+two, with no invariants. Then $l\ge3$ is impossible.
+In fact $|R|\le32$ by \eqref{srf:smallinertia}. The
+bound in Lemma~\ref{srf:smallreflection} excludes a
+summand of dimension four, or three together with a line,
+or two summands of dimension two. Four lines give
+$R=C_2^4$, $n=8$. Then $F\to F/K$ has two branch points
+of index two, with identical inertia by the abelian
+relation. This gives $l=2$. In the remaining case
+$R=R_2\times C_2^2$ with $R_2$ nonabelian of order six
+or eight. Then $n=12$ or $16$ and there is a single
+branch point, since $2h/n<1$. The commutator group of
+$R_2$ has order at most three. In order six use the
+determinant character, and in order eight the centre
+has order two with abelian quotient. Hence $l\le3$,
+whereas $l$ is divisible by $a_0=2$ or $4$.
+
+\emph{The case $h=4$, with all multiplicities two.}
+If $p=3$, all eight inertia generators act as reflections
+on $V$, since they have elliptic sign $-1$. If $p=2$,
+then $s_0=6$ and \eqref{srf:smalleuler} gives seven
+inertia generators. The six with elliptic sign $-1$
+are reflections, and already generate by the product
+relation. Thus in both cases apply the rank-four
+calculation with $R=G$.
+
+\emph{The case $h=4$, with multiplicities four present.}
+Here $p=2$ and $s_0=6$. Write $t$ for the number of
+additional multiple fibres outside the elliptic support
+and $w$ for the total number of fibres of multiplicity
+four. Since all supports are smooth in \eqref{srf:smalliso},
+\eqref{srf:smalleuler} gives $2t+w=2$. Hence $t=0$, $w=2$.
+The four involutory generators act as reflections on $V$.
+The two generators of order four have elliptic images
+both of order four or both of order two, by the product
+relation.
+
+Let $R$ be the normal subgroup generated by the involutory
+generators and by the squares $\sigma^2$ of order-four
+generators $\sigma$ with $\lambda(\sigma^2)=-1$. All these elements are
+reflections on $V$. Put $d=\dim V^R$. The quotient $G/R$
+is cyclic, generated by the class of either order-four
+generator, since their classes multiply to the identity.
+
+Suppose first $a_0=4$. Then $R=\ker(\lambda^2)$ has
+order $2n$ since the squares lie in $R$ and the image of
+$R$ under $\lambda$ has order two. We have
+$g(F/K)=1+d$. If $d=0$, apply the rank-four calculation.
+Otherwise an order-four generator $\sigma$ has on $V$
+eigenvalues $1,1,-1$ and a primitive fourth root.
+It acts as $-1$ on $V^R$, since $V^G=0$, so $d=1$.
+Then $n\le4$ and $R$ acts by reflections in dimension
+three. By Lemma~\ref{srf:smallreflection} this forces
+$R=C_2^3$, $n=4$. Since $R$ is normal, $\sigma$ permutes
+its three distinct nontrivial eigenlines. On these lines
+$\sigma$ acts by a monomial matrix with eigenvalues
+$1,1$ and a primitive fourth root. The permutation has
+order dividing two since $\sigma^2\in R$, and cannot
+include a transposition since no two eigenvalues are
+opposite. Hence $G$ is abelian. Every element outside
+$R$ has square $\sigma^2$, which acts freely on $F$.
+But the inertia groups of $F\to F/G=\mathbb P^1$
+must generate $G$, a contradiction.
+
+Finally suppose $a_0=2$. Write $\sigma$ for one of the
+order-four generators. It has eigenvalues $1,1,i,-i$
+on $V$. The character $\lambda\det V$ is trivial on $R$
+but nontrivial on $\sigma$, so $[G:R]=2$ or $4$.
+The eigenvalues on $V^R$ have to be among $i,-i$.
+We use $|G|=2n\le32$.
+\begin{enumerate}
+\item If $d=0$, $|R|\ge16$ and hence $R=C_2^4$ and
+$n=16$. The action of $\sigma$ permutes the four moving
+lines. This permutation has order at most two. There
+is at most one transposition since each would use a
+pair of opposite eigenvalues. Thus $[G,G]$ has order at
+most two, being generated by the differences with this
+permutation on $R$. This bounds $l$ by two since the
+elliptic cover has just one branch point.
+\item If $d=1$, $[G:R]=4$ and $|R|\ge8$, hence
+$R=C_2^3$ and $n=16$. The permutation on the moving
+lines has order dividing four and again has no
+transposition since the remaining eigenvalues are
+$1,1$ and one of $i,-i$. Thus $G$ is abelian, excluding
+a single branch point.
+\item If $d=2$, then $[G:R]=4$ and $F/R$ has genus
+two since the elliptic line is nontrivial on $R$.
+Riemann--Hurwitz gives $|R|\le4$ and hence $R=C_2^2$,
+$n=8$. The operator $\sigma$ is the identity on the
+moving part and commutes with $R$. Again $G$ is abelian.
+The elliptic cover now has two branch points of index
+two, with identical inertia.
+\end{enumerate}
+These contradictions complete the case $h=4$.
+
+\subsection{The case of genus seven}
+At genus seven the generators can move two dimensions at once, so
+the reflection argument no longer applies. Their determinants still
+constrain the fixed points of involutions in $K$. We use those
+fixed points first to bound the inertia subgroup and then to rule
+out a double cover.
+
+Take $p=2$ and $h=6$, allowing $l=2$ for now.
+The argument for $h=6$ in Lemma~\ref{srf:smallnumerics}
+used only $5\le s_0\le6$ and the elliptic orders.
+Thus the fibration is isotrivial, with six double fibres
+of elliptic sign $-1$. We have
+$a_0=2$, $g(F/K)=1$, $l$ is even and divides $n\le24$.
+We prove $l\le4$.
+
+The key constraint is that \emph{every involution in
+$K$ has fixed points on $F$}. Indeed the six generators
+of $G$ each move two dimensions of the six-dimensional
+space $V$, by the free-action calculation. Its determinant there is
+therefore $(-1)^2=1$. Since these elements generate $G$, the
+determinant character of $V$ is trivial on all of $G$. A free
+involution in $K$ would move three dimensions of $V$, since the
+elliptic line is fixed and the quotient curve has genus four. This
+would give determinant $-1$.
+More precisely an involution in $K$ moves an even number
+$j$ of dimensions, and its number of fixed points is
+$4j-12$ by Riemann--Hurwitz, so it fixes at least four
+points. Distinct involutions cannot fix the same point
+because stabilizers on a smooth curve are cyclic.
+The total ramification of $F\to F/K$ is twelve, so
+there are at most three involutions in $K$.
+
+A group of order $n>6$ with at most three involutions
+has its involutions generating a subgroup of order at
+most four in the present situation. To see this, if two
+do not commute their product has order at least three,
+and their dihedral group already has that many reflections.
+Thus it is $S_3$ and contains all involutions. It is
+normal, and since all its automorphisms are inner and
+its centre trivial, $K$ is its direct product with its
+centralizer. This centralizer has odd order. For
+$6<n\le24$ even the only remaining possibility is $n=18$.
+But then $2h/n=2/3$, so there is one branch point of
+index three, inconsistent with any involution fixing
+a point. Therefore all involutions commute, and the
+conclusion follows.
+
+For $n>12$ there is one branch point of index
+$n/(n-12)$. The even possibilities for $n$ are
+$14,16,18,24$. Odd branch index is excluded by
+the involutions. For $n=24$ the inertia groups have
+order two and hence generate a group of order at most
+four. For $n=16$ use $N\subseteq[K,K]$ and
+$|[K,K]|\le4$. Indeed a noncyclic finite $2$-group
+has noncyclic abelianization, since every maximal
+subgroup has index two and contains the commutator.
+
+For $n=12$ there must be two branch points of index
+two. For $n=10$ a total branch contribution of $6/5$
+is impossible, since it would require two indices with
+reciprocal sum $4/5$. For $n=8$ we have either three
+indices two or two indices four. In the latter case
+the images of the two inertia generators in the
+abelianization have trivial product. The cyclic subgroup of order four
+generated by the first is normal of index two. The second
+therefore belongs to it. Thus $|N|\le4$ in every case
+by the involution bound.
+
+For $n=6$ either $K=C_6$ or $K=S_3$. In the cyclic
+case, writing $G=K\rtimes\langle\tau\rangle$ with one
+of the six generating involutions $\tau$, the action
+must be inversion. Trivial action would prevent the
+involutions from generating the group. Both classes
+of reflections in the resulting dihedral group must
+occur among the generators, since either class on
+its own generates a proper subgroup. Thus all elements
+outside $K$ act freely on $F$. In the other case
+$G=S_3\times C_2$ since the automorphisms of $S_3$ are
+inner. Among the generating involutions outside $K$
+one needs both the central involution and a transposition
+times this involution, since the latter alone generate
+only the graph of the sign character. Again every
+involution outside $K$ acts freely. Every remaining
+element outside $K$ has cube the central involution and
+also acts freely. Both cases contradict generation by
+the inertia of $F\to F/G=\mathbb P^1$. This leaves
+$n\le4$, where the desired bound is immediate.
+
+We next exclude $l=2$. In this case write
+$N=\langle\iota\rangle$ and $E=F/N$. The group $N$
+is normal in $G$, since $K$ is normal and $N$ is
+generated by all its point stabilizers. Hence $\iota$
+is central. The group $A=K/N$ acts on $E$ by translations.
+Every involution in $K$ fixes a point of $F$, so $\iota$
+is the unique involution in $K$.
+
+Let $\tau$ be one of the six free generating involutions.
+Its action on $E$ is a translation followed by inversion
+and has a fixed point. Above such a point $\tau$ must
+interchange two points of $F$, so $\tau\iota$ has a fixed
+point and cannot be conjugate to $\tau$. If $k\in K$
+maps into $A[2]$, its image commutes with that of $\tau$
+on $E$. Therefore $k^{-1}\tau k$ is $\tau$ or
+$\tau\iota$, and only the first is possible. Thus the
+inverse image of $A[2]$ commutes with every generator.
+It is an abelian $2$-group with a unique involution,
+hence cyclic. In particular $A/2A$ is cyclic. As $K$
+is a central extension of $A$ by $N$, the commutator
+is an alternating pairing on $A/2A$ with values in $N$.
+It vanishes and $K$ is abelian.
+
+Now conjugation by $\tau$ inverts $K$. Indeed it inverts
+every product $\tau'\tau$ with $\tau'$ another generator,
+and these products generate $K$. All elements outside
+$K$ are involutions in two conjugacy classes indexed
+by $K/2K$ since $K$ has a unique involution. Both classes
+must occur among the generators, since products of pairs
+from a single class lie in $2K$. Thus every element outside
+$K$ acts freely, again contradicting the generation of $G$
+by the inertia groups over $F/G$. We have proved $l=4$.
+
+\begin{proof}[Conclusion of the bounds in Theorem~\ref{srf:smallbound}]
+For $p\ge4$ we already have $l=2$. For $p=3$ the
+numerical lemma and the rank-four calculation exclude
+$l\ge3$. In both cases $a_0\mid l$ forces $a_0=2$ and
+$h$ even. For $p=3$, \eqref{srf:smalldouble} gives
+$s_0=8$, and then $4h(p-1)\le K_Y^2=32$ gives $h\le4$.
+For $p\ge4$, $h\le 9(p+1)/(4(p-1))<4$.
+For $p=2$, $l\ge3$ we have dealt with the isotrivial
+cases and Lemma~\ref{srf:smallnumerics} gives the remaining
+restrictions.
+\end{proof}
+
+\subsection{An example of primitive degree four}
+The genus-seven calculation leaves a genuine possibility. To
+realize it we prescribe disjoint inertia sets on two curves. One
+shared character will account for all the mixed cohomology, while
+the inertia on the first curve guarantees that the elliptic map is
+primitive.
+
+Take $G=C_2^3$ with basis $a,b,c$. Use connected
+$G$-covers $F,C$ of two projective lines with the
+following inertia generators in additive notation.
+\[
+ \begin{array}{c|l}
+ F & c,c,c,c,\ a,b,a+b\\
+ C & c+a,c+a,\ c+b,c+b,\ c+a+b,c+a+b .
+ \end{array}
+\]
+The two lists generate $G$ and each sums to zero, so the
+covers exist by the Riemann existence theorem. The inertia
+sets are disjoint. Hence the diagonal action is free and
+\[
+           Y=(F\times C)/G,\qquad
+           g(F)=7,\quad g(C)=5,\quad \chi(\mathcal O_Y)=3.
+\]
+Here and below the genera follow by Riemann--Hurwitz.
+The surface has ample canonical bundle, $q=0$ and $p=2$.
+
+Let $K=\langle a,b\rangle$. The quotient $E=F/K$ is a
+double cover of the line branched in four points and
+hence elliptic. The cover $\epsilon:F\to E$ is primitive
+of degree four since $a,b,a+b$ occur as inertia. The
+nontrivial character of $G/K$ contributes one holomorphic
+differential on $F$ and two on $C$, the latter by the
+genus-two double quotient. This accounts for all of
+$H^{2,0}(Y)$. Since all characters are real it accounts
+also for all the mixed invariants in degree two, by
+complex conjugation on each factor. The invariant
+K\"unneth description therefore proves that
+\[
+         Y\longrightarrow (E\times C)/G
+\]
+is a finite $P$-isomorphism. Indeed in degrees one and
+three the invariant spaces are zero and the unmixed terms
+come from the fundamental and unit classes of the factors.
+
+The canonical ratios are the ratios on the genus-two
+double quotient of $C$. Thus they give $C/G=\mathbb P^1$,
+the common pencil. The elliptic linear action has order
+two. By Theorem~\ref{srf:degreefreeproduct} and
+Corollary~\ref{srf:degreefreejoint}, $M_Y$ is infinite
+and $J_s(Y)=2\cdot4^{s-1}$, as claimed.
+
+\subsection{The sharp logarithmic coefficient}
+The largest primitive degree need not give the most maps. On a
+genus-seven fibre we use a quadratic intermediate field to bound
+the number of translations independently of the branch positions.
+For the matching lower bound at small geometric genus we will
+instead use a genus-five fibre.
+
+\begin{lemma}\label{srf:smallquadratic}
+If $p=2$ and $g=7$, then for every $D\ge1$,
+\[
+                       M_Y(D)\le16\log_2 D+32 .
+\]
+\end{lemma}
+\begin{proof}
+The preceding argument showed that the primitive cover of
+degree four is Galois with group $N$ of order four,
+by \eqref{srf:smallinertia}. It has a quadratic intermediate
+cover of the elliptic curve with nonempty branch set of
+size at most four. Indeed in the cyclic case each branch
+point of the intermediate cover has inertia of order four
+in the original one, at a cost of three in the total
+ramification twelve. In the elementary abelian case
+there are six branch points. One of the three inertia
+types occurs at least twice, and quotienting by it
+leaves at most four. The remaining branch set is nonempty
+by primitivity.
+
+Pass to a common component over the geometric generic
+base as in Corollary~\ref{srf:logfib}. The distinct
+maps from this component to $F$ have degrees at most
+$D$. Their elliptic composites are translates of a
+fixed map $w$ of degree at most $4D$. Each translation
+occurs at most four times by the degree of $F\to E$.
+Let $P$ be the set of translations that occur. The
+function field of the component, regarded via $w$ as
+an extension of the elliptic function field, contains
+the corresponding translated quadratic extensions.
+
+Represent their branch sets by vectors over $\mathbb F_2$
+indexed by points of the elliptic curve. If their rank
+is $r$, independent vectors give independent square
+classes by taking orders modulo two. Thus
+$2^r\le4D$. A basis chosen from the vectors covers
+the union of their supports, which contains at least
+$|P|$ points by translating any one branch point.
+Consequently $|P|\le4r$. Counting at most $4|P|$
+maps proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{srf:smallsharp}
+For $q=0$ and $p\ge2$ the sharp coefficient in
+Theorem~\ref{srf:logsharp} is
+\[
+   \limsup_{d\to\infty}\frac{B_{p,0}(d)}{\log_2 d}
+        =c_p,\qquad
+   c_p=
+   \begin{cases}
+    16 & p=2,3,\\
+     8 & p\ge4 .
+   \end{cases}
+\]
+For each $p$ there is a fixed target with ample canonical
+bundle attaining this limsup. In fact
+$\sup_Y M_Y(D)=c_p\log_2 D+O(1)$ for these invariants,
+with the supremum over smooth minimal targets of general
+type. The same asymptotic holds on the chosen fixed target.
+\end{theorem}
+\begin{proof}
+The finite case has an absolute bound by
+Theorem~\ref{srf:degreefreeappthm}. In the infinite case
+use the common pencil with Corollary~\ref{srf:logfib}.
+For $p\ge4$ its genus is three by
+Theorem~\ref{srf:smallbound}. For $p=2,3$ any genus
+up to five gives the required bound. Genus six is
+impossible since $h=5$ admits no nontrivial elliptic
+order, and genus seven occurs only at $p=2$ where
+Lemma~\ref{srf:smallquadratic} applies.
+
+For the lower bound at $p\ge4$ use the construction in
+Theorem~\ref{srf:logsharp}. For $p=2,3$ let $G=C_2^4$
+with basis $e_1,\ldots,e_4$ and $a=\sum_i e_i$.
+Take connected $G$-covers $F,C$ of projective lines
+with inertia lists
+\[
+ \begin{array}{c|l}
+ F & a+e_1,\ a+e_2,\ a+e_3,\ a+e_4,\ a\\
+ C,\ p=2 & e_1,e_1,\ e_2,e_2,\ e_3,e_4,\ e_3+e_4\\
+ C,\ p=3 & e_1,e_1,\ e_2,e_2,\ e_3,e_3,\ e_4,e_4 .
+ \end{array}
+\]
+The lists sum to zero, generate and give disjoint
+inertia sets. Then $g(F)=5$ and $g(C)=13$ or $17$.
+Thus $Y=(F\times C)/G$ is smooth with ample canonical
+bundle, $q=0$ and the indicated $p$. Let $\lambda$
+be the character taking each $e_i$ to $-1$. Its
+double quotient of $F$ has genus one and its double
+quotient of $C$ has genus $p$. As before it accounts
+for every mixed invariant. The curve
+$E=F/\langle a\rangle$ has genus one, since $a$ fixes
+eight points, and the elliptic line on $F$ is the
+$\lambda$-line. Thus the double cover $\epsilon:F\to E$
+is primitive and the quotient to $(E\times C)/G$ is a
+$P$-isomorphism.
+
+The group $G/\langle a\rangle$ acts on $E$ by the
+translations of $E[2]$ and inversion, after choosing
+an origin. Indeed its order is eight, its translation
+subgroup has order four, and any element with nontrivial
+linear part has a fixed point. The marked point of
+inertia $a$ on the original line can be varied without
+changing this residual cover. Choose its inverse image
+to be the free orbit
+\[
+        \{\pm z+t:t\in E[2]\},\qquad
+                              4z\in E[2]\setminus\{0\}.
+\]
+This is the branch set of $\epsilon$ and is a coset of
+the group $A=\langle 2z,E[2]\rangle$ of order eight in
+$E[4]$. Every translation by $A$ lifts to $F$. Indeed
+it preserves the branch divisor and the degree-four
+square root defining the cover, since the action on
+$\operatorname{Pic}^4(E)$ is by four times the translation
+up to sign. One can rescale the bundle isomorphism
+to match the branch sections. There are two lifts for
+each translation.
+
+Take $m$ translates of the cover with pairwise disjoint
+branch sets. Their fibre product $T_m$ over $E$ is a
+smooth connected curve by Lemma~\ref{srf:degreefreeprimitive}
+and disjointness of ramification on the base. The
+projections to $F$, followed by the sixteen lifts, give
+$16m$ distinct maps. Indeed the translating parameters
+for different projections lie in distinct cosets of $A$.
+All maps have identical pullbacks on the elliptic plane.
+Taking the product with the identity of $C$ and
+composing with the quotient gives $16m$ finite maps
+\[
+                    T_m\times C\longrightarrow Y,\qquad
+                         d=16\cdot 2^{m-1}.
+\]
+They are distinct by triviality of the stabilizer of a
+general point of $C$. Their rational pullbacks agree by
+the invariant calculation above and equality of degrees.
+The source is a smooth minimal surface of general type.
+This proves the lower limit along the stated degrees.
+Both constructions use powers of two with successive
+ratio two, giving also the claimed bounded errors in
+the degree window.
+\end{proof}

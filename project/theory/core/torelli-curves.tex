@@ -1,0 +1,479 @@
+\section{What data should a Torelli theorem for maps retain?}\label{tor:problem}
+\roadmap{Can periods recover an unknown target and a map to it at the same time?}
+{Apply the Torelli theorem to the source. Then forget the basis, the integral lattice and even some of the dimensions of the space of pulled-back differentials from the target. We will measure how much can be forgotten uniformly for curves.}
+
+We work over $\mathbb C$ with smooth connected projective varieties.
+Write $F(X)=H^0(X,\Omega_X^1)$. If $f:X\to Y$ is surjective, write
+$V_f=f^*F(Y)\subset F(X)$. In particular $V_f$ is a subspace,
+with no preferred generators. Consider three experiments.
+
+\begin{enumerate}
+\item Fix $X$ and $Y$ and prescribe the pullback on their marked
+cohomology. This gives the fibre studied in Chapter~\ref{chap:found}.
+Even two automorphisms of the same variety can be distinct in this fibre.
+\item Keep $X$, discard $Y$ and prescribe a nonzero
+$U\subset F(X)$. Find the pairs $(Y,f)$ with $U\subset V_f$, up to an
+isomorphism of $Y$ commuting with $f$. All maps differing by a
+target automorphism now represent one answer.
+\item Retain only a polarized Hodge invariant of $X$ and the indicated
+subspace in its $(1,0)$ part. Here an isomorphism of sources carrying
+one given subspace to the other is allowed as well.
+\end{enumerate}
+
+In the third experiment with $X=C$ a curve, take the invariant to be
+the principally polarized Jacobian $(JC,\lambda_C)$. This is equivalent
+to retaining the polarized \emph{integral} Hodge structure in degree one.
+A polarized isomorphism of Jacobians is induced up to sign by an
+isomorphism of curves \cite[Theorem~12.1]{gen:milnejac}. Multiplication by
+$-1$ preserves every linear subspace. Thus a solution of the second
+experiment, equivariant under changes of the source, also solves the third.
+The replacement of an integral polarized Hodge structure by an
+unpolarized rational one would invalidate this step.
+
+\begin{example}[Why remember any differentials?]
+Take two nonisomorphic curves $Y_1,Y_2$ of the same genus at least two.
+Choose maps of a common sufficiently large degree $d$ from the curves to
+$\mathbb P^1$ by general pencils and move their branch sets apart.
+The fibre product $C$ is smooth and connected. Indeed the two Galois
+closures have trivial intersection, since the intersection would be
+unramified over the projective line. The polarized Jacobian of $C$ alone
+cannot choose between the two projections of degree $d$. The images of
+the two spaces of differentials have zero intersection, as will also
+follow from the calculation below.
+\end{example}
+
+We first solve the existence problem in the second experiment
+even when $X$ has arbitrary dimension. Only the target is required
+to be a curve. The \emph{Stein degree} of a map to a curve is the
+degree of the finite map in its Stein factorization. For a curve
+source this is the usual degree.
+
+\section{Finding the common curve}\label{tor:common}
+\roadmap{Given several holomorphic one-forms on $X$, how can we find every curve from which they come?}
+{Form the smallest rational Hodge substructure containing the forms and take the corresponding quotient of the Albanese. Its image gives an existence test. Multiplication by the prescribed Stein degree makes this construction descend through every candidate.}
+
+Fix $0\ne U\subset F(X)$. Let $W$ be the smallest rational Hodge
+substructure of $H^1(X,\mathbb Q)$ with $U\subset W_{\mathbb C}$.
+It exists by intersection and finite dimensionality. Form the quotient
+\[
+             q:\operatorname{Alb}(X)\longrightarrow A_U
+\]
+by the connected abelian subvariety with rational first homology
+$W^\perp$, the annihilator under evaluation. To see why this works, intersect
+$W^\perp$ with the integral homology lattice modulo torsion. The resulting
+saturated sublattice defines a complex subtorus by the Hodge condition.
+It is algebraic since the Albanese is projective. Under the Albanese
+identification we have $q^*H^1(A_U,\mathbb Q)=W$.
+Choose a base point of $X$ and write $a_U=q\circ a_X$ for the composite
+with the Albanese map. A change of base point translates the image.
+
+\begin{theorem}[All curve targets for a subspace]\label{tor:curve-class}
+There exists a surjection $f:X\to Y$ to a curve with $U\subset V_f$ if and
+only if $\dim a_U(X)=1$. In this case fix a positive integer $d$.
+Normalize the image of $[d]a_U$ and take the Stein factorization
+\[
+                X\xrightarrow{s}D\xrightarrow{\pi}B
+                  \longrightarrow A_U .
+\]
+Here $B$ is the normalization and $s$ has connected fibres. Put
+$b=g(B)$ and $N=\deg\pi$. Then $b\ge\dim U$ and the answers of
+genus $g$ and Stein degree $d$, up to target isomorphism for the given
+source, are in bijection with the fields
+\[
+      \mathbb C(B)\subseteq K\subseteq\mathbb C(D),\qquad
+      [\mathbb C(D):K]=d,\qquad g(K)=g .
+\]
+In particular the list is finite. The genus of a function field of
+one variable means the genus of its smooth projective model.
+\end{theorem}
+\begin{proof}
+Suppose $f$ is given and has Stein degree $d$. For its factorization
+$X\to D'\xrightarrow{v}Y$, minimality gives
+$W\subset f^*H^1(Y,\mathbb Q)$. Thus the map $a_U$ is constant on
+the connected fibres of $X\to D'$. For instance, on each component
+resolve the component and pull back the invariant one-forms of $A_U$.
+All vanish, so the component maps to a point. Consequently $a_U$
+descends to a map $a:D'\to A_U$. Indeed the reduced image of $X$ in $D'\times A_U$ is proper and
+quasi-finite over $D'$, hence finite, and it is birational in
+characteristic zero. Normality of $D'$ gives the claimed descent.
+The image of $a$ is a curve since $U\ne0$.
+
+Now take the sum of $a$ along the fibres of $v$, counted with
+multiplicities. This gives a map $c:Y\to A_U$ by the symmetric product
+description of a fibre divisor. If $\theta$ is an invariant one-form on
+$A_U$, then $a^*\theta=v^*\eta$ for some holomorphic $\eta$ on $Y$.
+Indeed $W$ is contained in the rational pullback from $Y$, and pullback
+from $D'$ to $X$ is injective. On an unramified disc the sum obeys
+$c^*\theta=d\eta$. Thus $[d]a-cv$ has zero differential and is constant.
+Absorb the constant into $c$. This proves that $[d]a_U$ factors through
+$Y$ as a map of varieties.
+
+Conversely if $\dim a_U(X)=1$, then $[d]$ is finite and each form
+of $U$ comes from $B$ by dividing a corresponding invariant form by $d$.
+This proves existence without a prescribed degree, and $b\ge\dim U$.
+Every candidate of degree $d$ maps to $B$ by normality. Its function
+field lies in the relative algebraic closure of $\mathbb C(B)$ in
+$\mathbb C(X)$, namely $\mathbb C(D)$. Each intermediate field gives
+morphisms of smooth projective curves $D\to Y\to B$ and hence the
+required map from $X$ when the numerical conditions hold. A finite
+separable extension has only finitely many intermediate fields, as one
+sees by passing to its Galois closure.
+\end{proof}
+
+The factor $[d]$ addresses a real difficulty. If $X=E$ is elliptic and
+$f:E\to E'$ is a nontrivial isogeny, then $V_f=F(E)$ and $a_U$ can
+be the identity. The identity does not descend through $f$.
+The map $[d]$ does, by the dual isogeny. A connected kernel in a
+construction with rational Hodge structures need not capture every
+finite kernel in a geometric problem.
+
+\subsection{A construction without an isogeny}
+Can one avoid the rational Hodge structure and even omit $d$ from
+the construction? With two or more independent forms a derivative
+recovers information that would be lost by using their ratios alone.
+
+Existence of a pencil from two independent one-forms with zero
+exterior product is the classical Castelnuovo--de Franchis theorem
+\cite[Chapter~4]{tor:cast}. We use its differential calculation
+to identify the smallest field before taking connected fibres.
+This distinction will keep the finite part of a map visible.
+
+\begin{proposition}[A minimal field of differentials]\label{tor:field}
+Let $U\subset H^0(X,\Omega_X^1)$ have dimension $l\ge2$.
+It descends to a curve if and only if all pairwise exterior
+products in $U$ vanish. For a basis $\omega_0,\ldots,\omega_{l-1}$
+in this case put
+\[
+    r_i=\omega_i/\omega_0\quad(1\le i<l),\qquad
+    v=dr_1/\omega_0,\qquad
+    K_U=\mathbb C(r_1,\ldots,r_{l-1},v)\subset\mathbb C(X).
+\]
+These are ratios between proportional rational one-forms.
+The field $K_U$ is independent of the basis. It is the smallest
+field of a curve through which the forms descend. Its smooth
+projective model can replace $B$ in Theorem~\ref{tor:curve-class},
+with $D$ and $N$ computed anew.
+\end{proposition}
+\begin{proof}
+Necessity follows since a curve has no two-forms. Conversely
+the vanishing of all exterior products makes each $\omega_i$
+a rational multiple of $\omega_0$. Holomorphic forms on a
+smooth complex projective variety are closed. Differentiating
+$\omega_i=r_i\omega_0$ gives $dr_i\wedge\omega_0=0$.
+Thus $v$ exists, and it is nonzero since $r_1$ is nonconstant.
+Differentiating $dr_1=v\omega_0$ gives $dv\wedge\omega_0=0$.
+All the differentials of the proposed generators have rank one,
+so $K_U$ has transcendence degree one in characteristic zero.
+
+On the smooth projective model $B$ of this field the rational
+forms $dr_1/v$ and $r_i\,dr_1/v$ pull back to the given forms.
+Resolve the rational map to $B$ by blowups with smooth centres
+\cite{gen:hironaka}. On the resolution cut down by general very
+ample divisors to a smooth curve mapping onto $B$. The pulled-back
+forms on it are regular. At a point of ramification index $e$,
+a differential of order $a$ pulls back to one of order $e(a+1)-1$,
+which is negative if $a<0$. Hence all the forms on $B$ are regular.
+They are independent, so $g(B)\ge l$.
+
+The map descends through each blowup. Its projective-space fibres
+map to points since $B$ contains no rational curve. Descent through
+the proper birational morphism to a normal variety follows by
+taking the image of the graph, as in Theorem~\ref{tor:curve-class}.
+Finally every candidate field contains all the $r_i$ and $v$.
+This proves minimality, independence of basis and the asserted
+description by intermediate fields.
+\end{proof}
+
+For $y^2=P(x)$ of genus $g\ge2$ with $P$ squarefree, the ratio of
+$x\,dx/y$ to $dx/y$ is $x$. The ratio $dx/(dx/y)$ is $y$.
+The second operation restores the double cover of the rational
+normal curve in the canonical construction. This is why a proof
+using only the canonical \emph{image} would miss hyperelliptic targets.
+
+\subsection{Intersection of pullbacks}
+What happens if we are given two maps and want the entire space of
+common forms? For nonconstant maps of curves $f_i:C\to Y_i$ set
+$K_i=f_i^*\mathbb C(Y_i)$ inside $\mathbb C(C)$. If $K_1\cap K_2$
+has transcendence degree one, write $B_0$ for its curve and
+$h_0:C\to B_0$ for the resulting map. Then
+\[
+                 V_{f_1}\cap V_{f_2}=h_0^*F(B_0).
+\]
+Indeed, divide a common form by $dt$ for any nonconstant
+$t\in K_1\cap K_2$. The coefficient belongs to both fields, and
+the order calculation excludes poles downstairs. If $K_1\cap K_2$
+is constant the common space is zero. For the latter assertion,
+one may either repeat the trace construction with the product
+of the two degrees, or apply Krishnamoorthy's vanishing for a
+correspondence without a core \cite[Corollary~8.12]{cor:krish}.
+The integral statement there passes to rational cohomology by
+clearing denominators and to $(1,0)$ by scalar extension and Hodge
+decomposition. In the fibre product over $\mathbb P^1$ used at the
+start of this chapter the intersection field is rational, so the
+common space is again zero.
+
+\section{A sharp global Torelli theorem for partial data}\label{tor:threshold}
+\roadmap{How many independent forms force a unique map of given degree?}
+{Two distinct target fields generate an extension of the first whose degree is a nontrivial divisor of the given degree. Compare that factor with the degree down to the common curve, then apply Riemann--Hurwitz. Two covers of prime degree will show that the resulting inequality is sharp.}
+
+For $d\ge2$ let $p$ be its least prime divisor. For $g\ge2$ define
+\[
+                   h(g,d)=1+\left\lfloor\frac{g-1}{p}\right\rfloor .
+\]
+For example, if $g=8$, a degree-six map is determined by five
+independent pullback forms. For a degree-eleven map two suffice.
+For both statements we know which subspace of forms on the source
+we are given. A dimension alone would tell us nothing about its location.
+
+\begin{theorem}[Recovery from part of the cotangent space]\label{tor:gap}
+Let $f:X\to Y$ be a surjection from a smooth connected complex
+projective variety to a smooth projective curve of genus $g\ge2$.
+Let $d\ge2$ be the degree of the finite part of the Stein
+factorization and $p$ its least prime divisor. If
+\[
+     U\subset f^*H^0(Y,K_Y),\qquad
+     \dim U>h(g,d)=1+\left\lfloor (g-1)/p\right\rfloor ,
+\]
+then $f$ is the unique
+surjection of Stein degree $d$ to a curve for which the given
+forms descend, up to isomorphism of the target. No genus need be
+specified for a competing target.
+
+For $X=C$ a curve, the data
+\[
+                  \big((JC,\lambda_C),\,U,\,d\big)
+\]
+therefore determine the isomorphism class of the whole arrow
+whenever a realization satisfying the inequality exists. For
+each $g,d$ as above this uniform threshold is best possible,
+even if the competing genus must equal $g$ and isomorphisms
+of both endpoints preserving the data are allowed.
+\end{theorem}
+\begin{proof}[Proof of uniqueness]
+Use $B,D,N$ from Theorem~\ref{tor:curve-class}. The two fields
+$K_1,K_2$ both have degree $r=N/d$ over $\mathbb C(B)$. If they
+differ, neither contains the other. Thus
+\[
+            1<[K_1K_2:K_1]\le r,\qquad
+            [K_1K_2:K_1]\mid d .
+\]
+It follows that $r\ge p$. Apply Riemann--Hurwitz to $Y\to B$.
+Since $b=g(B)\ge\dim U$,
+\[
+             g-1\ \ge\ r(b-1)\ \ge\ p(\dim U-1),
+\]
+contrary to the hypothesis. For a curve source use the polarized
+Torelli theorem as in Section~\ref{tor:problem}. Sharpness is
+proved in Section~\ref{tor:boundary}.
+\end{proof}
+
+The lower bound in this argument can be improved for a particular
+source by using $b$ instead of $\dim U$. Even
+$\frac12\dim_{\mathbb Q}W$ is a lower bound for $b$. One can compute it
+in Hodge theory before finding the image in $A_U$.
+
+\begin{corollary}[Three ways of reducing the input]\label{tor:forget}
+With the same hypotheses on $X$ and $g$ the following statements hold.
+\begin{enumerate}
+\item If only $g$ is prescribed, any $\dim U>1+\lfloor(g-1)/2\rfloor$
+suffices for uniqueness, without knowing the Stein degree.
+\item If $V_f$ itself is given as the \emph{entire} pullback
+space, neither $d$ nor $g$ need be supplied.
+\item With the same $g$ prescribed, one very general line in $V_f$
+suffices, even when the Stein degree is unknown. If $JY$ is simple,
+every line in $V_f$ suffices.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first case $\dim U\ge2$. Use the field in
+Proposition~\ref{tor:field}. Each candidate has degree one over
+its curve since a degree of at least two would give
+$g-1\ge2(\dim U-1)$. For the second case $g=\dim V_f$ and
+$g>1+\lfloor(g-1)/2\rfloor$. For the last case, avoid the
+proper rational Hodge substructures in $f^*H^1(Y,\mathbb Q)$.
+There are at most countably many, and each cuts out a proper
+complex subspace of $V_f$. The Hodge structure generated by such
+a line is the entire pullback. A second genus-$g$ candidate must
+therefore have the same $V_f$. When $JY$ is simple its rational
+first cohomology has no nonzero proper Hodge substructure, by the
+subtorus construction in Section~\ref{tor:common}.
+\end{proof}
+
+\begin{remark}[The meaning of uniqueness]
+Even the entire $V_f$ is unchanged by postcomposition with any
+automorphism of $Y$. To recover a map to a fixed, identified $Y$, one
+can instead give the actual linear injection $F(Y)\to F(X)$.
+Then a remaining automorphism acts trivially on $F(Y)$ and is the
+identity for $g\ge2$. Indeed the canonical map embeds a
+nonhyperelliptic curve, while the hyperelliptic involution acts
+by $-1$. On an elliptic target translations survive this test.
+\end{remark}
+
+\section{Constructing ambiguity at the boundary}\label{tor:boundary}
+\roadmap{At equality, can two maps remain different after all changes of coordinates on both curves?}
+{Build two independent degree-$p$ covers of a curve of genus $h(g,d)$. Their fibre product supplies the common forms. Control the action of source automorphisms by recovering this base intrinsically, with a separate argument when it is elliptic.}
+
+Set $h=h(g,d)$ and $t=g-1-p(h-1)$, so that $0\le t<p$.
+We construct a curve $B$ of genus $h$ and two degree-$p$ covers
+$Y_i\to B$ whose ramification divisors have degree $2t$.
+Thus each $Y_i$ has genus $g$. We use the correspondence between
+connected finite covers and transitive monodromy representations
+on a punctured Riemann surface, filling a puncture with local
+degrees given by the cycle lengths \cite{tor:riemann}.
+
+\subsection{The two covers}
+How do we make the choices independent and prevent a symmetry of
+the base from interchanging them? There are two constructions.
+
+If $t=0$, we have $h\ge2$. Take a hyperelliptic curve $B$ whose
+only nonidentity automorphism is the hyperelliptic involution.
+Indeed a general set of $2h+2$ points on the line has no nonidentity
+projective symmetry. For each nonidentity permutation, compare the
+cross ratios on a four-element subset carried to a different subset.
+Equality is a proper condition since one of the variables occurs
+on just one side. Choose two independent characters
+\[
+              H_1(B,\mathbb F_p)\longrightarrow\mathbb F_p
+\]
+and take their connected cyclic covers. The fibre product is connected
+by independence. Every automorphism of $B$ preserves the kernel of
+each character since the involution acts by $-1$. Hence no automorphism
+of $B$ exchanges the two covers.
+
+If $t>0$, choose disjoint sets $S_i\subset B$ with $2t$ points
+each such that no automorphism of $B$ carries $S_1$ to $S_2$.
+For $h\ge2$ this is possible since the automorphism group is finite.
+For $h=1$ the differences between pairs of points are well defined
+up to the finite group of automorphisms fixing the origin. Avoid the
+finitely many differences coming from the first set when choosing
+the second. Give the cover over $B\setminus S_i$ a $p$-cycle on
+the first handle generator, identity on its partner and on the
+remaining handles, and the transposition $(12)$ at each puncture.
+The product relation holds, and the group is transitive. In the joint
+representation, inertia at $S_i$ acts only on the $i$th factor.
+Conjugating by the handle cycle generates the adjacent transpositions
+there. Thus the joint image contains $S_p\times S_p$ and the fibre
+product is connected. The disjoint branch loci imply smoothness.
+
+\subsection{Recovering the base from the common forms}
+Why can an automorphism of the source not obscure the asymmetry on
+$B$? Write $Z=Y_1\times_B Y_2$ and take a connected cover $C\to Z$
+of degree $d/p$. If the degree exceeds one, take a cyclic cover
+obtained by extracting a root of a section with simple zeros in a
+sufficiently ample power. Such a cover is smooth and its inertia at
+a branch point is transitive. For degree one use the identity.
+Write $f_i:C\to Y_i$ and $u:C\to B$. The maps $f_i$ have degree $d$
+and both contain the $h$-dimensional subspace
+$U=u^*F(B)$ in their spaces of pullbacks.
+
+For $h\ge2$ apply Proposition~\ref{tor:field} to this $U$. Its minimal
+field is $\mathbb C(B)$, since the curve of that field has genus at
+least $h$ and is dominated by $B$. Thus every automorphism of $C$
+preserving $U$ descends to $B$.
+
+For $h=1$ necessarily $t>0$. The map $u$ is surjective on integral
+first homology. To check this, for a branched cover $T\to B'$ remove
+the branch points. The image of $\pi_1(T)$ in $\pi_1(B')$ is the
+image of the sheet stabilizer after the normal subgroup generated
+by inertia is killed. If that normal subgroup is transitive, its
+product with the stabilizer is the entire group. This applies to
+$Z\to B$ by the transposition calculation, and to $C\to Z$ by the
+choice of the cyclic cover. Surjectivity on homology makes
+$JC\to B$ a quotient with connected kernel. Its kernel is determined
+by $U$ as in Section~\ref{tor:common}. An automorphism preserving
+$U$ consequently descends to $B$, possibly followed by a translation.
+
+An isomorphism of the two arrows preserving the data would therefore
+induce an automorphism of $B$ carrying the first cover to the second.
+Both constructions excluded this. This finishes the proof of
+Theorem~\ref{tor:gap}.
+
+\begin{example}[The first small boundary]
+Let $g=3$ and $d=2$. Then $h=2$ and $t=0$. Two independent
+unramified double covers of a genus-two curve give a genus-five
+source. There is a third nonzero character in their span.
+It yields a third genus-three target whose pullbacks contain the
+same two-dimensional subspace. The next chapter explains why
+three is the largest possible number for these data.
+\end{example}
+
+\section{Prym data and the missing embedding}\label{tor:prym-section}
+\roadmap{Can the part of the Jacobian complementary to the pullback recover a cover?}
+{Use orthogonality to translate the dimension estimate into a statement about trace-zero forms. Then ask when an abstract isogeny factor has a unique position inside the ambient Jacobian. This gives a version with no marked subspace.}
+
+For a finite morphism $f:C\to Y$ of complex curves, write
+\[
+             P_f=(\ker(\operatorname{Nm}_f:JC\to JY))^0,
+       \qquad W_f=\ker(\operatorname{Tr}_f:F(C)\to F(Y)).
+\]
+The Prym variety $P_f$ carries the polarization induced from $JC$.
+The classical Prym problem forgets the ambient Jacobian and asks
+how much of the cover can be recovered from the polarized Prym.
+For double covers of a positive-genus curve with at least six
+branch points, Naranjo and Ortega prove that the ramified Prym
+map is an embedding \cite[Theorem~1.1]{tor:prymram}. For cyclic
+\'etale covers of degree at least three and base genus at least
+seven, Bor\'owka and Shatsila state generic injectivity in a
+2026 preprint \cite[Theorem~1]{tor:prym}. A generic conclusion
+concerns a dense part of the parameter space. We now change the
+data by keeping the ambient principally polarized Jacobian.
+
+\begin{corollary}[Partial trace-zero information]\label{tor:partial-prym}
+Write $G=g(C)$, $g=g(Y)\ge2$ and $d=\deg f\ge2$. Given
+$(JC,\lambda_C),g,d$ and $U'\subset W_f$, the arrow is determined
+up to isomorphism if
+\[
+                          \dim U'>G-2g+h(g,d).
+\]
+For fixed $g,d$ the estimate on the dimension of the common
+trace-zero subspace is attained for some source genus $G$.
+\end{corollary}
+\begin{proof}
+For the Hodge metric on $F(C)$, trace is adjoint to pullback by
+integration. Hence $W_f=V_f^\perp$. Two distinct target fields
+would give
+\[
+      \dim(W_f\cap W_{f'})=G-2g+\dim(V_f\cap V_{f'})
+                              \le G-2g+h(g,d)
+\]
+by Theorem~\ref{tor:gap}. Apply strong Torelli to the source.
+The constructions of Section~\ref{tor:boundary} attain equality
+in the dimension formula.
+\end{proof}
+
+\begin{theorem}[An unmarked complementary factor]\label{tor:prym-abstract}
+Let $g(Y)\ge2$. Assume
+$\operatorname{Hom}(P_f,JY)=0$. Then the principally polarized
+Jacobian of $C$ and just the isogeny class of the abstract abelian
+variety $P_f$ determine the arrow up to isomorphism. No degree or
+embedding of the Prym need be given.
+\end{theorem}
+\begin{proof}
+Identify the sources by the ordinary Torelli theorem. If another
+arrow $f'$ has Prym isogenous to $P_f$, the composite
+$P_{f'}\hookrightarrow JC\to JY$ is zero by the hypothesis and
+invariance of rational Hom under isogeny. Thus
+$P_{f'}\subset P_f$ by connectedness and they have the same
+dimension. The invariant one-forms on $JC$ vanishing on this
+common subvariety form precisely $V_f=V_{f'}$ under the Abel
+identification. Indeed both norm quotients differ from the
+quotient by the connected kernel by an isogeny. Apply
+Corollary~\ref{tor:forget}.
+\end{proof}
+
+\begin{example}[An unramified double cover]
+Suppose $f$ is \'etale of degree two and $JY$ is simple of dimension
+$g\ge2$. Then $G=2g-1$ and $\dim P_f=g-1$. The Hom hypothesis
+holds. In fact among \'etale double covers even the abstract Prym
+can be dropped. For another such cover the Prym has dimension
+$g-1$ and hence cannot map nontrivially to the simple $g$-fold
+$JY$. The same containment argument works. Equivalently, two
+different dimension-$g$ pullback spaces in dimension $2g-1$
+must meet, but simplicity makes any nonzero Hodge intersection
+the full first pullback.
+\end{example}
+
+The retained ambient principal polarization is substantial
+information. The preceding results neither imply nor assume
+global injectivity of the ordinary Prym map outside the quoted
+ranges.

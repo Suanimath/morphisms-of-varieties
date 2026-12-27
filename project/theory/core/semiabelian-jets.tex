@@ -1,0 +1,305 @@
+\section{Jets of maps to varieties quasi-finite over a semiabelian group}\label{sj:section}
+\roadmap{Can a single infinitesimal neighbourhood distinguish every
+morphism, even when the image moves through proper subvarieties?}
+{Project to a semiabelian variety. The projections are countable
+up to translation. To compare two lifts, stratify their fibre
+product and keep the scheme structure where the sheets meet.
+A Wronskian bounds contact with all translates at once.}
+
+Work first over $\mathbb C$. Let $p:Y\to G$ be quasi-finite, with
+$G$ a semiabelian variety. We allow singular and nonproper
+varieties. For a closed point $x$ of an integral source $X$ put
+\[
+ X_x[q]=\operatorname{Spec}(\mathcal O_{X,x}/\mathfrak m_x^{q+1}),
+ \qquad j_x^q f=f|_{X_x[q]}\qquad(q\ge0).
+\]
+The origin of the jet is part of the data. In particular $j_x^0 f$
+is the value. Throughout this section we distinguish morphisms as
+points. Section~\ref{sj:scheme} asks the same question for families
+over nonreduced bases.
+
+\begin{theorem}[Two uniformities for jets]\label{sj:main}
+There is an integer $L=L(p)\ge2$ with the following property.
+For every integral $X$ of positive dimension and every $r\ge1$,
+a very general tuple $(x_1,\ldots,x_r)$ in $X^r$ distinguishes
+all morphisms $X\to Y$ by their jets of orders $q_i\ge0$ as soon as
+\[
+                        \sum_{i=1}^r(q_i+1)\ge L.
+\]
+In particular a jet of order $L-1$ at one very general point
+suffices. For values alone, $\dim Y+1$ points suffice. If $p$
+is unramified, one may take $L=2$.
+
+If the source is fixed, there is also an integer $Q=Q(X,p)$ such
+that $j_x^Q$ is injective for \emph{every} closed point $x$ of $X$.
+Neither assertion requires a degree bound or a prescribed
+cohomological pullback.
+\end{theorem}
+
+For a point source or target a single value suffices. The integer
+$q+1$ records a lower bound on the number of independent conditions
+imposed on functions. It is the length of the neighbourhood on a
+smooth curve. A smooth source of higher dimension usually imposes
+more conditions.
+
+\subsection{A finite list of contact conditions}
+
+Where can different lifts of the same map have high contact?
+The following construction works over any field. It applies also
+over a noetherian base of finite dimension, taking the fibre
+product over the indicated target.
+
+\begin{lemma}\label{sj:contact}
+For a separated quasi-finite morphism $p:Y\to G$ of varieties
+there is a finite list of closed subschemes $B\subset G$ such that
+each pair of distinct morphisms $f,g:X\to Y$ from an integral
+variety with $pf=pg=u$ admits one member $B$ satisfying
+\[
+ u(X)\not\subset |B|,\qquad
+ u|_Z\text{ factors through }B
+       \quad\text{whenever } f|_Z=g|_Z
+\]
+for any subscheme $Z$ of $X$. Each nonempty $B$ has dimension at
+most $\dim Y-1$. If $p$ is unramified one may take just the empty
+subscheme.
+\end{lemma}
+\begin{proof}
+In $Y\times_G Y$ take the reduced irreducible components $C$ not
+contained in the diagonal $\Delta$. For each $C$ let $B$ be the
+scheme-theoretic image in $G$ of $C\times_{Y\times_G Y}\Delta$.
+Its support has dimension strictly smaller than $\dim C$, and
+$\dim C\le\dim Y$ by quasi-finiteness. Continue with the reduced
+components of $C\times_G |B|$ not contained in $\Delta$, where
+$|B|$ has its reduced structure. Their dimensions strictly
+decrease, again by quasi-finiteness.
+
+The integral source maps into one of the first components by
+$(f,g)$. As long as $u(X)\subset |B|$, move to a component at
+the next step containing the image. A terminal choice must occur.
+Equality on $Z$ gives a map to the scheme intersection at that
+step, hence a map to $B$. Passing to the reduced structure on
+this \emph{intersection} could lose the jet condition. For
+unramified $p$ the diagonal is both open and closed, so no
+component under consideration meets it.
+\end{proof}
+
+\subsection{The rank contributed by an infinitesimal neighbourhood}
+
+The input here is the classical generalized Wronskian criterion
+in characteristic zero, compare \cite[Theorem~3]{sj:wronskian}.
+We include a function field proof to specify the orders and the
+meaning of general position in several variables.
+
+\begin{lemma}\label{sj:wronskian}
+Let $V\subset\mathbb C(X)$ be a vector space of dimension $h$
+over $\mathbb C$. At a general ordered tuple of smooth points
+where a basis is regular, restriction to the jets of orders
+$q_1,\ldots,q_r$ has rank at least
+$\min\{h,\sum_i(q_i+1)\}$.
+\end{lemma}
+\begin{proof}
+Suppose $h>0$. In the function field $K$ take the commuting
+partial derivatives associated to a separating transcendence
+basis. On a suitable open these are the coordinate derivatives
+in an \'etale chart. Let $W_j\subset K^h$ be spanned by the
+row of basis functions and all its derivatives of total order
+at most $j$. If $W_{j+1}=W_j$, this space is stable under all
+the partial derivatives. Write its basis in reduced row echelon
+form. Each derivative of a basis row belongs to $W_j$ and is
+zero in the pivot columns, so is zero. All the entries of this
+basis are constants. A proper such space would give a constant
+linear relation among the original functions. Thus the rank
+starts at one and increases by at least one until it reaches $h$.
+A nonzero minor stays nonzero on a dense open. In characteristic
+zero these derivatives test exactly the jets in the statement.
+For several points apply the one-point result successively to
+the kernel left by the preceding points. This produces a tuple
+of the required rank. Openness of the rank condition gives the
+assertion on the product.
+\end{proof}
+
+\subsection{All translates with one choice of points}
+
+\begin{proof}[Proof of the very general assertions in Theorem~\ref{sj:main}]
+There are at most countably many morphisms $X\to G$ modulo
+translation. Indeed restrict to a smooth dense quasi-projective
+open. Its integral first cohomology is finitely generated.
+Equality on rational first cohomology implies equality up to
+translation by Lemma~\ref{cor:semi}. Separatedness extends such
+an equality. Choose representatives $u$. A nonconstant difference
+of two representatives has nonzero differential at a general
+point in characteristic zero, and takes different values at a
+general pair of points. Excluding countably many proper closed
+sets, either one first jet or two values therefore determine the
+projection, including its translation.
+
+Fix the list in Lemma~\ref{sj:contact}. Use finite affine covers
+of the two copies of $G$. On a product $U\times T$ choose finite
+generators for the ideal of
+\[
+             \{(z,t):z+t\in B\}
+\]
+with its inverse image scheme structure. Each generator is a sum
+$\sum_{\alpha=1}^l a_\alpha(z)b_\alpha(t)$, since the coordinate
+ring of the product is a tensor product. Take $L$ to be the
+maximum of $2$ and all the numbers $l$. This is a finite recipe
+in the fixed target. For the empty subscheme use the generator $1$.
+
+For each representative $u$ choose one $U$ meeting its image and
+take all the points in $u^{-1}(U)$. For each generator apply
+Lemma~\ref{sj:wronskian} to the span of $a_\alpha\circ u$, of
+dimension at most $L$. We may impose these open conditions for
+all representatives, charts, generators and orders simultaneously.
+If two distinct lifts of $u+t$ agree on the indicated jets, choose
+their $B$ and a chart $T$ containing $t$. For each generator the
+linear combination with coefficients $b_\alpha(t)$ vanishes on
+the jets. It must vanish identically. This puts $(u+t)(X)$ in
+$|B|$, a contradiction.
+
+For the separate bound on values write $m=\dim X$ and fix $u,B$.
+Use only $t$ for which $(u+t)(X)$ is not contained in $|B|$.
+This is an open condition on $t$. The incidence of
+$x_1,\ldots,x_r,t$ with $u(x_i)+t\in |B|$ for every $i$ has
+dimension at most
+\[
+                  m+\dim |B|+(r-1)(m-1).
+\]
+Indeed the first point and its translated image determine $t$,
+and each further point lies in a proper closed subset.
+For $r=\dim Y+1$ this is less than $rm$. Exclude the closures
+of the projected incidences, together with the exceptional sets
+for the projections to $G$. This proves the bound on values.
+\end{proof}
+
+\begin{corollary}[Bounded families of targets]\label{sj:bounded}
+Suppose that $S$ is a complex scheme of finite type, $G/S$ a
+separated group scheme of finite type with semiabelian geometric
+fibres and $Y\to G$ separated, of finite type and quasi-finite.
+One integer $L$ works for all integral fibres $Y_s$ and all
+sources in the very general assertion of Theorem~\ref{sj:main}.
+The exceptional sets may depend on the fibre and the source.
+\end{corollary}
+\begin{proof}
+Perform the construction of Lemma~\ref{sj:contact} on the total
+spaces. An integral source mapping into a fibre follows the same
+finite decreasing chain on the total spaces. No formation of a
+scheme-theoretic image needs to commute with specialization.
+On affine pieces of $S$ use products of affine charts over the
+base. Finite sums of pure tensors over the base still give the
+generators, and their restrictions generate the inverse image
+ideals in every fibre. The preceding proof now works fibrewise.
+\end{proof}
+
+\begin{corollary}[An \'etale cover of the target]\label{sj:etale}
+If $Y$ admits a finite \'etale surjection from a variety $Y'$
+quasi-finite over a semiabelian variety, a single jet of order
+depending only on this presentation separates all morphisms
+$X\to Y$ at a very general point of any integral $X$.
+\end{corollary}
+\begin{proof}
+Restrict to a smooth connected quasi-projective dense open of
+$X$. Up to isomorphism it has only countably many connected finite
+\'etale covers, by the Riemann existence theorem \cite{cor:ret} and finite
+generation of the topological fundamental group. On each cover
+apply Theorem~\ref{sj:main} with target $Y'$. Downstairs exclude
+the images of all the exceptional closed sets. They are proper
+closed sets by finiteness. For two maps agreeing on the given jet
+choose the same lift of their common value. Take the connected
+component through this pair in the product of the two pullback
+covers. The lifted jets agree by formal \'etaleness. The two
+lifted maps agree on the component, which surjects onto the open.
+This gives the required equality on $X$.
+\end{proof}
+
+The same order works for rational maps regular on one prescribed
+common dense open. In particular, if $Y$ is projective and $p$ is
+as in Theorem~\ref{sj:main}, there is no rational curve in $Y$.
+Any map from the projective line to $G$ is constant, and $p$ has
+finite fibres. The extension argument of
+Theorem~\ref{pt:allrational} thus gives the assertion for all
+rational maps on the smooth locus of $X$. Without a prescribed
+open one cannot make the same deduction for a nonproper target.
+For example, arbitrarily high powers of a local parameter added
+to $1$ give rational maps to the multiplicative group with
+arbitrarily high contact with the constant $1$.
+
+\subsection{A bound at every point of a fixed source}
+
+A point with unusually high ramification can defeat the preceding
+Wronskian. For fixed $X$ we replace it by a chain of ideals.
+The stopping rule uses derivatives along all possible graphs.
+
+\begin{lemma}\label{sj:allcontact}
+Let $X$ be smooth, $G$ semiabelian and $B\subset G$ a fixed
+closed subscheme. There is an integer $q_B$ such that, for every
+morphism $u:X\to G$ and every $x\in X$, the condition
+$u(X_x[q_B])\subset B$ implies $u(X)\subset B$.
+\end{lemma}
+\begin{proof}
+For a basis $\omega_1,\ldots,\omega_g$ of invariant one-forms
+on $G$ all $u^*\omega_i$ lie in one finite-dimensional space
+$V$ of regular one-forms on $X$. Here is one way to see this.
+On a fixed smooth dense quasi-projective open the possible maps
+modulo translations embed as a group in the homomorphisms of
+the first integral cohomology groups, by Lemma~\ref{cor:semi}.
+This group is finitely generated. The pullback of each invariant
+form is additive in the map, so finitely many maps on $X$
+supply a spanning set. Alternatively one can use the
+quasi-Albanese variety \cite{cor:fujino}.
+
+Take an affine open $U$ in $X$ with \'etale coordinates and
+coordinate derivatives $\partial_j$, and an affine open $T$
+in $G$. Write $\xi_i$ for the invariant vector fields dual to
+$\omega_i$. On $U\times T\times V^g$, with variable one-forms
+$\eta=(\eta_i)$ in the last factor, use the regular derivations
+\[
+             D_j=\partial_j+\sum_i\eta_i(\partial_j)\xi_i .
+\]
+They act trivially on the parameter coordinates. For the
+specific parameter $\eta_i=u^*\omega_i$, restriction to the
+graph intertwines $D_j$ and $\partial_j$ by the chain rule.
+
+Start with the ideal $J_0$ pulled back from $B\cap T$ and form
+$J_{a+1}=J_a+\sum_j (D_j J_a)$, where parentheses denote the
+generated ideal. Noetherianity gives a first equality, after
+which the ideal is stable under all the $D_j$. If a graph has
+contact through that order at $x$, the corresponding triple
+annihilates the stable ideal. Thus all coordinate derivatives
+of the pulled back equations, of every order, vanish at $x$.
+Characteristic zero and injectivity into the completed local
+ring give vanishing as germs. Since $X$ is integral, the map
+factors through $B$. Take the maximum over finite covers by
+such charts. No integrability assumption on arbitrary tuples
+of the $\eta_i$ was needed.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{sj:main}]
+Suppose first that $X$ is smooth. Apply Lemma~\ref{sj:allcontact} to the
+difference $pf-pg$ with $B=\{0\}$, then to the common projection
+with the finite list of Lemma~\ref{sj:contact}. Take the maximum
+of the resulting orders. For arbitrary $X$ choose a proper
+surjective resolution with smooth total space. Equality on
+$X_x[q]$ pulls back to equality on the order-$q$ neighbourhood
+of any point over $x$. Apply the smooth case upstairs and use
+dominance.
+\end{proof}
+
+The every-point conclusion holds over any algebraically closed
+field of characteristic zero. Indeed descend the fixed data to a
+finitely generated field and choose a complex embedding. Any
+failure at the resulting order is itself defined over a finitely
+generated extension, which embeds in $\mathbb C$ over the first
+field. The Wronskian proof of the very general assertion
+excludes countably many proper closed sets. For the choice of
+actual points even over countable fields see
+Chapter~\ref{chap:arithmeticmarks}.
+
+\begin{example}[The dependence on the source]\label{sj:ram}
+For each $e\ge2$ take a degree-$e$ cyclic cover of an elliptic
+curve with simple branch divisor for the defining section, for
+instance from a general section of a sufficiently ample $e$th
+power. At a ramification point the map and its constant value
+agree to order $e-1$. Even two nonconstant maps can be used,
+by composing the cover with multiplication by two about the
+branch value. The target is fixed but the source and point vary.
+\end{example}

@@ -1,0 +1,371 @@
+\section{Dominant maps over an abelian image}
+\label{srf:maximalalb}
+\roadmap{When does the part of the Albanese map visible in first cohomology
+allow top forms to distinguish all dominant maps?}{Assume that the Albanese image under consideration has finite
+translation stabilizer. Use canonical direct images and the adjoint
+trace to transfer linear relations from global forms to a general
+fibre, even a disconnected one. For a generically finite Albanese
+map the fibre is a finite set, so its indicator functions separate
+the maps.}
+
+Throughout this section we work over $\mathbb C$. The main result
+is linear independence of the pullback operators on top forms, for
+distinct dominant maps with a common degree-one action. As a
+consequence, if all nonconstant maps to a projective target admit
+one finite bound, each dominant map is uniquely determined by its
+action in just two degrees. The source may be singular or open.
+
+\subsection{Linear relations on the general fibre}
+A global canonical form need not prescribe arbitrary values on a
+fibre. To detect a relation nevertheless, compose the putative
+relation with its adjoint trace. The image of the resulting
+operator will be a direct summand, and generic vanishing will
+ensure that every nonzero such summand has a global section.
+
+\begin{lemma}\label{srf:mregular}
+Let $p:V\to A$ be a morphism from a smooth connected
+projective variety to an abelian variety. If
+$W=p(V)$ has finite translation stabilizer, then
+$p_*\omega_V$ is $M$-regular. Every nonzero direct summand
+$\mathcal F$ satisfies
+\[
+        \chi(A,\mathcal F)>0,\qquad
+        H^0(A,\mathcal F\otimes\alpha)\ne0
+                         \quad(\alpha\in\operatorname{Pic}^0(A)).
+\]
+\end{lemma}
+\begin{proof}
+Use the Chen--Jiang decomposition
+\cite[Theorem~A]{srf:CJ}. The summands are torsion twists
+of pullbacks of $M$-regular sheaves from abelian quotients
+with connected kernel. A nonzero summand has support all
+of $W$, since $p_*\omega_V$ is torsion-free as a sheaf
+on $W$. Indeed a section vanishing above a dense open
+of $W$ vanishes on a dense open of $V$. The connected
+kernel must preserve this support and hence be zero.
+Thus each quotient in the decomposition is an isomorphism.
+This proves $M$-regularity, that is, for each $i>0$ the locus
+of topologically trivial twists with nonzero $i$th cohomology
+has codimension greater than $i$. This condition passes to
+every direct summand. Apply \cite[Lemma~2.2]{srf:LPS}
+to a nonzero one.
+\end{proof}
+
+\begin{theorem}[Relations on the top forms of fibres]
+\label{srf:abtrace}
+Let $X,V$ be smooth connected projective varieties,
+$n=\dim V$, and $p:V\to A$ as in Lemma~\ref{srf:mregular}.
+Write $b=\dim W$. Suppose
+$f_i:X\to V$, $1\le i\le h$, are surjections with a common
+composite $v=p f_i$. For a fixed tuple $\lambda_i\in\mathbb C$
+the following conditions are equivalent.
+\begin{enumerate}
+\item $\sum_i\lambda_i f_i^*$ vanishes on $H^0(V,\omega_V)$
+with values in $H^0(X,\Omega_X^n)$.
+\item For general $t\in W$, the operator
+$\sum_i\lambda_i f_{i,t}^*$ vanishes on
+$H^0(V_t,\omega_{V_t})$ with values in
+$H^0(X_t,\Omega_{X_t}^{n-b})$.
+\end{enumerate}
+Here $V_t=p^{-1}(t)$ and $X_t=v^{-1}(t)$ need not be
+connected. Neither structure map is required to be smooth
+outside the open of general fibres.
+\end{theorem}
+\begin{proof}
+Over a smooth open of $W$ where the two structure maps
+are smooth, every top form of $V$ is locally a base
+volume form wedged with a relative top form. The base
+factor is the same for all the pullbacks. Thus the second
+condition implies the first by density.
+
+Conversely the case $n=0$ just tests the sum of the
+coefficients on constant functions, so suppose $n>0$.
+If $\dim X>n$, cut by general very ample
+divisors to a smooth $n$-fold still dominating $V$ by
+every $f_i$. On a general fibre the restriction on
+holomorphic $(n-b)$-forms of $X_t$ to this section is
+injective, by weak Lefschetz on every connected component.
+In relative dimension zero on the target the section
+meets each source component, which gives the same assertion.
+So we can assume $\dim X=n$.
+
+Set $\mathcal E=p_*\omega_V$ and $\mathcal E'=v_*\omega_X$.
+Pullback and trace define morphisms of coherent sheaves on
+$A$,
+\[
+   D=\sum_i\lambda_i f_i^*:\mathcal E\longrightarrow
+       \mathcal E',\qquad
+   R=\sum_i\overline{\lambda_i}\operatorname{Tr}_{f_i}:
+                  \mathcal E'\longrightarrow\mathcal E.
+\]
+These are the absolute traces for proper generically finite
+maps of smooth varieties, regular by the codimension-one
+argument of Proposition~\ref{srf:tracebundle}. In particular
+no extension by zero along a discriminant is used. On a
+smooth dense open, after removing the common factor of
+the canonical line of the base, they are the pullbacks
+and traces on the fibres. This follows by base change
+for the canonical direct images and the sheet calculation
+on the finite \'etale loci of the $f_i$. After cutting, each
+component of a general $X_t$ maps generically finitely onto
+a component of $V_t$ under each $f_i$. Indeed the complement
+of the common finite \'etale locus in $X$ has dimension at most
+$n-1$, and meets a general fibre in dimension at most $n-b-1$.
+All components of these smooth general fibres have dimension
+$n-b$.
+
+At a general $t$ let $D_t$ denote the sum of the fibre pullbacks with coefficients $\lambda_i$. Integration of top forms gives positive Hermitian inner products, with a sum over the connected components. Change of variables identifies trace with the adjoint of pullback. The complex conjugates in the definition of $R$ therefore give
+\[
+                   (RD)_t=D_t^\dagger D_t,\qquad
+                   \ker (RD)_t=\ker D_t .
+\]
+In particular $P=RD$ is diagonalizable on a general fibre, with nonnegative real eigenvalues.
+
+This fibrewise statement gives a global summand. Indeed
+$\operatorname{End}(\mathcal E)$ is finite dimensional over
+$\mathbb C$ by properness, so some nonzero polynomial annihilates
+$P$. Its square-free part still annihilates $P$ on general fibres
+by diagonalizability, and hence everywhere by torsion-freeness over
+$W$. Interpolate a polynomial equal to zero at zero and one at the
+nonzero roots. Evaluated on $P$ it is an idempotent, giving
+\[
+                          \mathcal E=\ker P\oplus\operatorname{im}P
+\]
+with $P$ invertible on its image. If $D$ were nonzero on
+general fibres, the second summand would be nonzero.
+By Lemma~\ref{srf:mregular} it would have a nonzero global
+section. This contradicts the first condition, which gives
+$H^0(A,P)=0$. The same kernel identity on general fibres
+proves the second condition.
+\end{proof}
+
+\subsection{The part seen by an arbitrary target}
+For a singular or open target we must specify which classes on a
+smooth projective model come from the target itself. In degree one
+we use only the weight-one classes visible at the generic point. In
+top holomorphic degree we can recover every form extending across
+the boundary of the model.
+
+Let $Y$ be any integral complex variety of dimension $n>0$.
+Choose a smooth projective model $V$ resolving a proper
+compactification $\overline Y$. Use the weight-one image
+\[
+  B_Y=\operatorname{im}\left(
+     W_1H^1(Y,\mathbb Q)\longrightarrow
+       H^1_{\rm gen}(\mathbb C(Y))\right)
+       \ \subset\ H^1(V,\mathbb Q).
+\]
+Indeed on any sufficiently small smooth common open the
+weight-one part comes precisely from $H^1(V)$, with
+injective restriction \cite{gen:deligne}. Thus $B_Y$ is
+a rational Hodge substructure independent of the model.
+Let $a:V\to A$ be the Albanese quotient it defines, so
+$a^*H^1(A)=B_Y$ and $a^*$ is injective. We allow translation
+of the origin and isogeny of $A$. For a projective target
+this is the map of \eqref{cor:abobs} composed with the
+resolution of the normalization, including when $Y$ is
+nonnormal. For a smooth open target it uses the Albanese
+of a smooth projective model.
+
+\begin{lemma}[Visibility of the top forms]\label{srf:openvisible}
+The image of $H^n(Y,\mathbb C)$ in generic cohomology
+contains the whole space $H^0(V,\omega_V)$.
+\end{lemma}
+\begin{proof}
+Use the relative cohomology argument of
+Lemma~\ref{gen:top-forms} on $\overline Y$, which needs
+no normality. Let $F\subset\overline Y$ be a proper closed
+set off which $V\to\overline Y$ is an isomorphism and
+$E$ its inverse image. A class of type $(n,0)$ restricts
+to zero on $E$, since $\dim E<n$ and $F^nH^n(E)=0$.
+It lifts to $H^n(V,E)=H^n(\overline Y,F)$, both sides
+computing compactly supported cohomology of the common
+open. Hence it comes from $H^n(\overline Y)$, which maps
+through $H^n(Y)$ on restriction to a dense open.
+Holomorphic forms on a smooth projective model inject
+into cohomology on every dense open, by the logarithmic
+argument of Proposition~\ref{cor:opentop}. This proves
+the assertion. It concerns forms extending to a smooth
+projective model. A regular differential on an open
+variety can itself be exact.
+\end{proof}
+
+\begin{theorem}[Independence for dominant maps]\label{srf:maximal}
+Suppose $a:V\to A$ defined above is generically finite
+onto its image $W$, and $W$ has finite translation
+stabilizer. Let $X$ be any integral variety and let
+$f_i:X\dashrightarrow Y$ be finitely many distinct dominant
+rational maps with the same generic pullback on
+$W_1H^1(Y,\mathbb Q)$. Then the operators on top forms
+\[
+      f_i^*:H^0(V,\omega_V)\longrightarrow
+                         H^0(M,\Omega_M^n)
+\]
+are linearly independent over $\mathbb C$, for a smooth
+projective common resolving model $M$ of the source.
+Consequently their generic pullbacks on $H^n(Y,\mathbb C)$
+are linearly independent. In particular agreement on
+$W_1H^1$ and $H^n$ on a common dense open forces two
+dominant maps to be equal.
+\end{theorem}
+\begin{proof}
+Resolve all maps to $V$ on $M$ and denote the morphisms
+by the same letters. The maps $a f_i$ differ by translations.
+Indeed equality on $B_Y$ gives equality of pullbacks from
+$H^1(A)$ on $M$ by injectivity of restriction. Each
+difference map to $A$ then pulls back the invariant
+one-forms to zero and is constant. Since every image is
+$W$, the differences belong to $J=\operatorname{Stab}_A(W)$.
+
+Pass to the isogeny $A\to A/J$. The composites now coincide and the
+new image has finite stabilizer, since its full inverse image is
+$W$. Theorem~\ref{srf:abtrace} transfers every linear relation on
+top forms to a relation on the functions on the general finite
+fibre of $V\to A/J$.
+
+Choose a general point $x\in M$ over such a fibre. The values
+$f_i(x)$ are pairwise distinct because the equalizer of each pair
+is a proper closed set. The indicator function of $f_i(x)$ pulls
+back to a function with value one at $x$ for the $i$th map and zero
+there for every other map. Thus the coefficient of $f_i^*$ in the
+relation is zero for every $i$. The assertion for generic
+cohomology follows from Lemma~\ref{srf:openvisible} and
+injectivity on holomorphic forms on $M$.
+\end{proof}
+
+\begin{corollary}\label{srf:NtoM}
+For every integral projective complex variety $Y$ of
+positive dimension,
+\[
+                N(Y)<\infty\quad\Longrightarrow\quad
+                N_{\dim Y}^{\rm all}(Y)=1 .
+\]
+In particular $M_Y=1$ for normal $Y$. Under this finiteness
+hypothesis dominant rational maps to $Y$ are determined
+already by their generic pullbacks in degrees one and
+$\dim Y$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{cor:curvecriterion} the map of the
+normalization to $A$ is finite onto $W$, and $W$ contains
+no sum of two curves. A positive-dimensional translation
+stabilizer would supply such a sum by taking a curve in
+$W$ and a curve in the stabilizer. Apply
+Theorem~\ref{srf:maximal}.
+\end{proof}
+
+\subsection{Bounds from the fibres and finite group actions}
+When the Albanese fibres have positive dimension, a relation on
+global forms still restricts to those fibres. We first bound the
+number of possible maps by a problem on each connected component.
+For a finite group action we can also ask which irreducible
+representations are present in the space of global forms.
+
+For a smooth connected projective variety $F$ of dimension
+$d$ let $m_{\rm can}(F)$ be the supremum of the numbers
+of distinct dominant rational maps to $F$ from a common
+integral source with identical pullback on $H^0(F,\omega_F)$,
+using smooth projective models of the source. Set
+$m_{\rm can}(\mathrm{pt})=1$.
+
+\begin{corollary}\label{srf:fibretop}
+In the notation of Theorem~\ref{srf:maximal} retain the
+finite stabilizer hypothesis and allow any dimension of
+the fibres of $a$. Suppose that on every component $F$ of
+a general fibre one has
+\[
+               H^0(F,\omega_F)\ne0,\qquad m_{\rm can}(F)\le m .
+\]
+Then $N_n^{\rm all}(Y)\le m$, even testing just generic
+pullback on $W_1H^1$ and $H^n$. This gives uniqueness when
+the general fibre components have birational canonical maps
+or are curves of genus at least two.
+\end{corollary}
+\begin{proof}
+Apply the same isogeny and common resolution as in
+Theorem~\ref{srf:maximal} to any finite list passing the
+test. The general fibre on the target model is now a
+disjoint union of general fibres of $a$. On a general
+source fibre take any one component $R$. Every restricted
+map dominates a target component. Indeed, on a dense open
+of the total space the maps and the two projections to the
+base are smooth. The complement cuts each component of a
+general source fibre in smaller dimension by the dimension
+formula. The same argument with the equalizers shows that
+the restrictions of distinct maps to $R$ remain distinct.
+
+By Theorem~\ref{srf:abtrace} the restricted maps agree on
+the top forms of the entire target fibre. The target
+component must be the same for all of them, since a nonzero
+form on one component extended by zero to the others
+has nonzero pullback under a map dominant onto that component.
+This gives the bound. A birational canonical map recovers a
+dominant map by ratios of top forms. For curves of genus at
+least two only the hyperelliptic case requires an additional
+observation. The two possible lifts through the canonical
+double cover differ by the involution, which acts by
+$-1$ on the holomorphic one-forms. As their pullback by a
+dominant map is injective, only one lift passes the test.
+\end{proof}
+
+\begin{proposition}[Which representations occur]\label{srf:allreps}
+Let $p:Z\to W\subset A$ be as in Lemma~\ref{srf:mregular},
+with $Z$ smooth connected projective. Suppose a finite
+group $G$ acts on $Z$ over $W$. For every
+$\alpha\in\operatorname{Pic}^0(A)$ the two $G$-modules
+\[
+       H^0(Z,\omega_Z\otimes p^*\alpha),\qquad
+       H^0(Z_t,\omega_{Z_t})
+\]
+have exactly the same set of irreducible complex representations as
+constituents for general $t\in W$. Their multiplicities need not
+agree. In particular if $Z$ resolves a Galois cover of $W$ with
+group $G$, every complex irreducible representation of $G$ occurs
+on the top forms of $Z$.
+\end{proposition}
+\begin{proof}
+For an irreducible representation $\rho$ take the
+multiplicity sheaf
+\[
+             \mathcal F_\rho=
+               (\rho^\vee\otimes p_*\omega_Z)^G
+\]
+on $A$. It is a direct summand of copies of the same
+$M$-regular sheaf. By torsion-freeness over $W$ and base
+change on a smooth open it is nonzero precisely when $\rho$
+occurs on the general fibre. The additional base canonical
+line has trivial $G$-action. Lemma~\ref{srf:mregular}
+and the projection formula now give exactly the asserted
+criterion for every $\alpha$. For a Galois cover take a
+$G$-equivariant resolution of the normalization in the
+Galois field, using functorial resolution
+\cite{gen:hironaka}. On a general finite fibre the
+action on functions is the regular representation.
+\end{proof}
+
+This also gives a field-theoretic proof of the independence
+statement. Take a Galois closure $L$ of
+$\mathbb C(V)/\mathbb C(W')$, where $W'$ is the image in
+$A/J$, and write $G$ for its group and $H$ for the subgroup
+fixing $\mathbb C(V)$. Here $G$ acts on the left as field
+automorphisms, equivalently by inverse pullbacks for the
+associated left action on a model. On a smooth equivariant
+model $Z$ of
+$L$ the $H$-invariant top forms are precisely the pullbacks
+of the top forms of $V$. Indeed invariant rational top forms
+descend by separability. A pole of order $k\ge1$ downstairs
+would pull back with order $-ek+e-1<0$ along a divisor of
+ramification index $e$ over that pole, on a common resolving
+model. Thus the descended form is regular.
+
+By Proposition~\ref{srf:allreps} the group algebra
+$\mathbb C[G]$ acts faithfully on $H^0(Z,\omega_Z)$,
+since all its simple matrix factors act nontrivially.
+With $e_H=|H|^{-1}\sum_{h\in H}h$, the operators $g e_H$
+for distinct cosets $gH$ are linearly independent, by their
+disjoint supports in the group algebra. Restricting $g$
+to the $H$-invariants therefore gives independent operators.
+After adjoining $L$ to the source field over the common
+base field, the distinct embeddings furnished by the maps
+are exactly a subset of these cosets. Dominant pullback of
+forms is injective, giving the same conclusion as before.

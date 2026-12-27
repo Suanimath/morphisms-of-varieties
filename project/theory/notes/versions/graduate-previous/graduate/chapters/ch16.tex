@@ -1,0 +1,321 @@
+\lead{Resolving a singular point replaces that point by a proper
+variety. A map upstairs must collapse this exceptional set before
+it can descend. Even when it descends, computing its action upstairs
+may lose cohomology that lives in the gluing.}
+
+\topic{1}
+\roadmap{A morphism on a resolution takes one value on each exceptional fibre. Does it descend?}
+{First descend regular functions to a normal base. At
+nonnormal points, compare the local ring with its normalization
+using the conductor ideal. A node tests values and a cusp
+tests a derivative as well.}
+
+
+There are two descent problems in this chapter. Given
+$p:V\to X$ and $g:V\to Y$ we first seek $f:X\to Y$ with
+$fp=g$. If such a map exists, we would also like to compute
+$f^*$ from the equality $p^*f^*=g^*$. Success in the first
+problem does not imply that $p^*$ can be cancelled.
+
+Let $p:V\to X$ be a proper birational map from a smooth variety
+to a normal variety. We have $p_*\cO_V=\cO_X$. Over an affine
+open a regular function upstairs is rational downstairs and
+has no pole at any prime divisor by properness and the valuation
+criterion. Normality extends it. Hence Lemma~\ref{txt:descent}
+gives the exact test for a map $g:V\to Y$ to descend. It must
+take a single value on every fiber.\ix{descent of morphisms}
+
+For nonnormal $X$ factor through the normalization
+$\nu:X^\nu\to X$. A second test is needed. On a neighborhood
+of a point where the images of all branches have the same
+value, take an affine target chart containing that value.
+The pullbacks of its coordinate functions must lie in
+$\cO_X\subset\nu_*\cO_{X^\nu}$. These conditions suffice
+since the coordinate equations already hold upstairs and the
+inclusion is injective.
+
+\begin{example}
+For the node with completed local ring $\CC[[x,y]]/(xy)$, the
+normalization consists of two power series rings. The image
+consists of pairs with the same constant term. For the cusp
+$\CC[[t^2,t^3]]\subset\CC[[t]]$ there is one branch. A series
+belongs to the smaller ring exactly when its linear coefficient
+vanishes. Thus the identity function of the normalization of
+the affine cusp cannot descend, though every fiber of the
+normalization map has one point.
+\end{example}
+
+For example the map to $\mathbb A^1$ given on the cusp's
+normalization by $t^2+t^3$ descends to the coordinate sum on
+the cusp. Adding $t$ to that function preserves its value over
+the singular point but destroys descent.
+
+The conductor\ix{conductor ideal}
+$\mathfrak c=\operatorname{Ann}_{\cO_X}(\nu_*\cO_{X^\nu}/\cO_X)$
+is an ideal in both rings. On affine charts $A\subset B$ patching the two rings gives
+\[
+                        A=B\times_{B/\mathfrak c} A/\mathfrak c .
+\]
+Indeed an element of $B$ which agrees with an element of $A$
+modulo $\mathfrak c$ already belongs to $A$. This is a way to
+impose the coordinate test using the scheme structure supported
+on the nonnormal locus. At the cusp the conductor in the
+normalization is $(t^2)$, so agreement at the reduced point
+would miss exactly the derivative condition.
+
+\topic{2}
+\roadmap{How can finite maps help us retain data supported on the singular or exceptional locus?}
+{Collect all intermediate covers unramified in codimension one
+by forming their compositum. Then use a negative intersection
+to read the actual multiplicities of certain inverse images
+from numerical classes.}
+
+
+On a smooth variety purity detects a branch locus by looking
+at prime divisors. On a singular variety there may be a cover
+branched only in codimension at least two. The surface
+$\mathbb A^2/\{\pm1\}$ in Chapter~\ref{ch:5} gives the simplest
+local example.
+
+A finite surjection between normal varieties is called
+quasi-étale\ix{quasi-étale cover} when it is étale off a subset
+of codimension at least two in the target. By purity one can
+then take that subset inside the singular locus. Over a smooth
+target quasi-étale is equivalent to étale. This is the natural
+class of intermediate covers for the normal-target version of
+Theorem~\ref{txt:hkp}.
+
+\begin{proposition}\label{txt:maxetale}
+A finite surjection $p:S\to Y$ of normal projective varieties
+has a maximal intermediate quasi-étale cover $Z\to Y$ in the
+sense that every other such factorization admits a unique map
+from $Z$ commuting with the maps from $S$ and to $Y$.
+\end{proposition}
+\begin{proof}
+There are only finitely many intermediate fields in a finite
+separable extension, by passage to its normal closure. Form the
+compositum of the fields corresponding to quasi-étale intermediate
+covers and normalize $Y$ in it. Over $Y_{\rm reg}$ this is a
+component of the fiber product of finite étale covers, hence
+finite étale. The maps from $S$ and to all the intermediate
+normalizations are obtained by integrality. Uniqueness follows
+on the generic point.
+\end{proof}
+
+\subsection*{Recovering the multiplicities of a divisor}
+Numerical equivalence rarely fixes an effective representative.
+For instance two different lines in a plane are numerically
+equivalent. A curve $D$ of negative square on a smooth surface
+behaves differently. Any effective divisor numerically
+equivalent to $D$ must contain $D$, since otherwise their
+intersection would be nonnegative. We adapt this argument to
+a pullback whose prime components can have different
+multiplicities.
+
+\begin{proposition}\label{txt:negative}
+Let $Y$ be normal projective of dimension $m\ge2$, and $D$ a
+prime Cartier divisor with $D^2H_1\cdots H_{m-2}<0$ for some
+nef Cartier classes $H_i$. If two projective surjections to $Y$
+from a normal variety agree on numerical divisor classes, their
+pullbacks of $D$ agree as effective Cartier divisors.
+\end{proposition}
+\begin{proof}
+Pass to the common normal Stein space using
+Proposition~\ref{txt:stein}. The two maps there are finite, say
+$p,q:S\to Y$, with the same numerical pullbacks by the test on
+curves. Set $P=p^*D=\sum a_i E_i$ and $Q=q^*D$. Take
+\[
+                 c=\min_i\frac{\operatorname{mult}_{E_i}Q}{a_i}.
+\]
+The effective rational Cartier divisor $Q-cP$ misses some
+$E_j$ as a component. Thus for $c<1$ one obtains
+\[
+\begin{split}
+ 0&\le (Q-cP) E_j\prod p^*H_i\\
+  &=(1-c)\deg(E_j/D)\,D^2\prod H_i<0 .
+\end{split}
+\]
+Here $P$ and $Q$ have equal numerical class, and each
+$E_j$ dominates $D$ by finiteness. The equality uses the
+projection formula for $p$. The initial
+nonnegativity follows by restricting an effective Cartier
+multiple to $E_j$ and intersecting with nef classes. We have
+used $E_j$ only as a cycle. Thus $Q-P$ is effective and
+numerically trivial, and an ample intersection forces it to
+vanish. Equality as Weil divisors gives equality as Cartier
+divisors on a normal variety. Pull back to the original source.
+\end{proof}
+
+For the blowup of a smooth point the exceptional divisor satisfies
+this hypothesis by restricting ample divisors to the exceptional
+projective space, whose normal bundle is $\cO(-1)$. Thus two
+surjections with the same action on divisors have the same inverse
+ideal of the point after blowdown. This supplies the extra datum
+of Chapter~\ref{ch:14}.
+
+\topic{3}
+\roadmap{Which part of ordinary cohomology is lost on a resolution?}
+{Use the weight filtration to compute the kernel of pullback.
+Check the result on a curve with a node and on a contracted
+curve in a surface. Compare the surviving quotient with
+intersection cohomology.}
+
+
+For every morphism of complex varieties, ordinary rational
+cohomology has a pullback. On a proper variety its degree-$i$
+group carries Deligne's mixed Hodge structure with weights at
+most $i$ \cite{gen:deligne}. Define the pure quotient\ix{pure quotient}
+\[
+                 P^i(X)=H^i(X)/W_{i-1}H^i(X).
+\]
+The lower weights form an ideal because cup product respects
+weights. Morphisms of mixed Hodge structures are strict for
+the weight filtration. We use the following precise form of
+cohomological descent.
+
+\begin{theorem}[Deligne {\cite[III, Propositions 8.2.4--8.2.5]{gen:deligne}}]
+For a proper surjection $r:V\to X$ of proper varieties with $V$
+smooth, the kernel of $r^*:H^i(X)\to H^i(V)$ is
+$W_{i-1}H^i(X)$. Its image is the equalizer of the two
+pullbacks from $V$ to $V\times_X V$.
+\end{theorem}
+
+For a resolution this says exactly what a calculation upstairs
+can recover,
+\[
+ P^i(X)=\operatorname{im}\big(H^i(X)\to H^i(V)\big)
+      =\ker\big(p_1^*-p_2^*:H^i(V)\to H^i(V\times_X V)\big),
+\]
+using the canonical identification of the quotient with its
+image. The first equality records the loss. The second checks
+whether an upstairs class comes from downstairs.
+
+\begin{example}[A class on a node]
+Let $C$ be a rational projective curve with one ordinary node.
+Topologically identify two points of a sphere. The resulting
+first cohomology is one-dimensional, coming from the loop
+created by the identification. It vanishes on the normalization,
+so it has weight zero. The map interchanging the two identified
+points on $\PP^1$ induces an automorphism of $C$. It acts by
+$-1$ on that loop and trivially on the remaining cohomology.
+The automorphism and the identity agree on $P(C)$.
+\end{example}
+
+For a normal surface there can also be lower weights. If a
+resolution $S\to X$ contracts a connected smooth curve $E$
+to an isolated point and is otherwise an isomorphism, the
+long exact sequence of the pair gives
+\[
+       H^1(S)\to H^1(E)\to H^2(X)\to H^2(S)\to H^2(E).
+\]
+Indeed the relative cohomology of $(S,E)$ agrees with that of
+$X$ relative to the contracted point by the common complement.
+The cokernel on the left injects as the weight-one part of
+$H^2(X)$. In particular when $S$ is rational and $E$ is elliptic the
+lost space has dimension two. If $S$ is ruled over $E$ and
+the exceptional curve is a section, the restriction map on
+$H^1$ is onto and nothing in degree two is lost. The genus of
+the exceptional curve alone does not determine the answer.
+
+\subsection*{Why retain ordinary cohomology?}
+What would we gain by changing the invariant on the singular
+target? Intersection cohomology\ix{intersection cohomology} supplies
+Poincaré duality and hard Lefschetz on a projective variety
+\cite{cor:dcm}. The natural map from ordinary cohomology to
+middle intersection cohomology has kernel exactly the lower
+weights \cite{cor:weber}. In particular $P^i(X)$ is a subspace
+of $IH^i(X)$. It need not exhaust that space. Its pairing is
+the restriction of the intersection cohomology pairing and
+may be degenerate. This use of intersection cohomology does
+not require a ring structure on it or pullbacks along arbitrary
+arrows.
+
+\topic{4}
+\roadmap{When is it legitimate to cancel pullback along a proper surjection?}
+{Resolve the source to get injectivity on the pure quotient.
+Use strictness when one endpoint is smooth. For finite maps to
+a normal target apply the invariant-subspace computation on
+a Galois closure.}
+
+
+Suppose $q:W\to X$ is surjective and two maps $f,g:X\to Y$
+satisfy $(fq)^*=(gq)^*$. We can always cancel $q^*$ after
+passing to the quotient $P=\bigoplus_iP^i$. To return from
+$P$ to the original operator we use purity on either end of
+the original arrow.
+
+\begin{proposition}\label{txt:purecancel}
+Pullback on $P$ is injective for every surjection of projective
+varieties. For projective $X,Y$ with at least one smooth,
+two maps $f,g:X\to Y$ agree on all ordinary rational cohomology
+if and only if they agree on $P$.
+\end{proposition}
+\begin{proof}
+Resolve the source of the surjection and apply the theorem to
+the composite. For the second statement take the difference of
+the two degree-$i$ pullbacks. It is a morphism of mixed Hodge
+structures, and its only possibly nonzero action on an associated
+graded space is in weight $i$, because one endpoint is pure
+of that weight. If that action vanishes, strictness shows that
+every graded piece of the image is zero. The weight filtration
+is finite, so the image vanishes.
+\end{proof}
+
+There is another sufficient hypothesis for cancellation on
+ordinary cohomology. Let $p:S\to Y$ be a finite surjection
+of integral projective varieties with $Y$ normal. Normalize
+$Y$ in the Galois closure and recall that the cohomology of a
+finite group quotient over $\QQ$ is precisely the invariant
+subspace. This follows from the vanishing of the higher direct
+images of the constant sheaf for a finite map and averaging over
+the group. The normalization in the Galois closure dominates
+$S$ because the elements of each finite coordinate algebra
+of $S$ are integral over the corresponding algebra on $Y$.
+Since $Y$ is normal, it is the quotient of this normalization
+by the Galois group. The composite pullback is injective,
+and therefore $p^*$ is. The node shows the role of
+normality of the target.
+
+For an arbitrary surjection $f=pc$ in Stein form, compare it
+with $g=vc$ having the same numerical pullback of an ample
+class. The maps $p,v$ are defined on the same Stein space by
+Proposition~\ref{txt:stein}. On the pure quotient it suffices
+to compare $p$ and $v$.
+For ordinary cohomology the condition is
+\[
+                      \operatorname{im}(p^*-v^*)\subseteq\ker c^*.
+\]
+Thus the connected part can hide a difference confined to lower
+weights. This is relevant to the meaning of a uniform bound.
+Over all projective surjections to a fixed target, taking a
+resolution of a common source shows that the optimal counts
+for $P$ and ordinary cohomology agree. When only finite maps
+are allowed this resolution argument is unavailable. There
+are normal surfaces on which finite maps are uniquely determined
+and the unrestricted count is unbounded.
+
+\begin{problems}
+\item\worked{16.1} Show that a map from the normalization of an affine nodal
+curve to an affine variety descends precisely when the coordinate
+functions have the same values on each pair of branches. Formulate
+the corresponding test for an ordinary cusp.
+\item\label{problem:16.2} Construct the quotient $\mathbb A^2/\{\pm1\}$ explicitly
+as a hypersurface. Verify directly that the quotient map is
+étale away from the vertex.
+\item\label{problem:16.3} In the isolated contraction example compute the lower
+weight dimension if $S$ is rational. Compare with a section
+of a ruled surface over $E$ contracted to a point.
+\item\label{problem:16.4} For the blowup of a smooth center of codimension $c\ge2$
+prove the negativity required by Proposition~\ref{txt:negative}.
+Use $\dim Y-c$ ample classes from the base and $c-2$ from the
+blowup, where $Y$ denotes the blowup.
+\end{problems}
+\hint{3}{Use $H^1(S)=0$ in the rational case. For a section of
+a ruling the restriction on $H^1$ already has a right inverse
+given by pullback from the base.}
+\reading{For the maximal cover see \cite{gen:kp}. The primitive
+pairing test appears in \supp{gen:ih}. For the entire sequence of
+counts obtained by varying the retained weights see
+\supp{cor:weightcounts}, \supp{cor:weightprofile}, and
+\supp{srf:weightinfinite}. For a single surface realizing every
+positive even size on smooth sources see \supp{cor:exacteven}.}

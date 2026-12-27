@@ -1,0 +1,531 @@
+\section{Which derived tangent spaces can be bounded?}
+\label{gen:derived-bounds}
+\roadmap{Which parts of the derived tangent complex of a morphism admit bounds from a polarization and one mixed degree?}{For fixed ends, we factor the ordinary lifting problem through a
+bounded projective model and embed its obstruction space into
+the tangent cohomology of the original map. Finite approximations
+to the cotangent complex reduce bounds in a prescribed range
+to tests with line bundles, and then to a single smooth test
+target. Double covers show both why the full complex can be
+unbounded and why the fixed test costs extra degrees.}
+
+Two maps can have isomorphic classical deformation functors and
+very different derived tangent complexes. In particular, a large
+space in degree one need not contain many actual obstructions.
+We will separate the subspace containing the classical obstruction
+classes from the full derived groups, and give a boundedness
+criterion for the latter. Both ends of each map are fixed when
+taking deformations.
+
+For a map $g:X\to Y$ write
+\[
+ \mathcal T_g=\mathbf R\operatorname{Hom}_X
+        (\mathbf Lg^*L_{Y/\mathbb C},\mathcal O_X),
+ \qquad t^i(g)=\dim_{\mathbb C} H^i(\mathcal T_g).
+\]
+This is the complex in Section~\ref{gen:periods}. An open and
+closed choice of components, such as a locally constant Betti
+condition, does not change the complex at a member.
+
+\subsection{An obstruction space inside the full complex}
+
+We first explain which part of degree one is needed for
+ordinary small extensions. The descent to a bounded model
+gives a map of obstruction spaces. We will choose the model
+so that this map is injective as well.
+
+Recall the notation of Theorem~\ref{cor:onepower}. The source
+$S$ is an integral projective $k$-fold with $k>0$ and a globally
+generated ample line bundle $L$ satisfying $L^k=b$. Choose
+$k+1$ sections without a common zero, giving a finite projection
+$a:S\to\mathbb P^k$. Fix a bound $D$ for $L^{k-1}u^*H$, where
+$u:S\to Y$ and $H$ is a very ample bundle on $Y$. At the
+stopping exponent $m$ of Lemma~\ref{cor:uniformstop}, write
+\[
+ S\xrightarrow{r=r_m} W=W_m \xrightarrow{a_m} \mathbb P^k,
+ \qquad a=a_m r,\qquad u=vr .
+\]
+Here $W_m$ is the image of $|L^m|$. The exponent may depend on
+$S,L$ and the projection, but has a bound in terms of $k,b,D$.
+The stopping condition will be used in addition to descent.
+
+Let $c:X\to S$ be any surjection from a proper integral variety
+with $c_*\mathcal O_X=\mathcal O_S$. Put $\rho=rc:X\to W$ and
+$g=uc=v\rho$.
+Define
+\[
+ C_\rho=\operatorname{Cone}\big(\mathcal O_W\longrightarrow
+                                  \mathbf R\rho_*\mathcal O_X\big).
+\]
+
+\begin{proposition}\label{gen:obstruction-bound}
+There is a natural exact triangle
+\[
+ \mathcal T_v\longrightarrow\mathcal T_g\longrightarrow
+ \mathbf R\operatorname{Hom}_W(\mathbf Lv^* L_{Y/\mathbb C}, C_\rho)
+ \longrightarrow \mathcal T_v[1].
+\]
+The first arrow is an isomorphism on $H^0$ and injective on $H^1$.
+For every small extension of local Artin algebras with kernel $I$,
+the obstruction to lifting any given deformation of $g$ lies in
+\[
+         H^1(\mathcal T_v)\otimes I
+                     \ \subseteq\ H^1(\mathcal T_g)\otimes I .
+\]
+For $Y\subset\mathbb P^N$ integral of degree at most $\delta$,
+each $t^i(v)$ is bounded in terms of $k,b,D,N,\delta,i$.
+In particular the subspace containing the obstruction classes
+has bounded dimension before tensoring with $I$.
+\end{proposition}
+\begin{proof}
+Apply $\mathbf R\operatorname{Hom}_W(\mathbf Lv^*L_{Y/\mathbb C},-)$
+to the triangle defining $C_\rho$. Derived adjunction identifies
+the middle term with $\mathcal T_g$. The complex $C_\rho$
+is in degrees at least zero with zeroth cohomology
+$\mathcal Q=r_*\mathcal O_S/\mathcal O_W$. Thus the third
+term has no negative cohomology and its zeroth group is
+$\operatorname{Hom}_W(v^*\Omega_Y^1,\mathcal Q)$. Put $A=a_m^*\mathcal O_{\mathbb P^k}(1)$.
+By Lemma~\ref{cor:boundpoints}, $v^*\Omega_Y^1\otimes A^t$
+is globally generated for the chosen $t$. By
+Lemma~\ref{cor:uniformstop},
+\[
+ H^0(W,\mathcal Q\otimes A^t)
+   =H^0(\mathbb P^k,(\mathcal B/\mathcal B_m)(t))=0 .
+\]
+A homomorphism to $\mathcal Q$ thus kills the generating
+sections after twisting, so it is zero. The first two assertions
+follow from the long exact sequence.
+
+It remains to show that this injection accounts for the
+obstructions to ordinary lifts. Every ordinary Artin deformation
+of $g$ descends along $c$ by
+Lemma~\ref{gen:descent} and then uniquely through $r$ by
+Theorem~\ref{cor:onepower}. Its obstruction is the pullback of
+the obstruction for this descended deformation. Recall briefly
+the calculation for a possibly singular target
+\cite[\S9.1 and Theorem 9.5]{gen:moduli}. Embed $Y$ in
+$\mathbb P^N$ with ideal $\mathcal I$. Through degree one the tangent cohomology at $v$ is
+the hypercohomology of the sheaf complex
+\[
+   v^*T_{\mathbb P^N}\longrightarrow
+   \mathcal H om_W\big(v^*(\mathcal I/\mathcal I^2),\mathcal O_W\big)
+\]
+in these degrees. Indeed the cotangent complex through degree
+$-1$ is the conormal presentation. Derived pullback of its
+conormal term can add terms only in degrees at most $-2$, and
+higher sheaf Ext groups from that term first contribute in
+degree two after duality.
+On affine opens choose local lifts to $\mathbb P^N$.
+The value of an equation in $\mathcal I$ under a lift lies
+in $\mathcal O_W\otimes I$ and vanishes on $\mathcal I^2$
+because $I^2=0$. The errors therefore give local sections of
+the second term tensored with $I$. On overlaps their differences
+are obtained by applying the differential to the differences
+of lifts, which are sections of the first term tensored with
+$I$. Together these data form a degree-one cocycle. Changing
+the lifts adds a coboundary, and a zero class permits correcting
+the lifts to glue in $Y$. Pulling the lifts back and refining
+by affine opens gives exactly the cocycle for $g$. The
+boundedness assertion follows from the next lemma.
+\end{proof}
+
+The stopping exponent and a common larger exponent have
+different roles. At the single exponent $M$ chosen by the
+first proof of Theorem~\ref{cor:onepower}, the
+image of the corresponding degree-one group still contains all
+these obstructions by factorization through $W_M\to W_m$.
+The injection above is asserted at the stopping index. The
+vanishing of sections of a sheaf need not pass to its quotients.
+
+For the uniform estimate we need only a finite part of a
+resolution of the cotangent complex. We construct it over
+bounded families so that the number and twists of the summands
+are controlled before pulling back to $X$.
+
+\begin{lemma}\label{gen:bounded-resolutions}
+Fix $J\ge0$. For the maps $v:W_m\to Y$ above with bounded
+$N,\delta$ there is a finite list of systems of exact triangles
+of the form
+\[
+ P_{\ell+1}\longrightarrow E_\ell\longrightarrow P_\ell
+                  \longrightarrow P_{\ell+1}[1],
+ \qquad E_\ell=(A^{-n_\ell})^{\oplus r_\ell},
+ \qquad 0\le\ell\le J+1 .
+\]
+Here $A=a_m^*\mathcal O_{\mathbb P^k}(1)$,
+$P_0=\mathbf Lv^*L_{Y/\mathbb C}$ and every $P_\ell$ lies
+in degrees at most zero. Finiteness means that the systems
+come from finitely many parameter spaces of finite type with
+fixed integers $n_\ell,r_\ell$ on each. The $n_\ell$ may be taken
+above any prescribed threshold. For any $\rho:X\to W_m$ as
+above and $0\le j\le J$,
+\begin{equation}\label{gen:finite-twist}
+ t^j(v\rho)\ \le\
+ \sum_{\ell=0}^{j} r_\ell\, h^{j-\ell}(X,c^*L^{n_\ell}) .
+\end{equation}
+In particular $t^j(v)$ is uniformly bounded.
+\end{lemma}
+\begin{proof}
+The varieties $W_m$, their projections $a_m$ and the graphs
+of $v$ are bounded. Indeed $m$ is bounded and the degree of
+the simultaneous graph is at most $(m+1+D/b)^k b$ as in
+Lemma~\ref{cor:boundpoints}. In these families include the
+target $Y$ by using the relative scheme of maps. The flat
+projective families of both ends may be taken over finitely
+many affine noetherian parameter schemes $B$ of finite type
+over $\mathbb C$. We restrict to the finite projection locus,
+so $A$ is relatively ample. Write $V:\mathcal W\to\mathcal Y$
+for a universal map on such a base.
+
+Start with $\mathbf LV^*L_{\mathcal Y/B}$. It is
+pseudo-coherent and in degrees at most zero, by finite type
+over a noetherian base and the cotangent complex for schemes
+\cite[\S9.1.2]{gen:moduli}. Its derived restrictions to
+fibres give the required complexes by flatness of the target
+family and Tor-independent base change
+\cite[Tags 09DA and 09DL]{gen:stacks}. For any pseudo-coherent
+$P_\ell$ in degrees at most zero choose $n_\ell$ large enough
+that $\mathcal H^0(P_\ell)\otimes A^{n_\ell}$ is generated and
+its generators lift to hypercohomology in degree zero. The
+latter follows by applying Serre vanishing to the finitely
+many cohomology sheaves which can contribute to
+$\mathbb H^1(\mathcal W,(\tau_{<0}P_\ell)\otimes A^{n_\ell})$.
+There are finitely many relevant degrees because $\mathcal W$
+has finite cohomological dimension. The lifts yield the
+displayed map $E_\ell\to P_\ell$ surjective on zeroth
+cohomology sheaves. Its homotopy fibre is again pseudo-coherent
+in degrees at most zero, so the construction continues.
+
+Derived restriction to a fibre and further derived pullback to
+$X$ preserve the upper degree bound. Put
+$B_\ell=\mathbf R\operatorname{Hom}_X(\mathbf L\rho^*P_\ell,
+\mathcal O_X)$. The long exact sequence of the dual triangle
+and the equality $\rho^*A=c^*L$ give
+\[
+ \dim H^s(B_\ell)\le
+ r_\ell h^s(X,c^*L^{n_\ell})+\dim H^{s-1}(B_{\ell+1}).
+\]
+Each $B_\ell$ has no negative cohomology. Iteration starting
+at $s=j$ proves \eqref{gen:finite-twist}. On $W_m$ itself the
+same argument without pullback bounds $t^j(v)$ using
+$A^{n_\ell}$ in place of $c^*L^{n_\ell}$. All the resulting dimensions
+are bounded by upper semicontinuity for the finitely many
+flat projective families.
+\end{proof}
+
+No local complete intersection hypothesis occurs in this
+argument. If $Y$ is smooth, then $\mathcal T_g$ lies in degrees
+$[0,\dim X]$. If $Y$ is locally a complete intersection the
+corresponding bound is $[0,\dim X+1]$, by the two-term locally
+free presentation of its cotangent complex. For singular $Y$ in
+general the construction uses a separate finite approximation
+for each prescribed range of degrees.
+
+\subsection{One fixed smooth test target in every dimension}
+
+The last estimate involves several twists depending on the
+bounds. We can realize all of them as summands of the tangent
+bundle pulled back by a single map to a product of projective
+spaces. To make the target independent of the bounds we
+resolve the twists once more, at a cost of $k$ additional
+cohomological degrees.
+
+For the chosen $k+1$ sections of $L$ giving $a:S\to\mathbb P^k$,
+let $x_0,\ldots,x_k$ denote their pullbacks to $X$. For any finite
+nonempty set $F$ of positive integers define
+\[
+ q_F:X\longrightarrow\prod_{t\in F}\mathbb P^{k+1},
+ \qquad q_t=[x_0^t:\cdots:x_k^t:0].
+\]
+In particular set $Q_k=(\mathbb P^{k+1})^{k+1}$ and
+$q=q_{\{1,\ldots,k+1\}}:X\to Q_k$. These maps factor through
+$S$. Their mixed degrees there for the Segre bundle are
+$b\sum_{t\in F}t$.
+
+\begin{theorem}\label{gen:derived-test}
+Fix $k,b,D,N,\delta$ as above. Let $u:S\to Y\subseteq\mathbb P^N$
+vary with $L^{k-1}u^*\mathcal O_Y(1)\le D$ and $\deg Y\le\delta$.
+For every $J\ge0$ there are a constant $C$ and a finite set
+$F$ depending only on these data and $J$ such that, for
+$0\le j\le J$,
+\[
+ t^j(uc)\le C\sum_{i=0}^{j}t^i(q_F),
+ \qquad
+ t^j(uc)\le C\sum_{i=0}^{j+k}t^i(q).
+\]
+The second test map is independent of $D,N,\delta,J$.
+
+Consequently, for any collection of $(X,c,S,L)$ with fixed
+$k,b$, the following conditions are equivalent.
+\begin{enumerate}
+\item For each fixed degree $j$ and each choice of bounds
+$D,N,\delta$, the numbers $t^j(uc)$ are uniformly bounded
+over the collection and all such maps.
+\item For each fixed degree $i$ the numbers $t^i(q)$ are
+uniformly bounded, with just one choice of the $k+1$ sections
+for each member of the collection.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The Euler sequence pulled back by $q_t$ exhibits $c^*L^t$
+as a direct summand of $q_t^*T_{\mathbb P^{k+1}}$, since the
+last component of the Euler injection is zero. More explicitly,
+the map $\mathcal O_X\to(c^*L^t)^{\oplus(k+2)}$ factors through
+the first $k+1$ summands. The last summand survives as a direct
+summand of the cokernel. Consequently
+\[
+            \sum_{t\in F}h^i(X,c^*L^t)\le t^i(q_F).
+\]
+Use Lemma~\ref{gen:bounded-resolutions} and take for $F$ the
+union of its finite lists of twists. This proves the first
+inequality without passing to a higher cohomological degree.
+
+To obtain the fixed test, use the Koszul resolution of the
+diagonal of $\mathbb P^k\times\mathbb P^k$
+\cite{gen:beilinson}. The defining section is the map from
+the tautological line on the first factor to the universal
+quotient on the second. Its zero scheme is the diagonal of
+codimension $k$, so the Koszul term in degree $-p$ is
+$\mathcal O(-p)\boxtimes\Omega^p(p)$. Twist by
+$\mathcal O(k+1)\boxtimes\mathcal O(n-k-1)$ and push to the
+first factor. For $n$ sufficiently large, Serre vanishing on
+the second factor gives a locally free resolution of
+$\mathcal O(n)$ with term
+\[
+ \mathcal O(k+1-p)\otimes
+               H^0(\mathbb P^k,\Omega^p(p+n-k-1))
+ \qquad (0\le p\le k)
+\]
+in degree $-p$. This resolution remains exact on pullback
+by $ac$, being locally split. We may choose all the twists
+in Lemma~\ref{gen:bounded-resolutions} large enough for these
+resolutions. The term in resolution degree
+$-p$ contributes to total degree $s$ through cohomology
+degree $s+p$. In particular,
+\[
+ h^s(X,c^*L^n)\le
+ \sum_{p=0}^k h^0(\mathbb P^k,\Omega^p(p+n-k-1))\,
+                       h^{s+p}(X,c^*L^{k+1-p}).
+\]
+Only finitely many $n$ occur in the lists of twists. Combining
+this inequality with \eqref{gen:finite-twist} and the Euler
+summands proves the second estimate.
+
+Finally $Q_k$ is a fixed smooth projective target and the
+mixed degree of $q$ is fixed. Thus the first condition includes
+this test. The second inequality proves the converse and shows
+that the choice of projection does not affect the criterion.
+\end{proof}
+
+\subsection{Relative complexes and base change}
+
+Over a varying base we want a single finite complex that
+computes all the groups in a given range on every fibre.
+The order of operations matters. We approximate the cotangent
+complex first, then pull back, dualize and take the proper
+direct image. In this order we can use base change for perfect
+complexes throughout the finite approximation.
+
+Let $B$ be a noetherian complex scheme.
+Take a flat proper morphism of finite presentation $\pi:X\to B$,
+a projective $S\to B$ with a finite map $a:S\to\mathbb P^k_B$
+and a factorization $g=uc:X\to S\to Y$ over $B$, where $Y/B$
+is flat of finite type. Write $L=a^*\mathcal O(1)$, define $q$
+as above using the relative coordinates, and set
+\[
+ \mathcal T_{g/B}=\mathbf R\pi_*\mathbf R\mathcal H om_X
+       (\mathbf Lg^*L_{Y/B},\mathcal O_X).
+\]
+The relative construction below needs neither a relative
+Stein factorization nor base change for its formation.
+
+\begin{proposition}\label{gen:derived-relative}
+Locally on $B$ and for each $J\ge0$, there is a perfect complex
+$D_J$ and a map $\mathcal T_{g/B}\to D_J$ inducing isomorphisms
+on cohomology sheaves through degree $J$. For every noetherian
+base change $B'\to B$ the same construction gives a comparison
+\[
+ \mathcal T_{g_{B'}/B'}\longrightarrow \mathbf L D_J|_{B'}
+\]
+with the same degree guarantee, where the right hand side
+denotes derived pullback. One can build $D_J$ by finite extensions
+of finite sums of shifts of the direct summands
+$\mathbf R\pi_*(c^*L^t)$ of $\mathcal T_{q/B}$, $1\le t\le k+1$.
+All the shifts may be taken in $[-J-1,k]$.
+\end{proposition}
+\begin{proof}
+Work over an affine open of $B$. Repeat the triangle
+construction in Lemma~\ref{gen:bounded-resolutions} on $S$
+itself starting with $P_0=\mathbf Lu^*L_{Y/B}$. Its proof uses
+only projectivity and ampleness of $L$ here. The fibre $F_J$
+of the composite
+\[
+ P_0\longrightarrow P_1[1]\longrightarrow\cdots
+                   \longrightarrow P_{J+2}[J+2]
+\]
+is perfect, filtered by the $E_\ell[\ell]$ for
+$0\le\ell\le J+1$ by the octahedral axiom. Take
+$D_J=\mathbf R\pi_*\big((\mathbf Lc^*F_J)^\vee\big)$, with the dual
+taken on $X$ before pushforward. This complex is perfect
+and its formation commutes with arbitrary base change by
+flat proper pushforward \cite[Tag 0B91]{gen:stacks}.
+The cone of the comparison to $D_J$ is
+\[
+ \mathbf R\pi_*\mathbf R\mathcal H om_X
+      (\mathbf Lc^*P_{J+2},\mathcal O_X)[-J-1],
+\]
+which starts in degree at least $J+1$. For $B'\to B$ use the derived
+pullbacks of the original triangles. Derived pullback preserves
+the upper degree bound on $P_{J+2}$, and flatness of $Y/B$
+identifies the pulled-back cotangent complex with
+$L_{Y_{B'}/B'}$. The new comparison has the same cone bound.
+Only the perfect term uses base change for $\pi_*$.
+There is no assertion that arbitrary derived pullback of the
+unbounded tangent complex commutes with formation of that
+complex.
+
+By the filtration, the terms before resolving the twists are
+sums of $\mathbf R\pi_*(c^*L^{n_\ell})[-\ell]$. Use the same
+diagonal resolutions on $\mathbb P^k_B$, obtained by extension
+of scalars from $\mathbb C$. Their terms add shifts
+$p\in[0,k]$, proving the assertion. The direct summands
+are supplied by the relative Euler sequence.
+\end{proof}
+
+Here the multiplicities in the relative construction can
+depend on the given family. When $g$ is given as a composite
+through one of the bounded families of $\mathcal W$ and $V$
+in Lemma~\ref{gen:bounded-resolutions}, one may pull back its
+finite lists of triangles. This bounds the multiplicities too.
+In particular, in any one such flat proper family the dimensions
+of the fibrewise tangent cohomology groups in any fixed degree
+are upper semicontinuous, by the perfect approximation. The
+result makes no flatness assertion for the family of all possible
+Stein spaces.
+
+\subsection{Sharp failure in positive degrees}
+
+A smooth classical mapping scheme does not bound the higher
+tangent groups. Double covers exhibit the first failure in
+any prescribed positive degree. Their trace-free summand is
+a negative line bundle, whose top cohomology grows while the
+space of ordinary infinitesimal motions stays fixed.
+
+\begin{proposition}\label{gen:derived-failure}
+For each $j\ge1$, fix $Y=\mathbb P^j$ and $k=j$, $b=2$.
+For all sufficiently large integers $d$ there are finite flat
+maps $f_d:X_d\to Y$ from smooth projective
+varieties for which the classical mapping scheme is smooth at
+$f_d$ of dimension $(j+1)^2-1$, all $t^i(f_d)$ for $i>0$
+and $i\ne j$ vanish, and
+\[
+                     t^j(f_d)\ \sim\ \frac{j}{j!}d^j .
+\]
+\end{proposition}
+\begin{proof}
+Let $f_d$ be the double cover with smooth branch hypersurface
+of degree $2d$, given by the algebra
+$\mathcal O_Y\oplus\mathcal O_Y(-d)$ with multiplication on
+the second summand defined by the equation of the branch.
+For positive $d$ the cover is smooth and connected. The
+projection formula gives
+\[
+ \mathcal T_{f_d}\simeq
+       \mathbf R\Gamma(Y,T_Y)\oplus
+       \mathbf R\Gamma(Y,T_Y(-d)).
+\]
+By the Euler sequence the first complex gives only the Lie
+algebra of $\operatorname{PGL}_{j+1}$ in degree zero.
+For $d$ large the second gives only the dual of
+$H^0(Y,\Omega_Y^1(d-j-1))$ in degree $j$, by Serre duality
+and vanishing. Writing $t=d-j-1$, the dual
+Euler sequence for $\Omega_Y^1(t)$ gives dimension
+\[
+            (j+1)\binom{t-1+j}{j}-\binom{t+j}{j}
+                 \sim\frac{j}{j!}d^j .
+\] The orbit under postcomposition
+by $\operatorname{PGL}_{j+1}$ has dimension $(j+1)^2-1$
+by surjectivity of $f_d$. It already accounts for the whole
+tangent dimension, proving smoothness at the indicated map.
+\end{proof}
+
+For $j=1$ the full obstruction group is unbounded even though
+all classical lifting problems with the ends fixed are soluble.
+For larger $j$ the first excess may occur as late as prescribed.
+Thus a bound for the classical mapping schemes cannot on its
+own give a bound for the positive cohomology of their derived
+mapping complexes.
+
+\subsection{The degree shift in the fixed test is optimal}
+
+We finish by showing why the fixed test must reach degree
+$j+k$ to bound degree $j$. Choose a bounded set of tests
+first, possibly all maps into embedded targets of bounded
+degree and ambient dimension subject to a mixed degree bound.
+We will make the varying part of the direct image invisible
+to these tests below degree $j+k$, while one additional map
+of larger degree detects it in degree $j$.
+
+\begin{theorem}\label{gen:shift-optimal}
+Fix $k,j\ge1$ and $D,N,\delta$. Take $S=\mathbb P^k$ and
+$L=\mathcal O_S(1)$. There are smooth connected projective
+varieties $X_d$ and flat surjections $c_d:X_d\to S$ with
+$(c_d)_*\mathcal O_{X_d}=\mathcal O_S$ such that both of
+the following hold.
+\begin{enumerate}
+\item The numbers $t^i(u c_d)$ are uniformly bounded for
+all $0\le i\le j+k-1$, all $d$ and all
+$u:S\to Y\subseteq\mathbb P^N$ with $\deg Y\le\delta$ and
+$L^{k-1}u^*\mathcal O_Y(1)\le D$.
+\item There is a single morphism
+$w:S\to\mathbb P^{k+1}$ with $t^j(w c_d)\to\infty$.
+\end{enumerate}
+Thus a test fixed independently of the subsequent bounds
+cannot reduce the shift $k$ in that theorem, even using
+any finite collection of fixed morphisms from $S$.
+\end{theorem}
+\begin{proof}
+Write $P_u=\mathbf Lu^*L_{Y/\mathbb C}$. Choose an integer
+$a>D$ large enough that, for every $u$ under consideration,
+\[
+    H^h\big(\mathbf R\operatorname{Hom}_S
+       (P_u,\mathcal O_S(-a))\big)=0\qquad(h<k).
+\]
+Indeed in Lemma~\ref{gen:bounded-resolutions} we have
+$W_m=S$ with the Veronese embedding. In the finitely many
+lists of triangles through degree $k-1$ take $a$ larger
+than every twist $n_\ell$. The bundles
+$\mathcal O_S(n_\ell-a)$ have no cohomology below degree
+$k$. The same successive exact sequences as in
+\eqref{gen:finite-twist} give the vanishing. This integer
+$a$ depends on the bounds for the original tests and is fixed
+before $d$ varies.
+
+For $d>j$ take $X_d$ to be the double cover of
+$S\times\mathbb P^j$ branched along a general divisor of
+bidegree $(2a,2d)$, and $c_d$ its projection to $S$.
+The branch system is very ample. Smoothness follows from
+Bertini and the local double cover equation. The direct
+image under the finite flat cover is
+$\mathcal O\oplus\mathcal O(-a,-d)$. In particular the
+cover is connected, and by projection to the first factor
+\[
+       \mathbf R(c_d)_*\mathcal O_{X_d}
+          \simeq \mathcal O_S\oplus
+          \mathcal O_S(-a)^{\oplus\binom{d-1}{j}}[-j].
+\]
+By derived adjunction the tangent cohomology for $u c_d$
+in degree $i$ consists of that for $u$ together with
+$\binom{d-1}{j}$ copies of
+$H^{i-j}\mathbf R\operatorname{Hom}_S(P_u,\mathcal O_S(-a))$.
+The copies vanish in the required range, and the terms for
+$u$ alone are uniformly bounded by the same lemma applied
+through degree $j+k-1$.
+
+Finally take $w=[x_0^a:\cdots:x_k^a:0]$. The Euler sequence
+makes $\mathcal O_S(a)$ a direct summand of
+$w^*T_{\mathbb P^{k+1}}$. Thus the new summand contributes
+at least $\binom{d-1}{j}$ to $t^j(w c_d)$. A finite list
+of predetermined test morphisms fits into some common
+bounds by linear embeddings of their projective targets.
+This proves optimality with the stated quantifiers.
+\end{proof}

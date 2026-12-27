@@ -1,0 +1,424 @@
+\section{A smooth target with an arbitrary inseparable factor}
+\label{srf:charsection}
+\roadmap{Can the least quotient detecting a two-element pullback fibre have
+an arbitrarily large inseparable factor even when the target is
+smooth?}{Construct a rational surface carrying both an involution and an
+action of $\mu_{p^e}$. Descend it along Frobenius on a curve and
+compare the two conjugate image fields of the resulting threefold.
+To treat integral crystalline cohomology, descend actual divisors
+and prove a basis theorem over the curve.}
+
+Work over an algebraically closed field $k$ of characteristic
+$p>0$. Put $d=p^e$ with $e\ge1$. The difference between the
+separable and total quotient degrees in
+Theorem~\ref{cor:radgap} persists for smooth projective
+targets, in one fixed dimension for all $p$ and $e$.
+We compare rational \'etale cohomology for any $\ell\ne p$
+and crystalline cohomology over $W=W(k)$, both before and
+after inverting $p$. For crystalline cohomology the endpoints
+will be smooth and projective. On an arbitrary integral
+projective source, comparison after a smooth projective
+alteration will be specified separately.
+
+\begin{theorem}[Smooth threefolds in every positive characteristic]
+\label{srf:smoothall}
+There exist a smooth projective threefold $U$ and a finite
+surjection $q:U\to Q$ to a normal projective variety such that
+\[
+                   \deg_{\rm sep}q=2,\qquad \deg q=2d .
+\]
+For surjections $f,g:X\to U$ from an integral projective
+variety, the following conditions are equivalent.
+\begin{enumerate}
+\item $qf=qg$.
+\item The ordinary rational $\ell$-adic pullbacks agree, for
+one or equivalently every $\ell\ne p$.
+\item On a smooth projective alteration of $X$ the pullbacks
+agree in a characteristic-zero coefficient Weil cohomology
+theory, for one or equivalently every such theory.
+\end{enumerate}
+In the third condition one may use rational crystalline
+cohomology. For smooth projective $X$ the conditions are
+also equivalent to equality on \emph{integral} crystalline
+cohomology. The choice of alteration in the third condition
+does not matter.
+
+The optimal count is two, and $2d$ is the smallest possible
+degree of a finite quotient testing equality. A pair is
+realized by two finite radicial maps of degree $d$ from the
+same smooth projective threefold. Every generically finite
+surjection having a distinct competitor has degree divisible
+by $d$. In particular no nonidentity automorphism of $U$
+acts trivially on these cohomologies.
+\end{theorem}
+
+\subsection{A finite group and an infinitesimal action}
+The involution will generate the two choices visible on geometric
+points. The second action must detect the infinitesimal overlap in
+Frobenius descent, although $\mu_d(k)$ consists of the identity
+alone. We adapt the marked plane so that both actions preserve each
+centre of the construction.
+
+\begin{lemma}\label{srf:thickplane}
+There is a smooth rational projective surface $T$ with
+coordinates $x,y$ on its function field and with actions
+\[
+     \sigma(x,y)=(1-x,y),\qquad
+     \xi(x,y)=(\xi x,y)\quad(\xi\in\mu_d).
+\]
+The second action is an action of a finite group scheme.
+For surjections from a smooth integral projective variety,
+equality in any Weil cohomology theory with coefficients of
+characteristic zero is equivalent to differing by $1$ or
+$\sigma$. The involution fixes the total transforms of the
+exceptional divisors of the construction and of a line.
+\end{lemma}
+\begin{proof}
+Adapt the plane construction of
+Theorem~\ref{srf:radicialexample}. In coordinates
+$[X_0:Y_0:Z_0]$ put $x=X_0/Z_0$, $y=Y_0/Z_0$ and $m=2d$.
+Use the system spanned by
+\[
+       F=\bigl(X_0(Z_0-X_0)\bigr)^d,\qquad
+                        Y_0^j Z_0^{m-j}\quad(0\le j<m).
+\]
+Every member is invariant under both actions. To check the assertion for $\mu_d$, take any test algebra, allowing nilpotents, and any unit $\xi$ with $\xi^d=1$. Additivity of the $d$th power gives
+\[
+ (\xi X_0)^d(Z_0-\xi X_0)^d
+       =X_0^d(Z_0^d-X_0^d)=F .
+\]
+Testing only at geometric points would give no information about this action. A general member meets the line at
+infinity only at $o=[0:1:0]$ and is smooth there, by the
+nonzero coefficient of $Y_0^{m-1}Z_0$. It is integral.
+Every component must meet the line at infinity, and two
+components or a multiple component would contradict smoothness
+at $o$. No assertion about smoothness in the affine plane
+is needed.
+
+Choose $m+1$ such members as a basis and a further one with
+all coefficients nonzero in that basis. Blow up along each
+of the $m+2$ branches for $m^2+1$ centres starting with $o$,
+using each shared centre only once. Every centre is fixed
+scheme-theoretically by both actions. The first is a fixed
+point of the indicated linear actions. After each blowup
+the next centre is the transverse scheme intersection of an
+invariant smooth branch with the newest exceptional curve,
+hence is an invariant reduced point. Invariance of the
+strict transform holds also for $\mu_d$, since it is given
+by removing the exceptional factor of multiplicity one from
+the invariant total transform near the branch. The universal
+property of the blowup lifts the actions. Thus every
+exceptional prime is preserved, as is the total transform
+of $Y_0=0$.
+
+The chosen strict transforms have square $-1$ and all
+exceptional primes have negative square. The argument of
+Lemma~\ref{srf:negp} and the comparison of the linear relation
+in Theorem~\ref{srf:radicialexample} recover the pullback of
+the field
+\[
+                            k\bigl(y,(x(1-x))^d\bigr).
+\]
+Indeed the ratios of the chosen basis span the ratios of the
+displayed system. Frobenius is injective on fields, so the
+pullbacks already agree on $k(y,x(1-x))$. Its extension to
+$k(x,y)$ is separable quadratic with involution $\sigma$,
+also when $p=2$. Conversely $\sigma$ acts trivially on
+cohomology by the point blowup formula, since it fixes the
+hyperplane and all exceptional classes. The argument works
+for any Weil cohomology. Numerical equality follows by the
+cycle class and degree formulas, and the blowup formula
+follows also by applying the realization to the projective
+bundle and blowup decompositions of Chow motives.
+\end{proof}
+
+\subsection{Descent along the relative Frobenius of a curve}
+To turn the infinitesimal action into a variety, we need a descent
+cocycle on the scheme $C\times_B C$. We first construct a curve
+with a function whose divisor is a multiple of $d$, but which
+itself is not a $p$th power. Local units obtained from this
+function will give the cocycle.
+
+Choose a smooth connected projective curve $C$ of genus at least
+two with a function $u$ satisfying
+\[
+              \operatorname{div}(u)=dD,\qquad u\notin k(C)^p .
+\]
+For an explicit choice fix $a\in k\setminus\{0,1\}$ and take
+the smooth projective model of
+\[
+        z^d-z=t+\frac1t+\frac1{t-1}+\frac1{t-a},\qquad u=t .
+\]
+The polynomial in $z$ is separable. At a simple pole downstairs
+the valuation equality forces the ramification index of any
+extension containing a root to be divisible by $d$. Thus the
+extension has degree $d$ and each of the four poles has a
+single point above it, totally ramified. At such a point $w=1/z$
+is a uniformizer and the inverse of the displayed right hand
+side is a parameter downstairs with pullback
+$w^d/(1-w^{d-1})$. Its derivative has order $2d-2$.
+Riemann--Hurwitz gives $2g(C)-2\ge-2d+4(2d-2)>0$.
+The zero and pole of $t$ have order $d$ upstairs, and $t$
+cannot be a $p$th power by separability over $k(t)$.
+With $F_C=k(C)$ this also gives $F_C=F_C^d(u)$.
+Indeed $[F_C:F_C^d]=d$ by computing over $k(t^d)$,
+and $u^{d/p}\notin F_C^d$.
+
+Put $B=C^{(d)}$ and let $F_{C/k}^e:C\to B$ be relative
+Frobenius. It is finite faithfully flat of degree $d$.
+Over opens of $C$ choose equations $s_i$ of the Cartier
+divisor $D$, and write $u_i=u/s_i^d$, a unit there. With
+$\operatorname{pr}_1,\operatorname{pr}_2$ the projections of
+$C\times_B C$, the functions
+\[
+          \xi=\frac{\operatorname{pr}_1^*u_i}
+                     {\operatorname{pr}_2^*u_i}
+\]
+glue to a $\mu_d$-valued function. The indicated opens
+cover the fibre product since Frobenius is a universal
+homeomorphism. The pullbacks of $d$th powers of local
+functions agree under the two projections. This proves
+both $\xi^d=1$ and independence of $s_i$. The cocycle
+identity on $C\times_B C\times_B C$ follows by cancellation.
+
+Descend $T\times C$ by sending the copy over the first
+projection to that over the second by the action of $\xi$.
+To see effectivity, first descend the rank-three trivial
+bundle with transition matrix $\operatorname{diag}(\xi,1,1)$
+by faithfully flat descent \cite{srf:fpqc}. Its projective
+bundle of lines over $B$ descends the plane. The successive
+fixed points of Lemma~\ref{srf:thickplane} give compatible
+constant sections over $C$ and therefore descend to sections
+over $B$ at each step. Blowing up these sections commutes
+with the flat base change back to $C$, with the induced
+transition maps by the universal property. In particular
+the result $U$ is a smooth projective threefold over $k$,
+smooth over $B$ with rational surface fibres. We have a
+cartesian square
+\[
+ \begin{array}{ccc}
+ V=T\times C&\xrightarrow{\ r\ }&U\\
+ \downarrow&&\downarrow{\scriptstyle\pi}\\
+ C&\xrightarrow{F_{C/k}^e}&B .
+ \end{array}
+\]
+Thus $r$ is finite radicial of degree $d$.
+The total transforms of the exceptional divisors and of the
+line $Y_0=0$ descend to Cartier divisors on $U$, since the
+line is the zero of the unchanged second coordinate.
+
+The field calculation is especially simple with this choice
+of direction for the cocycle. Put $L=F_C(x,y)$. Then
+\[
+                 K=k(U)=F_C^d(y,ux)\subset L .
+\]
+Indeed $y$ and $ux$ satisfy the descent identity over the
+generic point, as the transition on $x$ multiplies by
+$u_1/u_2$ there, with the indices now denoting the two
+projections. This gives containment in $k(U)$ by faithful
+flatness. Conversely adjoining $u$ recovers $L$ and costs
+at most $d$, which is already the degree of $r$.
+
+
+\subsection{The two image fields and the actual maps}
+We compare the descended field with its conjugate under the
+involution. Their compositum measures the degree that a source must
+supply to carry two distinct maps. The part of the descended field
+fixed by the involution gives the smallest possible testing
+quotient.
+
+Extend $\sigma$ by the identity on $C$ and put
+\[
+    M=F_C^d(y,x^d),\qquad
+    N=M^\sigma=F_C^d\bigl(y,(x(1-x))^d\bigr).
+\]
+Since $ux+u(1-x)=u$, the two fields $K=M(ux)$ and $\sigma
+K=M(u(1-x))$ generate $L$. Each generator has $d$th power in $M$,
+so each extension has degree at most $d$. On the other hand
+$[L:M]=d^2$, with one factor from $F_C/F_C^d$ and another from $x$
+over $x^d$. Equality in the product bound proves linear
+disjointness. In particular the intersection is $M$. Any
+$\sigma$-fixed element of $K$ must also belong to $\sigma K$, and
+the fixed part of $M$ is $N$. Thus
+\[
+             K\cap\sigma K=M,\quad K\cap L^\sigma=N,\quad
+                         [K:N]=2d.
+\]
+Here $M/N$ is a separable quadratic extension even for $p=2$,
+and $K/M$ is purely inseparable of degree $d$.
+
+There is a projective model realizing $N$ on $U$.
+Set $Q_0=(T^{(d)}/\langle\sigma^{(d)}\rangle)\times B$ and
+normalize it in $N$ to get $Q$. Indeed $k(Q_0)$ is generated
+by $F_C^d,y^d,(x(1-x))^d$, so $Q\to Q_0$ is finite radicial.
+The composite of relative Frobenius $V\to V^{(d)}$ and the
+finite quotient to $Q_0$ lifts to a finite map $V\to Q$
+by normality and the field inclusion. It factors through a
+finite map $q:U\to Q$. To see this take the reduced joint
+image in $U\times Q$. Its projection to $U$ is finite, by
+properness and the finiteness of $r$, and birational by
+$N\subset K$. Hence it is an isomorphism by normality.
+The projection to $Q$ is finite by the same fibre argument.
+
+\begin{proof}[Proof of Theorem~\ref{srf:smoothall}, rational assertions]
+On $V=T\times C$ equal pullbacks by surjections from smooth
+integral projective sources give precisely the pairs related
+by $1$ or $\sigma$. For the $T$-coordinate use
+Lemma~\ref{srf:thickplane}. For the $C$-coordinate let
+$h_1,h_2:X\to C$ have equal pullbacks. In every Weil
+cohomology the class of the diagonal pulls back by $(h_1,h_2)$
+as it does by $(h_1,h_1)$, by K\"unneth. Its intersection
+with $\dim X-1$ ample factors is negative, since the normal
+bundle of the diagonal has degree $2-2g(C)$.
+If the maps differed, this would be the degree of an
+effective divisor. This proves equality even for inseparable
+maps. The converse on $V$ follows by K\"unneth. We use the
+usual characteristic-zero coefficient Weil formalism
+\cite{srf:weilcrys}, including rational crystalline cohomology.
+
+Suppose first $X$ smooth projective. Precompose both maps
+to $U$ with the relative Frobenius
+$\alpha:X^{(-d)}\to X$, where the source is the inverse
+Frobenius twist. Each composite lifts to $V$ by the cartesian
+square. Its second coordinate is the inverse twist of the
+composite $X\to U\to B$. Call the two lifts $v_f,v_g$.
+Pullback by $\alpha$ is injective in any such Weil theory
+by the projection formula and its nonzero total degree.
+Pullback by $r$ is an isomorphism. Indeed the cartesian
+square gives a finite purely inseparable map, and
+$L^d\subset K$ makes the relative Frobenius of $V$ factor
+through $r$ by normality. The Frobenius pullback is an
+isomorphism in the Weil theories considered here. One
+can see this without choosing a Frobenius structure on
+coefficients. For a finite radicial map between smooth projective
+varieties the transpose graph is inverse to the graph up to the
+total degree. One composition is the projection formula. The other
+is the cycle of the fibre product, which is supported on the
+diagonal by universal injectivity. The map is flat since the source
+is Cohen--Macaulay and the target is regular of the same dimension.
+Thus the fibre product has generic length equal to the degree along
+that diagonal. This gives the second correspondence identity.
+
+It follows that equality of the pullbacks on $U$ is equivalent
+to equality of those of $v_f,v_g$. The latter means
+$v_g=v_f$ or $v_g=\sigma v_f$. This is equivalent to
+$qf=qg$. In fact the direct implication follows from
+$q r\sigma=q r$, and equality can be checked after $\alpha$.
+Conversely it suffices to compose with $Q\to Q_0$. The
+geometric fibres of $V\to Q_0$ are the orbits of $\sigma$,
+since Frobenius is universally injective. The two closed
+equalizers therefore cover the integral source of the lifts,
+so one of them is the entire source.
+
+For arbitrary integral projective $X$, equality of composites
+with $q$ is preserved and reflected on every smooth projective
+alteration. This proves the assertion about the third test.
+Ordinary \'etale equality implies that test. Conversely,
+if $qf=qg$, make the same Frobenius base change on $X$.
+The lifts still differ by $1$ or $\sigma$ and thus induce
+identical ordinary rational \'etale pullbacks.
+Both Frobenius and $r$ induce isomorphisms by topological
+invariance \cite{cor:etop}. This proves the ordinary assertion.
+
+There are at most two choices by the two lifts and their
+descent, and $r,r\sigma$ give two. These last maps force
+the field of every testing quotient to be contained in
+$K\cap L^\sigma=N$. This proves minimality. If distinct
+generically finite $f,g$ give the same test, the embeddings
+of $K$ in the source field become the two embeddings related
+by $\sigma$ after the indicated Frobenius base change. Their
+compositum is therefore isomorphic to $K\cdot\sigma K=L$
+over the first copy of $K$, since the lifted map is dominant.
+The compositum is already a subfield of the original source
+field. Thus $[L:K]=d$ divides $\deg f$, proving also the
+assertion on automorphisms.
+\end{proof}
+
+\subsection{The integral crystalline comparison}
+The rational comparison used a trace divided by the degree of
+Frobenius. This division is unavailable integrally. We show instead
+that the cohomology of the threefold is generated over the base by
+Chern classes of divisors which we can compare before taking their
+classes.
+
+\begin{lemma}\label{srf:crysbundle}
+For the smooth projective map $\pi:U\to B$ above, let $H$ be
+the total transform of the descended line and $E_j$ the total
+exceptional divisors. In integral crystalline cohomology the
+following classes form a free basis over $H^*_{\rm cris}(B/W)$
+via $\pi^*$.
+\[
+                1,\quad c_1(H),\quad (c_1(E_j))_j,\quad
+                                  c_1(H)^2 .
+\]
+\end{lemma}
+\begin{proof}
+We first prove the assertion in algebraic de Rham cohomology.
+On a geometric fibre, a point blowup of the plane repeated
+finitely many times, the Hodge groups $H^j(\Omega^i)$ vanish
+for $i\ne j$. The diagonal groups have the indicated classes
+as bases in bidegrees $(0,0),(1,1),(2,2)$. Here is a
+verification valid also in small characteristic. On the
+plane use the Euler sequence. The square of the hyperplane
+class gives the top generator, represented on the standard
+three-chart overlap by the wedge of the two logarithmic
+coordinate differentials. For a point blowup $a:S'\to S$
+with exceptional line $E$ there is an exact sequence
+\[
+     0\to a^*\Omega_S^1\to\Omega_{S'}^1\to i_*\Omega_E^1\to0 ,
+                      \qquad i:E\hookrightarrow S'.
+\]
+This follows in the two blowup charts from $x,t\mapsto(x,xt)$
+and its counterpart. Since $\mathbf Ra_*\mathcal O_{S'}=
+\mathcal O_S$ and $c_1(E)$ restricts to the negative hyperplane
+generator on $E$, just one new generator appears in bidegree
+$(1,1)$. For top forms use $K_{S'}=a^*K_S+E$ and
+$\mathcal O_E(E)=\mathcal O_E(-1)$. The fibrewise
+Hodge-to-de Rham sequence degenerates by the diagonal
+vanishings. In particular the de Rham classes, with Chern
+classes represented by $d\log$ of transition functions, give
+the same bases.
+
+For precision, use cup product by these classes and pullback
+from $B$ to map a direct sum of shifted de Rham complexes of $B$
+to $\mathbf R\pi_*\Omega^\bullet_{U/k}$. Filter by the number
+of base differentials, giving the shifts the filtration of
+the base alone. These are filtered maps, for example using
+\v Cech representatives of the global Chern classes. On
+associated graded pieces the comparison is the tensor product
+with $\Omega^a_{B/k}[-a]$ of the corresponding relative
+comparison from a sum of shifted $\mathcal O_B$ to
+$\mathbf R\pi_*\Omega^\bullet_{U/B}$. The latter is an
+isomorphism by the fibre calculation, perfectness and
+derived base change for the bounded locally free complex
+along the smooth proper map. This proves the de Rham
+assertion, with no degeneration assumption on the total space.
+
+For $W_l=W_l(k)$, use the same maps of complexes of
+$W_l$-modules defined by pullback and the crystalline Chern
+classes. Both sides are perfect. Derived reduction to $k$
+is exactly the preceding comparison by crystalline base
+change, the crystalline de Rham comparison and compatibility
+of the first Chern class with $d\log$
+\cite{srf:crysbase,srf:Gros}. Derived Nakayama over $W_l$
+proves the isomorphism at every level. Taking derived inverse
+limits proves the stated formula over $W$, since these maps
+are compatible reductions of the map defined by the integral
+Chern classes. No torsion assumption about the cohomology of
+a source of maps to $U$ is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{srf:smoothall}, integral assertion]
+If $qf=qg$, then $\pi f=\pi g$ since $Q_0$ projects to $B$.
+The lifts after $\alpha$ differ by $1$ or $\sigma$, and the
+pullbacks to $V$ of $H,E_j$ are fixed as actual divisors.
+Thus $f^*H=g^*H$ and $f^*E_j=g^*E_j$ as Cartier divisors,
+first after $\alpha$, then on $X$ by faithful flatness of
+Frobenius on smooth $X$. Lemma~\ref{srf:crysbundle} and
+functoriality of the integral crystalline first Chern class
+give equality on all integral crystalline cohomology.
+The converse follows by inverting $p$. In particular there
+is no cancellation of a power of $p$ on integral cohomology
+in the sufficient direction.
+\end{proof}
+

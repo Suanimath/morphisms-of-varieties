@@ -1,0 +1,407 @@
+\lead{Suppose an integral transform sends several line
+bundles on $Y$ to line bundles on $X$. Can finitely many
+such observations force its kernel to be supported on a
+graph? We shall see that $\dim Y+1$ suitably spaced powers
+of a very ample bundle suffice, and that fewer powers
+cannot work uniformly.}
+
+\topic{1}
+\roadmap{How does a complex on a product act as a
+correspondence?}
+{Pull back, tensor and push forward. A graph checks the
+order of the factors and a point on a curve shows why
+tensor products must be derived.}
+
+Work over $\CC$ and put $D(X)=D^b_{\rm coh}(X)$, the
+bounded derived category of coherent sheaves. Our shift
+convention is $\mathcal H^i(A[1])=\mathcal H^{i+1}(A)$.
+For $X,Y$ smooth projective a \emph{kernel}
+\ix{kernel of an integral transform} $K\in D(X\times Y)$
+gives the Fourier--Mukai transform\ix{Fourier--Mukai transform}
+\[
+ \Phi_K:D(Y)\to D(X),\qquad
+ A\longmapsto\mathbf R p_{X*}
+             (K\otimes^{\mathbf L}\mathbf L p_Y^* A).
+\]
+Smoothness gives local bounded resolutions by vector
+bundles, so the tensor product stays bounded. Properness
+gives coherence of the direct images.
+
+For example the product structure sheaf sends $A$ to
+$\mathbf R\Gamma(Y,A)\otimes_\CC\cO_X$ by flat base
+change. On the diagonal of $Y\times Y$ its structure
+sheaf gives the identity functor. The difference between
+these two examples is the support of the kernel.
+
+\begin{proposition}\label{txt:graph-transform}
+For $f:X\to Y$ put $i_f=(1_X,f)$. A kernel $i_{f*}B$,
+where $B$ is a line bundle on $X$, gives
+$\Phi_{i_{f*}B}(A)\simeq B\otimes\mathbf L f^* A$.
+For arbitrary kernels $K$ on $X\times Y$ and $J$ on
+$Y\times Z$, with $Z$ also smooth projective, the composite
+$\Phi_K\Phi_J$ has kernel on $X\times Z$
+\[
+           \mathbf R p_{13*}(\mathbf L p_{12}^*K
+                         \otimes^{\mathbf L}\mathbf L p_{23}^*J).
+\]
+\end{proposition}
+\begin{proof}
+Move the tensor product inside $i_{f*}$ by the projection
+formula and use $p_Xi_f=1_X$, $p_Yi_f=f$. For composition,
+pull the direct image defining $\Phi_J$ back along
+$X\times Y\to Y$. Flat base change gives the direct image
+from $X\times Y\times Z$ along $p_{12}$. Moving $K$ inside
+this pushforward leaves on the triple product
+\[
+          \mathbf L p_{12}^*K\otimes^{\mathbf L}\mathbf L p_{23}^*J
+                                  \otimes^{\mathbf L}\mathbf L p_3^*A .
+\]
+Push to $X$ through $p_{13}$ and use the projection formula
+to extract the last factor. This is the claimed transform.
+\end{proof}
+
+This operation on kernels is \emph{convolution}
+\ix{convolution of kernels}. For two graph structure sheaves
+it gives the structure sheaf of the composite graph. Indeed
+after imposing $y=f(x)$ the equations $z=g(y)$ still cut
+out a section of a smooth projection of the same relative
+dimension. They remain a regular sequence, so no higher
+Tor occurs in the intersection. Projection to $X\times Z$
+is an isomorphism on this common graph.
+
+\begin{example}
+For a smooth point $p$ of a smooth curve $C$ write
+$i:\{p\}\to C$. Resolve $\cO_p$ by
+$\cO_C(-p)\to\cO_C$. On restriction to $p$ the differential
+is zero. Thus $\mathbf L i^*\cO_p$ has $\CC$ in degree zero
+and $\mathfrak m_p/\mathfrak m_p^2$ in degree $-1$.
+Ordinary restriction would lose the cotangent line.
+A pullback can therefore send a point sheaf to an object
+with two nonzero cohomology sheaves.
+\end{example}
+
+\topic{2}
+\roadmap{When is $Y$ determined by the category $D(Y)$?}
+{Use duality to find the point objects and then the line
+bundles up to shift. Iterating the Serre functor recovers
+a section ring.}
+
+For a smooth connected projective $n$-fold $Y$ the
+Serre functor\ix{Serre functor} is determined by the
+natural isomorphisms
+\[
+       \operatorname{Hom}(A,B)^\vee
+                    \simeq\operatorname{Hom}(B,\mathbb S(A)).
+\]
+Serre duality gives $\mathbb S(A)=A\otimes\omega_Y[n]$.
+Uniqueness of representing objects transports the functor
+under any linear exact equivalence. In particular the
+relation $\mathbb S(P)\simeq P[k]$ for a nonzero bounded
+object forces $k=n$, by comparing extreme cohomology
+degrees. A point sheaf satisfies this relation.
+
+\begin{lemma}\label{txt:point-object}
+If $\omega_Y$ or $\omega_Y^{-1}$ is ample, the objects
+$P$ satisfying
+\[
+ \mathbb S(P)\simeq P[n],\quad
+ \operatorname{Hom}(P,P)=\CC,\quad
+ \operatorname{Hom}(P,P[i])=0\quad(i<0)
+\]
+are precisely shifts of structure sheaves of closed points.
+\end{lemma}
+\begin{proof}
+Let $H$ be the indicated ample bundle. Every cohomology
+sheaf $F$ of $P$ satisfies $F\simeq F\otimes H$.
+Its Hilbert polynomial is periodic, hence constant.
+For nonzero $F$ this says its support has dimension zero.
+Sheaves supported at distinct points have vanishing Ext
+groups between them. Splitting the truncation triangles
+by support therefore writes $P$ as a direct sum over
+the points. A nontrivial summand would give a nonscalar
+idempotent, so there is only one point.
+
+Let $a,b$ be the lowest and highest nonzero cohomology
+degrees. Map $\mathcal H^b(P)$ onto the residue field
+and include it into the socle of $\mathcal H^a(P)$.
+The resulting composite
+\[
+ P\to\mathcal H^b(P)[-b]\to\mathcal H^a(P)[-b]\to P[a-b]
+\]
+is nonzero on degree $b$. The negative shift condition
+forces $a=b$. A finite length module of length greater
+than one has a nonscalar endomorphism by the same quotient
+and socle construction. Thus we have a shifted residue
+field. Conversely these objects satisfy the three
+conditions directly.
+\end{proof}
+
+Call the objects in Lemma~\ref{txt:point-object} \emph{point objects}
+\ix{point object}. They give a test for a line bundle
+without first having to identify the ordinary coherent
+sheaves inside the category.
+
+\begin{proposition}[Reconstruction in the ample case]\label{txt:bo}
+Within the class of smooth connected projective varieties
+with ample canonical or anticanonical bundle the $\CC$-linear
+triangulated category $D(Y)$ determines $Y$ up to isomorphism.
+\end{proposition}
+\begin{proof}
+Select an object $B$ such that for every point object $P$,
+\[
+               \sum_i\dim_\CC\operatorname{Hom}(B,P[i])=1 .
+\]
+A line bundle and its shifts pass. Conversely this tests
+the total cohomology dimension of the dual of each derived
+fiber of $B$. In a local bounded free complex split off
+contractible pairs whenever a differential has a unit
+entry. All remaining entries vanish modulo the maximal
+ideal. The test leaves exactly one rank-one term. These
+splittings work on neighborhoods, and the shift is locally
+constant, hence constant on connected $Y$.
+
+Put $U=\mathbb S[-n]$. For $\epsilon=\pm1$ form
+\[
+               R_\epsilon=\bigoplus_{j\ge0}
+                         \operatorname{Hom}(B,U^{\epsilon j}B).
+\]
+Multiply a degree $j$ map by another by applying
+$U^{\epsilon j}$ to the latter and composing. Since $B$
+is a shifted line bundle this is the section ring of
+$\omega_Y^\epsilon$. In positive dimension the anti-ample
+sign has no positive-degree sections. For the ample sign
+$\operatorname{Proj} R_\epsilon\simeq Y$. In dimension
+zero $Y$ is a point.
+\end{proof}
+
+Bondal and Orlov \cite[Theorem 2.5]{tor:bo} prove the
+stronger reconstruction theorem assuming positivity on
+one side of the equivalence. With trivial canonical bundle,
+for instance on a K3 surface, every object satisfies the
+Serre shift relation and even a line bundle passes all
+three point tests. The argument then loses its starting
+point.
+
+\topic{3}
+\roadmap{Does the category of a cubic threefold retain its
+geometry after two line bundles have been removed?}
+{Project away from an exceptional pair. Follow the ideal
+sheaves of lines and the middle cohomology through the
+projection.}
+
+A full triangulated subcategory is \emph{admissible}
+\ix{admissible subcategory} if its inclusion has both
+adjoints. A semiorthogonal decomposition
+\ix{semiorthogonal decomposition} $\langle\mathcal A,\mathcal B\rangle$
+requires vanishing of all graded morphisms from $\mathcal B$
+to $\mathcal A$ and a triangle
+$B\to F\to A\to B[1]$ for each object $F$, with
+$A\in\mathcal A$, $B\in\mathcal B$.
+
+For example, an \emph{exceptional} object $E$ satisfies
+$\mathbf R\operatorname{Hom}(E,E)\simeq\CC$ in degree zero.
+The inclusion of the category it generates sends a bounded
+complex of finite-dimensional vector spaces $V$ to
+$V\otimes E$. Its right and left adjoints are respectively
+$\mathbf R\operatorname{Hom}(E,-)$ and
+$\mathbf R\operatorname{Hom}(-,E)^\vee$. In particular this
+subcategory is admissible. The cone of evaluation
+\[
+             \mathbf R\operatorname{Hom}(E,F)\otimes E\to F
+\]
+lies in $E^\perp$, since applying
+$\mathbf R\operatorname{Hom}(E,-)$ to the arrow gives
+an isomorphism.
+
+\begin{example}
+Let $Y\subset\PP^4$ be a smooth cubic threefold with
+$H=\cO_Y(1)$. For $i=0,-1$ use
+\[
+       0\to\cO_{\PP^4}(i-3)\to\cO_{\PP^4}(i)
+                         \to\cO_Y(i)\to0 .
+\]
+We find $H^*(Y,\cO_Y)=\CC$ in degree zero and
+$H^*(Y,H^{-1})=0$. Thus $\cO_Y,H$ is an exceptional pair
+in that order. Take the evaluation cone for $H$ and then
+for $\cO_Y$. The second step preserves orthogonality to
+$H$ since there are no graded maps from $H$ to $\cO_Y$.
+This gives
+\[
+     D(Y)=\langle\Ku(Y),\cO_Y,H\rangle,\qquad
+             \Ku(Y)=\langle\cO_Y,H\rangle^\perp .
+\]
+The first term is the Kuznetsov component
+\ix{Kuznetsov component}. For any line $\ell\subset Y$ its
+ideal sheaf $\mathcal I_\ell$ belongs to $\Ku(Y)$. Indeed
+$\cO_Y\to\cO_\ell$ is an isomorphism on cohomology, and
+after twisting by $-1$ both sides are acyclic. Apply the
+ideal sequence to get the two orthogonality conditions.
+\end{example}
+
+Adjunction gives $\omega_Y=H^{-2}$, so the whole category
+already determines $Y$. The categorical Torelli theorem
+\ix{categorical Torelli theorem} of Bernardara, Macrì,
+Mehrotra and Stellari \cite[Theorem 1.1]{tor:cubic} goes
+further. Smooth complex cubic threefolds are isomorphic if
+and only if their Kuznetsov components are equivalent as
+$\CC$-linear triangulated categories. In the proof the
+ideal sheaves above permit reconstruction of the Fano
+surface of lines.
+
+One can see directly why middle cohomology survives the
+projection. Evaluation through a line bundle $E$ has
+kernel $E\boxtimes E^\vee$ in our convention. In its
+cohomological transform the Chern characters and the
+Todd factors from Riemann--Roch have even degrees on each
+factor. Multiplying a degree three input by these classes
+cannot give degree six on the integrated factor. Thus
+this transform is zero on $H^3(Y)$. Taking the cones
+subtracts these transforms from the identity, so the
+projection retains the identity on $H^3(Y)$. Deducing a
+polarized Hodge isometry from an abstract equivalence
+would require more than this calculation for the two
+specific kernels.
+
+\topic{4}
+\roadmap{Which finite list of inputs recognizes a graph
+kernel up to a line bundle?}
+{Cut the support of each derived fiber by divisors of
+degree two. Count the surviving points and compare with
+the cohomology of a Koszul complex.}
+
+Let $Y$ now be a projective $n$-fold, possibly singular,
+with $n>0$ and $L$ very ample. If $C$ is a point sheaf,
+each $\mathbf R\Gamma(Y,C\otimes L^i)$ is one-dimensional
+in degree zero. To prove a converse it suffices to test
+a short arithmetic progression.
+
+\begin{theorem}\label{txt:even-points}
+Let $C\in D(Y)$. If
+$\mathbf R\Gamma(Y,C\otimes L^{2i})$ is one-dimensional
+in degree zero and zero in other degrees for $0\le i\le n$,
+then $C$ is a length one skyscraper sheaf in degree zero.
+\end{theorem}
+\begin{proof}
+Let $s$ be the largest dimension of a component of the
+support of a cohomology sheaf of $C$. Suppose $s>0$.
+Cut successively by $s$ general sections of $L^2$.
+At each stage the divisor can avoid all associated points
+of the current structure sheaf and of the finitely many
+nonzero cohomology sheaves. Multiplication by the section
+is then injective on those sheaves. The restriction triangle
+shows that cohomology sheaves of the derived restriction
+are the ordinary restrictions. After the last cut their
+support is finite.
+
+Choose a component $Z$ of dimension $s$ in the support
+of one of the sheaves. The general cut meets $Z$ at
+$2^s\deg_L Z$ distinct smooth points of $Z$ by Bertini
+over $\CC$. At each point the restriction of the chosen
+sheaf is nonzero by Nakayama. Thus some cohomology sheaf
+on the cut has length at least $2^s$.
+
+Compute the same restriction after twisting by $L^{2s}$.
+In the Koszul complex\ix{Koszul complex} for the cut the
+term of degree $-j$ gives $\binom sj$ copies of the tested
+twist $2(s-j)$ after tensoring with $C\otimes L^{2s}$.
+The hypercohomology spectral sequence has only one row
+on the first page, by hypothesis. No resulting cohomology
+group has dimension greater than
+$\max_j\binom sj<2^s$. This contradicts the lower bound
+since global sections are exact and preserve lengths on
+finite support. Hence $s=0$. Exactness and faithfulness on
+this support and the untwisted test give the conclusion.
+\end{proof}
+
+\begin{corollary}[Recognition up to a line bundle]\label{txt:kernelrecover}
+For smooth projective $X,Y$, with $n=\dim Y>0$, $L$ very
+ample on $Y$ and $K\in D(X\times Y)$, the following are
+equivalent.
+\begin{enumerate}
+\item The transforms of $\cO_Y,L^2,\ldots,L^{2n}$ are
+line bundles in degree zero.
+\item There are a morphism $f:X\to Y$ and a line bundle
+$B$ on $X$ with $K\simeq i_{f*}B$.
+\end{enumerate}
+The map is unique and $B\simeq\Phi_K(\cO_Y)$.
+\end{corollary}
+\begin{proof}
+The graph formula in Proposition~\ref{txt:graph-transform}
+gives the necessity of the tests. Conversely by derived
+base change each derived fiber of $K$ over a closed point
+of $X$ passes Theorem~\ref{txt:even-points}. At every point
+of the support above that point the highest nonzero
+cohomology of the stalk survives derived restriction by
+right exactness in the highest degree and Nakayama. Thus
+each closed fiber of the support has one point. Properness
+and upper semicontinuity of fiber dimension give finiteness
+of the support over $X$.
+
+Pushforward is exact and faithful on coherent sheaves with
+such support, since their scheme supports are finite too.
+The untwisted output therefore makes $K$ a single sheaf
+with direct image a line bundle $B$. Let $Z$ be its
+support defined by its annihilator. The finite algebra
+$p_{X*}\cO_Z$ acts faithfully on $B$, hence embeds in
+$\mathcal{E}nd(B)=\cO_X$ and contains the scalars.
+It equals $\cO_X$. Thus $Z$ projects isomorphically to
+$X$ and its second projection gives $f$. The support and
+direct image recover both $f$ and $B$.
+\end{proof}
+
+A trivialization of the untwisted output identifies the
+transform with pure pullback. The argument with nonreduced
+parameter schemes is in \supp{cor:ktest}. In the point test
+one can replace two by any spacing $b\ge2$, since $b^s$
+still exceeds every binomial coefficient in the proof.
+
+\begin{example}
+On $\PP^1$ take $C=\cO(-1)\oplus\cO(-2)[1]$.
+At twist zero the only contribution comes from
+$H^1(\cO(-2))$ shifted into degree zero. At twist one
+it comes from $H^0(\cO)$. Both outputs pass. Twist two
+gives two dimensions in degree zero from $\cO(1)$ and
+one in degree $-1$ from $\cO[1]$. Thus the spacing of
+the two tests matters.
+\end{example}
+
+\begin{problems}
+\item\label{problem:24.1} For $X\xrightarrow{f}Y\xrightarrow{g}Z$
+compute the convolution of the graph kernels carrying line
+bundles $B$ on $X$ and $D$ on $Y$.
+\item\label{problem:24.2} For smooth connected projective
+$Y$ with trivial canonical bundle, check the point object
+conditions on $\cO_Y$. In positive dimension which output
+of Theorem~\ref{txt:even-points} already excludes it?
+\item\label{problem:24.3} For a smooth cubic threefold and
+the line $\ell$ above, calculate the Euler pairings
+$\chi(H,\mathcal I_\ell)$ and $\chi(\mathcal I_\ell,H)$.
+Use Serre duality for the second.
+\item\worked{24.4} Prove that any predetermined list of $n$
+twists fails to recognize all point sheaves among complexes
+on $\PP^n$. Use the map from $(\PP^1)^n$ to the space of
+effective divisors of degree $n$ on the line.
+\item\worked{24.5} In Corollary~\ref{txt:kernelrecover},
+can the isomorphism classes of the $n+1$ output line bundles
+alone determine $f$? Show that retaining also the images
+of all arrows $\cO_Y\to L^2$ suffices. Interpret this for
+the cohomological fiber of the identity of $\PP^n$.
+\end{problems}
+\hint{1}{On the common graph in the triple product the
+second factor is evaluated at $f(x)$. Use regularity of
+the graph equations for the derived intersection.}
+\hint{2}{Use $H^0(\cO_Y)=\CC$ for the endomorphism test
+and Serre duality to compute $H^{\dim Y}(\cO_Y)$.}
+\hint{3}{Use orthogonality in one direction and
+$\omega_Y=H^{-2}$ in the other. The second pairing is
+$-\chi(Y,\mathcal I_\ell(-3))$.}
+\hint{4}{The hyperplane bundle pulls back to
+$\cO(1,\ldots,1)$. For the twists $a_1,\ldots,a_n$ push
+forward $\cO(-a_1-1,\ldots,-a_n-1)$ and add the resulting
+sheaf to a point sheaf.}
+\reading{For reconstruction see \cite{tor:bo}, for integral
+transforms \cite{gen:huybrechts}, and for the cubic
+threefold \cite{tor:cubic}. Hein and Ploog
+\cite[Proposition 5]{cor:heinploog} give finite tests by
+auxiliary vector bundles for a prescribed Hilbert polynomial.
+For higher lengths see \supp{cor:ktestd}.}

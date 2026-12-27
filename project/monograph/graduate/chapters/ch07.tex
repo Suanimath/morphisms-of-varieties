@@ -1,0 +1,399 @@
+\lead{There are three different finiteness questions. Can a given map move? Are there finitely many maps between the two varieties? Is there a bound which survives every change of source? We shall answer the last question for surjections with a prescribed pullback in terms of a finite quotient of the target.}
+
+\topic{1}
+\roadmap{Why should there be only finitely many nonconstant maps to a curve of genus at least two?}
+{The canonical divisor enters twice. Its degree bounds the degree of a map, and the negative degree of its dual rules out infinitesimal motions.}
+
+Fix a smooth projective curve $B$ of genus $g\ge2$ and a smooth
+projective variety $X$ of dimension $n>0$ over $\CC$. Take a smooth
+connected curve $C$ cut out by $n-1$ hyperplanes in a fixed
+embedding of $X$. For every surjection $f:X\to B$, its restriction
+to $C$ has positive degree, by Proposition~\ref{txt:rank}. Thus
+\[
+                0<\deg(f|_C)\le\frac{2g(C)-2}{2g-2}
+\]
+by Riemann--Hurwitz. The number on the left, multiplied by the
+degree of a very ample divisor on $B$, is the mixed degree of
+$f$. Theorem~\ref{txt:onebound} puts all the maps in a scheme
+of finite type.
+
+If $f^*T_B$ had a nonzero section, its restriction to a general
+such $C$ would be nonzero. But the restriction has negative
+degree. Hence the tangent space vanishes at every one of our maps.
+The scheme of surjections is finite and reduced.
+
+A smooth projective variety is of \emph{general type} if its
+canonical bundle is big, equivalently if some pluricanonical
+system gives a birational map onto its image.\ix{general type}
+For a curve this means precisely $g\ge2$. We shall use the
+following finiteness theorem in higher dimensions.
+
+\begin{theorem}[Kobayashi--Ochiai {\cite{cor:ko}}]
+If $X,Y$ are fixed smooth projective varieties and $Y$ is of
+general type, there are only finitely many dominant rational
+maps $X\dashrightarrow Y$.
+\end{theorem}
+
+Both varieties may be replaced by birational models, since a
+dominant rational map amounts to an inclusion of their function
+fields over $\CC$. In particular one may resolve a singular
+source. There is no requirement that the dimensions be equal.
+
+\topic{2}
+\roadmap{If a surjection does move, must the target admit a moving automorphism?}
+{For a smooth target which is not uniruled, the automorphisms that account for the motion may live on an intermediate étale cover.}
+
+A variety is \emph{uniruled} if a rational curve passes through
+a general point, in the sense that there is a dominant rational
+map $D\times\PP^1\dashrightarrow Y$ with $\dim D=\dim Y-1$.
+We quote a second theorem. As before $\Mor(X,Y)_f$ denotes
+the connected component containing $f$.
+
+\begin{theorem}[Hwang--Kebekus--Peternell {\cite[Theorem 1.2]{cor:hkp}}]\label{txt:hkp}
+Let $X$ be normal projective and $Y$ smooth projective and
+not uniruled. Every surjection $f:X\to Y$ factors as
+\[
+              X\xrightarrow{a}Z\xrightarrow{\beta}Y
+\]
+with $\beta$ finite étale and $\operatorname{Aut}^0(Z)$ an
+abelian variety. The factorization can be chosen so that
+$b\mapsto\beta b a$ induces an isomorphism
+\[
+   \frac{\operatorname{Aut}^0(Z)}
+        {\operatorname{Aut}^0(Z)\cap\operatorname{Aut}(Z/Y)}
+               \ \xrightarrow{\;\sim\;}\ \Mor(X,Y)_f .
+\]
+\end{theorem}
+
+In particular the component is smooth and complete. By
+Theorem~\ref{txt:onebound} the pullback fiber of $f$ contains
+only finitely many such components. Each consists of surjections,
+since image dimension is constant there.\ix{intermediate cover}
+
+\begin{example}[A motion invisible on the target]
+Let $E$ be an elliptic curve and let $C\to B$ be a connected
+étale double cover with involution $\tau$, where $B$ is a smooth
+projective curve of genus at least two. Put
+\[
+          Y=(E\times C)/\langle(-1,\tau)\rangle
+\]
+and denote the projection by $p$. The action is free. The
+fibers of $Y\to B$ are elliptic curves, so $Y$ contains no
+rational curves. Every vector field on $E\times C$ is a
+constant field along $E$, negated by the involution. Thus
+$H^0(Y,T_Y)=0$. Yet the maps
+\[
+                   (e,c)\longmapsto p(e+t,c),\qquad t\in E,
+\]
+are pairwise distinct. Indeed $\tau c\ne c$ excludes a
+nonidentity deck transformation relating two points with the
+same second coordinate. All these maps have the same pullback.
+Since $p$ is étale the tangent space at $p$ has dimension one.
+\end{example}
+
+The example explains the role of $Z$ in Theorem~\ref{txt:hkp}.
+For a smooth projective non-uniruled $Y$ with finite
+fundamental group, the space of surjections to $Y$ from
+any connected normal projective $X$ is discrete
+\cite[Corollary 1.5]{cor:hkp}.
+
+\topic{3}
+\roadmap{What does a bound valid for every source tell us about the target?}
+{Choose as many maps with the same pullback as possible. Compare two copies of the list after making one entry of each coincide. Maximality will force a permutation of the lists.}
+
+Fix $Y$ smooth projective. Write $M_Y$ for the supremum of the
+lengths of lists of distinct surjections $X\to Y$ with equal
+rational cohomological pullbacks. The source $X$ may be any
+integral projective variety. In the notation of Chapter~\ref{ch:6}
+a product of two curves of genus at least two has $M_Y=1$ and
+$N(Y)=\infty$.
+
+We record two facts about a list $f_1,\ldots,f_s$. Let $T$
+be the normalization of its joint image in $Y^s$, and write
+$a_i:T\to Y$ for the projections.
+\begin{enumerate}
+\item The $a_i$ are finite of the same degree. Resolve $X$.
+By Proposition~\ref{txt:stein} the maps on the resolution have
+a common connected part. On its base they are finite of equal
+degree by Section~\ref{sec:6.1}. This base maps finitely onto
+$T$ and hence divides all these degrees by the same integer.
+\item The maps $a_i^*$ agree on $T$. First they agree on a
+resolution of $T$. Indeed resolve the rational lift from $X$
+to this resolution and cancel a surjection between smooth
+projective varieties by the degree argument of Chapter~\ref{ch:3}.
+For passage to $T$ we use one fact proved in Chapter~\ref{ch:16}.
+The kernel in degree $k$ of pullback to a resolution of a
+projective variety has weights less than $k$. The image of
+$a_i^*-a_j^*$ is pure of weight $k$ by strictness, since $Y$
+is smooth projective. It therefore vanishes.
+\end{enumerate}
+
+\begin{theorem}\label{txt:uniformquot}
+$M_Y$ is finite if and only if there is a finite surjection
+$q:Y\to Q$ with $Q$ normal projective such that for all
+surjections $f,g:X\to Y$ as above
+\[
+                       f^*=g^*\quad\Longleftrightarrow\quad qf=qg .
+\]
+One can take $\deg q=M_Y$, with $q^*:H^*(Q)\to H^*(Y)$ an
+isomorphism.\ix{common quotient}
+\end{theorem}
+\begin{proof}
+Given $q$, the field embeddings of maps in any one list agree
+on $\CC(Q)$, so there are at most $\deg q$ of them.
+
+Suppose $M_Y=m<\infty$, and take a list of length $m$. Use its
+normal joint image $T$ and the maps $a_i$ just described. Let
+$F$ consist of the permutations of the factors of $Y^m$ preserving
+the joint image. They act on $T$ by functoriality of normalization.
+The action is faithful since the $a_i$ are distinct.
+
+For any $i,j$ take an irreducible component of
+$T\times_{a_i,Y,a_j}T$ dominating $Y$, with its reduced structure
+and projections $u,v$. Both projections are onto by finiteness.
+The two lists $(a_lu)$ and $(a_lv)$ have a common entry
+$a_i u=a_j v$. Hence all their pullbacks agree. Each list has
+$m$ distinct entries. Their union cannot have more, so the two
+lists differ by a permutation matching $i$ with $j$. By
+surjectivity this permutation preserves the joint image. Thus
+$F$ acts transitively on the entries.
+
+Let $B\subset F$ fix the first entry. Apply the same argument
+with $i=j=1$ on every component dominating $Y$. Two general
+points over the same point of $Y$ are related by an element
+of $B$, since the coordinates determine a general point of
+$T$. Hence $T/B\to Y$ is finite birational and is an isomorphism
+by normality. Taking $Q=T/F$ gives a map $q:Y\to Q$ of degree
+$[F:B]=m$.
+
+Recall that rational cohomology of a finite quotient is the
+invariant part of the cohomology upstairs. In fact the invariant
+part of the finite direct image of the constant sheaf is constant,
+since each fiber is one orbit. Higher direct images vanish by
+proper base change and averaging is exact. Hence
+\[
+      H^*(T)^F\subset H^*(T)^B=a_1^*H^*(Y)\subset H^*(T)^F .
+\]
+The last inclusion holds because $F$ permutes the $a_i$ and
+their pullbacks agree. This proves the assertion about $q^*$,
+and in particular $qf=qg$ implies $f^*=g^*$.
+
+Conversely, given $f^*=g^*$, take a component of
+$X\times_{f,Y,a_1}T$ dominating $X$. It dominates $T$ as well.
+There the list from $T$ already contains the lift of $f$, so
+by maximality it contains that of $g$. All its members have
+equal composite with $q$. This equality descends to $X$.
+\end{proof}
+
+\subsection*{A common cover}
+
+An abelian variety of positive dimension has $M_Y=\infty$
+because of translations. Yet all the maps in one list give the
+same subfield. To measure this phenomenon put
+\[
+     K_i=f_i^*\CC(Y),\qquad J_s(Y)=\sup[K_1\cdots K_s:K_1],
+               \qquad J_\infty(Y)=\sup_s J_s(Y).
+\]
+The lists in this definition may have repetitions. The index,
+called the \emph{joint degree}, is $\deg a_1$ and so is
+independent of the order of the entries.\ix{joint degree}
+Adjoining $K_i$ increases the current degree by a factor at
+most $[K_1K_i:K_1]$, whence $J_s\le J_2^{s-1}$ for $s\ge2$.
+
+\begin{theorem}\label{txt:joint}
+$J_\infty(Y)$ is finite if and only if there is a finite
+surjection $a:T\to Y$ with $T$ normal having the following
+property. For each list there are a finite surjection
+$u:X'\to X$ with $X'$ integral, a map $h:X'\to T$, and
+automorphisms $\beta_i$ of $T$ such that
+\[
+           f_i u=a\beta_i h,\qquad
+           \beta_1=1,\qquad \beta_i^*a^*=a^* .
+\]
+The least degree of $a$ is $J_\infty(Y)$, and a Galois cover
+attains it.
+\end{theorem}
+\begin{proof}
+If such a cover exists then $h$ is onto, since $ah=f_1u$
+is onto and $a$ is finite. The joint image is dominated by
+$T$ over $Y$, so the joint degree divides $\deg a$.
+
+Conversely take a list attaining $j=J_\infty(Y)<\infty$ and
+its normal joint image $T$, with $a=a_1$. Let $v:Z\to T$ be
+a projective surjection from an integral variety. If a surjection
+$b:Z\to Y$ has $b^*=(av)^*$, add $b$ to the list $(a_i v)$.
+The degree cannot increase, so $b^*\CC(Y)\subset v^*\CC(T)$.
+The image of $(v,b)$ maps finitely to $T$. Indeed the fibers
+are finite since the joint image of $(av,b)$ is finite over
+$Y$. It maps birationally to $T$ by the field inclusion.
+Normality gives $b=b_0v$. By the two facts preceding
+Theorem~\ref{txt:uniformquot}, applied to the enlarged list,
+$b_0$ is finite of degree $j$ and $b_0^*=a^*$.
+
+To identify $b_0$ consider any dominating component of
+$T\times_{b_0,Y,a}T$, with projections $v,w$. On it the lists
+$(a_i v)$ and $(a_i w)$ have the same pullbacks since
+$b_0v=aw$. Each generates a field of degree $j$ over the field
+of this common map. The combined list, including the common map,
+cannot give a larger degree. Thus the two fields coincide.
+The component is finite birational over both copies of $T$,
+so $w=\beta v$ for an automorphism $\beta$ and $b_0=a\beta$.
+Taking $b_0=a$ on all dominating components also shows that the
+deck group of $a$ is transitive on a general fiber.
+
+For the desired list use a reduced component of
+$X\times_{f_1,Y,a}T$ dominating $X$. Apply the first argument
+to $b=f_i u$ and $v=h$, the projections being $u,h$.
+\end{proof}
+
+Thus an abelian variety has $J_\infty=1$. In general
+$M_Y<\infty$ implies $J_\infty<\infty$, by taking the Galois
+closure of the quotient in Theorem~\ref{txt:uniformquot}.
+Finiteness of $J_2$ alone allows $J_s=2^{s-1}$ even for smooth
+minimal surfaces of Kodaira dimension one (\supp{cor:minimallog}).
+
+\subsection*{The rate of growth}
+
+\begin{proposition}\label{txt:jointgrowth}
+If $J_2<\infty$, there is an integer $1\le m\le J_2$ for which
+$J_{s+1}=mJ_s$ for all sufficiently large $s$. One has $m=1$
+exactly in the case of Theorem~\ref{txt:joint}.
+\end{proposition}
+\begin{proof}
+Set $K=\CC(Y)$. In an algebraic closure of $K$ take the family
+$\mathcal L$ of all joint fields of pairs, marking the first
+copy of $K$ and allowing all embeddings over it. Then $J_s$
+is the maximum degree of a compositum of $s-1$ such fields.
+Indeed a list gives these fields by pairing its entries with
+the first one. Conversely normalize $Y$ in the compositum.
+The maps of each pair pull back from its normal joint image,
+since that image is the normalization in the corresponding
+field. All first maps coincide, giving the required list.
+
+For finite extensions $F/K$ in the closure put
+\[
+          m=\min_F\max_{L\in\mathcal L}[FL:F].
+\]
+Choose a minimizing $F$ and put $b=[F:K]$. Starting with a
+compositum attaining $J_s$, one can adjoin one more field at
+cost at least $m$. Starting with $F$, every subsequent factor
+is at most $m$. Thus $mJ_s\le J_{s+1}\le bm^s$.
+
+If $J_{s+1}>mJ_s$, take a maximizing tuple of $s$ fields and
+omit any one field. Restoring it multiplies the degree by
+at least $m+1$. Adjoining it to fewer fields can only increase
+this factor. In any order we therefore obtain
+$(m+1)^s\le J_{s+1}\le bm^s$, impossible for large $s$.
+The final assertion follows since $J_s$ is nondecreasing.
+\end{proof}
+
+There is a geometric interpretation of $m$. For the pure
+cohomology of Chapter~\ref{ch:16} there is a least finite quotient
+$Y\to Q_*$ preserving that cohomology and having
+$\beta=J_\infty(Q_*)<\infty$.\ix{least quotient} It has degree
+$m$, and every other such quotient factors through it.
+The result proved in \supp{srf:degreeleast} gives
+\[
+       J_s(Y)=m^{s-1}J_s(Q_*),\qquad
+       J_s(Q_*)=\beta\quad(s\ge1+\lfloor\log_2\beta\rfloor).
+\]
+For instance if $J_2$ is prime but $J_\infty$ is infinite, then
+$m>1$ divides $J_2$. Thus $m=J_2$ and $J_s=J_2^{s-1}$ for
+every $s$. See also \supp{cor:paircriterion} and
+\supp{cor:individualuniform} for related quotient criteria.
+
+\topic{4}
+\roadmap{Can one bound the number of maps independently of both varieties?}
+{Fix the degree of the finite part and bound the projective degree of the target. A short sublist then replaces the source by a subvariety of a bounded product.}
+
+\begin{proposition}\label{txt:uniformdeg}
+Let $Y$ be a smooth projective $n$-fold of general type with a
+very ample divisor $H$ satisfying $H^n\le b$. The number of
+surjections from any integral projective $X$ to $Y$ having the
+same rational pullback and finite Stein degree $d$ is bounded
+in terms of $n,b,d$.
+\end{proposition}
+\begin{proof}
+Take any finite list and pass to its common Stein space $S$.
+The finite maps have numerically equal pullbacks of $H$, since
+degrees on curves in $S$ can be tested on curves in $X$
+dominating them. Take $s\le1+\lfloor\log_2d\rfloor$ maps generating
+the joint field by the field argument of
+Proposition~\ref{txt:commonfactor}, which does not require
+normality. Their joint image $W$ has Segre degree at most
+$s^n db$. Indeed the hyperplane class pulls back to a sum of
+$s$ numerically equal classes on $S$. Every other map gives a
+rational map $W\dashrightarrow Y$, and distinct maps remain
+distinct. Its graph closure is the joint image with one coordinate
+added, of degree at most $(s+1)^n db$.
+
+In its span a projective integral $n$-fold of degree $e$ lies
+in a projective space of dimension at most $n+e-1$. Thus the
+ambient dimensions are bounded. Integral varieties of bounded
+degree in a fixed projective space occur in finitely many
+Hilbert schemes \cite{gen:chowref}. Use the integral loci for
+$W,Y$ and the graphs, imposing containment in $W\times Y$.
+Among the resulting $n$-dimensional subvarieties the graphs
+are characterized by degree $\deg W$ against the $n$th power
+of the first hyperplane and positive degree against the $n$th
+power of the second. These say precisely that the first projection
+is birational and the second dominant. The numbers are locally
+constant in flat families, so this gives a finite type parameter
+space over the pairs $(W,Y)$.
+
+Over every pair under consideration the fiber is finite as a set
+by Kobayashi--Ochiai. The finite fibers of one morphism of finite
+type between these schemes have uniformly bounded cardinalities
+(Exercise~7.4). This gives the bound.
+\end{proof}
+
+For $H=rK_Y$ one can take $b=r^n K_Y^n$. Removing the volume
+from this estimate requires more information than boundedness
+of graphs. For a fixed target Theorem~\ref{txt:slicemaps}
+counts isolated maps with their lengths. For smooth minimal
+targets of general type in dimensions two and three the point
+bound of \supp{cor:relativeexp} is exponential in $d$ alone.
+These upper bounds leave open the question of optimal growth.
+
+\begin{problems}
+\item\label{problem:7.1} Prove that a smooth curve of genus at
+least two has trivial connected automorphism group. Deduce
+rigidity for surjections to it using Theorem~\ref{txt:hkp}.
+\item\label{problem:7.2} Compute the degree of the map $p$ in the
+elliptic example. Identify the whole component through $p$.
+\item\label{problem:7.3} In Theorem~\ref{txt:uniformquot} assume
+$B$ normal in $F$. Identify the cohomologically trivial
+automorphisms of $Y$ and prove that they relate any two
+surjections with the same pullback.
+\item\label{problem:7.4} Give the uniform bound for finite fibers
+used in Proposition~\ref{txt:uniformdeg}, using Zariski's main
+theorem and Noetherian induction.
+\item\label{problem:7.5} Show that $J_2=1$ is equivalent to
+uniqueness up to target automorphisms for surjections with equal
+pullbacks. Can the automorphisms vary in positive dimension?
+\item\label{problem:7.6} Let $b\in E$ on an elliptic curve.
+What is the least degree of a finite quotient to a normal curve
+identifying every $x$ with $x+b$? Include $b$ of infinite order.
+\item\worked{7.7} For the field calculation of
+Proposition~\ref{txt:jointgrowth} take a family of $t$ quadratic
+extensions defined by independent square classes in characteristic
+zero. Compute the successive maximal degrees and $m$. Repeat
+for infinitely many independent classes.
+\end{problems}
+\hint{1}{Compute $\deg T_B$ and apply Riemann--Hurwitz to the
+intermediate étale cover.}
+\hint{2}{The map from $E$ to the component is proper and injective
+on points. Use the tangent dimension and smoothness.}
+\hint{3}{First compute the deck group of $Y\to Q$. Test any
+other candidate on the pair consisting of itself and $1_Y$.}
+\hint{4}{Work on the quasi-finite locus. Factor it locally through
+a finite map and bound the numbers of generators of the finite
+algebras on affine charts.}
+\hint{5}{Compare the two field images and use normality, as in
+Section~\ref{sec:6.4}. Consider translations.}
+\hint{6}{Count the orbit of a general point. For a finite orbit
+construct the quotient by the cyclic subgroup.}
+\reading{For maximal intermediate covers see \cite{gen:kp}.
+For effective bounds compare \cite{cor:gp,cor:np} with
+\supp{cor:u}. A comparison between forms and volume sufficient
+for uniformity is given in \supp{cor:uniform}.}

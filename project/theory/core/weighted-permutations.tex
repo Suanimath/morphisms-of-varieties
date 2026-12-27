@@ -1,0 +1,284 @@
+\section{Prescribing the two degrees by a permutation action}
+\label{cor:weightedperm}
+
+We give a geometric realization of a finite collection of
+separable orbit sizes together with inseparable degrees.
+It supplies tests for the compatibility conditions of
+Chapter~\ref{chap:posjoint}. In particular the maximum of a
+product there can be strictly smaller than the product of
+the two maxima, and the connectedness hypothesis on the
+block space cannot be dropped from the divisibility law.
+
+Let $k$ be algebraically closed of characteristic $p>0$.
+Use either geometric rational $\ell$-adic cohomology,
+$\ell\ne p$, or rational rigid cohomology. First, the
+conclusion of Theorem~\ref{cor:affinefull} on fibres over
+$\mathbb C$ holds with either of these tests. Indeed
+projective bundles and blowups in the smooth centres of
+that theorem have the same cohomology decompositions
+with the appropriate twists. One can apply the Chow
+decompositions of these operations as correspondences
+on smooth projective varieties and then the cycle class
+map \cite[\S\S3.3, 6.7]{gen:fulton}. Concretely the
+decompositions are also obtained after product with
+any smooth projective test variety, which gives their
+identities of correspondences by applying them to a
+diagonal. Thus $G$ fixes all classes. Conversely numerical
+pullbacks are tested by first Chern classes and restriction
+to curves. The argument works with $P_R$ on arbitrary
+projective sources, by a smooth alteration. In particular
+it does not use exactness of invariants with coefficients
+of characteristic $p$.
+
+\subsection{The construction}
+
+Let $\Pi$ be a finite group acting faithfully and transitively
+on a finite set $\mathcal X$, with a chosen letter $o$ and
+stabilizer $B$. Let $I$ be another finite nonempty faithful
+permutation set for $\Pi$. Give the coordinates indexed by
+$I$ nonnegative integer weights $w_i$, constant on $B$-orbits.
+Assume the minimum weight on each $\Pi$-orbit is zero.
+For $x=\gamma o$ write
+\[
+             w_{x,i}=w_{\gamma^{-1}i}.
+\]
+These are well defined. For a nonempty subset
+$S\subseteq\mathcal X$ put
+\[
+ \begin{split}
+   B_S&=\bigcap_{x\in S}\operatorname{Stab}_\Pi(x),\\
+   \lambda(S)&=\sum_{i\in I}
+                    \left(w_i-\min_{x\in S}w_{x,i}\right),
+   \qquad
+   w_i^+=\max_{x\in\mathcal X}w_{x,i}.
+ \end{split}
+\]
+The sum is nonnegative even without $o\in S$, since the
+weight rows are permutations of the same row.
+
+\begin{theorem}[Weighted permutation sets]\label{cor:weightedrealize}
+There is a normal projective target $Y$ of dimension
+$|I|+1$ with a fixed finite cover by a smooth rational
+projective $T$. For either realization, ordinary or $P_R$,
+the following assertions hold.
+\begin{enumerate}
+\item On $T$ there are exactly $|\mathcal X|$ surjections
+in the indicated fibre. They are indexed by the letters,
+and this number is the optimal bound on all projective
+integral sources. After a common finite change of source
+every list is induced by such a list on $T$.
+\item For $S$ containing $o$, the joint projection to the
+chosen first letter has separable and inseparable degrees
+\[
+             b_S=[B:B_S],\qquad p^{\lambda(S)}
+\]
+respectively. Thus for every $s\ge1$,
+\[
+   J_s^{\rm sep}=\max_S b_S,\qquad
+   J_s=\max_S b_Sp^{\lambda(S)}
+         \quad(o\in S,\ |S|\le s).
+\]
+For a fixed total Stein degree $d$, the maximum number of
+maps on normal projective sources is
+\[
+       \max\{|S|:o\in S,\ b_Sp^{\lambda(S)}\mid d\}.
+\]
+\item The minimum degree of a finite quotient detecting
+equality by postcomposition is
+\[
+              |\mathcal X|\, p^{\sum_i(w_i^+-w_i)}.
+\]
+The least quotient of Theorem~\ref{cor:twominquot} of the
+first kind is the identity. The one of the second kind has
+degree $p^{\sum_i(w_i^+-w_i)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{cor:affinefull} to the permutation
+representation of $\Pi$ on coordinates $z_i$ for $i\in I$.
+Write, using the induced left action on functions,
+\[
+       D=k(T)=k(t,z_i:i\in I),\qquad
+       U=k(t,z_i^{p^{w_i}}:i\in I),\qquad K=U^B .
+\]
+Use the inverse pullback convention so that $\gamma z_i=
+z_{\gamma i}$. The extension $D/U$ is purely inseparable,
+and $U/K$ is Galois with group $B$ since the action is
+faithful on $U$. Put $P=p^{\max w_i}$. Then
+$(D^B)^P\subseteq K\subseteq D^B$. Take the normalization
+of the Frobenius twist $(T/B)^{(P)}$ in $K$ for $Y$.
+The finite map $T/B\to Y$ is a universal homeomorphism.
+Indeed on normal affine charts the extension is finite
+and the $P$-th power of each element lies downstairs.
+The map $\pi:T\to Y$ induces isomorphisms on ordinary
+cohomology by finite group invariants and universal
+homeomorphism invariance, also for the rigid test by
+Lemma~\ref{gen:rigalter}. Hence $H_R(Y)=P_R(Y)$, using
+$\pi$ for an alteration.
+
+For precision the pullback on $P_R$ of $\pi$ identifies
+the subspaces used to define the pointwise stabilizer $G$
+of the marked cohomology. For $T$, this group restricts
+to $\Pi$ on $D$. In fact an allowed embedding of $D$
+is realized together with the original one over a
+common normal projective source by the field criterion
+of Theorem~\ref{cor:perfectquot} and its proof. Theorem
+\ref{cor:affinefull} then forces the second map to differ
+from the first by a member of $\Pi$. Conversely each
+member gives such an embedding. Thus $G$ is the full
+inverse image of $\Pi$ among automorphisms preserving $D$,
+with kernel $\operatorname{Aut}(\Omega/D)$ for an
+algebraic closure $\Omega$ of $D$. The pointwise
+stabilizer of $K$ is the inverse image of $B$, since
+each embedding of $U$ over $K$ is given by $B$ and
+extends uniquely to $D$ inside $\Omega$. The markings
+are precisely the restrictions of $\Pi$ to $K$,
+indexed by $\mathcal X$. Their maps on $T$ are the
+corresponding composites with $\pi$. This proves the
+count, including for an arbitrary integral source by
+passing first to its normalization. Ordinary equality
+can also be checked using the $P_R$ count for the upper
+bound and the maps on $T$ for attainment. To see the
+common change of source, extend the first embedding
+to $D$ and take the corresponding dominating component
+of the base change by $\pi$. All other embeddings land
+in this copy of $D$ and the maps agree by separatedness.
+
+Write $K_x=\gamma K$ and $U_x=\gamma U$ for $x=\gamma o$.
+With $o\in S$, set
+\[
+           E_S=\prod_{x\in S} K_x,\qquad
+           U_S=\prod_{x\in S} U_x
+              =k(t,z_i^{p^{\min_{x\in S}w_{x,i}}}:i\in I).
+\]
+The extension $U_S/E_S$ is separable, as it is generated
+by the separable extensions $U_x/K_x$. In the tower
+$K\subseteq U\subseteq U_S$ the first step is separable
+and the second is purely inseparable with degree
+$p^{\lambda(S)}$ by the monomial basis. The separable
+degree of $E_S/K$ counts embeddings, hence is $b_S$ by
+the point stabilizers. This proves both formulas. For
+the degree condition note that any joint field embeds
+in the common finite Stein field, so its degree divides
+$d$. Conversely take any extension of $E_S$ of the
+remaining degree and normalize $Y$ therein. Such an
+extension exists by Eisenstein at a divisorial valuation,
+and all the maps from the joint image lift by composition.
+Their pullbacks agree on $P_R$. On ordinary cohomology
+of this particular normalization equality also holds,
+as we now verify.
+
+The normalization $T_S$ of $Y$ in $E_S$ receives a finite
+map from $T$. It factors as $T\to T/B_S\to T_S$.
+Indeed $D/E_S$ has precisely the embeddings $B_S$ since
+the embeddings over $K$ are already the elements of $B$.
+Therefore $D^{B_S}/E_S$ is purely inseparable, the second
+arrow is a universal homeomorphism, and pullback to $T$
+is injective on ordinary cohomology. All the maps on
+$T_S$ have equal pullback because they do on $T$. Compose
+them with the normalization in the larger field to give
+the assertion for $d$.
+
+It remains to compute the quotients. Since the action on
+$\mathcal X$ is faithful, $B_{\mathcal X}=1$. The orbit
+minimum assumption gives $U_{\mathcal X}=D$, whence
+$E_{\mathcal X}=D$ by separability of $U_{\mathcal X}$
+over $E_{\mathcal X}$ and the embedding calculation.
+The multiplicity of markings is finite, so the first
+least quotient of Theorem~\ref{cor:twominquot} is the
+identity. In that theorem $N$ is the kernel of restriction
+to $D$, $J$ is the pointwise stabilizer of $K$, and $U$
+is precisely the field used here since $U/K$ is separable
+and $D/U$ purely inseparable. We have
+\[
+                   I_1=\bigcap_{x\in\mathcal X} U_x
+                       = k(t,z_i^{p^{w_i^+}}:i\in I).
+\]
+For the intersection formula take monomials with exponents
+less than $P$ over $k(t,z_i^P:i\in I)$. Each $U_x$ is
+spanned by a subset of that basis, with the exponents
+in position $i$ divisible by $p^{w_{x,i}}$. Intersecting
+these subsets proves the formula. Thus the second quotient
+has field $I_1^B$ and degree $[U:I_1]$.
+
+A quotient identifying all the indicated composites must
+use a subfield of $K\cap D^\Pi=I_1^\Pi$. This field does
+give such a quotient. Normalize $(T/\Pi)^{(P)}$ in it,
+using the intermediate normalization from $Y$. The map
+from $T/\Pi$ to this normalization is a finite universal
+homeomorphism. Thus pullback from the quotient is an
+isomorphism for both cohomological tests, by comparison
+on $T$, and equality of composites suffices. Its degree
+is $[K:I_1^B][I_1^B:I_1^\Pi]$, the stated number.
+\end{proof}
+
+The numerical group construction is useful even though
+the intermediate varieties in this theorem need not be
+smooth. The realization controls all geometric markings
+and their degrees. It does not assert reducedness of
+the mapping schemes after a purely inseparable change
+of target.
+
+\subsection{Two different failures of multiplication}
+
+\begin{example}[Maxima in different components]\label{cor:weighteddihedral}
+Take the symmetry group of a square, acting on its four
+vertices $\mathcal X$ and on its four edges $I$. Give
+the two edges incident to the chosen vertex weight zero
+and the other two weight $e$. Write $q=p^e>2$.
+The point stabilizer has order two. An adjacent vertex
+has orbit size two and contributes one new edge. The
+opposite vertex is fixed and contributes both new edges.
+Thus the possible pairs of degrees for a second marking are
+\[
+ \begin{array}{c|ccc}
+   &\text{same}&\text{adjacent}&\text{opposite}\\ \hline
+   \text{separable}&1&2&1\\
+   \text{inseparable}&1&q&q^2\\
+   \text{total}&1&2q&q^2 .
+ \end{array}
+\]
+In particular $J_2=q^2<2q^2$, the product of the two
+separate maxima. Already three markings can attain both,
+and $J_s=2q^2$ for $s\ge3$. The first degree supporting
+three distinct maps supports all four, since any three
+vertices give all edges and have trivial common stabilizer.
+In fact the largest count at degree $d$ is four when
+$2q^2\mid d$, two when that test fails but $2q\mid d$
+or $q^2\mid d$, and one otherwise. For odd $p$ the optimal count four is prime to $p$,
+yet no degree prime to $p$ supports even two distinct
+maps in one fibre.
+\end{example}
+
+\begin{example}[Failure of log concavity]\label{cor:weightedcycle}
+Let $\Pi=\mathcal X=I=\mathbb Z/12$ with translation
+actions, and $o=0$. Give the set $A=\{0,1,3\}$ weight
+zero and its complement weight one. Write $v_s$ for
+the largest size of a union of $s$ translates of $A$.
+All separable joint degrees are one, and
+\[
+                    J_s=p^{v_s-3}.
+\]
+Here $v_1,\ldots,v_5$ are $3,6,9,10,12$. For the
+first three use the successive translates by $0,4,8$.
+For the last two use $0,2,3,7$ and then add $8$.
+For the upper bound with four translates, any four
+distinct starting points have four positive cyclic
+gaps summing to $12$, at least two of them at most
+three. Since $A-A$ contains $\pm1,\pm2,\pm3$, at least
+two different pairs of translates intersect. This
+costs at least two elements in the count with
+multiplicity, even when the two coincidences occur
+at one point. Repeating a translate cannot increase
+the maximum.
+Consequently
+\[
+         (J_1,J_2,J_3,J_4,J_5)=(1,p^3,p^6,p^7,p^9),
+                      \qquad J_4^2<J_3J_5 .
+\]
+This is a geometric example in every positive
+characteristic. In particular the assertion of
+Corollary~\ref{gen:jointconnected} for a connected
+block space cannot be extended indiscriminately to
+a disconnected one.
+\end{example}

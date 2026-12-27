@@ -1,0 +1,290 @@
+\section{Exact orders when the target varies}\label{sj:sharp}
+\roadmap{Can a bound for the jet order depend just on the dimensions,
+even for a smooth target with ample canonical bundle?}
+{Two sheets of a normalization coincide to a prescribed order
+along coordinate divisors. We retain that divisor inside a smooth
+double cover. On a fixed abelian source the component maps are
+isogenies or constants, which also gives the matching upper bound.}
+
+All varieties in this section are complex. We say that a list
+of jets separates maps \emph{within pullback fibres} if every
+pair with the same pullback and the same jets is equal. The
+list must work for all fibres simultaneously. Here the pullback
+is on ordinary integral cohomology in every degree.
+
+\begin{theorem}[Exact orders on smooth surfaces]\label{sj:surface}
+Fix an elliptic curve $E$. For each $N\ge1$ there is a smooth
+projective surface $Y_N$ with ample canonical bundle, finite of
+degree two over an abelian surface, for which the smallest order
+separating all maps $E\to Y_N$ at a single point is exactly $N$.
+This holds at every point and also within pullback fibres. The
+lower bound already holds for one fixed pullback and maps finite
+and birational onto their common image.
+\end{theorem}
+
+We give the construction in arbitrary dimension. The surface
+case will not need genericity of any of the horizontal slices
+except for smoothness of the total space.
+
+\subsection{A prescribed singular member}
+
+Let $A=E_1\times\cdots\times E_m$ be a product of elliptic curves
+with $m\ge1$. Take a nonzero point $\tau$ of order two in the
+first factor. Put $B=A/\langle\tau\rangle=\prod B_j$,
+write $b:A\to B$ for the isogeny and let $P$ denote the
+nontrivial line bundle of order two defining it. Fix
+$P^2\simeq\mathcal O_B$. In the total space of $P$ the equation
+$v^2=1$ then describes $A$, with deck transformation $v\mapsto-v$.
+Let $M$ be the external tensor product of the degree-one bundles
+$\mathcal O_{B_j}(0)$. Its product section $s$ vanishes simply
+on each coordinate divisor. In the total space of $M^N\otimes P$
+take
+\[
+                        W_N:\quad w^2=s^{2N}.
+\]
+The formula uses the fixed trivialization of $P^2$. There is a map
+\[
+             \nu:A\longrightarrow W_N,\qquad w=s^N v.
+\]
+It is an isomorphism over $s\ne0$ and finite, since both schemes
+are finite over $B$. The cover $W_N$ is flat over $B$ and
+generically integral, hence integral. It is projective,
+with normalization $A$, and contains no rational curve.
+
+\begin{proposition}[A full list of thresholds]\label{sj:pinch}
+For every integral source, jets at a very general tuple separate
+all maps to $W_N$ if
+\begin{equation}\label{sj:budget}
+                      \sum_{i=1}^r
+              \left\lceil\frac{q_i+1}{N}\right\rceil>m .
+\end{equation}
+If this fails, on the fixed source $A$ every tuple fails to
+separate even one fixed pullback fibre. The same lower bound
+holds on any integral source admitting a map to $A$ nonconstant
+in every coordinate, using the pullback attached to that map.
+In particular $m+1$ values and a single jet of order $mN$ are
+separately optimal for this target when sources are unrestricted.
+\end{proposition}
+\begin{proof}
+Condition \eqref{sj:budget} supplies either two points or a first
+derivative, so the maps to $B$ agree by the projection argument
+of Theorem~\ref{sj:main}. For distinct lifts their sections are
+opposites and the pullback of $s$ is nonzero. Locally the
+difference of their $w$-coordinates is a unit times the $N$th
+power of that pullback. Indeed the square of the local section
+is the corresponding $2N$th power, and the factor from $P$
+is a unit, which has a square root in the completed local ring
+at a smooth point.
+
+In each nonconstant coordinate the map to $B_j$ is smooth at
+every point tested, and takes pairwise distinct values there.
+These conditions hold for all maps simultaneously, since the
+maps modulo translation are countable. A constant coordinate
+cannot be zero for distinct lifts. At $x_i$ let $c_i$ count the
+coordinates equal to zero. The order of the difference is
+exactly $Nc_i$ if $c_i>0$, since the associated graded ring at
+a smooth point is a domain. For $c_i=0$ the values already
+differ. Each coordinate contributes at most once. Equality of
+all jets would therefore imply
+\[
+             \sum_i\left\lceil(q_i+1)/N\right\rceil
+                     \le \sum_i c_i\le m .
+\]
+
+Conversely fix $h:X\to A$ as in the statement. Assign disjoint
+sets of $\lceil(q_i+1)/N\rceil$ coordinates to the points. Choose
+a translation $a\in A$ making the corresponding coordinates of
+$b(h(x_i)+a)$ vanish. Then
+\[
+                  \nu(h+a),\qquad \nu(h+a+\tau)
+\]
+agree on the indicated neighbourhoods, since each vanishing
+factor belongs to the maximal ideal. They are distinct over the
+generic point. Their integral pullbacks are $h^*\nu^*$ for
+every $a$, since translations on $A$ are homotopic to the
+identity. Taking $h=1_A$ gives the assertions about the fixed
+source. One may also take a smooth curve in $A$ cut by
+sufficiently ample divisors, since each projection then has
+positive degree.
+\end{proof}
+
+\subsection{Making the ambient target smooth}
+
+Take $Z$ a product of $m$ elliptic curves, $z_0\in Z$ and $H$
+an external product of very ample line bundles on its factors.
+Set $T=B\times Z$ and $L=(M^N\otimes P)\boxtimes H$.
+Choose a trivialization of $H$ at $z_0$. We form the double cover
+\[
+        \pi:Y\longrightarrow T,\qquad w^2=\sigma,\qquad
+        \sigma\in H^0(T,L^2),\qquad
+        \sigma|_{B\times\{z_0\}}=s^{2N}.
+\]
+The inverse image of the prescribed slice is $W_N$, including
+its scheme structure.
+
+\begin{lemma}\label{sj:smooth}
+A general choice with this restriction gives a smooth integral
+projective $Y$ of dimension $2m$ with $K_Y=\pi^*L$ ample.
+\end{lemma}
+\begin{proof}
+The sections varying the equation are the tensor product of
+$H^0(B,M^{2N})$ with the sections of $H^2$ vanishing at $z_0$.
+They generate away from the slice, since each degree-$2N$
+factor on an elliptic curve is globally generated. Bertini
+gives smoothness of the branch divisor there. Along the slice
+only $\{s=0\}\times\{z_0\}$ needs inspection. The $m$ first
+normal derivatives can be chosen as arbitrary sections of
+$M^{2N}$ since $H^2$ separates first jets. Their common zero
+locus on $\{s=0\}$ is empty for general choices, by global
+generation and $\dim\{s=0\}=m-1$. This proves smoothness
+even at crossings of the coordinate divisors. The branch
+divisor is nonempty and reduced, so the generic equation is
+irreducible. The double cover is smooth by its local equation.
+Adjunction in the total space of $L$ gives $K_Y=\pi^*L$
+since $K_T$ is trivial. Finiteness proves projectivity and
+ampleness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sj:surface}]
+Use $m=1$, $E_1=E$ and choose the elliptic curve $Z$ not
+isogenous to $E$. The lower bound follows from the closed
+immersion $W_N\subset Y$ and the normalization maps in
+Proposition~\ref{sj:pinch}. For the upper bound, every map
+$E\to T$ is a translated homomorphism. Its first jet at any
+point determines it, and its $Z$-coordinate is constant.
+Distinct lifts of a constant map have distinct values. Otherwise
+the map to the horizontal elliptic curve is an \'etale isogeny
+followed by translation. On this curve the branch section
+either vanishes identically, giving just one lift, or has a
+zero divisor of degree $2N$. Its pullback has order at most
+$2N$ at each point. The two lifts differ by twice a square
+root, of order at most $N$ wherever they meet. Agreement
+through order $N$ is impossible.
+\end{proof}
+
+Taking products with fixed curves of genus at least two gives
+the same obstruction in every target dimension at least two.
+For a fixed positive source dimension one may take the product
+of $E$ with a fixed projective space and project to $E$. In
+particular the failure of a dimension-only order persists among
+smooth canonically polarized targets containing no rational
+curves.
+
+\begin{proposition}[The same thresholds on a smooth target]\label{sj:horizontal}
+Take the $2m$ elliptic factors of $T$ pairwise nonisogenous and
+$N\ge 2m$. For a general $\sigma$ as above, condition
+\eqref{sj:budget} is necessary and sufficient on the fixed
+source $A$ for separation at a very general tuple with target
+$Y$. This remains true within pullback fibres.
+\end{proposition}
+\begin{proof}
+A map $A\to T$ has constant $Z$-coordinate $z$. Its image
+in $B$ is a product $Q$ of some factors with the other
+coordinates fixed. Each varying component is a translated
+isogeny from the corresponding factor of $A$.
+Suppose $\dim Q=d>0$ and $z\ne z_0$. A lift implies that the
+restriction of $\sigma$ to $Q\times\{z\}$ is either zero or
+has even divisor, since the projection from $A$ to that slice
+is smooth and surjective.
+
+For fixed slice the restriction map from the affine space of
+allowed sections is surjective. Use a section on $Z$ vanishing at
+$z_0$ but not at $z$, and nonvanishing values on the fixed
+elliptic coordinates. The target vector space has dimension
+$(2N)^d$. Sections with even divisor, together with zero, lie
+in a finite union of cones of dimension at most $N^d$. Indeed
+their half divisors give square roots differing by two-torsion,
+and each such root is the product degree-$N$ bundle up to a
+degree-zero twist. The slices of a fixed type vary in dimension
+$2m-d$. The bad incidence is algebraic, as the finitely many
+square maps on the varying factors can be used in local
+trivializations of the fixed factors. Its codimension before
+varying the slice is at least
+\[
+                         (2^d-1)N^d>2m-d .
+\]
+Thus a general $\sigma$ avoids all these slices simultaneously.
+Every nonconstant map lands in $W_N$. The first jet or the two
+values supplied by \eqref{sj:budget} determine the projection at
+a very general tuple, including for constant maps. Now apply
+Proposition~\ref{sj:pinch} on the slice. The same pairs as there
+give necessity.
+\end{proof}
+
+\subsection{One set of points for a family of targets}
+
+There are two ways of varying the target. We can select new
+points for each fibre, or require one tuple to work in every
+fibre. For the second requirement the dimension of the base
+enters the count.
+
+\begin{theorem}[Simultaneous values]\label{sj:simultaneous}
+Fix a positive-dimensional integral complex source $X$ and
+a projective family $Y\to S$ over a variety of dimension $e$.
+In every integral fibre of dimension at most $n$ containing
+no rational curve, the same $n+e+1$ very general points of $X$
+distinguish all rational maps into that fibre. The assertion
+compares maps to the same fibre. For $n\ge1$ the number is
+sharp, even for morphisms from a fixed elliptic curve and
+comparison within integral pullback fibres.
+\end{theorem}
+\begin{proof}
+Choose a countable algebraically closed field of definition $k_0$
+for the data. For a given $s$ put $k_s=\overline{k_0(s)}$
+inside $\mathbb C$. By Corollary~\ref{pt:allchar-values},
+$n+1$ points jointly generic over $k_s$ suffice. In a tuple
+jointly generic over $k_0$, retain each successive point if
+it adds $\dim X$ to the transcendence degree over $k_s$ and
+the preceding retained points. Each rejection loses at least
+one unit even if we count the full preceding tuple. The total
+loss is at most $\operatorname{trdeg}_{k_0}k_s\le e$. Thus
+$n+1$ points remain for each $s$. The original tuple is chosen
+independently of $s$.
+
+For sharpness take $m=n$ and all $E_j$ equal to $E$, with the
+diagonal map $h:E\to A$. Use the family of the preceding
+construction of $W_N$, with $N=1$, varying only the section
+and its bundle. On $B$ multiply $s$ by the defining sections
+of the $e$ divisors
+\[
+                         z_1=t_j\qquad(1\le j\le e)
+\]
+parametrized by $(t_j)\in B_1^e$. These are the restrictions
+of Cartier divisors on the product with the base. Use the
+resulting divisor bundle in place of $M$, retaining $P$.
+The family is finite flat over $B\times B_1^e$ and each
+fibre is integral with normalization $A$. For any list of
+$n+e$ points choose $a$ so the first $n$ images of $h+a$
+meet their assigned coordinate divisors. Take $t_j$ to be
+the first coordinate of the projected image of the
+$(n+j)$th point. Both translates in Proposition~\ref{sj:pinch}
+now agree at every chosen point in this fibre. They still
+differ generically and have equal integral pullbacks.
+\end{proof}
+
+\begin{corollary}\label{sj:simjets}
+For the quasi-finite family of Corollary~\ref{sj:bounded}
+with base of dimension $e$, one very general tuple works
+simultaneously for all fibres if the sum of the $q_i+1$ left
+after deleting the $e$ largest is at least $L$.
+\end{corollary}
+\begin{proof}
+For each fixed fibre the exceptional tuples for a specified
+jet list are contained in a countable union of proper closed
+sets defined over $k_s$. Indeed one may parametrize maps by
+countably many finite type schemes over $k_s$ and project the
+constructible incidences of distinct pairs agreeing on the
+jets. To see this for a nonproper source and target, stratify
+finite affine covers by bounded presentations of the maps
+on finite principal open covers of the source charts.
+The covering, landing and compatibility conditions are
+constructible by elimination of quantifiers over algebraically
+closed fields. Equivalently, write each coordinate as a
+polynomial divided by a power of the chosen denominator and
+project the locus of failures of the defining equations or
+of compatibility. Jet equality is constructible on the smooth
+locus by taking principal parts. No projected incidence is
+dense, since a dense constructible set would contain an open,
+contradicting Theorem~\ref{sj:main} over $\mathbb C$. Now apply
+the preceding selection argument and use the remaining orders.
+\end{proof}

@@ -1,0 +1,292 @@
+
+\section{Separation of all maps to the five-node target}
+\label{cor:pencils}
+
+We now remove the last alternative in Theorem~\ref{cor:campfib}.
+We keep the surface $Y$, its elliptic curve $C$ and the chains of
+Proposition~\ref{srf:fourroot}. In particular $Y$ is the
+resolution of $W/\tau$. The two possibilities for $Y$ require
+different arguments.
+
+\begin{theorem}[Separation]\label{cor:separation}
+For every surface in Theorem~\ref{srf:camp} one has
+\[
+ \operatorname{Aut}(W)=\operatorname{Aut}(T)=\langle\tau\rangle,
+ \qquad A_T=1 .
+\]
+There are precisely two dominant rational maps $S\dashrightarrow T$.
+They are the finite morphisms $p,\tau p$, and their rational
+cohomological actions distinguish them. For fixed $T$ the number
+of isomorphism classes of such $S$ is four when $Y$ is birational
+to an Enriques surface, and two if $Y$ is rational.
+\end{theorem}
+
+We separate the arguments needed for the rational case from any
+existence claim. The numerical assertion in that case is conditional
+on the occurrence of the surface.
+
+\subsection{The two different kinds of reversed chain}
+
+Suppose to the contrary that $A_T$ contains an involution $\alpha$.
+Use the order $1,2,3$ in Lemma~\ref{cor:nodepattern}. The induced
+involution $\gamma$ on $Y$ has the following properties.
+\begin{enumerate}
+\item It fixes $b_1$ pointwise and preserves $a_1,c_1$ individually.
+\item It exchanges the ends in chains $2$ and $3$. The two fixed
+points on $b_2$ are isolated in $Y$, whereas the two fixed points
+on $b_3$ lie on fixed curves.
+\item The divisor $E_{23}=a_2+c_2+a_3+c_3$ has an actual half on
+$Y$.
+\end{enumerate}
+Indeed $N_1$ carries the identity or the restriction of $\tau$,
+so its quotient is fixed pointwise. For the two other curves the
+four points fixed by $\alpha$ or $\tau\alpha$ on each $N_j$ avoid
+the $\tau$-fixed pair. The quotient is \'etale at them, and the
+distinction follows from the entries $(0,0)$ and $(2,2)$.
+The last assertion follows by applying Proposition~\ref{cor:signseq}
+to $\alpha^*L-L$. In the Enriques case the three chains avoid
+the blowup centres and all these assertions hold on the minimal
+model $Z$ as well, by uniqueness of the smooth minimal model.
+
+\subsection{The three pencils on an Enriques model}
+
+Assume first that $Z$ is Enriques. By
+Theorem~\ref{srf:torsion} the class $h-Q_1$ is actually twice a
+line bundle, whereas $h-Q_2$ and $h-Q_3$ are only numerically
+twice such classes.
+
+\begin{lemma}\label{cor:threepencils}
+For each $j$ the numerical class $D_j=(h-Q_j)/2$ is primitive,
+nef and isotropic, and $D_j b_j=1$. It gives a genus-one pencil
+with connected fibres $|2D_j|$, independent of the choice of
+lift of $D_j$ to $\operatorname{Pic}(Z)$. An effective divisor
+numerically equivalent to $2D_j$ with connected support and
+multiplicities of greatest common divisor one belongs to this
+pencil.
+\end{lemma}
+\begin{proof}
+Numerical divisibility follows from the three numerical halves
+in the proof of Theorem~\ref{srf:torsion} and the fourth root.
+The numerical identities follow by direct intersection.
+Every irreducible curve perpendicular to $h$ is one of the nine
+roots. Otherwise expanding it in their rational basis of
+$h^\perp$, the inverse of each negative $A_3$ matrix gives
+nonpositive coefficients, which contradicts positive
+intersection with an ample class. On these nine roots $D_j$ is
+nonnegative. If an irreducible $V$ meets $D_j$ negatively, it
+must have negative square since $D_j$ is on the boundary of
+the positive cone containing $h$. Thus $V^2=-2$.
+Put $m=hV\ge1$. Then $Q_jV\ge m+2$. Projecting to the span
+of $h,Q_j$ gives
+\[
+              -2\le \frac{m^2-(Q_jV)^2}{4}\le -m-1 .
+\]
+Equality would force $m=1$ and $4V\equiv h-3Q_j$, impossible
+on intersecting with $b_j$. This proves nefness.
+
+Write $D$ for a lift. Riemann--Roch gives effective divisors in
+both $|D|$ and $|D+K_Z|$ since their negatives have negative
+$h$-degree. Their doubles give two different members of $|2D|$.
+The moving part of $|2D|$ is perpendicular to $D$, hence
+numerically proportional to $D$ by the index theorem, since it
+has nonnegative square. It is base point free by square zero.
+Its Stein base is $\mathbb P^1$ by irregularity zero. A fibre has
+class $mD$ numerically with $m=1$ or $2$, by primitivity.
+If $m=1$, a fibre $F$ has no multiple fibre in its pencil, since
+$Fb_j=1$. The effective divisor in $|F+K_Z|$ is vertical.
+On each fibre its coefficients are proportional to the full
+fibre multiplicities by the intersection matrix of a fibre.
+They are integral multiples because there are no multiple fibres.
+Thus the divisor must be one fibre, contradicting $K_Z\not\sim0$.
+Hence $m=2$ and $|2D|$ itself is the pencil. Its general member
+has genus one by adjunction. The same intersection matrix
+argument shows that a connected vertical divisor of class $2D$
+numerically and with coprime multiplicities is a whole fibre.
+\end{proof}
+
+Use the pencil for $D_1$. Its bisection $b_1$ is fixed pointwise,
+so $\gamma$ acts trivially on the base. Its eight displayed vertical
+curves are $a_1,c_1$ and the two remaining chains. They have
+independent negative definite classes. Since $D_1^\perp/\mathbb QD_1$
+has dimension eight, every reducible fibre has exactly one
+component beyond the displayed ones in that fibre. Indeed the
+components of each reducible fibre contribute their number less
+one to this quotient, independently across the fibres. No fibre
+can be composed entirely of the displayed negative definite
+curves.
+
+Consider the fibre containing $a_2,b_2,c_2$, and write $d$ for
+its one extra component. It is a smooth rational $(-2)$-curve
+by adjunction, preserved by $\gamma$. The two intersections
+$da_2,dc_2$ are equal. The possibilities can be read directly
+from the intersection equations of a fibre.
+\begin{itemize}
+\item If the intersections are positive, the four curves form a
+cycle with all four multiplicities equal and no other components.
+Indeed their sum already has nonnegative square, so all four
+edges are simple and there are no other intersections by
+negative semidefiniteness and connectedness. At multiplicity one
+a fixed point of $b_2$ away from the two ends is a smooth point
+of the map to the base. Its normal multiplier is one, contrary
+to isolation. The multiplicity divides two by the bisection.
+At multiplicity two one has $b_1d=1$ and
+\[
+ h-Q_2\sim Q_1+2(a_2+b_2+c_2+d)-Q_2
+             =a_1+2b_1+c_1+a_2+c_2+2d .
+\]
+The right side is connected with coprime multiplicities.
+Lemma~\ref{cor:threepencils} would make $h-Q_2$ actually
+divisible by two, a contradiction.
+\item Otherwise $d$ meets $b_2$ once. Indeed it must meet the
+chain, and a double edge would already have semidefinite
+matrix on two vertices. If the multiplicity of $a_2$ is $m$,
+those of $c_2,b_2,d$ are $m,2m,2m$. There must be other
+neighbours of $d$ contributing $2m$ to its fibre equation.
+If the third chain occurs, it must meet $d$ just at $b_3$.
+Attachment at both ends would already give a cycle, and
+attachment at just one end is excluded by symmetry. Its
+central multiplicity is then $2m$, leaving no other vertices.
+At $d\cap b_2$ isolation forces $\gamma$ to act nontrivially
+on $d$. At $d\cap b_3$ its two tangent eigenvalues would
+therefore both be $-1$, contradicting the fixed curve there.
+If the third chain is absent, the two remaining vertices
+$a_1,c_1$ must both occur, each with multiplicity $m$. Then
+$d$ has three separate fixed points, the intersections with
+$b_2,a_1,c_1$. This forces pointwise fixation, again contrary
+to isolation on $b_2$.
+\end{itemize}
+This excludes $\alpha$ on the entire Enriques branch.
+
+\subsection{A weak del Pezzo surface in the rational case}
+
+Suppose now that $Y$ is rational. The following reduction is a
+specialization of the adjoint construction in
+\cite[Section 3, Lemma 3.12]{srf:CMP}. The three chains specify
+which contractions occur. Write $K=K_Y$ and
+\[
+       F=2K+C,\qquad M=K+F,\qquad G=K+M .
+\]
+The double cover gives $\rho^* F\sim 2\nu^*K_W$. Thus $F$ is
+nef and big with $F^2=4$, $KF=0$, and $K^2=-2$.
+The ten roots span the orthogonal complement of $K,F$.
+
+\begin{lemma}\label{cor:rationalmodel}
+There is a unique $(-1)$-curve $E$ with $ME=0$. It meets just
+one end of one of the three chains and no other vertex of the
+ten roots. Contracting $E$ and this chain gives a smooth weak
+del Pezzo surface $U$ of degree two. Its entire configuration
+of $(-2)$-curves is the remaining $2A_3+A_1$. The image $C_0$
+of $C$ belongs to $|-4K_U|$, avoids the configuration, and has
+multiplicity three at each of the four consecutive centres of
+the inverse blowups. Its final strict transform is smooth
+elliptic.
+\end{lemma}
+\begin{proof}
+By Riemann--Roch and vanishing, $h^0(M)=3$. A negative
+intersection with $M$ would give a component of negative square
+in an effective representative of $M$, necessarily a $(-1)$-curve
+$D$ with $FD=0$ by adjunction. Its projection onto
+$\langle K,F\rangle$ is $K/2$, leaving square $-1/2$ in the
+dual of the root lattice. For an irreducible curve distinct
+from the roots the intersections with them are nonnegative
+integers. The inverse positive $A_3$ Cartan matrix is
+\[
+ \frac14\begin{pmatrix}3&2&1\\2&4&2\\1&2&3\end{pmatrix}.
+\]
+The only possibility is the single $A_1$ with intersection one,
+so $2D\equiv K-T_0$. Numerical and linear equivalence agree on
+$Y$, contradicting the noneffectivity of $K$. Thus $M$ is nef,
+and $M^2=2$, $KM=-2$.
+
+Now $h^0(G)=1$ by the same calculation, $MG=0$ and $KG=-4$.
+Some component $E$ has negative canonical intersection. The
+index theorem makes it a $(-1)$-curve with $FE=1$. Projection
+onto $\langle K,F\rangle$ gives $K/2+F/4=G/4$, leaving
+square $-3/4$. The displayed matrix shows that $E$ meets one
+end once and nothing else. After relabelling this chain as the
+first and choosing the notation for its ends, one has
+\[
+                 G\sim4E+3a_1+2b_1+c_1 .
+\]
+This is a reorientation for the intersection calculation only.
+Any other $M$-orthogonal $(-1)$-curve has negative intersection
+with $G$ and so would be another component, which proves
+uniqueness. Successively contract $E,a_1,b_1,c_1$. Their total
+relative canonical divisor is $G$. For the contraction
+$\mu:Y\to U$ the identity $G=K+M$ gives $M\sim-\mu^*K_U$.
+The seven remaining roots are disjoint from the contraction and
+span $K_U^\perp$. The inverse Cartan matrices again exclude
+any additional irreducible $(-2)$-curve. Finally
+$C\sim G-4K\sim-4\mu^*K_U-3G$. In total exceptional classes
+all four multiplicities are three, as asserted.
+\end{proof}
+
+\begin{lemma}\label{cor:rationalplane}
+The anticanonical model of $U$ is the double plane
+\[
+                   w^2=xz(xz-y^2)
+\]
+in weights $1,1,1,2$. Every involution preserving each of the
+two $A_3$ points commutes with an automorphism exchanging them.
+\end{lemma}
+\begin{proof}
+Here is the argument for the double-plane description. The
+system $|A|=|-K_U|$ has three sections by vanishing and
+Riemann--Roch. Its moving part $L$ satisfies $0<AL\le2$,
+$0\le L^2\le2$. Square zero is impossible, as $L$ would then
+be at least twice a fibre with $A$-degree one, contrary to
+adjunction. Square one forces $AL=2$ by the index theorem,
+also violating parity. At square two equality in the index
+theorem forces $L\equiv A$, so there is no fixed part.
+If base points remained, the resolved moving system would
+have square zero or one. Square zero would make $A$ divisible
+numerically by an integer at least two, impossible by $A^2=2$.
+Square one gives a birational morphism to the plane after a
+single simple blowup. Its general line has genus zero, whereas
+the simple blowup preserves the arithmetic genus one of $A$.
+
+The Stein factor of this free system is a normal double plane
+with just the specified rational double points. Finiteness over
+the smooth plane and the Cohen--Macaulay property give flatness.
+The canonical formula and crepancy make the reduced branch a
+quartic. Its singularities are two plane $A_3$ points and one
+node, as is seen locally by completing the square in the
+double-cover equation. Their total genus drop is five.
+A reduced plane quartic of arithmetic genus three with these
+singularities must have three rational components. Indeed at
+least three components are needed, and four lines cannot have
+a tacnode. Hence it consists of a smooth conic and its two
+tangents. This gives the equation.
+
+A projectivity preserving the two contacts individually preserves
+the conic and is diagonal of the form
+$[x:y:z]\mapsto[\lambda x:y:\lambda^{-1}z]$ in these coordinates.
+An involution has $\lambda=\pm1$ and lifts with $w\mapsto\pm w$.
+Each lift commutes with interchange of $x,z$. These identities
+persist on the minimal resolution.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cor:separation}]
+In the rational case $\gamma$ preserves the unique curve $E$
+of Lemma~\ref{cor:rationalmodel}. Hence the chain at $E$ cannot
+have its ends exchanged. This is chain $1$ and the contraction
+is equivariant. The resulting automorphism on $U$ preserves
+each of the two remaining chains. Lemma~\ref{cor:rationalplane}
+identifies its local actions near their central curves, contrary
+to isolation on one and fixation along curves on the other.
+Together with the Enriques argument this proves $A_T=1$.
+
+In the rational case $G=4K+C$ is congruent modulo twice the
+Picard group to $a_1+c_1$. Since $C+\sum(a_i+c_i)$ is even,
+$E_{23}$ has an actual half. The other two pairs cannot have
+halves by their odd intersection with $E$. Thus
+Proposition~\ref{cor:signseq} gives two invariant roots. In
+the Enriques case Theorem~\ref{srf:torsion} gives four. Apply
+Corollary~\ref{cor:campnum} and Theorem~\ref{cor:campfib}.
+\end{proof}
+
+The two kinds of uniqueness should be distinguished. Even in
+the explicit case with four different source surfaces, fixing
+the source and one pullback determines the map to $T$ uniquely.
+On the same source the pullback of an automorphism determines
+it only up to the deck involution.

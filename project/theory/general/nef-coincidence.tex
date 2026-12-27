@@ -1,0 +1,209 @@
+\section{A prescribed point and a second value}
+\label{nf:section}
+\roadmap{When may one prescribe the first point in advance and
+use just one further value, irrespective of the dimension of
+the target?}
+{We study the inverse image of a closed subscheme with nef
+conormal sheaf. A small extension of a punctual scheme gives a
+homomorphism from that sheaf to a trivial line. On a proper
+parameter space such a homomorphism cannot acquire a zero.
+Applied to the diagonal, this gives rigidity of the whole
+local equalizer.}
+
+Work over an algebraically closed field $k$ of arbitrary
+characteristic. Call a coherent sheaf nef if every line bundle
+quotient of its pullback to a smooth projective curve has
+nonnegative degree. We use this definition also for sheaves
+which are not locally free. A homomorphism from a nef sheaf
+to the trivial line bundle on a connected reduced projective
+scheme is either zero or surjective. On a smooth projective
+curve its nonzero image is the ideal of an effective divisor
+and must have degree zero. On an integral projective variety
+one can test any two closed points on a connected chain of
+projective curves, passing to their normalizations. For
+example one may cut by successive general high degree
+hypersurfaces through the points and use Bertini irreducibility
+until dimension one. For a reducible parameter use a chain
+of components.
+
+\begin{theorem}[Constancy along a common fibre]\label{nf:formal}
+Let $Z\subset W$ be a closed subscheme with nef conormal
+sheaf $\mathcal I_Z/\mathcal I_Z^2$. Let $P$ be connected,
+reduced and projective, $X$ a scheme of finite type over $k$
+and $F:P\times X\to W$ a morphism. Write $D=F^{-1}(Z)$ and
+let $D_p$ be its scheme fibre in $X$. Set
+\[
+                       V=\bigcap_{p\in P(k)}D_p
+\]
+with the scheme structure given by the sum of the ideals.
+Then $P\times V$ is both open and closed in $D$. In particular
+\begin{enumerate}
+\item at every common point $x$ the ideals of all the $D_p$
+in $\mathcal O_{X,x}$ agree;
+\item on a neighbourhood of $V$ in $X$ one has
+$D=P\times V$;
+\item if some $D_p$ is proper in an integral $X$ and $V$ is
+nonempty, the projection of $D$ to $X$ is a proper closed subset.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First $P\times V\subset D$. Indeed functions on a product of
+affine opens of $P$ and $V$ are detected on the fibres over
+closed points of $P$, by expanding in linearly independent
+functions on the second open and using reducedness of $P$.
+This works even for a nonreduced $V$. The intersection defining
+$V$ is already a finite intersection by Noetherianity.
+
+Fix a closed point $x$ of $V$ and any finite local subscheme
+$Q\subset X$ supported at $x$. We claim that if $Q\subset D_p$
+for one closed $p$, then $P\times Q\subset D$. Proceed by
+induction on the length, starting with the common point.
+Remove a one-dimensional ideal $J$ in the socle of
+$\mathcal O_Q$ to get a subscheme $Q'$ of length one less.
+Since $P\times Q'$ maps into $Z$, pullback of the ideal on
+$P\times Q$ induces
+\[
+ F_x^*(\mathcal I_Z/\mathcal I_Z^2)
+                         \longrightarrow J\otimes_k\mathcal O_P .
+\]
+Indeed the target ideal is killed by the maximal ideal of
+$\mathcal O_Q$ and has square zero. The homomorphism vanishes
+at $p$, so it vanishes everywhere by nefness. This proves
+the claim.
+
+Take $Q$ in turn to be every truncation of every $D_p$ at
+$x$. The claim and Krull intersection give equality of all
+the ideals in $\mathcal O_{X,x}$, hence equality with the
+ideal of $V$. The quotient
+$\mathcal I_{P\times V}/\mathcal I_D$ restricts to zero
+at $(p,x)$ on the fibre over $p$, since the ideal of the
+product restricts to the ideal of $V$. Nakayama's lemma
+shows that this quotient is zero near $P\times V$. Thus
+the inclusion there is an equality of schemes. Project the
+closed complement of $P\times V$ in $D$ to $X$. Its image
+is closed by properness and disjoint from $V$. This proves
+the second assertion and then the third by irreducibility.
+\end{proof}
+
+\begin{corollary}[Equalizers]\label{nf:equal}
+Let $Y$ be a projective variety with nef $\Omega^1_{Y/k}$.
+If two families $F,G:P\times X\to Y$ as above agree at a
+given $x$ for every parameter, the components of their
+scheme equalizers through $x$ are constant in the family.
+If $X$ is integral, either the two families agree everywhere
+or there is a dense open of $X$ on which they disagree
+at every parameter.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{nf:formal} to the diagonal of $Y$, whose
+conormal sheaf is $\Omega^1_{Y/k}$. The open and closed
+assertion applies to the common part as a scheme, so it
+includes every connected component of every fibre meeting it.
+\end{proof}
+
+\begin{theorem}[Two values for a nef cotangent sheaf]\label{nf:two}
+Let $Y$ be projective with nef cotangent sheaf and $X$
+an integral variety of positive dimension. Prescribe any
+$x\in X(k)$. Then $x$ and a very general point of $X$
+distinguish all rational maps to $Y$ defined at $x$, in
+particular all morphisms. One may always take $x$ smooth
+to include every rational map.
+
+If $X$ is proper, evaluation at these two points is a
+monomorphism on the scheme of morphisms. It is a closed
+immersion on every finite union of connected components.
+On such a union one may choose the second point in a dense
+open of $X$.
+
+For $X,Y,x$ defined over an algebraically closed subfield
+$k_0$ one can find such a second point as soon as
+$\operatorname{trdeg}_{k_0}k\ge1$. It still works over every
+algebraically closed extension. When $X$ is smooth projective,
+one may use a geometric generic point over $k_0$ of any
+smooth connected complete intersection curve through $x$
+cut by ample divisors over $k_0$.
+\end{theorem}
+\begin{proof}
+A rational curve in $Y$ would give on its normalization
+a nonzero homomorphism from the pulled back cotangent sheaf
+to $\mathcal O_{\mathbb P^1}(-2)$, impossible. Here the
+differential is nonzero at the generic point by birationality
+onto the curve. Lemma~\ref{pt:surface-extension} thus applies.
+
+Take $X$ smooth projective. As in
+Corollary~\ref{pt:allchar-values}, there are countably many
+projective families covering the scheme of morphisms on
+geometric points. We may use the reductions of its irreducible
+components. For each pair form the fibre product of parameters
+over evaluation at $x$. Take its reduced connected components
+as $P$. Discard those on which the two maps agree identically.
+By Corollary~\ref{nf:equal} the projection of the coincidence
+locus to $X$ is proper closed on every remaining component.
+More precisely, for each such component it is the union of
+a proper common subscheme through $x$ and a closed subset
+disjoint from it.
+
+For the very general assertion simply exclude the countably
+many proper closed images just obtained.
+
+Now let $C$ be a smooth connected complete intersection
+curve through $x$, cut out by ample divisors $H_i$, or $X$
+itself in dimension one. Restriction to $C$ is injective on
+morphisms from $X$. Indeed if two maps agree on $C$ and
+through order $l-1$ along it, the next difference is a map
+\[
+   f|_C^*\Omega^1_{Y/k}\longrightarrow
+    \mathcal I_C^l/\mathcal I_C^{l+1}
+      =\operatorname{Sym}^l\!\left(
+                        \bigoplus_i\mathcal O_C(-H_i)\right)
+                  \qquad(l\ge1).
+\]
+It is zero since the target is a sum of negative line bundles.
+Induction and Krull intersection give equality. Thus none of
+the common equalizers for the remaining components contains
+$C$. The other closed subset for each component misses $x$.
+By irreducibility the entire bad image meets $C$ in a finite
+set. Carry out the construction over $k_0$. Such curves exist
+by Bertini, choosing sufficiently ample hypersurfaces through
+the designated smooth point. Every bad image is defined over
+$k_0$, and the argument uses proper projections, so it excludes
+bad pairs also after algebraically closed field extension.
+The asserted geometric generic point suffices.
+
+For arbitrary $X$ take a proper compactification and a
+smooth projective alteration of it, with a chosen point over
+$x$. On the alteration all rational maps extend. Over a dense
+open of $X$ the alteration is finite, so the proper closed
+exceptional sets upstairs have nondense image there. For the
+field assertion choose the complete intersection curve upstairs
+to meet this open. Both the alteration and the marked lift can
+be taken over $k_0$. Equality at the two images implies equality
+upstairs and therefore on $X$.
+
+For proper $X$ precomposition with the alteration is a
+closed immersion by Proposition~\ref{gen:closed-descent}.
+Thus every finite union of connected components is projective.
+Evaluation at $x$ alone is unramified. A tangent vector in
+its kernel is a homomorphism $f^*\Omega^1_{Y/k}\to\mathcal O_X$
+vanishing at $x$, hence zero after pullback to the alteration
+and then on $X$. On the chosen union the two-point test is
+proper, injective on closed points and unramified. It is
+finite, with every closed fibre empty or a reduced point, so
+Nakayama's lemma makes it a closed immersion. This implies
+the monomorphism assertion since a pair of points of the
+scheme of morphisms lies in a finite union of components,
+which are open. Only finitely many bad images need be excluded
+for a given finite union.
+\end{proof}
+
+\begin{example}[The hypotheses on the second point]\label{nf:examples}
+On an abelian variety the identity and the constant map to
+the prescribed point show that one value does not suffice.
+One cannot use the generic point of an arbitrary curve through
+the first point. A projection $E\times E\to E$ to an elliptic
+factor is constant on each fibre. Over $\overline{\mathbb F}_p$
+no finite set of actual points on $E$ works for maps $E\to E$.
+A nonzero multiplication kills every point in a given finite
+set. These examples separate the geometric generic assertion
+from the existence of a rational tuple.
+\end{example}

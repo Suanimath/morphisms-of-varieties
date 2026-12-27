@@ -1,0 +1,572 @@
+\section{Plane ideals and arbitrary infinitely near centres}
+\label{srf:markedideals}
+\roadmap{Which extra information do arbitrary infinitely near centres impose
+on maps to an elliptic quotient?}{We encode all exceptional curves by finitely many ideals on the
+original surface. Their orders on formal arcs determine a common
+local parameter, a finite group of allowed leading coefficients and
+a rational order of contact at each constrained mark. A residue
+calculation on the curve then decides whether the number of maps is
+bounded.}
+
+Fix the quotient $Q$ of Theorem~\ref{srf:markedproduct}. A further
+blowup may distinguish maps that agree on all the exceptional
+classes of the previous model. We determine the optimum for a given
+sequence by reducing it to a problem on the curve $C$.
+
+\subsection{A curve criterion with higher contact}
+We first prescribe the contact data without referring to a surface.
+The trace argument for a gap extends to a specified principal part.
+Its obstruction to coming from a global function is detected by one
+coefficient of a holomorphic differential.
+
+Keep $C,S$ from Theorem~\ref{srf:markedbound}. At each
+$p\in S$ we may either impose just equality of the divisors
+$f_i^*p$, or impose in addition the following data. Choose
+a local parameter $w_p$, a positive integer $k_p$ and a
+positive rational number $R_p$. In the latter case call
+the mark active. At each point $t$ of the common divisor,
+of multiplicity $e$, require
+\begin{equation}\label{srf:jetrelation}
+     \operatorname{ord}_t
+       \left(\frac{f_i^*w_p}{f_j^*w_p}-\zeta\right)\ge eR_p
+       \qquad\text{for some }\zeta\in\mu_{k_p}.
+\end{equation}
+The root may depend on the pair and the point. These data
+involve only finitely many coefficients of the parameter.
+Write $N_{\rm cont}$ for the optimum with these requirements.
+The integer-valued order is compared literally with the
+rational number on the right. In particular the precision
+is multiplied by the ramification index. This convention
+makes the test preserved and reflected by finite pullback.
+
+\begin{theorem}[Contact and principal parts]\label{srf:contact}
+For no active marks use Theorem~\ref{srf:markedbound}.
+With an active mark and at least two marked points the
+optimum is finite. Suppose there is exactly one marked
+point $p$, active with data $(w,k,R)$. Put
+\[
+                     r=\max\{0,\lfloor k-R\rfloor\}.
+\]
+Then $N_{\rm cont}$ is infinite if and only if $R\le k$
+and there is a function $u$ on $C$ regular away from $p$
+with Laurent expansion
+\begin{equation}\label{srf:principal}
+                        u=w^{-k}+O(w^{-r}).
+\end{equation}
+In all other single active point cases $N_{\rm cont}\le k$.
+
+Whenever the optimum is finite, it is the degree of a
+universal finite map $\tau:C\to C_0$ that is totally ramified
+at all the marked points. More explicitly, a finite map
+of degree $d$ out of $C$ is followed by a further map giving
+$\tau$ precisely when it is totally ramified at those points
+and satisfies the following conditions at each active $p$.
+One has $d\mid k_p$, and in a parameter $z$ in which the
+map has the local form $z\mapsto z^d$,
+\begin{equation}\label{srf:jetquot}
+       \operatorname{ord}_z
+              \big(w_p(\xi z)-\xi w_p(z)\big)\ge 1+R_p
+                     \quad\text{for every }\xi\in\mu_d .
+\end{equation}
+The marked conditions on two maps are equivalent to equality
+of their composites with $\tau$.
+\end{theorem}
+
+\begin{proof}
+The assertion with at least two marks follows by weakening
+the contact test to \eqref{srf:leading}. We treat one active
+point.
+
+\emph{When the principal part exists.}
+If $R\le k$, use the projections of a fibre product of
+distinct additive translates of $u$, as in
+Theorem~\ref{srf:markedbound}. For two projections the
+difference of the composites with $u$ is constant. Writing
+$w_i=f_i^*w$ at any common pole of order $ke$, we get
+\[
+           (w_i/w_j)^k=1+O(t^{e(k-r)})
+\]
+in a local parameter $t$. Since $k-r\ge R$ and $\mu_k$
+is reduced, this proves \eqref{srf:jetrelation}. If instead
+$R>k$, then $r=0$. In any admissible list,
+$w_i^{-k}-w_j^{-k}$ vanishes to positive order at the
+points above $p$ by \eqref{srf:jetrelation}. The regular
+parts of the two composites with $u$ have the same value
+there. Their difference is therefore a global regular
+function vanishing at a point, so all $u f_i$ agree. This
+bounds the list by $\deg u=k$.
+
+\emph{The obstruction to the principal part.}
+Suppose no function as in \eqref{srf:principal} exists.
+There is then a holomorphic differential in
+\[
+                        V=H^0(C,K_C(-rp))
+\]
+whose coefficient at $w^{k-1}dw$ is nonzero. Indeed take the
+space of principal parts of order at most $k$, modulo those
+of order at most $r$. The residue pairing against $V$
+annihilates the images of global functions with poles only
+at $p$ of order at most $k$. These images are exactly the
+annihilator, by Riemann--Roch. Explicitly their dimension is
+\[
+           h^0(kp)-h^0(rp)
+               = k-r-\dim V+h^0(K_C(-kp)),
+\]
+and $H^0(K_C(-kp))$ is the kernel on the differential
+side. Apply the pairing to the missing principal part
+$w^{-k}$.
+
+Let $\ell$ be the nonzero coefficient functional just found.
+For an admissible list of common degree $d$ use again the
+operators $T_i=f_i^*$ on holomorphic differentials. We claim
+\[
+  T_1^*T_i(V)\subset V,\qquad
+                   \ell(T_1^*T_i\omega)=d\ell(\omega)
+                                   \quad(\omega\in V).
+\]
+At a point above $p$ choose $t$ with $w_1=t^e$. Then
+$w_i=\zeta t^e(1+O(t^{eR}))$ with $\zeta^k=1$.
+The pullback of $w^{j-1}dw$, $j\ge r+1$, has leading
+term $e\zeta^j t^{ej-1}dt$, with all other terms of order
+at least $e(j+R)-1>ek-1$. Taking the local trace as in
+Theorem~\ref{srf:markedbound} proves the claim after summing
+over the points. Choose a nonzero $\omega$ in $V$ orthogonal
+to the kernel of $\ell$ there. The norm bound
+$\|T_1^*T_i\|\le d$ forces $T_i\omega=T_1\omega$.
+A local primitive of $\omega$ has order at most $k$ after
+subtracting its value at $p$, since $\ell(\omega)\ne0$.
+The argument with germs bounds the list by $k$.
+
+\emph{The quotient.}
+The conditions \eqref{srf:jetrelation} are transitive by
+multiplication of units. They are preserved and reflected
+by passing to a finite common cover, since both the order
+and $e$ scale by its local ramification index. The proof of
+Theorem~\ref{srf:markedquot} therefore gives the universal
+quotient in every finite case. On a Galois closure of a
+totally ramified map of degree $d$, the ratios of the local
+parameters $z$ run through $\mu_d$. In the parameter $w_p$
+the leading ratios are still those roots. The remaining
+order condition is exactly \eqref{srf:jetquot}, by dividing
+by $w_p(z)$ and multiplying orders by the local index of
+the further cover. This also proves sufficiency for all
+pairs with the same composite, and hence the factorization
+criterion.
+\end{proof}
+
+\subsection{A local calculation for plane ideals}
+To extract contact data from a sequence of blowups we must compare
+the orders of several ideals on the same arcs. Keep the first
+coordinate of an arc fixed and change the second. We classify the
+substitutions preserving every order by studying the balls on which
+each ideal has at least a specified order.
+
+Fix a finite nonempty list of primary ideals $J$ for the
+maximal ideal of $\mathbb C[[x,z]]$. Consider the field
+\[
+              K=\bigcup_{d\ge1}\mathbb C((z^{1/d})),
+                           \qquad v(z)=1
+\]
+of formal Puiseux series, with $v(0)=+\infty$. This field is
+algebraically closed by the Newton--Puiseux theorem. In this
+setting the fact also follows immediately from the structure
+of finite extensions of the complete discrete valuation
+field $\mathbb C((z))$. Such an extension has residue field
+$\mathbb C$ and a uniformizer $t$ with $z=t^e$ after taking
+an $e$th root of a unit, and completion gives the Laurent
+expansion in $t$. For $a\in K$ with $v(a)>0$ set
+\[
+          F_J(a)=v(J(a,z))=\min_{P\in J}v(P(a,z)).
+\]
+For $z'\in K$ of order one we can similarly evaluate
+$v(J(a,z'))$.
+
+\begin{lemma}[Simultaneous preservation of the orders]
+\label{srf:planeorders}
+The condition
+\begin{equation}\label{srf:planecondition}
+       v(J(a,z'))=F_J(a)\quad
+            \text{for every listed }J\text{ and every }v(a)>0
+\end{equation}
+either holds for all $z'$ of order one, or is equivalent
+to a single condition
+\begin{equation}\label{srf:planerotation}
+        v\big(w(z')/w(z)-\zeta\big)\ge R
+                   \quad\text{for some }\zeta\in\mu_k ,
+\end{equation}
+where $R>0$ is rational, $k>0$ is an integer, and $w$ is an
+ordinary local parameter which may be chosen polynomial
+in $z$. The same parameter and precision work simultaneously
+for the whole list.
+\end{lemma}
+
+\begin{proof}
+\emph{The sets of a given order.}
+Write $B(c,l)=\{a:v(a-c)\ge l\}$ for a closed ball, with
+rational radius exponents $l$. Choose $M$ with
+$(x,z)^M\subseteq J$ for every ideal. We can use finite
+polynomial generating sets, by truncation and inclusion of
+the monomials of degree $M$. Each $F_J$ is at most $M$.
+For $0<s\le M$ rational the locus $F_J(a)\ge s$ is a
+finite union of disjoint closed balls. Indeed the generator
+$x^M$ first restricts to $v(a)\ge s/M$. For any generator
+of positive $x$-degree factor it over $K$ as
+$P(x,z)=b\prod_j(x-c_j)$. When $c_i$ is a closest root,
+\[
+        v(P(a,z))=v(b)+
+                    \sum_j\min\{v(a-c_i),v(c_i-c_j)\}.
+\]
+For each $i$ the same right side is a lower bound without
+the closest-root assumption. Hence the condition for $P$
+is a union of balls at these roots. Intersect the resulting
+finite unions, using that two intersecting balls are nested.
+A constant polynomial in $x$ gives only a restriction on $s$.
+The resulting maximal balls are unique, since the infinite
+residue field prevents a ball from being covered by finitely
+many proper subballs.
+
+Call a ball noncentral if $l>v(c)$, so it does not contain
+zero. Over all these level sets and ideals put
+\[
+                  R=\sup_{B(c,l)\ {\rm noncentral}}(l-v(c)),
+\]
+using zero for an empty family. This is a finite rational
+number. Indeed all centres come from the finite set of
+roots and zero. The radius exponents of the constituent
+balls are piecewise affine functions of $s$ with rational
+coefficients and finitely many rational break points by
+the minimum formula. Intersections and containments are
+decided by comparisons of those functions and the finitely
+many orders of differences of centres. Thus only finitely
+many bounded rational intervals and their endpoints enter
+the supremum.
+
+\emph{Substitutions tangent to the identity.}
+Every $z'$ of order one is $\sigma(z)$ for a
+valuation-preserving $\mathbb C$-automorphism of $K$.
+Indeed in a suitable $\mathbb C((z^{1/d}))$ a chosen $d$th
+root of $z'$ is another uniformizer. Make the change of
+uniformizer there and extend it to compatible further roots.
+Let $\mathcal G$ be the group of these automorphisms preserving
+all the functions $F_J$. Since
+\[
+       v(J(a,\sigma z))=F_J(\sigma^{-1}a),
+\]
+condition \eqref{srf:planecondition} says $\sigma\in\mathcal G$.
+The group contains every automorphism fixing $z$.
+
+Suppose $\sigma z=z(1+b z^r+\cdots)$ with $r>0$, $b\ne0$.
+By composing on the right with an automorphism fixing $z$,
+we may use the lift for which the leading coefficient of
+every $\sigma(z^{1/d})/z^{1/d}$ is one. For every $c\ne0$
+of positive order and every positive integer $j$,
+\begin{equation}\label{srf:ballmove}
+             v(\sigma^j c-c)=v(c)+r .
+\end{equation}
+In fact if $c$ starts with $a z^u$ the first changed term
+has coefficient $j a u b$, nonzero in characteristic zero.
+If $\sigma\in\mathcal G$, it permutes the finitely many
+maximal balls of each level set. Some power must return a
+given ball to itself. Formula \eqref{srf:ballmove} then
+requires $r\ge l-v(c)$ for each noncentral ball. Conversely
+$r\ge R$ makes this lift fix every ball. We obtain the exact
+criterion $r\ge R$ for such $\sigma$. If $R=0$ all balls
+are central, and every valuation-preserving substitution
+works, even with arbitrary leading coefficient.
+
+\emph{The finite group of leading coefficients.}
+Assume $R>0$. Choose a noncentral ball with $v(c)=a/b>0$
+in lowest terms. Any $\sigma\in\mathcal G$ permutes its
+finite list of possible image balls at that level. Since
+$l>v(c)$ their centres fix the leading coefficient of
+$\sigma c$ up to a finite set. The $b$th power of the ratio
+of leading coefficients of $\sigma c$ and $c$ equals the
+$a$th power of the leading coefficient of $\sigma z$.
+Thus the group of leading coefficients of $\sigma z$ is a
+finite cyclic group $\mu_k$.
+
+For each $\lambda\in\mu_k$ choose $\sigma_\lambda\in\mathcal G$
+with that leading coefficient. By the tangent calculation,
+all substitutions with leading coefficient $\lambda$ that
+belong to the group are exactly those agreeing with
+$\sigma_\lambda z$ in orders strictly below $1+R$. In fact
+apply that calculation to the quotient of two substitutions.
+Every coefficient below $1+R$ is fixed by left composition
+with arbitrary automorphisms fixing $z$. Therefore all
+exponents occurring below this threshold are integers,
+as seen by rotating the fractional powers of $z$. Denote
+the truncated polynomials by $g_\lambda(z)$. These ordinary
+jets form a cyclic group under substitution modulo terms of
+order at least $1+R$. The polynomial
+\[
+                w(z)=\frac1k\sum_{\lambda\in\mu_k}
+                                     \lambda^{-1}g_\lambda(z)
+\]
+has derivative one at the origin, and
+$w(g_\lambda(z))=\lambda w(z)$ modulo those same terms.
+Since $w$ is an invertible local coordinate, membership
+in the group is exactly \eqref{srf:planerotation}.
+\end{proof}
+
+\subsection{Encoding a sequence of blowups}
+We now move between the two descriptions. A finite collection of
+relatively generated exceptional divisors converts equality of
+exceptional pullbacks into equality of extended ideals on a common
+model. Testing these ideals on arcs will recover exactly the
+contact conditions just established.
+
+Let $\pi:Y\to Q$ be an arbitrary nonempty sequence of
+point blowups of the elliptic quotient in
+Theorem~\ref{srf:markedproduct}. Let $F_1,\ldots,F_l$ be
+the strict transforms on $Y$ of all exceptional prime
+divisors. Let $S$ consist of the projections to $C$ of
+all the lifts to $E\times C$ of the proper points of $Q$
+underneath these blowups.
+
+\begin{lemma}[A finite list of ideals]\label{srf:idealdata}
+There are $l$ coherent ideals $\mathcal J_j$ on $Q$, each defining
+a subscheme supported at the proper centres and extending to an
+invertible ideal on $Y$. For two dominant morphisms $g_i:X\to Y$
+from a normal integral variety the following conditions are
+equivalent.
+\begin{enumerate}
+\item The pullbacks $g_i^*F_j$ coincide for each $j$ as
+Cartier divisors.
+\item The ideals $\mathcal J_j$ have the same extended ideals
+on $X$ by the two maps $\pi g_i$, for every $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $D=\sum d_jF_j$ with positive integer coefficients
+and $-D$ relatively ample for $\pi$. This is possible
+inductively, by adding the new exceptional divisor to a
+sufficiently large multiple of the pullback of the preceding
+$D$. For $b$ large the divisors $-(bD+F_j)$ are all
+relatively ample. Choose a common positive multiple $m$
+making their line bundles relatively generated and put
+\[
+        D_j=m(bD+F_j),\qquad
+       \mathcal J_j=\pi_*\mathcal O_Y(-D_j)\subset\mathcal O_Q .
+\]
+The inclusion uses normality and proper birationality.
+The extended ideal on $Y$ is $\mathcal O_Y(-D_j)$. The
+cosupport consists exactly of the proper centres, since
+every exceptional coefficient is positive. Pullback to $X$ gives
+the ideals of the divisors $g_i^*D_j$. The coefficient matrix
+relating these divisors to $g_i^*F_j$ has determinant
+$m^l(1+b\sum_j d_j)$ and is therefore invertible over $\mathbb Q$.
+On the normal variety $X$ Cartier divisors inject into the free
+group of Weil divisors. Thus clearing the coefficients in this
+inverse matrix loses no information. This proves the equivalence.
+\end{proof}
+
+At each lifted proper centre $(e_0,p)$ take completed local
+coordinates $x,z$ from $E,C$. For a given $p$ use the same
+parameter $z$ at every lift above $p$. Take the finite list
+of completed ideals there obtained from the pullbacks of
+\emph{all} $\mathcal J_j$ by $\rho:E\times C\to Q$.
+Combine these lists over every $e_0$ above that $p$, using
+the respective first parameters as the variable $x$.
+These are primary ideals for the maximal ideal.
+Apply Lemma~\ref{srf:planeorders} to this combined list.
+In its unrestricted case leave $p$ inactive. In its other
+case attach the resulting $(w_p,k_p,R_p)$ to $p$.
+This specifies $N_{\rm cont}$ in Theorem~\ref{srf:contact}.
+
+\begin{theorem}[Arbitrary point clusters]\label{srf:allclusters}
+For the surface $Y$ just constructed,
+\[
+                                M_Y=N_{\rm cont}.
+\]
+The optimum is unchanged on restricting to smooth projective
+surface sources. In particular Theorem~\ref{srf:contact} is
+a finiteness test for all such $Y$, with no restriction on
+the number, positions or depths of the centres. In the
+finite case the exact value is the degree of the indicated
+common quotient of $C$.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{srf:markedproduct}, normalize the source of
+a finite list of surjections and use the common finite
+\'etale cover $X'$. We obtain a projective surjection
+$(a,d):X'\to E\times D$ and component maps
+\[
+              E\times D\to E\times C,\qquad
+                           (x,t)\mapsto (x,f_i(t)).
+\]
+The curve maps already have the same pullback divisors
+of $S$ by applying that theorem to the blowups of just the
+proper points. These can be performed first, since blowups
+over different proper points commute. On $X'$ all the
+exceptional pullbacks agree by Theorem~\ref{cor:negative},
+as the self-intersections of the $F_j$ are strictly negative.
+Hence the extended ideals agree by Lemma~\ref{srf:idealdata}.
+
+\emph{From a common model to orders along arcs.}
+Consider a point $(e_0,t_0)\in E\times D$ over
+$(e_0,p)$, and a parameter $t$ at $t_0$. Put
+$z_i(t)=f_i^*z$, of common positive order $e$.
+For every listed ideal $J$ at $(e_0,p)$, the orders
+\begin{equation}\label{srf:arcs}
+                  \operatorname{ord}_t J(a(t),z_i(t))
+\end{equation}
+are independent of $i$ for every Puiseux series $a(t)$
+of positive order, including the zero series. Indeed,
+after replacing $t$ by a suitable power these are ordinary
+formal arcs on $E\times D$ in the chosen parameters.
+A common finite reparametrization multiplies all the orders
+by the same integer. To lift an arc to $X'$, first choose
+a point over its generic point after a finite extension of
+the Laurent series field. Such a point exists by
+surjectivity and finite type. The valuative criterion of
+properness lifts the resulting arc. Equality of the
+extended ideals on $X'$ proves the assertion.
+
+For each pair $i,j$ use a change of uniformizer to write
+$z_i=t^e$. Identifying the Puiseux field in $t$ with that
+in $z_i$ divides all orders by $e$. The identities in
+\eqref{srf:arcs} are now exactly
+\eqref{srf:planecondition} with $z=z_i$, $z'=z_j$. After
+combining all lifts they are equivalent to the contact
+condition at $p$, including the factor $e$ in
+\eqref{srf:jetrelation}. This proves the upper bound.
+
+\emph{From arc orders to a common model.}
+Conversely take any finite admissible list of curve maps
+with the stated contact data. As in
+Theorem~\ref{srf:markedproduct} the resulting maps
+$E\times D\to Q$ are distinct surjections with equal
+cohomological pullback. Resolve their rational lifts to
+$Y$ on a single smooth projective surface $T$ birational
+to $E\times D$. On $T$ each extended ideal is invertible.
+Its divisor lies over the finite set of points $(e_0,t_0)$
+just considered, the same for all the maps. By
+Lemma~\ref{srf:planeorders}, the orders in \eqref{srf:arcs}
+agree.
+
+If two of the divisors for the same ideal differed, choose
+a prime curve with different coefficients and a transverse
+smooth arc at a general point of that curve on $T$. Avoid
+all other components. The arc may be chosen so that its
+projection to $D$ is nonconstant, by avoiding the other
+components of the fibre over $t_0$ as well. Its orders on
+the extended ideals are the respective coefficients. But
+the image arc on $E\times D$ is of the form tested in
+\eqref{srf:arcs} after a change of parameter. Indeed a
+nonzero parameter series $t(s)$ of order $e'$ is an
+$e'$th power of a new uniformizer, and the first coordinate
+then becomes a Puiseux series in $t$. This contradicts the
+order identities. Thus the extended ideals agree on $T$.
+Lemma~\ref{srf:idealdata} gives equality of all exceptional
+pullbacks. The original classes from $Q$ and the exceptional
+classes generate the cohomology by the point blowup formula,
+so the lifts give the required list. They are surjective
+by properness and dominance.
+\end{proof}
+
+\subsection{Two direct calculations}
+The depth of the centres alone does not determine the required
+precision. We compare two configurations by writing the relevant
+ideals in coordinates. Blowups at crossings lead to a test on
+leading coefficients, whereas centres following a smooth branch can
+require a longer jet.
+
+At each lifted proper centre use coordinates $x,z$ as above. Blow
+up the origin and
+then any number of crossings among the strict transforms
+of the coordinate curves and the exceptional curves.
+Label a boundary curve by the orders $(a,b)$ of $x,z$
+along it. At a crossing add the two adjacent labels for
+the new exceptional curve, starting from $(1,0),(0,1)$.
+Finally blow up any finite set of distinct points on the
+exceptional curves away from crossings. All centres
+upstairs are the full lifts of the corresponding centres
+downstairs.
+
+\begin{corollary}[Leading coefficients and exceptional curves]
+\label{srf:markedjets}
+For $p\in S$ consider the labels $(a,b)$ of the exceptional
+curves carrying a final marked point above some $(e_0,p)$.
+If the list is empty put $k_p=0$. Otherwise the contact
+condition has
+\[
+                w_p=z,\qquad k_p=\gcd a,\qquad
+                         R_p=\max(1/b)
+\]
+over this list. In particular
+$M_Y=N(C,S,\mathbf k)$ in the notation of
+Theorem~\ref{srf:markedbound}. One such point on a curve
+with $a=1$ forces uniqueness also after further blowups.
+\end{corollary}
+\begin{proof}
+The inverse ideals of crossing centres are unchanged when
+$z$ is multiplied by a unit, since at a crossing the two
+chart coordinates are monomials in $x,z$. Away from the
+crossings on the exceptional curve of label $(a,b)$,
+use coordinates
+\[
+     R=x^\alpha z^\beta,\qquad W=x^b z^{-a},
+               \qquad a\alpha+b\beta=1 .
+\]
+These formulas follow by induction in the blowup charts,
+using that adjacent labels have determinant $\pm1$.
+The curve is $R=0$, with $W$ invertible and
+$z=R^b W^{-\alpha}$. Changing $z_i$ to $z_j=u z_i$
+changes $(R,W)$ to $(R u^\beta,W u^{-a})$.
+
+At a final point $W=\lambda\ne0$ compare the orders of
+the ideals $(R,W-\lambda)$ and
+$(R u^\beta,W u^{-a}-\lambda)$ along the lifted arcs.
+When $\operatorname{ord}_t z_i=e$ and $W$ has order zero,
+the order of $R$ is $e/b$. Equality thus requires
+$\operatorname{ord}_t(u^a-1)\ge e/b$, by taking the
+Puiseux arc $x^b=\lambda z_i^a$. Conversely this inequality
+preserves the minimum of the two generator orders on
+every such arc. Arcs meeting a crossing miss this final
+point for both maps. This calculation compares the ideals
+of the successive centres directly. It is equivalent to
+the ideal test above, since the total transforms of the
+exceptional curves introduced at each step are another
+basis of the exceptional divisors. Equivalently, along an
+arc the order of each centre ideal is the order of its
+exceptional total transform on the final model.
+
+In characteristic zero the simultaneous conditions are
+precisely \eqref{srf:jetrelation} with the displayed data.
+All $R_p\le1$. In the finite case \eqref{srf:jetquot}
+therefore imposes no further condition beyond divisibility
+of the quotient degree. In the single active point case,
+\eqref{srf:principal} requires just a function of pole
+order $k_p$, since $r=k_p-1$. Thus both the infinite cases
+and the finite optima agree with the leading coefficient
+problem.
+\end{proof}
+
+\begin{example}[Long contact along a smooth branch]
+\label{srf:branchorder}
+At a lifted centre fix the smooth branch $x=z^k$, $k\ge1$,
+and take $k+j$ successive centres along it, including the
+origin, where $j\ge1$. The local conditions contributed by
+this cluster have $w=z$, leading group $\mu_k$ and
+precision $R=j$. Indeed the ideals
+\[
+                   (x-z^k,z^l),\qquad 1\le l\le k+j,
+\]
+are principalized by these blowups. Their orders along
+the exceptional curves in order of creation are
+$\min(l,i)$ for the $i$th curve, by the charts for the
+coordinates $x-z^k,z$. The coefficient matrix is invertible
+by successive differences. On an arc, equality for all
+these ideals is equivalent to
+\[
+          \operatorname{ord}_t(z_i^k-z_{i'}^k)\ge e(k+j) .
+\]
+Necessity follows by taking $x=z_i^k$ and sufficiency follows
+by comparing the two generators. This proves the formula.
+When this is the sole contact condition at the sole mark,
+$j=1$ gives the gap test, $j=k$ asks for a function whose
+entire principal part is $z^{-k}$, and $j>k$ always gives
+a finite bound. If there are several lifts, their local
+conditions must all be imposed as in
+Theorem~\ref{srf:allclusters}.
+\end{example}

@@ -1,0 +1,484 @@
+\lead{Let $f:X\to X$ be a surjective morphism of a smooth
+projective variety. Could repeated application of $f$ keep
+introducing new ramification? A divisor of fixed degree
+cannot contain the growing sum of ramification contributions.
+We will identify the positivity hypothesis that makes this
+observation useful.}
+
+\topic{1}
+\roadmap{When does repetition of a surjective map force its ramification divisor to vanish?}
+{Finiteness follows from the action on the numerical
+divisor space. Iteration adds effective pullbacks of the
+same ramification divisor. A fixed intersection with the
+canonical class bounds their sum if that class is pseudoeffective.}
+
+
+Throughout this chapter $X$ is a connected smooth projective
+complex variety of dimension $n>0$. A surjective endomorphism
+is allowed to have degree greater than one. It is then
+noninvertible, and its iterates have unbounded degrees. An
+automorphism can have infinite order while
+every iterate has degree one. We will keep these two sources
+of infinite dynamics separate.
+
+\begin{lemma}\label{txt:self-finite}
+Every surjective endomorphism $f$ of $X$ is finite. Its
+pullback on $N^1(X)_{\RR}$ is invertible and carries the nef
+cone onto itself.
+\end{lemma}
+\begin{proof}
+Every integral curve $C$ in the target is dominated by a
+curve $C'$ in the source. Take a component over $C$ which
+dominates it and cut by sufficiently many general hyperplanes.
+The projection formula gives
+\[
+             (f^*D)\cdot C'=\deg(C'/C)\,(D\cdot C).
+\]
+Thus pullback detects both numerical triviality and nefness.
+As an injective linear endomorphism of a finite-dimensional
+space it is surjective. A contracted curve would have zero
+intersection with every pullback and hence with an ample
+divisor, a contradiction. Each positive-dimensional
+projective fiber contains a curve, so $f$ is quasi-finite.
+Properness makes it finite. The nef assertion follows from
+the same formula.
+\end{proof}
+
+The determinant of the differential gives a nonzero
+homomorphism $f^*\omega_X\to\omega_X$. It is nonzero at
+the generic point because we are in characteristic zero.
+Its divisor of zeros is the ramification divisor\ix{ramification divisor}
+$R_f$. In additive notation the ramification formula is
+\[
+                     K_X\sim f^*K_X+R_f .
+\]
+In particular $R_f$ is effective. The chain rule gives a
+divisor identity, and then a formula for every iterate,
+\[
+        R_{g f}=R_f+f^*R_g,\qquad
+        R_{f^m}=\sum_{j=0}^{m-1}(f^j)^*R_f .
+\]
+The order of the factors matters. The ramification of $g$
+must be transported to the source of $f$.
+
+\begin{theorem}\label{txt:unram-self}
+If $K_X$ is pseudoeffective, every surjective endomorphism
+of $X$ is étale.
+\end{theorem}
+\begin{proof}
+Fix an integral very ample divisor $H$. A pseudoeffective
+class is a limit of classes of effective real divisors, so
+its product with $H^{n-1}$ is nonnegative. Finite pullback
+preserves that cone by continuity. The iterated formula gives
+\[
+ K_X\cdot H^{n-1}\ \ge\
+      \sum_{j=0}^{m-1} ((f^j)^*R_f)\cdot H^{n-1}.
+\]
+If $R_f$ were nonzero, every summand would be a positive
+integer. Letting $m$ grow proves $R_f=0$. The determinant
+of the differential is everywhere nonvanishing, which is
+the étale criterion between smooth varieties of equal
+dimension.
+\end{proof}
+
+Nonnegative Kodaira dimension suffices, since an effective
+multiple of $K_X$ gives pseudoeffectivity. For smooth complex
+projective varieties the latter is equivalent to being
+non-uniruled by the theorem of Boucksom, Demailly, Păun
+and Peternell \cite{gen:bdpp}. The proof above only needed
+the numerical property. At the opposite extreme, on $\PP^1$
+the map $z\mapsto z^d$ has
+$R_f=(d-1)([0]+[\infty])$. For its $m$th iterate the
+coefficient at either point is
+$(d-1)(1+d+\cdots+d^{m-1})=d^m-1$. The negative degree
+of the canonical class permits exactly this growth.
+
+\topic{2}
+\roadmap{Which obstructions to a self-cover are visible in topology?}
+{Count sheets by the index in the fundamental group and
+again by the Euler characteristic. On an abelian variety
+both counts have a lattice description. A finite quotient
+adds a compatibility condition on the translation.}
+
+
+A finite étale self-cover\ix{étale self-cover} of degree $d$
+is a topological covering with $d$ sheets. Fix a base point
+and a path to its image to regard the induced map on
+$\pi_1(X)$ as an endomorphism. It is injective and its
+image has index $d$. Changing the path conjugates the
+image. For a fixed choice of identification we obtain a
+descending chain
+\[
+  G\supseteq f_*G\supseteq f_*^2G\supseteq\cdots ,
+   \qquad [G:f_*^mG]=d^m,\qquad G=\pi_1(X).
+\]
+In particular a finite fundamental group forces $d=1$.
+There is a different obstruction with no group calculation.
+A triangulation of the base lifts to a triangulation with
+$d$ times as many cells in each dimension. Since the total
+space is again $X$, we obtain
+\[
+                   (d-1)\chi_{\rm top}(X)=0 .
+\]
+Together with Theorem~\ref{txt:unram-self}, this proves
+that a smooth projective non-uniruled variety with nonzero
+topological Euler characteristic has no surjective
+endomorphism of degree greater than one.
+
+\begin{example}[All self-maps of an abelian variety]
+Present an abelian variety as $A=V/\Lambda$, with $V$
+a complex vector space. A holomorphic self-map lifts on the
+universal cover to a map $F:V\to V$. The difference
+$F(z+\lambda)-F(z)$ belongs to $\Lambda$ and is independent
+of $z$ by connectedness. The derivative is therefore
+periodic, hence constant by compactness. Thus
+\[
+                   f(x)=Tx+b,\qquad T\Lambda\subseteq\Lambda .
+\]
+Conversely such a holomorphic map is algebraic by
+projectivity. Surjectivity is equivalent to invertibility
+of the complex linear part. In that case
+\[
+         \deg f=[\Lambda:T\Lambda]=|\det_{\CC}T|^2 .
+\]
+Indeed the degree is the index of the subgroup of the
+fundamental group, and that index is the absolute value
+of the real determinant.
+\end{example}
+
+On $H^1(A,\QQ)$ the pullback is dual to the rational
+extension of $T$ on the lattice. This determines $T$
+because the lattice spans $V$ over the reals. The full
+cohomology ring is the exterior algebra on $H^1$, and the
+translation acts trivially. Hence the entire fiber of the
+cohomological action of a surjection consists of the maps
+$Tx+b$ for that fixed $T$, with all $b\in A$. The iterates
+are
+\[
+        f^m(x)=T^m x+(1+T+\cdots+T^{m-1})b.
+\]
+They have the same cohomological actions for every choice
+of $b$, even though the lists of points in their orbits
+can be quite different. For multiplication by an integer
+$r>1$ in dimension $g$ the degree is $r^{2g}$, and the
+chain of covering groups is simply $r^m\Lambda$.
+
+We can also calculate the effect of a finite group of
+symmetries on this description. Suppose a finite group $H$
+acts freely on $A$ by
+$h(x)=R_hx+\tau_h$, and assume that only the identity
+acts by a pure translation. Write $\pi:A\to Y=A/H$.
+The quotient is smooth projective and $K_Y$ is torsion,
+since its pullback to $A$ is trivial and taking the norm
+kills a power. Hence every surjection $g:Y\to Y$ is étale.
+
+\begin{proposition}\label{txt:torus-lift}
+Every such $g$ has a lift $F(x)=Tx+b$ with $\pi F=g\pi$.
+The lifts form one $H$-orbit under postcomposition. For a
+given isogeny $T$ and point $b$, descent holds precisely
+when there is an automorphism $\phi$ of $H$ satisfying
+\[
+           TR_h=R_{\phi(h)}T,\qquad
+           (1-R_{\phi(h)})b=\tau_{\phi(h)}-T\tau_h
+                   \quad(h\in H).
+\]
+\end{proposition}
+\begin{proof}
+Pull the Galois cover $\pi$ back by $g\pi$ and choose one
+connected component $A'$. It is a connected finite covering
+of $A$, hence a complex torus obtained by replacing $\Lambda$
+with a sublattice of finite index. The subgroup of $H$
+preserving the component acts transitively on its sheets.
+Each deck transformation over $A$ acts on $A'$ by a
+translation. The other projection $A'\to A$ is a finite
+étale map, so its linear part is invertible. If the deck
+transformation corresponds to $h\in H$, differentiating
+equivariance of this projection gives $R_h=1$. By hypothesis
+$h=1$. Thus the component has just one sheet. Its inverse
+over $A$, followed by the other projection, gives the lift.
+All lifts differ by a unique deck transformation.
+
+For each $h$, $Fh$ is a lift of the same composite, so
+$Fh=\phi(h)F$. Uniqueness gives a homomorphism. Comparing
+linear parts gives injectivity because $T$ is invertible
+on the universal cover and $h\mapsto R_h$ is faithful.
+Comparing constants gives the second equation. Conversely
+the equations give equivariance and hence descent.
+\end{proof}
+
+Pullback by $\pi$ identifies $H^*(Y,\QQ)$ with the
+$H$-invariant part of $H^*(A,\QQ)$ by averaging. Thus two
+admissible lifts induce equal cohomological actions exactly
+when the exterior powers of their linear pullbacks agree
+on that invariant subspace. The translations still enter the
+descent equations. This separates the cohomological test from
+the existence of a geometric lift with the proposed linear
+part.
+
+\topic{3}
+\roadmap{Which lower-dimensional spaces inherit the dynamics of a self-map?}
+{For pluricanonical maps, projectivize the pullback of
+sections. For the rationally connected fibration, use
+constancy on its general fibres. A smooth fibration also
+allows recovery of the action on the cohomology of the base.}
+
+
+The Iitaka fibration\ix{Iitaka fibration} organizes
+pluricanonical forms. Suppose $\kappa(X)\ge0$ and let
+$V_m=H^0(X,\omega_X^m)\ne0$. The pullback on $V_m$
+is injective by dominance and generically invertible
+differential, hence invertible by finite dimensionality.
+Let $\phi_m:X\dashrightarrow\PP(V_m^\vee)$ be the
+rational map obtained by evaluating sections. On the
+open where the evaluations are defined the relation is
+\[
+                    \phi_m f=\sigma_m\phi_m ,
+\]
+where $\sigma_m$ is induced by the dual of $f^*$ on $V_m$.
+Indeed evaluation of a pulled-back section at $x$ is
+evaluation at $f(x)$ multiplied by the $m$th power of
+the Jacobian in local coordinates. This common scalar
+disappears in projective space. The closure of the image
+is preserved by $\sigma_m$. Taking a sufficiently divisible
+$m$ gives the induced birational dynamics on the base of
+the Iitaka fibration.
+
+In particular if $X$ is of general type, some $\phi_m$ is
+generically finite onto its image. Taking degrees of the
+two composites gives
+\[
+       (\deg\phi_m)(\deg f)=(\deg\sigma_m|_{\phi_m(X)})
+                                                \deg\phi_m .
+\]
+The automorphism of the image has degree one, hence
+$\deg f=1$. A finite birational map to a normal variety
+is an isomorphism. Thus a self-surjection of a smooth
+projective variety of general type is an automorphism.
+Finiteness of the automorphism group uses the additional
+result discussed in Chapter~\ref{ch:7}.
+
+The maximal rationally connected fibration\ix{maximal rationally connected fibration}
+$m:X\dashrightarrow B$ uses a different equivalence
+relation. Its general fibers are rationally connected, and
+its base is non-uniruled \cite[Corollary 1.4]{gen:ghs}.
+We may use smooth projective models of the base. Even when
+all pluricanonical spaces vanish, $B$ can have positive
+dimension.
+
+\begin{proposition}\label{txt:mrc-self}
+There is a unique dominant rational map
+$\bar f:B\dashrightarrow B$ with $mf=\bar f m$.
+If $m$ is a smooth projective morphism with connected
+fibers, $\bar f$ is regular and finite. In this case the
+action of $f$ on rational cohomology determines that of
+$\bar f$.
+\end{proposition}
+\begin{proof}
+A nonconstant restriction of $mf$ to a general rationally
+connected fiber would give rational curves through general
+points of $B$, by joining two general points of the fiber
+whose images differ. This contradicts non-uniruledness.
+Constancy on the geometric generic fiber implies rational
+factorization, since $\CC(B)$ is algebraically closed in
+$\CC(X)$ for this fibration. Dominance gives uniqueness.
+
+For smooth $m$, the two composites of $mf$ with the
+projections of $X\times_B X$ agree on a dense open.
+Indeed the fiber product is smooth over $B$ with integral
+geometric fibers, and its generic fiber gives that equality.
+Separatedness extends it everywhere. Faithfully flat descent
+makes $\bar f$ regular, and Lemma~\ref{txt:self-finite}
+makes it finite. Finally $m^*$ is injective. If the fiber
+dimension is $k$, choose a relatively ample class $h$.
+The map $\alpha\mapsto m_*(h^k\smile\alpha)$ is a left
+inverse to $m^*$ up to the positive degree on a fiber,
+by the projection formula. The identity
+$f^*m^*=m^*\bar f^*$ proves the claim.
+\end{proof}
+
+\begin{example}[A covering direction and a rational direction]
+Let $X=E\times\PP^1$ for an elliptic curve $E$, and take
+$f(x,z)=([r]x+b,z^d)$ with $r,d>1$. The map to $E$ is the maximal rationally connected fibration, because the fibres are rational curves and every
+map from a rational curve to $E$ is constant. The induced
+map on the base is an étale cover of degree $r^2$. All
+ramification comes from the second factor, with multiplicity
+$d-1$ on each of the two sections $z=0,\infty$. The
+topological degree $r^2d$ does not by itself separate
+these contributions.
+\end{example}
+
+If $m:X\to B$ is smooth as in the proposition and
+$f^*H\equiv qH$ for an ample $H$, let $k$ be the fiber
+dimension. On a general fiber the restricted finite map
+has degree $q^k$, by taking the $k$th power of the
+restricted polarization and using constancy of its top
+intersection number. Over a general point of $B$ there
+are $\deg\bar f$ different fibers mapping to the chosen
+one. Counting sheets gives
+$\deg f=q^k\deg\bar f$. This is an instance in which the
+separate expansion rates are forced by the choice of a
+single class.
+
+\topic{4}
+\roadmap{How can the action on divisor classes detect expansion without an ample eigenvector?}
+{An ample class defines a norm using the order given by
+the nef cone. Test contraction of the inverse in that norm.
+Conversely sum inverse powers of an ample class to produce
+the required divisor.}
+
+
+The two ruling classes on a product of projective lines
+may expand by different factors. It is useful to distinguish
+two meanings of expansion before studying growth rates.
+
+A polarized endomorphism\ix{polarized endomorphism} has
+$f^*H\sim qH$ for an ample Cartier divisor $H$ and an
+integer $q>1$. For numerical polarization one only requires
+numerical equivalence. The degree calculation is identical
+in either case,
+\[
+                (\deg f)H^n=(f^*H)^n=q^nH^n .
+\]
+A more flexible condition is that $f^*H-H$ be ample for
+some ample Cartier divisor $H$. This is called
+int-amplification.\ix{int-amplified endomorphism}
+
+\begin{theorem}[Meng's criterion]\label{txt:intamp}
+A surjective endomorphism is int-amplified exactly when
+every eigenvalue of $f^*$ on $N^1(X)_{\RR}$ has modulus
+greater than one.
+\end{theorem}
+\begin{proof}
+Put $A=f^*$ and order the real vector space by the nef
+cone, so that $u\le v$ means $v-u$ is nef. If $AH-H$ is
+ample, choose $\epsilon>0$ with $AH\ge(1+\epsilon)H$.
+The inverse $A^{-1}$ preserves the nef cone by
+Lemma~\ref{txt:self-finite}. Thus
+$A^{-1}H\le(1+\epsilon)^{-1}H$.
+Since $H$ is interior to a closed pointed cone, the formula
+\[
+        \|v\|_H=\inf\{t>0:-tH\le v\le tH\}
+\]
+defines a norm. Applying $A^{-1}$ to the two inequalities
+shows its operator norm is at most $(1+\epsilon)^{-1}$.
+
+Conversely the spectral condition gives convergence of
+$H=\sum_{j\ge1}A^{-j}D$ for any ample class $D$. Its
+first term is ample since $A^{-1}$ preserves the interior
+of the nef cone. The remaining sum is nef, so $H$ is ample.
+Moreover $AH-H=D$. Approximate $H$ by a rational class
+preserving both open conditions, then clear denominators.
+\end{proof}
+
+On $\PP^1\times\PP^1$ take maps of degrees $2$ and $3$
+on the factors. Their product acts diagonally on the two
+rulings. Both eigenvalues exceed one, so the map is
+int-amplified. An ample eigenvector would have two positive
+coordinates, which is impossible for this diagonal matrix.
+Thus even numerical polarization can fail. The example
+also shows how prescribing the full divisor action refines
+a bound on the degree.
+
+\topic{5}
+\roadmap{Could a single point supplement the action on cohomology
+for every surjective endomorphism, including all powers of all
+maps?}{We first identify each connected family with the
+translations of one fixed map. We compare one representative
+from each family in the Albanese variety. Only countably many
+proper closed sets of exceptional points have to be removed.}
+
+Suppose again that $X$ is not uniruled. A point is \emph{very
+general}\ix{very general point} if it is taken outside a specified
+countable union of proper closed subvarieties. Over $\CC$ this
+leaves a dense set. The order of the choices in the next
+statement matters. Choose the point once, then allow the two
+maps to be arbitrary.
+
+\begin{theorem}\label{txt:self-value}
+For very general $x\in X$, two surjective endomorphisms $f,g$
+are equal if
+\[
+       f(x)=g(x),\qquad
+       f^*=g^*\quad\text{on }H^1(X,\QQ).
+\]
+\end{theorem}
+\begin{proof}
+Write $A=\operatorname{Aut}^0(X)$. It is an abelian variety by
+Theorem~\ref{txt:hkp} applied to the identity. For a surjection
+$u$, postcomposition gives a family $a u$ parametrized by $A$.
+The stabilizer is trivial by surjectivity. The tangent space
+of the component through $u$ is $H^0(X,u^*T_X)$, of dimension
+$\dim A$ since $u$ is étale by Theorem~\ref{txt:unram-self}.
+The component is smooth and irreducible by
+Theorem~\ref{txt:hkp}. The orbit is closed by properness,
+so it fills the component.
+
+Let $\alpha:X\to\operatorname{Alb}(X)$ be an Albanese map.
+An element $a\in A$ changes it by a translation
+\[
+                  \alpha(a z)=\alpha(z)+\ell(a).
+\]
+Indeed the linear action is locally constant on the integral
+lattice and is the identity at the origin. We use the
+Nishi--Matsumura theorem in the form that $\ell$ has finite
+kernel \cite[Theorem 2]{gen:brion}. For an abelian variety
+acting faithfully on $X$ this is the only external input
+needed to bound the translating choices.
+
+Choose one map $u$ per component. There are countably many
+choices by the graph Hilbert schemes. Fix two representatives
+$u,v$ with the same pullback on $H^1$. Then $\alpha u-\alpha v$
+is a constant $c$. In fact its linear part factors through a
+homomorphism of Albanese varieties which is zero on rational
+first homology and hence zero. If $a u(x)=b v(x)$, we must have
+\[
+                  \ell(b-a)=c.
+\]
+There are just finitely many possibilities for $s=b-a$.
+For each one either $u=s v$ as maps, or their equalizer is
+a proper closed subset of $X$. Remove these proper subsets
+for all the countably many pairs. At a remaining point,
+agreement forces $u=s v$, which gives $a u=b v$ as claimed.
+\end{proof}
+
+If $H^1(X,\QQ)=0$, a value alone suffices on this class of
+varieties. When applying the theorem to $f^i$ and $g^j$, use
+$(f^*)^i$ and $(g^*)^j$ on first cohomology. No new choice
+of a point is required. A special point would not suffice in
+general. For instance the identity and a nontrivial automorphism
+acting trivially on cohomology agree at every point of its
+fixed locus.
+
+For maps between different varieties there can be continuous
+families obtained by translating on a cover of the target.
+The equality $\dim H^0(u^*T_X)=\dim A$ used above then has
+no reason to hold. We return to that difficulty in
+Section~\ref{sec:32.4}.
+
+\begin{problems}
+\item\label{problem:27.1} Prove that a finite endomorphism of a smooth curve
+of genus at least two is an automorphism directly from
+the degree of $K_X$.
+\item\label{problem:27.2} For a self-map $Tx+b$ of an abelian variety, compute
+the effect of conjugating by translation by $c$. When can
+one remove $b$ this way?
+\item\label{problem:27.3} Let $X=C\times E$, where $C$ has genus at least two
+and $E$ is elliptic. Determine the Iitaka base and the
+maximal rationally connected base. Compare the actions
+of $\mathrm{id}_C\times[r]$ on the two.
+\item\worked{27.4} Prove that int-amplification is equivalent to
+int-amplification of a positive iterate. If a map is
+numerically polarized with factor $q$, show that every
+eigenvalue on $N^1$ has modulus $q$.
+\end{problems}
+\hint{4}{Apply the norm in Theorem~\ref{txt:intamp} to
+$q^{-1}f^*$ and its inverse. Both operators fix the ample
+class.}
+\reading{See Meng \cite[Theorem 1.1]{txt:meng} for the
+cone criterion and Nakayama and Zhang \cite{gen:nz} for
+polarized endomorphisms. The more general descent problem
+for rationally connected fibrations appears in
+\supp{gen:mrc-base-polarization}. For finite étale covers
+with a simply connected factor see \supp{gen:mixed-fibre}.
+For the marked point theorem on normal varieties and its
+extension to jets see \supp{pt:one} and \supp{pt:jet}.}

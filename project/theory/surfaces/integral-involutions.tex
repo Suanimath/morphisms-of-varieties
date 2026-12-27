@@ -1,0 +1,246 @@
+\section{Involutions, isolated fixed points and integral torsion}
+\label{ia:section}
+\roadmap{Can an involution be invisible on integral cohomology
+when passing to the quotient removes two-primary torsion from
+first homology?}
+{Count the degree-one equivariant classes that survive restriction
+to the fixed points. In dimension four the two middle differentials
+of the Borel spectral sequence are adjoint. The resulting rank
+estimate forces integral torsion into the image of the difference
+operator.}
+
+The distinction between rational and integral cohomology here
+involves more than the action on the torsion subgroup. A lift
+of a free generator can move by a nonzero torsion class even if
+the action on torsion and on the free quotient is trivial. We
+will need this observation both for irregular surfaces and for
+regular surfaces isogenous to a product.
+
+Let $M$ be a closed connected oriented smooth real four-manifold
+and $h$ a smooth orientation-preserving involution. Assume that
+the fixed set $F$ is finite and nonempty. Put $B=M/\langle h\rangle$,
+the ordinary topological quotient. Set
+\[
+\begin{aligned}
+ t&=\dim_{\mathbb F_2}H_1(M,\mathbb Z)[2],&
+ t'&=\dim_{\mathbb F_2}H_1(B,\mathbb Z)[2],\\
+ v&=\dim_{\mathbb Q}H^2(M,\mathbb Q)^-,&
+ r&=\operatorname{rank}_{\mathbb F_2}
+             (h^*-1\mid H^2(M,\mathbb F_2)).
+\end{aligned}
+\]
+The superscript $-$ denotes the negative eigenspace.
+
+\begin{theorem}[A rank bound from the ordinary quotient]\label{ia:rank}
+With these hypotheses,
+\[
+                      v+2(t-t')\ \le\ r\ \le\ v+2t.
+\]
+If $t'=0$, both inequalities are equalities and
+\[
+          H^2(M,\mathbb Z)[2^\infty]\ \subseteq\
+                     (h^*-1)H^2(M,\mathbb Z).
+\]
+In particular, if $t>0$ and $t'=0$, then $h$ is detected by
+integral cohomology in degree two. This holds without a
+hypothesis on the action on $H_1(M,\mathbb Z)$.
+\end{theorem}
+
+Our proof uses the Borel spectral sequence for a cyclic action
+as in the study of four-manifolds by Hambleton and Pamuk
+\cite{ia:hp}. No collapse assumption is needed. We give the
+dimension count because the individual ranks, including those
+over the ordinary quotient, affect the conclusion.
+
+\begin{lemma}[Degree-one restrictions]\label{ia:restriction}
+Write $P=\langle h\rangle$ and use $\mathbb F_2$ coefficients.
+Let $B_1=\dim H^1(M)$, $B_1'=\dim H^1(B)$ and
+$u=\operatorname{rank}(h^*-1\mid H^1(M))$. Then
+\[
+ \operatorname{rank}\big(H^1_P(M)\longrightarrow H^1_P(F)\big)
+                          =1+B_1-u-B_1'.
+\]
+For every sufficiently large $n$, in the spectral sequence
+$E_2^{i,j}=H^i(P,H^j(M))\Rightarrow H_P^{i+j}(M)$ one has
+\[
+                   \dim E_\infty^{n-1,1}\ge B_1-u-B_1'.
+\]
+\end{lemma}
+\begin{proof}
+Take disjoint small invariant balls about the fixed points.
+Each retracts equivariantly onto its centre, and the complement
+of their interiors, including its boundary, is free. Excision
+and passage to the quotient on this free pair give
+\[
+                     H_P^*(M,F)\simeq H^*(B,F).
+\]
+The comparison of the two long exact sequences, using the
+isomorphisms on $H^0$ of the spaces and of the fixed set, thus
+identifies the restriction kernel in degree one with $H^1(B)$.
+It also gives $H_P^n(M)\simeq H_P^n(F)$ for $n>4$.
+
+Write $H^*(P)=\mathbb F_2[w]$, $\deg w=1$. A fixed point gives
+a section of the Borel fibration. Thus the bottom row survives
+and the edge sequence in degree one gives
+$\dim H^1_P(M)=1+B_1-u$. This proves the first formula.
+Multiplying by $w^{n-1}$ preserves independence on the fixed
+set because $H^*_P(F)$ is free over $\mathbb F_2[w]$.
+The resulting independent classes in degree $n$ have filtration
+at least $n-1$. At most one dimension belongs to filtration
+$n$. This proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ia:rank}]
+Put $b=b_1(M;\mathbb Q)$, $b_2=b_2(M;\mathbb Q)$, and
+$k=\dim H^1(M,\mathbb Q)^-$. Rational cohomology of the quotient
+is the invariant part, for example by the relative comparison
+in the preceding proof and averaging. Universal coefficients
+and duality give
+\[
+             B_1=b+t,\qquad B_1'=b-k+t',\qquad
+             \dim H^2(M,\mathbb F_2)=b_2+2t.
+\]
+Each fixed point has derivative $-1$ in local linear coordinates
+and index one. The Lefschetz formula gives
+\[
+                |F|=2-2b+b_2+4k-2v .
+\]
+
+In positive columns, group cohomology of $P$ with coefficients
+in an $\mathbb F_2[P]$-module $V$ is
+$\ker(1+h)/\operatorname{im}(1+h)$. Multiplication by $w$
+identifies successive positive columns. We may therefore work
+in columns far enough to the right that all differentials in
+question are periodic. The five row dimensions on $E_2$ are
+\[
+                1,\quad B_1-2u,\quad b_2+2t-2r,\quad
+                     B_1-2u,\quad 1 .
+\]
+The top row survives as well as the bottom one. Indeed the
+equivariant Gysin class of one fixed point restricts in the
+ordinary fibre to its fundamental cohomology class. It is a
+permanent lift, and multiplication by powers of $w$ generates
+the rest of that row, which has no incoming differentials.
+
+The two possible $d_2$ maps, from rows three to two and two
+to one, have the same rank $a$. To see this, the product pairing
+on the positive-column terms in complementary rows is perfect.
+In the periodic resolution its value on invariant representatives
+is their ordinary cup pairing. Equivalently these representatives
+are products with powers of $w$ of column-zero invariants.
+The annihilator of the kernel of $1+h$ is the image of $1+h$
+on the dual module. Now apply the derivation rule to a product
+in rows three and two, which is zero in row five. This gives
+the claimed adjointness. The only possible later differential
+is $d_3$ from row three to row one. Denote its rank by $c$.
+
+The loss of total dimension in a sufficiently high total degree
+is $4a+2c$. By Lemma~\ref{ia:restriction},
+\[
+            a+c\le (B_1-2u)-(B_1-u-B_1')=B_1'-u .
+\]
+The limiting total dimension is $|F|$. Consequently
+\[
+ 2+2(B_1-2u)+b_2+2t-2r-|F|
+     =4a+2c\le 4(B_1'-u).
+\]
+Substitution gives the lower bound.
+
+For the upper bound let $L=H^2(M,\mathbb Z)$, let $T$ be its
+torsion subgroup, and put $I=(h^*-1)L$. Its image in $L/T$ is
+free of rank $v$. The reductions of $I$ thus span at most $v+t$
+dimensions of $L/2L$, with at most $t$ from $I\cap T$. The
+coefficient sequence adds a quotient $H^3(M,\mathbb Z)[2]$
+of dimension $t$, proving $r\le v+2t$. If $t'=0$, equality
+forces $I\cap T$ to map onto $T/2T$. A subgroup of a finite
+abelian group with this property contains its entire two-primary
+part. This gives the integral assertion.
+\end{proof}
+
+\begin{remark}[What the estimate detects]\label{ia:warning}
+A nontrivial action modulo two alone need not imply a
+nontrivial integral action. At $t'=0$ it is the \emph{size}
+of the image modulo two that forces a contribution from
+reductions of integral classes. In particular, if $v=0$ and
+$H_1(M,\mathbb Z)$ has only two-primary torsion, the image
+$(h^*-1)L$ equals $T$.
+\end{remark}
+
+\subsection{An exact formula from the punctured quotient}
+
+There is a second proof giving the error term explicitly.
+Delete the interiors of small invariant balls at $F$ and
+denote the remaining manifold by $M_0$. Then $M_0\to B_0$
+is a free double cover of a compact oriented manifold with
+boundary. Each boundary component of $B_0$ is a real
+projective three-space. Let $w\in H^1(B_0,\mathbb F_2)$ be
+the covering class. In this subsection use $\mathbb F_2$
+coefficients except where specified.
+
+\begin{proposition}[The error term is an alternating rank]\label{ia:error}
+Set $K=\ker(H^1(B_0)\to H^1(\partial B_0))\simeq H^1(B)$.
+For $x,y\in K$ and a relative lift $\widetilde x$ of $x$ put
+\[
+        Q(x,y)=\langle \widetilde x\smile w^2\smile y,
+                                            [B_0,\partial B_0]\rangle .
+\]
+This is a well-defined alternating form and
+\[
+                         r=v+2(t-t')+\operatorname{rank}Q.
+\]
+In particular $r\equiv v\bmod 2$.
+\end{proposition}
+\begin{proof}
+Use the notation $A_j=H^j(B_0,\partial B_0)$ and
+$D_j=H^j(M_0,\partial M_0)$. Coning each boundary component
+recovers $B$ and $M$, so for $j\ge2$ these are the respective
+ordinary degree-$j$ cohomology groups. In degree one this
+argument with the pair $(B,F)$ gives the claimed description
+of $K$.
+
+The relative Gysin sequence of the double cover is
+\[
+  A_1\xrightarrow{w} A_2\xrightarrow{p^*}D_2
+       \xrightarrow{\operatorname{tr}} A_2\xrightarrow{w} A_3,
+                 \qquad p^*\operatorname{tr}=1+h^* .
+\]
+For example, this is the sequence of the sphere bundle of the
+real line bundle with first Stiefel--Whitney class $w$, relative
+to the boundary. It also follows from the exact sequence of
+local systems with middle term $p_*\mathbb F_2$, diagonal
+inclusion and summation. The extension class is $w$ by the
+permutation of the two sheets. Thus
+\[
+\begin{aligned}
+ r&=\dim\operatorname{im}(\operatorname{tr})-
+        \dim(\ker p^*\cap\operatorname{im}(\operatorname{tr}))\\
+  &=\dim D_2-\dim A_2+
+          \operatorname{rank}(w^2:A_1\to A_3).
+\end{aligned}
+\]
+Put $d_0=\dim H^1(B_0)-\dim H^1(B)$. Multiplication by $w^2$
+on $H^0(\partial B_0)$ identifies it with $H^2(\partial B_0)$
+since each boundary covering is antipodal. Thus the kernel
+of $A_1\to K$ maps by $w^2$ onto the image of the connecting
+map $H^2(\partial B_0)\to A_3$. By Poincar\'e--Lefschetz
+duality this image is the annihilator of $K$ in
+$A_3=H^1(B_0)^\vee$, of dimension $d_0$. This proves that
+$Q$ is well defined and that the last rank displayed above
+is $d_0+\operatorname{rank}Q$.
+
+For alternation, the product of $\widetilde x$ with $x$ is
+$\widetilde x^2$. Both $\widetilde x^2$ and $w^2$ lift to
+integral two-torsion classes, by the degree-one Bockstein
+identity, also valid for pairs by passage to the pointed
+quotient. Their integral product vanishes in the torsion-free
+top relative group. This gives $Q(x,x)=0$.
+
+Finally $\dim H^3(B)=\dim A_3=\dim H^1(B_0)$ and
+$\dim H^4(B)=1$. Rational invariants give
+$\chi(B)=2-2b_1(B;\mathbb Q)+b_2-v$. Computing this same
+Euler characteristic with $\mathbb F_2$ coefficients gives
+$\dim A_2=b_2-v+2t'+d_0$. Substitution of this and
+$\dim D_2=b_2+2t$ proves the formula. In particular it proves
+the lower bound of Theorem~\ref{ia:rank} independently of
+the equivariant spectral sequence.
+\end{proof}

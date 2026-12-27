@@ -1,0 +1,462 @@
+\section{Counting the candidates at equality}\label{tor:number}
+\roadmap{When a common subspace falls one dimension short of the uniform threshold, how many targets can remain?}
+{Pass to the smallest curve carrying the forms. In a range of genera each competing target has prime degree over this curve. Pairwise independence then turns a geometric count into a dimension estimate for spaces of functions on a finite set.}
+
+This chapter is an optional continuation of Theorem~\ref{tor:gap}.
+The first section gives a short bound, sharp in a large range. The
+next three sections give exact maxima under a prime-degree
+condition. Chapter~\ref{chap:tororbits} removes that condition. We count fields inside the source field. This counts maps
+up to target isomorphism and keeps the source identified throughout.
+
+Fix $g,d\ge2$, let $p$ be the least prime dividing $d$ and write
+\[
+             g-1=p(h-1)+t,\qquad 0\le t<p,\qquad h\ge2 .
+\]
+Suppose a subspace $U$ of dimension $h$ on a smooth complex projective
+curve $C$ is pulled back from two or more different target fields
+of genus $g$ and index $d$. Use the minimal field $K_U$ in
+Proposition~\ref{tor:field} and let $B$ be its curve. The proof of
+Theorem~\ref{tor:gap} gives, for the common degree $r$ over $B$,
+\[
+                 p\le r,\qquad r\big(g(B)-1\big)\le g-1 .
+\]
+Since $g(B)\ge h$ and $t<p$, we have $g(B)=h$.
+If $t<h-1$ then $r=p$. We concentrate on $r=p$, including the
+case in which the data imply $r=p$ directly by
+$[\mathbb C(C):K_U]=pd$. This includes every unramified
+boundary case $t=0$. When $t\ge h-1$ the extra degree condition
+must be checked. Here $U$ is precisely the pullback
+of $F(B)$ and each intermediate curve of interest has total
+ramification $2t$ over $B$.
+
+Put $a=1+v_p(d)$, where $v_p(d)$ is the exponent of $p$ in $d$,
+and put
+\[
+                  L_p(e)=\frac{p^e-1}{p-1}
+                  \qquad (e\ge0).
+\]
+This is the number of lines in $\mathbb F_p^e$.
+
+\begin{theorem}[A bound from independent partitions]\label{tor:oa}
+In the situation $r=p$, the number $k$ of candidates is at most
+$L_p(a)$. If $t=0$ and $a\le2h$, the bound is attained, even
+after allowing changes of the source preserving $U$.
+\end{theorem}
+\begin{proof}
+Take the compositum of all the candidate fields over $K_U$.
+Its degree $M$ divides $pd$. The Galois group of its normal closure
+embeds in a product of $k$ copies of $S_p$. Thus all prime factors of
+$M$ are at most $p$, while those of $pd$ are at least $p$.
+We get $M=p^e$ with $e\le a$. The compositum of any two different
+fields has degree $p^2$ by the divisibility argument of
+Theorem~\ref{tor:gap}.
+
+Take the $M$ sheets over a general point of $B$ with uniform measure.
+Each candidate partitions the sheets into $p$ equal blocks. For any
+two partitions, every pair of blocks meets in $M/p^2$ sheets.
+The functions constant on the blocks of a given partition and
+having mean zero form a space of dimension $p-1$. These spaces are
+mutually orthogonal, since the average of a product is the product
+of the averages. All lie in the space of mean-zero functions.
+Consequently $k(p-1)\le M-1$.
+
+For equality take a connected unramified elementary abelian cover
+of $B$ of rank $a$, using a quotient of $H_1(B,\mathbb F_p)$.
+The index-$p$ subgroups give $L_p(a)$ fields. Increase the degree
+of the source by an arbitrary connected cover of degree
+$d/p^{a-1}$ if needed. Choose $B$ with automorphism group generated
+by the hyperelliptic involution as in Section~\ref{tor:boundary}.
+Every automorphism of the source preserving $U$ descends to $B$,
+and both automorphisms of $B$ preserve every character line.
+Each such subextension over $\mathbb C(B)$ is normal, so
+a change of the extension of a base automorphism to an algebraic
+closure cannot change its image field. No two of the displayed
+fields are then identified.
+\end{proof}
+
+\subsection{The geometry of equality}
+What does equality say about the normalization of $B$ in the
+compositum? Its monodromy is almost forced, even though the original
+source may have many more sheets.
+
+\begin{proposition}\label{tor:scalar}
+If $k=L_p(a)$, the monodromy group on the $p^a$ compositum
+sheets is conjugate to
+$\mathbb F_p^a\rtimes L$ for a group $L\le\mathbb F_p^\times$
+acting by scalar matrices. The candidate partitions are the
+parallel classes of all affine hyperplanes.
+\end{proposition}
+\begin{proof}
+A Sylow $p$-subgroup of a transitive group on $p^a$ points is
+transitive. For this take one containing a Sylow subgroup of a
+point stabilizer and use orbit--stabilizer. The embedding in
+$S_p^k$ makes it elementary abelian. A faithful transitive
+abelian action is regular, so identify the sheets with a vector
+space $E=\mathbb F_p^a$ on which this subgroup acts by translations.
+
+Every partition is invariant under translations, hence is the coset
+partition of a hyperplane. Distinct partitions give distinct
+hyperplanes and equality supplies every direction. Any monodromy
+permutation preserves \emph{each} partition, because every
+intermediate field gives a separate quotient of the sheet set.
+After subtracting a translation let it fix zero. The coordinate
+partitions give a map
+$(x_i)\mapsto(\sigma_i(x_i))$ with $\sigma_i(0)=0$. Preservation
+of the partition by $x_i+x_j$ gives
+$\sigma_i(x)+\sigma_j(y)=\tau(x+y)$ for $i\ne j$. Taking one
+variable zero shows that the functions agree, and their common
+value is additive. Since $a\ge2$ and the field is prime, all are
+multiplication by one nonzero scalar. The whole translation group
+is present, which proves the assertion.
+\end{proof}
+
+\section{Separating the monodromy representations}\label{tor:cost}
+\roadmap{How much of the degree of the source does a collection of prime-degree quotients use?}
+{Separate transitive actions on $p$ letters into those contained in the affine group of the line and the others. In the former case compute the rank of translation cocycles. In the latter case commutators isolate an independent transitive group on each coordinate.}
+
+Remove a finite set of points $S$ containing the branch values and
+write $\Gamma=\pi_1(B\setminus S)$. A cover of degree $p$ gives a
+homomorphism $\rho:\Gamma\to S_p$ with transitive image. Several
+covers give an action on the product of their sheet sets. Choosing
+one sheet of the source picks a tuple in that product. Its orbit
+has cardinality the degree of the compositum. This use of a
+\emph{particular orbit} matters for non-Galois covers.
+
+Call the action affine if a labelling by $\mathbb F_p$ makes
+\[
+                 \rho(\gamma)x=\chi(\gamma)x+\eta(\gamma)
+\]
+with $\chi:\Gamma\to\mathbb F_p^\times$ a character. The identity
+$\eta(\gamma\delta)=\eta(\gamma)+\chi(\gamma)\eta(\delta)$ says
+that $\eta$ is a cocycle with values in the one-dimensional
+module $\mathbb F_p(\chi)$. Translating the origin changes $\eta$
+by a coboundary. A change of scale multiplies its class by a
+nonzero scalar. The translation group is the unique Sylow
+$p$-subgroup of a transitive affine image. Its normalizer in
+$S_p$ is exactly the affine group, since a permutation conjugating
+$x\mapsto x+1$ to $x\mapsto x+c$ has the form $x\mapsto cx+b$.
+Thus $\chi$ and the line spanned by $[\eta]$ are intrinsic.
+The action is transitive precisely when $[\eta]\ne0$. In fact,
+an image of order prime to $p$ fixes a point by averaging and an
+image of order divisible by $p$ contains all translations.
+
+\begin{lemma}[Degree of simultaneous actions]\label{tor:costlemma}
+For a collection of distinct candidate fields as in
+Theorem~\ref{tor:oa}, let $n$ be the number of nonaffine actions.
+For each affine character $\chi$, let $r_\chi$ be the rank of
+the span of the corresponding cocycle classes in
+$H^1(\Gamma,\mathbb F_p(\chi))$. Then
+\[
+                   M=p^{\,n+\sum_\chi r_\chi}.
+\]
+No two nonaffine actions in this collection have the same kernel.
+For a fixed $\chi$ no two classes span the same line.
+Conversely one can combine nonaffine actions of distinct kernels
+with any lists of distinct affine lines for their respective
+characters so that the displayed degree holds.
+\end{lemma}
+\begin{proof}
+A transitive group of prime degree has $p$-part exactly $p$.
+Every nontrivial normal subgroup is transitive, since its orbits
+give a partition into equal blocks. In particular, a nontrivial
+abelian normal subgroup would be regular cyclic of order $p$,
+putting the whole group in its affine normalizer. Consequently
+a nonaffine group has a perfect minimal nontrivial normal subgroup
+$P$. Indeed the commutator subgroup of a minimal normal subgroup
+is characteristic there and cannot be trivial. This $P$ is unique,
+since distinct minimal normal subgroups have trivial intersection
+and their product would have order divisible by $p^2$.
+
+Actions with the same kernel have joint image of order divisible
+by $p$ only once. This is impossible for distinct candidates by the
+pairwise degree $p^2$. The same argument applies to affine classes on
+one line, which give conjugate actions. Moreover a strict inclusion
+between two kernels is impossible. The larger kernel would give a
+nontrivial normal subgroup of one image with a quotient of order
+divisible by $p$.
+
+Fix a nonaffine coordinate $i$. The image in this coordinate of
+each other kernel contains $P_i$ by incomparability. Take their
+successive commutators, using $[A,B]\subset A\cap B$ for normal
+subgroups. Their image still contains $P_i$ by perfectness, and
+the resulting elements act only on coordinate $i$. With just
+one coordinate the assertion is immediate. We can therefore move
+each nonaffine sheet independently, without changing the affine tuple.
+
+For the affine coordinates put
+$\Gamma_0=\bigcap_\chi\ker\chi$. The quotient $\Gamma/\Gamma_0$
+is abelian of order prime to $p$. Restriction of cohomology classes
+to $\Gamma_0$ is injective. A class restricting to zero there
+comes from a cocycle on the finite quotient, which is a coboundary
+by averaging. On $\Gamma_0$ the cocycles are homomorphisms to
+$\mathbb F_p$, and conjugation by $\gamma$ on their argument
+multiplies their value by $\chi(\gamma)$. The distinct characters
+give independent eigenspaces. Thus the simultaneous translations
+have rank $\sum r_\chi$. Their orbits all have the same size
+$p^{\sum r_\chi}$. The number of such orbits in a single orbit
+of the full affine image divides $|\Gamma/\Gamma_0|$.
+Since the total degree is a power of $p$, that number is one.
+
+For the converse choose cocycle representatives for a basis in
+each span, use their linear combinations for all the chosen
+directions and start at the zero tuple. The orbit is contained
+in the linear subspace defined by these combinations and fills
+it by translations. The nonaffine coordinates are independent
+by the argument above. An affine and a nonaffine action cannot
+have the same kernel since only the former image has a nontrivial
+normal abelian subgroup. Compactify the resulting connected
+cover by the existence theorem for Riemann surfaces.
+Distinct listed fields are indeed different, since projection
+to any two coordinates gives $p^2$ sheets.
+\end{proof}
+
+\section{The exact count in the unramified case}\label{tor:unram-count}
+\roadmap{What replaces the first bound when the base has too little first homology?}
+{Compute the dimensions of the cohomology groups for all characters of the closed surface group. Use the degree formula to allocate the available ranks among them and the remaining transitive actions.}
+
+Write $\Gamma_h=\pi_1(B)$ and let $N_{p,h}$ be the number of distinct
+kernels of homomorphisms $\Gamma_h\to S_p$ with transitive nonaffine
+image. This finite integer can be found by enumerating $2h$ permutations
+whose product of commutators is the identity. To identify equal kernels
+of two actions, form their joint finite image and test whether both
+projections are injective. For $p=2,3$ the integer is zero.
+
+\begin{theorem}[All unramified boundary degrees]\label{tor:unram-exact}
+Suppose $t=0$. Among all curve sources with the specified $h,p,d$
+the maximum number of distinct genus-$g$ subfields of index
+$d$ carrying an $h$-dimensional $U$, counted inside the
+source field before any source automorphisms, is
+\[
+     \max\left\{\,n+\sum_{\chi} L_p(r_\chi)\ \middle|\
+          0\le n\le N_{p,h},\quad
+          0\le r_\chi\le w_\chi,\quad n+\sum_\chi r_\chi\le a\right\},
+\]
+where the variables are integers, $\chi$ ranges over the
+$(p-1)^{2h}$ characters $\Gamma_h\to\mathbb F_p^\times$, and
+\[
+                  w_1=2h,\qquad w_\chi=2h-2\quad(\chi\ne1).
+\]
+Equivalently take the list consisting of $2h$, followed by
+$(p-1)^{2h}-1$ copies of $2h-2$ and $N_{p,h}$ copies of $1$.
+Fill these capacities from the left until $a$ units are used or
+all are full. Sum $L_p$ of the amounts placed in the entries.
+\end{theorem}
+\begin{proof}
+Riemann--Hurwitz forces all the degree-$p$ maps to $B$ to be
+unramified. For the trivial character the dimension of $H^1$
+is $2h$. For a nontrivial character the groups $H^0,H^2$ vanish by
+duality and the Euler characteristic is $2-2h$. Alternatively,
+one can impose the surface relation on cocycles as in the next
+section. Lemma~\ref{tor:costlemma} now gives the upper bound.
+
+To realize it choose the indicated nonaffine kernels, then all
+the lines of a subspace of dimension $r_\chi$ for each character.
+Use the converse in the lemma. Its degree divides $pd$. If smaller,
+extend the source by a connected cover of the missing factor.
+This preserves all the displayed quotient fields. The pullback of
+$F(B)$ has minimal field $\mathbb C(B)$ by Proposition~\ref{tor:field}
+and Riemann--Hurwitz. The upper bound already counts all candidates.
+
+For the last description, the increases of $L_p$ are
+$1,p,p^2,\ldots$. After rearranging the allocations in decreasing
+order, they still fit in the decreasing list of capacities. One can
+transfer a unit from a later positive entry to the first entry
+with unused capacity, increasing the sum. Starting at the last
+positive entry preserves the order. This proves the rule.
+\end{proof}
+
+For instance, the exact maximum for $p=2$ is
+$2^{\min(a,2h)}-1$. For $p=3$, $h=2$ and $a=5$ we obtain
+$L_3(4)+L_3(1)=41$, whereas Theorem~\ref{tor:oa} gives $121$.
+The difference comes from the limited dimension of the character
+spaces, even though the source degree allows all five ranks.
+
+\section{The contribution of branch points}\label{tor:ram-count}
+\roadmap{How does a fixed positive ramification degree restrict the same count?}
+{At a branch point the linear part of affine monodromy either prescribes the ramification or leaves a single translation to be tested. The small ramification budget allows at most two nonzero translations. Count the lines with those supports and combine the counts using the degree formula.}
+
+Assume $0<t<p$ and retain the condition $r=p$.
+We give a finite maximization that uses only $h,p,t,a$.
+Its main advantage is that the number of punctures on the \emph{source}
+does not enter it. First we derive the contributions for a single
+character.
+
+\subsection{Linear parts and translation values}
+How can we detect the genus of an intermediate cover in its cocycle
+class? Choose loops $\delta_i$ about the punctures in the presentation
+\[
+          \prod_{\nu=1}^h [\alpha_\nu,\beta_\nu]
+          \prod_{i=1}^{|S|}\delta_i=1 .
+\]
+For a fixed $\chi$ let $z_1,\ldots,z_s$ list the nonidentity values
+of $\chi$ on these loops. Their product is one. If $z_i$ has order
+$o_i$, an affine permutation with this linear part has one fixed
+point and $(p-1)/o_i$ other cycles. Its ramification contribution
+is $(p-1)(1-1/o_i)$. At a loop with trivial linear part, the
+contribution is $p-1$ if $\eta(\delta_i)\ne0$ and zero otherwise.
+Thus write
+\[
+          T=\sum_{i=1}^s(p-1)(1-1/o_i),\qquad
+          j=\frac{2t-T}{p-1}.
+\]
+Only $j\in\{0,1,2\}$ is admissible, and $s\le4$. On the remaining
+$m=|S|-s$ loops the translations give a linear map
+\[
+             R:H^1(\Gamma,\mathbb F_p(\chi))
+                  \longrightarrow\mathbb F_p^m.
+\]
+They are independent of the coboundary chosen. The permitted classes
+are precisely the nonzero ones for which $R$ has exactly $j$
+nonzero coordinates.
+
+\begin{lemma}\label{tor:residues}
+For the trivial character $R$ has image the hyperplane of vectors
+with coordinate sum zero and kernel dimension $w=2h$.
+For a nontrivial character $R$ is onto, with kernel dimension
+$w=2h-2+s$.
+\end{lemma}
+\begin{proof}
+For the trivial character the surface relation on translations
+is just the sum at the punctures. For a nontrivial character
+the cocycle value on a handle commutator is
+\[
+       (1-\chi(\beta))\eta(\alpha)
+                 +(\chi(\alpha)-1)\eta(\beta).
+\]
+If $s=0$, at least one handle coefficient is nonzero. If $s>0$,
+one can instead vary the translation on a loop with nonidentity
+linear part, whose coefficient in the relation is nonzero. The
+single relation can thus be solved with arbitrary prescribed
+values on the other $m$ loops. After fixing those values it removes
+one dimension, and coboundaries remove one more.
+\end{proof}
+
+\subsection{Lines supported at two points}
+How many classes of the prescribed support size can lie in one
+space of a given rank? If the chosen span has dimension $c$ in
+$\ker R$ and image of dimension $u$, its total dimension is $c+u$.
+For $j=0$ it contains $L_p(c)$ allowed lines. For $j>0$ each
+allowed line of the image has exactly $p^c$ lifts to lines in the
+span. It remains to optimize the number of lines in the image.
+
+\begin{lemma}\label{tor:two-positions}
+In a subspace of dimension $u$ in a coordinate space of arbitrary
+finite size, at most $u$ lines are supported at one coordinate.
+The largest number supported at exactly two coordinates is
+\[
+                \max\left\{(p-1)\binom u2,\ \binom{u+1}2\right\}.
+\]
+In the hyperplane of coordinate sum zero the respective maxima
+are $0$ and $\binom{u+1}2$. The bounds are attained when the
+number of ambient coordinates is allowed to vary.
+\end{lemma}
+\begin{proof}
+Distinct coordinate axes are independent. For two coordinates,
+select $u$ positions giving an isomorphism to $\mathbb F_p^u$
+and write the remaining positions as $Ax$. Suppose $z$ columns
+of $A$ are zero. A vector supported on two selected positions
+must have $Ax=0$. A pair of zero columns contributes $p-1$ lines.
+A pair of nonzero columns contributes at most one, and a mixed
+pair contributes none. A vector supported on one selected position
+and one further position contributes at most one line for each
+nonzero column. Thus the total is at most
+\[
+                   (p-1)\binom z2+\binom{u-z+1}2 .
+\]
+This convex expression is largest at an endpoint. Use a coordinate
+space itself, or append the negative sum of the $u$ coordinates,
+to attain the respective endpoint values. If all coordinate sums
+vanish then a zero column is impossible. This gives the last claim,
+including the case $u=0$.
+\end{proof}
+
+\subsection{The finite maximization}
+Which independently chosen collections can occur on the same
+source? The following rule allows a rank of at most $a$ in total.
+Each row of the rule represents a character or one nonaffine
+action. It adds a specified number of fields for its rank.
+
+\begin{theorem}[Ramified prime-degree boundary]\label{tor:ram-exact}
+For $0<t<p$ let $\dim U=h\ge2$, $g(K_U)=h$ and
+$[\mathbb C(C):K_U]=pd$. Count genus-$g$, index-$d$ subfields
+inside $\mathbb C(C)$ carrying $U$, up to target isomorphism
+only. The exact maximum over such $C,U$ is obtained as follows.
+\begin{enumerate}
+\item Allow the trivial character once, and at most
+$(p-1)^{2h}-1$ nontrivial characters with $s=0$. Allow any number
+of nontrivial characters with $1\le s\le4$ and
+$z_i\in\mathbb F_p^\times\setminus\{1\}$ of product one.
+Compute $T,j,w$ as above and discard inadmissible $j$.
+\item For each character choose $0\le c\le w$ and $u\ge0$.
+Use rank $c+u$. The contribution of this choice is
+\[
+\begin{array}{c|c|c}
+     &\chi=1&\chi\ne1\\ \hline
+  j=0\ (u=0) & L_p(c)&L_p(c)\\
+  j=1 &0&p^c u\\
+  j=2 &p^c\binom{u+1}2&
+     p^c\max\{(p-1)\binom u2,\binom{u+1}2\}.
+\end{array}
+\]
+Rows of zero contribution can be omitted.
+\item For $p\ge5$ one may also add any number of individual
+nonaffine actions, each of rank one and contribution one.
+Maximize the sum of contributions subject to total rank at most $a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Starting from the candidate fields, apply Lemma~\ref{tor:costlemma}
+and group the affine actions by their actual character on the
+punctured surface. Lemmas~\ref{tor:residues} and~\ref{tor:two-positions}
+bound what each group can contribute. For $p=2,3$ every transitive
+action is affine. This gives the required upper bound. There are
+only finitely many choices in the rule up to ordering, since active
+rows use positive rank and the $z_i$ range over finite sets.
+
+For realization choose a smooth base $B$ of genus $h$.
+Use distinct handle characters for the unramified linear parts.
+For each ramified linear part take a fresh set of $s$ punctures and
+assign the prescribed $z_i$, taking value one on all other
+puncture loops. Distinct rows now give distinct characters. Add
+as many further punctures as required for the translation spaces
+in Lemma~\ref{tor:two-positions}. For each row choose a kernel
+subspace of dimension $c$ and a linear lift of the designated
+image space by Lemma~\ref{tor:residues}. Keep every line of their
+direct sum of the required support size. Its rank is at most $c+u$
+and its contribution is exactly the displayed number.
+
+For a nonaffine row use the transposition construction of
+Section~\ref{tor:boundary} on a fresh set of $2t$ points. Its group
+is $S_p$, which is nonaffine for $p\ge5$, and the different inertia
+supports distinguish the kernels. Combine all rows by the converse
+of Lemma~\ref{tor:costlemma}. The total degree obtained divides
+$pd$, so enlarge the source degree to $pd$ as before.
+The genus of each listed intermediate curve is $g$ by the local
+cycle calculation. The pullback of $F(B)$ supplies $U$, whose
+minimal field is $\mathbb C(B)$. This realizes the maximum.
+\end{proof}
+
+\begin{example}[Double covers with two branch values]
+Let $p=2$ and $t=1$. Only the trivial character occurs.
+The rule reduces to
+\[
+           \max_{0\le c\le\min(2h,a-1)}
+                 2^c\binom{a-c+1}{2}.
+\]
+For $a=2$ it gives three. Label three branch points on the base.
+The three possible pairs are the supports of the three nonzero
+vectors of the two-dimensional even-sum space. The corresponding
+double covers all occur in one biquadratic extension. This explains
+why pairwise disjoint branch sets, useful for producing ambiguity,
+need not give the largest ambiguity.
+\end{example}
+
+\begin{remark}[Other degrees at the boundary]\label{tor:beyond-prime}
+When $t\ge h-1$, it remains to optimize over the degrees
+$p<r\le\lfloor(g-1)/(h-1)\rfloor$. We solve this in
+Section~\ref{tor:other-degrees} by examining just two marked
+coordinates at a time. There is no need to list the transitive
+groups of degree $rd$. At $h=1$ the argument with two forms
+breaks down. Section~\ref{tor:arbitrary-count} uses the joint
+image to include that case.
+\end{remark}

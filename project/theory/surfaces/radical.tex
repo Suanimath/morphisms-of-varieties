@@ -1,0 +1,289 @@
+\section{The exact ambiguity of a degenerate source pairing}
+\label{srf:radical}
+\roadmap{What part of a proposed cohomological pullback can a graph class
+recover when the top pairing on the source is degenerate?}{Keep the nondegeneracy and form-detection hypotheses on the target.
+First work modulo the radical on the source, then average the
+sheets on a common finite cover. Positivity of the variance selects
+a unique realizable map, which a fourfold example distinguishes
+from the initially prescribed map.}
+
+Return to the class $C_\phi$ of Theorem~\ref{cor:virtualgraph}. A
+graph in $X\times Y$ is tested by integrating a class on $X$
+against the proposed image of a class on $Y$. The test is blind to
+every value in
+\[
+  R_X^j=\{u\in P^j(X): \textstyle\int_X uv=0
+                  \text{ for all }v\in P^{2n-j}(X)\},
+  \qquad R_X=\bigoplus_j R_X^j .
+\]
+Here $n=\dim X$. Each $R_X^j$ is the kernel of a morphism of Hodge
+structures given by the top pairing. Associativity of cup product
+makes $R_X$ a homogeneous ideal. Consequently $C_\phi$ determines
+the composition of $\phi$ with $P(X)\to P(X)/R_X$ and depends only
+on that composition. It is essential to distinguish the class
+$C_\phi$ from an actual homomorphism into $P(X)$.
+
+\begin{theorem}[The unique realizable lift]\label{srf:radlift}
+Let $X,Y$ be normal projective varieties, $n=\dim X\ge m=\dim
+Y>0$. Suppose the pairing on $P(Y)$ is nondegenerate and the
+forms on $Y$ detect $Y$. Let $\phi:P(Y)\to P(X)$ be a unital
+graded rational algebra map satisfying \eqref{cor:surjphi}.
+The following are equivalent.
+\begin{enumerate}
+\item $C_\phi$ belongs to the cone of classes of effective
+cycles, without taking its closure.
+\item A positive integral multiple of $C_\phi$ is the class of
+an integral subvariety of $X\times Y$.
+\item There exists a unital graded rational algebra map
+$\psi:P(Y)\to P(X)$ congruent to $\phi$ modulo $R_X$ for
+which there are a normal finite cover $b:V\to X$ and a
+surjection $v:V\to Y$ satisfying $P(v)=P(b)\psi$.
+\end{enumerate}
+When these conditions hold, $\psi$ is unique, is a Hodge map and
+satisfies $\psi(h)=\phi(h)$. Every assertion about components
+in Theorem~\ref{cor:virtualgraph} holds with this $\psi$ in
+the pullback formula. In particular the original $\phi$ is
+realizable after a finite cover exactly when $\phi=\psi$.
+\end{theorem}
+
+\begin{proof}
+The implication from (3) to (2) uses $C_\phi=C_\psi$ and the
+projection formula. Clearly (2) implies (1). For the converse
+suppose $\sum_i t_i[W_i]=c C_\phi$ with $c,t_i>0$. Denote the
+projections of $W_i$ by $p_i,q_i$, and write $M=\phi(h)$ as in
+\eqref{cor:surjphi}. There are two places where we must replace a
+step relying on the source pairing.
+
+\emph{Forms before averaging.}
+For $\theta\in D^j(Y)$ set $\eta=(\phi\theta)^{j,0}$.
+Then $\phi\theta-\eta\in (R_X^j)_{\mathbb C}$. Indeed the
+pairing of $\phi\theta$ with any complementary class is the
+corresponding integral on the effective cycle divided by $c$.
+The integral of a class whose bidegree differs from $(n,n)$
+is zero, as is seen on resolutions of the components.
+Thus every Hodge component other than $(j,0)$ pairs to zero.
+The same argument gives that $\phi$ is a Hodge map modulo
+$R_X$, without asserting this of $\phi$ itself.
+
+Use $u=p^*\eta-q^*\theta$ in
+Lemma~\ref{cor:posforms}, with $p,q$ now the product projections.
+The evaluation on $C_\phi$ of $u\bar u\,\ell^{n-j}$ vanishes
+because after substitution it contains a factor in $R_X$, which is
+an ideal with zero top component. The positivity argument
+therefore gives $P(p_i)\eta=P(q_i)\theta$ on each $W_i$.
+For $j>n$ this equality is automatic. In Steps 1 and 2 of
+Theorem~\ref{cor:virtualgraph}, use these forms $\eta$ on the
+common cut of $X$. Their equality after pullback is all that
+the density comparison needs. The numerical intersections still
+use $\phi$ and its multiplicativity. Hence every $p_i$ is
+finite, each $q_i$ is surjective, and
+$P(p_i)M=P(q_i)h$.
+
+\emph{Averaging and variance.}
+Use the common normal Galois cover $b:V\to X$ from Step 3 of Theorem~\ref{cor:virtualgraph}. Each $W_i$ of degree $e_i$ over $X$ supplies $e_i$ maps $v_s:V\to Y$, each with weight $\lambda_s=t_i/c$. These weights sum to one because evaluation against an ample top power from $X$ gives $\sum_i t_i e_i=c$. The Galois group permutes the maps with their weights. Thus the average descends uniquely to a real linear map $\psi$ with
+\[
+             P(b)\psi(\alpha)=\sum_s\lambda_s P(v_s)\alpha .
+\]
+This uses only rational finite quotient cohomology and strictness
+of weights, followed by scalar extension. Pairing with every
+complementary class as in \eqref{cor:average} now gives
+$\psi(\alpha)-\phi(\alpha)\in (R_X)_{\mathbb R}$ for real
+$\alpha$. Also $\psi(h)=M$ by the polarization equality.
+
+For a primitive class $\alpha$ of degree $j\le m$ and pure
+Hodge type, use the same notation and Hermitian pairing as in
+Step 4. The variance equals the corresponding sign factor
+times
+\[
+ (\deg b)\int_X
+  \bigl(\psi(\alpha\overline\alpha)
+                -\psi(\alpha)\psi(\overline\alpha)\bigr)
+                  M^{m-j} a^{n-m}.
+\]
+This is zero because the parenthesis is in the complexified
+radical, by multiplicativity modulo that ideal. On the other
+hand it is half the weighted sum of the squared differences,
+each strictly positive for a nonzero difference by the
+intersection cohomology argument on the joint image of the
+two sheets. Thus the sheets all agree on the primitive parts
+and on $h$. Nondegeneracy on the \emph{target} and
+Lemma~\ref{cor:pairing} give equality on all of $P(Y)$.
+
+Consequently $P(b)\psi$ equals any one of the rational Hodge
+algebra maps $P(v_s)$. Since $P(b)$ is an injective rational
+Hodge algebra map, $\psi$ itself is rational, Hodge and
+multiplicative. Pullback along the finite maps to the $W_i$ is
+injective on $P$, giving the asserted component formulas.
+Finally, any two candidate lifts give integral joint images
+whose classes are positive multiples of $C_\phi$. Applying the
+same proof to the sum of these two images shows that the two
+lifts coincide.
+\end{proof}
+
+\subsection{A fourfold where the given lift fails}
+We need two independent ingredients to change a pullback without
+changing its graph class. A contracted surface will supply a
+nonzero class in the radical, and a plane on a smooth sextic will
+supply a primitive class on which to change the map. We must check
+that the change respects both multiplication and Hodge type.
+
+\begin{theorem}\label{srf:radexample}
+There exist a smooth projective fourfold $Y$ with trivial
+canonical bundle, a normal projective fourfold $X$, a birational
+morphism $f:X\to Y$, and a unital graded rational Hodge algebra
+map $\phi:P(Y)\to P(X)$ such that
+\[
+        \phi(h)=P(f)h,\qquad C_\phi=[\Gamma_f],
+                     \qquad \phi\ne P(f).
+\]
+Here $h$ is very ample and $P(f)h$ is nef and big.
+No finite cover realizes $\phi$.
+\end{theorem}
+
+\begin{proof}
+We construct the radical class in degree four. Its pullback to a
+resolution must remain nonzero, yet its product with every
+positive-degree class from $Y$ must vanish. The first condition
+will follow by pairing with an ample square on the resolution. For
+the second we will put the supporting surface over one point of
+$Y$.
+
+\smallskip\noindent\emph{The two centres.}
+In a projective $3$-space choose a smooth quadric
+$Q\simeq\mathbb P^1\times\mathbb P^1$ and a smooth member
+$C\in|\mathcal O_Q(3,1)|$. Embed that space as a complementary
+linear subspace to a line $\Lambda_0\subset\mathbb P^5$.
+Let $V$ be the three-dimensional cone joining $C$ to
+$\Lambda_0$. It is smooth off the vertex line. A general plane
+$\Lambda\subset\mathbb P^5$ avoids $\Lambda_0$ and meets $V$
+transversely in finitely many smooth points, by successive
+general hyperplane sections.
+
+Take a general sextic $Y$ through $\Lambda$. It is smooth away
+from $\Lambda$ by Bertini. Along the plane its three normal
+partial derivatives are arbitrary general quintics on the
+plane, with no common zero. The restriction to $\Lambda_0$
+is a general sextic on the line, since the linear forms
+vanishing on $\Lambda$ restrict to a spanning system on the
+disjoint line. Thus $Y$ meets $\Lambda_0$ transversely in six
+distinct points $p_i$. Also $Y\cap V$ is smooth off those points by
+Bertini away from $\Lambda$ and by transversality at its base points. At
+$\Lambda\cap V$ the tangent spaces of $V$ and $\Lambda$ are
+complementary, so a nonzero differential annihilating the
+second does not vanish on the first.
+
+Blow up the six points of $Y$ to obtain $Y_1$ with exceptional
+divisors $E_i\simeq\mathbb P^3$. The strict transform $S$ of
+$Y\cap V$ is a smooth surface transverse to each $E_i$, with
+intersection a copy of $C$. Indeed near a vertex point use
+one coordinate along the line and four transverse coordinates.
+The equation of the sextic eliminates the line coordinate
+by transversality, and the equations of $V$ are just the
+homogeneous equations of $C$ in the four transverse coordinates.
+Blowing up their common origin resolves this affine cone as
+the total space of $\mathcal O_C(-1)$ near its zero section.
+This proves both smoothness and transversality.
+
+\smallskip\noindent\emph{The contraction.}
+Blow up $S$ by $\rho:Z\to Y_1$, with exceptional divisor $G$.
+Write $E'_i=\rho^*E_i$ for the strict transform, isomorphic
+to $\operatorname{Bl}_C\mathbb P^3$, and $F_i\subset E'_i$
+for the strict transform of $Q$. Then $F_i\simeq Q$, since
+$C$ is Cartier on $Q$. Consider the divisor
+\[
+                          L=-3\sum_i E'_i-G
+\]
+relative to the composite $Z\to Y$. We verify the contraction
+defined by $L$ directly.
+
+On $\mathbb P^3$ the sequence
+\[
+ 0\to\mathcal O_{\mathbb P^3}(1)\xrightarrow{\cdot Q}
+          \mathcal I_C(3)\to\mathcal O_Q(0,2)\to0
+\]
+shows that cubics through $C$ generate $\mathcal I_C(3)$.
+In particular their strict linear system on $E'_i$ is free,
+and restricts on $F_i$ to the complete system $|(0,2)|$.
+All these sections occur in the relative system of $L$ near
+$p_i$ by using those cubics in the transverse coordinates,
+which vanish to order three at $p_i$ and vanish on the cone.
+After removing the indicated exceptional factors their restrictions
+are the required transformed sections. Away from the $p_i$
+the bundle $\mathcal O_Z(-G)$ is relatively generated for the
+blowup of the smooth centre. This proves relative generation
+on all of $Z$.
+It remains to determine the fibres, since a further contraction
+could change the cohomology calculation. On $E'_i$ outside $F_i$
+the four multiples of the quadric by
+linear forms are not simultaneously zero and recover the
+underlying point of $\mathbb P^3$ by their ratios. Over a
+point of $C$ the exceptional line of the blowup is embedded,
+since the system is free there and has degree one. No point
+outside $F_i$ is identified with a point on it, where all
+four multiples vanish. Off the six exceptional fibres the
+relative system is relatively very ample. Thus its only
+positive-dimensional fibres are the lines of one ruling on
+the $F_i$. Taking the Stein factor of the relative morphism
+gives a factorization
+\[
+                     Z\xrightarrow{r}X\xrightarrow{f}Y
+\]
+with $X$ normal and projective. Both arrows are birational.
+The exceptional locus of $r$ is exactly the disjoint union
+of the $F_i$, each mapped onto a curve. Off their images
+$r$ is an isomorphism by normality.
+
+\smallskip\noindent\emph{A class that survives the contraction.}
+Fix $F=F_1$ and let $x,y$ be the two ruling classes on $F$.
+The normal bundle sequence for $F\subset E'_1\subset Z$
+has line terms of classes
+\[
+       (2x+2y)-(3x+y)=-x+y,\qquad -(x+y).
+\]
+Indeed the first is the quadric class minus the exceptional
+restriction $C$, and the second comes from the normal bundle
+of the first blowup. Hence
+\[
+               [F]|_F=c_2(N_{F/Z})=(-x+y)(-x-y)=0.
+\]
+The class $[F]$ restricts to zero on all the other $F_i$ as
+well. Set $D=\bigcup_i r(F_i)$ and $E=\bigcup_i F_i$.
+The complements $Z\setminus E$ and $X\setminus D$ are isomorphic.
+Compactly supported cohomology identifies their fourth groups with
+$H^4(Z,E)$ and $H^4(X,D)$ respectively. Since $[F]$ restricts to
+zero on $E$, lift it through $H^4(Z,E)$, transport this lift to
+$H^4(X,D)$ and forget the relative condition. The resulting class
+of $H^4(X)$ pulls back to $[F]$. Write $\delta$ for its image in
+$P^4(X)$. It is nonzero, since $[F]$ pairs
+positively with the square of an ample divisor on $Z$, and is
+of type $(2,2)$ by injectivity into the cohomology of the
+resolution. For any $w\in P^4(X)$,
+\[
+                \int_X w\delta=\int_F (r^*w)|_F=0
+\]
+because $r|_F$ factors through a curve. Thus $\delta\in R_X^4$.
+Furthermore $\delta P(f)\alpha=0$ for every positive-degree
+$\alpha$, since $fr$ contracts $F$ to a point. Also $\delta^2=0$.
+
+\smallskip\noindent\emph{Changing the action.}
+By adjunction $K_Y$ is trivial. Write $h$ for the hyperplane
+class and set $u=[\Lambda]-h^2/6$. By weak Lefschetz
+$H^2(Y)=\mathbb Qh$ and $H^1(Y)=H^3(Y)=0$. The class $u$
+is primitive since $\int_Y h^2u=0$ and $H^6(Y)$ is
+one-dimensional. The normal bundle
+of the plane in $Y$ has Chern class $(1+h)^3/(1+6h)$ on the
+plane, so $[\Lambda]^2=21$ and $\int_Y u^2=21-1/6\ne0$.
+
+Use $P(f)$ outside degree four, and in degree four put
+\[
+                   \phi(v)=P(f)v+\left(\int_Y vu\right)\delta .
+\]
+This is a Hodge ring map. Products of positive degrees adding
+to four are multiples of $h^2$, and all extra terms in higher
+products vanish by the preceding annihilation relations.
+It differs from $P(f)$ on $u$, but agrees modulo $R_X$.
+Consequently the graph of $f$ represents its prescribed class.
+Theorem~\ref{srf:radlift} applies since $Y$ has a nonzero
+canonical form, and the unique realizable lift is $P(f)$.
+\end{proof}
+

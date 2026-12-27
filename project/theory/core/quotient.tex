@@ -1,0 +1,218 @@
+\section{A common quotient of all pullback fibres}\label{cor:quot}
+
+A common factor \emph{out of the source} is governed by a compositum.
+We now ask for a map \emph{out of the target} that coequalizes
+every pair with the same pullback. This problem is governed by a
+fixed field. No bound on the degree of a source is imposed here.
+
+\subsection{The finite case}
+
+Call a finite surjective morphism $q:Y\to Q$ to a normal projective
+variety a \emph{$P$-isomorphism} if the pullback $P(q)$ is an
+isomorphism. We regard two such arrows as the same if there is an
+isomorphism of their targets commuting with them.
+
+\begin{lemma}[Finite quotients]\label{cor:intermediate}
+These arrows correspond bijectively to subgroups
+$H\subseteq J\subseteq G$ with $[J:H]<\infty$, by
+$J=\operatorname{Aut}(\Omega/q^*\mathbb C(Q))$. The degree equals
+$[J:H]$. A larger subgroup gives a further finite quotient.
+\end{lemma}
+\begin{proof}
+An arrow gives the indicated subgroup. An element fixing
+$q^*\mathbb C(Q)$ fixes the copy of $P(Q)$ on common models.
+This is the whole copy of $P(Y)$, hence $J\subseteq G$.
+
+Conversely let $V=\bigcap_{\sigma\in J}\sigma H\sigma^{-1}$.
+It is the kernel of the permutation action on $J/H$, and is open,
+normal and of finite index in $J$. Put $M=\Omega^V$, let
+$p:T\to Y$ be normalization in $M$, and put $B=H/V$, $F=J/V$.
+Here $M/K$ is finite Galois, with group $B$. By
+Theorem~\ref{cor:main}, the field action of $F$ is regular on $T$
+(with opposite composition) and fixes $p^*P(Y)$ pointwise.
+We have
+\[
+   Y=T/B,\qquad Q=T/F,\qquad q:T/B\to T/F.
+\]
+The first equality follows from normality and the invariant field.
+Finite group quotients are normal projective here. Their cohomology
+is the invariant subspace over $\mathbb Q$, by exactness of
+averaging and the direct image of the constant sheaf for a finite
+map. Pullback respects weights strictly, so the same assertion
+holds for $P$. Hence
+\[
+ P(T)^F=P(T)^B=p^*P(Y).
+\]
+This proves the claim about pullback. Finite Galois theory on $M$
+and $\operatorname{Aut}(\Omega/M)=V$ recover $J$ from $Q$.
+
+For an arrow given to start with, the same $T$ is finite over its
+target. Its quotient by $F$ maps finitely and birationally to
+that target, which is normal. Nested subgroups can be handled on
+the common model associated to the larger one. This proves both
+uniqueness and the assertion about order.
+\end{proof}
+
+\begin{theorem}[Uniformity over a fixed target]\label{cor:finite}
+For a normal projective target $Y$ the following conditions are
+equivalent.
+\begin{enumerate}
+\item The cardinalities $|R_p|$ for all finite surjections from
+normal projective sources to $Y$, of all degrees, have a common
+finite bound.
+\item The same holds for all surjections from smooth projective
+sources to $Y$.
+\item $\mathcal C(Y)$ is finite.
+\item $[G:H]<\infty$.
+\item There is a finite surjection $q:Y\to Q$ to a normal
+projective variety such that, for all surjections $f,g:X\to Y$
+from any normal projective $X$,
+\[
+             P(f)=P(g)\quad\Longleftrightarrow\quad qf=qg .
+\]
+\end{enumerate}
+When these hold, $q$ may be chosen to be a $P$-isomorphism.
+For this choice the optimal bound in both of the first two
+conditions is
+\[
+ \boxed{\displaystyle M_Y=[G:H]=\sum_{D\in\mathcal C(Y)}r_D
+                      =\deg q .}
+\]
+This $q$ is a further quotient of every finite $P$-isomorphism
+out of $Y$, uniquely up to isomorphism. Its target can be
+singular even if $Y$ is smooth.
+\end{theorem}
+\begin{proof}
+The third and fourth conditions are equivalent, with the indicated
+sum, by the decomposition of $G/H$ into finite $H$-orbits.
+Theorem~\ref{cor:main} bounds every cardinality by the index.
+Conversely any finite list of distinct cosets can be realized
+simultaneously. Adjoin their image fields to $K$, normalize $Y$
+in this finite compositum, and apply Theorem~\ref{cor:main}.
+A resolution of this source preserves all the distinct maps and
+their equalities on $P$. Thus either of the first two bounds
+implies the fourth, and a finite maximum is attained in both.
+
+If the index is finite, take $J=G$ in Lemma~\ref{cor:intermediate}.
+The embeddings from Theorem~\ref{cor:main} agree on
+$\Omega^G=q^*\mathbb C(Q)$. Thus equality of pullbacks implies
+$qf=qg$. The reverse follows from surjectivity of $P(q)$.
+Conversely a finite map satisfying the fifth condition bounds
+each cardinality by its degree, by counting the distinct
+embeddings over the field of $Q$. The last universal property is
+Lemma~\ref{cor:intermediate}.
+\end{proof}
+
+For a target of pure cohomology these statements concern ordinary
+rational pullbacks. The finite quotient constructed above also has
+pure cohomology in this case. Indeed on the common Galois model
+its cohomology injects into the pullback from $Y$. If all
+correspondences have degree one and the index is finite, the
+quotient is $Y/A_Y^P$. In general $H/V$ need not be normal in
+$G/V$, so a quotient by automorphisms of $Y$ alone may miss maps.
+The construction is related to finite equivalence relations
+\cite{cor:kollar} and to the question of a common core of
+correspondences \cite{cor:krish}. Here the overgroups arise from
+pointwise equality of pullbacks.
+
+\subsection{A rational quotient in every case}
+
+Let $J$ be any subgroup between $H$ and $G$. Write
+$\mathcal C_J$ for the correspondences from $H\backslash J/H$ and
+put $F_J=\Omega^J\subseteq K$. The field is finitely generated over
+$\mathbb C$. Indeed, after choosing a transcendence basis of $F_J$
+one uses finiteness of the relative algebraic closure of the
+resulting purely transcendental field in $K$. The latter follows by
+extending the basis to one of $K$ and bounding the degrees of finite
+algebraic subextensions by the resulting finite degree. Choose
+a projective model $B_J$ of $F_J$ and the induced rational map
+$\pi_J:Y\dashrightarrow B_J$. No relative algebraic closure of
+$F_J$ is taken in defining this map.
+
+\begin{theorem}[Common rational observations]\label{cor:rat}
+A dominant rational map $\psi:Y\dashrightarrow Z$ factors
+rationally through $\pi_J$ precisely when
+$\psi a_D=\psi b_D$ for every $D\in\mathcal C_J$.
+At a very general point $y$ where $\pi_J$ is defined, the set
+\[
+       \bigcup_{D\in\mathcal C_J} b_D(a_D^{-1}(y))
+\]
+intersected with the domain of $\pi_J$ is Zariski dense in the
+fibre of $\pi_J$ there and is contained in that fibre.
+In particular, for $J=G$ the map $\pi_G$ is the most informative
+rational observation identical after \emph{every} pair of surjections
+with equal pullbacks. It is generically finite precisely in
+Theorem~\ref{cor:finite}, in which case it has there a finite
+projective model on the given $Y$.
+\end{theorem}
+
+\begin{proof}
+The factorization assertion is precisely
+$\psi^*\mathbb C(Z)\subseteq F_J$, by the field description of a
+double coset. Equality persists at all points where both composites
+are defined, since the target is separated. For $J=G$ use
+Theorem~\ref{cor:double}. Finite degree $[K:F_J]$ bounds $[J:H]$
+by the number of embeddings over $F_J$ and the finite-index case
+was proved above.
+
+For density, the map
+\[
+ K\otimes_{F_J}K\longrightarrow\prod_{\sigma\in J}\Omega,\qquad
+               x\otimes z\longmapsto (x\sigma z)_\sigma
+\]
+is injective. In fact if $z_1,\ldots,z_t$ are linearly independent
+over $F_J$, there can be no relation
+$\sum x_i\sigma z_i=0$ for every $\sigma$, even with
+$x_i\in\Omega$ not all zero. Choose a shortest such relation among
+these elements and normalize its first coefficient to $1$.
+For $\tau\in J$ replace $\sigma$ by $\tau^{-1}\sigma$ and apply
+$\tau$. Subtracting shows by minimality that each $x_i$ is fixed
+by $J$. Evaluation at the identity then gives a contradiction.
+
+Shrink to a dense affine open $Y_0$ mapping to an affine open of
+$B_J$ and flat over it. Write $R$ for the fibre product of these
+opens of $Y$ over the base open. Its ring injects into
+$K\otimes_{F_J}K$ by flatness and localization on both factors.
+Each coordinate of the displayed map evaluates at a generic pair
+of one of the correspondences. Thus their restrictions are dense
+in $R$. Already countably many suffice. Indeed exhaust its affine
+coordinate ring by finite-dimensional subspaces over $\mathbb C$
+of bounded polynomial degree. On each, finitely many restriction
+maps have zero common kernel. Choose a countable algebraically
+closed subfield of $\mathbb C$ over which the opens, maps and
+these countably many restrictions are defined. The density over
+that field survives localization at the generic point of the
+first factor. Indeed the ring of each restricted correspondence
+is torsion-free over the first factor, since the projection is
+dominant and the restriction integral. Vanishing after localization
+therefore means vanishing before it. Density also survives field extension, since a polynomial
+with coefficients in an extension splits into a finite sum
+against linearly independent scalars and each restriction is
+defined over the starting field. Any complex point of $Y_0$
+generic over the countable subfield realizes such a base change
+from the generic point. These points are very general. Finally
+$Y_0$ is dense in the general fibre on the domain of $\pi_J$,
+including in every component, by the dimension theorem applied
+to its complement. This proves the assertion.
+\end{proof}
+
+For a prescribed integer $d$ use
+\[
+ J_d=\langle \sigma\in G\mid r(\sigma)\text{ divides } d\rangle .
+\]
+The map $\pi_{J_d}$ is exactly the common rational observation for
+all equal-pullback pairs whose finite parts have degree $d$.
+Indeed every generator occurs in a pair by the construction in
+Theorem~\ref{cor:div}, including when $r=1$. Fixing the observed
+field for these generators is equivalent to fixing it for the
+subgroup. If $d\mid e$, then $\pi_{J_e}$ factors through
+$\pi_{J_d}$. A product of generators need not have subdegree
+dividing $d$. This is why the density assertion for $J_d$ describes
+chains of correspondences. A single step is governed by the
+lifting formula of Theorem~\ref{cor:double}.
+
+This argument has the same orbit-closure motivation as the
+dynamical form of Rosenlicht's theorem \cite{cor:bgr}. It uses
+dominant finite correspondences and is proved here directly on
+fields. In particular, infinite index rules out a finite common
+quotient without ruling out a bound at each degree.

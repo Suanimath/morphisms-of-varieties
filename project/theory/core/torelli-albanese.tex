@@ -1,0 +1,419 @@
+\section{An unknown target of maximal Albanese dimension}\label{tor:alb}
+\roadmap{If the image of the degree-one pullback is known, can one recover a higher-dimensional target without knowing its period point?}
+{Use the prescribed Hodge substructure to construct a quotient of the source Albanese. A finite isogeny may be lost in doing so. Recover the possible kernels as translation groups of a single subvariety, and then list the possible target fields.}
+
+Let $X$ be a smooth connected complex projective variety. The input
+is a nonzero rational Hodge substructure
+\[
+                         V\subset H^1(X,\mathbb Q).
+\]
+We seek dominant rational maps $f:X\dashrightarrow Y$ to smooth
+projective varieties with
+$f^*H^1(Y,\mathbb Q)=V$. Pullback here is computed on a resolution
+of the graph, using birational invariance of $H^1$. We consider
+targets of \emph{maximal Albanese dimension}, meaning that the
+Albanese map is generically finite onto its image. Two answers
+are birationally equivalent if a birational map of targets makes
+the triangle commute as rational maps. Later we require regular
+maps and isomorphisms of targets.
+
+Form the quotient $A$ of $\operatorname{Alb}(X)$ with connected
+kernel corresponding to $V$ as in Section~\ref{tor:common}. Let
+\[
+     a:X\to A,\qquad T=a(X),\qquad
+     H=\{z\in A\mid T+z=T\}.
+\]
+We use the reduced image and take $a$ to send a base point to zero.
+The differences of points of $T$ generate $A$. Write $L$ for the
+relative algebraic closure of $\mathbb C(T)$ in $\mathbb C(X)$
+and $e=[L:\mathbb C(T)]$. It is the field of the finite Stein
+factor over $T$. For a function field $K$ of a complex projective
+variety let $q(K)$ be the dimension of the Albanese variety of any
+smooth projective model. The number is independent of the model.
+
+\subsection{Where the lost isogeny acts}
+Why should the kernel act on $T$? The pullback of an isogeny by an
+arbitrary map need not be connected. The Albanese map has the
+particular integral surjectivity needed here.
+
+\begin{lemma}\label{tor:alb-ker}
+For any candidate $f$ there is a factorization
+$A\to A/G\simeq\operatorname{Alb}(Y)$ with $G$ a finite subgroup of
+$H$. If $k$ is the generic degree of $Y$ over its Albanese image
+and $d$ the Stein degree of $f$ on a resolution, then
+\[
+          \mathbb C(T)^G\subseteq\mathbb C(Y)\subseteq L,\qquad
+          k\mid e,\qquad d=|G|\,e/k .
+\]
+In particular $|G|$ divides $d$.
+\end{lemma}
+\begin{proof}
+Resolve $f$ and lift the base point, translating the Albanese
+maps as needed. Dominance makes the induced homomorphism of
+Albanese varieties surjective. Its connected kernel is determined
+by $V$. The residual homomorphism
+$\lambda:A\to\operatorname{Alb}(Y)$ is an isogeny with kernel $G$.
+The pullback
+\[
+                      Y_A=Y\times_{\operatorname{Alb}(Y)} A
+\]
+is a connected \'etale $G$-cover of $Y$. In fact the map
+$\pi_1(Y)\to H_1(\operatorname{Alb}(Y),\mathbb Z)$ is surjective
+by the lattice construction of the Albanese, hence surjective
+onto the deck group of every isogeny. The smooth connected
+variety $Y_A$ is irreducible. The resolved source maps onto it
+because its image is closed and dominates $Y$, and the cover is
+finite. Its image in $A$ is therefore exactly $T$. This proves
+$G\subset H$.
+
+The Albanese image of $Y$ is $T/G$. Over a general point of $T$,
+the map $Y_A\to T$ has degree $k$ by base change. Its field is
+contained in $L$, so $k\mid e$. Also $L$ is the relative algebraic
+closure of $\mathbb C(Y)$ in $\mathbb C(X)$ since the bottom
+field $\mathbb C(T)^G$ has finite extensions to both $\mathbb C(T)$
+and $\mathbb C(Y)$. Taking degrees gives the formula.
+\end{proof}
+
+\section{A finite list and a criterion for unboundedness}\label{tor:alb-list}
+\roadmap{How can one turn the preceding necessary conditions into a list with no false entries?}
+{Include all possible translation kernels in a single finite group. A test on the irregularity of an intermediate field then detects the prescribed Hodge substructure. A positive-dimensional translation stabilizer supplies infinitely many different fields when degrees are unrestricted.}
+
+Let $H[d]$ consist of the elements of $H$ killed by $d$. In
+particular $H[d]$ is finite even if $H$ contains an abelian
+variety of positive dimension.
+
+\begin{theorem}[Classification by intermediate fields]\label{tor:alb-list-thm}
+For a positive integer $d$ set $F_d=\mathbb C(T)^{H[d]}$.
+The birational answers of Stein degree $d$ are in bijection with
+\[
+   \left\{K\;\middle|\;
+          F_d\subseteq K\subseteq L,\quad [L:K]=d,\quad
+                           q(K)=\dim A\right\}.
+\]
+There are at most $\binom{e|H[d]|-1}{d-1}$ such fields, with the
+usual zero convention. If $H$ is finite, the answers in all
+degrees are obtained by using $\mathbb C(T)^H$ in place of $F_d$
+and dropping the degree condition. If $H$ has positive dimension
+and one answer exists, there are infinitely many birational
+answers when $d$ is unrestricted.
+\end{theorem}
+\begin{proof}
+The lemma proves necessity. For sufficiency choose a smooth
+projective model of $K$. It dominates $T/H[d]\subset A/H[d]$
+rationally and generically finitely, and the rational map into
+the abelian variety is regular. Its image generates the abelian
+variety. The induced homomorphism on Albanese varieties is thus
+surjective, and equality of dimensions makes it an isogeny.
+Consequently the whole first rational cohomology of the model
+comes from $A/H[d]$. On $X$ it pulls back to exactly $V$.
+The image dimension proves maximal Albanese dimension. The
+relative algebraic closure of $K$ is $L$, so the degree is $d$.
+
+For the count take the normal closure of $L/F_d$. In the
+permutation action on the $e|H[d]|$ embeddings of $L$, an
+index-$d$ subfield of $L$ over $F_d$ gives a block of $d$
+embeddings containing the chosen embedding and having the
+same restriction to that subfield. The block determines the
+field by taking elements whose images agree on the block.
+The number of possible subsets gives the bound. This also
+proves finiteness in all degrees when $H$ is finite.
+
+If $H$ has positive dimension take one answer with kernel $G$.
+For finite $G'\supset G$ inside $H$ the quotient $T/G'$ is
+dominated by this answer and generates $A/G'$. Thus its smooth
+models have irregularity both at most and at least $\dim A$.
+They give answers, by the same argument as above, of degrees
+$e|G'|$. Finite subgroups containing $G$ of arbitrarily large
+order exist in $H$, as one sees by adjoining torsion in $H^0$.
+\end{proof}
+
+\begin{corollary}[Actual morphisms]\label{tor:alb-smooth}
+To classify surjective morphisms of Stein degree $d$ to smooth
+targets whose Albanese map is finite onto its image, retain
+exactly the fields in Theorem~\ref{tor:alb-list-thm} for which
+the normalization of $T/H[d]$ in $K$ is smooth. That normalization
+is the target, uniquely up to isomorphism over the given source.
+\end{corollary}
+\begin{proof}
+For an actual answer the map to its Albanese image $T/G$ is
+finite, as is the further map to $T/H[d]$. A finite normal
+model is the normalization in its field. Conversely the
+normalization is dominated \emph{regularly} by $X$. On an affine
+open of the base any element integral over its ring is regular
+in every local ring of $X$ above that open, since those rings
+are integrally closed. This constructs the morphism. The map to
+$A/H[d]$ is finite onto its image and factors through the Albanese,
+so the latter map is proper with finite fibres.
+\end{proof}
+
+\subsection{A uniqueness theorem for a class of targets}
+When do all the intermediate choices disappear? If the Albanese
+map of $Y$ is birational onto its image, the integer $k$ in
+Lemma~\ref{tor:alb-ker} is one. The inclusion
+$\mathbb C(T)^G\subset\mathbb C(Y)$ is then equality.
+The translation stabilizer of the image of $Y$ is exactly $H/G$,
+since the full inverse image of $T/G$ under $A\to A/G$ is $T$.
+
+\begin{corollary}[Recovery with trivial translation stabilizer]\label{tor:alb-recover}
+Among targets whose Albanese map is birational onto its image and
+whose image has trivial translation stabilizer, $X$ and $V$ determine
+the arrow up to birational equivalence of targets, with no degree
+given. They determine the actual morphism up to target isomorphism
+if the Albanese map is also finite. For smooth minimal surfaces
+of nonnegative Kodaira dimension the same uniqueness for actual
+morphisms holds without finiteness of the Albanese map.
+\end{corollary}
+\begin{proof}
+Necessarily $G=H$, so the field is $\mathbb C(T)^H$. In the
+finite case use normalization. For surfaces use uniqueness of
+the smooth minimal model in nonnegative Kodaira dimension. The
+birational map of minimal models is an isomorphism, and two
+morphisms agreeing on a dense open agree everywhere.
+\end{proof}
+
+\begin{example}[Every subgroup can occur]\label{tor:alb-sharp}
+Let $\lambda:A\to B$ be an isogeny of abelian varieties of dimension
+at least three with kernel $H_0$. Take a smooth ample divisor
+$S\subset B$ with trivial translation stabilizer. Such a divisor
+is obtained from a general member of a sufficiently high complete
+very ample system. A translation preserving a member preserves its
+line bundle, so only a finite group is relevant. No nonidentity
+translation acts as a scalar on the space of sections of a very
+ample bundle. Avoid its proper eigenspaces.
+Set $X=\lambda^{-1}(S)$. This is smooth and connected by ampleness,
+and its inclusion identifies its Albanese with $A$ by the
+Lefschetz hyperplane theorem. For $V=H^1(X,\mathbb Q)$ the
+stabilizer of $T=X$ is $H_0$. For every $G\le H_0$ the quotient
+$X/G$ is a smooth ample divisor in $A/G$ and again has that
+ambient abelian variety as Albanese. All the maps $X\to X/G$
+give the same $V$. Their fields are distinct by Galois theory.
+In fact these are all the birational answers by
+Theorem~\ref{tor:alb-list-thm}, since $e=1$.
+\end{example}
+
+\section{Letting the source vary}\label{tor:symprod}
+\roadmap{Can a higher-dimensional source itself be recovered from a small amount of Hodge data, so that the preceding classification gives a global Torelli theorem for both endpoints?}
+{For a symmetric power of a curve, a single marked divisor class turns first cohomology into the polarized lattice of the curve. Reconstruct the curve, then its symmetric power. On the target side use the translation stabilizer of an Abel image.}
+
+Let $C$ be a curve of genus at least two, and
+$X=C^{(m)}$ its $m$th symmetric product, with $m\ge1$.
+Let $\eta$ be the class of the divisor $C^{(m-1)}+x$ where
+$x\in C$. Its cohomology class is independent of the point.
+For context, reconstruction from the \emph{variety} $C^{(m)}$
+is treated for high symmetric powers in \cite{tor:fakh}. Our
+input instead includes a marked class and an arrow subspace.
+
+\begin{lemma}\label{tor:sympol}
+The integral bilinear form on $H^1(X,\mathbb Z)$ given by
+\[
+                       (\alpha,\beta)\longmapsto
+                \int_X\alpha\smile\beta\smile\eta^{m-1}
+\]
+identifies this Hodge lattice with the canonically polarized first
+cohomology of $C$.
+\end{lemma}
+\begin{proof}
+Intersect the divisors for $m-1$ distinct fixed points. The
+intersection is the curve obtained by adding one moving point,
+with multiplicity one. Locally at a repeated point on a symmetric
+product, requiring one specified root sets the constant coefficient
+of the local monic polynomial equal to zero. Requirements at distinct
+points involve different coordinate groups, so the intersection
+calculation holds along the diagonals as well.
+
+Restriction to the moving curve is an isomorphism on integral
+$H^1$. Indeed the Abel map $X\to JC$ restricts to an Abel map
+on it, giving surjectivity integrally. Over $\mathbb Q$, pullback
+to $C^m$ identifies $H^1(X,\mathbb Q)$ with the symmetric
+invariants, of dimension $2g(C)$. Integral $H^1$ is torsion free,
+so there is no kernel integrally. The intersection computation
+identifies the pairing.
+\end{proof}
+
+\begin{theorem}[Global Torelli for arrows from symmetric products]\label{tor:twoends}
+Consider morphisms from $C^{(m)}$ onto smooth targets whose
+Albanese maps are finite and birational onto images with trivial
+translation stabilizer. Then $m$, the polarized lattice of
+Lemma~\ref{tor:sympol} and the rational subspace $V$ determine
+the arrow up to isomorphisms of both endpoints.
+This includes targets $D^{(s)}$ with $g(D)\ge2$ and
+$1\le s<\operatorname{gon}(D)$.
+\end{theorem}
+\begin{proof}
+An isomorphism of the data is induced on $H^1$ up to sign by
+an isomorphism of the curves by the classical Torelli theorem.
+The induced isomorphism of symmetric powers transports $V$
+since the sign does not affect it. Now use Corollary~\ref{tor:alb-recover}.
+
+For the last assertion the Abel map of $D^{(s)}$ is its Albanese
+map after translation by the lemma and the Abel construction.
+Two distinct effective divisors in one fibre would yield a pencil
+of degree at most $s$, contrary to gonality. Thus the map is finite
+and birational onto its image $W_s$. Here $s\le g(D)-1$ since
+every genus-$g$ curve with $g\ge2$ admits a pencil of degree at
+most $g$ by subtracting $g-2$ general points from the canonical
+system. The addition rule
+$W_s+W_{g(D)-1-s}=W_{g(D)-1}$ shows that a translation preserving
+$W_s$ preserves a theta divisor. Its line bundle is a principal
+polarization, whose translation kernel is zero.
+\end{proof}
+
+\section{Partial top forms and the volume of the target}\label{tor:top}
+\roadmap{What can one use when the Albanese map has small image, or when the target has irregularity zero?}
+{Take ratios of common top forms and differentiate a transcendence basis of the ratio field. This gives a minimal field in arbitrary dimension. A degree comparison over that field and Clifford's theorem on a general curve give a volume threshold for recovery.}
+
+We start with a smooth projective complex variety $X$ and a
+subspace $U\subset H^0(X,\Omega_X^n)$ of dimension $l$.
+We ask for dominant rational maps $f:X\dashrightarrow Y$ to
+smooth projective $n$-folds with $U\subset f^*H^0(Y,K_Y)$.
+Pullbacks extend over $X$ since the map is regular in codimension
+one. The condition that the forms be proportional over $\mathbb C(X)$
+is necessary. It holds automatically for $\dim X=n$.
+
+This is related to the theory of rank-one subsheaves of
+$\Omega_X^n$ of maximal Kodaira dimension
+\cite{tor:bog,tor:bogsheaf}. Here we can work directly with the
+given forms. The object to be recovered is the smallest field
+of descent, which can be strictly smaller than its relative
+algebraic closure.
+
+\begin{proposition}[Minimal field in dimension $n$]\label{tor:topfield}
+Assume that the nonzero forms in $U$ are proportional over
+$\mathbb C(X)$. For a basis $\omega_0,\ldots,\omega_{l-1}$ put
+$r_i=\omega_i/\omega_0$. Suppose that the ratios have transcendence
+degree $n$, and reorder so that $r_1,\ldots,r_n$ are algebraically
+independent. The field
+\[
+       K_U=\mathbb C\left(r_1,\ldots,r_{l-1},
+            \frac{dr_1\wedge\cdots\wedge dr_n}{\omega_0}\right)
+\]
+is well defined and is the smallest field of an $n$-fold from
+which all the forms descend regularly. Every intermediate field
+between $K_U$ and its relative algebraic closure in $\mathbb C(X)$
+gives an answer up to birational equivalence. There are only
+finitely many, without fixing the degree or canonical volume.
+\end{proposition}
+\begin{proof}
+Holomorphic forms are closed, so $dr_i\wedge\omega_0=0$.
+Extend the independent differentials $dr_1,\ldots,dr_n$ to a
+basis of the rational differentials of $X$. In its exterior
+power the only monomial containing each $dr_i$ for $1\le i\le n$
+is $dr_1\wedge\cdots\wedge dr_n$. Thus the last ratio in the
+formula is a well-defined nonzero function $v$. Differentiating
+$v\omega_0=dr_1\wedge\cdots\wedge dr_n$ gives $dv\wedge\omega_0=0$.
+Hence the differentials of all generators lie in that same
+$n$-dimensional span. Characteristic zero gives
+$\operatorname{trdeg}_{\mathbb C}K_U=n$.
+
+Dividing the exterior product by $v$ gives a rational top form
+on a smooth projective model $B$ of $K_U$. All other forms descend
+rationally too. Resolve $X\dashrightarrow B$, and if necessary
+take a general smooth complete intersection of dimension $n$
+dominating $B$. The resulting map to $B$ is generically finite
+and the tensors are regular upstairs. They must already be regular
+on $B$. Indeed a prime divisor on $B$ has a divisorial preimage
+dominating it under this proper map. Over its generic point the
+residue field extension is separable. In transverse parameters
+the order of a pulled-back top form is $e(a+1)-1$ for ramification
+index $e$ and order $a$ downstairs, by wedging the transverse
+differential with a separating system along the divisor. A pole
+would persist.
+
+Every candidate field contains the ratios and $v$. Conversely
+regularity persists upon pullback to any smooth projective model
+of a finite intermediate extension. The relative algebraic closure
+is finite over $K_U$ since $\mathbb C(X)$ is finitely generated.
+This proves the claims.
+\end{proof}
+
+\begin{lemma}[A volume estimate from a subsystem]\label{tor:clifford}
+If $l$ canonical forms on an $n$-fold $B$ span a linear system
+of dimension $l-1$ defining a generically finite rational map,
+then
+\[
+                         \operatorname{vol}(K_B)\ge2(l-n).
+\]
+\end{lemma}
+\begin{proof}
+Resolve the linear system and let $M$ be its free moving divisor
+on the resulting smooth projective $B'$. Then $K_{B'}=M+E$ up
+to linear equivalence with $E$ effective. Intersect $n-1$ general
+members of the free system to obtain a smooth connected curve
+$D$, taking $D=B'$ if $n=1$. Successive Bertini irreducibility
+applies since the map on each successive section still has image
+of dimension at least two before the next cut. Each cut removes
+at most one independent section of $M$, by the divisor sequence
+and connectedness. Hence $h^0(D,M|_D)\ge l-n+1$.
+Adjunction gives
+$K_D-M|_D=((n-1)M+E)|_D$ effective.
+Clifford's inequality therefore gives
+$M^n=\deg M|_D\ge2(l-n)$. Finally
+$\operatorname{vol}(K_B)=\operatorname{vol}(K_{B'})\ge M^n$.
+\end{proof}
+
+\begin{theorem}[A higher-dimensional recovery threshold]\label{tor:topgap}
+Suppose $U$ has the ratio condition above and comes from a
+target $Y$ of Stein degree $d\ge2$ over which the map is dominant.
+Let $p_0$ be the least prime divisor of $d$. If
+\[
+                   2p_0(l-n)>\operatorname{vol}(K_Y),
+\]
+then $Y$ and $f$ are determined up to birational equivalence
+among arrows of Stein degree $d$ to $n$-folds carrying $U$.
+For smooth canonically polarized targets, or smooth minimal
+surfaces of general type, this gives uniqueness up to isomorphism.
+\end{theorem}
+\begin{proof}
+Let $B$ be as in Proposition~\ref{tor:topfield}. Competing target
+fields have equal index $d$ in the relative algebraic closure of
+$K_U$ and therefore the same degree $r$ over $K_U$. If two are
+distinct the compositum argument gives $r\ge p_0$. On a resolution
+of $Y\dashrightarrow B$, pull back the free system $M$ on $B'$
+from the proof of the lemma, resolving the map to $B'$ as well.
+The canonical divisor dominates the pullback by the ramification
+formula. Thus
+\[
+          \operatorname{vol}(K_Y)\ \ge\ r M^n
+                                \ \ge\ 2p_0(l-n),
+\]
+a contradiction. Canonically polarized smooth models are recovered
+as the projective spectrum of the canonical ring. For minimal
+surfaces use uniqueness of the minimal model.
+\end{proof}
+
+For $n=1$ the formula reads $p_0(l-1)>g-1$, exactly the uniform
+threshold of Chapter~\ref{chap:torcurves}. For a minimal surface
+of general type it reads $2p_0(l-2)>K_Y^2$, with the additional
+requirement that the system is not composed with a pencil. This
+is a variable numerical inequality, valid for every $K_Y^2$.
+When $p_g=0$ it has no content. In that range the extra information
+in a marked curve or divisor becomes essential for the methods of
+this part.
+
+\subsection{A test using pluricanonical tensors}
+Can one remove the ratio condition on ordinary canonical forms
+for all targets of general type? If one can measure a larger
+invariant, a fixed power depending only on dimension suffices.
+
+\begin{corollary}\label{tor:pluri}
+For each $n$ choose an integer $m(n)$ giving a birational
+pluricanonical map on every smooth projective $n$-fold of
+general type \cite{cor:hm}. Given the entire image of
+\[
+        H^0(Y,m(n)K_Y)\ \longrightarrow\
+               H^0\big(X,(\Omega_X^n)^{\otimes m(n)}\big),
+\]
+a dominant rational arrow to such a target is determined up to
+birational equivalence, with no degree restriction.
+\end{corollary}
+\begin{proof}
+The ratios generate exactly the target field by birationality
+of the pluricanonical map. Pullback of rational tensors embeds
+that field in the source field, so two answers give the same
+embedded field.
+\end{proof}
+
+These tensors are additional geometric measurements. The
+corollary supplies no procedure for extracting them from a
+rational Hodge arrow. The distinction matters most on varieties
+with few or no ordinary holomorphic forms.

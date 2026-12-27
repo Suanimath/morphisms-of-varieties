@@ -1,0 +1,553 @@
+\section{Generic multiplicities from a possibly inseparable section}
+\label{gen:normjets}
+\roadmap{How can a single curve section control the generic lengths of a mapping scheme when the projection is inseparable?}{We take the inverse image of the generic line and use its
+integrality over the parameter field before any algebraic
+closure. A finite list of representative maps allows one
+choice of auxiliary sections and determinant opens. Linear
+recovery of the normalized norm coordinates on Artin tests
+then preserves the generic multiplicities of all components.}
+
+A reduced chart can suffice for a Betti number estimate, but
+it cannot measure generic multiplicity. For instance a scheme
+supported at a single point contributes its full local length
+to $\mu$, as defined before Lemma~\ref{cor:bezlength}. The task
+is therefore to retain the infinitesimal structure while
+reducing the number of coordinates. We work over an
+algebraically closed field of arbitrary characteristic. Even
+a projection with zero differential at the generic point is
+allowed.
+
+\begin{theorem}\label{gen:normjetmu}
+Let $S$ be integral projective of dimension $k>0$, $L$
+ample and globally generated, $b=L^k$, and
+$Y\subset\mathbb P^N$ a projective scheme defined by
+equations of degrees at most $r\ge2$. Fix a real number
+$\Lambda\ge1$. For $1\le e\le\Lambda b$ write
+\[
+       \mathcal M_e=
+        \{g:S\to Y\mid L^{k-1}g^*H=e\},\qquad H=\mathcal O_Y(1).
+\]
+There is a constant $c$ depending only on $k,N,r,\Lambda$
+such that
+\[
+                 \mu(\mathcal M_e)
+                       \le\exp\big(c b\log(b+2)\big).
+\]
+The same bound after changing $c$ holds for the disjoint
+union over $0\le e\le\Lambda b$.
+In particular the bound for $\mu$ in
+Corollary~\ref{cor:allfieldsbetti} can be replaced by
+$\exp(O_Y(b\log(b+2)))$.
+\end{theorem}
+
+There are two potential losses of information. First, the
+generic curve can become nonreduced over an algebraic closure.
+We prove the required vanishings before making that extension.
+Second, passage to a reduced locus of constant matrix rank can
+lose nilpotents in the space of maps. We instead solve systems
+of full column rank near selected points, and verify the
+resulting coordinates on local Artin rings.
+
+\subsection{Auxiliary sections on an integral curve over a field}
+
+For this estimate we need only finitely many line bundles,
+one for each chosen map. This allows us to vary a Cartier
+divisor on an integral curve without assuming that the curve
+is geometrically integral or that its field of constants is
+the ground field. We round degrees to multiples of the given
+polarization and vary the divisor in a smooth family.
+
+\begin{lemma}\label{gen:normjetsaux}
+Let $C$ be an integral projective curve over an infinite
+field $F$, and let $P_C$ be a globally generated ample
+line bundle of degree $d$. Let $M_1,\ldots,M_l$ be a
+nonempty finite list of globally generated line bundles
+of the same degree $\delta$. After a regular field extension
+of $F$ there exists a line bundle $A$ such that
+\[
+ \begin{gathered}
+     H^1(C,A\otimes M_i^{-1}\otimes P_C^{-1})=0,\\
+     A\otimes M_i^{-1}\text{ is globally generated},\qquad
+     H^1(C,A\otimes M_i^{-1})=H^1(C,A)=0,\\
+                 \delta+d\le h^0(C,A)<\delta+2d .
+ \end{gathered}
+\]
+Here degrees and dimensions are over the indicated
+ground field. These conclusions persist under every
+further field extension.
+\end{lemma}
+\begin{proof}
+Put $\chi=\chi(C,\mathcal O_C)$ and
+$u=1+\lceil(\delta-\chi)/d\rceil$. We vary a line
+bundle of degree $ud$. Rounding to this multiple of $d$
+avoids assuming the existence of divisors of arbitrary
+degrees over $F$.
+
+Choose $w$ sufficiently large and an effective Cartier
+divisor $D_0\in|P_C^w|$, so that $H^1(C,\mathcal O(D_0))=0$.
+Use a neighbourhood of $D_0$ in the Hilbert scheme of
+points of $C$, parametrizing effective Cartier divisors $D$
+\cite[Tags 0B9A, 062Y]{gen:stacks}.
+The Hilbert scheme is smooth at $D_0$. Indeed through any
+small extension
+a deformation can be lifted by lifting a local equation on
+an affine neighbourhood of the finite support. A single
+equation suffices there after shrinking, by triviality of
+invertible modules over semilocal rings. The equation is
+regular on the special fibre and hence defines a relative
+Cartier divisor. Glue to the empty divisor off the support.
+This gives a flat lift. The relative Cartier condition
+is open, by the local criterion for flatness and properness.
+One may therefore take a geometrically integral smooth
+parameter open $T$ containing the $F$-point $D_0$, with
+$H^1(C,\mathcal O(D))=0$ throughout. Indeed the geometric
+components of a smooth integral neighbourhood are disjoint
+and permuted transitively, and the rational point singles
+out one of them.
+
+Take $A=\mathcal O(D)\otimes P_C^{u-w}$ on this family.
+The differential for varying $\mathcal O(D)$ is the
+boundary
+\[
+         H^0(D,\mathcal O_D(D))\longrightarrow H^1(C,\mathcal O_C)
+\]
+and is surjective. To see the description, locally vary
+an equation $f$ by $\epsilon h$ with $\epsilon^2=0$.
+The sections $h/f$ modulo regular functions represent
+the tangent vector, and their differences give the
+transition cocycle up to sign. Surjectivity follows from
+the vanishing just arranged.
+
+At the generic point of $T$ the curve over $F(T)$ is
+still integral, since $F(T)/F$ is regular. Concretely,
+$C\times_F T$ is integral because $C$ is integral and $T$
+geometrically integral, and passage to the generic fibre
+only localizes its coordinate rings. Write
+$B_i=A\otimes M_i^{-1}\otimes P_C^{-1}$. Then
+\[
+                      0\le\chi(B_i)
+                         =\chi+(u-1)d-\delta<d .
+\]
+If $H^1(B_i)$ were nonzero, $H^0(B_i)$ would also be
+nonzero. Over an open of $T$ with constant cohomology
+dimensions all sections lift in every tangent direction,
+by cohomology and base change. More precisely,
+the generic point gives a rational point of $T_{F(T)}$.
+At that point the vanishing of the obstruction to lifting
+sections holds for every tangent vector of $T_{F(T)}/F(T)$.
+By the surjectivity above the cup product of every section
+with every class in $H^1(\mathcal O_C)$ would vanish.
+By duality the product
+\[
+ H^0(B_i)\otimes\operatorname{Hom}(B_i,\omega_C)
+                               \longrightarrow H^0(\omega_C)
+\]
+would then vanish identically. This is impossible on
+an integral curve. Its dualizing sheaf is torsion free
+of rank one, and the product of two nonzero factors
+is nonzero at the generic point. The argument works
+for each $i$ on this same generic curve.
+
+Take a finite projection $C\to\mathbb P^1$ using two
+sections of $P_C$. The direct image of $A\otimes M_i^{-1}$
+is $0$-regular by the vanishing for $B_i$. Pulling back
+the generating sections proves global generation.
+Multiplication by a nonzero section of $P_C$ and then
+of $M_i$ gives the other vanishings, since each cokernel
+has finite support. Riemann--Roch gives
+$h^0(A)=\chi+ud$ as required. All conclusions now
+commute with scalar extension.
+\end{proof}
+
+\subsection{The generic line and its thickenings}
+
+We reduce the source so that one power of its polarization
+gives a controlled embedding. The inverse image of the generic
+line of a second finite projection then provides an integral
+curve. Its thickenings determine global sections of the degrees
+that will occur in the norm equations.
+
+We may assume $\mathcal M_e$ is nonempty. First take
+$B=\lceil\Lambda b\rceil$ and replace $S$ by the image
+of $|L^B|$ as in Theorem~\ref{cor:exactpower}.
+Use on the new source the pullback of $\mathcal O(1)$
+from the original finite projection, which factors through
+this image by its Veronese subsystem. The power $B$ of
+this bundle is very ample. If the finite image map has
+degree $a_0$, the two intersection numbers $b,e$ are
+both divided by $a_0$, by the projection formula. In
+particular $e\le\Lambda b$ persists and the whole mapping
+scheme of the specified degree is unchanged. We now use
+$S,L,b,e$ for the new data and retain $B$. Thus $b\le B$,
+and it suffices to prove a bound $\exp(O(B\log(B+2)))$.
+All polynomial bounds below are in $B$ with constants
+depending only on $k,N,r,\Lambda$.
+
+Take a fixed integer $m>2\Lambda$. Use $k+1$ sections of
+$L^m$ giving a finite projection
+\[
+      a:S\longrightarrow P=\mathbb P^k,\qquad
+       a^*\mathcal O_P(1)=L^m,\qquad \deg a=m^k b .
+\]
+Let $\ell$ be the generic line with field of definition
+$F$ the function field of the Grassmannian of lines in
+$P$, and put $C=a_F^{-1}(\ell)$. Write
+\[
+              d=m^{k-1}b,\qquad \delta=m^{k-1}e .
+\]
+Then $C$ is integral over $F$, since the incidence
+variety of points $x$ of $S$ and lines through $a(x)$ is
+a projective space bundle over $S$. Its dominant projection
+to the Grassmannian has integral generic fibre. The line
+misses the nonflat locus of $a$. In fact $a_*\mathcal O_S$ is
+torsion-free, hence free at every codimension-one point of the
+smooth base. The nonflat locus has codimension at least two. Consequently $C$ is a complete intersection
+of $k-1$ sections of $L^m$, given by a regular sequence
+along $C$. With $P_C=L|_C$ we have
+$\deg P_C=d$ and $\deg(g^*H|_C)=\delta$ for all our maps.
+If $k=1$, Theorem~\ref{gen:tracebetti} already gives
+the stronger single exponential estimate over the original
+algebraically closed field. We take
+$k\ge2$ below.
+
+The embedding by $P_C^B$ has degree $D=Bd$. The first
+size estimate in Section~\ref{cor:jetbettisection} gives
+$D(2-D)\le\chi(C,\mathcal O_C)\le D$. In particular the
+absolute Euler characteristic is polynomially bounded
+without requiring a geometrically integral model.
+
+Set $J=1+rm\lceil m^{k-1}\Lambda B\rceil$. Write $\ell_j$
+and $C_j$ for the thickenings defined by the $j$th powers
+of the respective ideals, so $C_1=C$ and
+$C_j=a^{-1}(\ell_j)$ is finite flat over $\ell_j$.
+We will use
+\begin{equation}\label{gen:jetrestriction}
+ \begin{gathered}
+ H^0(\ell_J,\mathcal O_{\ell_J})=F,\qquad
+ H^0(P,\mathcal O_P(\delta))\hookrightarrow
+                            H^0(\ell_J,\mathcal O_{\ell_J}(\delta)),\\
+ H^0(S,L^{m\delta})\hookrightarrow H^0(C_J,L^{m\delta}|_{C_J}).
+ \end{gathered}
+\end{equation}
+Here the varieties have been extended to $F$. For the
+line, the successive ideal quotients in order $j$ are the
+$j$th symmetric powers of its conormal bundle, hence sums
+of $\mathcal O_\ell(-j)$. Flat pullback near the line gives
+sums of $P_C^{-mj}$ for the curve. For $j\ge J$ after the indicated
+twists the corresponding degrees are strictly negative.
+Thus sections vanishing on the indicated thickening
+vanish to every order. Krull intersection at a point
+of the curve and integrality of the original variety
+give the injections. For the assertion about functions
+use the same negative degrees starting at $j=1$.
+These relations persist after arbitrary field extension.
+
+We now choose the points where the scheme structure must be
+preserved. Choose a closed point $g_i$ on each irreducible component
+of $\mathcal M_e$, avoiding the others. There are finitely
+many by Theorem~\ref{cor:normall}. In particular these
+maps are defined before the choice of the generic line.
+Apply Lemma~\ref{gen:normjetsaux} to $M_i=g_i^*H|_C$
+and $P_C$. For $v_i=g_i|_C$ we have
+\begin{equation}\label{gen:jetnegative}
+ H^0(C,v_i^*T_{\mathbb P^N}\otimes P_C^{-mj})=0
+                                  \qquad(j\ge1)
+\end{equation}
+by the exterior Euler injection into copies of $M_i^2$,
+since $2\delta-mjd<0$. We use here the integrality over
+the parameter field, and only then extend scalars.
+The line bundle $A$ of the lemma has polynomial degree
+by the bound on $\chi$ and satisfies $h^0(A)=O(B)$.
+
+\subsection{Recovering the normalized rows over Artin rings}
+
+To avoid rank stratification in Lemma~\ref{cor:liftrecover},
+we will reconstruct first the norms of the coordinate
+combinations and then the normalized rows themselves. Both
+systems will have unique solutions at the selected maps, a
+property that can be tested by inverting a determinant. We
+keep \eqref{gen:jetrestriction} and work over an algebraic
+closure of the extension used to choose $A$.
+
+\begin{lemma}\label{gen:recovernorm}
+Suppose a family of maps $w:C_J\to\mathbb P^N$ is
+specified in parameters $x$ by generating proportional
+rows of sections of a fixed line bundle $Q'$ on $C_J$.
+Suppose their coefficients are rational in $x$ with
+numerators and a common invertible denominator of
+polynomial degree on the parameter chart.
+At a prescribed finite list of points assume the maps
+are restrictions of $g_i:S\to Y$ of mixed degree $e$.
+On an open containing all these points the following
+test uses polynomial degrees in $x$ and no additional
+coordinates.
+\begin{enumerate}
+\item It gives equations whose solutions have a lift
+$S\to Y$ of mixed degree $e$, given by normalized
+arrays as in Lemma~\ref{cor:normchart}.
+\item Over every local Artin point reducing to a
+prescribed point it gives exactly the condition of
+lifting to a deformation of $g_i$. This lift, if it
+exists, is unique.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{A common choice of coordinates.}
+Choose a point $y_*\in\ell$, a frame of
+$\mathcal O_P(\delta)$ there and linear forms
+$\lambda_0,\ldots,\lambda_k$ as in
+Lemma~\ref{cor:normchart}, simultaneously for all $g_i$.
+Each $\lambda_\alpha$ must avoid the image of the whole
+fibre of $y_*$ for each map, and for each $y\in P$ some
+$\lambda_\alpha$ must avoid that of the fibre of $y$.
+Only finitely many nonempty open conditions on the tuple
+are needed. The norm with respect to $a$ of each
+$\lambda_\alpha(g_i)$ has degree $\delta$ on $P$.
+Write $R_\alpha$ for these norm coordinates at a genuine
+map, normalized by $R_0(y_*)=1$.
+
+Take a fixed linear combination $N_*$ of the given
+rows such that $\lambda_0(N_*)$ generates $Q'$ over the
+whole fibre of $y_*$ at each prescribed point.
+Indeed at each point of this finite set of fibres
+some row has this property, so finitely many proper
+linear conditions must be avoided. Shrink to keep
+this property. Form the sections
+\[
+ U_\alpha=\operatorname{Nm}_{C_J/\ell_J}
+                             (\lambda_\alpha(N_*))
+      \quad\text{of}\quad \operatorname{Nm}_{C_J/\ell_J}(Q').
+\]
+The norm here is the determinant on the finite locally
+free map over the thick line, of rank $m^k b$. It is
+polynomial in the section coordinates of that degree.
+For example, take local determinants on a finite cover.
+Their homogeneous coefficient sections glue by the
+bundle transition rule, also on the nonreduced base.
+In particular clearing the common denominator in
+the sections $U_\alpha$ costs at most a factor $m^k b$
+in degree.
+
+\emph{Recovery of the norms.}
+The unknowns are the coefficients of sections
+$R_\alpha\in H^0(P,\mathcal O_P(\delta))$. They must solve
+the linear system
+\begin{equation}\label{gen:jetR}
+ R_0(y_*)=1,\qquad
+ R_\alpha|_{\ell_J}\,U_\beta=R_\beta|_{\ell_J}\,U_\alpha .
+\end{equation}
+Any lift to $S$ through a prescribed point supplies
+a solution, including over local Artin rings. Indeed
+on $C_J$ the chosen row equals a multiplier times the
+coordinates of the lifted map. Its norm is the norm of
+that multiplier times the restricted list $R_\alpha$.
+The norm on $P$ commutes with restriction here since
+$a$ is flat over a neighbourhood of $\ell$.
+
+At a prescribed point the norm of the multiplier is a
+nonzerodivisor on $\ell_J$. Its restriction to $\ell$
+does not vanish at $y_*$, and each graded piece of the
+ideal filtration of the thick line is locally free on
+$\ell$. Consequently a solution of the homogeneous
+proportionality conditions in \eqref{gen:jetR} is
+proportional on $\ell_J$ to the actual $R_\alpha$.
+Since the actual list generates, the factor is a global
+function on $\ell_J$. By \eqref{gen:jetrestriction}
+this is a scalar and restriction in degree $\delta$
+is injective. Thus the system with the normalization
+has full column rank and a unique solution at each of
+the prescribed points.
+
+\emph{Recovery of the rows.}
+Next recover the array $Z_{\alpha i}$ as sections of
+$L^{m\delta}$ on $S$. For each row require
+\begin{equation}\label{gen:jetZ}
+ \begin{gathered}
+       \lambda_\alpha(Z_\alpha)=a^*R_\alpha,\\
+       Z_\alpha|_{C_J}\text{ has zero two by two minors
+                      with every row representing }w .
+ \end{gathered}
+\end{equation}
+This is again a linear system. It is satisfied by the
+array of every actual lift. At a prescribed point an
+element of the homogeneous kernel restricts on $C_J$
+to a multiple of the coordinates of $w$, since the
+rows there generate. This multiple vanishes after
+multiplication by $\lambda_\alpha(w)$. The section
+$\lambda_\alpha(w)$ is a nonzerodivisor. Indeed its
+norm is a unit at $y_*$ in local frames and hence
+is a nonzerodivisor on $\ell_J$ by the same filtration
+argument. Pull this norm back by the flat map and use
+the divisibility of the pulled-back norm by the section,
+from Cayley--Hamilton. The restriction of the homogeneous
+solution is therefore zero. The last injection of
+\eqref{gen:jetrestriction} makes it zero on $S$.
+This proves full column rank also in \eqref{gen:jetZ}.
+
+\emph{Uniform determinant opens.}
+For each of the two systems use as many general linear
+combinations of its equations as there are unknowns.
+The corresponding determinant is nonzero at all prescribed
+points simultaneously, since the list is finite. Solve
+on this open by Cramer's rule and substitute in every
+original equation. Thus no choice among a large number
+of separate minor charts is involved. This procedure
+works over arbitrary parameter rings on the open.
+The number of columns of each system is polynomial.
+Indeed $\binom{k+\delta}{k}$ bounds the number of
+coefficients per $R_\alpha$, and
+$h^0(S,L^{m\delta})\le b(m\delta)^k+k$ bounds that
+per entry of $Z$. The common denominators at each
+step and the degrees of the solutions are consequently
+polynomial. The number of equations is immaterial.
+
+Finally impose all the conditions of
+Lemma~\ref{cor:normchart} on this array, using
+$L^m$ for the projection bundle and $\delta$ for the
+mixed degree there. These include generation by the
+$R_\alpha$, the conditions at $y_*$, and the norm
+identities \eqref{cor:normeq}. They have polynomial
+degrees after clearing invertible denominators.
+The resulting map to $Y$ has mixed degree $e$ for $L$.
+Its restriction is $w$ by \eqref{gen:jetZ} and generation.
+Conversely a deformation of any prescribed $g_i$
+restricting to $w$ satisfies the open conditions on
+the tuple of linear forms by reduction. Its normalized
+array gives solutions of both systems, so is the one
+just recovered. This proves the Artin assertion and
+the lemma.
+\end{proof}
+
+\subsection{Passing from the selected maps to all generic lengths}
+
+We need one chart that reaches the generic point of each
+component with its full local length. To do this we compare
+two schemes over the selected maps by their completed local
+rings. Smooth auxiliary fibres leave the generic lengths
+unchanged, while the chart itself has only $O(B)$ parameters.
+
+\begin{proof}[Proof of Theorem~\ref{gen:normjetmu}]
+Passing from the original algebraically closed ground field
+to a larger algebraically closed field preserves the
+irreducible components and their generic lengths. Indeed
+the reduced components remain integral, and a filtration
+at a generic point with factors its residue field pulls
+back after localization to a filtration with the same
+number of field factors. We may thus work over the
+algebraic closure used in Lemma~\ref{gen:recovernorm}.
+
+Use two proportional rows with entries in $H^0(C,A)$
+to parametrize maps to $Y$ on the curve, as in
+Lemma~\ref{cor:auxtuples}. More precisely let $V$ be
+the open of generating arrays in the projective zero
+scheme of the row minors and the equations of $Y$.
+There are $2(N+1)h^0(C,A)=O(B)$ homogeneous coordinates.
+Over an open neighbourhood of the selected $v_i$ in
+$\operatorname{Hom}(C,Y)$, the map from $V$ is an open
+of a projective bundle, smooth and surjective with
+geometrically integral fibres. Indeed the bundle of
+multipliers has fibres $H^0(C,A\otimes v^*H^{-1})$
+and is locally free with base change there by
+Lemma~\ref{gen:normjetsaux}. The two multipliers must
+generate. General pairs do so on a curve when the bundle
+is globally generated, by incidence over the support.
+This description holds over arbitrary test schemes.
+On each open with a row entry invertible the associated
+map is read off from that row. All rows are its coordinate
+tuple multiplied by unique sections, which glue by
+proportionality. The common scalar in the projective
+parameter space comes from the parameter base. There is
+no need to divide by all units of the curve. In particular
+we never require $H^0(C,\mathcal O_C)=F$, or geometric
+reducedness of $C$.
+
+Form the fibre product
+\[
+         \mathcal G=V\times_{\operatorname{Hom}(C,Y)}\mathcal M_e
+\]
+using restriction. Over a neighbourhood of the chosen
+maps its projection to $\mathcal M_e$ has the projective
+bundle description just given. Choose one lift $x_i$
+of $v_i$ to $V$ for each $i$. We may choose these pairs
+over the infinite regular extension in
+Lemma~\ref{gen:normjetsaux}, before extending to an
+algebraic closure. Use general target coordinates so
+that none of the finitely many coordinate sections at
+the $v_i$ is identically zero on that integral curve.
+Take both multipliers nonzero. Every resulting row
+entry at the selected points is a nonzerodivisor on
+$C$ even after extension of scalars, since this holds
+before extension. The same is true of products with
+nonzero sections of auxiliary bundles taken before
+extension. Restrict to an open of $V$ containing the
+selected points where every designated entry remains
+a nonzerodivisor on the fibre curve. This is open by
+the relative Cartier criterion and properness of the
+curve. The finitely many vanishings in
+\eqref{gen:jetnegative} with $j<J$ also hold on such
+an open after shrinking, by semicontinuity. The chosen
+representatives retain all these properties after
+the final extension to the algebraic closure.
+
+Choose one affine projective chart containing all
+$x_i$. Apply Lemma~\ref{cor:liftchart} using
+\eqref{gen:jetnegative}, with the two rows above.
+The needed auxiliary positive twist can be taken over
+the field where $C$ is integral. Indeed any line bundle
+of degree greater than $-2\chi(C,\mathcal O_C)$ there
+has zero $H^1$ by duality, since a nonzero map to
+the dualizing sheaf would be injective with finite
+cokernel. One further twist by $P_C$ gives generation
+by the finite projection argument. Thus the auxiliary
+powers and section dimensions on all the thickenings
+are polynomial, by the bound for $|\chi|$ and the
+filtration used in \eqref{gen:jetrestriction}. At
+every linear solving step one may choose the same
+general combinations of equations for all the selected
+points, as in Lemma~\ref{gen:recovernorm}.
+
+The resulting equations on an open of $V$ give a map
+on $C_J$ with polynomial degree coordinates and with
+the prescribed Artin lifting property at the $x_i$.
+Now impose Lemma~\ref{gen:recovernorm}. The final
+locally closed subscheme $V'$ of $V$ contains every
+$x_i$ and has a morphism to $\mathcal G$ taking $x_i$
+to $(x_i,g_i)$. At these points the morphism induces
+isomorphisms of completed local rings. In fact an Artin
+deformation of the pair restricts to a lift on $C_J$,
+which the first system recovers uniquely, and the second
+system recovers its global map uniquely. Conversely the
+equations supply both lifts. These constructions commute
+with the maps of local Artin test rings. This assertion
+is local at the prescribed pairs. No claim that every
+global extension elsewhere lies in the chosen norm chart
+is used.
+
+We explain why this comparison of completions suffices.
+Since the composite $V'\to\mathcal G\to V$ is a locally
+closed immersion, $V'\to\mathcal G$ is a monomorphism.
+The schemes are locally of finite type over the same
+algebraically closed field. Isomorphic completions and equal
+residue fields give \'etaleness at the selected points. On
+the \'etale locus this monomorphism is an open immersion. Over each component of
+$\mathcal M_e$ our chosen open in $\mathcal G$ therefore
+retains a component with the same generic length, using
+the projective bundle description. Indeed the generic
+local ring on a projective bundle extends that of the base
+flatly with residue field a purely transcendental extension.
+Restricting to a nonempty open over its generic point does
+not change this length. Our chosen $g_i$ lie outside all
+the other components, so distinct components of $\mathcal M_e$
+give distinct components there. This
+proves $\mu(\mathcal M_e)\le\mu(V')$.
+
+The equations for $V'$ are of polynomial degree in $O(B)$
+affine coordinates, with arbitrary additional open
+conditions. Lemma~\ref{cor:bezlength} gives
+$\exp(O(B\log(B+2)))$, as claimed. Summing over the
+positive degree choices and including
+$\mu(\mathcal M_0)=\mu(Y)\le r^N$ preserves this order. For the
+final assertion take the common finite Stein space with
+$e=b$ as in Corollary~\ref{cor:allfieldsbetti} and retain
+the specified open and closed part.
+\end{proof}

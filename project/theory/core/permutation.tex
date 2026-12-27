@@ -1,0 +1,418 @@
+\section{Prescribing the ambiguity of a surjection}
+\label{cor:permutations}
+\roadmap{Which finite permutation actions occur on the sheets of
+the maximal quotient in Theorem~\ref{cor:finite}?}
+{We start with a finite cover and attach a family of rational
+surfaces whose negative divisors recover the map to the base.
+This realizes every transitive action, and a construction on a
+ruled surface realizes the monodromy of any polynomial.
+Subgroups of a sheet stabilizer then determine the possible
+numbers of maps from a source of specified Stein degree.}
+
+We first prescribe the cover itself. Its degree and monodromy
+survive the addition of two independent variables. The geometric
+work is to ensure that equal pullbacks detect the resulting
+quotient and that the added classes give no further distinctions.
+
+\begin{theorem}[Preserving a specified finite map]\label{cor:encode}
+Let $\pi:B\to Z$ be a finite surjection of normal projective
+complex varieties of dimension $d>0$. There is a cartesian square
+of normal projective varieties
+\[
+ \begin{array}{ccc}
+ Y &\xrightarrow{\ q\ }& Q\\
+ \downarrow &&\downarrow\\
+ B&\xrightarrow{\ \pi\ }& Z
+ \end{array}
+\]
+whose vertical maps are smooth of relative dimension two with
+rational surface fibres. The horizontal maps have the same
+generic permutation action. In particular $Y$ is smooth if $B$
+is smooth and rational if $B$ is rational. For any two
+surjections $f,g:X\to Y$ from an integral projective variety,
+\[
+             f^*|_{N^1(Y)}=g^*|_{N^1(Y)}
+                      \quad\Longrightarrow\quad qf=qg .
+\]
+If $\pi$ is a $P$-isomorphism, then so is $q$ and this implication
+becomes an equivalence, also equivalent to $P(f)=P(g)$. In this
+case $q$ is the maximal quotient of Theorem~\ref{cor:finite} and
+$M_Y=\deg\pi$. With an ordinary cohomology isomorphism one gets
+the same equivalences for ordinary pullbacks. All the conclusions
+apply simultaneously to intermediate normal covers of a fixed
+$\pi$, using the same $Q$, whenever the indicated pullbacks are
+isomorphisms.
+\end{theorem}
+
+\begin{proof}
+\emph{The vertical family.}
+Choose a very ample bundle $L$ on $Z$, with basis
+$s_0,\ldots,s_N$ of sections. Complete its total space by the
+infinity section to a projective line bundle $T\to Z$. Write $y$
+for the variable in the affine line bundle. For each section $s$
+in the list
+\[
+             0,\quad s_0,\quad 2s_0,\qquad
+                   s_i,\quad s_i+s_0\quad(1\le i\le N)
+\]
+let $D_s$ be its graph in $T$, also denoting its product with
+$\mathbb P^1$ by $D_s$. Choose pairwise distinct points $t_s$
+of this extra projective line. Blow up $T\times\mathbb P^1$ in
+the disjoint centres $D_s\cap F_s$, where $F_s$ is the fibre
+over $t_s$. The result is $Q$. Set $Y=B\times_Z Q$. All these
+blowups commute with the indicated base change. Near a centre
+one uses the two relative parameters $y-s,t-t_s$ in local
+coordinates. The two standard blowup charts are affine planes
+over the base there. This proves the asserted smoothness over
+the bases and also identifies $Y$ with the construction on
+$B$ using pulled-back sections. Its generic field is obtained
+from $\mathbb C(B)$ by adjoining two independent variables, the
+same as on the lower field. Consequently the Galois closure
+and its permutation action are unchanged by this extension.
+
+\emph{Three kinds of negative divisor.}
+On $Y$ use $D'_s,F'_s$ for the strict transforms and $E_s$ for
+the exceptional divisor. These are prime Cartier divisors.
+For $A$ ample on $B$, also denoting its pullback by $A$, each
+of them satisfies
+\[
+           (D'_s)^2A^d=(F'_s)^2A^d=E_s^2 A^d=-\deg_B(A^d).
+\]
+Indeed over a general point of $B$ the values of the distinct
+sections are distinct. In the fibre $\mathbb P^1\times\mathbb P^1$
+one blows up a point on each of the two ruling curves in question,
+and no other centre lies on either of these curves. This computes
+all three intersections by cutting the base. Numerical equality
+of the two pullbacks therefore gives equality of the actual
+pulled-back divisors by Theorem~\ref{cor:negative}, after
+normalizing $X$ if necessary. Adding back $E_s$ gives equality
+of the total transforms of $D_s$ and $F_s$.
+
+\emph{Recovering the ratios.}
+For the two functions $t$ on the source it follows that the
+fibres over three distinct specified values agree with
+multiplicity. Taking the first two values to $0,\infty$ by a
+linear fractional change gives a constant ratio, and the third
+value forces ratio one. On the dense chart $s_0\ne0$ put
+\[
+                     v=y/s_0,\qquad x_i=s_i/s_0 .
+\]
+A ratio $(y-s)/(y-s')$ has divisor $D_s-D_{s'}$ before blowing
+up, as the common pole at infinity cancels. Thus each ratio
+\[
+              \frac{v}{v-1},\quad\frac{v-2}{v-1},\quad
+              \frac{v-x_i}{v-1},\quad
+              \frac{v-x_i-1}{v-1}
+\]
+has pullbacks differing only by a nonzero scalar, since their
+divisors agree on a normal projective variety. The first two
+sum to $2$ and are nonconstant, so both scalars are one and $v$
+agrees. The last two differ by $1/(v-1)$. The functions $v-x_i$
+are nonconstant by dominance, so the two remaining scalars for
+each $i$ are one as well. Thus all $x_i$ agree. The sections
+embed $Z$. The functions just recovered generate $\mathbb C(Q)$,
+which proves $qf=qg$ by separatedness.
+
+\emph{Cohomology.}
+The projective bundle formulas and the blowup formulas add only
+copies of the cohomology of the base with shifts. To see the
+blowup step even over a singular base, the classes $1$, the two
+ruling classes, the exceptional classes and the product of the
+two ruling classes restrict to a basis on every surface fibre.
+These are global classes, with the point class represented by
+the pullback of the product from the unblown bundle. One can
+apply Leray--Hirsch, or map the direct sum of shifted constant
+sheaves on the base to the derived direct image by these
+classes. It is an isomorphism on every stalk by proper base
+change. The classes are algebraic, so the induced decomposition
+respects weights with the indicated shifts. Pullback by $q$ is
+the direct sum of the pullbacks by $\pi$. The hypotheses on
+$\pi$ give the corresponding isomorphisms on $q$.
+Consequently $qf=qg$ implies equality on the stipulated
+cohomology and hence on numerical divisors. Finally over the
+normal closure of $q$ there are $\deg\pi$ distinct maps with
+equal $q$-composite, whereas the degree bounds every fibre.
+Theorem~\ref{cor:finite} gives maximality, including the case
+of ordinary isomorphism which implies the pure one.
+\end{proof}
+
+\begin{corollary}[Finite transitive permutation groups]\label{cor:anygroup}
+Every transitive action of a finite group $F$ on $F/B_0$ occurs
+as the permutation action of the maximal quotient in
+Theorem~\ref{cor:finite}, with its ineffective kernel removed.
+The targets can be taken normal projective with pure cohomology.
+The canonical correspondences are indexed by
+$B_0\backslash F/B_0$, with degrees the suborbit sizes. The
+cohomologically trivial automorphisms form a group isomorphic
+to $N_F(B_0)/B_0$. In particular every finite group is the
+entire kernel on rational cohomology of a smooth projective
+rational variety for which all equal-pullback surjections
+differ precisely by this group.
+\end{corollary}
+\begin{proof}
+Choose a faithful linear representation $V$ of $F$ and let
+$R=\mathbb P(V\oplus\mathbb C)$. The action on $R$ is faithful
+and generically free. Use the maps
+\[
+                       R/B_0\longrightarrow R/F .
+\]
+All cohomology pulls back isomorphically since projective
+transformations act trivially and rational cohomology of the
+quotient is the invariant subspace. Apply Theorem~\ref{cor:encode}.
+The kernel on the cosets is the intersection of all conjugates
+of $B_0$ in $F$. Theorem~\ref{cor:double} gives
+the orbit description. An automorphism in the kernel is exactly
+a deck transformation of the quotient, giving the normalizer
+formula, with inversion converting the action on fields to the
+action on maps. Take $B_0=1$ for the last assertion. In that case
+two maps with the same composite differ by one group element
+at the generic point and hence everywhere.
+\end{proof}
+
+\begin{remark}
+This argument prescribes the kernel, with no assertion about the
+full automorphism group. It even prescribes the simultaneous
+lifting problems for the intermediate covers. For a surjection
+from a normal projective variety, let $L$ be the function field of
+the finite part of its Stein factorization over $Q$. Its fibre
+of equal pullbacks is the set
+of letters in $F/B_0$ fixed by the image of the absolute Galois
+group of $L$, by the field embedding test.
+\end{remark}
+
+\subsection{Smooth rational surfaces with a prescribed polynomial}
+
+For a polynomial map of curves the fibre over infinity consists
+of a single point with full multiplicity. We use this point to
+place all the blowup centres on one ruled surface. On a common
+cover the centres and their successive transforms will agree
+for every root of the polynomial.
+
+\begin{theorem}\label{cor:polynomial}
+Let $P(t)\in\mathbb C[t]$ have degree $m\ge2$. There is a smooth
+rational projective surface $Y(P)$, with field $\mathbb C(t,y)$,
+such that for projective surjections $f,g:X\to Y(P)$ the following
+are equivalent.
+\begin{enumerate}
+\item Their rational cohomological pullbacks coincide.
+\item Their numerical divisor pullbacks coincide.
+\item In $\mathbb C(X)$ the functions $P(t)$ and $y$ have
+identical pullbacks by $f$ and $g$.
+\end{enumerate}
+The maximal quotient has field $\mathbb C(P(t),y)$, degree $m$
+and the generic permutation action of $P$. The optimal uniform bound
+is attained on a common finite normal cover. The
+cohomologically trivial automorphisms are exactly the deck
+transformations on the field of $P$.
+\end{theorem}
+
+\begin{proof}
+Write $z=P(t)$ on the projective line and identify
+$L=P^*\mathcal O_{\mathbb P^1_z}(1)$ with $\mathcal O_{\mathbb P^1_t}(m)$.
+Take the ruled surface completing the total space of $L$ by
+infinity, with fibre coordinate $y$ on the affine $t$-chart.
+Use four sections
+\[
+                   y=iP(t)+i^2,\qquad i=0,1,2,3 .
+\]
+They are pulled back from the $z$-line. They meet the fibre over
+$t=\infty$ at four distinct points, since their values in the
+frame from $z$ at infinity are $i$. Blow up at each of these
+points and then successively at the intersection of the strict
+transform of its section with the newest exceptional curve.
+Perform $m+1$ blowups along each section in total.
+
+On the ruled surface a graph of a section of $L$ has normal
+bundle $L$, so its final self-intersection is $m-(m+1)=-1$.
+Each exceptional strict transform is negative as well. Theorem
+\ref{cor:negative} gives equality of the actual pulled-back
+divisors from numerical equality. Adding the exceptional
+multiplicities gives equality for total transforms. In particular,
+writing $\ell_i=y-iz-i^2$, all ratios $\ell_i/\ell_0$ have
+pullbacks which agree up to constants. The $\ell_i$ are four
+linear forms in $(y,z,1)$ with every three independent by the
+Vandermonde determinant. Their one relation has every coefficient
+nonzero. Dividing through by $\ell_0$ and comparing the two
+pullbacks of that relation forces all constants to be one.
+We can now recover both coordinates explicitly.
+Indeed $2\ell_1-\ell_2-\ell_0=2$, so division by $\ell_0$
+recovers $1/y$, and $\ell_1=y-z-1$ then recovers $z$.
+This gives the third condition.
+
+We verify that all $m$ generic choices give identical cohomology,
+including the classes of the successive exceptional curves. Take
+a smooth projective Galois closure $h:D\to\mathbb P^1_z$ of the
+cover of curves, with the $m$ maps
+$t_a:D\to\mathbb P^1_t$ over $h$. By total ramification at infinity,
+\[
+                   t_a^*[\infty]=\frac1m h^*[\infty]
+\]
+as effective divisors for every $a$. Under base change the
+original ruled surfaces identify with the same completion of
+$h^*\mathcal O(1)$ over $D$, and the four sections agree.
+The centres of the first blowups agree as schemes, being cut
+out on these sections by the displayed divisor. Blowup commutes
+with flat base change along the finite maps of smooth curves.
+The strict transform of each section maps isomorphically to
+that section and meets the latest exceptional divisor in the
+same pulled-back divisor. Thus all the successive base changes
+agree by induction, including their tautological exceptional
+line bundles. Alternatively this follows in the section chart
+by dividing the normal coordinate by a local parameter of
+$\infty$ at each step. After base change the parameter is a
+local equation of the same effective divisor for every $a$.
+
+The resulting integral surface is finite over $Y(P)$ by each
+of the $m$ maps. Normalize it. The pullbacks of all exceptional
+classes coincide, as do those of a fibre and of the infinity
+section of the ruled surface. These generate the cohomology
+ring by the projective bundle and blowup formulas. Hence all
+$m$ distinct maps have the same pullback.
+
+The third condition bounds the size of a fibre by $m$ by
+counting field embeddings. The example attains the bound.
+Theorem~\ref{cor:finite} gives a maximal quotient of degree $m$.
+Every element of $\mathbb C(P(t),y)$ agrees under all the
+embeddings over its quotient field by the proved implication
+from numerical equality. Indeed use the normal closure of the
+maximal quotient to realize these embeddings at once. In
+characteristic zero their equalizer is precisely the quotient
+field. Both subfields have index $m$, so they agree. This proves
+the reverse implication by the quotient theorem. Adjoining the
+independent variable $y$ does not change the permutation action
+or the deck group.
+\end{proof}
+
+\begin{corollary}\label{cor:symmetric}
+For every $m\ge3$ there is a smooth rational projective surface
+$Y$ with $M_Y=m$ and no nonidentity cohomologically trivial
+automorphism. For a positive integer $d$ there are distinct
+finite maps of degree $d$ from a common normal projective source
+to this surface with identical rational action if and only if
+$m-1$ divides $d$. At $d=m-1$ they have no common factor of
+degree greater than one out of their source.
+\end{corollary}
+\begin{proof}
+Take $P(t)=t^m-t$. Its $m-1$ critical points are simple and
+their images are distinct, since at each critical point
+$P(t)=-(m-1)t/m$. Monodromy is transitive and is generated
+by the transpositions around the finite critical values.
+Indeed the loop at infinity is determined by those loops.
+A transitive group generated by transpositions is the full
+symmetric group, by taking the connected graph of the generating
+edges. For its action on $m$ letters the point stabilizer has
+orbits of sizes $1$ and $m-1$ and is self-normalizing.
+Apply Theorem~\ref{cor:div}.
+\end{proof}
+
+For comparison $P(t)=t^m$ gives the same maximum $m$ with
+every equality accounted for by a target automorphism. The
+degree of the common quotient alone does not determine the
+degrees at which other correspondences occur.
+
+\subsection{Exact counts in each degree}
+
+To pass from a maximum to the complete list of fibre sizes, we
+must prescribe which sheets become rational over the source
+field. We will first choose its intersection with the Galois
+closure and then enlarge the degree without introducing new sheets.
+
+Let $Y$ be normal projective of positive dimension with $M_Y<\infty$.
+Let $F$ be the finite monodromy group of the
+maximal quotient and $B_0$ the stabilizer of one sheet. Thus
+$F$ acts faithfully on $F/B_0$. Write $K=\mathbb C(Y)$,
+let $M$ be the normal closure over the quotient field, so
+$B_0=\operatorname{Gal}(M/K)$, and use the fibre of $P$.
+
+\begin{theorem}[The complete list for a given degree]\label{cor:degreeprofile}
+For a fixed positive integer $d$, the possible fibre sizes of
+finite surjections of degree $d$ from normal projective varieties
+are exactly
+\[
+       \left\{\#(F/B_0)^J:\ J\le B_0,\ [B_0:J]\mid d\right\}.
+\]
+The list is unchanged for surjections from smooth projective
+varieties with finite Stein degree $d$. For the surfaces $Y(P)$
+in Theorem~\ref{cor:polynomial} one can require both a smooth
+source and a finite map of degree $d$. More generally this last
+assertion holds for a listed subgroup $J$ whenever the
+normalization $T_J$ of $Y$ in $M^J$ is smooth.
+\end{theorem}
+
+\begin{proof}
+For a finite map with marked source field $L\supseteq K$,
+the subgroup $J$ is the image on $M$ of the absolute Galois
+group of $L$. Its fixed field in $M$ is $M\cap L$.
+Thus $[B_0:J]$ divides $d$. The realizations are exactly
+the sheets fixed by $J$, by Theorem~\ref{cor:main} or by
+taking embeddings over the quotient field. Such embeddings
+give morphisms by normalization in the finite extension.
+
+Conversely, fix $J$ on the list and put $a=d/[B_0:J]$.
+Take a prime divisor of a normal projective model of $M^J$
+unramified in $M$ and a uniformizer $v$ there. The extension
+$L=M^J(\sqrt[a]{v})$ has degree $a$ over $M^J$ and is linearly
+disjoint from $M$ over $M^J$, since the polynomial remains
+Eisenstein at a divisor above the chosen one. Thus the resulting
+subgroup is exactly $J$. Normalize $Y$ in $L$. Resolving this
+source preserves the fibre of $P$ by the Stein test and gives
+the second assertion.
+
+For smooth $T_J$ the degree-$a$ extension may instead be
+realized on a smooth cyclic cover of $T_J$. For $a=1$ there
+is nothing to do. Otherwise take a very ample line bundle $L_0$
+and a general member of $|L_0^a|$. It is smooth and shares no
+component with the branch locus of the normalization in $M$.
+Take the $a$th root of its defining section using $L_0$.
+The local equation at the branch divisor is $w^a=x_1$ in
+regular parameters, so the cover is smooth. At any component
+of that divisor the equation stays Eisenstein in $M$ by
+unramifiedness there. This again gives exactly $J$. At the
+minimal degree $[B_0:J]$ the condition that $T_J$ be smooth
+is also necessary for realizing this particular restriction
+subgroup by a finite map from a smooth source. Its field must
+then be $M^J$, hence the source must be this normalization.
+
+For $Y(P)$ use the Galois closure of the cover of curves before
+adjoining $y$. Its inertia at infinity has order $m$, because
+in the faithful permutation action it is generated by a single
+$m$-cycle. Every intermediate curve containing the field of a
+sheet is therefore unramified over that sheet at infinity.
+Form the curve of the subgroup $J$, and perform the same
+degree-$a$ construction on this curve. We can choose $v$ to
+be a unit over infinity and to have a simple zero at the chosen
+unramified point by approximation on a smooth projective curve.
+The resulting smooth curve is still unramified over the chosen
+sheet at infinity. Make the base change of $Y(P)$ along this
+finite map to the $t$-line. The centres of the successive
+blowups pull back to disjoint reduced points at each step,
+since all lie over infinity. The base-changed surface is smooth
+and projective, finite of degree $d$ over $Y(P)$. Its field is
+the desired curve field extended by the independent coordinate
+$y$. The restriction subgroup remains precisely $J$.
+\end{proof}
+
+\begin{corollary}\label{cor:exactS}
+For $P=t^m-t$, $m\ge3$, the possible numbers of morphisms in
+one fibre of degree $d$, even with finite maps between smooth
+projective surfaces, are exactly
+\[
+ \left\{ k\in\{1,\ldots,m-2,m\} :
+                  \frac{(m-1)!}{(m-k)!}\ \text{divides } d\right\}.
+\]
+In particular the first degree with a full fibre is $(m-1)!$.
+\end{corollary}
+\begin{proof}
+A subgroup fixing $k$ letters is a subgroup of the symmetric
+group on the remaining $m-k$. Fixing exactly $m-1$ letters
+is impossible. For all other displayed values the full symmetric
+group on the remaining letters fixes exactly the required set
+and gives the smallest index, which divides every other index
+for these letters. Apply Theorem~\ref{cor:degreeprofile}.
+\end{proof}
+
+For instance when $m=5$ the successive divisibility tests for
+$1,2,3,5$ maps are $1,4,12,24$. No source of any degree can
+give exactly four maps in a fibre. In contrast, the cyclic
+polynomial of degree five gives exactly five maps in every
+degree.

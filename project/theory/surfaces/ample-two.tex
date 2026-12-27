@@ -1,0 +1,344 @@
+\section{An ample canonical class and a prescribed inseparable threshold}
+\label{srf:ampletwo}
+\roadmap{Can a smooth target with ample canonical class force all new
+choices of pullback companions to start at a prescribed inseparable
+degree?}{We modify an Artin--Schreier surface by adjoining a $p^e$-th root
+and normalize after two rounds of blowups. A suitable correction of
+the equation controls the polar parts and makes the canonical class
+ample even in characteristic two. Each nonzero translation then
+requires the same field extension of degree $p^{e-1}$, leaving a
+separable calculation for the remaining choices.}
+
+For the surfaces of Section~\ref{cor:minwild} the curves of
+square $-p$ prevent ampleness in characteristic two. A fourth
+root makes their squares $-4$. The field equation must be
+changed as well, since a polar part removable by a square
+need not be removable by a fourth power. With the same
+construction in higher height we can prescribe exactly how
+much inseparability is needed before the number of choices
+starts to grow.
+
+\begin{theorem}\label{srf:wildthreshold}
+Let $k$ be algebraically closed of characteristic $p>0$.
+Choose $e\ge2$, $r\ge e$ and write
+\[
+ q=p^e,\qquad P=p^r,\qquad
+ N=(p-1)P-1,\qquad t=(N+1)/q .
+\]
+Assume $t\ge4$. In every dimension $n\ge2$ there is a
+smooth projective variety $V$ with $K_V$ ample satisfying
+the following statements for each rational realization
+of Section~\ref{gen:positive}.
+
+For a surjection $f$ from a normal projective source let
+$d_s$ and $p^j$ be the separable and inseparable degrees
+of its finite Stein part. The pullback fibres are finite
+and reduced (Theorem~\ref{cor:wildrigidity}). For prescribed $(d_s,p^j)$ the
+maximum of their sizes is
+\[
+ \begin{cases}
+      p & j<e-1,\\
+      pP^2\,p^{v_p(d_s)} & j\ge e-1 .
+ \end{cases}
+\]
+Below the threshold every such fibre has exactly $p$
+points. This includes all separable finite parts.
+The fibre of the identity is a cyclic group of
+automorphisms on geometric points.
+The maxima are the same if one requires smooth projective
+sources. In terms of total degree and joint projections,
+\[
+ \begin{split}
+ c_V(d)&=
+ \begin{cases}
+    p & v_p(d)< e-1,\\
+    pP^2\,p^{v_p(d)-e+1} & v_p(d)\ge e-1 ,
+ \end{cases}\\
+ J_s^{\rm sep}(V)&=p^{s-1},\qquad
+ J_s(V)=p^{e-1}p^{s-1}\qquad(s\ge2).
+ \end{split}
+\]
+The equality test is the same for ordinary and quotient
+cohomology, independently of the realization.
+In dimension two the Chern numbers are
+\[
+       c_2(V)=2(N+1),\qquad
+       K_V^2=2t\big((q^2-1)N-(2q^2-2q+1)\big).
+\]
+\end{theorem}
+
+\subsection{Removing polar parts by full powers}
+We need the extension of the function field and the local equations
+of its normalization at the same time. The differential controls
+smoothness away from two points, while the precise polar parts
+determine the equations at those points. We prepare the terms on
+the elliptic base and the covering curve separately.
+
+Retain $C,E,B,Y_0,a,D,x$ of Section~\ref{cor:minwild}.
+In particular $u^p-u=x^{P+1}$ on $C$ and
+$Y_0=(C\times E)/\mathbb F_p$. We still use the group
+of order $p$ in this quotient. Its free action and the
+cohomology computation of Theorem~\ref{srf:wildsurface}
+are unchanged.
+
+We need the function $h$ in Lemma~\ref{cor:ellcritical}
+with every polar part outside $M$ removable by a $q$-th
+power. Here is the modification. Choose a point $T$ of
+exact order $q$ on the ordinary elliptic curve $B$.
+A function $\rho$ with divisor $q([T]-[0])$ cannot be a
+$p$-th power, since then $(q/p)([T]-[0])$ would be
+principal. Thus $\omega=d\rho/\rho$ is again a nowhere
+vanishing regular one-form. With $B_0=b_1+b_2$ as before
+take a reduced $A$ of degree $t$ disjoint from $B_0$ with
+$2A-tB_0\sim[T]-[0]$. Write
+\[
+       v=\rho\,l^q,\qquad \operatorname{div}(v)=q(2A-tB_0),
+       \qquad h=(v+\phi^q)^{-1}
+\]
+for a suitable $l\in k(B)$. Prescribe $\phi$ as in that
+lemma, cancelling the leading polar coefficient at $b_i$
+and imposing simple zeros along $A$. The residual line
+bundle has degree $t-2\ge2$, so the interpolation works.
+Since $dv=v\omega$, the poles of $v+\phi^q$ at the $b_i$
+have order exactly $qt-1=N$. At each point $Q$ of $A$ one has
+\[
+          h-\phi^{-q}
+           =\frac{-v}{\phi^q(v+\phi^q)}\in\mathcal O_{B,Q}
+\]
+in the local ring, by orders $2q,q,q$. All other poles of
+$h$ are simple, giving a reduced divisor $M$ of degree
+$2N-qt=N-1$. We have $\operatorname{div}(dh)=(N-1)B_0-2M$.
+
+For the other polar part put
+\[
+ \Phi(x)=x+\sum_{i=1}^{e-1}x^{p^i(P+1)-P},\qquad
+ F=\Phi(x)+h(a).
+\]
+The field of the new surface is obtained by adjoining
+$\Theta^q=F$ to $k(Y_0)$. We have $dF=dx+a^*dh$ since
+all additional exponents are divisible by $p$. The
+functions $x,F$ are a separating transcendence basis
+on $Y_0$ because $dx$ and $a^*dh$ are generically
+independent. In particular the extension has degree $q$.
+
+At infinity on $C$, write $s_0=x^{P/p}/u$. Iterating the
+Artin--Schreier equation gives the exact identity
+\begin{equation}\label{srf:powerpolar}
+ \Phi(x)-\left(\frac{u}{x^{P/q}}\right)^q
+             =x-s_0^{-p}=-\frac{u}{x^P}.
+\end{equation}
+Indeed $u^q=u^p+\sum_{i=1}^{e-1}x^{p^i(P+1)}$.
+The right side of \eqref{srf:powerpolar} has order $N$.
+Both this term and the zero of $h$ at $b_i$ can therefore
+be written as $N$-th powers of formal parameters on the
+respective curves. As in \eqref{cor:minwildlocal}, we use
+the \'etale product chart only to compute completed local
+rings. After translation of the root at each of the two
+points the equation becomes
+\[
+                          z^q=s^N+\beta^N .
+\]
+In particular we have made the required adjustment by
+a full $q$-th power, also when $p=2$.
+
+\subsection{The normalization tower}
+We now verify smoothness in every intermediate field. Working one
+height at a time also lets us compute the orders in the canonical
+divisor at the generic points of the exceptional curves. The last
+step is to check positivity on curves outside the exceptional
+locus.
+
+Form $\pi:S\to Y_0$ with the same two successive sets
+of centres as in Section~\ref{cor:minwild}, using the
+directions $(s/\beta)^N=-1$. For $0\le j\le e$ put
+$q_j=p^j$, $t_j=(N+1)/q_j$ and write $S_j$ for the
+normalization of $S$ in the extension $z_j^{q_j}=F$,
+with $z_0=F$ and $z_e=\Theta$. Denote the finite maps
+by $\tau_j:S_j\to S$ and $\rho_j:S_{j+1}\to S_j$, with
+$S_0=S$. They are radicial.
+
+All $S_j$ are smooth. Away from the two configurations,
+the polar parts just removed leave a regular function with
+nonzero differential, or a simple pole over $M$, where
+one takes the inverse root. Near the configurations write
+$z_j'$ for the translated root, $w=s/\beta$ and
+$\xi=w^N+1$. The equation becomes
+\[
+                 (z_j'/\beta^{t_j})^{q_j}=\xi/\beta .
+\]
+Away from the roots of $\xi$ take the inverse, interchanging
+the coordinates at the missing direction. After the second
+blowup the charts $\xi=\beta v$ and $\beta=\xi v'$ have,
+respectively, the displayed root with $q_j$-th power $v$
+and its inverse with $q_j$-th power $v'$. This proves
+smoothness by the normalization calculation of
+Lemma~\ref{cor:minwildsmooth}. For $V=S_e$ the curves over
+$H_i,A_{ij}$ in that lemma have squares $-t,-q$ respectively.
+They are all the rational curves, since $Y_0$ has none.
+
+To compute the canonical class let $\Delta_j$ be the
+divisor of $dz_j$ on $S_j$ for $j<e$. Then
+\begin{equation}\label{srf:powerdiff}
+ \begin{split}
+  \Delta_0&=-2\pi^*a^*M+(N-1)\sum_i H_i+
+                                 (N+1)\sum_{i,l} A_{il},\\
+  \Delta_j&=q_j^{-1}\tau_j^*\Delta_0 .
+ \end{split}
+\end{equation}
+Indeed a local change by a $q$-th power in $F$ translates
+$z_j$ by a $(q/q_j)$-th power, leaving its differential
+unchanged for $j<e$. Over $M$ the inverse root is a
+parameter and $dz_j$ has order $-2$. At a central curve
+use $v=\beta^{t_j}/z_j'$, so
+$\beta=v^{q_j}\xi$ and $z_j'=v^N\xi^{t_j}$.
+The order of its differential is $N-1$. At an outer
+curve use $z_j'=\beta^{t_j}v_0$, where $v_0^{q_j}=v$ in
+the chart $\xi=\beta v$. Since $p\mid t_j$ for $j<e$,
+the order is $t_j$. At all remaining primes the regular
+root is a coordinate after the indicated shifts. The
+pullback multiplicities of $M,H_i,A_{il}$ are $q_j,q_j,1$
+respectively, proving \eqref{srf:powerdiff}.
+
+Apply the height-one formula of Lemma~\ref{cor:minwildK}
+at each step. It gives
+\[
+ \begin{split}
+ K_{S_{j+1}}&\sim_{\mathbb Q}
+       \rho_j^*\big(K_{S_j}-(1-p^{-1})\Delta_j\big),\\
+ K_V&\sim_{\mathbb Q}
+       \tau_e^*\big(K_S-(1-q^{-1})\Delta_0\big).
+ \end{split}
+\]
+The coefficient in the second line is the sum of
+$(1-p^{-1})p^{-j}$ for $0\le j<e$.
+Thus the intersection calculation in Lemma~\ref{cor:minwildK}
+applies with $\alpha=1-q^{-1}$ and degree $q$, giving
+the stated Chern numbers and bigness. Explicitly the
+coefficients of $H_i,A_{il}$ in addition to the pullback
+from $Y_0$ are $1-\alpha(N-1)$ and $2-\alpha(N+1)$, both
+strictly greater than $-(N-1)$. The same ample summand
+on $Y_0$ is therefore available. Since $t,q\ge4$,
+there is neither a $(-1)$-curve nor a $(-2)$-curve.
+The adjunction argument of that lemma gives ampleness.
+
+\subsection{One purely inseparable field for every nonzero translation}
+The geometry gives a finite radicial map to the blown-up model. To
+count its lifts we compare the root before and after translating
+$x$ by a constant $b$. For $b\ne0$ a derivative calculation shows
+that the difference generates the full field needed to lift every
+such translation.
+
+\begin{proof}[Proof of Theorem~\ref{srf:wildthreshold}]
+First treat the surface and set $K=k(V)$. Fix a surjection
+$f$ from a normal projective source $X$, and mark the
+field $L$ of its finite Stein part by $K$. As in
+Lemma~\ref{cor:minwildtest}, the test on $S$ is exactly
+equality of the $B$-coordinate and translation $x\mapsto x+b$
+by some $b\in k$. The proof there through the blowups
+only uses the nonzero slopes of the prescribed directions.
+It applies to every map into $Y_0$ with these coordinates
+relative to $\pi\tau_e f$. Since $\tau_e$ is a universal
+homeomorphism, two existing maps to $V$ have the same
+pullback precisely under this test. The assertion for
+ordinary cohomology on integral projective sources also
+follows as in Section~\ref{cor:minwild}. We must determine
+which of the maps to $S$ actually lift through $\tau_e$.
+
+For each $b$ there is a polynomial $B_b(x)\in k[x]$ with
+\[
+               B_b(x)^p=\Phi(x+b)-\Phi(x).
+\]
+Indeed the linear term contributes only a constant to
+the difference. In the $p$-th root only the term with
+$i=1$ can have nonzero derivative. Since $p\mid P/p$,
+\[
+ B_b'(x)=(x+b)^{(p-1)P/p}-x^{(p-1)P/p}.
+\]
+This polynomial is nonzero for every $b\ne0$, by evaluation
+at zero. Also $K$ is finite separable over $k(x,\Theta)$
+by base change from the separating pair $x,F$. Hence
+$dx\ne0$ in $\Omega^1_{K/k}$ and $B_b(x)\notin K^p$
+when $b\ne0$. For such $b$ the second value of the root
+must be
+\[
+           \Theta+B_b(x)^{1/p^{e-1}} .
+\]
+The field $K(B_b(x)^{1/p^{e-1}})$ is contained in
+$K(x^{1/p^{e-1}})$ and both have degree $p^{e-1}$.
+They are equal. Thus every nonzero translation requires exactly the
+same extra field. Since $L$ is the relative algebraic closure of
+$K$ in $k(X)$, the extra field lies in $k(X)$ precisely when it
+lies in $L$. A lift at the generic point extends uniquely over $X$.
+Indeed, in the finite fibre product over $X$, the reduced closure
+of that point is finite and birational over the normal source.
+
+If $x^{1/p^{e-1}}\notin L$, only $b=0$ is possible.
+It gives exactly $p$ choices, coming from the translations
+of the Artin--Schreier coordinate $w$ in
+$w^p-w=x^{P+1}-\eta$. They fix the added root and act
+on the target, as is seen by applying the lifting argument
+to the identity. They form the cyclic group in the statement.
+If $x^{1/p^{e-1}}\in L$, all translations allowed by the
+Artin--Schreier test lift. Hence the exact count becomes
+\[
+ pP^2\,p^{h_L},\qquad
+ h_L=\dim_{\mathbb F_p}\{c\in k:cx\in\wp(L)\}
+                                      \le v_p(d_s).
+\]
+This uses the calculation of Theorem~\ref{srf:wildlinear}
+and the fact that the independent classes over $k(Y_0)$
+remain independent over the purely inseparable field $K$.
+These finite sets count connected components as well.
+
+For prescribed $(d_s,p^j)$ adjoin $x^{1/p^j}$ and roots
+for $v_p(d_s)$ independent classes $c_i x$ over $K$.
+The purely inseparable and separable degrees multiply.
+Complete the separable degree by a root of order
+$d_s/p^{v_p(d_s)}$ of a divisorial uniformizer. Normalizing
+in the resulting field attains the maximum in either case.
+For a fixed total degree one chooses $j=e-1$ whenever
+possible to maximize the available separable degree.
+For $s$ maps one needs at most the one purely inseparable
+field above and $s-1$ Artin--Schreier roots. Conversely
+take $s-1$ independent nonzero classes and their corresponding
+translations. The joint field contains the roots by the
+differences of $w$ values, up to elements of $K$. It contains
+the entire extra purely inseparable field by the difference
+of any one pair of translated and initial $\Theta$ values.
+This proves both joint degree formulas.
+
+Resolve the normal projective surface sources by normalized
+blowups \cite{pw:surface}. This preserves their fields and
+the finite Stein parts. The maps already
+constructed remain distinct and have equal pullbacks, so
+smooth sources attain the same maxima. In higher dimension
+take the product with curves of genus at least two as in
+Theorem~\ref{cor:minwildthm}. Their coordinates are determined
+by degree one. The product extension of $K$ is regular,
+so the separable classes remain independent and the purely
+inseparable degrees are unchanged. Equivalently extend
+the separating pair by a separating basis for the added
+factors. Use the product of the resolved surface source
+with these same curves for attainment.
+\end{proof}
+
+\begin{corollary}\label{srf:fourthroot}
+In characteristic two choose $P=2^r\ge16$ and $e=2$.
+The cover has equation
+\[
+                       \Theta^4=x+x^{P+2}+h(a).
+\]
+It gives a smooth projective surface with ample canonical
+bundle, joint degrees $J_s=2^s$, $J_s^{\rm sep}=2^{s-1}$
+for $s\ge2$, and
+\[
+ c_V(d)=
+ \begin{cases}
+  2&d\text{ odd},\\
+  P^2\,2^{v_2(d)}&d\text{ even}.
+ \end{cases}
+\]
+Every fibre with separable finite part has exactly two
+points, even if that degree is even. The linear growth
+along powers of two uses inseparable degree exactly two.
+\end{corollary}

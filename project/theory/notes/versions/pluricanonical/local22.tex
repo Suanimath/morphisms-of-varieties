@@ -1,0 +1,121 @@
+\subsection{Comparing residues with the global tangent space}
+
+To obtain a twist independent of $k$, we need a bound on
+equations for the conormal space at the general point. The
+degree of the surface grows with $k$. We can avoid this
+degree by forming relations among the values and the two
+first derivatives of sections of one low pluricanonical
+system. The resulting determinant involves just four copies
+of that system and one canonical divisor.
+
+\begin{lemma}\label{st:globalres}
+If $r\ge4a+2$, restriction to the normal bundles gives an
+isomorphism
+\[
+       H^1(S,T_S(-C))\longrightarrow
+                \bigoplus_j H^1(E_j,\mathcal O_{E_j}(E_j))
+                         \qquad(C\in|rK|,\ C\cap E=\varnothing).
+\]
+The same holds with any positive multiple of $C$ in the twist.
+\end{lemma}
+\begin{proof}
+Put $B=K_W$, $t=r+1$, $H=aB$ and $\mathcal F=\pi_*\Omega^1_S$.
+We first show
+\[
+             H^i(W,\mathcal F(tB))=0\qquad (i=1,2).
+\]
+Let $V=H^0(W,H)$ and $\phi:W\to\mathbb P(V^\vee)$ be the
+associated morphism. It embeds the smooth locus
+$U=W\setminus\Sigma$ by the separation result of
+Section~\ref{st:pluricanonical}. Pulling back differentials
+on projective space, first to $S$ and then using adjunction
+for $\pi$, gives a map
+\[
+              \phi^*\Omega^1_{\mathbb P(V^\vee)}
+                      \longrightarrow\mathcal F .
+\]
+It has cokernel of finite support. Denote its kernel by
+$\mathcal I$.
+
+\emph{First derivatives and the conormal sheaf.}
+On $U$ the bundle of first principal parts of $H$ fits into
+\[
+ 0\longrightarrow\Omega^1_U(H)\longrightarrow
+   \mathcal P^1_U(H)\longrightarrow\mathcal O_U(H)
+                         \longrightarrow0 .
+\]
+Its fibre records the value and the first derivatives of a
+section. In a local frame the evaluation of first jets is the
+linear map
+\[
+         V\otimes\mathcal O_U\longrightarrow\mathcal P^1_U(H),
+                     \qquad s\longmapsto(s,ds)
+\]
+on constant sections, extended $\mathcal O_U$-linearly.
+It has rank three because $\phi$ is an immersion on $U$.
+Its kernel is $\mathcal I(H)|_U$. Indeed the Euler sequence
+identifies the kernel of value evaluation with
+$\phi^*\Omega^1_{\mathbb P(V^\vee)}(H)|_U$. On this kernel
+the derivative component is precisely the cotangent map
+twisted by $H$. Changing frames adds to the derivative a
+multiple of the value, which vanishes on this kernel.
+
+The determinant of $\mathcal P^1_U(H)$ is
+$\mathcal O_U(B+3H)$. Given four members $s_0,\ldots,s_3$
+of $V$, write $j_i$ for their first jets. The alternating sum
+\[
+      \sum_{i=0}^3(-1)^i s_i\otimes
+           (j_0\wedge\cdots\wedge\widehat{j_i}\wedge
+                                     \cdots\wedge j_3)
+\]
+is a section of $V\otimes\mathcal O_U(B+3H)$ lying in the
+kernel of first-jet evaluation after this twist. This is the
+relation of four columns in a rank-three bundle by their
+signed maximal minors. Such relations span the kernel at
+a general point. Choose three columns independent there and
+take as fourth column each remaining member of a basis of $V$.
+The coefficient on that fourth column is a common nonzero
+determinant up to sign.
+
+We extend the coefficients across $\Sigma$ in the locally
+free sheaf $V\otimes\mathcal O_W(B+3H)$ by normality. The
+extended sections still give zero under value evaluation,
+hence lie in $\phi^*\Omega^1_{\mathbb P(V^\vee)}(B+4H)$ by
+the Euler sequence. Their images in $\mathcal F(B+4H)$
+vanish on $U$, hence everywhere since $\mathcal F$ is torsion
+free. We obtain a generically surjective map
+\[
+            \bigwedge\nolimits^4 V\otimes
+                  \mathcal O_W(-(4a+1)B)\longrightarrow\mathcal I .
+\]
+This argument constructs no bundle of jets of constant rank
+at the singular points. Only the coefficients of the relations
+need to extend there.
+
+\emph{Vanishing.}
+Serre duality on the Gorenstein surface $W$ gives
+\[
+ H^2(W,\mathcal I(tB))^\vee
+       =\operatorname{Hom}_W(\mathcal I,\mathcal O_W(-rB))=0 .
+\]
+Indeed precomposition with the generically surjective map
+above is injective on this Hom space, since the target is
+torsion free. The resulting coefficients are sections of
+$(4a+1-r)B$, which is anti-ample.
+
+For $\phi^*\Omega^1_{\mathbb P(V^\vee)}(tB)$ use the Euler
+sequence. Positive multiples $jB$ with $j\ge2$ have no higher
+cohomology by pulling back to $S$ and using vanishing there.
+The multiplication
+\[
+       V\otimes H^0(W,(t-a)B)\longrightarrow H^0(W,tB)
+\]
+is surjective by the Koszul complex of three sections of $aB$
+without common zeros. Indeed $t-3a\ge a+3\ge2$, so the
+groups in degrees one and two needed for this Koszul
+calculation vanish. Thus the Euler sequence gives vanishing in
+degrees one and two. Passing to the quotient by $\mathcal I(tB)$,
+then adding the finite cokernel, proves the claimed vanishing
+for $\mathcal F(tB)$.
+
+\emph{Restriction and duality.}

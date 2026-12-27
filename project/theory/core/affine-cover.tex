@@ -1,0 +1,219 @@
+\section{Keeping the map surjective after shrinking}
+\label{cor:affinecover}
+
+The generic calculation above uses dense opens. Can all the
+resulting maps still be taken onto their entire projective
+images? We prove that they can. The key is a single cover which
+kills the whole kernel of restriction to the generic point in
+every degree. A separate dimension argument gives the optimal
+degree of a quasi-finite cover by an integral affine source.
+
+\begin{theorem}[An affine cover of optimal degree]\label{cor:kill}
+Let $X$ be a smooth connected projective complex variety of
+dimension $n>0$. There is a smooth connected affine $n$-fold $U$
+and a surjective quasi-finite flat morphism $\pi:U\to X$ of
+generic degree $n+1$ such that
+\[
+ \ker\big(H^*(X)\xrightarrow{\pi^*} H^*(U)\big)
+     =\ker\big(H^*(X)\to H^*_{\rm gen}(\mathbb C(X))\big).
+\]
+The right side is the first step $N^1H^*(X)$ of the coniveau
+filtration. No dominant morphism from an integral variety can
+kill any additional class. No quasi-finite surjection to $X$
+from an integral affine variety can have smaller degree, even
+if no cohomological property is imposed. If one requires $\pi$
+to be \'etale, one can achieve the equality with degree $2n+1$.
+The latter is an upper bound.
+\end{theorem}
+
+\subsection{Choosing points in an open subset of a bundle}
+
+\begin{lemma}\label{cor:avoid}
+Let $E\to X$ be a vector bundle and $P\subseteq E$ a Zariski
+open meeting every fibre. There is a smooth connected affine
+$U$ with a map $U\to P$ whose composite to $X$ is quasi-finite,
+flat and surjective of degree $n+1$. There is also a choice
+giving an \'etale surjection of degree $2n+1$.
+\end{lemma}
+\begin{proof}
+We can add a trivial summand and assume positive rank. We first
+construct a finite flat morphism $b:X'\to X$. Set $d=n+1$ in
+the flat case and $d=2n+1$ in the \'etale case. On
+$X\times\mathbb P^1$ take a general hypersurface $X'$ of type
+$L\boxtimes\mathcal O(d)$ with $L$ very ample on $X$.
+It is smooth and connected by Bertini and the connectedness of
+ample sections. At every $x$ the equation is a nonzero binary
+form, since being the zero form imposes $d+1>n$ independent
+linear conditions. The projection is finite flat of degree $d$,
+by the relative Cartier divisor description.
+
+Stratify $X$ by the multiplicity partition of the $d$ roots.
+On a stratum with $d-j$ distinct roots there are at least
+$d-2j$ simple roots. Each such stratum has dimension at most
+$n-j$ and is empty for $j>n$. Indeed the partition locus in
+the projective space of binary forms has dimension $d-j$, by
+parametrizing the distinct roots. Evaluation of equations at a
+fixed $x$ is onto, so the corresponding incidence over $X$ has
+codimension $j$. Apply the fibre dimension bound to the projection
+to the space of equations. There are finitely many partitions.
+In the flat case call all distinct points of a fibre available,
+and in the \'etale case call just the simple ones available. On
+each stratum of dimension at most $n-j$ the number available is
+at least $n-j+1$. In the second case this uses
+$2n+1-2j\ge n-j+1$.
+
+We next make goodness of a choice an open condition given by
+one polynomial. On $\overline E=\mathbb P_X(\mathcal O\oplus E)$
+in the convention of lines, let $B=\overline E\setminus P$
+with reduced structure. Choose a very ample bundle
+$H=\mathcal O_{\overline E}(1)\otimes p^*L'$ for $L'$ sufficiently
+positive on $X$. For large $m$ there is
+\[
+              F\in H^0(\overline E,\mathcal I_B H^m)
+\]
+nonzero on some point of \emph{every} projective fibre.
+In fact $\mathcal I_B H^{m_0}$ is generated for large $m_0$.
+In any one fibre choose $n+1$ distinct points of $P$.
+Sections of $H^n$ separate this list by products of hyperplanes.
+Multiplying by generators nonzero at the respective points gives
+$n+1$ independent conditions for a section of
+$\mathcal I_B H^{m_0+n}$ to vanish identically on that fibre.
+Dimension over $X$ gives the assertion. The homogeneous polynomial
+$F$ vanishes also at infinity.
+
+Take a very ample bundle $M$ on $X'$ and a general section
+\[
+           s\in H^0(X', b^*(\mathcal O\oplus E)\otimes M^k)
+\]
+for large $k$. Evaluation can be prescribed independently at
+any list of at most $d$ distinct points, by the same generation
+and interpolation argument with $d-1$ hyperplanes. The expression
+$F(s)$ is a section of $M^{km}\otimes b^*(L')^m$.
+At each available point the equation $F(s)=0$ is a proper
+hypersurface condition on the value of $s$. Thus on a fixed
+fibre the simultaneous vanishing at all available points has
+codimension at least $n-j+1$. Since the partition stratum has
+dimension at most $n-j$, a general $s$ avoids this event over
+every stratum. For the incidence argument one may order the
+distinct roots on the finite surjection to the partition stratum
+parametrizing ordered roots. The dimensions are unchanged.
+
+Use as $U$ the complement of the zero divisor of $F(s)$, deleting
+also the ramification divisor of $b$ in the \'etale case.
+The complement removed is the support of an ample effective
+divisor for $k$ large, also after adding the fixed ramification
+divisor. Thus $U$ is affine. It meets every fibre at an available
+point. On $U$ the section $s$ is nonzero and its projective
+value lies in $P$, so it gives the desired morphism. Restriction
+to this nonempty open preserves the generic degree.
+\end{proof}
+
+\subsection{A moving complete intersection}
+
+\begin{lemma}\label{cor:tracekill}
+For any nonempty open $X^0\subset X$ there are a vector bundle
+$E\to X$ and an open $P\subseteq E$ meeting every fibre such that
+\[
+       \ker\big(H^*(X)\to H^*(X^0)\big)
+                        \subseteq\ker\big(H^*(X)\to H^*(P)\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $L$ be very ample. Use the bundle whose fibre at $x$ is the
+space of ordered $n$-tuples of sections of $L$ vanishing at $x$,
+namely $n$ copies of the kernel of the evaluation to $L$.
+Let $P$ be the locus where the complete intersection of these
+sections is transverse, finite, and every point other than the
+marked $x$ belongs to $X^0$. For every $x$ this holds for a
+general tuple. The linear system through $x$ is free away from
+$x$ and separates tangent directions there at the marked point
+by very ampleness. Transversality away from $x$ follows by
+Bertini, and $n$ independent equations avoid the set of dimension
+at most $n-1$ outside $X^0\cup\{x\}$ by incidence.
+The transverse finite locus is open by properness. Its universal
+intersection is finite \'etale, and the marked section is an
+open and closed component. Excluding the image of the residual
+part over $X\setminus X^0$ gives the claimed open $P$.
+
+Write $p:P\to X$ for the marked point and
+$Z\subset P\times X$ for the whole universal intersection.
+Its cycle class is
+\[
+              [Z]=\operatorname{pr}_X^*c_1(L)^n .
+\]
+The reason for using vectors of sections is important here.
+The equations are sections of the bundle pulled back from $X$
+alone, without a tautological line from a projective parameter
+space. Let $\alpha$ be in the stated kernel. It suffices to take
+positive degree. Projection to $P$ gives
+\[
+ (\operatorname{pr}_P)_*
+                 \bigl([Z]\operatorname{pr}_X^*\alpha\bigr)=0
+\]
+by dimension on $X$. The marked component contributes $p^*\alpha$.
+The other components contribute zero since their maps to $X$
+factor through $X^0$. Hence $p^*\alpha=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:kill}]
+Finite dimensionality gives one dense open $X^0$ on which all
+classes in the kernel at the generic point vanish. Apply
+Lemmas~\ref{cor:tracekill} and~\ref{cor:avoid}. For the reverse
+inclusion and the maximality of the kernel, use injectivity
+under extensions of function fields from
+Section~\ref{cor:generic}.
+
+For minimality let an integral affine variety map quasi-finitely
+and surjectively to $X$ with generic degree $e$. Its normalization
+is still affine and surjective. By Zariski's main theorem
+\cite{cor:zmt} this normalization is an open of the finite
+normalization $X_1$ of $X$ in its function field. Indeed the
+finite model obtained from the theorem may be replaced by the
+normalization of the reduced closure of that open. Take the
+normalization $T$ in a Galois closure. The $e$ embeddings of the
+first extension give $e$ finite maps $T\to X_1$. Their inverse
+images of the affine open are affine. They cover $T$, by
+surjectivity of the open to $X$ and transitivity of the Galois
+group on the points over each closed point. One can see the
+latter directly on an affine chart: two different finite orbits
+are separated by a function, and averaging a function taking
+values zero and one on them gives a separating invariant. The
+invariants are the functions on the normal base.
+
+If $e\le n$, the \v Cech complex for this cover of the separated
+variety $T$ would give zero coherent cohomology in degree $n$
+for every quasi-coherent sheaf. Yet for $b:T\to X$ the inclusion
+$\mathcal O_X\hookrightarrow b_*\mathcal O_T$ splits by normalized
+trace. Therefore $H^n(X,K_X)$ is a summand of $H^n(T,b^*K_X)$.
+The former is one-dimensional by Serre duality. This contradiction
+gives $e\ge n+1$.
+\end{proof}
+
+\begin{corollary}[No loss of image under generic comparison]
+\label{cor:surjopen}
+For a projective target $Y$ the number $N_r^{\rm all}(Y)$ of
+Theorem~\ref{cor:genericcount} is unchanged if one requires a
+smooth affine source of dimension $r$ and that every map be
+surjective onto its projective image closure. In particular for
+$r=\dim Y$ one may require actual surjections to $Y$.
+\end{corollary}
+\begin{proof}
+Realize a finite list on a common smooth open as in that theorem,
+then take a smooth projective model $X$ resolving the finite list
+of maps to $Y$. Each extended map is surjective onto its image
+closure. The differences of their ordinary pullbacks vanish
+generically. The surjection of Theorem~\ref{cor:kill} kills all
+the differences, preserves distinctness, and does not change
+any image.
+\end{proof}
+
+\begin{remark}
+The same construction works for any collection of maps already
+defined on one smooth projective $X$ with equal generic pullbacks,
+even an infinite collection. Finite dimensionality is used on
+$X$ and imposes no bound on the number of maps. In the K3
+construction of Corollary~\ref{cor:openk3} the maps are given on
+one smooth open. The present proof gives a single affine source
+for each finite list of \emph{surjections}, without asserting a
+simultaneous resolution of all translates.
+\end{remark}

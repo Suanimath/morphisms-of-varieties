@@ -1,0 +1,219 @@
+\section{The field embeddings of a pullback fibre}
+\label{cor:field}
+
+We now classify the \emph{points} of a fibre of surjective maps.
+Work over $\mathbb C$. Unless otherwise specified, the varieties in
+Sections~\ref{cor:field}--\ref{cor:quot} are normal and projective.
+Write
+\[
+ P^i(V)=H^i(V,\mathbb Q)/W_{i-1}H^i(V,\mathbb Q),\qquad
+ P(V)=\bigoplus_iP^i(V).
+\]
+Weights and their strictness give a graded ring, functorial by pullback.
+For proper $V$, any projective resolution realizes this quotient as
+the image of ordinary cohomology in the cohomology of the resolution.
+This is also true with a smooth projective alteration, by going to a
+common resolution and using injectivity for dominant maps between
+smooth projective varieties. In particular $P$ pulls back injectively
+along surjections. If $Y$ has pure cohomology, equality on $P(Y)$
+already implies equality of ordinary pullbacks from $Y$, even to a
+singular projective source. Indeed a difference mapping into
+$W_{i-1}$ is zero by strictness. Without purity we keep track of the
+choice of invariant.
+
+\subsection{Cohomology on common models}
+
+Fix a target $Y$ of dimension $n>0$, put $K=\mathbb C(Y)$, and fix an
+algebraic closure $\Omega$ of $K$. Use the groups
+\[
+ \mathcal G=\operatorname{Aut}_{\mathbb C}(\Omega),\qquad
+ H=\operatorname{Aut}(\Omega/K).
+\]
+The topology of pointwise convergence on the discrete field makes
+$H$ compact open. It is open since $K$ is finitely generated, and
+compact by ordinary Galois theory. See \cite{cor:rov} for the larger
+group and its topology. Only finite extensions will be used to compute
+our fibres.
+
+Consider smooth projective models marked by embeddings
+$\iota:\mathbb C(V)\hookrightarrow\Omega$ of transcendence degree $n$
+over $\mathbb C$. A transition is pullback along a dominant morphism
+respecting the embeddings. These form a filtered system. For finitely
+many markings take the compositum of the marked fields, choose a
+projective model, and resolve the simultaneous rational maps to the
+given models. Maps inducing the same field map agree. Each transition
+is injective by the degree formula for generically finite morphisms.
+Consequently, in
+\[
+ \mathcal H(\Omega)=\varinjlim_{(V,\iota)} H^*(V,\mathbb Q)
+\]
+equality of two classes may be checked on \emph{any} common smooth
+model. We take no limit of intersection pairings or of degrees.
+The group $\mathcal G$ acts on the ring by changing $\iota$ to
+$\sigma\iota$. A resolution marked by the inclusion $K\subset\Omega$
+gives a canonical injection $j_Y:P(Y)\hookrightarrow\mathcal H(\Omega)$.
+Put
+\[
+ G=G_Y=\{\sigma\in\mathcal G\mid \sigma j_Y(a)=j_Y(a)
+                      \text{ for every }a\in P(Y)\}.
+\]
+This is a subgroup containing $H$. It fixes each class individually.
+
+\begin{lemma}[Regularity from one class]\label{cor:regular}
+Let $p:S\to Y$ be finite surjective, and let $v:S\dashrightarrow Y$
+be a dominant rational map. On a common resolution $b:T\to S$
+write $w=vb$. If $w^*a\equiv b^*p^*a$ for an ample Cartier divisor
+$a$ on $Y$, then $v$ extends uniquely to a finite morphism of the
+same degree as $p$.
+\end{lemma}
+\begin{proof}
+An integral curve contracted by $b$ has degree zero against $w^*a$,
+so is contracted by $w$. A positive-dimensional projective image of
+a fibre would be detected by a curve, by cutting down an irreducible
+component. The fibres of $b$ are connected by normality. Thus $w$ is
+constant on each fibre. The reduced image of $(b,w)$ projects finitely
+and birationally to $S$, hence is $S$. This proves descent. The
+descended pullback is numerically equivalent to $p^*a$ since numerical
+classes of divisors pull back injectively along $b$. It is ample,
+so the map is finite. Its degree follows by taking top powers.
+\end{proof}
+
+\subsection{Two actions on the fibre}
+
+Fix a surjection $f:X\to Y$, with Stein factorization
+$X\xrightarrow{c}S\xrightarrow{p}Y$. Use $p$ to mark
+$L=\mathbb C(S)$ over $K$ inside $\Omega$, and set
+\[
+ d=[L:K],\qquad U=\operatorname{Aut}(\Omega/L)\subset H,\qquad
+ R_f=\{g:X\to Y\mid P(g)=P(f)\}.
+\]
+Surjectivity of $g$ follows from a top power of an ample class.
+The integer $d$ is the degree of the finite part, even if
+$\dim X>n$.
+
+\begin{theorem}[Description by embeddings]\label{cor:main}
+There are bijections, canonical after the marking,
+\begin{align*}
+ R_f&\simeq R_p\simeq (G/H)^U\\
+ &=\{\sigma H\mid \sigma\in G,\ U\subseteq\sigma H\sigma^{-1}\}
+   =\{\sigma H\mid \sigma\in G,\ \sigma K\subseteq L\}.
+\end{align*}
+All maps $S\to Y$ so obtained are finite of degree $d$.
+Let $A_Y^P$ be the kernel of the action on $P(Y)$, and let $B_p$
+consist of automorphisms of $S$ fixing $p^*P(Y)$ pointwise. Passage
+to the pullback on fields identifies
+\[
+ (A_Y^P)^{\rm op}\simeq N_G(H)/H,\qquad
+ B_p^{\rm op}\simeq N_G(U)/U.
+\]
+The first group acts by right multiplication on the cosets and the
+second by left multiplication. The $A_Y^P$-action by postcomposition
+is free. Its orbits are indexed by the different subfields
+$\sigma K\subseteq L$ with $\sigma\in G$.
+\end{theorem}
+\begin{proof}
+An ample class on $Y$ shows that $f,g$ contract exactly the same
+curves. As above $g$ descends through $c$ to a finite map $v:S\to Y$.
+Injectivity of $P(c)$ gives $P(v)=P(p)$, and the converse is
+functorial. This is the pointwise part of the Stein reduction.
+
+The embedding $v^*:K\to L$ extends to an automorphism of $\Omega$,
+unique up to right multiplication by $H$. The algebraic extensions
+involved have common algebraic closure since the two function fields
+have the same transcendence degree. On a smooth resolution of $S$,
+equality of pullbacks says exactly that the extension lies in $G$.
+Conversely, a displayed coset gives a dominant rational map $v$
+with the required equality on common models. Apply
+Lemma~\ref{cor:regular} and use the injection from $P(S)$ into
+the cohomology of a resolution. This gives the inverse bijection.
+
+The normalizer of $H$ in $G$ preserves $K$ setwise. Its restriction
+and the inverse restriction yield regular maps by the lemma with
+$p=\operatorname{id}$. Conversely every automorphism in $A_Y^P$
+extends on fields in this manner. For $U$ the same argument uses
+the ample class $p^*a$ on $S$, fixed on common models by every
+element of $G$. The kernels of restriction are respectively $H$
+and $U$. The orders of composition follow from contravariance.
+Finally $\sigma_1K=\sigma_2K$ precisely when
+$\sigma_2^{-1}\sigma_1\in N_G(H)$. Freeness also follows directly
+from surjectivity.
+\end{proof}
+
+The $B_p$-action is on maps from $S$. Such an automorphism need
+not lift to $X$. Under this action the stabilizer of $p$ is its
+deck group. In particular, replacing a map by its isomorphism
+class as a cover generally changes the counting problem.
+
+\subsection{Common factors and the degrees that obstruct uniqueness}
+
+Let $\lambda(d)$ denote the number of prime factors of $d$ counted
+with multiplicity, so $\lambda(1)=0$ and
+$\lambda(d)\le\lfloor\log_2 d\rfloor$.
+
+\begin{proposition}[A small set of maps suffices]\label{cor:short}
+In any nonempty collection of maps $v_i\in R_p$, possibly infinite,
+let $E$ be the compositum of the fields $E_i=v_i^*K$ in $L$.
+Some $s\le 1+\lambda(d)$ of the maps generate $E$. The normalization
+$Z$ of their joint image is independent, up to unique isomorphism
+under $S$, of this choice. Every $v_i$ factors through $S\to Z$.
+This map has degree $[L:E]$, a multiple of the degree of every
+other common finite factor out of $S$.
+\end{proposition}
+\begin{proof}
+Start with one field and adjoin a new one whenever the existing
+compositum does not contain it. Each strict step replaces the index
+by a proper divisor. The selected joint image has field $E$ and
+all its projections to the selected targets are finite. The
+normalization is dominated finitely by $S$. Including one further
+map gives a finite birational map of normalized joint images, hence
+an isomorphism. Use the union of two lists for independence. Any
+other normal common finite factor maps to $Z$ by the chosen
+projections. A nonnormal factor can first be normalized without
+changing degrees.
+\end{proof}
+
+For $\sigma\in G$ define the \emph{subdegree}
+\[
+ r(\sigma)=[H:H\cap \sigma H\sigma^{-1}]=[K\,\sigma K:K].
+\]
+This is the orbit length of $\sigma H$ under $H$ and is constant
+on a double coset. It is finite. On the normalization of $Y$ in
+$K\,\sigma K$ the two embeddings give two finite maps of equal
+degree by Theorem~\ref{cor:main}. Thus
+$r(\sigma)=r(\sigma^{-1})$. In particular $r=1$ precisely on
+$N_G(H)$. Write
+$\mathcal D_Y=\{r(\sigma)>1\mid\sigma\in G\}$ for the set of
+nontrivial subdegrees.
+
+\begin{theorem}[A divisibility criterion]\label{cor:div}
+Fix a positive integer $d$. The following are equivalent.
+\begin{enumerate}
+\item Every surjection onto $Y$ from a normal projective variety
+whose finite part has degree $d$ has $R_f=A_Y^P f$.
+\item This holds for all finite surjections of degree $d$ with
+normal projective source.
+\item No member of $\mathcal D_Y$ divides $d$.
+\end{enumerate}
+For any pair $p,v$ in one such fibre the greatest possible degree
+of a common finite factor out of $S$ is $d/r(\sigma)$, where
+$\sigma H$ corresponds to $v$ with $p$ as base point.
+\end{theorem}
+\begin{proof}
+The formula follows from Proposition~\ref{cor:short}. If every
+subdegree dividing $d$ equals one, Theorem~\ref{cor:main} gives
+the first assertion. It implies the second. Conversely suppose
+$r=r(\sigma)>1$ divides $d$. Extend $K\,\sigma K$ inside $\Omega$
+by degree $d/r$. Such an extension is obtained by taking the
+$(d/r)$-th root of a uniformizer at a prime divisor on a normal
+model, using Eisenstein's criterion. Normalize $Y$ in this field.
+The two embeddings give maps in the same fibre with different
+image fields, contradicting the second assertion.
+\end{proof}
+
+One can resolve the source in the last proof to obtain smooth
+\emph{generically} finite witnesses. This operation may destroy
+finiteness. For finite maps from smooth minimal sources we therefore
+use the criterion as a sufficient condition, and require extra work
+in the converse direction. For prime $d$ a pair has either the
+same image field or no common finite factor of degree greater than
+one.

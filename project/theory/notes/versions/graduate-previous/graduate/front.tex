@@ -1,0 +1,194 @@
+\begin{titlepage}
+\pagecolor{covergold}\color{ink}
+\noindent{\sffamily\large\bfseries Algebraic Geometry}\hfill
+{\sffamily\large Graduate Text}\par
+\vspace{2.4mm}
+\noindent\rule{\textwidth}{.92pt}\par
+\vspace{11mm}
+{\sffamily\bfseries\raggedright\fontsize{35}{38}\selectfont
+ \noindent Morphisms of\\Varieties\par}
+\vspace{6mm}
+{\sffamily\raggedright\fontsize{17}{21}\selectfont
+ \noindent Reconstruction, Realization,\\and Deformation\par}
+\vfill
+\noindent\makebox[\textwidth][c]{\input{cover}\unskip}\par
+\vfill
+\noindent\rule{\textwidth}{.72pt}\par
+\vspace{2.5mm}
+\noindent{\sffamily Working Edition}\hfill{\sffamily December 2026}\par
+\end{titlepage}
+\nopagecolor
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+Fix two smooth projective curves $C$ and $Y$ over $\CC$.
+Imagine being handed a linear map
+\[
+                    u:H^1(Y,\QQ)\longrightarrow H^1(C,\QQ)
+\]
+and a note saying that it comes from a nonconstant map $f:C\to Y$.
+How much of $f$ can we recover?
+
+If $Y$ is the projective line, $u$ is zero. Even recording the
+degree leaves all the rational functions of that degree to
+choose from. If $Y$ is an elliptic curve, $u$ determines $f$ up
+to a translation. If $Y$ has genus at least two, $u$ determines
+$f$ exactly. The proof of these last two statements in
+Chapter~\ref{ch:6} uses the same calculation in an abelian
+variety. What changes is the group of translations preserving
+the image of $Y$.
+
+We can make the problem harder in two ways. Remove the note.
+Now we must decide whether any map induces $u$. Chapter~\ref{ch:1}
+gives a plausible candidate on two surfaces and shows how to
+rule it out with one intersection number. Or keep the note but
+erase the name of the target. Can we reconstruct $Y$ from the
+forms it contributes to $C$? Chapter~\ref{ch:33} gives a sharp
+answer when the degree is known.
+
+The intervening chapters develop methods that survive changes
+of dimension, ground field and invariant. We pass from a map
+to its graph, vary that graph in a family, and look for a common
+quotient of two maps. At each step we ask which information
+could have been lost. This is also a useful way to read the
+proofs. If a cover appears, ask what allows us to cancel its
+pullback. If we divide by a group, write down which coordinates
+we are allowed to change.
+
+\subsection*{Background and use}
+A first course on schemes, coherent cohomology and smooth curves
+should suffice to begin. We recall the relevant parts of
+intersection theory and Hodge theory as they arise. The
+appendices review the conventions for lattices, base change
+and complexes. We state deeper results where needed and
+give references for them.
+
+Each section opens with its question and the method of attack.
+Each chapter ends with exercises, a hint and reading notes.
+The worked solutions beginning on page~\pageref{workedsolutions}
+include at least one exercise from each chapter and appendix.
+The separately numbered \emph{Supplement}, entitled
+\emph{Pullback Fibres of Morphisms of Varieties}, gives longer
+proofs and research problems. Both volumes are independent
+working manuscripts for mathematical review. No claim of
+priority or publisher endorsement is intended.
+
+\chapter*{Guide to the Chapters}
+\markboth{Guide to the Chapters}{Guide to the Chapters}
+\addcontentsline{toc}{chapter}{Guide to the Chapters}
+
+\noindent\textbf{A first reading.}
+Begin with Chapters~\ref{ch:1}--\ref{ch:3}. Then use Chapters~\ref{ch:4}
+and~\ref{ch:6} to prove two facts about a prescribed pullback.
+Its realizations between projective varieties lie in a space of
+finite type. When the target is a curve of genus at least two,
+at most one nonconstant map gives that pullback. For the role
+of common covers and uniform bounds add Chapters~\ref{ch:5}
+and~\ref{ch:7}. The remaining parts can be read by topic.
+
+\medskip\noindent\textbf{From group actions to surfaces.}
+Read Chapters~8--13, then Chapter~18. Start with a
+cohomologically trivial element of finite order. Chapter~9 turns
+its traces into restrictions on the fixed locus in every
+dimension. On a surface the calculation involves only points
+and curves. Chapter~13 explains how a proposed fixed locus
+can fail to come from a cover.
+
+\medskip\noindent\textbf{Varying a map.}
+Read Chapters~17--20 and 23. Follow the ruled surfaces of
+Chapter~1 from the first obstruction class to the comparison
+between the Hodge locus and the locus of actual lifts.
+Chapters~24--26 explain how to recognize the graph inside
+a family of complexes and where the obstruction group occurs
+in the derived mapping space.
+
+\medskip\noindent\textbf{Birational maps and iteration.}
+Read Chapters~14--16 and 27--29. For each map check whether
+the pullback of an iterate is a power of one operator.
+Compare the results on a fixed variety and on a sequence of
+birational models. Chapter~30 asks what happens when the
+graph is retained up to rational equivalence.
+
+\medskip\noindent\textbf{Global and local Torelli.}
+Read Chapters~21--23 before Chapters~33--35. First recover
+the target of an arrow globally. Then let the endpoints move
+and compute exactly which tangent directions the periods miss.
+Chapter~32 compares this problem with uniqueness for a fixed
+target. The last section of Chapter~34 uses Chapters~24--25.
+
+\medskip\noindent\textbf{Positive characteristic.}
+Read Chapter~31 before Chapter~36. The former introduces
+Frobenius and the choice of cohomology theory. The latter
+returns to global and local Torelli, where the distinction
+between rational and integral data becomes essential.
+Parts IV and V of the Supplement supply the longer arguments.
+
+\chapter*{Notation and Conventions}
+\markboth{Notation and Conventions}{Notation and Conventions}
+\addcontentsline{toc}{chapter}{Notation and Conventions}
+
+\subsection*{What is allowed to vary?}
+Unless otherwise indicated, a variety is an integral separated
+scheme of finite type over $\CC$. We use $X$ for the source and
+$Y$ for the target. Chapters~31 and 36 specify their ground
+fields separately. A general point belongs to a suitable dense
+Zariski open set. A very general point avoids a specified
+countable union of proper closed subsets.
+
+A parameter scheme can have more structure than its set of
+points. A scheme is \emph{reduced} if its local rings contain
+no nonzero nilpotents. It is \emph{irreducible} if its underlying
+space is nonempty and cannot be written as a union of two proper
+closed subsets. It is \emph{integral} if both conditions hold.
+For example,
+\[
+ \operatorname{Spec}\CC[\epsilon]/(\epsilon^2)
+       \qquad\text{and}\qquad
+ \operatorname{Spec}\CC[x,y]/(xy)
+\]
+illustrate the two distinctions. The first space has one point.
+It is irreducible and nonreduced, since $\epsilon$ is nonzero
+and has square zero. The second is the union of two axes.
+It is reducible and reduced, since $(xy)=(x)\cap(y)$ is radical.
+The first scheme tests tangent directions in Chapter~4.
+The second models the meeting of two branches in Chapter~19.
+
+\subsection*{How are maps compared?}
+We write $\Mor(X,Y)$ for the scheme of morphisms when it
+exists and for the indicated functor when the issues of
+representability are still under discussion. If $I$ is
+contravariant and $u:I(Y)\to I(X)$, set
+\[
+         R_I(X,Y;u)=\{f:X\to Y\mid I(f)=u\}.
+\]
+Subscripts indicating the endpoints or invariant are dropped
+when clear. For cohomology we put $R_f=R_{H^*}(X,Y;f^*)$.
+The notation $H^i(X)$ means singular cohomology with rational
+coefficients of the associated complex analytic space.
+We use total cohomology with the grading retained. For an
+integral projective variety $P^i(X)$ denotes the weight-$i$
+quotient $H^i(X)/W_{i-1}H^i(X)$.
+
+\subsection*{Geometry and grading}
+An intersection number in top degree can be written either as
+a product or as an integral. A line bundle and its first Chern
+class are distinguished where the difference matters.
+$\PP(E)$ parametrizes one-dimensional quotients unless a
+different convention is specified. The class $K_X$ denotes the
+canonical divisor on a smooth variety, and $\omega_X$ the
+canonical line bundle. We often write $H^0(K_X)$ for its
+sections. Complexes are cohomologically graded and
+$H^i(C[a])=H^{i+a}(C)$.
+
+When discussing images we call $\dim\overline{f(X)}$ the
+\emph{image dimension} or \emph{rank} of $f$. We write
+$\operatorname{rank}(df_x)$ for the rank of a differential.
+For a dominant generically finite map the degree is the
+degree of the extension of function fields. Over $\CC$ it
+counts points of a general fibre.
+For a surjection of unequal dimensions a stated finite-part
+degree means the degree of its finite Stein factor. A quotient of $X$ includes the quotient map. Two such
+quotients are identified by an isomorphism of targets
+commuting with the two maps from $X$. An abstract isomorphism
+between the targets alone need not do this.

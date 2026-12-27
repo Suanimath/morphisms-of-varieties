@@ -1,0 +1,239 @@
+\section{Sharpness in every positive characteristic}\label{tor:pos-sharp}
+\roadmap{Can the bound be attained even if the least prime divisor of the degree is the characteristic, or if the common curve is elliptic?}
+{Begin with a connected cyclic étale cover. Glue two sheets over each of a chosen set of points and smooth the resulting nodes over the fixed base. The local equation works in characteristic two. Distinct stable limits ensure that the new targets really differ.}
+
+Write
+\[
+    g-1=q(h-1)+t,\qquad 0\le t<q,\qquad q=\min\{r\text{ prime}:r\mid d\}.
+\]
+Throughout this section $g,d\ge2$, and all curves in a completed
+construction are smooth, projective and geometrically connected.
+We use nodal curves only in intermediate degenerations.
+
+\begin{theorem}[Sharpness for both rational realizations]\label{tor:pos-actual}
+Over every algebraically closed field $k$ of characteristic
+$p>0$ and for all $g,d\ge2$ there are two separable maps
+$f_i:C\to Y_i$ of degree $d$ to nonisomorphic curves of genus
+$g$ such that in both rational theories
+\[
+                         \dim(V_R(f_1)\cap V_R(f_2))=2h .
+\]
+In particular the strict inequality of Theorem~\ref{tor:positive-gap}
+is necessary for a uniform assertion even allowing changes of
+coordinates on the source.
+\end{theorem}
+
+We give the construction over a base curve $B$ of genus $h$.
+It will produce two degree-$q$ covers of $B$ with smooth
+connected fibre product. The extra factor $d/q$ can then be
+added on the source side.
+
+\subsection{Two tools for specialization}
+Why can we work over a one-parameter family and still obtain
+an example over $k$ itself? We will use the following two
+facts, including when $k=\overline{\mathbb F}_p$.
+
+First, two stable families of curves of genus at least two
+over a discrete valuation ring with isomorphic geometric
+generic fibres have isomorphic geometric special fibres.
+Indeed an isomorphism is defined over a finite extension of
+the fraction field. After extension of the valuation ring,
+use uniqueness of the stable model
+\cite[Tag~0E97]{tor:patch}.
+
+Second, a finite diagram of smooth curves with finite covers
+over an algebraically closed extension field can be spread
+out over a finitely generated integral $k$-algebra. To check
+this, use projective equations, affine charts for the maps
+and their gluing equations. After shrinking the parameter
+scheme we may require smoothness, geometric connectedness,
+fixed genera and finite flatness of the specified degrees.
+For the finite covers, separability on the general fibre is
+preserved on a nonempty open by requiring a nonempty étale
+locus on each fibre. We may apply these tests to the fibre
+products as well. Geometric nonisomorphism of two genus-$g$
+curves persists after shrinking. For example their relative
+tricanonical embeddings reduce the isomorphism test to the
+existence of a projective transformation identifying the
+images. The image of this incidence is constructible. If it
+misses the geometric generic point, its closure is proper.
+Finally choose a closed point in the resulting nonempty open.
+Its residue field is $k$. The same argument works with a
+fixed base curve.
+
+\subsection{Unramified starting covers}
+How can two covers of the same base be made nonisomorphic
+without assumptions on the characteristic? We make their
+central fibres visibly different.
+
+\begin{lemma}\label{tor:pos-start}
+For every $h\ge1$ there is a genus-$h$ curve $B$ with a
+connected cyclic étale cover of degree $q$. If $h\ge2$ one
+can choose two such covers of the same $B$, nonisomorphic
+as curves and with connected fibre product.
+\end{lemma}
+\begin{proof}
+For $h=1$ take an ordinary elliptic curve. A connected étale
+cyclic isogeny onto it exists for $q\ne p$ by the structure
+of the prime-to-$p$ torsion. For $q=p$ take Verschiebung
+from the Frobenius twist. Ordinarity makes it separable.
+
+For $h\ge2$ take a chain $B_0$ of $h$ pairwise nonisomorphic
+ordinary elliptic curves $E_1,\ldots,E_h$, joined at ordinary
+nodes. Such curves exist since there are only finitely many
+supersingular $j$-invariants \cite[V, Theorem~3.1]{tor:silverman}.
+Choose distinct attaching points on each internal component.
+For $i=1,2$, take a connected cyclic étale cover on $E_i$
+and the trivial cover of $q$ sheets on each other component.
+At each node identify the two sets of lifts by any equivariant
+bijection of their cyclic torsors. The completed local maps
+at the resulting nodes are isomorphisms. This gives connected
+finite étale covers $Y_{i,0}\to B_0$ with the specified cyclic
+group, even when $q=p$.
+
+Their fibre product is connected. Above the first two components
+its incidence graph has $q$ vertices on either side and one
+edge for each pair. Every remaining sheet is attached to this
+connected subgraph. Both covering curves are stable, since
+every elliptic component has an attaching point. In $Y_{2,0}$
+at least $q$ components are isomorphic to $E_1$. In $Y_{1,0}$
+at most one is. Thus these stable curves are nonisomorphic.
+
+The nodal curve $B_0$ is a projective local complete intersection,
+smooth outside finitely many points. Smooth it in a flat projective
+family over $k[[s]]$ by \cite[Tag~0E7S, Lemma~93.17.6]{tor:patch}.
+The covers lift uniquely up to unique isomorphism over each
+nilpotent thickening of the special fibre, with their actions
+\cite[Tag~0BQB]{tor:patch}. Apply projective formal existence
+to the compatible finite locally free algebras
+\cite[Tag~087V, Lemma~30.24.3]{tor:patch}. Full faithfulness
+algebraizes their products, units and actions. Local freeness
+follows near the special fibre by completeness and faithful
+flatness of completed local rings. The étale and torsor
+conditions hold there as well. Properness excludes a failure
+locus disjoint from the special fibre.
+
+The geometric generic curves and the product are connected
+by upper semicontinuity of $h^0(\mathcal O)$, which is one
+on their connected reduced special fibres. The lifted families
+are stable, and the argument on specialization gives
+nonisomorphic geometric generic curves. Spread out to obtain
+the asserted covers over $k$.
+\end{proof}
+
+\subsection{Adding genus over a fixed base}
+How do we increase the genus by one while retaining the
+degree? Identifying two sheets creates a node. We can smooth
+that node as a finite cover without perturbing the base.
+
+\begin{lemma}\label{tor:pos-glue}
+Let $E\to B$ be a connected étale cyclic cover of prime degree
+$q$ with $g(B)=h\ge1$. Given $t\ge1$ and a finite set
+$S\subset B$, there is a finite flat degree-$q$ cover of
+$B_{k[[s]]}$ with the following properties.
+\begin{enumerate}
+\item Its special fibre has normalization $E$ and exactly
+$t$ ordinary nodes, each identifying two points in one fibre
+over a point outside $S$.
+\item Its geometric generic fibre is a smooth connected
+separable cover of genus $1+q(h-1)+t$, unramified over $S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $t$ distinct points off $S$. At each impose equality
+of values on two chosen sheets in the direct image algebra
+of $E$. The quotient as a module has length one at each
+point, so the arithmetic genus increases by $t$. For a local
+parameter $x$ the modified algebra in the two chosen
+coordinates is
+\[
+ \{(a,b)\in k[[x]]^2:a(0)=b(0)\}
+                 \simeq k[[x]][z]/(z(z-x)).
+\]
+The isomorphism evaluates at $z=0,x$. The other $q-2$
+coordinates are unchanged. Thus the new curve is integral
+with the asserted ordinary nodes.
+
+For $A_N=k[s]/(s^{N+1})$ replace this pair of sheets on each
+completed disc by the finite free algebra
+\[
+               A_N[[x]][z]/(z^2-xz+s).
+\]
+After inverting $x$ the roots $0,x$ modulo $s$ are simple.
+Their derivatives $-x,x$ are units, including in characteristic
+two. They have unique compatible lifts through all the
+nilpotent thickenings. Hence the algebra splits on the
+punctured disc with the prescribed labelling.
+
+Glue this algebra and the other unchanged sheets to the
+constant cover off the chosen points. More explicitly, use
+affine neighbourhoods on which the chosen parameter vanishes
+only at the indicated point, with multiplicity one. Beauville--Laszlo
+gluing for the parameter and its completion applies to
+finite projective modules
+\cite[Tag~0BNI, Theorem~15.93.16 and Lemma~15.93.19]{tor:patch}.
+The parameter remains a nonzero divisor after tensoring with
+$A_N$. The compatible products and units glue by full
+faithfulness. The construction commutes with reducing $N$.
+Projective formal existence on $B_{k[[s]]}$ now gives a
+finite locally free algebra just as in Lemma~\ref{tor:pos-start}.
+
+At a special node the completed relative singular locus has
+equations
+\[
+                z^2-xz+s=0,\qquad -z=0,\qquad 2z-x=0 .
+\]
+They imply $z=x=s=0$ in every characteristic. Elsewhere the
+special fibre is smooth. By faithful flatness of completion
+and properness this excludes singularities on the geometric
+generic fibre. Geometric connectedness follows by the same
+semicontinuity argument as before. The cover is étale at all
+points of the special fibre over unmodified values. It is
+therefore generically separable and remains étale above the
+constant sections belonging to $S$. Flatness gives the
+claimed genus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tor:pos-actual}]
+If $t=0$, then $h\ge2$ and Lemma~\ref{tor:pos-start} gives
+both degree-$q$ covers. Suppose $t>0$. Start with $E\to B$
+from that lemma. Apply Lemma~\ref{tor:pos-glue} and spread
+out to obtain a smooth separable degree-$q$ cover
+$Y_2\to B$ over $k$. It has ramification since its genus
+strictly exceeds $1+q(h-1)$.
+
+Use Lemma~\ref{tor:pos-glue} a second time for $Y_1$, avoiding
+the branch values of $Y_2$. The geometric generic fibre of
+this family cannot be isomorphic to the constant curve $Y_2$.
+Indeed the special fibre is a stable nodal curve. Its
+normalization has genus at least one and it has at least
+one node, whereas the constant stable limit is smooth.
+Their generic fibre product is smooth since the branch
+values are disjoint.
+
+To check connectedness, $E\times_B Y_2$ is connected. The
+cyclic degree-$q$ extension is Galois and cannot be contained
+in the distinct ramified extension of the same degree. Hence
+the two fields are linearly disjoint. The connected product
+surjects onto the special fibre of the family of products.
+That fibre is reduced, since the map from $Y_2$ is étale
+over the nodes and the first map is étale over the branch
+values of $Y_2$. Thus $h^0(\mathcal O)=1$ on the special
+fibre, and the geometric generic product is connected.
+Spread out once again. We now have two nonisomorphic curves
+over $k$ and a smooth connected product $Z=Y_1\times_B Y_2$.
+
+Finally choose a connected separable cover $C\to Z$ of degree
+$e=d/q$. For $e=1$ take the identity. For $e>1$ take a
+uniformizer $a$ at a point of $Z$ and normalize in the
+extension defined by $T^e+aT+a$. The polynomial is Eisenstein
+and has nonzero derivative even if $p\mid e$. Each projection
+$C\to Y_i$ now has degree $d$. The two fields intersect in
+$k(B)$ by linear disjointness, unchanged on embedding into
+$k(C)$. Theorem~\ref{tor:commonR} gives intersection dimension
+$2h$ in both theories.
+\end{proof}
+
+The construction establishes sharpness over variable curves.
+It does not give such covers on every prescribed base of
+genus $h$, or inside every stratum of fixed $p$-rank.

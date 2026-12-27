@@ -1,0 +1,186 @@
+\section{The least degree of an affine \'etale cover}
+\label{gen:etale-affine}
+\roadmap{Which finite covers admit an affine open mapping surjectively
+and \'etale to the base, and what is the least possible degree?}{For a smooth complex projective base we count the available
+\'etale points over each stratum. An affine covering argument
+on the Galois closure gives the necessary lower bounds.
+Interpolation at the available points gives the converse,
+including the prescribed vanishing on cohomology.}
+
+Theorem~\ref{cor:kill} gives the upper bound $2n+1$ when
+the source of an \'etale surjection must be affine. Here we
+start with a particular finite cover, possibly ramified, and
+ask whether removing a closed subset can produce such a
+surjection. The answer depends on how the number of usable
+points in each fibre varies with the point of the base.
+
+Let $X$ be smooth connected projective over $\mathbb C$ of
+dimension $n>0$. Let $b:Z\to X$ be a finite surjection of
+degree $e$ from a normal integral variety. Write $Z_{\rm et}$
+for the open set of points at which $b$ is \'etale. Fix an
+open $C\subseteq Z_{\rm et}$ and put
+\[
+               s_C(x)=\#\big(C\cap b^{-1}(x)\big)
+\]
+at geometric points. These numbers are constructible. For
+example the condition $s_C(x)\ge r$ is the image of the open
+locus of pairwise distinct points in the $r$th fibre power of
+$C$ over $X$.
+
+\begin{theorem}\label{gen:etale-optimal}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There exists an affine open $U\subseteq C$ surjecting
+onto $X$.
+\item For every open $P$ of a vector bundle on $X$ meeting every
+fibre, there exists such a $U$ admitting a map to $P$ over $X$.
+In particular one can choose $U$ with
+\[
+               \ker(H^*(X)\to H^*(U))=N^1 H^*(X).
+\]
+\item For every closed integral $D\subseteq X$,
+$s_C(x)\geq\dim D+1$ at a general point of $D$.
+\item For every $0\le r\le e$,
+$\dim\{x:s_C(x)\le r\}<r$, with the empty set of dimension
+$-\infty$.
+\end{enumerate}
+For $C=Z_{\rm et}$ these are also equivalent to the following
+finite list of group conditions. Take the normalization
+$T\to X$ in a Galois closure, write $G$ for its group,
+$Z=T/H$ and $\Omega=G/H$ for the set of sheets. Then
+\[
+                  \dim T^J<|\Omega^J|
+                         \qquad\text{for every }J\leq G.
+                                                        \tag{*}
+\]
+\end{theorem}
+
+\begin{proof}
+We first describe the sheets above a closed point $x$. Choose
+$t\in T$ over $x$. Its stabilizer $G_t$ acts on $\Omega$.
+The orbits correspond to points of $Z$ over $x$, via
+$gH\mapsto H g^{-1}t$. The singleton orbits correspond exactly
+to the \'etale points. Indeed write $R=\widehat{\mathcal O}_{T,t}$.
+At the indicated point of $Z$ the completed local ring map is
+\[
+                R^{G_t}\longrightarrow R^{G_t\cap gHg^{-1}} .
+\]
+These are the completed local quotient rings, by completion of
+the finite direct images and averaging over the respective groups.
+The normal local ring has normal domain completion here, and the
+stabilizer acts faithfully on its fraction field since the local
+ring injects into the completion. The displayed inclusion is an
+isomorphism precisely when $G_t\subseteq gHg^{-1}$, by the
+fixed-field theorem and commutation of fraction fields with
+finite invariants. This is the criterion for \'etaleness at a
+closed point with unchanged residue field.
+
+Assume the first condition. The $e$ maps $p_i:T\to Z$
+corresponding to $\Omega$ give a cover of $T$ by the affine
+opens $p_i^{-1}(U)$ by transitivity on the fibres. For an
+irreducible component $D'$ over $D$ dominating it, restrict the
+cover to $D'$ with its reduced structure. These intersections
+are affine since $D'$ is closed. We must count opens meeting $D'$, rather than opens
+meeting a single chosen fibre above $D$. At least $\dim D+1$
+of these opens must meet $D'$. In fact an integral projective variety of
+dimension $d$ needs at least $d+1$ affine opens, by the \v Cech
+argument in Theorem~\ref{cor:kill}. For the required nonvanishing
+even when the variety is singular, take a finite projection to
+$\mathbb P^d$. Normalized field trace splits the inclusion of
+the structure sheaf of this normal base, so the pullback of
+$K_{\mathbb P^d}$ has nonzero $d$th cohomology.
+
+All nonempty opens in this finite list contain a common general
+point of $D'$. Their sheets at that point are singleton orbits
+and hence give distinct points of $C$ over a general point of
+$D$. This proves the third condition. The equivalence with the
+fourth follows by taking closures of the constructible strata.
+
+Assume the third condition. As in Lemma~\ref{cor:avoid}, on the
+projective completion of the vector bundle $E$ choose a homogeneous
+equation $F$ of positive degree $m$ with nonvanishing locus in
+$P$ and nonzero on every fibre. Let $\mathcal I$ be the ideal
+of the reduced complement of $C$ in $Z$. For a very ample $M$
+on $Z$ and $k$ sufficiently large take a general section
+\[
+ s\in H^0\big(Z,\mathcal I\otimes
+           b^*(\mathcal O_X\oplus E)\otimes M^k\big).
+\]
+It vanishes off $C$ and its values may be prescribed independently
+at any list of at most $e$ distinct points of $C$. Indeed use
+global generation after a fixed twist and interpolate by products
+of at most $e-1$ hyperplanes. On the stratum of $x$ with exactly
+$r$ available points the simultaneous failure of $F(s)$ at
+all of them has codimension at least $r$ in the section space.
+This follows fibrewise by interpolation, and the incidence can
+be formed on the quasi-finite space of ordered lists of these
+points. The stratum has dimension at most $r-1$, and $r=0$
+does not occur. Thus a general section avoids simultaneous
+failure over every point of $X$.
+
+By homogeneity of positive degree, $F(s)$ vanishes
+wherever $s=0$. Thus $U=\{F(s)\ne0\}$ is contained in $C$,
+and the preceding dimension count shows that it meets every fibre. It is affine because $F(s)$ is a section of the ample
+bundle $M^{km}\otimes b^*(L')^m$ of Lemma~\ref{cor:avoid}.
+Its projective value gives the map to $P$. Taking the bundle
+and open of Lemma~\ref{cor:tracekill} for a single open killing
+the generic kernel proves the cohomological assertion. Products
+of the bundle opens impose this assertion simultaneously with
+any prescribed $P$. This proves the second condition and hence
+also the first.
+
+For $C=Z_{\rm et}$ we have $s_C(x)=|\Omega^{G_t}|$. On a
+component of $T^J$, the stabilizer contains $J$, and the image
+component in $X$ has the same dimension. The third condition
+therefore implies $(*)$. Conversely take $D'$ as above. At its
+general point the stabilizer equals the subgroup $J$ fixing
+$D'$ pointwise, since there are only finitely many other fixed
+loci to avoid. Then $\dim T^J\ge\dim D$, proving the required
+inequality from $(*)$.
+\end{proof}
+
+\begin{corollary}\label{gen:etale-degree}
+The least degree $e_{\rm et}(X)$ of an \'etale surjection from
+a connected affine variety is the minimum degree of a finite
+normal integral cover satisfying $(*)$. It is unchanged on
+imposing the equality of cohomological kernels in
+Theorem~\ref{gen:etale-optimal}. One has
+\[
+                         n+1\le e_{\rm et}(X)\le 2n+1 .
+\]
+Equality on the left holds if and only if $X$ admits a connected
+finite \'etale cover of degree $n+1$. More generally if a subgroup
+fixes a nonempty locus of codimension $c$ on the Galois closure
+and moves $k$ sheets, then every admissible cover with this
+finite model has
+\[
+                           e\ge n-c+1+k.
+\]
+If $X$ has no nontrivial connected finite \'etale covers and
+$e_{\rm et}(X)=n+2$, every minimizing cover has Galois group
+the full symmetric group on its $n+2$ sheets.
+\end{corollary}
+\begin{proof}
+A connected \'etale source is smooth and integral. By Zariski's
+main theorem as in Theorem~\ref{cor:kill}, it is an open of its
+finite normal model and lies in its \'etale locus. The criterion
+with $D=X$ gives $e\ge n+1$. The construction in
+Theorem~\ref{cor:kill} gives $e\le2n+1$. Since a nonempty open in an
+integral model has the same generic degree, the criterion also gives the
+minimum statement. The inequality with
+$c,k$ is precisely $(*)$. If the finite model is ramified,
+purity \cite{cor:purity} gives a branch divisor, and the inertia
+group over it moves at least two sheets. Thus $e\ge n+2$.
+Conversely a connected finite \'etale cover of degree $n+1$
+has $s_C=n+1$ everywhere when $C=Z$, so the theorem applies.
+
+In the last assertion, every nontrivial divisorial inertia group
+moves exactly two sheets and is generated by a transposition,
+since the action on the sheets of the Galois closure is faithful.
+The quotient by the normal subgroup generated by these inertia
+groups gives a finite cover unramified in codimension one, hence
+\'etale by purity. It is trivial by hypothesis. The group on
+the sheets is therefore transitive and generated by transpositions.
+The graph with these transpositions as edges is connected,
+so they generate the full symmetric group.
+\end{proof}

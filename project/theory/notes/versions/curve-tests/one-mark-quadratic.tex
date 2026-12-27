@@ -1,0 +1,204 @@
+\section{A single marked hypersurface for a bounded class}
+\label{cor:onemark}
+
+We give a test which works simultaneously for nonconstant maps of
+every rank to a fixed projective variety. The source, its dimension
+and singularities need not be specified. The test recovers the
+arrow over nonreduced parameter schemes as well. What must be
+bounded is the degree on the finite part, including the degree
+of the image.
+
+Fix $Y\subseteq\mathbb P^N$ integral of positive dimension, with
+hyperplane class $H$. For a nonconstant morphism $f:X\to Y$ from
+an integral projective variety write $f=pc$ in Stein form and set
+\[
+    b(f)=(p^*H)^r=\deg(S/f(X))\deg_H f(X),\qquad r=\dim S .
+\]
+For fixed $X$ let $\mathcal F_b(X,Y)$ be the open and closed
+subscheme of nonconstant maps with $b(f)\le b$. This is a union
+of connected components by Theorem~\ref{gen:stein}. It need
+not be of finite type. A connected contraction can vary from
+one component to another.
+
+\begin{theorem}[One hypersurface, arbitrary projective sources]
+\label{cor:markmono}
+Let $b$ be a positive integer. Define
+\[
+ R=(N+1)^3-1,\qquad
+ C=(R-1)\left(\binom{3b+2}{2}-1\right).
+\]
+For each $m\ge3C+1$, a general hypersurface of degree $m$ cuts
+a Cartier divisor $D$ on $Y$ with all the following properties.
+\begin{enumerate}
+\item No map in any $\mathcal F_b(X,Y)$ has image contained
+in $D$. For every $X$ the pullback morphism of schemes
+\[
+          \mathcal F_b(X,Y)\longrightarrow\operatorname{Hilb}(X),
+                         \qquad f\longmapsto f^*D
+\]
+is an unramified monomorphism. In particular equality as inverse
+image subschemes recovers the entire map in every family.
+\item If $f,g$ in the stated class have $f^*H\equiv g^*H$,
+equality of the underlying supports of $f^*D,g^*D$ already
+implies $f=g$.
+\item For a tangent vector at $f$ the following weaker test
+suffices. If at every closed point over $D$ the vector in
+$T_{\mathbb P^N}$ is tangent to the ambient hypersurface, the
+vector of the morphism scheme vanishes.
+\end{enumerate}
+The same hypersurface works for all closed integral targets
+in this ambient space which it does not contain.
+\end{theorem}
+
+\begin{proof}
+\emph{A dimension estimate for the parameter spaces.}
+All integral curves of degree at most $a$ in $\mathbb P^R$ lie
+in bounded families. Use the integral loci in Hilbert schemes,
+or a stratification of the Chow varieties \cite{gen:chowref}.
+Their parameter dimension is at most
+\[
+                  (R-1)\left(\binom{a+2}{2}-1\right)
+                        \qquad(R\ge2).
+\]
+Indeed, on a dense open of each irreducible parameter variety
+take coordinates such that $x_1/x_0$ is nonconstant on the
+generic curve. Project onto the triples $(x_0,x_1,x_i)$,
+$2\le i\le R$. Each plane image is cut out by one homogeneous
+polynomial of degree at most $a$. These polynomials, up to scale,
+are algebraic parameters after stratifying, for example by taking
+the least degree of a relation and the kernel of restriction
+in that degree. Alternatively this construction can be made at
+the generic point. For each tuple only finitely many curves are
+possible. Over the generic point of the $x_1/x_0$-line every
+other affine coordinate has finitely many choices, since its
+plane equation is nonconstant in that coordinate. Take closures
+of the resulting components. This proves the dimension bound.
+
+\emph{Two tests on curves.}
+Put $k=C+1$. Write $V_m$ for the affine space of degree-$m$
+forms in the target coordinates. We only need families of curves
+of degree at most $3b$ in $\mathbb P^R$, with fixed projections
+as follows. Use linear subspaces to include smaller ambient
+spaces, and Segre embeddings for products.
+\begin{enumerate}
+\item[(a)] A curve in $\mathbb P^N\times\mathbb P^N$ with two
+nonconstant projections $x,y$, not contained in the diagonal.
+The bad condition is that $s(x)=0$ implies $s(y)=0$ at every
+point of the curve.
+\item[(b)] A curve in
+$\mathbb P^N\times\mathbb P^{(N+1)^2-1}$ with nonconstant
+first projection $x$, recording over $x$ a tangent vector $v$
+which is generically nonzero. The bad condition is that
+$s(x)=0$ implies $d s_x(v)=0$ everywhere. At a zero the derivative
+is independent of a choice of frame up to the usual scaling.
+\end{enumerate}
+For (b) use the closed bundle inclusion
+$T_{\mathbb P^N}\hookrightarrow\mathcal O(2)^{\binom{N+1}2}$
+dual to generation of $\Omega^1(2)$ by the skew coordinate
+forms. Represent vectors in the indicated second projective
+space by the degree-two monomials of $x$ together with these
+$\binom{N+1}2$ vector coordinates in the same line. This is
+a locally closed embedding over the first factor. Use curves
+contained in that locus. The conditions just given are
+constructible in families by incidence and projection.
+
+Fix one curve, using its normalization for the point tests.
+The locus where $x=y$ in (a), or $v=0$ in (b), is finite.
+In (a) consider $k$ points with $2k$ pairwise distinct
+values of the two projections and with $s(x)=0$. In (b)
+use $k$ points with distinct $x$, nonzero $v$, and $s(x)=0$.
+At a chosen such tuple, badness imposes $2k$ independent
+linear conditions on $s$. Degree $2k-1$ suffices for both
+interpolation assertions. For values, use products of separating
+linear forms. For tangent tests at one point, multiply a linear
+form with specified first jet by the product of the squares
+of $k-1$ linear forms, each vanishing at another point and
+nonzero at this one. The product is a unit to first order at
+the chosen point. Increasing the degree preserves surjectivity.
+The tuple varies in dimension at most $k$. Thus bad sections
+allowing such a tuple have codimension at least $k$.
+
+If the tuple cannot be chosen, take a maximal one of length
+at most $k-1$. In (a) every remaining zero of $s(x)$ outside
+the fixed exceptional set has $x$ or $y$ among the values
+already used. In (b) its $x$ is one of those used. For fixed
+values this leaves only finitely many possible zero points
+since all projections in use are nonconstant maps of curves.
+Consequently, among nonzero restrictions to the normalization,
+only finitely many projective sections are possible for fixed
+values. Indeed the zero divisor is supported on a finite set
+and has fixed degree. Two sections with the same divisor are
+proportional. The possible values in the two projection curves
+vary in dimension at most $2(k-1)$. Thus the cone of restrictions
+has dimension at most $2(k-1)+1$, including the zero section.
+The restriction of $V_m$ by $x$ has rank at least $m+1$ by
+the powers of a nonconstant ratio of two linear forms. This
+gives codimension at least $m-2(k-1)\ge k$.
+
+The parameter dimension of the curves is at most $C<k$,
+so a single general $s$ avoids both bad conditions for every
+curve in the indicated families. The same dimension estimate
+using rank $m+1$ excludes containment of any curve of degree
+at most $b$ in $s=0$.
+
+\emph{Passing from maps to curves.}
+An image of degree at most $b$ contains a curve of degree at
+most $b$, by linear sections. This proves the noncontainment
+assertion. Suppose $f^*H\equiv g^*H$ and $f\ne g$.
+By Theorem~\ref{gen:stein} both maps have a common Stein
+contraction and give finite maps on the same $S$. The joint
+image has finite projections, and the Segre class pulls back
+to a class numerically equivalent to $2p^*H$. Cut $S$ by
+$r-1$ general members of the free ample system pulled back
+from the first factor and take a curve component on which
+the maps are distinct. The joint image of this curve has
+degree at most $2b$. Both its projections are nonconstant,
+so (a) rules out even containment of inverse supports. This
+proves the second assertion. Equality of the full inverse
+divisors implies numerical equality by division by $m$.
+
+For the tangent test, a tangent vector embeds into
+$H^0(X,f^*T_{\mathbb P^N})$, which equals
+$H^0(S,p^*T_{\mathbb P^N})$ by the projection formula. Its
+description in (b) gives a morphism from $S$ whose second
+projective hyperplane class pulls back to $2p^*H$. Taking
+the same curve cuts, with a component meeting the nonvanishing
+locus of a putative nonzero vector, gives a curve of Segre
+degree at most $3b$. The tangent condition on $X$ implies the
+same at all points of this curve by surjectivity. This
+contradicts (b).
+
+\emph{Schemes.}
+The pulled-back section is regular on each geometric fibre,
+so its zero scheme is a relative effective Cartier divisor
+flat over the parameter scheme. This follows from the local
+flatness criterion and gives the indicated Hilbert morphism.
+A first-order deformation in its kernel preserves the ideal
+of the zero scheme. Locally the derivative of a defining
+equation belongs to that ideal, which implies the pointwise
+tangent test. The morphism is locally of finite type and
+unramified by the tangent criterion at all closed points.
+It is universally injective. For example its diagonal is an
+open immersion by unramifiedness and it contains all closed
+points of the fibre product by pointwise injectivity. The
+fibre product is locally of finite type over $\mathbb C$, so
+the diagonal is surjective and is an isomorphism. This proves
+the monomorphism assertion. The incidence argument was entirely
+in the ambient spaces, giving the last uniformity claim.
+\end{proof}
+
+\begin{remark}
+For comparison the order of the test must grow with $b$.
+Fix any curve $C\subseteq Y$ of degree $e$. On its normalization
+a degree-$m$ hypersurface not containing $C$ gives one section
+of a free line bundle of degree $me$. Add a general section
+to get a base point free pencil $h:C^\nu\to\mathbb P^1$, with
+that section cutting out the fibre over zero. For a nonidentity
+scaling $\gamma$ take a normalized component of the fibre product
+of $h$ and $\gamma h$ dominating the line. The two maps to $C$
+are distinct, pull back the entire marked divisor identically,
+and have $b(f)\le me^2$. A hypersurface containing $C$ fails the
+noncontainment requirement. Thus one needs $m>b/e^2$ for this
+test on the full bounded class. For fixed ambient dimension the
+sufficient bound above is quadratic in $b$.
+\end{remark}

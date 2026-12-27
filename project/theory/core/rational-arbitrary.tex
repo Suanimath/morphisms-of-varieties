@@ -1,0 +1,275 @@
+\section{Testing maps of arbitrary image dimension}\label{pt:arbitrary}
+\roadmap{When can one finite list of values distinguish all rational maps, including maps with moving images in proper subvarieties?}
+{Compactness of the parameter gives finiteness after fixing one value. Only a family of the full target dimension can escape the resulting estimate. In that case we exchange the source and the parameter. Evaluation now gives surjections, whose deformations we compare on a common cover by translations.}
+
+Dropping dominance in Theorem~\ref{pt:gap} introduces a new
+obstruction. A single rational curve anywhere in the target
+allows arbitrary interpolation. We show that over the complex
+numbers this is exactly the obstruction to a uniform finite test.
+The maps may have arbitrary image, including a point. A rational
+curve means the image of a nonconstant morphism from $\mathbb P^1$.
+
+\begin{theorem}[A criterion for all rational maps]\label{pt:allrational}
+Let $X$ be a positive-dimensional complex variety and $Y$ a
+projective complex variety of dimension $n\ge1$. The following
+conditions are equivalent.
+\begin{enumerate}
+\item $Y$ contains no rational curve.
+\item For some $r$, evaluation at a very general tuple in $X^r$
+distinguishes all rational maps $X\dashrightarrow Y$.
+\item The same assertion holds with $r=n+1$.
+\end{enumerate}
+We use $\bot$ at indeterminacy. In (1) all the maps are defined
+on the smooth locus of $X$. The tuple works in all degrees, for
+all image dimensions and without prescribing a pullback.
+\end{theorem}
+
+We first treat compact parameter spaces. This also gives a
+result on targets containing rational curves.
+
+\subsection{What a complete parameter space gives}
+
+Let $Y$ be projective and non-uniruled of dimension $n$.
+Consider maps given by countably many morphisms
+\[
+                    F:S\times U\longrightarrow Y
+\]
+where $S$ is projective and $U$ is a dense open of $X$, allowed
+to vary with the family. Restrictions to smaller opens do not
+change the rational maps being tested. We call such a family
+complete in the parameter.
+
+\begin{lemma}\label{pt:properparameter}
+Each such family can be replaced by a projective parameter
+variety on which evaluation at every $x\in U$ is finite onto
+its image. Its dimension is at most $n$.
+\end{lemma}
+\begin{proof}
+Fix $x_0\in U$. On a connected component of a fibre of
+$F(-,x_0)$ all maps coincide by rigidity. Indeed on the
+product of its reduction with a neighbourhood of $x_0$ the image
+lies in an affine open of $Y$, by properness of the parameter.
+Every regular function on a connected reduced proper variety is
+constant. Equality extends from the neighbourhood to $U$ by
+separatedness. The same argument works for any $x\in U$.
+
+Take the Stein factorization of evaluation at $x_0$. The first
+map has connected fibres and direct image of the structure sheaf
+equal to the structure sheaf. The family descends along its
+product with $U$. In fact it is constant on each geometric fibre
+by rigidity. Near a fibre put the image in an affine open by
+properness and descend the coordinate functions by flat base
+change over the ground field. The second map is finite. On the
+descended parameter space any positive-dimensional evaluation
+fibre at another point would give a complete curve on which all
+maps coincide, contradicting finiteness at $x_0$. Proper
+quasi-finite maps are finite.
+\end{proof}
+
+\begin{theorem}[Complete families]\label{pt:complete}
+For a countable collection of families complete in the parameter
+as above, $n+1$ very general values distinguish the distinct maps.
+For a finite collection the tuples may be taken in a single dense
+open. If after the reduction of Lemma~\ref{pt:properparameter}
+the parameter dimensions are at most $d$, then $d+2$ values also
+suffice, and one suffices for $d=0$.
+\end{theorem}
+
+\subsection{Why only the largest families need attention}
+
+Write $m=\dim X$ and take two families over $S_1,S_2$ after
+the lemma. Shrink to a common $U$. Restrict to pairs of parameters
+giving distinct maps. This condition is open, since equality as
+maps is the intersection over $x\in U$ of the closed equalities
+at $x$. Choose $r$ points and impose coincidence at each of them.
+The triples $(s_1,s_2,x_1)$ already have dimension at most
+$\min(\dim S_1,\dim S_2)+m$ by finite evaluation. Each further
+point costs at least one dimension in its copy of $U$, since the
+two members are distinct. Thus the simultaneous incidence has
+dimension at most
+\begin{equation}\label{pt:propercount}
+        \min(\dim S_1,\dim S_2)+m+(r-1)(m-1).
+\end{equation}
+This is strictly less than $rm$ for $r=d+2$, and for $r=n+1$
+unless both parameter dimensions are $n$. The assertion for
+$d=0$ follows by excluding the equalizer of each distinct pair.
+
+Suppose a component dominates $U^{n+1}$ in the remaining case.
+All the inequalities in \eqref{pt:propercount} are equalities
+for any choice of the first point. The incidence projects
+dominantly to each $S_j\times U$ using any chosen point, by
+finite evaluation. Over the pair of parameters each individual
+point varies in dimension $m-1$. Indeed make a different index
+the first point, and note that over the resulting triple every
+other point must contribute its maximum $m-1$ dimensions. The
+triples have dimension $n+m$ and their projection to the pairs
+has general fibre of dimension $m-1$. Thus the closure of the
+pairs of parameters has dimension $n+1$.
+
+\subsection{Exchanging the source with the parameter}
+
+For $\dim S_j=n$ every map $F_j(-,x):S_j\to Y$ is finite
+surjective. Normalize $S_j$ and restrict $U$ to a smooth open.
+The joint maps factor through the normalization $Y^\nu$ by
+dominance and normality. They are still finite surjections on
+each parameter slice. At a general incidence the common value
+is a general point of $Y$ by the dominance just proved, so
+the lifted values agree on $Y^\nu$.
+
+Apply Lemma~\ref{pt:lift} to the surjections with $S_j$ as
+source and $x$ as parameter. The target $Y^\nu$ is normal and
+non-uniruled. Write $\pi:W\to Y^\nu$ for the common finite
+Galois quasi-\'etale cover in that lemma, $J$ for its group and
+$T=\operatorname{Aut}^0(W)$. After fixed finite covers of the
+two $S_j$ and a common finite cover $D\to U$, the two families
+over $Y^\nu$ have the form
+\[
+             \pi\bigl(a(z)w_1\bigr),\qquad
+             \pi\bigl(b(z)w_2\bigr),\qquad z\in D.
+\]
+Here $w_j$ is the image of the lifted parameter in $W$ under
+a fixed surjection, and $a,b:D\to T$ are morphisms. To obtain
+the dependence on $z$, pull the classifying map from $U$ to
+the connected morphism component back along the isogeny in
+the proof of Lemma~\ref{pt:lift}. Take a component of the fibre
+product of the two covers dominating $U$ and normalize.
+We can take all covers irreducible. The maps to $W$ are
+generically finite by dimension. Absorb fixed translations
+in $w_1,w_2$ so that $a(z_0)=b(z_0)=0$ at a fixed $z_0\in D$.
+
+Lift the simultaneous incidence to a component dominating it
+under these finite changes. The lifted points $z_i$ still vary
+dominantly in $D^{n+1}$ by dimension. Each $(w_j,z_i)$ varies
+dominantly in $W\times D$, and the image closure $P$ of the
+pairs $(w_1,w_2)$ in $W\times W$ has dimension $n+1$ by
+generic finiteness. We have fixed labels $\sigma_i\in J$ on
+this irreducible incidence with
+\[
+       w_2=c_i(z_i)\,\sigma_i w_1,\qquad
+       c_i(z)=\rho_{\sigma_i}a(z)-b(z),
+\]
+where $\rho$ is the conjugation action of $J$ on $T$.
+Indeed the finite union of the closed label conditions contains
+a dense open, so one choice holds generically. Every $c_i$ is
+nonconstant. A constant would give equality for every $z$,
+and hence equality of the two maps on $U$.
+
+Let $C_i$ be the closure of $c_i(D)$ in $T$. Because
+$(w_1,z_i)$ is general in the product, $P$ is exactly the image of
+\[
+     W\times C_i\longrightarrow W\times W,\qquad
+                 (w,c)\longmapsto(w,c\,\sigma_i w).
+\]
+This is a proper map with finite fibres, by finiteness of point
+stabilizers for $T$. Thus $\dim C_i=1$ for every $i$. Each
+$C_i$ contains $0$ by the normalization at $z_0$.
+
+\begin{lemma}\label{pt:curvedeck}
+Let $W,J,T$ be as above, and let $C_1,C_2\subset T$ be irreducible
+curves through $0$. If $\delta\in J$ satisfies
+\[
+                 C_1 w=C_2\,\delta w
+\]
+for general $w\in W$, then $\delta$ acts on $W$ by a fixed
+element of $T$.
+\end{lemma}
+\begin{proof}
+On the invariant open where $T$ acts freely, write
+$\delta w=t(w)w$. Such a translation exists since $0\in C_2$.
+It is unique and rational in $w$ on a dense open by generic
+injectivity in characteristic zero. In $T$ we have
+$C_1=C_2+t(w)$. If the translation stabilizer of $C_2$ is
+finite then $t$ is constant by irreducibility. Otherwise the two
+curves are a single elliptic subgroup $H$, since each contains
+zero. In this case $t(w)\in H$.
+
+For $h\in H$, computing $\delta(hw)$ both ways shows that
+$\rho_\delta h\in H$. We can first take a general pair
+$(h,w)$ and then use closedness. If $\rho_\delta$ is the
+identity on $H$, iterating $\delta$ gives
+$(\operatorname{ord}\delta)t(w)=0$. Again $t$ is constant.
+Otherwise $1-\rho_\delta$ on $H$ is an isogeny. Solve
+$(1-\rho_\delta)h=t(w)$ to find a fixed point $hw$ of $\delta$
+on every general $H$-orbit. The fixed locus then has dimension
+at least $n-1$, since its translates by a curve cover a dense
+open of $W$. A nonidentity deck element of a quasi-\'etale cover
+has fixed locus of codimension at least two. This contradiction
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:complete}]
+Use two different indices $i,j$. Equality of the two descriptions
+of $P$ gives $C_i w=C_j\,\delta w$ for general $w=\sigma_i w_1$,
+where $\delta=\sigma_j\sigma_i^{-1}$. The lemma implies
+$\sigma_j=t_0\sigma_i$ for a fixed $t_0\in T$. Freeness on the
+general orbit gives $c_i(z_i)=t_0+c_j(z_j)$. This cannot hold
+on a dense subset of $D\times D$ for independent arguments of
+two nonconstant maps. No simultaneous incidence dominates.
+Excluding its image closure for each pair of families proves
+the result with the claimed quantifiers.
+\end{proof}
+
+\subsection{Extension and the obstruction from a rational curve}
+
+Two uses of properness remain. We must produce complete parameter
+spaces for all rational maps when the target has no rational curves.
+In the converse direction the image of just one rational curve
+will suffice.
+
+\begin{proof}[Proof of Theorem~\ref{pt:allrational}]
+Assume (1). A rational map from any smooth complex variety to
+$Y$ is regular. Indeed resolve the map by a sequence of blowups
+with smooth centres. Every fibre is connected by rational chains,
+as in the proof of Lemma~\ref{pt:rigid}. Hence the resolved map is
+constant on each fibre. Its reduced graph projects properly and
+quasi-finitely to the smooth source, so is an isomorphism by
+normality. In particular every rational map from $X$ gives a
+morphism on one fixed smooth projective model $\widetilde X$.
+
+The graph construction gives countably many quasi-projective
+parameter varieties for these morphisms. Stratify them into
+smooth locally closed pieces and take smooth projective
+compactifications $S$ of those pieces. The joint map on
+$S\times\widetilde X$ is rational, so the same extension argument
+makes it a morphism everywhere. Thus Theorem~\ref{pt:complete}
+applies. Taking the very general tuple in the common open of
+$X$ and $\widetilde X$ proves (3), which implies (2).
+
+Conversely let $u:\mathbb P^1\to Y$ be nonconstant. Choose a
+nonconstant rational function $h$ on $X$. On the dense open
+where $h$ is regular take any finite tuple $x_1,\ldots,x_r$
+with $r\ge1$. The map
+\[
+                 u\left(\prod_{i=1}^r(h-h(x_i))\right)
+\]
+agrees with the constant map to $u(0)$ at every chosen point,
+yet is nonconstant. This works on a dense open of every $X^r$,
+contradicting (2). One can even use two nonconstant maps by
+replacing the polynomial by its square. Their degrees as maps
+from the line to the normalization of $u(\mathbb P^1)$ differ.
+\end{proof}
+
+For a projective target with no rational curves, the same list
+works for all morphisms on any chosen dense open containing the
+points. For the full category of morphisms one also has a
+converse with cohomology prescribed separately at each degree.
+
+\begin{corollary}\label{pt:allmorph}
+A projective complex variety $Y$ of dimension $n>0$ contains no
+rational curve if and only if, for every integral complex variety
+$X$, a very general $(n+1)$-tuple distinguishes all morphisms
+$X\to Y$. For necessity it suffices to require that some finite
+tuple on $\mathbb P^1$ distinguish maps within every fibre of
+rational cohomological pullback, with the same tuple in all degrees.
+\end{corollary}
+\begin{proof}
+The positive assertion is Theorem~\ref{pt:allrational}, and for
+a point source a single value suffices. If $u:\mathbb P^1\to Y$
+is nonconstant, put a given nonempty tuple in an affine chart
+and take a nonconstant polynomial $P$ vanishing on the tuple.
+The two composites $u(P)$ and $u(\lambda P)$ are distinct for
+general $\lambda\in\mathbb C^\times$. Otherwise $u$ would be
+constant on the dense multiplicative orbit. They agree at the
+tuple and have the same rational pullback, since the two
+polynomial self-maps of the projective line have equal degree.
+\end{proof}

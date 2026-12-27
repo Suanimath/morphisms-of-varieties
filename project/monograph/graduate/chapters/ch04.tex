@@ -1,0 +1,267 @@
+\lead{The polynomial $az+b$ varies with two parameters. How many parameters does a map $X\to Y$ depend on? Even when the map is isolated the answer depends on what one allows as a parameter.}
+
+\topic{1}
+\roadmap{Where in a Hilbert scheme are the graphs?}
+{Look at the first projection of the universal subscheme. A graph is characterized by the invertibility of this projection.}
+
+Let $X,Y$ be integral projective varieties over $\CC$. Neither
+is required to be smooth. Put $X_T=X\times T$ for a scheme $T$
+over $\CC$, and similarly for $Y$. By a family of maps with
+parameter scheme $T$ we mean a $T$-map $X_T\to Y_T$. Its graph is
+closed in $(X\times Y)_T$ and flat over $T$.
+
+We recall the Hilbert scheme theorem \cite{cor:nitsure}. For a
+projective scheme $W$ with a very ample sheaf and a polynomial $P$
+there is a projective scheme $\operatorname{Hilb}^P(W)$ and a closed
+subscheme of its product with $W$, flat over the first factor.
+Pullback of this subscheme gives a bijection from maps
+$T\to\operatorname{Hilb}^P(W)$ to flat families of closed subschemes
+of $W$ with fiber polynomial $P$.\ix{Hilbert scheme}
+Write $H$ for the disjoint union over $P$ when $W=X\times Y$,
+and $G$ for the universal subscheme.
+
+\begin{lemma}\label{txt:graphopen}
+Let $p:G\to X_H$ be the projection. The points $t\in H$ for which
+$p_t$ is an isomorphism form an open set $U$, and $p$ is an
+isomorphism over $U$.
+\end{lemma}
+\begin{proof}
+Fix such a $t$. The points where $p$ is not quasi-finite form
+a closed subset of $G$ disjoint from $G_t$. Its image in $H$ is
+closed by properness. On deleting the image we can suppose that
+$p$ is finite. Consider
+\[
+                        \cO_{X_H}\longrightarrow p_*\cO_G .
+\]
+Formation of the right hand side commutes with base change.
+The cokernel is therefore zero along $X_t$ by Nakayama's lemma.
+Shrinking again, we may suppose the homomorphism surjective.
+Its target is flat over $H$, as one sees on affines by finiteness
+of $p$ and flatness of $G$ over $H$. Hence passage to the fiber
+preserves the kernel. The same argument with the kernel proves
+the lemma.
+\end{proof}
+
+If one omits flatness, take $T=\operatorname{Spec}
+\CC[\epsilon]/(\epsilon^2)$ and embed $X\times T_{\rm red}$
+in $X_T\times_T Y_T$ by means of a point of $Y$. On the only
+geometric fiber the projection is an isomorphism. On the total
+space it kills $\epsilon$.
+
+\topic{2}
+\roadmap{How do we compose two families of maps with different parameter schemes?}
+{Pull both back to the product of the parameter schemes. Applied to the universal graphs, this gives a morphism of schemes.}
+
+By Lemma~\ref{txt:graphopen} we may read the second projection on
+the graph as a map $X_U\to Y_U$. Its graph
+recovers $G_U$. Conversely, a family of maps over $T$ gives a
+map $T\to H$ landing in $U$. The two operations are inverse and
+commute with changes of $T$. Thus $U$, denoted by $\Mor(X,Y)$,
+represents the functor
+\[
+                       T\longmapsto \operatorname{Hom}_T(X_T,Y_T).
+\]
+It is separated and locally of finite type. The universal map
+to $Y$ is called the \emph{evaluation map}.\ix{evaluation map}
+Evaluating twice gives composition
+\[
+               \Mor(Y,Z)\times\Mor(X,Y)\longrightarrow\Mor(X,Z).
+\]
+Associativity follows by evaluating on $T$-points for all $T$.
+The invertible elements of the monoid $\Mor(X,X)$ form an open
+subscheme. Indeed one applies the lemma to the other projection.
+Switching factors gives inversion on this automorphism group
+scheme.\ix{automorphism group scheme}
+
+\begin{example}[Homogeneous coordinates in families]
+Maps $\PP^1\to\PP^m$ of degree $d$ are given by $m+1$ binary
+forms of degree $d$ without a common zero, up to one scalar
+(Chapter~\ref{ch:2}). We check that the corresponding open set of
+$\PP^{(m+1)(d+1)-1}$ gives the right scheme.
+
+Let $\pi:\PP^1_T\to T$ and let $L$ be the pullback of $\cO(1)$
+by a family of these maps. Since $L(-d)$ is trivial on every
+geometric fiber, cohomology and base change give an invertible
+sheaf $M=\pi_*L(-d)$ and an isomorphism $\pi^*M\simeq L(-d)$.
+The coefficients of the forms are consequently sections of $M$
+generating it, i.e., homogeneous coordinates of a $T$-point of
+the indicated open set. Conversely these coordinates with their
+common change of scale give the required map over $T$.
+\end{example}
+
+For $m\ge1$ there is one nonempty open and closed set for each
+$d\ge0$. Even here the whole scheme fails to be quasi-compact.
+Dropping properness of the source causes a different difficulty.
+The infinitesimal maps $x\mapsto\epsilon P(x)$ of the affine
+line to itself would give an infinite-dimensional tangent space
+at the zero map.
+
+\topic{3}
+\roadmap{How little must we fix to obtain a scheme of finite type?}
+{One degree suffices. The point is that a nef divisor class of bounded degree ranges over a bounded set.}
+
+Choose very ample divisors $a$ on $X$ and $h$ on $Y$. If
+$n=\dim X>0$, put $\delta(f)=a^{n-1}f^*h$.\ix{mixed degree}
+In any connected family $f^*h$ has constant degree on each fixed
+integral curve in $X$, by constancy of the Hilbert polynomial
+on the curve. Thus its numerical class is locally constant.
+
+\begin{theorem}\label{txt:onebound}
+For every $D$, the maps with $\delta(f)\le D$ form an open and
+closed subscheme of finite type. The same holds for the maps
+inducing any given homomorphism on rational cohomology.
+\end{theorem}
+\begin{proof}
+Put $B=f^*h$. Suppose first that $X$ is smooth and $n\ge2$.
+Write $B=ta+v$ with $a^{n-1}v=0$. By the index inequality
+(Corollary~\ref{txt:index}) the form $\|v\|^2=-a^{n-2}v^2$
+is positive definite on this subspace of real divisor classes.
+Since $B$ is nef,
+\[
+       0\le t\le D/a^n,\qquad
+       0\le a^{n-2}B^2=t^2a^n-\|v\|^2 .
+\]
+Only finitely many integral classes modulo torsion lie in this
+bounded region. On a curve the assertion follows from the degree.
+
+For a projective resolution $r:U\to X$ choose a very ample class
+$b$ on $U$. For $m$ sufficiently large $mr^*a-b$ is effective,
+by twisting the rank-one sheaf $r_*\cO_U(-b)$ by $ma$.
+Factoring a difference of powers and using nefness gives
+\[
+                b^{n-1}r^*B\le (mr^*a)^{n-1}r^*B
+                             =m^{n-1}\delta(f).
+\]
+The smooth case applies upstairs. Each curve downstairs is
+dominated by a curve upstairs, obtained by taking hyperplane
+sections of a component over it. Thus degrees upstairs determine
+degrees downstairs.
+
+We explain why this bounds the Hilbert polynomials of the graphs.
+On a fixed projective variety $W$ the polynomial $\chi(W,L^j)$
+depends only on the numerical class of the invertible sheaf $L$.
+For smooth $W$ this is Riemann--Roch. In general one uses the
+Grothendieck group of coherent sheaves. It is generated by the
+classes $[\cO_Z]$ of integral subvarieties, by taking a filtration
+at the generic points and applying localization on their complement.
+For a resolution $s:V\to Z$, the difference
+\[
+             [\cO_Z]-\sum_i(-1)^i[R^is_*\cO_V]
+\]
+is supported in smaller dimension since it vanishes on the open
+where $s$ is an isomorphism. Tensor with $L^j$, take Euler
+characteristics and use the projection formula. Induction reduces
+the assertion to the smooth case.
+
+The product polarization restricts on a graph to $a+B$.
+Only finitely many Hilbert schemes are therefore needed.
+Our open and closed locus in the scheme of maps has finite type.
+On every connected component the universal map gives homotopies
+along paths, and connected complex varieties are analytically path
+connected. Thus the action on cohomology is constant there.
+Conversely, prescribing that action fixes $\delta$ by evaluation
+on a curve section. This proves both assertions.
+\end{proof}
+
+We give the cohomological fiber $R_f$ the full scheme structure
+of this union of components. The assertion for $X$ a point holds
+as well, since then $\Mor(X,Y)=Y$. Two maps with the same degree
+may belong to different components (Exercise~4.2). Even equality
+on all of cohomology permits this, as we shall see in
+Chapter~\ref{ch:8}.
+
+\topic{4}
+\roadmap{Can a scheme of maps have exactly one closed point and a nonzero tangent space?}
+{We shall determine the local ring of a section of a ruled surface by trying to extend a first-order motion to order two.}
+
+A lift of $f$ over the dual numbers is given on functions by
+$f^\#+\epsilon d$. The condition of multiplicativity says that
+$d$ is a derivation with values in $\cO_X$ via $f^\#$. Gluing
+and using the universal property of differentials give
+\[
+ T_f R_f=T_f\Mor(X,Y)=
+          \operatorname{Hom}_{\cO_X}(f^*\Omega^1_Y,\cO_X).
+\]
+For $Y$ smooth this is $H^0(X,f^*T_Y)$.\ix{Zariski tangent space}
+The first equality uses openness of $R_f$.
+
+\begin{example}[A double point]
+On an elliptic curve $B$ choose a nonsplit extension
+\[
+              0\longrightarrow\cO_B\longrightarrow E
+                 \longrightarrow\cO_B\longrightarrow0 .
+\]
+Consider sections of $\PP_B(E)\to B$ of degree zero with respect
+to $\cO(1)$. They form a scheme, obtained by taking the fiber
+over $1_B$ of composition with the projection and prescribing
+the degree. Its points are line quotients $E\to M$ with
+$\deg M=0$. If $M$ is nontrivial, then $\operatorname{Hom}(E,M)=0$
+by the exact sequence. If $M=\cO_B$, the connecting homomorphism
+sends $1$ to the extension class. Hence $\dim\operatorname{Hom}
+(E,\cO_B)=1$. There is just one point.
+
+Choose local frames with $e_1$ the given subbundle generator
+and $e_{2,j}=e_{2,i}+a_{ij}e_1$, where $(a_{ij})$ represents
+the extension. In a neighborhood of our section the ratio $z_i$
+of the quotient coordinates satisfies
+\[
+            z_j=\frac{z_i}{1+a_{ij}z_i}.
+\]
+A solution modulo $\epsilon^2$ is $z_i=c\epsilon$ with $c$ any
+global function on $B$, hence a scalar. A solution
+$z_i=c\epsilon+b_i\epsilon^2$ modulo $\epsilon^3$ would satisfy
+$b_j-b_i=-c^2a_{ij}$. This forces $c=0$.
+
+The scheme is locally of finite type with one closed point, so
+its local ring is Artinian. Its maximal ideal has one generator by
+the tangent computation. It follows that the ring is
+$\CC[z]/(z^r)$ with $r\ge2$, and the failure to lift forces
+$r=2$. This scheme is irreducible, since its underlying space is
+a point. It is nonreduced, since $z\ne0$ and $z^2=0$.
+\ix{irreducible scheme}\ix{nonreduced scheme}
+\end{example}
+
+\begin{corollary}
+$R_f$ has finitely many closed points if and only if its reduction
+has zero tangent space at every closed point. It is finite and
+reduced if and only if $\operatorname{Hom}(g^*\Omega^1_Y,\cO_X)=0$
+for every closed point $g$ of $R_f$.
+\end{corollary}
+\begin{proof}
+For a local ring of finite type at a closed point, vanishing of
+the tangent space says by Nakayama's lemma that the local ring
+is a field. Apply this first to the reduction and then to the
+scheme itself, using Theorem~\ref{txt:onebound}.
+\end{proof}
+
+\begin{problems}
+\item\label{problem:4.1} Show that the constant maps form an open
+and closed copy of $Y$ in $\Mor(X,Y)$. Prove the assertion for
+arbitrary parameter schemes.
+\item\worked{4.2} Take $X=\PP^1\times\PP^1$ with its Segre
+embedding and $Y=\PP^1$ with $\cO(1)$. Find the components of
+the locus $\delta(f)=d>0$ and compute their dimensions.
+\item\label{problem:4.3} Prove in two ways that the maps finite
+onto their images form an open set. Which proof gives closedness
+as well?
+\item\label{problem:4.4} Derive the change of coordinate in the
+example from the universal quotient. What becomes of the local
+ring if the extension splits? Identify the whole scheme of
+degree-zero sections in that case.
+\item\worked{4.5} For the nonsplit extension, determine the local
+ring at the given section in the scheme of \emph{all} maps
+$B\to\PP_B(E)$.
+\end{problems}
+\hint{1}{Work on an affine chart containing the image of a fiber.
+Properness lets one shrink the parameter scheme. Compute
+$\pi_*\cO_{X_T}$ for $\pi:X_T\to T$.}
+\hint{3}{Use properness and the locus of positive-dimensional
+fibers. Alternatively use ampleness of the pullback, which depends
+only on the numerical class.}
+\hint{4}{Divide by the image of $e_{2,i}$. In the split case use
+Exercise~4.1 on the second factor of $B\times\PP^1$.}
+\reading{The construction by graphs is treated in \cite{cor:nitsure,Stacks}.
+For localization of coherent sheaves consult \cite{gen:fulton}.
+The boundedness argument for varying sources in \supp{cor:onepower}
+factors the maps through one linear system. We return to the lifting
+calculation in Chapter~\ref{ch:17}.}

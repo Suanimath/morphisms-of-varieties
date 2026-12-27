@@ -1,0 +1,176 @@
+\section{What changes over derived parameter spaces?}
+\label{cor:dergraphs}
+
+The preceding criterion gives exactly the classical families
+of graph kernels. To use it as a moduli problem there is a
+choice of structure to remember. We compare two choices and
+compute the difference even when all varieties are smooth.
+
+Let $k=\mathbb C$ and use cohomological grading. Connective
+algebras have cohomology in nonpositive degrees. A line bundle
+on a derived scheme is locally a free module of rank one without
+shift. Take a projective integral $Y$ of dimension $n>0$,
+possibly singular, and a very ample $L$. We work locally on
+a derived test scheme $T$ with locally noetherian classical
+truncation $T_0$. All products and pullbacks of complexes in
+this section are derived.
+
+\subsection{A finite description using algebras}
+
+On $T\times Y$ consider connective commutative quasi-coherent
+algebras $\mathcal A$, with unit and all coherences. Impose the
+following conditions on the underlying complex.
+\begin{enumerate}
+\item Its restriction to $T_0\times Y$ is bounded coherent.
+\item $E_{2i}(\mathcal A)$ is a line bundle on $T$ for
+$0\le i\le n$.
+\end{enumerate}
+Here $E_j$ denotes the same derived integral transform as before.
+Use equivalences of algebras as morphisms in this moduli space.
+
+\begin{theorem}[Derived families of maps]\label{cor:dergraph}
+Taking the direct image of the structure algebra of the graph
+gives an equivalence of spaces
+\[
+        \operatorname{Map}_k(T,Y)
+          \ \simeq\ \{\mathcal A\text{ as above on }T\times Y\}^{\simeq}.
+\]
+No trivialization of the unit output needs to be added.
+The equivalence is natural in the test scheme. In particular
+it retains the derived deformation functor of the arrow for
+singular targets as well as smooth ones.
+\end{theorem}
+\begin{proof}
+A graph is affine over $T\times Y$, since $Y$ is separated
+and the graph is a base change of the diagonal. The direct
+image of its structure algebra is connective. Restriction to
+$T_0\times Y$ gives the ordinary graph algebra of the map
+from $T_0$. The transforms are the pulled-back line bundles.
+
+Conversely take
+\[
+                   Z=\operatorname{Spec}_{T\times Y}\mathcal A .
+\]
+All the transform tests commute with restriction to $T_0$.
+For example use a finite affine \v Cech resolution in the
+$Y$ factor. In a stable category derived tensor commutes with
+the finite limits in this calculation. By
+Theorem~\ref{cor:ktest} the restriction to $T_0\times Y$ is a
+line bundle on a graph, concentrated in degree zero. Its
+algebra unit is an isomorphism on that graph, since a
+one-dimensional unital algebra in a residue field is generated
+by its unit. It follows that $Z_0\to T_0$ is an isomorphism.
+
+The projection $Z\to T$ is affine. This may be checked locally.
+Choose an affine open in $Y$ containing the image of a given
+classical point and shrink an affine neighbourhood in $T$
+until its entire classical image lies there. Over that
+neighbourhood $Z$ lies in the corresponding product open
+on underlying spaces. The map to the product is affine by
+construction, proving the claim. Its direct image of the
+structure algebra is $E_0(\mathcal A)$. The unit from
+$\mathcal O_T$ to this line bundle is an isomorphism on
+$T_0$, hence an equivalence, since a map between local
+rank-one free modules invertible on $\pi_0$ is invertible.
+The affine projection is an equivalence. Composing its inverse
+with the other projection gives the required map.
+
+These constructions are inverse on spaces. The inverse of
+an equivalence over $T$ has contractible space of choices,
+and relative spectrum is inverse to the algebra of an affine
+map, with morphisms reversed. In particular this argument
+also treats higher isomorphisms of the objects. It proves
+stability of the specified conditions under base change
+by the graph description.
+\end{proof}
+
+For comparison Bhatt's theorem \cite[Theorem 1.5]{gen:bhatt}
+uses the exact symmetric monoidal functor on the whole category
+of perfect complexes. The description here takes one algebra
+on a product and uses a finite list of line-bundle outputs.
+The algebra contains more structure than a complex with a
+chosen unit vector.
+
+\subsection{Forgetting the multiplication}
+
+Assume now that $Y$ is smooth. Let $\mathcal P$ denote the
+derived moduli of perfect complexes on $Y$ satisfying the
+line-bundle tests, equipped with a chosen trivialization of
+$E_0$. Thus a point over $T$ is a perfect complex on $T\times Y$
+together with these conditions and the trivialization. We have
+an arrow $\iota:Y\to\mathcal P$ by the universal graph. Its
+classical truncation is an equivalence. Indeed the classical
+test identifies a family with a line on a graph, and the
+trivialization removes its only automorphisms. On classical
+bases these are sheaves with no negative self-extensions.
+
+\begin{theorem}[Extra tangent terms]\label{cor:extras}
+On $Y$ the cofiber of the differential
+$T_Y\to\iota^*T_{\mathcal P}$ has a finite filtration with
+successive terms
+\[
+                    \bigwedge^j T_Y[1-j],
+                        \qquad 2\le j\le n .
+\]
+For a smooth projective $X$ and a map $f:X\to Y$ the
+corresponding difference of tangent complexes for maps from
+$X$ has a filtration with terms
+\[
+                 \mathbf R\Gamma(X,\bigwedge^j f^*T_Y)[1-j],
+                        \qquad 2\le j\le n .
+\]
+In particular for $n\ge2$ the two moduli problems already
+differ at a single point source, despite having the same
+classical truncation.
+\end{theorem}
+\begin{proof}
+The line-bundle tests are open conditions on perfect complexes
+under proper smooth pushforward. Openness follows locally
+from the finite free presentation of a perfect complex by
+cancelling invertible entries. They do not change the tangent
+complex. The tangent complex for perfect complexes at $E$
+is $\mathbf R\operatorname{Hom}(E,E)[1]$ by
+To\"en--Vaqui\'e \cite[Theorem 0.2 and Corollary 3.17]{cor:tv}.
+In families use the corresponding relative derived Hom and
+pushforward. The trivialization takes the fibre of its map
+to the tangent of the moduli of lines at the unit. On the
+universal graph this gives
+\[
+ \iota^*T_{\mathcal P}=
+ \operatorname{fib}\left(
+ \mathbf R\operatorname{pr}_{1*}\mathbf R\mathcal Hom
+       (\mathcal O_\Delta,\mathcal O_\Delta)[1]
+                           \longrightarrow\mathcal O_Y[1]\right).
+\]
+The morphism on scalar endomorphisms is the identity.
+A Koszul resolution along the regular diagonal computes the
+cohomology sheaves before the shift as $\bigwedge^j T_Y$ in
+degree $j$. Indeed the conormal bundle is $\Omega_Y^1$ and
+the differentials of the Hom complex restrict to zero on the
+diagonal. The resulting sheaves are supported on the graph,
+so there are no higher direct images of these cohomology
+sheaves. The scalar term is removed by taking the fibre.
+For a version of the self-intersection calculation with a
+splitting compare \cite[Theorem 0.7]{cor:ac}. Only its
+cohomology sheaves are needed here.
+
+The differential on degree zero is the natural isomorphism
+from $T_Y$ to the first Ext sheaf. In local coordinates
+moving a point by a vector $(v_i)$ changes the equations by
+$\epsilon v_i$, whose class in the dual conormal is exactly
+that vector. The ordinary truncation filtration of the
+cofiber gives the first assertion. For the second apply
+derived pullback along $f$ and derived global sections.
+The tangent of the mapping space is obtained this way by the
+universal property of derivations \cite{gen:hp}. At a point
+$y$, the degree-one cohomology of the cofiber is
+$\bigwedge^2T_yY$, nonzero when $n\ge2$.
+\end{proof}
+
+The added terms measure the difference of derived deformation
+theories. A nonzero term is not a claim that an ordinary
+lifting problem is obstructed. In particular the ordinary
+scheme in this calculation is smooth when the source is a
+point. The distinction explains why an obstruction theory for
+complexes alone cannot simply be identified with that for
+morphisms.

@@ -1,0 +1,300 @@
+\section{Testing the affine part on the generic orbit}
+\label{gen:wildaffine}
+\roadmap{Can one decide whether a connected group lifts across a finite separable cover by testing the generic orbit of a single curve in its affine part?}{Pull the cover back along the orbit of a geometric generic point and ask whether this new cover descends to the ground field. The Rosenlicht decomposition reduces the group problem to its affine part, because finite \'etale covers of a proper abelian quotient descend over algebraically closed extensions. A curve generating a dense subgroup then supplies the test, even for certain wildly ramified covers.}
+
+In Section~\ref{cor:posbranches}, the elements of $B$ admitting
+a lift through $v_s:W_s\to T$ form a closed subgroup $C_s$.
+Such an element must preserve the reduced divisorial branch locus
+$D$. Write $C=\operatorname{Stab}_B(D)^0$ for the reduced identity
+component of its stabilizer. On $U=T_{\rm reg}\setminus D$ the map
+\[
+                  V=v_s^{-1}(U)\longrightarrow U
+\]
+is finite \'etale.  Write $A=C_{\rm aff}$ for the maximal smooth
+connected normal affine subgroup of $C$. We shall prove that
+\[
+                 C=C_s^0\quad\Longleftrightarrow\quad A\subseteq C_s .
+\]
+The lifting problem for $C$ uses only the normal finite cover,
+the action and its group of lifts. The bound on joint degrees
+will enter when we transfer the conclusion to the number of
+components of a pullback fibre.
+
+\subsection{A criterion over one geometric generic point}
+
+A family of lifts of an action may exist only after a finite
+cover of the parameter space. Instead of asking for a preferred
+lift, we record the finite set of possible images of a geometric
+sheet. We will recognize liftability from descent of the resulting
+cover of the parameter space.
+
+Put $K_U=k(U)$, choose an algebraic closure $\overline K_U$, and
+write $\bar\eta:\operatorname{Spec}\overline K_U\to U$ for the
+geometric generic point. Let $Z$ be a smooth connected variety over
+$k$ with $z_0\in Z(k)$ and let $\gamma:Z\to C$ send $z_0$ to $1$.
+Denote by $V_\gamma$ the cover of $Z_{\overline K_U}$ obtained by
+pullback of $V$ along
+\[
+                      z\longmapsto \gamma(z)\bar\eta .
+\]
+We say that this cover is \emph{defined over $k$} if it is isomorphic
+over $Z_{\overline K_U}$ to the extension of scalars of some finite
+\'etale cover of $Z$. A cover defined over $k$ can be connected and nontrivial.
+By a \emph{trivial} cover we mean a disjoint union of copies of
+the base.
+
+\begin{lemma}\label{gen:wildgeneric}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\gamma(Z)\subseteq C_s$.
+\item $V_\gamma$ is defined over $k$.
+\item There is a finite surjection $Z'\to Z$ over $k$ from a smooth
+connected variety such that $V_\gamma$ becomes trivial over
+$Z'_{\overline K_U}$.
+\end{enumerate}
+In the last condition the surjection may then be chosen \'etale.
+\end{lemma}
+
+\begin{proof}
+The finite surjective homomorphism
+$\widetilde C_s\to C_s$ of the preceding section is \'etale.
+In fact its tangent kernel consists of infinitesimal automorphisms
+of $W_s$ over $T$. They vanish at the generic point by separability
+of $k(W_s)/k(T)$, hence everywhere by integrality. The groups
+are reduced over a perfect field, so they are smooth, and their
+dimensions agree. The differential criterion and translations now
+give the assertion. Write $I_0$ for the finite constant kernel.
+
+Under (1), pull this $I_0$-torsor back to $Z$. Over the resulting
+torsor the universal lift acts on $V$ and identifies $V_\gamma$
+with the constant cover having fibre $V_{\bar\eta}$. The change
+of a lift by right multiplication by an element of $I_0$ acts on
+this finite set by the corresponding deck permutation. Thus $V_\gamma$ is the associated cover of the torsor over $Z$
+for the finite $I_0$-set of geometric sheets. This set, with its
+permutation action, defines a constant finite scheme over $k$.
+No individual point above $\bar\eta$ needs to be $k$-rational.
+This proves (2).
+To deduce (3) from (2), take a connected component of the finite
+\'etale scheme of orderings of the sheets of the cover over $Z$.
+
+Assume (3) and take $z'_0\in Z'(k)$ over $z_0$. Pull $V$ back to
+$Z'\times U$ twice, once by $(z',u)\mapsto\gamma(z)u$ and once by
+the second projection, where $z$ is the image of $z'$. Their
+scheme of isomorphisms is finite \'etale. Over $Z'_{K_U}$ it has
+a rational point over $z'_0$ given by the identity. The connected
+component through this point is geometrically connected over
+$K_U$ by \cite[Tag 04KV]{gen:wildproper}. After passage to $\overline K_U$ both covers are trivial, so
+the scheme of isomorphisms is a disjoint union of copies of
+$Z'_{\overline K_U}$ indexed by permutations of the sheets.
+The geometrically connected component just singled out is exactly
+one such copy after base change. It has degree one over $Z'_{K_U}$.
+We therefore have a section over the generic fibre, and hence a
+rational section over $Z'\times U$. The section extends
+everywhere by finiteness and normality, since the closure of its
+image is finite birational over the base.
+
+It follows that each $\gamma(z)$ for $z\in Z(k)$ lifts on $V$,
+using any inverse image of $z$ on $Z'$. Such a lift extends to
+$W_s$ since it is the normalization of $T$ in its function field.
+As $C_s$ is closed this proves (1).
+\end{proof}
+
+\subsection{Eliminating the abelian quotient}
+
+We next isolate the possible obstruction to lifting the action
+of $C$. Once the affine subgroup lifts element by element, an
+isogeny of a torus supplies an actual action. Descent along its
+torsor then puts us on a proper variety, where the ground
+field criterion is automatic.
+
+\begin{theorem}\label{gen:wildafftest}
+One has $C=C_s^0$ if and only if $A\subseteq C_s$.
+In particular $J_\infty$ is finite if and only if $D$ has
+finite orbit under $B$ and $A\subseteq C_s$. Whenever
+$A\subseteq C_s$, the estimate
+\[
+               \#\pi_0(\mathcal R_f)\le A'(1+\log d_s)^t
+\]
+of Theorem~\ref{cor:postame} holds with the same definition of $t$.
+\end{theorem}
+
+\begin{proof}
+We always have $C_s^0\subseteq C$. Suppose $A\subseteq C_s$.
+By the Rosenlicht decomposition and the description of anti-affine
+groups in positive characteristic
+\cite[Propositions 2.2 and 3.1]{gen:wildbrion}, one has
+\[
+                  C=A S,\qquad 1\longrightarrow R
+                  \longrightarrow S\longrightarrow P
+                  \longrightarrow 1 ,
+\]
+where $S=C_{\rm ant}$ is semiabelian, $P$ is an abelian variety
+and $R$ is a torus contained in $A$.  No splitting of this
+extension is assumed.
+
+Let $\widetilde R$ be the identity component of the inverse image
+of $R$ in $\widetilde C_s$. Then $\widetilde R\to R$ is finite
+\'etale surjective, since it has open and closed image in the
+connected group $R$. The commutator on $\widetilde R$ is constant,
+as it takes values in the finite kernel and its domain is connected.
+Thus $\widetilde R$ is commutative. Taking $m$ to be the order of
+the kernel of $\widetilde R\to R$, multiplication by $m$ on
+$\widetilde R$ is constant on its cosets. It descends to a
+homomorphism $R\to\widetilde R$ whose composite with the projection
+is $[m]_R$. Denote the induced action of $R$ on $V$ by $\beta$.
+This construction avoids choosing a section of the original
+homomorphism of groups.
+
+Use Lemma~\ref{gen:wildgeneric} with $Z=S$ and
+$\gamma(s)=[m]_S(s)$, viewed in $C$. The cover $V_\gamma$ has
+an $R_{\overline K_U}$-action over translation on $S_{\overline K_U}$.
+Indeed the formula is
+\[
+                    r\cdot(s,w)=(rs,\beta(r)w)
+\]
+because $v_s(\beta(r)w)=[m]_R(r)v_s(w)$. This action is precisely
+a descent datum along the torus torsor
+$S_{\overline K_U}\to P_{\overline K_U}$. It is effective for
+finite \'etale covers \cite{gen:wilddescent}. The descended
+cover of $P_{\overline K_U}$ is defined over $k$ by properness
+of $P$ and \cite[Tag 0A49]{gen:wildproper}. Hence $V_\gamma$
+is defined over $k$ as well. The lemma gives $[m]S\subseteq C_s$.
+Multiplication by $m$ is surjective on both the torus and the
+abelian quotient, hence on $S$. Only surjectivity is used here,
+so divisibility of the integer by the characteristic poses no
+problem. This proves $C\subseteq C_s$,
+and connectedness gives $C=C_s^0$. The reverse implication
+is immediate.
+
+By Theorem~\ref{cor:posgrowth}, finiteness of $J_\infty$ is
+equivalent to $B^0\subseteq C_s$. A finite orbit of $D$ means
+$B^0=C$, which proves the second assertion. For the estimate,
+the branch-prime count and the coset count in the proof of
+Theorem~\ref{cor:postame} only use $C=C_s^0$ after the lifting
+step. Apply those counts and Lemma~\ref{cor:radlift}.
+\end{proof}
+
+\subsection{One curve in the affine group}
+
+To replace $A$ by a curve, we need its image to generate a dense
+subgroup. In positive characteristic it is useful to prove this
+by an explicit separable product map. We prescribe independent
+tangent directions at several points of the same curve, allowing
+for every possible choice of sheets in an \'etale chart.
+
+\begin{lemma}\label{gen:wildcurvechoice}
+If $l=\dim A>0$, there is a smooth connected pointed curve
+$(Z,z_0)$ with a morphism $\gamma:Z\to A$ taking $z_0$ to $1$
+whose image generates a Zariski dense subgroup. The choice
+can be made independently of the cover.
+\end{lemma}
+
+\begin{proof}
+Choose a finite \'etale map $\phi:A'\to O$ between nonempty
+opens of $A$ and $\mathbb A^l$. To obtain one, start with
+\'etale coordinates on an affine open and localize on the
+target to make the map finite, clearing the denominators in
+monic equations for generators over the function field.
+By translations assume $1\in A'$ and $\phi(1)=0$. For each
+point $a$ of the finite fibre over zero write
+\[
+       h_a=d(L_{a^{-1}})_a\circ(d\phi_a)^{-1}:k^l\to T_1A
+\]
+using left translation. Choose $v_1,\ldots,v_l\in k^l$ so that
+$h_{a_1}v_1,\ldots,h_{a_l}v_l$ form a basis for \emph{every}
+ordered tuple of points of that fibre, allowing repetitions.
+For each tuple this condition is the nonvanishing of a determinant
+which is not the zero polynomial, as every $h_a$ is invertible.
+The finitely many such opens meet because $(k^l)^l$ is irreducible
+and $k$ is algebraically closed.
+
+Take a polynomial map $\psi:\mathbb A^1\to\mathbb A^l$ with value
+zero and derivative $v_i$ at distinct marked points $t_i$.
+These are independent prescriptions modulo $(t-t_i)^2$.
+In the finite \'etale pullback of $A'$ to $\psi^{-1}(O)$ take
+the connected component $Z$ through $z_0=(t_1,1)$, with
+projection $\gamma$ to $A$. It surjects onto $\psi^{-1}(O)$,
+so we can choose $x_i$ above each $t_i$. Set $a_i=\gamma(x_i)$.
+The product map
+\[
+     Z^l\longrightarrow A,\qquad
+     (y_i)\longmapsto
+         a_1^{-1}\gamma(y_1)\cdots a_l^{-1}\gamma(y_l)
+\]
+has invertible differential at $(x_i)$ by the choice of
+the $v_i$, hence has dense image. Its values lie in the
+subgroup generated by $\gamma(Z)$.
+\end{proof}
+
+\begin{corollary}\label{gen:wildcurves}
+For any such choice, $C=C_s^0$ if and only if $V_\gamma$
+is defined over $k$. Equivalently, fix any $u_0\in U(k)$ and
+let $V_{\gamma,u_0}$ be the pullback to $Z$ by $z\mapsto\gamma(z)u_0$.
+Choose \emph{any} connected component $Z'$ of $V_{\gamma,u_0}$.
+Then the test is whether the degree $e_s$ finite \'etale
+algebra of $V_\gamma$ splits completely over
+$\overline K_U(Z')$. If the test succeeds, $Z'\to Z$ is Galois
+of degree dividing $|I_0|$, where $I_0$ is the kernel of
+$\widetilde C_s\to C_s$.
+
+A sufficient condition is that $V_\gamma$
+be tame at the missing points of the smooth projective
+completion of $Z_{\overline K_U}$.
+No ramification condition on curves transverse to the group
+orbits is needed. For $l=0$ the test is empty.
+\end{corollary}
+
+\begin{proof}
+The equivalence follows from Lemma~\ref{gen:wildgeneric},
+dense generation, closedness of $C_s$, and
+Theorem~\ref{gen:wildafftest}. If the algebra splits, the
+trivialization extends over $Z'_{\overline K_U}$ by finiteness
+and normality, giving (3) of Lemma~\ref{gen:wildgeneric}. Conversely if
+$\gamma(Z)\subseteq C_s$, the torsor construction in
+Lemma~\ref{gen:wildgeneric} works at $u_0$ as well. The
+$I_0$-set $V_{u_0}$ is free, since the
+fixed set of any deck transformation is open and closed in
+the connected \'etale cover $V$. Hence $V_{\gamma,u_0}$ is a
+disjoint union of copies of the $I_0$-torsor over $Z$.
+The inclusion of any component in a copy of the torsor gives
+a section after pullback to that component, trivializing
+$V_\gamma$ there after extension of scalars. The stabilizer
+of this component in $I_0$ acts simply transitively on each
+of its geometric fibres over $Z$, proving the degree assertion.
+
+To see the assertion on tameness, take the
+completion $\bar Z$ of $Z$ over $k$. Choose an
+integer $b$ prime to $p$ divisible by all the ramification
+indices over the missing points, taking $b=1$ if there are
+none. When the boundary is nonempty, take a rational function
+on $\bar Z$ of order one at each boundary point. Such a function
+exists by prescribing the first jets on an affine open containing
+the finite boundary. Adjoining its $b$-th root and normalizing
+gives a smooth connected projective curve $\bar L\to\bar Z$
+over $k$ of ramification index $b$ at these points. Use the
+identity if the boundary is empty.
+
+After base change to $\overline K_U$, the pullback cover on the
+preimage of $Z$ extends to a finite \'etale cover of
+$\bar L_{\overline K_U}$ by Abhyankar's lemma
+\cite{gen:wildabhy}. Additional branch points of $\bar L\to\bar Z$
+inside $Z$ cause no problem since the original cover is \'etale
+there. By \cite[Tag 0A49]{gen:wildproper}, the extended cover
+is defined over $k$. A further connected finite \'etale
+cover over $k$ trivializes it, as in the proof of
+Lemma~\ref{gen:wildgeneric}. Restricting the composite to the
+inverse image of $Z$ gives condition (3) of that lemma.
+\end{proof}
+
+\begin{remark}
+Tameness in Corollary~\ref{gen:wildcurves} is sufficient for
+descent but can fail even when every translation lifts. To see
+this at the level of covers, let $V\to U$ be $x\mapsto x^p-x$ on the affine line and act on
+$U$ by translations. The generic orbit of the translation
+parameter $z$ gives $x^p-x=z+\bar\eta$. Subtracting a root
+of $a^p-a=\bar\eta$ from $x$ exhibits this as the extension
+of scalars of $x^p-x=z$. The resulting cover has ramification index $p$ at infinity.
+For a translation $z\mapsto z+b$, any root of $c^p-c=b$ gives
+the lift $x\mapsto x+c$. Thus the lifting group maps to the
+translation group by the Artin--Schreier isogeny.
+\end{remark}

@@ -1,0 +1,136 @@
+
+\section{The deformation calculation for the rational cluster}
+\label{cor:cluster-deformation}
+\roadmap{Can either surface constructed from the rational cluster
+deform while retaining its marked generator of order four?}
+{We pass to an equivariant deformation of the branch data,
+then contract the four exceptional curves successively.
+Logarithmic vector fields fix the resolved del Pezzo model up
+to a simultaneous dilation. The linearized multiplicity
+conditions on the curve and the four moving centres then have
+an invertible matrix.}
+
+We distinguish the marked problem from deformations of the
+underlying surface. The calculation concerns tangent vectors
+fixed by the entire cyclic group. Write $g$ for a generator of
+the cyclic order-four group on either
+of the two sources from Theorem~\ref{cor:cluster}.
+
+\begin{theorem}[Equivariant rigidity]\label{cor:clusterrigid}
+For each of these two surfaces the marked deformation problem
+with $g$ is formally rigid. In particular
+\[
+          H^1(S,T_S)^{\langle g\rangle}=
+          H^2(S,T_S)^{\langle g\rangle}=0 .
+\]
+\end{theorem}
+\begin{proof}
+We show that every equivariant deformation over the dual numbers
+is trivial. By Theorem~\ref{gen:k7-root} such a deformation gives
+one of the pair $W,B+\sum N_i$ with $\tau$. Blow up the six
+isolated fixed sections and take the quotient. Equivariant
+coordinates at the fixed points give a deformation of the
+smooth marked pair
+\[
+               (Y,C+\textstyle\sum(a_i+b_i+c_i)+T_0)
+\]
+preserving the transverse intersections. Conversely if this pair
+is constant then the previous deformation is constant. Indeed
+the double-cover root extends uniquely by the same small-extension
+argument as in Theorem~\ref{gen:k7-root}, and the marked curves
+and exceptional contractions recover the preceding pair.
+
+The exceptional curve $E$ of Lemma~\ref{cor:rationalmodel}
+persists uniquely since its normal bundle is $\mathcal O(-1)$
+with vanishing $H^0,H^1$. Contract it, then the three successive
+exceptional curves. This gives a deformation of $U$ preserving
+the divisor $R$ of its seven roots, and four blowup centres with
+the same successive incidences. The contraction over the dual
+numbers works by the argument of Theorem~\ref{gen:k7-root}.
+In the reverse direction the transforms of the exceptional
+divisors force each new point to lie on the preceding exceptional
+curve. For instance the deformation of the preceding strict
+transform with its single transverse intersection descends to
+a smooth divisor through the centre, as is seen on the two
+standard blowup charts. To keep track of the
+curve class, let $e_i$ be the total exceptional classes of the
+four blowups and let $\mu$ be the contraction to $U$. On the
+central fibre we have $C\sim-4\mu^*K_U-3\sum e_i$ by
+Lemma~\ref{cor:rationalmodel}. The same line bundle identity
+holds on the deformation because the surface is rational and
+$H^1(\mathcal O_Y)=0$. Thus the deformed curve is given by a
+section with the required multiplicities at the moving centres.
+Here one uses the identity
+$b_*\mathcal O(-3E_b)=\mathcal I_{\mathrm{centre}}^3$
+for a blowup $b$ along a smooth section, which follows in the
+two relative coordinate charts.
+
+There are no nontrivial first-order deformations of $(U,R)$ as
+a transverse configuration. Indeed
+\[
+ \chi(T_U(-\log R))=\chi(T_U)-\sum_{D\subset R}\chi(\mathcal O_D(D))
+                    =-6+7=1 ,
+\]
+by the exact sequence of normal restrictions, summing over the
+seven components. Its $H^2$ vanishes. By duality any section of
+$\Omega^1_U(\log R)\otimes K_U$ pulls back off $R$ to a section of
+$\Omega^1\otimes K$ on the quadric off four points. It extends
+since a locally free sheaf on a smooth surface has the same
+sections off a finite set. The extended section vanishes because
+the two summands on the quadric have bidegrees $(-4,-2)$ and
+$(-2,-4)$. Similarly logarithmic vector
+fields inject into the $\sigma$-invariant vector fields on the
+quadric. These are the simultaneous dilations. Indeed the two
+polynomials of degree at most two giving vector fields on the
+factors must be equal and odd. Thus $h^0\le1$ and $h^1=0$.
+The tangent space for the marked configuration is this logarithmic
+$H^1$, as follows by gluing local trivializations of the transverse
+coordinate axes.
+
+Fix this trivialization and use the simultaneous dilation to keep
+the first coordinate of the first centre equal to one. It acts
+on the quotient and its resolution. Locally the remaining centres
+are encoded by the four coefficients $q_0,\ldots,q_3$ in
+$y=q(x-1)\bmod(x-1)^4$. The chosen chart is valid since the first
+tangent is not vertical and the later centres are free points of
+the preceding exceptional curve. The strict transform is a
+section of the lift of $-4K_U$ vanishing to order three at each
+successive centre. Since the marked model is now constant,
+the coefficients upstairs vary in the invariant basis of
+Theorem~\ref{cor:cluster}. Pullback on the complement of the
+seven roots and extension across four points commute with
+tensoring by the dual numbers. Fix the coefficient of
+$x^8y^8$ at $15625$ to remove scalar multiplication.
+
+For a polynomial $L$ let $\mathcal J_q(L)$ list the coefficients
+\[
+ [t^i u^j]L(1+t,q(t)+u),\qquad
+          j=0,1,2,\quad 0\le i<4(3-j),
+\]
+in that order, with $i$ increasing first. Vanishing of this
+vector is equivalent to the four multiplicity conditions by
+substitution on the four blowup charts. Indeed at the $l$th
+step the coefficient indexed by $(i,j)$ has exponent $i+lj-3l$
+in $t$ after division. For $j<3$ the most restrictive inequality
+is $i+4j\ge12$, and for $j\ge3$ all inequalities hold
+automatically. This works over the dual numbers coefficient by
+coefficient. There are twenty free polynomial coefficients and
+four moving coefficients of $q$. Differentiating the
+twenty-four equations gives the square matrix with columns
+\[
+  \mathcal J_q(L)\quad(L\text{ in the basis except }x^8y^8),
+  \qquad
+  \mathcal J_q\big((x-1)^j P_y\big)\quad(0\le j\le3).
+\]
+With the stated order its determinant is $2^{70}5^{89}$, by
+exact elimination as recorded in \texttt{checks/rational\_cluster.py}.
+Thus the curve and the centres are stationary. The dilation
+used to fix the first coordinate has no infinitesimal stabilizer
+at $x=1$, so this normalization loses no deformation class.
+All the operations
+back to the surface with its generator have unique marked lifts,
+so its equivariant tangent space vanishes. Since $H^0(S,T_S)=0$,
+induction over small extensions gives formal rigidity. Finally
+the invariant virtual multiplicity is zero by
+Remark~\ref{srf:characters}. This proves the assertion for $H^2$.
+\end{proof}

@@ -1,0 +1,244 @@
+\section{Point blowups in positive characteristic}
+\label{cor:poscentres}
+\roadmap{Can point blowups force surjections to be determined by their pullbacks, including at the infinitesimal level?}
+{We count the correspondences that preserve the exceptional ideals, using separable degree for the number of choices. A finite pair diagram gives a recovery theorem for general centres, while a separable projection to a hypersurface supplies special centres without boundedness. To kill infinitesimal deformations at general centres we evaluate on a single finite cover carrying all tangent vectors.}
+
+Fix a normal projective $Y$ of dimension $n\ge2$ over $k$,
+and denote by $Y_y$ the blowup of a smooth point. In this
+section $M_Y$ uses $P_R$ for one rational realization. A
+bound of one for $P_R$ also gives uniqueness for ordinary
+pullbacks from arbitrary projective sources.
+
+The first calculation keeps track of multiplicities.
+For a correspondence downstairs normalize the joint graph
+on which both maps lift to $Y_y$. We compare the two
+pullbacks there of the exceptional Cartier divisor.
+Equality of their supports alone would discard the orders
+of the two point ideals.
+
+\begin{proposition}\label{cor:pospointcount}
+Form $\mathcal C_y(Y)$ as in Proposition~\ref{cor:pointcount},
+using equality on $P_R$ and equality of the two exceptional
+Cartier divisors on the normalized joint graph. Then
+\[
+                    M_{Y_y}=\sum_{D\in\mathcal C_y(Y)}
+                                  \deg_{\rm sep}a_D ,
+\]
+where $a_D$ denotes the first projection on the normalization.
+Both separable and total projection degrees are preserved
+by the bijection with correspondences on $Y_y$.
+\end{proposition}
+\begin{proof}
+Let $E$ be the exceptional divisor. Compare the localization
+sequences for the pairs $(Y_y,E)$ and $(Y,y)$. The open
+complements are isomorphic. Constants on $E$ lift from $y$,
+and the powers of $[E]$ restrict to generators of its positive
+cohomology, since $\mathcal O_E(E)=\mathcal O(-1)$. Subtract
+these lifts from any given class upstairs. The remainder
+comes from compactly supported cohomology of the common
+complement and therefore from $Y$. This proves generation
+of $H_R(Y_y)$ by pullbacks and $[E]$ in both theories
+\cite{cor:milne-et,gen:kedrig,gen:petrig}, and hence the
+corresponding statement on $P_R$.
+
+Blow down a correspondence upstairs. Its two pullbacks of
+$E$ agree as divisors on a common normal model by
+Theorem~\ref{cor:negative}. Its proof uses the projection
+formula for Cartier divisors on prime cycles and the common
+Stein contraction, valid here as well. Conversely equality
+of the two divisors gives equality on all the generators
+just described. Thus the joint image of the lifted maps
+has finite projections and gives the inverse construction,
+as in Proposition~\ref{cor:pointcount}. The operations
+preserve both embeddings of function fields. The number
+of distinct embeddings of a joint field over the first
+copy of $k(Y)$ is its separable degree, giving the formula
+by the count following Corollary~\ref{cor:etactual}.
+\end{proof}
+
+\begin{theorem}[General centres]\label{cor:pospoints}
+The following statements hold over every algebraically
+closed $k$ of characteristic $p>0$.
+\begin{enumerate}
+\item If $M_Y<\infty$, one general point gives $M_{Y_y}=1$.
+The same conclusion holds whenever $Y$ has a morphism
+to an abelian variety generically finite onto its image.
+In the latter case one may compare just the degree-one
+pullbacks from the abelian variety and the numerical
+exceptional class.
+\item If $J_2(Y)<\infty$, take the diagram of
+Theorem~\ref{cor:pospair}. Blowing up $l(B,F)$ general
+points as defined in \eqref{cor:markedgroup} gives a model
+with $M=1$. The recovery assertion using one coincidence
+at each point also holds before blowing up. In particular
+one point works if $B$ is semiabelian, and two suffice
+if $B^0$ is semiabelian.
+\item Without any boundedness hypothesis one can use
+$(n+2)2^{n-1}H^n$ suitably chosen smooth points, for any
+very ample $H$. A single ample real numerical class on
+the resulting model then distinguishes all surjections,
+and every surjection to that model is a reduced isolated
+point of the morphism scheme.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a generically finite map of integral varieties there
+is an open of the image over which the map factors as a
+finite universal homeomorphism followed by a finite
+\'etale map. Shrink first to a finite map between normal
+opens, normalize in the maximal separable intermediate
+field and shrink again. Two lifts of the same map from a connected reduced
+source to this open agree throughout that source if
+they agree at one point. This follows
+from the diagonal of the \'etale map and uniqueness for
+a radicial map on a reduced source.
+
+In (1) use the quotient of Theorem~\ref{cor:perfectquot}
+and choose $y$ over this open. For distinct surjections
+to $Y_y$ having the same action from $P_R(Y)$, the inverse
+images of the exceptional divisor are disjoint, by applying
+the observation to the two blowdowns. For a generically
+finite $a:Y\to A$ into an abelian variety choose $y$ over
+the corresponding open of its image. Equality on $H_R^1(A)$
+after passage to $P_R$ implies that the two composites
+to $A$ differ by a translation. Apply
+Theorem~\ref{cor:posvisible} on a smooth alteration and
+descend this equality. One common value at $y$ forces the
+translation to vanish, giving disjointness again. As in
+Theorem~\ref{cor:onepointfinite}, a curve mapping onto a
+curve in each exceptional divisor gives strictly negative
+diagonal and zero off-diagonal intersections. Thus even
+linear independence of the numerical exceptional pullbacks
+holds for any finite list of distinct lifts.
+
+For (2) choose smooth distinct $y_i$ over the indicated open
+for $q$. We may assume that \emph{every} tuple
+$t_i\in\pi^{-1}q(y_i)$ satisfies \eqref{cor:markedgroup},
+since the excluded closed subset of $T^l$ has proper closed
+image under the finite map $\pi^l$. Lift the given pair
+as in Theorem~\ref{cor:pospair}. Above a coincidence over
+$y_i$, the value $t_i$ of the lifted first map satisfies
+$\pi b t_i=\pi t_i$, hence $bt_i\in F t_i$. These conditions
+give $b\in F$, so $qf=qg$. The observation in the first
+paragraph now implies $f=g$. On the blowup, equality of the
+exceptional pullbacks as divisors supplies the required
+coincidences, after normalizing the source. The bounds for
+semiabelian groups follow from Lemma~\ref{cor:markeddim}
+and the generic stabilizer argument following it.
+
+For (3) we give the two changes to the construction in
+Theorem~\ref{srf:pointmodel}. The dimension estimate for
+coinciding distinct points still holds. Require also that
+the general $n+2$ sections give a map of differential rank
+$n$ at one fixed smooth point. This is a nonempty open
+condition since the complete system embeds $Y$. Thus the
+map is generically separable, and separation of a general
+point gives birationality. For the irreducible homogeneous
+equation $F$ of the image, some partial derivative is
+nonzero as a polynomial. Otherwise $F$ is a $p$-th power
+over the perfect field. Choose $v_0$ with both $F(v_0)\ne0$
+and $dF(v_0)\ne0$, even if $p$ divides the degree. Complete
+the basis outside the kernel of the differential. The same
+coefficients then kill the diagonal transformations.
+The individual sections can also be required to have
+integral reduced divisors by Bertini for the very ample
+system. General complete intersections on their smooth
+loci are transverse. The nef calculation and the proof
+by negative divisors in Theorem~\ref{srf:pointmodel}
+and the rational independence argument in
+Corollary~\ref{srf:singleclass} now work over $k$.
+
+To check the additional assertion in (3), pull a deformation
+over a local Artin ring back to the normalization of the
+source. All strict transforms and exceptional divisors used
+in the construction have negative squares against the
+specified nef factors. By Lemma~\ref{cor:negformal} below,
+their Cartier pullbacks are constant in the deformation.
+The ratios of the homogeneous coordinates therefore change
+only by units of the Artin ring. Normalize the unit at the
+first coordinate to one. Substituting these units in $F$
+gives a degree-$\deg F$ equation vanishing on the constant
+map to the hypersurface. Its kernel in that degree is the
+free rank-one module generated by $F$, by dominance over
+$k$ and flat base change over $k$. Comparing the coefficients
+of $x_0^{\deg F}$ and $x_0^{\deg F-1}x_j$ forces the scalar
+and all units to equal one, also in the presence of nilpotents.
+The projection is birational, so the deformation is constant
+at the generic source point. It is constant everywhere by
+injectivity on functions there, also before normalization.
+In particular the tangent space is zero.
+\end{proof}
+
+\subsection{An infinitesimal test at general centres}
+
+The special centres in (3) were chosen to create negative
+divisors. There is another route when all tangent dimensions
+are bounded, even if a single model does not yet distinguish
+the maps. We use the normalizations $u_L:S_L\to Y$ in
+finite extensions $L/K$, with $K=k(Y)$ and $L\subset\Omega$.
+
+\begin{proposition}\label{ps:tangentpoints}
+Suppose the spaces
+\[
+          V_L=\operatorname{Hom}_{S_L}
+                      (u_L^*\Omega^1_{Y/k},\mathcal O_{S_L})
+\]
+have uniformly bounded dimension. View them inside
+$\operatorname{Der}_k(K,\Omega)$ by restriction to the
+generic point. Write $V=\bigcup_L V_L$, $h=\dim_k V$ and
+$\rho=\dim_\Omega\langle V\rangle_\Omega$. Put $l_0=0$ if
+$h=0$ and $l_0=h-\rho+1$ otherwise.
+
+For every $l\ge l_0$ the blowup at $l$ general smooth points
+has the property that every surjection from an integral
+projective source is reduced and isolated in the morphism
+scheme. If $J_2(Y)<\infty$ and $l\ge l(B,F)$ as well, every
+pullback fibre through a surjection consists of a single
+reduced point.
+\end{proposition}
+
+\begin{proof}
+The union is directed, so there is a finite $L_0$ with
+$V=V_{L_0}$. Suppose first that $h>0$. Over the smooth locus
+of $Y$ these vectors are sections of $u_{L_0}^*T_Y$. Evaluating
+at one general point of $S_{L_0}$ gives rank $\rho$. Each
+further evaluation can be chosen to reduce the remaining
+kernel if nonzero, since a nonzero section does not vanish
+on a dense open. Consequently evaluation is injective on a
+nonempty open of ordered $l$-tuples for $l\ge l_0$. Finiteness
+of $u_{L_0}$ lets us choose general centres $y_i$ such that
+every tuple above them belongs to this open.
+
+Let $\pi:Y'\to Y$ be the blowup and deform a surjection to
+$Y'$ over the dual numbers. We may pull back to the
+normalization of the source, since this detects equality.
+Write $f$ for the undeformed composite to $Y$ and $\xi$ for
+the tangent vector of the deformed composite. The pullback
+of each exceptional divisor is constant by
+Lemma~\ref{cor:negformal}. Its composite to $Y$ on this
+constant inverse image factors through the point $y_i$,
+so $\xi$ vanishes at every point above $y_i$.
+
+Factor $f$ through its finite Stein part $S_L$. By adjunction
+and pushforward of the structure sheaf, $\xi$ comes from
+$V_L$. Its values on $S_L$ vanish over each $y_i$ by
+surjectivity. Compare it with its representative in
+$V_{L_0}$ on the common normalization $S_{LL_0}$. The
+sections agree because they agree on the function field.
+Surjectivity onto $S_{L_0}$ shows that the representative
+vanishes over all $y_i$. Thus $\xi=0$ by the evaluation
+test, or directly if $h=0$. Since $\pi$ is an isomorphism
+at the generic value, the original tangent vector vanishes.
+Nakayama's lemma gives the first assertion. For the second
+intersect this open of centres with the one in
+Theorem~\ref{cor:pospoints}(2), using just the first
+$l(B,F)$ of the $l$ points for recovery.
+\end{proof}
+
+For the wild surface of Theorem~\ref{cor:asgrowth}, the
+group on $T=Q$ is the scaling torus. The local ring
+calculation gives $h=0$ for $p>2$ and $h=\rho=1$ for
+$p=2$. A single general point therefore removes both the
+distinct maps and the possible infinitesimal ambiguity.
+This does not resolve the preexisting singularities.

@@ -1,0 +1,257 @@
+\subsection{The number of points over one mark}
+For a curve mapping to a fixed pointed curve $(C,p)$, what can we
+count without knowing the genus of the source? We prescribe the
+entire pullback of $p$. The proof bounds the rank of a Gram matrix
+by reading traces on the filtration of differentials at $p$. Its
+key feature is that the rank depends on the number of distinct
+points upstairs, even if their multiplicities are large.
+
+\begin{theorem}[One prescribed inverse divisor]\label{srf:weightsupport}
+Let $D,C$ be smooth connected complex projective curves with
+$g=g(C)\ge2$. Fix $p\in C$ and an effective divisor
+$P=\sum_{q\in S}e_q q$ of degree $\delta>0$ on $D$, with all
+$e_q>0$ and $s=\#S$. Let $N$ count the nonconstant maps
+$f:D\to C$ with $f^*p=P$. Put $R=2gs$, $\rho=1/(2g)$ and
+$D_k=\binom{R+k-1}{k}$ for positive integers $k$.
+Then
+\[
+ N\le \left(1+\sqrt{\frac{2}{1-\rho}}\right)^R .
+\]
+There is also the estimate
+\[
+        N\le\frac{2D_k}{1-D_k(\rho^{2k-1}+\rho^{2k})}
+\]
+whenever the denominator is positive. If $C$ is hyperelliptic
+and $p$ is a Weierstrass point, one has the sharper estimate
+\[
+             N\le\frac{2D_k}{1-D_k\rho^{2k}}
+                    \qquad(D_k\rho^{2k}<1).
+\]
+In particular, in this last case for $k=\lceil 2s/g\rceil$,
+\begin{equation}\label{srf:oddgrowth}
+             N\le \frac{2}{1-5\mathrm e/16}
+                        \big(\mathrm e(1+g^2)\big)^k ,
+\end{equation}
+where $\mathrm e$ is the base of the natural logarithm.
+\end{theorem}
+\begin{proof}
+Take a finite list of distinct such maps $f_i$. Endow
+holomorphic one-forms with the positive Hermitian form
+$(i/2)\int\omega\wedge\bar\eta$. Write $T_i=f_i^*$ on these
+spaces, so $T_i^\dagger$ is trace. We study the real Gram matrix
+\[
+ A_{ij}=\frac{1}{g\delta}
+             \operatorname{Re}\operatorname{Tr}(T_i^\dagger T_j)
+\]
+for the Hilbert--Schmidt inner product. The diagonal entries
+are one because $T_i^\dagger T_i=\delta I$.
+
+\emph{The rank.}
+Choose a parameter $z$ at $p$ and parameters $t_q$ at the
+points $q$ over $p$. Write
+\[
+             f_i^*z=a_{iq}t_q^{e_q}+O(t_q^{e_q+1}),
+                            \qquad a_{iq}\ne0 .
+\]
+To extract a trace from this local data, filter the space of forms
+by $V_l=H^0(C,K_C(-(l-1)p))$ for $l\ge1$. A quotient $V_l/V_{l+1}$
+is a line precisely when some form vanishes to order exactly $l-1$.
+Riemann--Roch identifies these $g$ indices with the Weierstrass
+gaps at $p$. Every $T_i^\dagger T_j$ preserves the filtration, with
+scalar on each such line given by
+\begin{equation}\label{srf:gapmatrix}
+            \lambda_{ij,l}=\sum_{q\in S}
+                             e_q(a_{jq}/a_{iq})^l .
+\end{equation}
+Indeed at $q$ make a change of parameter so $f_i^*z=t^{e_q}$.
+A form beginning with $c z^{l-1}dz$ pulls back under $f_j$
+with leading term $c e_q(a_{jq}/a_{iq})^l t^{le_q-1}dt$.
+Tracing under $f_i$ retains exponents $be_q-1$, sending
+$t^{be_q-1}dt$ to $z^{b-1}dz$. In particular no higher term
+changes the coefficient in question. The equality of the
+multiplicities for all maps at each $q$ is essential.
+
+For a fixed gap $l$, the summand at $q$ is the outer product of the
+column $(a_{iq}^{-l})_i$ and the row $(e_q a_{jq}^l)_j$. Hence
+$(\lambda_{ij,l})$ has complex rank at most $s$. Summing over the
+$g$ gaps and adding the complex conjugate gives
+$\operatorname{rank} A\le 2gs$.
+Also, since the adjoint operator $T_j^\dagger T_i$ preserves
+the same filtration, the orthogonal lines
+$V_l\cap V_{l+1}^\perp$ at the gaps diagonalize every
+$T_i^\dagger T_j$ simultaneously.
+
+\emph{The angles.}
+For $i\ne j$ each $q\in S$ contributes at least $e_q$
+to the coincidence divisor of the two maps, by the local
+equations. On the other hand K\"unneth decomposition of the
+diagonal gives
+\[
+       \delta \le \deg(f_i,f_j)^*\Delta_C
+           = 2\delta-2\operatorname{Re}\operatorname{Tr}
+                                        (T_i^\dagger T_j).
+\]
+Here the full trace on $H^1$ is the trace on holomorphic
+forms plus its complex conjugate. Thus $A_{ij}\le\rho$.
+The associated unit vectors in $\mathbb R^R$ have distances
+at least $\sqrt{2(1-\rho)}$. Disjoint open balls with half this
+radius fit in the ball of radius one plus that half-radius.
+Comparing volumes proves the first estimate.
+
+\emph{Odd and even moments.}
+The angle bound is one-sided, so a pair of almost opposite vectors
+might still make a large contribution to an even moment. We control
+those pairs by the preceding odd moment. Let $L$ be the length of
+the list. The matrix of entrywise $k$th powers is a Gram matrix of
+symmetric tensors and has
+rank at most $D_k$. Cauchy--Schwarz on its nonzero eigenvalues
+gives
+\[
+                    L^2\le D_k\sum_{i,j} A_{ij}^{2k}.
+\]
+The sum of the entries of the matrix of $(2k-1)$st powers
+is nonnegative by the same Gram representation. Therefore
+\[
+ \sum_{A_{ij}<0}|A_{ij}|^{2k}
+ \le\sum_{A_{ij}<0}|A_{ij}|^{2k-1}
+ \le L+L^2\rho^{2k-1}.
+\]
+The nonnegative entries contribute at most $L+L^2\rho^{2k}$
+to the even moment. Combining the inequalities proves the
+second assertion.
+
+In the hyperelliptic case take just one representative from
+each pair related by the hyperelliptic involution $\iota$.
+All representatives still have the prescribed divisor, and
+so do their composites with $\iota$. For two distinct
+representatives the angle estimate with $\iota f_j$ gives
+$-A_{ij}\le\rho$, as $\iota$ acts by $-1$ on holomorphic forms.
+Thus the even moment of the representatives is at most
+$L+L^2\rho^{2k}$, with $L$ now their number. Multiply the
+result by two to count the original maps.
+Finally $D_k\le(\mathrm e(R+k-1)/k)^k$.
+For $k=\lceil 2s/g\rceil$ we have $(R+k-1)/k\le 1+g^2$,
+and $\mathrm e(1+g^2)/(4g^2)\le 5\mathrm e/16<1$.
+This proves \eqref{srf:oddgrowth}.
+\end{proof}
+
+
+\begin{corollary}[Simple Jacobians and integral traces]
+\label{srf:simplegap}
+Assume the list is nonempty and $J(C)$ is simple. In
+Theorem~\ref{srf:weightsupport} one may replace $R$ by $us$,
+where $u$ is the degree of the number field generated by
+the trace operators $f_{i*}f_j^*$ on rational $H^1(C)$.
+Here $u\mid 2g$. In the hyperelliptic case with $p$ a
+Weierstrass point one also has
+\[
+          N\le 2\binom{us+2m}{2m+1},
+                      \qquad m=\left\lfloor\frac{u\delta}{2g}\right\rfloor .
+\]
+If $\operatorname{End}J(C)=\mathbb Z$, then $u=1$.
+For a concrete family, take the smooth model of
+$w^2=x^{2g+1}-x-1$. The polynomial over $\mathbb Q$ has full symmetric Galois group. Thus \cite[Theorem~2.1 and Examples~2.2(1)]{srf:Zarhin} gives the assertion over $\overline{\mathbb Q}$ and hence over $\mathbb C$, as homomorphisms of abelian varieties are unchanged by extension of algebraically closed fields.
+\end{corollary}
+\begin{proof}
+Take the full finite list. The operators on $H^1(C,\mathbb Q)$
+are rational Hodge endomorphisms preserving integral cohomology
+by pullback and Poincar\'e duality. They commute by the
+simultaneous diagonalization in the preceding proof and its
+complex conjugate. The algebra they generate lies in the
+rational endomorphism algebra of the weight-one Hodge
+structure, which is a division algebra by simplicity and
+the correspondence with abelian varieties up to isogeny.
+Their commutative algebra is therefore a number field $F$.
+As $H^1(C,\mathbb Q)$ is a vector space over $F$, its
+rational dimension is a multiple of $u=[F:\mathbb Q]$.
+
+Each embedding $\sigma:F\to\mathbb C$ occurs $2g/u$ times
+on complex cohomology. For $b_{ij}=f_{i*}f_j^*$ its matrix
+of values $(\sigma(b_{ij}))_{ij}$ is one of
+\eqref{srf:gapmatrix} or its complex conjugate, so has rank
+at most $s$. The formula
+\[
+                 A_{ij}=\frac{1}{u\delta}
+                                  \operatorname{Tr}_{F/\mathbb Q} b_{ij}
+\]
+then gives rank at most $us$. Moreover $b_{ij}$ is integral
+by the characteristic polynomial on integral cohomology.
+Hence the entries of $u\delta A$ are integers.
+
+Use representatives modulo $\iota$ as in the theorem, with
+unit vectors $v_i\in\mathbb R^{us}$. The polynomial
+\[
+                  Q(t)=\prod_{b=-m}^{m}(t-b)
+\]
+annihilates every off-diagonal entry of $u\delta A$ and
+is nonzero at $u\delta$. The polynomials
+$Q(u\delta\langle v_i,x\rangle)$ thus have independent
+restrictions to the unit sphere, by evaluation at the
+$v_j$. They contain only odd degrees. On the sphere every
+term can be made homogeneous of degree $2m+1$ by multiplying
+by a power of $\langle x,x\rangle$. Counting monomials
+and allowing both signs gives the asserted bound.
+\end{proof}
+
+\begin{corollary}[A single point in the inverse divisor]
+\label{srf:weightonepoint}
+If $s=1$ and one such map $f$ exists, all the maps are exactly
+$\sigma f$ for $\sigma\in\operatorname{Aut}(C,p)$.
+No simplicity or hyperellipticity assumption is needed.
+\end{corollary}
+\begin{proof}
+For maps $f_i,f_j$ the two opposite scalars in
+\eqref{srf:gapmatrix} at any gap multiply to $\delta^2$
+when $s=1$. They are complex conjugates by adjointness on
+the orthogonal gap line. Hence $T_i^\dagger T_j/\delta$
+is unitary. The two isometries $T_i/\sqrt\delta$ and
+$T_j/\sqrt\delta$ have the same image, since orthogonal
+projection from either image to the other preserves norms.
+By conjugation and scalar descent, the images on rational
+$H^1$ agree as well.
+
+Write $j:C\hookrightarrow J(C)$ for the Abel--Jacobi map
+based at $p$. The induced maps $J(D)\to J(C)$ have the same
+connected kernel by the equality on $H^1$. They factor through
+two isogenies from the common quotient. Inverting one up
+to isogeny and clearing denominators gives an isogeny
+$\alpha:J(C)\to J(C)$ and an integer $b>0$ with
+\[
+                       [b]j f_j=\alpha j f_i .
+\]
+There is no translation since both maps send the marked point
+upstairs to zero. The joint image in $C\times J(C)$ of
+$(f_i,j f_j)$ is a component of the pullback of $[b]$ along $\alpha
+j$. Indeed the image is a closed integral curve in that finite
+\'etale cover of $C$. Every point above $p$ in this component is
+hit by a point of $f_i^{-1}(p)$, a singleton. Since an \'etale
+fibre has as many distinct geometric points as the degree, the
+component has degree one.
+Consequently $f_j$ factors through $f_i$, and equality of
+degrees forces the intervening map to be an automorphism
+fixing $p$. The converse is immediate.
+\end{proof}
+
+\begin{corollary}[Application to the singular surface]
+\label{srf:weightasymptotic}
+For the surface of Theorem~\ref{cor:weightdegree}, its bound
+at Stein degree $d$ can be replaced by the minimum of the
+bound there and
+\[
+          \frac{2}{1-5\mathrm e/16}
+                     \big(\mathrm e(1+g^2)\big)^{\lceil 2d/g\rceil}.
+\]
+In fact in the exponent one can replace $d$ by the number
+of distinct points in $P_D$ in that proof. If
+$\operatorname{End}J(C)=\mathbb Z$ one can instead use
+$\lceil d/g^2\rceil$, or $\lceil s/g^2\rceil$ with
+$s=\#\operatorname{Supp}P_D$.
+\end{corollary}
+\begin{proof}
+In the reduction to a general fibre the maps preserve the
+entire divisor $P_D$. Its support has at most $d$ points.
+Apply Theorem~\ref{srf:weightsupport}. In the last case
+Corollary~\ref{srf:simplegap} gives $R=s$, so
+$(R+k-1)/k\le1+g^2$ already for $k=\lceil s/g^2\rceil$.
+\end{proof}
+

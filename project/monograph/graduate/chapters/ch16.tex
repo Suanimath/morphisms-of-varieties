@@ -1,0 +1,337 @@
+\lead{The normalization of a nodal cubic identifies two
+points. A regular function descends if its two values agree.
+The loop made by the identification, however, disappears
+on the normalization. How much of a pullback can be
+calculated on a smooth model?}
+
+\topic{1}
+\roadmap{Given $p:V\to X$ and $g:V\to Y$, when can we solve
+$g=fp$ for a morphism $f$?}
+{First treat a normal base by extending rational functions.
+Then compare a local ring with its normalization along their
+common conductor.}
+
+Work over $\CC$. Suppose $p$ is a resolution of a normal
+variety $X$. A regular function on $p^{-1}(U)$ for $U$ open
+in $X$ gives a rational function on $U$. At any point of
+codimension one the local ring of $U$ is a discrete valuation
+ring. Properness of $p$ lifts its spectrum to $V$, so the
+function is regular there. Normality gives
+$p_*\cO_V=\cO_X$. By Lemma~\ref{txt:descent}, the condition
+for descent of $g$\ix{descent of morphisms} is precisely
+that $g$ take one value on each fiber of $p$.
+
+For a nonnormal variety, first descend to its normalization
+$\nu:X^\nu\to X$. We still need a test for descent through
+the finite map $\nu$. Consider two complete local rings.
+
+\begin{example}
+At an ordinary node the inclusion in the normalization is
+\[
+  \CC[[x,y]]/(xy)\ \longrightarrow\ \CC[[x]]\oplus\CC[[y]] .
+\]
+A pair with common constant $a$ comes from the sum of the
+two series minus $a$. Thus the gluing condition concerns
+only values. At an ordinary cusp we have
+\[
+               \CC[[t^2,t^3]]\ \subset\ \CC[[t]] .
+\]
+There is just one point over the cusp, but a series descends
+only when its linear coefficient vanishes. On the affine
+cusp $y^2=x^3$, the function $t^2+t^3$ comes from $x+y$.
+The function $t^2+t^3+t$ takes the same value above the
+origin and fails to descend.
+\end{example}
+
+For an affine open with rings $A\subset B$ of $X$ and
+$X^\nu$ put
+\[
+     \mathfrak c=\operatorname{Ann}_A(B/A)
+                 =\{b\in B\mid bB\subset A\}.
+\]
+This \emph{conductor}\ix{conductor ideal} is an ideal of
+both rings. The square of quotient maps is cartesian,
+\[
+                   A=B\times_{B/\mathfrak c} A/\mathfrak c.
+\]
+Indeed a lift to $A$ of the second coordinate differs
+from the first by an element of $\mathfrak c\subset A$.
+At the cusp, $\mathfrak c=(t^2)$ in the normalization.
+The test on $B/\mathfrak c$ sees the first derivative.
+
+Suppose now that all points over $x$ map to a single point
+$y$ of $Y$. Choose an affine neighborhood of $y$. Since
+$\nu$ is closed, we can shrink about $x$ so that the whole
+inverse image maps into this neighborhood. The coordinate
+functions then descend precisely when their restrictions
+modulo $\mathfrak c$ come from $A/\mathfrak c$. Their
+relations hold in $A$ by injectivity into $B$. The resulting
+local morphisms agree on overlaps by uniqueness. This proves
+the test also for a target without a global affine chart.
+
+\topic{2}
+\roadmap{Which parts of a finite map are visible in
+codimension one?}
+{Isolate intermediate covers with no divisorial branching.
+For a divisor of negative self-intersection recover even the
+multiplicities in its inverse image.}
+
+A finite surjection of normal varieties is
+\emph{quasi-étale}\ix{quasi-étale cover} if it is étale
+over the complement of a closed subset of codimension at
+least two. By purity of the branch locus, it is then étale
+over the smooth locus of the target. The quotient of
+$\mathbb A^2$ by the sign involution in Chapter~\ref{ch:5}
+has exactly one branch point, the singular vertex of a cone.
+This explains the appearance of quasi-étale covers for a
+normal target in the setting of Theorem~\ref{txt:hkp}.
+
+\begin{proposition}\label{txt:maxetale}
+Let $p:S\to Y$ be finite surjective between normal projective
+varieties. Among its factorizations through normal
+quasi-étale covers of $Y$ there is a largest one,
+$S\to Z\to Y$. For each such $S\to Z'\to Y$ there is a
+unique $Z\to Z'$ compatible with the two factorizations.
+\end{proposition}
+\begin{proof}
+The extension $\CC(S)/\CC(Y)$ is finite separable. The
+subgroups of its finite Galois closure give only finitely
+many intermediate fields. Take the compositum $K$ inside
+$\CC(S)$ of those defining the covers in question, and
+normalize $Y$ in $K$. The resulting $Z$ is finite over $Y$.
+Over $Y_{\rm reg}$ the fiber product of the intermediate
+covers is finite étale. Multiplying elements of their fields
+inside $\CC(S)$ selects the generic component with field $K$.
+The corresponding component over $Y_{\rm reg}$ is normal,
+so it is $Z$ there. This proves the required étaleness.
+The maps between the normalizations follow from the
+inclusions of integral closures, and uniqueness can be
+checked on the generic point.
+\end{proof}
+
+Two distinct lines on a plane have the same numerical
+class. On a smooth surface a curve $D$ with $D^2<0$ can
+have no other effective representative of its class. Such
+a representative would have to contain $D$, and the
+effective difference would have ample degree zero.
+An inverse image of $D$ may have several components. To
+compare two such divisors we first subtract a rational
+multiple chosen to remove one component.
+
+\begin{proposition}\label{txt:negative}
+Let $Y$ be normal projective of dimension $m\ge 2$. Suppose
+a prime Cartier divisor $D$ satisfies
+\[
+                     D^2 H_1\cdots H_{m-2}<0
+\]
+for some nef Cartier classes $H_i$. If two projective
+surjections $f,g:X\to Y$ with $X$ normal induce the same
+pullback on numerical divisor classes, then
+$f^*D=g^*D$ as effective Cartier divisors.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{txt:stein} we can factor both maps
+through the same connected contraction and finite maps
+$p,q:S\to Y$ from its normal Stein space. Numerical equality
+holds on $S$, since any curve of $S$ is dominated by a curve
+of $X$. Write
+\[
+ P=p^*D=\sum a_j E_j,\quad Q=q^*D,\qquad
+ b=\min_j\frac{\operatorname{mult}_{E_j}Q}{a_j}.
+\]
+The effective rational Cartier divisor $Q-bP$ omits some
+$E_j$. Restrict a Cartier multiple to this component and
+intersect with the nef classes $p^*H_i$. By numerical
+equivalence and the projection formula we get
+\[
+\begin{split}
+ 0&\le (Q-bP)\cdot E_j\cdot\prod p^*H_i\\
+  &=(1-b)\deg(E_j/D)\,D^2\prod H_i.
+\end{split}
+\]
+Finiteness of $p$ ensures $E_j$ dominates $D$. No Cartier
+hypothesis on $E_j$ is needed. Hence $b\ge 1$. The effective
+divisor $Q-P$ has zero intersection with the required power
+of an ample class, so it vanishes. On normal $S$ this is
+also equality of Cartier divisors. Pull back to $X$.
+\end{proof}
+
+For a blowup at a smooth point the normal bundle of the
+exceptional divisor is $\cO_{\PP^{m-1}}(-1)$. Taking all
+$H_i$ ample gives the strict inequality. Equality of
+pullbacks now gives equality of the inverse ideals of the
+point under the two composites with the blowdown, the extra
+datum that occurred in Chapter~\ref{ch:14}.
+
+\topic{3}
+\roadmap{If $g$ descends to $f$, what can we read from
+$p^*f^*=g^*$ on cohomology?}
+{Identify the kernel of pullback by its weights. The pair
+consisting of a surface and a contracted curve gives an
+explicit calculation.}
+
+Take rational coefficients. For a proper variety $X$,
+Deligne's mixed Hodge structure on $H^i(X)$ has weights
+at most $i$ \cite{gen:deligne}. Its \emph{pure quotient}
+\ix{pure quotient} is
+\[
+             P^i(X)=H^i(X)/W_{i-1}H^i(X).
+\]
+Cup products add weights, so the discarded parts together
+form an ideal. Morphisms act contravariantly on the
+quotient ring $P(X)$. We use the following form of
+cohomological descent.
+
+\begin{theorem}[Deligne {\cite[III, Propositions 8.2.4--8.2.5]{gen:deligne}}]
+Let $p:V\to X$ be a proper surjection of proper varieties
+with $V$ smooth. The kernel of $p^*$ on $H^i(X)$ is
+$W_{i-1}H^i(X)$. For the two projections of $V\times_X V$,
+the sequence
+\[
+  0\longrightarrow P^i(X)\xrightarrow{p^*}H^i(V)
+      \xrightarrow{p_1^*-p_2^*}H^i(V\times_X V)
+\]
+is exact.
+\end{theorem}
+
+Thus a class upstairs comes from downstairs precisely when
+the two restrictions agree. Its lift is determined modulo
+the lower weights.
+
+\begin{example}
+Form $C$ by identifying two points of $\PP^1$ in an ordinary
+node. Topologically this creates a loop on a sphere.
+The class of that loop in homology generates $H_1(C)$.
+Since $H^1(\PP^1)=0$, the dual class in $H^1(C)$ has weight
+zero. A projective involution exchanging the two points
+descends to $C$ and reverses the loop. It acts as $-1$ on
+$H^1(C)$ and as the identity on $H^0(C)$ and $H^2(C)$.
+Consequently its action on $P(C)$ agrees with the identity.
+\end{example}
+
+Even for normal varieties there can be a loss. Suppose a
+resolution $S\to X$ of a projective surface contracts a
+smooth connected curve $E$ to $x$ and is an isomorphism
+elsewhere. The map of pairs $(S,E)\to(X,x)$ identifies
+their relative cohomologies, both given by compactly
+supported cohomology of the common open complement. The
+sequence of the pair gives
+\[
+  H^1(S)\to H^1(E)\to H^2(X)\to H^2(S)\to H^2(E).
+\]
+The kernel of $H^2(X)\to H^2(S)$ is the cokernel of the
+first arrow. It is pure of weight one since both $S$ and
+$E$ are smooth projective. For elliptic $E$ it has dimension
+two on a rational $S$, and zero if $E$ is a section of a
+ruling over $E$. The inclusion of the exceptional curve
+matters as much as its genus.
+
+On a projective variety of pure dimension, middle
+intersection cohomology\ix{intersection cohomology} has
+Poincaré duality and hard Lefschetz \cite{cor:dcm}.
+The canonical map $H^i(X)\to IH^i(X)$ has kernel
+$W_{i-1}H^i(X)$ \cite{cor:weber}. Thus it embeds $P^i(X)$
+in $IH^i(X)$. Its image can be proper and the restricted
+pairing can be degenerate. We use ordinary cohomology for
+cup products and pullbacks along all morphisms.
+
+\topic{4}
+\roadmap{When can we cancel the pullback of a surjection?}
+{Apply cohomological descent to a resolution of the source.
+For a finite map to a normal variety use a quotient by a
+finite group.}
+
+\begin{proposition}\label{txt:purecancel}
+Every surjection of projective varieties induces an
+injection on $P$. For morphisms $f,g:X\to Y$ of projective
+varieties, if either $X$ or $Y$ is smooth, equality on $P$
+is equivalent to equality of pullbacks on ordinary rational
+cohomology.
+\end{proposition}
+\begin{proof}
+Precompose the surjection with a resolution of its source.
+The composite induces an injection on $P$ by Deligne's
+theorem, which proves the first assertion.
+
+In degree $i$ form $u=f^*-g^*$. If the two actions agree on
+$P$, then $\operatorname{Gr}^W_i u=0$. In every other
+weight one end of the graded map vanishes by smoothness
+and properness. By strictness of morphisms of mixed Hodge
+structures,
+$\operatorname{Gr}^W_j(\operatorname{im}u)$ is the image
+of $\operatorname{Gr}^W_j u$ for every $j$. Thus the finite
+weight filtration of $\operatorname{im}u$ has zero graded
+pieces and $u=0$. The converse follows by taking quotients.
+\end{proof}
+
+\begin{lemma}
+If $p:S\to Y$ is finite surjective between integral
+projective varieties with $Y$ normal, then $p^*$ is
+injective on ordinary rational cohomology.
+\end{lemma}
+\begin{proof}
+Normalize $Y$ in a Galois closure of $\CC(S)/\CC(Y)$,
+obtaining $\pi:T\to Y$ with group $G$. Integrality gives
+$T\to S$ over $Y$, even if $S$ is nonnormal. By normality
+of $Y$ one has $Y=T/G$. Finite fibers imply
+$R^j\pi_*\QQ=0$ for $j>0$ by proper base change. The
+invariants of $\pi_*\QQ$ are $\QQ_Y$, as each fiber is one
+orbit. Averaging over $G$ splits this subsheaf, so
+$H^*(Y)\to H^*(T)$ is injective with image $H^*(T)^G$.
+The injection factors through $p^*$.
+\end{proof}
+
+The normalization of the nodal curve shows how the lemma
+can fail on a nonnormal target. For a connected contraction
+$c:X\to S$ in a common Stein factorization $f=pc$, $g=qc$
+as in Proposition~\ref{txt:stein}, we have the exact test
+\[
+   f^*=g^*\quad\Longleftrightarrow\quad
+                  \operatorname{im}(p^*-q^*)\subset\ker c^* .
+\]
+On $P$ the kernel is zero. On ordinary cohomology it may
+contain lower weights.
+
+For a fixed target, consider the supremum of the sizes of
+fibers of the pullback map over all projective surjective
+arrows, allowing the source to vary from one fiber to
+another. Passing to $P$ can only increase this supremum.
+Conversely, precompose all maps in one $P$-fiber with the
+same resolution of their source. They remain distinct by
+surjectivity and now agree on ordinary cohomology by
+Proposition~\ref{txt:purecancel}. Hence the two suprema
+are equal. This argument leaves the class of finite maps.
+In fact some normal surfaces have uniqueness for finite
+maps and unbounded counts for arbitrary surjections.
+
+\begin{problems}
+\item\worked{16.1} Give the coordinate test for descent to
+an affine nodal curve of a map from its normalization to
+an affine variety. Replace the node by an ordinary cusp.
+\item\label{problem:16.2} Write $\mathbb A^2/\{\pm1\}$ as a
+hypersurface. Check étaleness of the quotient map directly
+away from the vertex.
+\item\label{problem:16.3} In the surface contraction above
+compute $\dim W_1H^2(X)$ for $E$ of genus $g$ when $S$ is
+rational and when $E$ is a section of a ruled surface.
+\item\label{problem:16.4} Blow up a smooth irreducible center
+of codimension $c\ge2$ in a smooth projective $m$-fold.
+Prove the negativity in Proposition~\ref{txt:negative} for
+the exceptional divisor using $m-c$ ample classes pulled
+back from the base and $c-2$ ample classes on the blowup.
+\end{problems}
+\hint{2}{Use the invariants $x^2,xy,y^2$. Where $x^2$ is
+a unit, adjoining $x$ determines $y$ as well.}
+\hint{3}{Compute the rank of restriction $H^1(S)\to H^1(E)$.
+In the ruled case pullback from the base splits it.}
+\hint{4}{Take the first $m-c$ classes very ample. Their
+general sections cut the center in finitely many points.
+On each exceptional fiber the normal bundle of the
+exceptional divisor has degree $-1$ on a line.}
+\reading{See \cite{gen:kp} for the maximal cover and
+\supp{gen:ih} for a test involving the primitive pairing.
+For the effect of retaining successive weights on fiber
+sizes see \supp{cor:weightcounts}, \supp{cor:weightprofile}
+and \supp{srf:weightinfinite}. The example of
+\supp{cor:exacteven} realizes every positive even size
+on smooth sources with one fixed surface as target.}

@@ -1,0 +1,292 @@
+\lead{Suppose an isomorphism of invariants determines the
+two varieties up to isomorphism. Must that particular
+isomorphism of invariants be a pullback? On a curve we
+shall encounter a sign, and on a K3 surface a reflection
+in a wall.}
+
+\topic{1}
+\roadmap{Which part of cohomology moves in a smooth
+projective family?}
+{Use a marking to fix the lattice and pairing. The Hodge
+filtration then gives a map to a space of flags.}
+
+\begin{example}
+On an elliptic curve $\CC/(\ZZ+\tau\ZZ)$ with
+$\operatorname{Im}\tau>0$, integrate $dz$ over the ordered
+cycles $1,\tau$. The result $(1,\tau)$ spans the complex
+line of holomorphic one-forms in marked first cohomology.
+Changing the oriented basis acts by a fractional linear
+transformation on $\tau$. Translating the curve leaves
+both periods unchanged. The choice of an origin affects
+the maps we allow, even though periods do not see it.
+\end{example}
+
+For a smooth projective complex variety $X$, its integral
+Hodge structure\ix{Hodge structure} in degree $m$ consists
+of the lattice $H_\ZZ=H^m(X,\ZZ)/\text{torsion}$ and the
+decomposition
+\[
+              H_\CC=\bigoplus_{p+q=m}H^{p,q},
+                       \qquad\overline{H^{p,q}}=H^{q,p}.
+\]
+Equivalently we give the decreasing filtration
+$F^a=\bigoplus_{p\ge a} H^{p,m-p}$. Indeed
+$H^{p,q}=F^p\cap\overline{F^q}$ for $p+q=m$. A morphism
+of rational Hodge structures of the same weight is a
+rational linear map preserving this filtration. It then
+preserves its conjugate and hence every summand.
+
+A polarization is a nondegenerate rational pairing $Q$
+with symmetry $(-1)^m$, satisfying
+$Q(F^a,F^{m-a+1})=0$ and
+$i^{p-q}Q(v,\bar v)>0$ for every nonzero $v\in H^{p,q}$.
+For $n=\dim X$, $m\le n$ and an ample class $h$, the
+primitive subspace is the kernel of multiplication by
+$h^{n-m+1}$. Its polarization is
+\[
+            Q(v,w)=(-1)^{m(m-1)/2}\int_X vw h^{n-m}
+\]
+by the Hodge--Riemann relations. The Lefschetz
+decomposition gives polarizations on the remaining
+summands with the corresponding signs. For instance the
+intersection form on a surface is negative on the real
+primitive $(1,1)$-classes. The minus sign gives positivity
+there. On the ample line the intersection pairing itself
+is positive.
+
+In a smooth projective family over a smooth complex base
+$S$, tensor the integral local system with $\cO_S$.
+The resulting holomorphic bundle has a flat connection
+$\nabla$, the Gauss--Manin connection\ix{Gauss--Manin connection}.
+The $F^a$ are holomorphic subbundles satisfying Griffiths
+transversality
+\[
+                 \nabla F^a\subset\Omega_S^1\otimes F^{a-1}.
+\]
+These facts about the relative de Rham complex are the
+theorems giving the variation of Hodge structure
+\cite{t:voisin,t:FR}. In a flat marking the filtration
+defines a holomorphic \emph{period map}\ix{period map}
+to the open set of polarized flags in the variety cut out
+by the orthogonality conditions. A marking on the universal
+cover gives a single period map there. On $S$ we can take
+the orbit under monodromy, or for an isomorphism problem
+under the full group of isometries of the polarized lattice.
+
+\topic{2}
+\roadmap{When is a given isomorphism of polarized Jacobians
+induced by an isomorphism of curves?}
+{Recover the torus from its periods. Apply strong Torelli
+and examine the sign by means of the canonical map.}
+
+Let $C$ be a smooth connected projective curve of genus $g$.
+Its Jacobian\ix{Jacobian of a curve} is
+\[
+                J(C)=H^0(C,K_C)^\vee/H_1(C,\ZZ)
+\]
+where a cycle acts on a differential by integration. The
+intersection form gives a principal polarization. Fixing
+$a\in C$ gives the Abel map $x\mapsto\int_a^x$ modulo
+periods. Moving $a$ translates the image.
+
+For a symplectic basis of cycles normalize a basis of
+differentials on the first $g$ cycles. The period matrix
+is $(I_g\ \Omega)$, with
+$\Omega^{\mathsf t}=\Omega$ and $\operatorname{Im}\Omega>0$
+by the Riemann bilinear relations. Thus polarized integral
+$H^1$ reconstructs the principally polarized complex torus
+$\CC^g/(\ZZ^g+\Omega\ZZ^g)$. The recovery of $C$ from
+this torus is the content of the following theorem.
+
+\begin{theorem}[Torelli for curves]\label{txt:curvetorelli}
+Let $C,D$ be smooth connected projective curves of genus
+$g\ge2$. Every isomorphism of principally polarized abelian
+varieties $J(C)\to J(D)$ has the form $\pm f_*$ for a curve
+isomorphism $f:C\to D$. When $C$ is nonhyperelliptic both
+$f$ and the sign are unique.
+\end{theorem}
+
+We use the strong form in \cite[Theorem 12.1]{gen:milnejac}.
+Here $f_*$ pushes forward divisors. Its map on homology
+lattices is dual to $f^*:H^1(D,\ZZ)\to H^1(C,\ZZ)$.
+
+\begin{proposition}
+For $g(C)\ge2$, the operator $-1$ on $H^1(C,\ZZ)$ is
+the pullback of an automorphism if and only if $C$ is
+hyperelliptic.
+\end{proposition}
+\begin{proof}
+For the hyperelliptic involution $\iota$ all divisors
+$x+\iota x$ are linearly equivalent. Thus on the generators
+of the Jacobian we have $[\iota x-\iota y]=-[x-y]$.
+Conversely if $C$ is nonhyperelliptic, the canonical map
+embeds it in $\PP(H^0(C,K_C)^\vee)$. An automorphism
+acting by $-1$ on $H^1$ would act by a scalar on canonical
+sections. It would fix every point of the canonical curve
+and hence be the identity, a contradiction.
+\end{proof}
+
+For the inverse problem of Chapter~\ref{ch:1} take the
+identity in degrees zero and two and $-1$ in degree one
+on a nonhyperelliptic curve. This preserves products and
+polarization. A realizing map would have degree one,
+hence be an isomorphism, which the proposition excludes.
+Chapter~\ref{ch:22} will produce an algebraic cycle with
+this action.
+
+Uniqueness of two given nonconstant maps $f,g:C\to D$
+when $g(D)\ge2$ is easier. Suppose $f^*=g^*$ on rational
+$H^1$. The difference of their composites with the Abel
+map of $D$ pulls every translation-invariant differential
+back to zero. These forms span each cotangent space of
+the Jacobian, so the difference is constant. The resulting
+translation preserves the Abel curve since both maps are
+surjective. It induces a finite order automorphism of $D$,
+acting trivially on holomorphic one-forms. The quotient
+by this automorphism has genus $g(D)$, since invariant
+forms descend to the smooth quotient. Riemann--Hurwitz
+excludes a nontrivial quotient of this genus. Thus the
+translation fixes the curve pointwise, and the Abel
+embedding gives $f=g$.
+
+\topic{3}
+\roadmap{Which integral isometries of a K3 lattice come
+from isomorphisms of surfaces?}
+{Locate the period line and the chamber containing a
+Kähler class. A reflection will preserve the line while
+moving the chamber.}
+
+For a complex K3 surface $X$ the lattice $H^2(X,\ZZ)$
+is even unimodular of signature $(3,19)$. Write a dot for
+the intersection pairing and choose a nonzero holomorphic
+two-form $\sigma_X$. The period is the line $\CC\sigma_X$,
+with
+\[
+                   \sigma_X^2=0,\qquad
+                   \sigma_X\cdot\bar\sigma_X>0 .
+\]
+Indeed $H^{0,2}=\CC\bar\sigma_X$ and $H^{1,1}$ is the
+orthogonal complement of these two lines together.
+
+Let $\mathcal C_X$ be the component of the positive-square
+classes in $H^{1,1}(X,\RR)$ containing a Kähler class.
+The Kähler cone\ix{Kähler cone} is the chamber where the
+pairing with each smooth rational curve is positive.
+Adjunction gives square $-2$ for such curves. We use this
+description and the following theorem from \cite{tor:k3}.
+
+\begin{theorem}[Strong Torelli for K3 surfaces]\label{txt:k3tor}
+For complex K3 surfaces $X,Y$, an integral Hodge isometry
+$u:H^2(Y,\ZZ)\to H^2(X,\ZZ)$ carrying a Kähler class to
+a Kähler class is $f^*$ for a unique isomorphism $f:X\to Y$.
+\end{theorem}
+
+\begin{example}
+Take a smooth rational curve $R$ on a projective K3 surface,
+put $\delta=[R]$ and consider the reflection in the root
+$\delta$\ix{reflection in a root},
+\[
+                   s_\delta(x)=x+(x\cdot\delta)\delta .
+\]
+Since $\delta^2=-2$, expansion of the pairing shows it is
+an integral isometry. It sends $\delta$ to $-\delta$ and
+fixes $\delta^\perp$ pointwise, so it is an involution.
+It fixes the period line and preserves $\mathcal C_X$
+since $\delta^\perp$ contains a positive $(1,1)$-class.
+For an ample class $h$, however,
+$s_\delta(h)\cdot\delta=-h\cdot\delta<0$. No morphism can
+induce it, because the pullback of an ample class is nef.
+\end{example}
+
+Even effectivity of a correspondence would not resolve this
+problem. The cycle $\Delta_X+R\times R$ induces the reflection
+on $H^2$ and the identity in degrees zero and four. Indeed
+the second component restricts a class to $R$, integrates
+it and multiplies the result by $[R]$. This is zero outside
+degree two and gives the correction term in the formula
+above. The extra component lies over a proper subset of $X$.
+
+\topic{4}
+\roadmap{How much of a map of higher degree is determined
+by its action on cohomology?}
+{Read the degree from the pairing and classify the maps
+in a particular fiber. For elliptic double covers the
+deck involution varies with the line bundle.}
+
+A Torelli problem\ix{Torelli problem} for objects asks
+whether isomorphic invariants imply isomorphic varieties.
+For a specified identification one must next decide whether
+it is induced by an isomorphism. The sign for curves and
+the chamber for K3 surfaces enter at this step. Even when
+one isomorphism exists, composing with automorphisms acting
+trivially gives others. For general morphisms we also have
+to determine the image, the contracted curves and the
+possible degrees.
+
+For example, a dominant generically finite map $f:X\to Y$
+of smooth projective varieties of equal dimension satisfies
+\[
+           \int_X f^*\alpha\,f^*\beta
+                          =\deg(f)\int_Y\alpha\,\beta
+\]
+in all complementary degrees, by the projection formula.
+Thus the same scalar must occur in every such pairing.
+When the image dimension drops, pullback of the top class
+is zero, although lower classes can still determine the
+contracted curves.
+
+\begin{example}[The involution in a double cover]\label{txt:deck-family}
+Take the elliptic curve $E$ with origin $o$ of
+Chapter~\ref{ch:19}. Prescribe the degree two action for
+$E\to\PP^1$ and first allow changes of target coordinates.
+For a line bundle $L$ of degree two, Riemann--Roch gives
+$h^0(L)=2$ and $h^0(L(-P))=1$ for each $P$. Thus $|L|$ is
+a base point free pencil. Every degree two map comes from
+a basis of the sections of its pullback of $\cO(1)$, with
+basis changes accounting exactly for target projectivities.
+The parameter is therefore $\operatorname{Pic}^2(E)$.
+
+Identify this Picard variety with $E$ by subtracting $2o$.
+If the divisor $P+Q$ represents $L$, its group sum is the
+parameter $a$. The other point over the image of $P$ is
+$a-P$, so the deck involution is $P\mapsto a-P$, with
+ramification at $2P=a$. The projection given by $x$ has
+$a=0$. Thus the pairing of sheets varies inside a single
+cohomological fiber. Allowing translations $t_b$ of the
+source as well replaces $a$ by $a-2b$ under precomposition.
+Since $[2]$ is surjective, only one class of arrows remains
+in the sense of Chapter~\ref{ch:18}.
+\end{example}
+
+In Chapter~\ref{ch:24} we meet a similar issue for categories.
+Reconstructing a variety from a category still leaves the
+problem of recognizing a specified pullback functor among
+equivalences obtained by shifts or tensoring with line bundles.
+
+\begin{problems}
+\item\label{problem:21.1} Compare the cohomological actions
+in every degree of inversion on an elliptic curve and
+translation by a nonzero point of order two.
+\item\label{problem:21.2} For hyperelliptic $C$ show that
+precomposition by the hyperelliptic involution exchanges
+the two sign choices in Theorem~\ref{txt:curvetorelli}.
+\item\worked{21.3} Let $R_1,R_2$ be disjoint smooth rational
+curves on a projective K3 surface. Show their reflections
+commute and exhibit an effective cycle acting by the product.
+\item\label{problem:21.4} For a degree $d>0$ map of smooth
+complex projective surfaces, prove pullback embeds rational
+second cohomology with pairing multiplied by $d$. If the
+two ranks are equal and odd, show $d$ must be a square.
+\end{problems}
+\hint{1}{Compute on the first homology lattice and use
+exterior powers. A path from zero to the translating point
+gives a homotopy.}
+\hint{2}{On $J(C)$ use the classes of differences of points
+and compare the two fibers of the hyperelliptic pencil.}
+\hint{4}{Poincaré duality makes the intersection matrices
+unimodular on the integral free quotients. In equal ranks
+the determinant equation gives $|\det f^*|^2=d^{b_2}$.}
+\reading{For polarized Hodge structures see \cite{t:voisin}.
+The two Torelli theorems are treated in
+\cite{gen:milnejac,tor:k3}. Compare the graph criterion at
+a wall in \supp{cor:reflection}.}

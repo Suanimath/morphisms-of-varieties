@@ -1,0 +1,649 @@
+\section{How large must a subsystem be?}\label{tor:pli}
+\roadmap{Can a fixed fraction of a pluricanonical system determine a dominant map, independently of the target?}
+{Take ratios of the observed sections. If the field they generate is too small, construct several disjoint vector spaces by dividing the observed sections by suitable members of a birational linear system. The cost of doing this is controlled by restriction to a single divisor.}
+
+All varieties in this chapter are smooth, connected and projective
+over $\mathbb C$. Only the target $Y$ is required to be of general
+type. Write $n=\dim Y\ge1$ and $P_m(Y)=h^0(Y,mK_Y)$.
+Here are two questions about a dominant rational map
+$f:X\dashrightarrow Y$.
+\begin{enumerate}
+\item Suppose we know $Y$ and can evaluate the linear map $f^*$
+on a subspace $U_0\subset H^0(Y,mK_Y)$. How many maps can give
+those same values?
+\item Suppose even $Y$ is unknown. We only know a nonzero subspace
+\[
+             U\subset f^*H^0(Y,mK_Y)
+                 \subset H^0(X,(\Omega_X^n)^{\otimes m}).
+\]
+Can we recover the embedded field $f^*\mathbb C(Y)$, hence the
+target and map up to birational equivalence?
+\end{enumerate}
+Dominance in characteristic zero makes these pullbacks injective.
+The map on tensors is defined over the open set of regularity and
+extends over the source by smoothness. For a singular source one
+can work on a fixed resolution instead.
+
+The distinction between these two observations is important.
+If $f$ is followed by an automorphism of $Y$, its full image space
+is unchanged. Its linear action on a chosen section may change.
+Both questions concern geometric data in the canonical ring.
+Ordinary rational cohomology alone does not supply these data.
+
+\subsection{A linear algebra estimate over a function field}
+
+When can a subspace $U_0$ lose an entire extension of function
+fields? Let $K=\mathbb C(Y)$. For any divisor $L$ and any nonzero
+$U_0\subset H^0(Y,L)$ put
+\[
+   F=\mathbb C(s/t\mid s,t\in U_0,\ t\ne0)\subset K .
+\]
+We call this the field of ratios. It is the field of the rational
+image defined by $U_0$, viewed inside $K$. In particular the field
+of ratios of a pullback is the pullback of this field.
+
+\begin{lemma}[Independent reciprocals]\label{tor:reciprocals}
+Let $A$ be a divisor with a linear system birational onto its
+image. If $[K:F]\ge r$ for an integer $r\ge2$, allowing infinite
+degree, then
+\[
+   \operatorname{codim}_{H^0(Y,L)} U_0
+                    \ \ge\ (1-1/r)\,h^0(Y,L-A).
+\]
+For infinite degree one may omit the factor $1-1/r$.
+\end{lemma}
+\begin{proof}
+Choose $s_0,\ldots,s_b$ in the birational system with $s_0\ne0$
+such that the ratios $s_i/s_0$ generate $K$ over $\mathbb C$.
+There is a linear combination $s$ over $\mathbb C$ such that
+$z=s/s_0$ has degree at least $r$ over $F$. In the transcendental
+case one ratio must already be transcendental. In the finite
+case each pair of distinct $F$-embeddings of $K$ into an algebraic
+closure disagrees on some ratio. Avoid the finitely many proper
+linear subspaces on which two embeddings agree.
+
+For distinct constants $\lambda_1,\ldots,\lambda_r$, the functions
+$1/(z-\lambda_i)$ are linearly independent over $F$. Clearing the
+denominators in a relation gives a polynomial of degree at most
+$r-1$ vanishing at $z$. It is identically zero, and evaluation
+at each $\lambda_i$ gives the assertion.
+
+Write $W=H^0(Y,L-A)$, $h=\dim W$, and $c=\operatorname{codim}U_0$.
+Multiplication by $s-\lambda_i s_0$ followed by projection modulo
+$U_0$ has kernel
+\[
+         W_i=\{w\in W\mid (s-\lambda_i s_0)w\in U_0\}
+                                    \quad\text{of dimension at least }h-c.
+\]
+The sum of the $W_i$ in $W$ is direct. Indeed fix $0\ne u\in U_0$.
+For $w_i\in W_i$ a relation $\sum_i w_i=0$ gives
+\[
+  0=\sum_i\frac{(s-\lambda_i s_0)w_i}{u}\,
+                              \frac{1}{z-\lambda_i}
+\]
+after multiplication by $s_0/u$. Each first factor is in $F$.
+Independence forces all $w_i$ to vanish. We have proved
+$r(h-c)\le h$. In infinite degree let $r$ increase.
+\end{proof}
+
+The proof works for any line bundle $L$. In particular, for a
+known target one may use $A=aK_Y$ with $|aK_Y|$ birational and
+obtain the computable lower bound $(1-1/r)P_{m-a}(Y)$ for the
+number of missing sections. A stronger choice of $A$ discards
+the fixed part on a resolution. This will give a bound as a
+fraction of $P_m(Y)$ uniform over all targets.
+
+\begin{example}[The degree of the image can be infinite as a field index]
+If $U_0$ consists of a single nonzero section, then $F=\mathbb C$.
+The infinite-degree inequality says $h^0(L)-1\ge h^0(L-A)$.
+Indeed multiplication embeds $H^0(L-A)$ in $H^0(L)$ and a
+birational system cannot send every vector in a nonzero space
+of sections to a single fixed line. The proof of the lemma
+accounts for the same loss when the image has any dimension
+less than $n$.
+\end{example}
+
+\section{A uniform estimate for the moving divisor}\label{tor:movingloss}
+\roadmap{How many sections can be lost by requiring vanishing along one general moving pluricanonical divisor?}
+{Filter the sections by their order along that divisor. Restriction gives an upper bound for each quotient. An extension theorem gives a lower bound for many of the quotients at once. Induction compares the two bounds on the divisor, in one dimension less.}
+
+For each $n$ choose $a=a_n\ge2$ such that $|aK_Y|$ is birational
+for every smooth projective $n$-fold of general type
+\cite{cor:hm}. We can take $a_1=3$. Resolve its base ideal.
+On the resulting smooth projective $Z$ write
+\[
+                     aK_Z\sim M+E
+\]
+with $M$ base point free and birational and $E$ effective.
+Indeed, one adds the relative canonical divisor with multiplicity
+$a$ to the fixed part of the pulled-back system. The plurigenera
+are unchanged. We use $S\in|M|$ general.
+
+\begin{theorem}[Loss on one moving divisor]\label{tor:loss}
+There are positive constants $B_n,C_n,\gamma_n$, depending
+only on $n$ and the chosen birationality bounds through dimension
+$n$, such that for every $Y$ as above and all integers $m\ge s\ge B_n$
+one has
+\begin{align*}
+          P_m(Y)&\le C_n(m/s)^n P_s(Y),\\
+          h^0(Z,mK_Z-M)&\ge (1-\gamma_n/m)P_m(Y).
+\end{align*}
+No bound on the Cartier index of the canonical model is required.
+\end{theorem}
+
+We first prove the effective nonvanishing needed in the induction.
+Throughout the argument the multipliers have integral twists,
+even when the decompositions used to prove positivity are rational.
+
+\begin{lemma}[An effective twist]\label{tor:twist}
+On $Z$ as above let $L$ be any big integral Cartier divisor.
+Then $L+(na+1)K_Z$ has a nonzero section.
+\end{lemma}
+\begin{proof}
+Write $L\sim_{\mathbb Q}A+\Delta$ with $A$ ample and $\Delta$
+effective, both rational. Let $\mathcal J(\Delta)$ denote the
+multiplier ideal. For $j=0,\ldots,n$, Nadel vanishing
+\cite[Theorem~2.4]{tor:nadel} gives
+\[
+ H^i\big(Z,\mathcal O_Z(K_Z+L+jM)\otimes\mathcal J(\Delta)\big)=0
+                                      \qquad (i>0)
+\]
+because $A+jM$ is ample. Intersect $n$ general members of $|M|$.
+Their common zero scheme is nonempty and finite, lies in the
+locus where the multiplier ideal is the unit ideal, and is a
+complete intersection. Indeed $M$ is free, $M^n>0$, and the
+image of the exceptional set where the ideal is proper has
+dimension less than $n$.
+
+Tensor the Koszul resolution of this scheme by
+$\mathcal O_Z(K_Z+L+nM)\otimes\mathcal J(\Delta)$. It stays
+exact since the ideal is trivial near the zero scheme and the
+Koszul complex is locally split exact away from it. The vanishing
+above makes restriction onto the zero scheme surjective on
+sections. This supplies a nonzero section of $K_Z+L+nM$.
+Multiplying by the section of $nE$ proves the lemma.
+\end{proof}
+
+\subsection{Counting the successive restrictions}
+
+Which index controls the number of nonzero quotients in the
+filtration? For $n\ge2$ put
+\[
+             \tau=\sup\{t\ge0\mid K_Z-tM\text{ is big}\}.
+\]
+We have $1/a\le\tau<\infty$. In fact $K_Z-M/a$ is
+pseudo-effective, while intersection against an ample complete
+intersection curve bounds $\tau$ from above. By convexity, if
+$t>\tau$ then $K_Z-tM$ is not even pseudo-effective.
+
+The general divisor $S$ is smooth and irreducible by Bertini.
+It is of general type. The restriction $M|_S$ is big and nef,
+$E|_S$ is effective, and $aK_S\sim ((a+1)M+E)|_S$ by adjunction.
+Filter $H^0(Z,mK_Z)$ by the subspaces
+$H^0(Z,mK_Z-jS)$, included by multiplication by the $j$th
+power of the defining section of $S$. The rank of the restriction
+\[
+         H^0(Z,mK_Z-jS)\longrightarrow
+         H^0\big(S,mK_S-(m+j)M|_S\big)
+\]
+is the dimension of the $j$th quotient. It is at most $P_m(S)$
+since $M|_S$ has a nonzero section. Only $j\le m\tau$ can
+contribute. Thus
+\begin{equation}\label{tor:up}
+                     P_m(Z)\le(m\tau+1)P_m(S).
+\end{equation}
+
+For the lower bound let $s\ge8(na+1)$,
+$q=2a+1$ and $t=\lfloor s/(2q)\rfloor$. We claim that
+\begin{equation}\label{tor:down}
+                      P_s(Z)\ge(s\tau/4)P_t(S).
+\end{equation}
+Takayama's extension theorem, in the form of
+\cite[Theorem~5.1]{tor:extend}, applies with smooth divisor $S$,
+line bundle $M$, nef and big part $M$ and boundary zero.
+A general $S$ is not contained in the augmented base locus of
+$M$ since this is a fixed proper closed set. We therefore have
+a surjection
+\[
+ H^0\big(Z,t(K_Z+S+M)\big)
+                  \longrightarrow H^0\big(S,t(K_S+M|_S)\big).
+\]
+The right side contains a copy of $H^0(S,tK_S)$.
+
+For every integer $0\le j\le s\tau/4$, the divisor
+\[
+           L_j=\big(s-qt-(na+1)\big)K_Z-jM
+\]
+is big since $s-qt-(na+1)\ge3s/8>s/4$. By
+Lemma~\ref{tor:twist} there is a nonzero section of
+$(s-qt)K_Z-jM$. Multiply it by the section of $2tE$.
+This gives a section of the difference
+\[
+         sK_Z-jM-t(K_Z+2M).
+\]
+It can be chosen nonzero on $S$. To make the order of choices
+explicit, choose the finitely many multipliers first, using
+only the linear equivalence class $M$. Choose $S$ general
+afterwards. Identify $\mathcal O_Z(S)$ with $\mathcal O_Z(M)$.
+Multiplication on $S$ is injective on sections since $S$ is integral.
+Hence the $j$th restriction for $sK_Z$ has rank at least $P_t(S)$.
+Summing proves \eqref{tor:down}. Applying extension without the
+extra copy of $M$ would require a different positivity hypothesis.
+
+\begin{proof}[Proof of Theorem~\ref{tor:loss}]
+For curves of genus at least two take $B_1=C_1=2$ and
+$\gamma_1=2a_1$. Indeed $P_m=(2m-1)(g-1)$ for $m\ge2$,
+and the loss upon restriction is at most $\deg M\le2a_1(g-1)$.
+
+In higher dimension we may take
+\[
+ \begin{aligned}
+ B_n&=\max\{8(na_n+1),\,4(2a_n+1)B_{n-1}\},\\
+ C_n&=8C_{n-1}\big(4(2a_n+1)\big)^{n-1},
+       &\qquad \gamma_n&=a_nC_n/2 .
+ \end{aligned}
+\]
+For $m\ge s\ge B_n$ we have $t\ge s/(4q)\ge B_{n-1}$
+and $m\tau\ge1$. The induction hypothesis on $S$ gives
+\[
+             P_m(S)\le C_{n-1}(4qm/s)^{n-1}P_t(S).
+\]
+Combining \eqref{tor:up} and \eqref{tor:down} now gives the first
+inequality. For the second, the loss is just the rank of the
+zeroth restriction, at most $P_m(S)$. Set $s=m$ in the lower
+bound and the last induction estimate. The loss is at most
+\[
+         \frac{4C_{n-1}(4q)^{n-1}}{m\tau}\,P_m(Z)
+                           \le\frac{\gamma_n}{m}\,P_m(Z).
+\]
+All ranks needed here can be computed with a general $S$ chosen
+for the given pair $m,s$. The final numbers do not depend on $S$.
+\end{proof}
+
+In particular $P_s(Y)\ge s^n\operatorname{vol}(K_Y)/(n!C_n)$
+for $s\ge B_n$, by taking the upper limit in the first inequality.
+The constants in this proof are large. A direct restriction
+calculation on a given target is usually more useful for small $m$.
+
+\section{Two uniform recovery statements}\label{tor:uniform-pluri}
+\roadmap{What fraction of the sections suffices when the degree is fixed? What if we know the target but have no degree bound?}
+{For two unknown targets use the compositum of their fields. For a fixed target count embeddings over the field of ratios. The same restriction estimate controls both counts, with different thresholds.}
+
+Let $m\ge B_n$ and put $\epsilon=\gamma_n/m$ with the constants
+of Theorem~\ref{tor:loss}. We use the estimates when $\epsilon<1$.
+If $U_0\ne0$ has a field of ratios of index at least $r\ge2$,
+the lemma on reciprocals applied on $Z$ with $A=M$ gives
+\begin{equation}\label{tor:subsystem}
+       \frac{\dim U_0}{P_m(Y)}
+             \le \frac{1}{r}+\left(1-\frac{1}{r}\right)\epsilon .
+\end{equation}
+If the field of ratios has smaller transcendence degree than $n$,
+the bound is $\epsilon$. These inequalities hold for every
+subspace of the indicated size, including ones with a base locus.
+
+\begin{theorem}[Unknown target and known degree]\label{tor:unknown-d}
+Fix a smooth complex projective $X$. Let $f:X\dashrightarrow Y$
+be dominant with $Y$ a smooth projective $n$-fold of general type.
+Suppose the degree of the relative algebraic closure of
+$f^*\mathbb C(Y)$ in $\mathbb C(X)$ over $f^*\mathbb C(Y)$ is
+$d\ge2$. Let $p$ be the least prime divisor of $d$. Suppose
+\[
+    0\ne U\subset f^*H^0(Y,mK_Y),\qquad
+    \frac{\dim U}{P_m(Y)}>
+               \frac1p+\left(1-\frac1p\right)\frac{\gamma_n}{m},
+              \qquad m\ge B_n .
+\]
+Then $U$ and $d$ determine the arrow up to birational equivalence
+of targets among dominant maps to $n$-folds of this degree.
+The competing target need not satisfy a plurigenus bound or a
+separate hypothesis of general type. For smooth targets with ample
+canonical bundle the conclusion is up to isomorphism. When $d=1$,
+one nonzero pulled-back tensor suffices for any $m\ge1$,
+by Proposition~\ref{tor:contraction} below.
+\end{theorem}
+\begin{proof}
+Take ratios in the field of the source. This is possible because
+all the measured tensors are generically proportional. The
+resulting field $F$ has transcendence degree $n$ by
+\eqref{tor:subsystem} for arbitrarily large $r$. Let $D$ be its
+relative algebraic closure in $\mathbb C(X)$. All proposed
+target fields $K_i$ lie in this one finite extension of $F$,
+and $[D:K_i]=d$. For $d\ge2$, two distinct such fields $K_1,K_2$ satisfy
+\[
+    1<[K_1K_2:K_1]\mid d,\qquad
+    [K_1K_2:K_1]\le [K_2:F]=[K_1:F].
+\]
+Thus $[K_1:F]\ge p$. Applying \eqref{tor:subsystem} to the first
+target contradicts the strict inequality. Finally the canonical
+ring determines a smooth canonically polarized model.
+\end{proof}
+
+Although the hypothesis mentions $P_m(Y)$, no such number is needed
+to compare two realizations. It suffices that one of them meets
+the inequality. Without $d$, a fraction above
+$(1+\epsilon)/2$ forces the ratio field itself to be the first
+target field. Thus uniqueness without a degree holds among
+realizations that \emph{each} satisfy this latter condition.
+With unrestricted competitors one could replace a target by a
+nontrivial intermediate cover.
+
+\begin{theorem}[Fixed target and prescribed linear action]\label{tor:known-target}
+Fix $X,Y$ as above. Let $0\ne U_0\subset H^0(Y,mK_Y)$
+and let $u$ be a linear map from $U_0$ to
+$H^0(X,(\Omega_X^n)^{\otimes m})$. If $r\ge2$, $m\ge B_n$ and
+\[
+    \frac{\dim U_0}{P_m(Y)}>
+        \frac1r+\left(1-\frac1r\right)\frac{\gamma_n}{m},
+\]
+there are at most $r-1$ dominant rational maps $f:X\dashrightarrow Y$
+with $f^*|_{U_0}=u$. The same bound holds if an overall nonzero
+scalar is allowed. For $r=2$ this is uniqueness without a degree
+bound.
+\end{theorem}
+\begin{proof}
+If a realization exists, ratios of the observed values prescribe
+one embedding $F\hookrightarrow\mathbb C(X)$ of the field of
+ratios $F$ of $U_0$. Scalar multiplication cancels. By
+\eqref{tor:subsystem} one has $[\mathbb C(Y):F]<r$. Each
+realization is determined by the extension of the prescribed
+embedding to $\mathbb C(Y)$. There are at most $r-1$ such extensions.
+\end{proof}
+
+\subsection{Examples at the limiting fractions}
+
+Can the constant term $1/r$ be decreased while keeping an error
+tending to zero? Here unramified covers give exact proportions
+for every $m\ge2$, even on canonically polarized varieties.
+
+\begin{example}[A fixed target and arbitrarily many maps]\label{tor:fixed-sharp}
+Let $B$ be a curve of genus $b\ge2$ and let $C\to B$ be a connected
+cyclic \'etale cover of degree $r$. Choose a smooth canonically
+polarized $(n-1)$-fold $T$, taking a point if $n=1$. On
+$Y=C\times T$, the $r$ deck transformations over $B\times T$
+agree on pullbacks from $B\times T$. For $m\ge2$ the ratio
+of the two plurigenera is $1/r$ whenever $P_m(T)>0$. Indeed
+$g(C)-1=r(b-1)$ and the plurigenera multiply on products. We
+can take $T$ to be a product of curves of genus at least two.
+The maps give identical actions on this subspace even before
+dividing out by a scalar.
+\end{example}
+
+\begin{example}[An unknown target with the degree fixed]\label{tor:unknown-sharp}
+For any $d\ge2$ take two independent unramified cyclic covers
+$C_i\to B$ of degree $p$, the smallest prime dividing $d$.
+They exist by choosing independent characters of $H_1(B,\mathbb F_p)$.
+Their fibre product is connected. Let $C$ be a connected unramified
+cover of this fibre product of degree $d/p$, using the identity
+when $d=p$. The two projections give degree-$d$ maps
+\[
+                   C\times T\longrightarrow C_i\times T .
+\]
+Their fields are distinct inside the given source field, since
+they were distinct on the fibre product. On each target the
+sections coming from $B\times T$ constitute a fraction $1/p$ of
+all $m$-canonical sections. The two resulting subspaces on the
+source coincide. This proves optimality of the limiting constant
+for a fixed source, where target isomorphisms are allowed.
+\end{example}
+
+\subsection{The size of the error term}
+Are the terms in $1/m$ dispensable? A common branch divisor
+produces more sections than an unramified example. The following
+two constructions work for all sufficiently divisible $m$.
+They also explain why poles enter the next section.
+
+\begin{example}[A cyclic cover and its invariant tensors]\label{tor:branch-fixed}
+Let $B$ have genus $b\ge2$, choose a line bundle $L$ of
+sufficiently large degree $t>0$ and a reduced divisor
+$\Delta\in|L^r|$. Extract an $r$th root to obtain a smooth
+connected cyclic cover $C\to B$. A simple zero of the defining
+section gives total ramification and proves irreducibility by
+Eisenstein. Riemann--Hurwitz gives
+\[
+                2g(C)-2=r\big(2(b-1)+(r-1)t\big).
+\]
+For $r\mid m$, invariant $m$-canonical tensors are pullbacks of
+sections of $mK_B+(m(r-1)/r)\Delta$. Indeed an invariant tensor
+descends rationally by dividing by a rational tensor from $B$.
+At a branch point an order $a$ downstairs pulls back to
+$ra+m(r-1)$, and elsewhere no pole is allowed.
+Riemann--Roch gives the invariant dimension
+$(2m-1)(b-1)+m(r-1)t$. The fraction of all sections on $C$ is
+\begin{equation}\label{tor:branchfrac}
+     \frac1r+\frac{(r-1)t}
+                       {r(2m-1)\big(2(b-1)+(r-1)t\big)} .
+\end{equation}
+All $r$ deck transformations agree on this subspace. The excess
+over $1/r$ has order $1/m$. Products as in
+Example~\ref{tor:fixed-sharp} preserve this fraction.
+\end{example}
+
+\begin{example}[The same branch points on two different covers]\label{tor:branch-pair}
+Let $p$ be the least prime divisor of $d$ and take $r=p$ in the
+preceding example. Choose a nontrivial line bundle $N$ of order
+$p$ on $B$. Construct $C_1,C_2$ with the same branch divisor
+$\Delta$, using $L$ and $L\otimes N$. The two cyclic extensions
+of $\mathbb C(B)$ are distinct.
+
+To check this last claim write $L=\mathcal O_B(D)$ and
+$N=\mathcal O_B(E)$, and use rational equations $z_i^p=u_i$
+with principal divisors $\Delta-pD$ and $\Delta-p(D+E)$.
+If both extensions were the same then $z_2$ would be an
+eigenvector for their cyclic group, since $z_2^p$ is fixed.
+The eigenvectors are rational multiples of $z_1^j$ for
+$0\le j<p$. Orders at a point of $\Delta$ force $j=1$ modulo
+$p$. Then $u_2/u_1$ is a $p$th power and $-pE$ is $p$ times
+a principal divisor. Divisor groups are torsion free, so $E$
+is principal, a contradiction.
+
+Their compositum has degree $p^2$. Use its smooth projective
+curve, equivalently the normalization of the fibre product,
+and then take a connected unramified cover of degree $d/p$.
+The resulting two degree-$d$ projections to the $C_i$ have
+distinct fields. The space of tensors from $B$ in the preceding
+example has the same pullback along both projections, since the
+two composites to $B$ agree. Its fraction on each target is
+\eqref{tor:branchfrac} with $r=p$. This proves, in every
+dimension by taking products, that the error term in
+Theorem~\ref{tor:unknown-d} cannot be replaced by $o(1/m)$
+for any fixed $d\ge2$.
+\end{example}
+
+\section{Testing which fields carry the measured tensors}\label{tor:poles-test}
+\roadmap{Below the uniqueness threshold, what can we decide without knowing even one target?}
+{First test proportionality and transcendence degree on the source. Then use a rational generator of the canonical bundle on the ratio field. A single extra coefficient gives the minimal field of rational descent. The poles of the tensors decide which intermediate fields give regular descent.}
+
+Fix $n,m\ge1$ and a nonzero vector space
+$U\subset H^0(X,(\Omega_X^n)^{\otimes m})$ with basis
+$\sigma_0,\ldots,\sigma_{l-1}$. We seek dominant rational maps
+to smooth $n$-folds carrying the space $U$ as pullbacks of regular
+$m$-canonical forms. If the sections are not proportional over
+$\mathbb C(X)$ there is no answer. Otherwise write
+$\sigma_i=r_i\sigma_0$ and $F=\mathbb C(r_1,\ldots,r_{l-1})$.
+We treat the case $\operatorname{trdeg}_{\mathbb C} F=n$.
+A higher transcendence degree rules out any answer and the lower
+rank case is outside this test.
+
+Choose a transcendence basis $z_1,\ldots,z_n$ of $F$ and put
+$\eta=dz_1\wedge\cdots\wedge dz_n$. Test whether
+\[
+                     \sigma_0=v\,\eta^{\otimes m}
+            \quad\text{for a rational function }v\in\mathbb C(X)
+            \quad\text{algebraic over }F .
+\]
+Failure again rules out any answer. Let $K_0=F(v)$ and let $D$
+be the relative algebraic closure of $F$ in $\mathbb C(X)$.
+Changing the transcendence basis multiplies $v$ by a nonzero
+element of $F$. Changing the basis of $U$ preserves $F$ and
+multiplies $v$ by another such element. Thus both fields are
+intrinsic.
+
+\begin{proposition}[A finite test including poles]\label{tor:finite-poles}
+Under the stated tests the birational answers correspond exactly
+to the intermediate fields $K_0\subseteq K\subseteq D$ on whose
+smooth projective models all the rational tensors
+\[
+                    r_i v\,\eta^{\otimes m}\qquad (r_0=1)
+\]
+have nonnegative order on every prime divisor. It suffices to
+test a single smooth projective model of each field. The list is
+nonempty precisely when $D$ passes. If one wants degree $d$, keep
+just the fields with $[D:K]=d$.
+\end{proposition}
+\begin{proof}
+The field of every answer contains the ratios and the coefficient,
+by expressing rational top forms in the basis $\eta$. Conversely,
+every indicated inclusion of fields gives a dominant rational map
+from $X$. On a smooth model the finitely many tensors are regular
+precisely if their polar divisors vanish. Regularity then persists
+on every smooth projective model, by pulling back on a common
+resolution and using regularity in codimension one. It also
+persists upon enlarging the field inside $D$, by pullback along
+a dominant rational map. This proves the criterion with $D$.
+Finiteness follows from separability of the finite extension
+$D/K_0$. The degree assertion follows by taking relative algebraic
+closures.
+\end{proof}
+
+\subsection{Why rational descent alone fails}
+
+Where can the extra poles come from? Under a finite map of smooth
+curves, the order $a$ of a rational $m$-differential pulls back at a
+point of ramification index $e$ to
+\[
+                            ea+m(e-1).
+\]
+This follows by writing a parameter downstairs as the $e$th power
+of a parameter upstairs. The same formula works for top tensors
+at divisors lying over divisors in characteristic zero. A pole of
+a one-form survives every finite cover. For $m>1$ a small pole can
+disappear. The formula also proves the assertion about invariant
+tensors on the double cover in the preceding section.
+
+\begin{example}[A rational base carrying no regular tensors]\label{tor:pole-example}
+Let $X$ be the smooth projective model of $y^2=P(x)$ where
+$P$ is squarefree of degree six. The quadratic differentials
+$(dx/y)^2$ and $x(dx/y)^2$ are holomorphic. The ratio field and
+$K_0$ are both $\mathbb C(x)$. Downstairs the first tensor is
+$(dx)^2/P(x)$ and has simple poles at the roots of $P$.
+The model $\mathbb P^1$ fails the pole test. The quadratic
+extension $\mathbb C(X)$ passes. This is a case where the
+smallest rational field is different from the smallest field
+supporting regular tensors.
+\end{example}
+
+For $m>1$ the measured subspace can carry ramification information
+in addition to its field of ratios. For example, if the rational
+base is a smooth curve $B$ and the minimum order of the measured
+tensors at $b\in B$ satisfies $-m<a_b<0$, then every candidate
+cover must have
+\[
+                  e\ge\left\lceil\frac{m}{m+a_b}\right\rceil
+\]
+at every point above $b$. If $a_b\le-m$ no finite cover will
+work. For $a_b>-m$ the displayed tests at the finitely many poles
+are sufficient. In higher dimension exceptional divisors on a
+resolution may also have to be tested. The proposition includes
+them by working on a smooth projective model of the candidate.
+
+\section{One tensor and connected fibres}\label{tor:one-tensor}
+\roadmap{What is still recoverable if the ratios have small transcendence degree, or if only a single nonzero tensor is given?}
+{Contract the tensor with rational vector fields. Their common constants recover a relatively algebraically closed field, even if there are no nonconstant ratios. This identifies the base with connected general fibres and reduces the lower-rank case to the finite part.}
+
+Let $Q=\mathbb C(X)$ and $0\ne\sigma\in
+H^0(X,(\Omega_X^n)^{\otimes m})$. Write
+\[
+ V_\sigma=\{\partial\in\operatorname{Der}_{\mathbb C}Q
+                    \mid \iota^{(1)}_{\partial}\sigma=0\},
+       \qquad D_\sigma=\{h\in Q\mid \partial h=0
+                             \text{ for every }\partial\in V_\sigma\}.
+\]
+The superscript on the contraction means that it acts on the first
+exterior factor of the tensor. We need no ratios of different
+sections. The space $V_\sigma$ depends only on the rational line
+spanned by $\sigma$.
+
+\begin{proposition}[Recovery by contraction]\label{tor:contraction}
+Suppose $\sigma$ comes from a nonzero $m$-canonical form by a
+dominant rational map $f:X\dashrightarrow Y$ to a smooth projective
+$n$-fold. Then $D_\sigma$ is the relative algebraic closure of
+$f^*\mathbb C(Y)$ in $Q$. Thus for maps of Stein degree one the
+single rational line of $\sigma$ determines the arrow up to
+birational equivalence of targets, for every $m\ge1$.
+\end{proposition}
+\begin{proof}
+Write $K=f^*\mathbb C(Y)$ and choose a transcendence basis
+$z_1,\ldots,z_n$ of $K$. The tensor is a nonzero rational multiple
+of $(dz_1\wedge\cdots\wedge dz_n)^{\otimes m}$. Contracting the
+first factor gives zero precisely when all $\partial z_i$ vanish,
+by independence of the differentials. In characteristic zero
+these derivations are exactly $\operatorname{Der}_K Q$.
+They kill every element algebraic over $K$. A transcendental
+element can be included in a transcendence basis of $Q/K$.
+The partial derivative in that coordinate extends uniquely over
+the remaining finite separable extension, and does not kill it.
+This proves the proposition.
+\end{proof}
+
+\begin{corollary}[Existence without a ratio condition]\label{tor:one-test}
+For $0\ne U\subset H^0(X,(\Omega_X^n)^{\otimes m})$, choose a
+nonzero $\sigma\in U$. There exists a dominant rational map to
+a smooth projective $n$-fold from which all these tensors descend
+regularly if and only if the following tests hold.
+\begin{enumerate}
+\item $D_\sigma$ has transcendence degree $n$.
+\item Every member of a basis of $U$ comes from a rational
+$m$-canonical form over $D_\sigma$.
+\item On one smooth projective model of $D_\sigma$ those
+rational forms have no poles.
+\end{enumerate}
+In this case there is always such a map with connected general
+fibres, unique up to birational equivalence of targets.
+\end{corollary}
+\begin{proof}
+Every subfield of $Q$ containing $\mathbb C$ is finitely
+generated over $\mathbb C$. Indeed it is algebraic over the
+field generated by a transcendence basis and lies in the finite
+relative algebraic closure of that field in $Q$. Thus smooth
+projective models exist. If an answer exists, the proposition
+recovers its relative algebraic closure. Passing to that finite
+extension preserves regularity by pullback on smooth models.
+Conversely the tests give the required map to a model of
+$D_\sigma$. The constants of any set of derivations in
+characteristic zero are relatively algebraically closed.
+Consequently the finite part of the Stein factorization after
+resolution has degree one, and the proposition proves uniqueness.
+\end{proof}
+
+When the ratio field has transcendence degree $n$, its relative
+algebraic closure gives the same $D_\sigma$ for every realizable
+system. The two constructions then recover opposite ends of
+the finite extension in Proposition~\ref{tor:finite-poles}.
+When the rank drops, the upper field survives, but the possible
+target fields inside it need not form a finite list.
+
+\begin{example}[Infinitely many finite quotients with one common top form]\label{tor:moving-quotients}
+Let $A=E^3$ for a complex elliptic curve $E$. Fix a nonzero
+point $c$ of order two on $E$. For $a\in E$ define
+\[
+              \sigma_a(x,y,z)=(a-x,-y,z+c).
+\]
+These involutions are fixed point free by the last coordinate.
+They preserve the product of three invariant differentials in
+top exterior degree since the two negative signs cancel.
+The quotients $A\to A/\langle\sigma_a\rangle$ are finite étale
+of degree two with smooth projective targets. The common volume
+form descends to every quotient by étale descent. The fields are
+distinct since a quadratic extension has a unique nonidentity
+automorphism. Here contraction recovers $\mathbb C(A)$, the
+same upper field for every map. With the source fixed there
+are infinitely many target fields. Translations of the source
+conjugate these actions, so the example also records the effect
+of allowing changes on the source.
+\end{example}
+
+The degree-one assertion and the examples concern a given source.
+To use them in a global period problem with unknown source one
+still needs to reconstruct that source, together with the specified
+tensor data. The curve argument of Chapter~\ref{chap:torcurves}
+has this extra step built in.

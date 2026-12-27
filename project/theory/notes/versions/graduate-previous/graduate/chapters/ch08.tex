@@ -1,0 +1,380 @@
+\lead{On $\PP^1\times\PP^1$ the map $(z,w)\mapsto(-w,z)$ has
+order four. A divisor class records only the interchange of the two
+rulings. How much information is lost in passing from an automorphism
+to its action on cohomology? We will encounter three separate losses,
+caused by connected families, by discarding torsion, and by forgetting
+which generator acts.}
+
+\topic{1}
+\roadmap{How large can the kernel of an automorphism action on rational cohomology be?}
+{First remove the identity component by a homotopy. Then
+bound the remaining components using the graph of an
+automorphism and a single ample class. A quotient of two
+elliptic curves will show why components can remain.}
+
+
+Let $X$ be a smooth connected complex projective variety. Write
+$\operatorname{Aut}^0(X)$ for the identity component\ix{identity component}
+of its automorphism group. To obtain a left representation we use
+\[
+ \rho_X(u)=(u^{-1})^*\quad\text{on}\quad
+                   H^*(X,\QQ)=\bigoplus_j H^j(X,\QQ).
+\]
+For individual maps we will usually compute $u^*$ itself. In
+particular the product $uv=u\circ v$ acts by $v^*u^*$ on pullbacks.
+The cohomological kernel\ix{cohomological kernel} is
+$A_X=\ker\rho_X$. It is precisely the set of automorphisms with
+the same rational pullback as the identity.
+
+Why should the kernel contain a whole connected component?
+Choose a path $u_t$ of automorphisms. The map
+$(t,x)\mapsto u_t(x)$ is a homotopy. It identifies the actions at
+the two endpoints on cohomology with \emph{any} constant coefficients.
+Each connected component of the automorphism scheme is path connected
+in the complex topology. Thus
+\[
+                       \operatorname{Aut}^0(X)\subseteq A_X .
+\]
+The identity component can already be very large. Every projective
+linear transformation of $\PP^n$ induces the identity on cohomology.
+It preserves the hyperplane class, and that class generates the
+cohomology ring. On an abelian variety every translation belongs to
+the identity component.
+
+\begin{proposition}\label{txt:srfkernel}
+The subgroup $A_X$ is a union of finitely many connected components
+of $\operatorname{Aut}(X)$. More generally the stabilizer of any
+ample rational numerical divisor class has this property.
+\end{proposition}
+\begin{proof}
+Choose a very ample line bundle $L$ representing a positive
+integral multiple of the prescribed class. For $u$ in
+its numerical stabilizer the line bundle $L\boxtimes L$ restricts on
+the graph of $u$ to $L\otimes u^*L$, numerically equivalent to $L^2$.
+Riemann--Roch gives the same Hilbert polynomial for every such graph.
+The scheme of graphs of isomorphisms is open in the corresponding
+projective Hilbert scheme, as in Chapter~\ref{ch:4}. It is of finite
+type and has finitely many connected components. Within each of them
+pullback of a divisor class is locally constant modulo numerical
+equivalence. This proves the assertion about the stabilizer and then
+about $A_X$, since rational cohomology detects the intersection
+numbers of divisors with curves.
+\end{proof}
+
+In particular, if $H^0(X,T_X)=0$, the identity component is a point
+and $A_X$ is finite. The quotient $A_X/\operatorname{Aut}^0(X)$
+is finite even in the presence of vector fields. Can this
+quotient be nontrivial? We build an element by descending a
+translation but arranging that most translations do not descend.
+
+\begin{example}[A translation outside the identity component]
+\label{txt:srfbiell}
+Write two elliptic curves as
+\[
+ E=\CC/(\ZZ+\tau\ZZ),\qquad F=\CC/(\ZZ+\omega\ZZ),
+ \qquad \operatorname{Im}\tau,\operatorname{Im}\omega>0 .
+\]
+Use $a=1/2$ on $E$ and $b=1/2$ on $F$. The free involution
+$\delta(z,w)=(z+a,-w)$ gives a smooth surface
+$S=(E\times F)/\langle\delta\rangle$. Translation by $b$ in the
+second factor commutes with $\delta$, since $2b=0$. Denote the
+induced involution on $S$ by $s$.
+
+The pullback from $S$ to $E\times F$ is injective over $\QQ$ by
+the trace of the degree-two covering. Translation upstairs is
+homotopic to the identity, so $s$ acts trivially on $H^*(S,\QQ)$.
+To find the identity component, lift vector fields through the
+\'etale cover. The fields on the product are the constant ones,
+and the invariant ones are exactly the constants in the $E$ direction.
+Thus $h^0(S,T_S)=1$. Translations in $E$ induce a connected
+one-dimensional subgroup of $\operatorname{Aut}(S)$. This subgroup
+is closed by properness and fills the identity component. No such
+translation induces $s$. Two lifts of the same map to this connected
+double cover differ by a deck transformation, and translating $w$
+by $b$ is neither the identity nor inversion on $F$. Hence
+$s\in A_S\setminus\operatorname{Aut}^0(S)$.
+\end{example}
+
+\topic{2}
+\roadmap{Does a trivial action on rational cohomology imply a trivial integral action?}
+{Compute the fundamental group of the quotient surface and
+abelianize. A free generator may change by a torsion class.
+Then use cyclotomic polynomials and traces of powers to
+describe exactly what survives over the rationals.}
+
+
+We will revisit the involution $s$ on the preceding surface
+$S$ using integral coefficients. First isolate the information
+that the previous calculation could see. For each $j$ there
+is an integral lattice\ix{integral lattice}
+\[
+                     \Lambda^j=H^j(X,\ZZ)/\mathrm{torsion}.
+\]
+A map acts trivially on rational cohomology exactly when it fixes
+each of these lattices pointwise. For a smooth surface, cup product
+and integration give a unimodular symmetric form on $\Lambda^2$.
+An automorphism preserves this form, the Hodge decomposition, the
+canonical class $c_1(K_X)$ and the ample cone. Preserving
+the entire cone as a set allows a matrix to move individual
+ample classes. The finiteness argument in Proposition~\ref{txt:srfkernel}
+used a fixed ample class. In Chapter~\ref{ch:13} we will also
+have control of a positive class from the canonical divisor.
+
+What did the passage to $\Lambda^j$ discard? An automorphism may
+act nontrivially on the torsion subgroup. There is also a less
+visible possibility. It may fix the torsion subgroup and the free
+quotient separately, while changing lifts of free generators by
+torsion elements.
+
+\begin{example}[The integral action of $s$]
+Continue Example~\ref{txt:srfbiell}. The universal cover of $S$
+is $\CC^2$. Its covering group is generated by
+\[
+ \begin{array}{ll}
+  A(z,w)=(z+1/2,-w),& B(z,w)=(z+\tau,w),\\
+  C(z,w)=(z,w+1),& D(z,w)=(z,w+\omega).
+ \end{array}
+\]
+Here $A^2$ supplies translation by $1$ on the first factor. The
+generators commute except that $A$ conjugates $C,D$ to their
+inverses. These are all the relations. Every word can be written
+$A^i B^j C^k D^l$, and the two coordinates recover the exponents
+uniquely. Abelianizing gives
+\[
+             H_1(S,\ZZ)=\ZZ A\oplus\ZZ B\oplus
+                       (\ZZ/2)C\oplus(\ZZ/2)D .
+\]
+Conjugation by the lift $(z,w)\mapsto(z,w+1/2)$ takes $A$ to
+$CA$ and fixes $B,C,D$. Thus $s$ acts nontrivially on integral
+homology. Poincar\'e duality identifies this change with a
+nontrivial action on $H^3(S,\ZZ)$. The torsion subgroup and the free quotient in the displayed
+formula are fixed pointwise. Modulo two the same calculation
+detects $s$ because $C$ survives in $H_1(S,\ZZ/2)$. Thus we
+can even detect this failure by a change of field.
+\end{example}
+
+\subsection*{Reconstructing the rational character}
+How many traces must we know to determine the representation
+of a cyclic group over $\QQ$? Let $u$ have finite order $m$. The rational transformation
+$T=u^*|H^j(X,\QQ)$ satisfies $T^m=1$. Since $t^m-1$ has simple roots,
+$T$ is diagonalizable over $\CC$. Over $\QQ$ its characteristic
+polynomial is a product of cyclotomic polynomials\ix{cyclotomic polynomial}
+\[
+                         \prod_{d\mid m}\Phi_d(t)^{a_d}.
+\]
+Every primitive $d$th root occurs with the same multiplicity $a_d$.
+Consequently $\sum_{d\mid m}a_d\varphi(d)=b_j(X)$, where
+$\varphi$ is Euler's function. For instance a primitive seventh
+root requires at least six dimensions, even though over $\CC$ it can
+be written on a single line.
+
+The character\ix{character of a representation} records more than
+the trace of one generator. If $\zeta=\exp(2\pi i/m)$, the operator
+\[
+                  P_r=\frac1m\sum_{k=0}^{m-1}\zeta^{-rk}T^k
+\]
+is the projector onto the $\zeta^r$-eigenspace. Indeed on a vector
+of weight $\zeta^a$ it acts by the average of the powers of
+$\zeta^{a-r}$. Taking the trace recovers each multiplicity from
+the list of traces. For a quick check, in dimension four the
+spectra
+\[
+        (1,1,\zeta_3,\zeta_3^{-1}),\qquad
+        (1,-1,\zeta_6,\zeta_6^{-1})
+\]
+both have trace one, where $\zeta_j=\exp(2\pi i/j)$. Their cubes have
+traces four and minus two respectively. In a geometric application
+the traces of powers often come from fixed sets of quite different
+dimensions.
+
+\topic{3}
+\roadmap{How many generators of a cyclic action induce the same operator?}
+{Read the order of the operator from its eigenvalues in all
+degrees. Count units with a prescribed residue modulo that
+order, keeping it distinct from the order of the automorphism.}
+
+
+Call $m$ the geometric order\ix{geometric order} of $u$ and $r$
+the order of $u^*$ on total rational cohomology. If $m$ is finite,
+then $r$ divides $m$. From the cyclotomic factorizations in all
+degrees, $r$ is the least common multiple of the indices $d$ that
+actually occur. In particular, if the total Betti number is $b$,
+then $r$ divides
+\[
+                 \operatorname{lcm}\{d\ge1:\varphi(d)\le b\}.
+\]
+The set is finite. For example, the prime power formula for
+$\varphi$ gives $\varphi(d)^2\ge d/2$ on multiplying over the
+prime factors. One should expect such a bound for the order
+of the representation. Translations by torsion points on a fixed
+elliptic curve show why geometric orders can still be arbitrarily
+large.
+
+\begin{proposition}[Counting markings]\label{txt:srfmarkings}
+For a fixed cyclic group $\langle u\rangle$ of order $m$,
+let $r$ be the order of $u^*$ on $H^*(X,\QQ)$. Then
+\[
+       \langle u\rangle\cap A_X=\langle u^r\rangle .
+\]
+Exactly $\varphi(m)/\varphi(r)$ of its generators have action
+$u^*$, with $\varphi(1)=1$.
+\end{proposition}
+\begin{proof}
+The equation $(u^k)^*=1$ is equivalent to $r\mid k$.
+The generators are indexed by units $k$ modulo $m$, and their
+action equals $u^*$ if and only if $k\equiv1\pmod r$.
+The reduction homomorphism
+$(\ZZ/m)^\times\to(\ZZ/r)^\times$ is onto. Lift a given unit
+one prime at a time, prescribing $1$ at prime powers supported
+outside $r$, and apply the Chinese remainder theorem. Count the
+kernel.
+\end{proof}
+
+Return to the opening example. Write $H_1,H_2$ for the two ruling
+classes on $\PP^1\times\PP^1$. Their squares are zero and
+$H_1H_2=1$. Both $u(z,w)=(-w,z)$ and its inverse interchange
+$H_1,H_2$. All other cohomology is generated by $1$ and
+$H_1H_2$, so $r=2$. Meanwhile $u^2(z,w)=(-z,-w)$ and $m=4$.
+The two generators give exactly the same pullback.
+They even give points of the same connected component of
+$\operatorname{Aut}(\PP^1\times\PP^1)$, since they differ by
+the product of two projective transformations. Even if we
+recover the cyclic subgroup itself, choosing an isomorphism from
+an abstract cyclic group to it amounts to choosing a
+generator\ix{marked group action}. This extra choice is a marking.
+
+\subsection*{Detecting the identity with one trace}
+When does a single number determine that every eigenvalue
+is one? For an operator
+of finite order on a $b$-dimensional complex vector space,
+$\operatorname{Tr}(T)=b$ forces $T=1$. Each eigenvalue has real
+part at most one, and equality in the sum makes every eigenvalue
+one. When all odd Betti numbers vanish, the alternating topological
+trace is the ordinary trace on the total space. Chapter~\ref{ch:9}
+will turn the criterion into a test on fixed loci. When odd
+cohomology occurs, cancellation needs separate attention.
+
+\topic{4}
+\roadmap{How do we recognize the information that descends to a finite quotient?}
+{Average the action on rational cohomology and compare the
+projector with the integral invariant lattice. For a line
+bundle, test the stabilizer on each fibre as well.}
+
+
+Let a finite group $G$ act on $X$, and let $\pi:X\to Y=X/G$
+be the quotient. Its construction is reviewed in Chapter~\ref{ch:10}.
+In the following assertion $Y$ may be singular and the action
+may have fixed points.
+
+\begin{theorem}[Cohomology of the quotient]\label{txt:srfquotcoh}
+Let $G$ be a finite group of automorphisms of a smooth
+projective complex variety $X$, with quotient $\pi:X\to Y$.
+Pullback identifies $H^*(Y,\QQ)$ with $H^*(X,\QQ)^G$ as a graded
+ring. The averaging projector\ix{averaging projector}
+\[
+                    P_G=\frac{1}{|G|}\sum_{g\in G}g^*
+\]
+is self-adjoint for the Poincar\'e pairing on total cohomology.
+\end{theorem}
+\begin{proof}
+The stalk of $\pi_*\QQ_X$ is the space of functions on the finite
+fiber, and the higher direct images vanish by proper base change.
+The fiber is one orbit, so the invariant subsheaf is $\QQ_Y$.
+Averaging splits off this subsheaf. The same projector acts on
+cohomology, since taking cohomology preserves a direct sum.
+This gives the identification, with products preserved by
+pullback. For the pairing, the adjoint of $g^*$ is $(g^{-1})^*$
+by change of variables. Inversion permutes $G$.
+\end{proof}
+
+Suppose a second automorphism $v$ of $X$ is given. To decide
+whether $\pi v$ and $\pi$ induce the same action, test
+\[
+                              v^*P_G=P_G .
+\]
+This equation says that $v^*$ fixes every vector in the image of
+$\pi^*$. Merely preserving that subspace would allow a nontrivial
+action on it. In particular an element normalizing $G$ always
+preserves the subspace and can still induce a nontrivial map on
+the quotient cohomology. For $G=\{1,s\}$ the invariant subspace
+determines $s^*$ completely, since $s^*=2P_G-1$ and the kernel of
+$P_G$ is the orthogonal complement of its image. To recover $s$
+as a geometric automorphism one still has to account for $A_X$.
+
+\subsection*{Where does the denominator occur?}
+Over $\ZZ$, averaging need not carry a lattice into itself.
+The size of the possible failure can be read in its dual. Suppose a finite group acts by isometries of a
+unimodular lattice $\Lambda$ and put $M=\Lambda^G$. Then $M$ is
+primitive, meaning that $\Lambda/M$ is torsion-free. Indeed a
+vector with a nonzero multiple fixed is itself fixed. The
+restricted form on $M$ is nondegenerate over $\QQ$, by the
+self-adjoint projector argument. Define the dual lattice and
+its discriminant group\ix{discriminant group} by
+\[
+        M^\vee=\{x\in M\otimes\QQ:(x,M)\subseteq\ZZ\},
+        \qquad D(M)=M^\vee/M .
+\]
+Every element of $D(M)$ is killed by $|G|$. To see this, a
+functional on $M$ extends integrally to $\Lambda$ by primitivity.
+Unimodularity represents the extension by some $v\in\Lambda$.
+Then $P_Gv$ represents the original functional in $M^\vee$,
+and $|G|P_Gv$ lies in $M$. On $\PP^1\times\PP^1$ the interchange
+of the rulings fixes the rank-one lattice generated by $H_1+H_2$,
+of square two. The class $(H_1+H_2)/2=P_GH_1$ generates the
+discriminant group modulo the fixed lattice. The two eigenvectors
+$H_1+H_2$ and $H_1-H_2$ span a sublattice of index two in
+$H^2(X,\ZZ)$. An integral calculation must keep track of this
+index even after finding the two rational eigenspaces.
+
+\subsection*{Which invariant line bundles descend?}
+Here the new issue is the action of the stabilizer of a point.
+We use descent\ix{descent of a line bundle} for a finite group
+over $\CC$.
+An invariant line bundle $L$ admits isomorphisms $g^*L\simeq L$.
+A linearization\ix{linearization of a line bundle} is a compatible
+choice of these isomorphisms satisfying the group law. Even after
+making that choice, descent as a line bundle on $Y$ requires that
+each point stabilizer act trivially on the corresponding fiber.
+Necessity follows from the definition of pullback. For sufficiency,
+near a finite orbit choose nonzero compatible fiber vectors.
+Lift them simultaneously to a section on the inverse image of an affine neighbourhood
+downstairs. This inverse image is affine by finiteness, so the
+Chinese remainder theorem applies to the module of sections. Average the section. It retains the prescribed values and
+is invariant. Properness lets us shrink downstairs until it is a
+frame. Ratios of any two such frames are invariant invertible
+functions, so they descend and glue the desired bundle.
+
+For instance $[X:Z]\mapsto[-X:Z]$ on $\PP^1$ has quotient
+$[X:Z]\mapsto[X^2:Z^2]$. The class of $\cO(1)$ is invariant.
+Its usual linearization has opposite signs at the two fixed
+points. Twisting by the nontrivial character changes both signs
+and leaves one negative. The degree calculation agrees with the
+fiber test, since every pullback from the quotient has even degree.
+The square $\cO(2)$ descends. Over $\QQ$ division of the degree
+by two was available in the cohomological calculation.
+
+\begin{problems}
+\item\label{problem:8.1} Show that for an abelian variety $A$ every automorphism
+acting trivially on $H^1(A,\QQ)$ is a translation. Use a lift
+to the vector space covering $A$, and explain why its derivative
+is constant.
+\item\worked{8.2} Classify the possible characteristic polynomials of a
+finite-order rational transformation on a three-dimensional space
+fixing a specified nonzero vector. Which orders can occur?
+\item\label{problem:8.3} For the surface of Example~\ref{txt:srfbiell} compute the
+rational Betti numbers by taking invariants on $E\times F$.
+Find the subgroup of translations of $F$ descending to $S$.
+\item\label{problem:8.4} Let $G$ act freely on a connected variety and let $L$ be
+a line bundle. Construct a natural $G$-linearization of
+$\bigotimes_{g\in G}g^*L$. Deduce that if the class of $L$ is
+$G$-invariant, the bundle $L^{|G|}$ descends to the quotient.
+\end{problems}
+\hint{2}{Remove one factor $t-1$. The remaining quadratic is a
+product of two linear cyclotomic factors or is $\Phi_3,\Phi_4$
+or $\Phi_6$. The resulting orders are $1,2,3,4,6$.}
+\reading{Serre \cite{txt:srfRep} develops the character and
+projector methods used here. For the surface families underlying
+Example~\ref{txt:srfbiell}, see \cite{txt:srfBeauville}.
+The relation between averaging, the choice of a generator, and
+the fixed points of a whole coset is developed in
+\supp{srf:coset} and \supp{srf:mark}.}

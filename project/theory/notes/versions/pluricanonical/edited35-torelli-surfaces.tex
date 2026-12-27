@@ -1,0 +1,2206 @@
+\section{A surface from the periods of one curve}
+\label{st:surface}
+\roadmap{Can one recover a smooth projective surface from the
+principally polarized Jacobian of a single smooth curve on it?}
+{Write the curve as a high multiple of a very ample divisor.
+A pencil on a second embedding of the curve gives an unstable
+rank-two bundle on the first surface. We vary the base points of
+the pencil to remove a possible error in the Picard group, then
+extend the embedding and compare degrees.}
+
+Work over $\mathbb C$. All varieties in this chapter are smooth,
+connected and projective unless otherwise stated. We write line
+bundles additively. The marking used here consists of a smooth
+divisor $C\in|mH|$, where $H$ is very ample. Initially the period data retain
+the integer $m$ and the polarized integral Hodge structure
+of $H^1(C)$, equivalently the principally polarized Jacobian $JC$.
+They contain neither the inclusion of $C$ nor the line bundle
+$H|_C$.
+
+A weight-one marking is especially useful when $p_g=q=0$. Then
+the rational Hodge structure in degree two has just one Hodge
+type and the odd cohomology vanishes. The periods of the surface
+alone have no room to vary locally. Even surfaces of general type
+with $p_g>0$ can have positive-dimensional fibres of the
+degree-two period map, as in the constructions of Bauer and
+Catanese \cite[Theorem~3.8]{st:bc}. The result below concerns an enlarged
+moduli problem, in which the marked curve itself may vary.
+
+\begin{theorem}[Extension from an abstract curve]\label{st:extend}
+Let $H_i$ be very ample on a surface $S_i$ and
+$C_i\in|mH_i|$ smooth and connected, for $i=1,2$. Put
+$d_i=H_i^2$. Suppose
+\[
+                    m\ge4,\qquad m>\min(d_1,d_2).
+\]
+Every isomorphism $C_1\to C_2$ extends to a unique isomorphism
+$u:S_1\to S_2$. In particular $d_1=d_2$ and
+$u^*H_2-H_1\in\operatorname{Pic}(S_1)[m]$.
+\end{theorem}
+
+\begin{corollary}[Global Torelli with one curve]\label{st:ppav}
+If $C\in|mH|$ is as above with $m\ge4$ and $m>H^2$, the data
+$(m,JC,\lambda_C)$ determine $(S,C)$ up to isomorphism among all
+such presentations with the same $m$. A competing presentation
+need not have a prescribed degree. There are at most
+$|\operatorname{Pic}(S)[m]|$ possibilities for the polarization
+class. Moreover
+\[
+       \operatorname{Aut}(S,C)
+          \ \xrightarrow{\ \sim\ }\ \operatorname{Aut}(C).
+\]
+Here $\operatorname{Aut}(S,C)$ preserves the curve as a set.
+\end{corollary}
+\begin{proof}
+The curve is nonhyperelliptic of genus at least three by the
+adjoint calculation below. Apply the classical Torelli theorem
+\cite[Theorem~12.1]{gen:milnejac} and Theorem~\ref{st:extend}.
+The sign in passing from a polarized Jacobian isomorphism to a
+curve isomorphism has no effect on the assertion about objects.
+The possible roots of $\mathcal O_S(C)$ differ by $m$-torsion.
+\end{proof}
+
+The focus here is extension of a specified isomorphism. For a
+different reconstruction problem, Mukai's programme asks for a
+moduli space of bundles on the curve from which one can recover
+a K3 surface. Cheng, Li and Wu
+\cite[Theorem~1.1]{st:clw} obtain such a result for nonprimitive
+curves on K3 surfaces of Picard number one under hypotheses on
+the genus and the multiple. We make no Picard number assumption
+and require no canonical class condition. The numerical inequality
+in Theorem~\ref{st:extend} is a uniform sufficient condition.
+We will see why equality cannot be allowed in general.
+
+\subsection{Projection and adjunction}
+
+We need two elementary consequences of a projective embedding.
+Low-degree equations will force a rational extension of the map
+on the curve to land on the desired surface. Adjoint sections will
+let us distinguish two moving points on the curve even after
+quotienting its Jacobian by the contribution from the surface.
+
+\begin{lemma}\label{st:projection}
+Let $Y\subset\mathbb P^r$ have dimension $n$ and degree $d$,
+with hyperplane class $H$. Equations of degrees at most $d$
+cut out $Y$ set-theoretically and their differentials span the
+conormal space at every point of $Y$. In particular
+$\mathcal N^*_{Y/\mathbb P^r}(dH)$ is globally generated.
+If $n=2$, $P$ is nef and $B\subset Y$ is an integral curve, then
+\[
+                         PB\le (PH)(HB).
+\]
+\end{lemma}
+\begin{proof}
+For the equations we may assume $r>n$, the hypersurface case
+being immediate. For a point outside $Y$ choose a linear
+projection to $\mathbb P^{n+1}$ whose centre misses the cone
+joining that point to $Y$. For $y\in Y$ and a tangent vector
+of the ambient space outside $T_yY$, choose the centre to avoid
+both the closed cone of secants through $y$ and the projective
+span of the embedded tangent space and the specified direction.
+The sets to avoid have dimension at most $n+1$, and the centre
+has dimension $r-n-2$.
+
+The projection is finite on $Y$ since its hyperplane class pulls
+back to $H$. Its image is a hypersurface of degree at most $d$
+by the degree formula. In the first construction the image misses
+the projected point. In the second the fibre over the projected
+$y$ is a single reduced point, by injectivity of the differential
+and the choice of centre. Locally the map onto the image is an
+isomorphism there. Indeed its finite direct image is generated by
+$1$ at that point by Nakayama's lemma. The image is therefore
+smooth there and the given direction projects outside its tangent
+space. Pulling back the hypersurface equation separates that
+direction. Multiplying by forms nonzero at $y$ gives equations of
+degree $d$ with the same property.
+
+For the intersection estimate, project the surface instead to
+$\mathbb P^2$ by a finite linear projection. The image of $B$
+has degree at most $HB$. Its equation pulls back to an effective
+divisor containing $B$. Intersect with $P$.
+\end{proof}
+
+Let $S$ have very ample class $H$ and let $C\in|mH|$ be smooth,
+$m\ge4$. The system $|K_S+3H|$ is base point free. At a given
+point choose two hyperplanes through it cutting out a finite
+scheme on $S$. Tensor their Koszul resolution by $K_S+3H$.
+Kodaira vanishing for $K_S+H$ and $K_S+2H$ gives surjectivity
+of restriction to that scheme. Consequently $K_S+mH$ is very
+ample, being a very ample bundle tensored by a globally generated
+one. By adjunction
+\[
+        V=\operatorname{im}\big[H^0(S,K_S+C)\longrightarrow
+                                    H^0(C,K_C)\big]
+\]
+embeds $C$. In particular $C$ is nonhyperelliptic of genus at
+least three. If $H^2\ge2$, this embedding is nonplanar. In fact
+$H$ embeds $S$ in dimension at least three, restriction of
+$H^0(S,H)$ to $C$ is injective, and multiplication by a section
+of $K_S+(m-1)H$ nonzero on $C$ puts this space into $V$.
+
+\subsection{A moving pair of points in the quotient Jacobian}
+
+In a comparison of two embeddings we will obtain line bundles on
+$S$ with a fixed numerical degree but no prescribed class in
+$\operatorname{Pic}^0(S)$. The following argument allows the line
+bundle to vary. We only use the embedding given by the adjoint
+subspace $V$, so the same proof works on a surface with curves
+contracted away from $C$.
+
+We use the elementary trisecant observation that a general secant
+of a smooth nonplanar curve meets it only in the defining two
+points, both simply. For a proof, a general pair $P,Q$ avoids
+tangency at either point. If a third point $R$ occurred for
+general pairs, choose a local holomorphic branch of the incidence
+of triples over a general pair. This is possible since the
+projection is generically finite and separable on any dominating
+component. In an affine chart write
+$R=(1-\lambda)P+\lambda Q$ with $\lambda\ne0,1$.
+Differentiating in $P$ and in $Q$ shows, modulo the direction
+$Q-P$, that the two tangent directions are both proportional
+to the image of the tangent at $R$. Thus the tangents at $P,Q$
+lie in a plane containing the secant. Keeping $P$ fixed, projection
+from its tangent line now has zero differential at general $Q$.
+It would be constant in characteristic zero, making the curve
+planar.
+
+\begin{lemma}\label{st:secant}
+Let $C\subset S$ be a smooth connected curve on a smooth
+surface and let $b=1$ or $2$. Suppose the adjoint subspace $V$ above
+embeds $C$, with nonplanar image if $b=2$. Fix a line bundle
+$A$ on $C$. Suppose that for a general effective divisor $B$ of
+degree $b$ there exist $N_B\in\operatorname{Pic}(S)$ and an
+effective $B'$ of degree $b$ on $C$ such that
+\[
+                        N_B|_C\simeq A-B+B' .
+\]
+Then one of these choices has $B'=B$. In particular $A$ is the
+restriction of one of the indicated $N_B$.
+\end{lemma}
+\begin{proof}
+Put $J=JC/\operatorname{im}(\operatorname{Pic}^0(S))$ and let
+$w:C^{(b)}\to J$ be the Abel map followed by the quotient, with
+a fixed choice of origin. Its space of invariant differentials
+pulled back to $C$ is $V$. Indeed its cotangent space annihilates
+the image of $H^1(S,\mathcal O_S)$ in $H^1(C,\mathcal O_C)$.
+The dual map is the boundary of the adjunction sequence by
+Serre duality.
+
+At a divisor of distinct points, the image of $dw$, translated
+to the origin of $J$ and projectivized, is the span of their
+images in $\mathbb P(V^\vee)$. This follows by differentiating
+the Abel integrals at each point. It has dimension $b-1$, so
+$W=w(C^{(b)})$ has dimension $b$. A general point of $W$ is
+smooth and, if $b=2$, is outside the image of the diagonal.
+
+For each class of $N_B$ modulo $\operatorname{Pic}^0(S)$ the
+difference $w(B')-w(B)$ is a fixed element of $J$. There are
+countably many such classes. One choice occurs on a Zariski
+dense set of $B$, since an open subset of a complex variety
+cannot be covered by countably many proper closed subvarieties.
+For this choice let the difference be $c$. Then $W+c=W$ by
+density and equality of dimensions. Pick $B$ in the dense set
+so that $w(B),w(B)+c$ are general in the sense just specified
+and the secant of $B$ is general when $b=2$. Translation
+identifies the two tangent spaces inside $T_0J$. Thus $B'$ and
+$B$ span the same point or the same secant in
+$\mathbb P(V^\vee)$. The embedding property for $b=1$ and the
+trisecant observation for $b=2$ give $B'=B$.
+\end{proof}
+
+\subsection{Recovering the second embedding}
+
+We construct a rank-two bundle from a pencil on the given curve.
+This belongs to the circle of ideas around extending pencils
+from divisors \cite{st:serrano} and bounding gonality by
+instability \cite[Exercise~4.12]{st:laz}. We need the quotient
+line bundle to recover an entire embedding. Removing two
+points before taking the pencil improves the
+degree estimate by two when the target has degree at least
+two. Lemma~\ref{st:secant} then puts the points back without
+any assumption on the irregularity of the surface.
+
+\begin{proof}[Proof of Theorem~\ref{st:extend}]
+By taking the inverse isomorphism if needed, compare a surface
+$(S,H)$ of degree $D$ with a surface $(S',H')$ of degree
+$d\le D$. Identify $C$ with $C'$ by the given isomorphism and
+write $A=H'|_{C'}$ on $C$. Thus $\deg A=md$ and $m>d$.
+Choose $b=2$ if $d\ge2$ and $b=1$ if $d=1$.
+
+\emph{A pencil and its quotient line.}
+For general $B$ of degree $b$ the line bundle $A-B$ is generated
+by sections. For $b=2$ use the hyperplanes through the general
+secant of $C'\subset\mathbb P(H^0(S',H')^\vee)$. The curve
+spans the ambient space since $H^0(S',(1-m)H')=0$, and that
+space has dimension at least three since $d\ge2$. The base
+scheme of these hyperplanes on $C'$ is exactly $B$
+by the trisecant observation. For $b=1$ use very ampleness.
+In either case choose two sections generating $A-B$. Choose the
+second section to avoid the finite zero set of the first.
+For the inclusion $i:C\hookrightarrow S$ form the
+evaluation sequence and its dual
+\[
+\begin{split}
+ 0&\longrightarrow E^\vee\longrightarrow\mathcal O_S^2
+                         \longrightarrow i_*(A-B)\longrightarrow0,\\
+ 0&\longrightarrow\mathcal O_S^2\longrightarrow E
+            \longrightarrow i_*(\mathcal O_C(C)-A+B)\longrightarrow0 .
+\end{split}
+\]
+Locally the first surjection is projection onto one coordinate
+modulo a local equation of $C$. This proves local freeness, and
+duality for the Cartier divisor gives the second sequence.
+The determinant is $\mathcal O_S(C)$ and $c_2(E)=md-b$. For the
+latter equality one can compare the degree-two Chern characters
+in the first sequence, using
+$\operatorname{ch}_2(i_*(A-B))=\deg(A-B)-C^2/2$.
+
+Now $c_1(E)^2=m^2D>4(md-b)$. Bogomolov instability in rank two
+\cite[Theorem~4.2]{st:laz} gives
+\[
+       0\longrightarrow M\longrightarrow E
+             \longrightarrow N\otimes\mathcal I_\Xi
+             \longrightarrow0,\qquad
+          M+N=mH,\qquad (M-N)H>0 ,
+\]
+where $M,N$ are line bundles and $\Xi$ is finite, possibly
+empty. Since $MH>mD/2$, the composition from $M$ to the last
+term of the dual evaluation sequence is nonzero. It induces an
+inclusion $A-B\hookrightarrow N|_C$.
+
+\emph{The degree estimate.}
+Put $t=NH$. The inclusion, the slope inequality just obtained,
+the second Chern class and the index theorem give
+\[
+       md-b\le mt,\qquad t<mD/2,\qquad
+       mt-t^2/D\le mt-N^2=md-b-\operatorname{length}(\Xi).
+\]
+Since $b<m$, integrality gives $t\ge d$. If $t\ge d+1$, the
+function $mx-x^2/D$ is increasing up to $mD/2$, so
+\[
+                 m+b\le (d+1)^2/D\le d+2+1/d .
+\]
+For $d\ge2$ the left side is at least $d+3$, and for $d=1$
+it is at least five. Both cases are impossible. Thus $t=d$.
+The residual divisor of the inclusion has degree exactly $b$,
+so $N|_C=A-B+B'$. This holds for general $B$. By
+Lemma~\ref{st:secant} we can now fix a choice with $N|_C=A$.
+
+\emph{Extending sections.}
+The two sections coming from $\mathcal O_S^2$ generate $N$ off
+$C\cup\Xi$. There is no fixed curve, since $NH=d<CH$ excludes
+$C$ as a component of a member. Thus $N$ is nef. For every
+integral curve $R$ on $S$, Lemma~\ref{st:projection} gives
+\[
+                (mH-N)R\ge(m-d)HR>0 .
+\]
+Also $(mH-N)^2=m^2D-2md+N^2>0$, so $mH-N$ is ample.
+The restriction sequence and Kodaira vanishing by duality give
+\[
+         H^0(S,N)\simeq H^0(C,A)\simeq H^0(S',H').
+\]
+On the right one uses the ample bundle $(m-1)H'$ in the same
+way. Hence $|N|$ defines a rational map to the projective space
+of the embedding of $S'$ and gives the specified isomorphism
+on $C$.
+
+\emph{The image and the base locus.}
+An equation of $S'$ of degree $k\le d$ gives a section of $kN$
+vanishing on $C$. It vanishes identically, since
+$(kN-C)H=kd-mD<0$. By Lemma~\ref{st:projection} the image lies
+in $S'$. If its closure were the curve $C'$, a general
+hyperplane would cut $md$ distinct points there, each contributing
+a curve to a member of $|N|$. Indeed the map is regular along
+$C$ and restricts there to an isomorphism, so the fibre through
+each such point of $C$ is locally a divisor. This contradicts
+$NH=d$. The map therefore dominates $S'$.
+
+Resolve the finite base locus by successive point blowups.
+Writing $e_j$ for the base multiplicities, including infinitely
+near ones, and $a$ for the degree of the map, we obtain
+\[
+             d\ \ge\ d^2/D\ \ge\ N^2\
+                  =ad+\sum_j e_j^2\ \ge\ d .
+\]
+Consequently $D=d$, $a=1$, and there were no base points.
+Equality in the index theorem gives $N\equiv H$, so $N$ is
+ample. The finite birational morphism to $S'$ is an isomorphism.
+
+\emph{Uniqueness.}
+Every extension $u$ satisfies $mu^*H'=mH$ in the Picard group,
+by the equality of divisors $u^*C'=C$. For two extensions
+$u,v$, the two-by-two minors of their homogeneous coordinates
+are sections of $u^*H'+v^*H'$ vanishing on $C$. Subtracting $C$
+leaves the numerical class $(2-m)H$, which has no section.
+Hence all minors vanish and $u=v$.
+\end{proof}
+
+\begin{example}[Why the strict degree inequality matters]
+\label{st:pencil}
+For $d\ge4$ take two general degree-$d$ surfaces in
+$\mathbb P^3$, defined by $F,G$. Their smooth complete
+intersection $C$ belongs to $|dH|$ on every smooth member of
+the pencil $F+tG=0$. Thus the marked Jacobian is constant.
+There are infinitely many isomorphism classes of pairs in the
+pencil. Indeed each surface has torsion-free Picard group by
+Lefschetz and the Kummer sequence. An isomorphism preserving
+$C$ therefore preserves $H$ and is projective. The restriction
+to $C$ determines the projectivity, since $C$ is irreducible
+and spans $\mathbb P^3$. The finite group $\operatorname{Aut}(C)$
+allows only finitely many members isomorphic to one given pair.
+
+The failure also occurs infinitesimally. The first-order variation
+$F+\varepsilon G$ keeps $C$ fixed. A trivialization reducing to
+the identity would preserve $H$ by uniqueness of an infinitesimal
+$d$th root and hence come from an infinitesimal projectivity.
+It fixes $C$ pointwise since $H^0(C,T_C)=0$. A matrix inducing
+a zero vector field along $C$ has every line of the cone over $C$
+as an eigenline. Irreducibility and spanning force it to be scalar.
+But $G$ is independent of $F$, so the hypersurface has moved.
+\end{example}
+
+\begin{example}[Plane cubics and curves on quadrics]
+The bound $m\ge4$ has a small exception worth isolating.
+For $m=3>\min(d_1,d_2)$ the smaller embedding has degree
+one or two, hence is a plane or a smooth quadric. Indeed a
+general section by two hyperplanes spans its linear ambient
+section, giving $\deg S\ge\operatorname{codim}S+1$.
+On either surface with a very ample class of degree $D$ the
+genus of a member of $|3H|$ is $3D+3g_H-2$, where $g_H$ is the
+genus of a smooth hyperplane section. Thus a plane cubic forces
+the other surface also to be a plane. Translation on the cubic
+by a point outside its three-torsion does not preserve the
+line bundle of degree three, so it does not extend to the plane.
+For the quadric the genus is four and the other surface must
+also be a quadric. In this case every isomorphism extends.
+Indeed the given embedding of the curve is canonical, and the
+quadric containing it is unique by the degree of the curve.
+\end{example}
+
+\begin{example}[The choice of a root can matter]
+Take an abelian surface $S$, a very ample class $H$ and
+$m>\max(3,H^2)$. Each of the $m^4$ choices $H+P$ for
+$P\in\operatorname{Pic}^0(S)[m]$ is very ample. Indeed each
+is a translate of $H$ by surjectivity of the polarization
+isogeny. For a general $C\in|mH|$ the choices give distinct
+polarized pairs up to isomorphism. The group preserving the
+line bundle $mH$ is finite, since its translation subgroup is
+the finite kernel of the isogeny and the origin-preserving
+polarized group is finite. Its action on $|mH|$ is faithful
+by very ampleness. A general member has trivial stabilizer,
+since each nonidentity projectivity fixes a proper closed
+subset. Any automorphism preserving $C$ would preserve $mH$.
+Thus the bound in Corollary~\ref{st:ppav} is attained.
+\end{example}
+
+\subsection{Forgetting the multiplicity as well}
+
+A different estimate removes even the integer $m$ from the
+data. The price is a larger sufficient lower bound. We compare
+self-intersections instead of embedding degrees and keep any
+residual points of the pencil until the last intersection
+calculation. This time the complete map, including its base
+locus, removes those points.
+
+\begin{theorem}[An unlabelled multiple]\label{st:forget}
+Let $C_i\in|m_i H_i|$ on two surfaces, with $H_i$ very ample,
+$C_i$ smooth connected and
+\[
+                         m_i>4(H_i^2)^2\qquad (i=1,2).
+\]
+Every isomorphism of the curves extends to a unique isomorphism
+of the surfaces. The integers $m_i$ can differ. Consequently the
+principally polarized Jacobian alone determines the pair $(S,C)$
+in this class.
+\end{theorem}
+\begin{proof}
+Use the notation $C\in |mH|$, $C'\in |m'H'|$, $D=H^2$,
+$d=(H')^2$, and invert the curve isomorphism if necessary so
+that $m^2D\ge (m')^2d$. With $b=\max(D,d)$ we have $m>4b^2$,
+since $m\ge m'\sqrt{d/D}$ if $d>D$. Put $s=\sqrt{Dd}$.
+Use the pencil construction of Theorem~\ref{st:extend} on
+$A=H'|_{C'}$ itself, with no points removed. Instability holds
+since $m^2D\ge (m')^2d>4m'd$. As before the quotient gives
+a line bundle $N$ with $N|_C=A+R$ for some effective divisor
+$R$ and
+\[
+          t=NH<mD/2,\qquad mt-t^2/D\le m'd\le ms .
+\]
+
+We claim $t\le s$. Otherwise let $j=\lfloor s\rfloor+1$.
+By monotonicity, $m(j-s)\le j^2/D$. For integral $s$ this
+gives $m\le4d$. For nonintegral $s$ we have $j\le b$ and
+$j^2\le2s^2$, the latter because $s^2$ is an integer at least
+$(j-1)^2+1$. Since $(j-s)^{-1}\le j+s\le2b$, we obtain
+$m\le4db$. Both alternatives are impossible. Thus
+\[
+                0\le\deg R=mt-m'd\le t^2/D\le d<m .
+\]
+
+As before $N$ is nef, and $mH-N$ is ample by
+Lemma~\ref{st:projection} since $m>t$. Lift the sections of
+$A$ multiplied by the defining section of $R$ to a subsystem
+of $|N|$ using $H^0(S,N)\simeq H^0(C,N|_C)$. It has no fixed
+curve. Such a curve would have to cut a subdivisor of $R$
+of degree at least $m$, whereas $C$ itself is excluded by
+$t<mD$. Equations of degree at most $d$ force the image into
+the second surface, since $dt\le b^2<mD$. If the image were
+a curve, a general hyperplane would cut $m'd$ different
+fibres through points of $C$ away from $R$. This contradicts
+$t<m'd$, which follows from $t(m-t/D)\le m'd$.
+
+Finally the argument with base multiplicities gives
+$d\le N^2\le t^2/D\le d$. The map has degree one and no
+base points. In particular $R=0$. Equality in the index theorem
+makes $N$ numerically a positive multiple of $H$, so the
+morphism is finite and an isomorphism. For uniqueness, the
+pullbacks of $H'$ under two extensions have numerical class
+$(m/m')H$ because the curves match. The minors after subtraction
+of $C$ have class $m(2/m'-1)H$ and hence vanish.
+\end{proof}
+
+\section{A pluricanonical curve on every minimal surface of general type}
+\label{st:pluricanonical}
+\roadmap{Can a single fixed pluricanonical multiple recover every
+smooth minimal surface of general type, even when the canonical
+class contracts curves?}
+{A pencil on the marked curve produces a divisor on the first
+surface from a low pluricanonical embedding of the second.
+We use its Zariski decomposition to lift sections from the
+whole inverse divisor on a resolution. A bound for the degree
+of a curve shared by two projective surfaces then identifies
+the images.}
+
+The integer measuring the marking can be chosen once for all
+surfaces. There is no auxiliary polarization to record. The
+choice of a smooth member of the system is part of the object.
+For a smooth minimal surface $S$ of general type write $K=K_S$,
+$k=K^2$ and set
+\[
+       a=a(k)=\begin{cases}
+                    5& k=1,\\
+                    4& k=2,\\
+                    3& k\ge3 .
+                 \end{cases}
+\]
+The small integer $a$ specifies the projective space used in
+the proof. The larger integer $r$ specifies the curve.
+
+\begin{theorem}[A single pluricanonical marking]\label{st:canonical}
+Let $C_i\in|rK_{S_i}|$ be smooth connected curves on smooth
+minimal complex projective surfaces of general type, with
+the same integer $r$. For every $r\ge35$, each isomorphism
+$C_1\to C_2$ extends to a unique isomorphism $S_1\to S_2$.
+If $K_{S_1}^2\ge2$, the same assertion holds for every $r\ge32$.
+
+In particular, among pairs marked by a smooth member of $|35K|$,
+the principally polarized Jacobian of the curve alone determines
+the isomorphism class of the pair. There is no restriction on
+$K^2$, $p_g$ or $q$ in this assertion.
+\end{theorem}
+
+The bounds are sufficient. We make no claim of optimality.
+For a fixed $r$, the dimension of the Jacobian already determines
+$k$ by adjunction,
+\[
+                    g(C)=1+\tfrac12 r(r+1)k .
+\]
+More generally, a prescribed rule $r=r(k)$ meeting the bounds
+in the theorem also works without recording $r$ if
+$k\mapsto k r(k)(r(k)+1)$ is injective. In particular we can
+use the same multiple $35$ in the two cases $k=7,8$ that
+motivate our comparison. Even when $p_g=q=0$ the moving curve
+adds a period invariant to the surface.
+
+\subsection{Bounding the degree of a common curve}
+
+The first image obtained from the pencil may have larger degree
+than the desired image of $|aK|$. We therefore keep the two
+degrees separate. Cut first to two curves, then to two sets
+of points. Each set separately is in linear general position.
+We shall need no assertion of this kind about their union.
+
+\begin{lemma}\label{st:commoncurve}
+Let $W,W'\subset\mathbb P^{R+2}$ be distinct nondegenerate
+integral surfaces, possibly singular, of degrees $u,v$,
+respectively. Put
+\[
+           \delta_R(s)=\sum_{j\ge1}\max(0,s-1-jR).
+\]
+If $u\le4R$, the degree $c$ of any integral curve common to
+the two surfaces satisfies
+\[
+                     c\le1+5v+\delta_R(u)+\delta_R(v).
+\]
+The choice of which surface comes first matters. In particular
+if $u,v\le d\le4R$, then $c<8d$. For $u,v\le25$ and $R\ge8$
+one has $c\le174$.
+\end{lemma}
+\begin{proof}
+Cut by a general hyperplane. We obtain distinct nondegenerate
+integral curves $A,B$ by Bertini. Nondegeneracy follows from
+the hyperplane sequence, since the only functions on each
+integral projective surface are constant. The finite intersection
+$A\cap B$ has length at least $c$. Thus
+\[
+             p_a(A\cup B)=p_a(A)+p_a(B)
+                    +\operatorname{length}(A\cap B)-1\ge c-1 .
+\]
+A second general hyperplane cuts out disjoint sets $P,Q$ of
+$u,v$ points in $\mathbb P^R$. Each spans the hyperplane by
+the same restriction argument. In characteristic zero the
+sectional monodromy of an integral nondegenerate curve is the
+full symmetric group \cite[Proposition~1.1]{st:kadets}.
+Thus each set is in linear general position. Indeed the
+incidence space of ordered $(R+1)$-tuples of distinct
+intersection points is irreducible. Some tuple spans, so all
+tuples span for a general hyperplane, by finiteness over the
+transverse locus.
+
+Write $h_P(j)$ for the rank of evaluation of homogeneous forms
+of degree $j$ at the points of $P$. For $j\ge0$,
+\[
+                      h_P(j)\ge\min(u,jR+1).
+\]
+To separate a chosen point in a subset of size at most $jR+1$,
+group the other points of the subset in batches of at most $R$.
+A product of hyperplanes through the batches separates the
+chosen point from the others, by linear general position. Add
+factors avoiding the chosen point to reach degree $j$. The
+same argument applies to $Q$.
+
+We claim that a form of degree five vanishes on $P$ and misses
+all of $Q$. First fix $x\in Q$. While more than $R$ points of
+$P$ remain, choose $R+1$ of them. Use them as the coordinate points
+of $\mathbb P^R$. Some coordinate of $x$ is nonzero,
+so the hyperplane through the other $R$ points misses $x$.
+Remove those $R$ points. We do this at most three times.
+Even at $u=4R$, exactly $R$ points then remain.
+
+The remaining at most $R$ points are independent. If their
+span misses $x$, one hyperplane suffices. Otherwise the
+expression for $x$ in their coordinates has at least two
+nonzero entries since $x\notin P$. Split the corresponding
+two points between two groups. Neither group spans $x$, so
+two hyperplanes avoiding $x$ suffice. Taking the product,
+and adding factors if necessary, gives the claim for one $x$.
+A general form in this linear system works simultaneously
+for the finite set $Q$.
+
+Consequently for $\Gamma=P\cup Q$ we have
+\[
+               h_\Gamma(j)\ge h_P(j)+h_Q(j-5),
+               \qquad h_Q(i)=0\quad(i<0).
+\]
+The second contribution is the rank on $Q$ obtained inside
+the kernel of restriction to $P$, by multiplying by the
+form of degree five. In the homogeneous coordinate ring of
+$A\cup B$ a general linear form is a nonzero divisor. Its
+quotient maps onto the coordinate ring of $\Gamma$. Summing
+the first differences of the Hilbert function and using the
+Hilbert polynomial $(u+v)j+1-p_a(A\cup B)$ gives
+\[
+ \begin{split}
+ c-1\le p_a(A\cup B)
+    &\le \sum_{j\ge1}\big(u+v-h_\Gamma(j)\big)\\
+    &\le 5v+\delta_R(u)+\delta_R(v).
+ \end{split}
+\]
+In the last line we bounded each of the first five deficits
+on $Q$ by $v$. For an integer $l\ge2$ and $s\le lR$ we have
+\[
+          \delta_R(s)\le \sum_{j=1}^{l-1}s(1-j/l)
+                              =\tfrac12(l-1)s.
+\]
+When $s\ge R+1$ the first term alone saves at least one
+against this bound. Hence for $u,v\le d\le4R$ we have
+$c\le1+5d+2(3d/2-1)<8d$, using $d\ge R+1$ since $P$ spans.
+Finally $\delta_8(25)=16+8$, giving $c\le1+125+48=174$
+for the last assertion.
+\end{proof}
+
+\subsection{Lifting sections after a Zariski decomposition}
+
+The pencil will give a line bundle whose restriction contains
+the desired linear system, possibly with extra zeros. Requiring
+those zeros to disappear at once would cost a bound depending on
+$k$. We can retain them, provided that we control the degree of
+the resulting surface. We first record the properties of the low
+pluricanonical system used to measure that degree.
+
+The curves with $KB=0$ have negative definite intersection
+matrix and are smooth rational curves of square $-2$. This
+follows from the canonical contraction \cite{cor:bomb} and
+adjunction. The map given by $|aK|$ is a morphism birational
+onto its image and embeds the complement of these curves.
+For separation apply Reider's theorem to $(a-1)K$
+\cite[Theorem~2.1]{st:laz}. Its square is at least ten.
+The only possible obstruction with positive intersection
+would have $a=3$, $KB=1$, $B^2=0$, impossible since
+$B^2+KB$ is even. Base point freeness also follows from
+the pluricanonical theorem \cite[Corollary~2.8]{st:laz}.
+The same properties hold for all higher multiples.
+
+For $r\ge a$ a general member of $|rK|$ is smooth and
+connected by Bertini and vanishing. Any smooth connected
+member $C$ avoids all contracted curves, since it has positive
+$K$-degree and zero intersection with each of them. Thus
+$|(r+1)K|$ embeds $C$. By adjunction this gives a subspace of
+$H^0(C,K_C)$ embedding the curve, so $C$ is nonhyperelliptic.
+We will also use this conclusion for smaller $r$ in the
+infinitesimal argument, always with $r\ge a$.
+
+By Riemann--Roch and Kawamata--Viehweg vanishing the image
+of $|aK|$ has degree $d$ in a space of dimension $R+2$, where
+\[
+       d=a^2k,\qquad R=\chi(\mathcal O_S)-3+\tfrac12a(a-1)k.
+\]
+Here $\chi(\mathcal O_S)\ge1$ by Miyaoka--Yau and Noether's
+formula. In particular $R\ge8$ for $k=1$, $R\ge10$ for $k=2$,
+and $R\ge3k-2$ for $k\ge3$.
+
+\begin{proof}[Proof of Theorem~\ref{st:canonical}]
+Use the given isomorphism to identify the two curves.
+Adjunction gives the same $k$ on both sides. Write $S,S'$
+for the surfaces, $K,K'$ for their canonical classes, and
+$C,C'$ for the two copies of the common curve. Use $d,R$
+above for the second surface, whose projective image we
+denote by $W'$. On $C$ take the line bundle
+\[
+                A=(aK')|_{C'},\qquad c=\deg A=rak.
+\]
+The complete system of $A$ is induced by $|aK'|$, by vanishing
+and duality for $(r-a)K'$. Hence it embeds the curve with
+nonplanar image. The adjoint subspace on the first surface
+also gives a nonplanar embedding. Indeed it comes from
+$|(r+1)K|$ and contains the restrictions of sections of
+$aK$ multiplied by a section of $(r+1-a)K$ nonzero on $C$.
+
+\emph{The pencil.}
+Set $b=2$ if $k=1$ and $b=0$ otherwise. For a general divisor
+$B$ of degree $b$ the line bundle $A-B$ is generated, by the
+secant argument in Theorem~\ref{st:extend} when $b=2$. Use
+a pencil generating $A-B$ in the dual evaluation sequence of
+that proof. It gives a rank-two bundle with $c_1=rK$ and
+$c_2=rak-b$. Since $r>4a$ its discriminant satisfies
+$c_1^2>4c_2$. Bogomolov instability gives a line subbundle
+away from a finite set, with saturated image $M$ and
+quotient $N\otimes\mathcal I_\Xi$, where $M+N=C$ and
+$\Xi$ is finite, possibly empty. The positive-cone condition
+on $M-N$ implies $(M-N)K>0$ since $K$ is big and nef.
+In particular $MK>0$, so $M$ cannot map nontrivially to
+$\mathcal O_S^2$. The dual evaluation sequence therefore
+gives $A-B\hookrightarrow N|_C$ as before.
+
+Put $t=NK$. The inclusion, the positive-cone condition, the
+index theorem and the second Chern class give
+\[
+ \begin{split}
+  rak-b&\le rt,\qquad t<rk/2,\\
+  rt-t^2/k&\le rt-N^2=rak-b-\operatorname{length}(\Xi).
+ \end{split}
+\]
+Thus $t\ge ak$ since $b<r$. At $k=1$ we have $a=5$. If
+$t\ge6$, monotonicity of $rx-x^2$ for $x<r/2$ would give
+$6r-36\le5r-2$, contrary to $r\ge35$. Hence $t=5$.
+The residual divisor of the inclusion has degree exactly
+two. Varying $B$ and using Lemma~\ref{st:secant} we can
+choose $N$ with $N|_C=A$. For $k\ge2$ we have used $B=0$
+from the start. In all cases we now have
+\[
+                              A\hookrightarrow N|_C .
+\]
+We allow the residual divisor of this inclusion to be nonzero.
+
+\emph{How much degree can be lost?}
+The estimates give
+\[
+                  M^2\ge r^2k-r(t+ak)+b .
+\]
+At $k=1$ this is at least $r^2-10r+2>(r-6)^2$. For $k\ge2$
+write
+\[
+       \tau=\frac{r-\sqrt{r^2-4ra}}2
+                    =\frac{2a}{1+\sqrt{1-4a/r}} .
+\]
+The quadratic inequality for $t$ and $t<rk/2$ give
+$t\le\tau k$. Since $\tau^2=r(\tau-a)$, we obtain
+\[
+                   M^2\ge \big(r^2-r(\tau+a)\big)k
+                               =(r-\tau)^2 k .
+\]
+In particular $M^2>0$ and $MK>0$, so $M$ is big. Indeed
+$H^0(K-jM)=0$ for $j$ sufficiently large, by intersecting
+with $K$, and Riemann--Roch gives quadratic growth of
+$h^0(jM)$.
+
+Take a Zariski decomposition $M=P+Z$, where $P$ is a nef
+rational divisor, $Z$ is effective with negative definite
+support if nonzero, and $PZ=0$. To make this an equality of
+divisors, represent $N$ by a divisor and take $M=C-N$.
+Apply the decomposition theorem \cite{st:bauer} to an effective
+rational divisor $\mathbb Q$-linearly equivalent to $M$, retain
+its negative part $Z$, and put $P=M-Z$. The numerical
+properties persist. In particular
+\[
+                  P^2=M^2-Z^2\ge M^2,\qquad
+                  KP\ge\sqrt{k M^2}.
+\]
+This is the point of the decomposition. It supplies vanishing
+without requiring $M$ to be nef, and the positive part still
+has the required lower bound on its degree.
+
+\emph{Lifting sections from the whole inverse divisor.}
+Take a sequence of point blowups $\mu:\widetilde S\to S$
+resolving the support of $Z$ to simple normal crossings.
+The fractional part of $\mu^*P$ is supported on this divisor
+and $\mu^*P$ is big and nef. Put
+\[
+        \widehat C=\mu^*C,\qquad
+        \widetilde L=\mu^*N+\lfloor\mu^*Z\rfloor
+                    =\widehat C-\lceil\mu^*P\rceil .
+\]
+Kawamata--Viehweg vanishing \cite[Theorem~6.2]{st:laz}
+and duality give $H^1(\widetilde S,-\lceil\mu^*P\rceil)=0$.
+The restriction sequence
+\[
+ 0\longrightarrow\mathcal O_{\widetilde S}(-\lceil\mu^*P\rceil)
+  \longrightarrow\mathcal O_{\widetilde S}(\widetilde L)
+  \longrightarrow\mathcal O_{\widehat C}(\widetilde L)
+  \longrightarrow0
+\]
+therefore gives a surjection on sections. Here $\widehat C$ is
+the scheme-theoretic inverse image of $C$. It may contain
+exceptional curves with multiplicities. Using just the strict
+transform would change the first term of the sequence.
+
+Map each section of $A$ to a section of $N|_C$, pull that
+section back under $\widehat C\to C$, then multiply by the
+restriction of the defining section of $\lfloor\mu^*Z\rfloor$.
+This procedure gives sections on the entire $\widehat C$,
+even if the product vanishes identically on an exceptional
+component. On the strict transform of $C$ the multiplier is
+nonzero at the generic point. Indeed $C^2>0$ excludes $C$
+from the negative definite support of $Z$. The resulting
+linear map on $H^0(C,A)$ is therefore injective and the
+ratios of the sections on the strict transform are the
+original ratios.
+
+Lift a basis to $\widetilde S$ and remove the fixed divisor
+of the resulting subsystem. Write $L$ for its moving class,
+and $J=\mu^*K$. We obtain a rational map to $\mathbb P^{R+2}$
+which realizes the specified embedding on a dense open subset
+of the strict transform of $C$. Since $J$ is nef,
+\[
+         JL\le J\widetilde L\le rk-KP,\qquad
+         JL\le
+          \begin{cases}
+            5 & k=1,\\
+            \tau k & k\ge2 .
+          \end{cases}
+\]
+For the first case we used the strict estimate $KP>r-6$
+and integrality of $JL$. For the second we used $KP\ge(r-\tau)k$.
+
+\emph{Comparing the images.}
+If the image were a curve, it would be the image of $C'$.
+A general hyperplane would cut $c$ distinct points of that
+curve. Each gives a separate fibre component in a member of
+the moving system, meeting the strict transform of $C$ in
+the locus where the rational map is regular. These components
+have positive integral $J$-degree. Indeed the points on the
+strict transform can be chosen away from all curves contracted
+by the composite of $\mu$ and the canonical contraction.
+This would imply $JL\ge c$, contrary to the preceding bounds.
+
+The image closure is thus an integral surface $W$, nondegenerate
+because its curve spans the ambient space. Write $D=\deg W$
+and let $e$ be the generic degree of the map. Resolving the
+remaining base points subtracts the squares of the base
+multiplicities, so by the index theorem
+\[
+                         eD\le L^2\le (JL)^2/k .
+\]
+We will show $eD<2d$ and $W=W'$ simultaneously. If the images
+are distinct, apply Lemma~\ref{st:commoncurve} to their common
+curve of degree $c=rak$.
+
+\begin{enumerate}
+\item When $k=1$ we have $eD\le25=d$ and $R\ge8$.
+The lemma gives $c\le174$, whereas $c=5r\ge175$.
+\item When $k=2$ we have $a=4$ and $r\ge32$.
+The expression for $\tau$ decreases as $r$ increases, so
+$\tau\le16-8\sqrt2<5$. Thus $JL\le9$ by integrality and
+$eD\le\lfloor81/2\rfloor=40<2d$. Use $(u,v)=(D,32)$ in
+the lemma. Since $R\ge10$, the possibility $D=4R=40$
+is included. We obtain
+\[
+       c\le1+5\cdot32+\delta_{10}(40)+\delta_{10}(32)
+         =1+160+57+33=251 ,
+\]
+contrary to $c=8r\ge256$.
+\item When $k\ge3$ we have $a=3$ and
+$\tau\le16-4\sqrt{10}<17/5$. Thus $eD<(35/3)k<2d$.
+Use the opposite order $(u,v)=(9k,D)$. Indeed
+$4R\ge12k-8>9k$ and $5R\ge15k-10\ge(35/3)k$.
+The two deficit estimates with $l=4$ and $l=5$ give
+\[
+       c\le 1+5D+\tfrac32(9k)+2D
+          <1+\tfrac{571}{6}k<96k ,
+\]
+contrary to $c=3rk\ge96k$.
+\end{enumerate}
+
+It follows that $W=W'$, whence $D=d$ and $e=1$. We have a
+birational map of smooth minimal surfaces of general type,
+so it extends to an isomorphism. Its restriction to $C$
+agrees with the prescribed isomorphism at a general point
+since $|aK'|$ embeds the complement of the contracted curves.
+Thus it agrees everywhere. For two extensions the minors of
+their homogeneous coordinates in $|aK'|$ vanish on $C$. After
+subtracting $C$ the class is $(2a-r)K$, which has no section.
+They therefore agree on the birational image and hence on $S$.
+
+Finally the polarized Jacobian determines the abstract curve
+by classical Torelli. With the fixed choice $r=35$ its dimension
+determines $k$, and the extension just proved recovers the pair.
+\end{proof}
+
+The total inverse divisor was needed to extend an abstract
+isomorphism. For the local question we first treat very ample
+flags, then return to the infinitesimal effect of contracting
+curves in Section~\ref{st:exceptional}.
+
+\section{A complete flag and a finite morphism}
+\label{st:flag}
+\roadmap{Can the periods of a single curve recover an ambient
+variety in any dimension and a finite map with unknown target?}
+{Take successively sufficiently high smooth sections and retain
+their multiplicities. Above the surface step, the Lefschetz
+theorem extends the torsion discrepancy in the polarizations.
+For a finite morphism we first recognize its restriction to the
+last curve and then extend equality of the maps up the flag.}
+
+Fix a very ample class $H$ on an $n$-fold $Y$ with $n\ge2$.
+Write $H_j=H|_{Y_j}$ for its restriction at each stage of a
+flag of smooth connected members
+\[
+ Y=Y_0\supset Y_1\supset\cdots\supset Y_{n-1}=C,\qquad
+ Y_i\in |m_iH_{i-1}|.
+\]
+Their degrees in the given embedding are
+\[
+                d_j=H_j^{\,n-j}=H^n\prod_{i=1}^j m_i .
+\]
+We impose the explicit inequalities
+\begin{equation}\label{st:sizes}
+                 m_i\ge4,\qquad m_i>d_{i-1}
+                             \quad(1\le i\le n-1).
+\end{equation}
+The list of integers $\mathbf m$ is part of the data. The
+intermediate sections and the line bundle need not be supplied.
+The inequalities can always be satisfied by choosing the
+multiples in order. They place no condition on the Kodaira
+dimension of $Y$.
+
+\subsection{Extending from a divisor of dimension at least two}
+
+We start with an isomorphism of smooth divisors that identifies
+their polarizations up to torsion. The torsion can be lifted
+before extending sections. This is the reason the rank-two
+bundle argument is needed only on a surface.
+
+\begin{lemma}\label{st:higher}
+Let $Y,Y'$ be $n$-folds with $n\ge3$, very ample classes $H,H'$
+of the same degree $d$, and smooth connected divisors
+$D\in|mH|$, $D'\in|mH'|$ with $m>d$ and $m\ge3$.
+If an isomorphism $v:D\to D'$ satisfies
+\[
+       v^*(H'|_{D'})-H|_D\in\operatorname{Pic}(D)[a]
+\]
+for some $a>0$, it extends to a unique isomorphism $u:Y\to Y'$.
+The difference $u^*H'-H$ is killed by both $a$ and $m$.
+\end{lemma}
+\begin{proof}
+By the Lefschetz hyperplane theorem
+\cite[Theorem~2.2]{st:bi}, restriction identifies the fundamental
+groups of $Y$ and $D$. Hence it identifies their $a$-torsion
+Picard groups by the Kummer sequence. Lift the indicated
+difference to a line bundle $P$ and put $N=H+P$. It is ample
+and numerically equal to $H$. Kodaira vanishing by duality for
+$mH-N$ and $(m-1)H'$ gives
+\[
+         H^0(Y,N)\simeq H^0(D,N|_D)
+              \simeq H^0(D',H'|_{D'})\simeq H^0(Y',H').
+\]
+Thus $|N|$ defines a map on a neighbourhood of $D$ extending
+$v$ into the projective space of $Y'$. The base locus is finite
+since it misses the ample divisor $D$. Equations of degree at
+most $d$ vanish on the whole image as in Theorem~\ref{st:extend},
+by intersecting $kN-D$ with $H^{n-1}$ for $k\le d$. Hence the
+image lies in $Y'$.
+
+If its closure were $D'$, intersect $n-1$ general members of
+the system. Near $D$ the map to $D'$ is a submersion since it
+restricts to an isomorphism. Thus the $md$ distinct points cut
+out on $D'$ give at least $md$ distinct curves upstairs. The
+intersection has the expected dimension, by the general fibre
+dimension and the finite base locus. Its degree against $H$
+is $N^{n-1}H=d$, a contradiction. Therefore the map dominates
+$Y'$. Now intersect $n$ general members. Away from the base
+locus their intersection has length $d$ times the generic
+degree, whereas the whole intersection has length $N^n=d$.
+Any base point would contribute positive length. Thus the map
+is a morphism of degree one, and it is finite since $N$ is
+ample. This gives $u$, with $u^*H'=N$. The equality $u^*D'=D$
+gives $mP=0$. The same argument with two-by-two minors as in
+Theorem~\ref{st:extend} proves uniqueness.
+\end{proof}
+
+\begin{theorem}[One curve in every dimension]\label{st:onecurve}
+Under \eqref{st:sizes} the data $(\mathbf m,JC,\lambda_C)$
+determine the variety and its entire flag up to isomorphism.
+Every isomorphism of final curves extends uniquely, and the
+difference of the transported polarizations is killed by
+\[
+                         a=\gcd(m_1,\ldots,m_{n-1}).
+\]
+In particular for $n\ge3$ one can choose the multiplicities so
+that the polarization is also recovered. The conclusion holds
+even against another presentation with the same $\mathbf m$
+for which no degree bound has been assumed.
+\end{theorem}
+\begin{proof}
+Classical Torelli recovers the curve. Apply Theorem~\ref{st:extend}
+to the two penultimate surfaces. Equality of their degrees and
+equality of the lists $\mathbf m$ give equality of the degrees
+$d_j$ at every preceding step. Ascend by Lemma~\ref{st:higher},
+taking the greatest common divisor at each stage. Two successive
+integers in the list can be chosen coprime while respecting
+\eqref{st:sizes}.
+\end{proof}
+
+\subsection{Recovering an arrow from a subspace}
+
+Let $f:X\to Y$ be finite and surjective in dimension $n\ge2$.
+Choose $H$ so that $H$ and $f^*H$ are very ample. Such a choice
+exists since finite pullback preserves ampleness. Mark a flag
+on $Y$ and its scheme-theoretic inverse flag
+$X_i=f^{-1}(Y_i)$ on $X$. Choose the $m_i$ to satisfy
+\eqref{st:sizes} on $X$, which implies the same inequalities
+on $Y$. General choices at each step give smooth flags on both
+sides by Bertini applied to the two base point free systems.
+Connectedness follows from ampleness in dimension at least two.
+Finite flatness of $f$ follows from smoothness and the equality
+of dimensions. Thus on the final curves we obtain
+\[
+                  h:D=X_{n-1}\longrightarrow C=Y_{n-1},
+                        \qquad \deg h=\deg f .
+\]
+Write $V_h=h^*H^0(C,K_C)$ inside $H^0(D,K_D)$.
+
+\begin{theorem}[Torelli for a marked finite map]\label{st:arrow}
+In the preceding setting the data
+\[
+                      (\mathbf m,JD,\lambda_D,V_h)
+\]
+determine $X,Y$, their flags and the arrow $f$ up to isomorphism.
+Neither the degree nor the target Jacobian is needed.
+
+Alternatively assume that the degree $e=\deg f\ge2$ is given.
+Let $p$ be the least prime divisor of $e$. One may replace $V_h$
+by any specified subspace $U\subset V_h$ satisfying
+\[
+                     \dim U>1+\left\lfloor
+                                     \frac{g(C)-1}{p}\right\rfloor .
+\]
+In either assertion the polarization on $Y$ is determined up to
+at most $|\operatorname{Pic}(Y)[a]|$ choices, with $a$ as in
+Theorem~\ref{st:onecurve}, and that on $X$ is its pullback.
+\end{theorem}
+\begin{proof}
+By Torelli we identify the source curves. The ambiguity of sign
+preserves the specified subspace. For $V_h$ the rational map
+from $D$ to $\mathbb P(V_h^\vee)$ is precisely $h$ followed by
+the canonical embedding of $C$. Indeed away from ramification
+the differential is an isomorphism of cotangent lines and
+multiplies all evaluations by a common scalar. Removing the
+common zero divisor extends the map across ramification.
+Adjunction on the last target surface ensures that the canonical
+map is an embedding. This recovers both $C$ and $h$.
+
+For partial data apply Theorem~\ref{tor:gap} to $D$ and $U$.
+It gives the same conclusion up to target isomorphism without
+requiring the genus of another candidate. The strict inequality
+is used only for this step on curves.
+
+Now Theorem~\ref{st:onecurve} extends the curve isomorphisms
+on the two sides. It remains to check commutativity. After the
+identifications let $f,g:X\to Y$ be the two candidates. The
+pullbacks $f^*H,g^*H$ are both numerically the chosen class
+$H_X$ on $X$, by the torsion assertion for both flags. Suppose
+$f,g$ agree on $X_i$. On $X_{i-1}$ the minors comparing their
+homogeneous coordinates vanish on $X_i$. After subtracting
+$X_i$ they are sections of a bundle numerically equivalent to
+$(2-m_i)H_X|_{X_{i-1}}$, hence vanish identically. Starting
+with $h$ and descending in $i$ gives $f=g$. The assertion on
+the polarization follows from the corresponding assertion on
+the target.
+\end{proof}
+
+\begin{corollary}[An intrinsic choice of the integers]
+\label{st:intrinsic}
+Fix the dimension $n\ge2$. In constructing the flag on $X$,
+use the rule
+\[
+                    m_i=4d_{i-1}(X)^2+1
+\]
+at each step, where the degrees on $X$ are computed with its
+very ample class. For a single variety the final principally
+polarized Jacobian then recovers the variety and its flag.
+For a finite arrow as above apply the rule on the source and
+use the same integers on the target. The data
+$(JD,\lambda_D,V_h)$ recover the whole diagram. For $n\ge3$
+the polarization classes are recovered in either assertion.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{st:forget} the final curve determines its
+ambient surface and hence its self-intersection there. This
+number equals $d(4d^2+1)^2$ for the surface degree $d$.
+The function is strictly increasing, so the degree and the
+last multiplicity are known. Each preceding degree is determined
+in turn by inverting $d\mapsto d(4d^2+1)$. Thus the entire list
+is known. Apply Theorems~\ref{st:onecurve} and~\ref{st:arrow},
+observing that consecutive multiplicities are coprime since
+$m_i$ divides $d_i(X)$.
+\end{proof}
+
+\begin{corollary}[Separating an ordinary pullback fibre]
+\label{st:separate}
+On fixed smooth endpoints with fixed flags as above, consider
+finite surjections carrying the inverse flag to the target flag
+scheme-theoretically. Their marked pullbacks on
+$H^1(C,\mathbb Q)\to H^1(D,\mathbb Q)$ separate the maps,
+in particular inside each ordinary pullback fibre.
+\end{corollary}
+\begin{proof}
+If two restrictions to the final curve were distinct and had
+the same pullback in degree one, they would have the same degree
+by the cup product. The diagonal formula for their coincidence
+divisor would give degree $e(2-2g(C))<0$, an impossibility.
+Thus the restrictions agree. For the ascent, the equality of
+the first inverse divisors gives $f^*H\equiv g^*H\equiv H_X$,
+and the minor argument applies again.
+\end{proof}
+
+The distinction between $V_h$ and the marked operator is
+essential. Taking an image space forgets postcomposition by an
+isomorphism of the target curve. The marked operator preserves
+the identification of the target, so it distinguishes actual
+maps. Both tests require compatible flags. A general collection
+of maps in a pullback fibre need not have the same inverse
+divisor even when their inverse divisor classes agree.
+
+\section{Infinitesimal recovery from the source curve alone}
+\label{st:local}
+\roadmap{If both endpoints of a finite map deform, which periods
+detect a deformation of the entire marked diagram?}
+{First bound the negative twists of the tangent bundle using
+the differentials of equations of the ambient variety. Then use
+the trace of the finite map between the final curves and ascend
+through small extensions. For this local question we only need
+the periods of the source curve.}
+
+We consider deformations over local Artin $\mathbb C$-algebras
+with residue field $\mathbb C$ and a fixed identification of the
+special fibre. All the flag members deform smoothly, the arrow
+remains finite flat and the source flag is the inverse flag.
+Polarizations are line bundle classes. We impose the multiple
+relations in the Picard groups and do not choose equations or
+trivializations of these relations. This convention removes
+scalar automorphisms of line bundles.
+
+\subsection{A vanishing estimate with an explicit twist}
+
+To extend an isomorphism from a marked divisor to its ambient
+space we need both uniqueness and the vanishing of a first
+cohomology class. The Euler sequence gives most of the required
+vanishing. On a surface its last term requires one multiplication
+map, for which three sections suffice.
+
+\begin{lemma}\label{st:negative}
+Let $Y$ have dimension $n\ge2$ and very ample class $H$ of
+degree $d$. If $m\ge4$ and $m>d$, then
+\[
+            H^0(Y,T_Y(-mH))=H^1(Y,T_Y(-mH))=0 .
+\]
+For a finite surjection $u:X\to Y$ we also have
+$H^0(X,(u^*T_Y)\otimes\mathcal O_X(-m\,u^*H))=0$ for every
+$m\ge2$.
+\end{lemma}
+\begin{proof}
+Embed by $H$ in $\mathbb P^r$. By
+Lemma~\ref{st:projection}, the normal bundle embeds in a sum
+of copies of $\mathcal O_Y(dH)$. It has no section after
+twisting by $-mH$ for $m>d$. Thus it suffices to prove both
+vanishings for $T_{\mathbb P^r}|_Y(-mH)$. Use
+\[
+ 0\longrightarrow\mathcal O_Y(-mH)
+ \longrightarrow \mathcal O_Y((1-m)H)^{\oplus(r+1)}
+ \longrightarrow T_{\mathbb P^r}|_Y(-mH)\longrightarrow0 .
+\]
+Kodaira vanishing by duality proves the $H^0$ assertion, also
+after pullback to $X$ for $m\ge2$, since $u^*H$ is ample.
+The $H^1$ assertion follows in dimension at least three in the
+same way. In dimension two the remaining assertion is dual to
+surjectivity of
+\[
+ H^0(Y,H)\otimes H^0(Y,K_Y+(m-1)H)
+                    \longrightarrow H^0(Y,K_Y+mH).
+\]
+Choose three sections of $H$ with no common zero. Their Koszul
+complex twisted by $K_Y+mH$ is exact. The groups
+$H^1(K_Y+(m-2)H)$ and $H^2(K_Y+(m-3)H)$ vanish by Kodaira
+vanishing, which proves surjectivity already for these three
+sections.
+\end{proof}
+
+\subsection{Lifting a comparison through a small extension}
+
+Two lifts of a marked divisor in a smooth ambient variety can
+differ even if their abstract deformations agree. We handle that
+difference before comparing the maps. The endpoint curves require
+a different argument because their deformation classes are seen
+through the differential of the Torelli map.
+
+\begin{theorem}[Formal uniqueness for marked flags and arrows]
+\label{st:formal}
+Under \eqref{st:sizes}, two deformations of a polarized flag
+whose final curves have isomorphic deformations of principally
+polarized Jacobians are uniquely isomorphic, compatibly with
+the marking of the special fibre. The same assertion holds for
+the finite arrow of Theorem~\ref{st:arrow} using only the
+deformation of $(JD,\lambda_D)$. In particular the corresponding
+differentials to the period space are injective.
+\end{theorem}
+\begin{proof}
+It suffices to extend a comparison across a small extension of
+Artin algebras with kernel $I$ killed by the maximal ideal.
+We explain why the comparison is unique at each step.
+
+\emph{The final curves.}
+For the last source curve $D$ the two lifts differ by a class
+in $H^1(D,T_D)\otimes I$. The class maps to zero under the
+differential of Torelli. Indeed the given isomorphism of
+polarized Jacobian deformations agrees with the induced one
+modulo $I$, since an automorphism of an abelian scheme as a
+group reducing to the identity is the identity by rigidity.
+Infinitesimal Torelli is injective here by nonhyperellipticity
+\cite[Theorem~1.1]{tor:land}. Thus the source curves can be
+identified uniquely, since $H^0(D,T_D)=0$.
+
+For a finite arrow write $h:D\to C$ for the map of final curves
+on the special fibre. The difference of the lifts of $C$ lies
+in $H^1(C,T_C)\otimes I$ and pulls back to zero on $D$.
+In fact local comparisons of the targets give local differences
+between the maps in $h^*T_C\otimes I$. Their differences on
+overlaps are the pullbacks of the target comparison cocycle.
+Pullback on $H^1(C,T_C)$ is injective by the trace divided by
+$\deg h$. Hence the targets can be identified. The maps then
+agree since $H^0(D,h^*T_C)=0$ by the negative degree of $T_C$.
+This argument uses characteristic zero at the trace step.
+
+\emph{The ambient varieties.}
+At one stage write $B\subset W$ for a smooth marked divisor on
+the special fibre. An isomorphism is already given modulo $I$
+on $W$ and over the entire extension on the divisor. Locally
+one can lift the comparison of $W$ compatibly with both pieces
+of data. Indeed they define a map on the union of the reduction
+modulo $I$ and the lifted divisor, agreeing on their intersection.
+Formal smoothness of the target gives local extensions, which
+are isomorphisms since they reduce to isomorphisms of flat
+deformations. Their differences are derivations vanishing on
+$B$, so they give a cocycle in $T_W(-B)\otimes I$. The vanishing
+of both $H^1$ and $H^0$ in Lemma~\ref{st:negative} gives a
+unique global comparison. Applying this successively identifies
+both ambient flags. For each polarization its indicated multiple
+is fixed by the next divisor. The kernel of reduction on the
+Picard group across a small extension is a complex vector group
+here, by the sequence of units and proper connectedness.
+Consequently a prescribed positive multiple has at most one
+lift of the given root.
+
+\emph{The maps.}
+The two lifts now have the same endpoints. Once they agree
+on $X_i$, their difference on $X_{i-1}$ is a section of
+\[
+          (f|_{X_{i-1}})^*T_{Y_{i-1}}\otimes
+                          \mathcal O_{X_{i-1}}(-X_i)\otimes I .
+\]
+This vanishes by the pullback assertion of
+Lemma~\ref{st:negative}. Ascending to $X$ completes the step.
+Induction on the length of the Artin ring proves the theorem.
+\end{proof}
+
+\begin{remark}
+The subspace in Theorem~\ref{st:arrow} chooses a map globally.
+It disappears in Theorem~\ref{st:formal} because the map on
+the special fibre is already given and trace detects changes of
+the target curve. Formal uniqueness compares existing objects.
+It does not assert that an arbitrary deformation of a principally
+polarized Jacobian comes from a flag or that the deformation
+space of the flag is smooth.
+\end{remark}
+
+\section{What a pluricanonical curve misses infinitesimally}
+\label{st:exceptional}
+\roadmap{For a high pluricanonical curve, does global recovery
+of a minimal surface of general type imply local Torelli?}
+{Contract the exceptional curves and compute the first higher
+direct image of the cotangent bundle by the holomorphic de Rham
+complex. Relations among first jets give a bound for comparison
+with global cohomology independent of $K^2$. Residues then
+identify every invisible
+first-order direction with an obstruction to lifting an
+exceptional curve.}
+
+Return to the smooth minimal surface $S$ of
+Section~\ref{st:pluricanonical} and keep $k=K_S^2$ and
+$a=a(k)$ as there. Write $K=K_S$ and let
+$\pi:S\to W$ contract the curves of $K$-degree zero to the
+canonical model. Its singularities are rational double points,
+$K=\pi^*K_W$ with $K_W$ ample Cartier, and
+$R^1\pi_*\mathcal O_S=0$ \cite{cor:bomb}. Let
+\[
+   \Sigma=\operatorname{Sing} W,\qquad
+   E=\bigcup_{j=1}^{N} E_j
+\]
+be the singular set and the reduced exceptional divisor.
+Count the individual $(-2)$-curves, so $N$ need not equal
+$|\Sigma|$. The comparison of deformations on a surface and
+on its canonical model is classical \cite{st:bw}. Here we ask
+exactly which tangent directions a specified period map detects.
+
+We consider smooth proper infinitesimal deformations of the pair
+$(S,C)$ with a fixed identification on the special fibre and
+$C\sim rK$. A choice of an auxiliary relatively ample line
+bundle is initially omitted. Its effect will be calculated
+separately. If the $E_j$ are also marked, we require their lifts
+as labelled relative divisors with simple normal crossings.
+
+\begin{theorem}[The exceptional directions]\label{st:kernel}
+Let $C\in|rK|$ be smooth and connected and assume
+\[
+          r\ge4a+2=
+            \begin{cases}
+                22& k=1,\\
+                18& k=2,\\
+                14& k\ge3.
+            \end{cases}
+\]
+For the period map $(S,C)\mapsto(JC,\lambda_C)$ there are
+natural isomorphisms
+\[
+   \ker(d\mathcal P)
+     \ \simeq\ H^1(S,T_S(-C))
+     \ \xrightarrow{\ \sim\ }\
+        \bigoplus_{j=1}^N H^1(E_j,\mathcal N_{E_j/S}).
+\]
+The last map records the obstructions to lifting the individual
+exceptional curves. The kernel has dimension $N$. In particular
+the period map has injective differential precisely when $K$ is
+ample.
+
+If the $E_j$ are required to lift, the same periods of $C$ now
+give formal uniqueness of the marked deformation, in the sense
+of Theorem~\ref{st:formal}. No extra periods of the rational
+curves are needed.
+\end{theorem}
+
+The uniform sufficient bound for this local statement is
+$r\ge22$. In particular the fixed global choice $r=35$ in
+Theorem~\ref{st:canonical} satisfies it for every $k$. The
+bounds concern the indicated period map of marked pairs.
+We do not assert that smaller exponents fail.
+
+\subsection{The local calculation at a rational double point}
+
+We calculate a coherent sheaf supported on $\Sigma$. The de
+Rham complex gives an upper bound on its dimension at a point.
+The intersection matrix supplies that many independent classes
+and identifies the restriction map.
+
+\begin{lemma}\label{st:residues}
+Restriction gives an isomorphism
+\[
+    R^1\pi_*\Omega^1_S
+        \ \xrightarrow{\ \sim\ }\
+    \bigoplus_{j=1}^N H^1(E_j,\Omega^1_{E_j})_{\pi(E_j)}
+\]
+where the terms on the right are skyscraper sheaves of dimension
+one with their reduced structure.
+\end{lemma}
+\begin{proof}
+Work analytically and use proper coherent comparison to return
+to the algebraic sheaves. The holomorphic de Rham resolution of
+the constant sheaf gives the spectral sequence
+\[
+          R^q\pi_*\Omega^p_S
+                       \ \Longrightarrow\ R^{p+q}\pi_*\mathbb C_S .
+\]
+This is a spectral sequence of sheaves of complex vector spaces.
+For the term with $(p,q)=(1,1)$ the two adjacent terms on the
+first page vanish. They are $R^1\pi_*\mathcal O_S$ and
+$R^1\pi_*K_S$, the latter zero by the projection formula.
+No higher differential enters or leaves $(1,1)$ for dimension
+reasons. Hence at $w\in\Sigma$ this term has dimension at most
+$\dim H^2(\pi^{-1}(w),\mathbb C)$ by proper base change.
+This is the number of exceptional components over $w$.
+
+For the reverse inequality take the classes of
+$\mathcal O_S(E_i)$ given by the logarithmic differentials
+of their transition functions. On restricting to each $E_j$
+over $w$ and taking the trace in $H^1(E_j,\Omega^1_{E_j})$,
+the matrix of the classes is $(E_iE_j)$ in the degree
+normalization. This matrix is nonsingular. Restriction is
+therefore surjective and the dimension bound proves the result.
+In particular there is no further length supported at the
+singular points.
+\end{proof}
+
+\subsection{Comparing residues with the global tangent space}
+
+To obtain a twist independent of $k$, we need a bound on
+equations for the conormal space at the general point. The
+degree of the surface grows with $k$. We can avoid this
+degree by forming relations among the values and the two
+first derivatives of sections of one low pluricanonical
+system. The resulting determinant involves just four copies
+of that system and one canonical divisor.
+
+\begin{lemma}\label{st:globalres}
+If $r\ge4a+2$, restriction to the normal bundles gives an
+isomorphism
+\[
+       H^1(S,T_S(-C))\longrightarrow
+                \bigoplus_j H^1(E_j,\mathcal O_{E_j}(E_j))
+                         \qquad(C\in|rK|,\ C\cap E=\varnothing).
+\]
+The same holds with any positive multiple of $C$ in the twist.
+\end{lemma}
+\begin{proof}
+Put $B=K_W$, $t=r+1$, $H=aB$ and $\mathcal F=\pi_*\Omega^1_S$.
+We first show
+\[
+             H^i(W,\mathcal F(tB))=0\qquad (i=1,2).
+\]
+Let $V=H^0(W,H)$ and $\phi:W\to\mathbb P(V^\vee)$ be the
+associated morphism. It embeds the smooth locus
+$U=W\setminus\Sigma$ by the separation result of
+Section~\ref{st:pluricanonical}. Pulling back differentials
+on projective space, first to $S$ and then using adjunction
+for $\pi$, gives a map
+\[
+              \phi^*\Omega^1_{\mathbb P(V^\vee)}
+                      \longrightarrow\mathcal F .
+\]
+It has cokernel of finite support. Denote its kernel by
+$\mathcal I$.
+
+\emph{First derivatives and the conormal sheaf.}
+On $U$ the bundle of first principal parts of $H$ fits into
+\[
+ 0\longrightarrow\Omega^1_U(H)\longrightarrow
+   \mathcal P^1_U(H)\longrightarrow\mathcal O_U(H)
+                         \longrightarrow0 .
+\]
+Its fibre records the value and the first derivatives of a
+section. In a local frame the evaluation of first jets is the
+linear map
+\[
+         V\otimes\mathcal O_U\longrightarrow\mathcal P^1_U(H),
+                     \qquad s\longmapsto(s,ds)
+\]
+on constant sections, extended $\mathcal O_U$-linearly.
+It has rank three because $\phi$ is an immersion on $U$.
+Its kernel is $\mathcal I(H)|_U$. Indeed the Euler sequence
+identifies the kernel of value evaluation with
+$(\phi^*\Omega^1_{\mathbb P(V^\vee)})(H)|_U$. On this kernel
+the derivative component is precisely the cotangent map
+twisted by $H$. Changing frames adds to the derivative a
+multiple of the value, which vanishes on this kernel.
+
+The determinant of $\mathcal P^1_U(H)$ is
+$\mathcal O_U(B+3H)$. Given four members $s_0,\ldots,s_3$
+of $V$, write $j_i$ for their first jets. The alternating sum
+\[
+      \sum_{i=0}^3(-1)^i s_i\otimes
+           (j_0\wedge\cdots\wedge\widehat{j_i}\wedge
+                                     \cdots\wedge j_3)
+\]
+is a section of $V\otimes\mathcal O_U(B+3H)$ lying in the
+kernel of first-jet evaluation after this twist. This is the
+relation of four columns in a rank-three bundle by their
+signed maximal minors. Such relations span the kernel at
+a general point. Choose three columns independent there and
+take as fourth column each remaining member of a basis of $V$.
+The coefficient on that fourth column is a common nonzero
+determinant up to sign.
+
+We extend the coefficients across $\Sigma$ in the locally
+free sheaf $V\otimes\mathcal O_W(B+3H)$ by normality. The
+extended sections still give zero under value evaluation,
+hence lie in $(\phi^*\Omega^1_{\mathbb P(V^\vee)})(B+4H)$ by
+the Euler sequence. Their images in $\mathcal F(B+4H)$
+vanish on $U$, hence everywhere since $\mathcal F$ is torsion
+free. We obtain a generically surjective map
+\[
+            \bigwedge\nolimits^4 V\otimes
+                  \mathcal O_W(-(4a+1)B)\longrightarrow\mathcal I .
+\]
+This argument constructs no bundle of jets of constant rank
+at the singular points. Only the coefficients of the relations
+need to extend there.
+
+\emph{Vanishing.}
+Serre duality on the Gorenstein surface $W$ gives
+\[
+ H^2(W,\mathcal I(tB))^\vee
+       =\operatorname{Hom}_W(\mathcal I,\mathcal O_W(-rB))=0 .
+\]
+Indeed precomposition with the generically surjective map
+above is injective on this Hom space, since the target is
+torsion free. The resulting coefficients are sections of
+$(4a+1-r)B$, which is anti-ample.
+
+For $(\phi^*\Omega^1_{\mathbb P(V^\vee)})(tB)$ use the Euler
+sequence. Positive multiples $jB$ with $j\ge2$ have no higher
+cohomology by pulling back to $S$ and using vanishing there.
+The multiplication
+\[
+       V\otimes H^0(W,(t-a)B)\longrightarrow H^0(W,tB)
+\]
+is surjective by the Koszul complex of three sections of $aB$
+without common zeros. Indeed $t-3a\ge a+3\ge2$, so the
+groups in degrees one and two needed for this Koszul
+calculation vanish. Thus the Euler sequence gives vanishing in
+degrees one and two. Passing to the quotient by $\mathcal I(tB)$,
+then adding the finite cokernel, proves the claimed vanishing
+for $\mathcal F(tB)$.
+
+\emph{Restriction and duality.}
+Leray and Lemma~\ref{st:residues} now identify restriction as
+an isomorphism
+\[
+ H^1(S,\Omega^1_S(K+C))
+      \ \xrightarrow{\ \sim\ }\
+      \bigoplus_j H^1(E_j,\Omega^1_{E_j}((K+C)|_{E_j})) .
+\]
+To dualize the normal-bundle map in the statement, use
+$0\to T_S(-\log E)\to T_S\to
+\bigoplus_j\mathcal O_{E_j}(E_j)\to0$
+and twist by $-C$. Here $T_S(-\log E)$ consists of vector
+fields tangent to every component. Its dual is the sheaf
+of logarithmic differentials. By Serre duality the dual
+map is the connecting homomorphism of the residue sequence
+\[
+  \bigoplus_j H^0(E_j,\mathcal O_{E_j}(K+C))
+          \longrightarrow H^1(S,\Omega^1_S(K+C)).
+\]
+For clarity, locally a residue $1$ on $E_j$ lifts to $dz/z$
+for an equation $z$ of $E_j$. Differences on overlaps give
+the logarithmic differentials of transition functions as in
+Lemma~\ref{st:residues}. Trivializing $K+C$ from downstairs
+near each singularity, we see that the connecting map followed
+by restriction has the nonsingular intersection matrices
+as its blocks. Thus the connecting map is an isomorphism.
+Replacing $r$ by any positive multiple preserves the estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:kernel}]
+First allow all deformations of the smooth pair, before imposing
+$C\sim rK$. Local identifications of the two deformations of
+a pair differ to first order by a vector field tangent to the
+divisor. The tangent space is therefore $H^1(T_S(-\log C))$,
+with forgetful map to $H^1(T_C)$ given by
+\[
+    0\longrightarrow T_S(-C)\longrightarrow T_S(-\log C)
+                       \longrightarrow T_C\longrightarrow0 .
+\]
+The curve is nonhyperelliptic by the adjoint embedding for
+$r\ge a$ in Section~\ref{st:pluricanonical}. Hence infinitesimal
+Torelli and $H^0(T_C)=0$ identify the period kernel with
+$H^1(T_S(-C))$.
+
+The pluricanonical relation does not cut this kernel further.
+Indeed $H^1(T_S(-2C))\to H^1(T_S(-C))$ is an isomorphism
+by Lemma~\ref{st:globalres}, since it is the identity on the
+normal obstruction spaces along $E$. Thus a class in the kernel
+can be represented by local gluing vector fields vanishing to
+order two on $C$. Both the curve and its normal bundle then
+remain constant to first order. By adjunction the restriction
+of $\mathcal O_S(C-rK)$ to $C$ remains trivial as well. Its
+infinitesimal class lies in $H^1(\mathcal O_S)$, which injects
+into $H^1(\mathcal O_C)$ because $H^1(\mathcal O_S(-C))=0$.
+This proves the relation.
+
+For a smooth divisor $E_j$, normal components of the gluing
+vector fields measure the mismatch of its local lifts. Their
+cohomology class is the obstruction to lifting $E_j$. Since
+$E_j\cap C=\varnothing$, these are exactly the maps in
+Lemma~\ref{st:globalres}. Each normal bundle is
+$\mathcal O_{\mathbb P^1}(-2)$, with no sections and
+one-dimensional first cohomology. This proves the assertion
+about the kernel. The equivalence with ampleness follows from
+the canonical contraction.
+
+Finally the normal-bundle sequence gives
+$H^1(T_S(-\log E)(-C))=0$. Its $H^0$ vanishes too, for instance
+because a surface of general type has no nonzero vector fields.
+Repeat the small-extension argument of Theorem~\ref{st:formal}.
+Near the crossing points choose relative coordinates for the
+labelled divisors. They give local lifts respecting the markings
+and their differences are logarithmic vector fields vanishing
+on $C$. The two vanishings give a unique global comparison.
+\end{proof}
+
+\subsection{The effect of requiring a projective lift}
+
+A deformation of the smooth proper surface need not carry a
+lift of a chosen ample bundle. On the kernel just computed this
+additional condition can be read off from evaluations of
+ordinary canonical forms at the singular points.
+
+\begin{corollary}\label{st:polarized}
+Keep the hypotheses of Theorem~\ref{st:kernel} and fix an ample
+line bundle $L$ on $S$. In the kernel, the subspace on which
+$L$ admits a first-order lift has dimension
+\[
+                   N-\operatorname{rank}\left(
+          H^0(W,K_W)\longrightarrow
+                  \bigoplus_{w\in\Sigma}K_W|_w\right).
+\]
+This counts deformations of the pair admitting a lift. If
+the lifted line bundle class itself is marked, the dimension
+of the kernel increases by $q(S)$.
+\end{corollary}
+\begin{proof}
+For a deformation class $\xi$ of the surface the obstruction
+to lifting $L$ is the contraction of $\xi$ with $c_1(L)$ in
+$H^2(\mathcal O_S)$. Indeed, applying the gluing vector fields
+to the transition functions of $L$ and dividing by those
+functions gives this cocycle on triple overlaps. On our kernel
+the class $\xi$ comes from $H^1(T_S(-C))$. By duality the
+transpose of the obstruction map is
+\[
+      H^0(S,K)\longrightarrow H^1(S,\Omega^1_S(K+C)),
+              \qquad \theta\longmapsto s_C\theta\,c_1(L),
+\]
+where $s_C$ defines $C$. Under the restriction isomorphism
+of Lemma~\ref{st:globalres} the $j$th entry is
+$(LE_j)(s_C\theta)|_{E_j}$. Indeed the trace of the restricted
+first Chern class is the degree. The section $s_C$ is nonzero
+along $E$ and every $LE_j$ is positive. Thus the rank is
+precisely the rank of evaluation at the distinct points of
+$\Sigma$. When a lift exists its choices form a torsor under
+$H^1(\mathcal O_S)$ by the sequence of units. There are no
+infinitesimal automorphisms of the pair to identify these
+choices.
+\end{proof}
+
+\begin{example}[A projective family with a stationary curve]
+\label{st:node}
+One can see an invisible direction directly even for a
+projective family. Take four general forms $A,B,F,D$ of degree
+$l\ge3$ in $\mathbb P^3$. In $\mathbb P^3\times\mathbb P^1$,
+with coordinates $[u:v]$ on the second factor, consider
+\[
+                 Av=(F+tD)u,\qquad (F-tD)v=Bu.
+\]
+The image in $\mathbb P^3$ has equation $AB=F^2-t^2D^2$.
+At $t=0$ its only singularities are the $l^3$ transverse
+common zeros of $A,B,F$, where $D\ne0$. Indeed Bertini with
+$B$ varying gives smoothness on $A\ne0$. On $A=F=0$ with
+$B\ne0$ use smoothness of $A=0$. The singularities are nodes.
+The incidence surface is smooth over each node by independence
+of the two linear equations in the differentials of $A,B,F$,
+and elsewhere it is isomorphic to the image. We thus have a
+smooth projective family near zero. By adjunction the central
+surface has $K=\mathcal O(2l-4,0)$ restricted from the product,
+big and nef. In particular it is minimal of general type.
+
+Intersect with a general fixed hypersurface of degree
+$r(2l-4)$ in the first factor. The marked curve avoids all
+nodes, so over $t^2=0$ it is constant by the equation of the
+image. The surface deformation is nontrivial. Indeed an
+exceptional line over a node cannot lift. In local parameters
+$x=A/D$, $y=B/D$, $z=F/D$ the coordinates of any first-order
+lift would be $t\alpha,t\beta,t\gamma$ with constant coefficients,
+since the ideal of the special fibre in the lift is
+$t\mathcal O_{\mathbb P^1}$. The two equations would give
+\[
+            \alpha v=(\gamma+1)u,\qquad
+                       (\gamma-1)v=\beta u
+\]
+on the whole line, which is impossible. This illustrates the
+difference between recovering the isomorphism class and
+detecting a tangent direction at that very point.
+\end{example}
+
+\subsection{A single curve for an \'etale arrow}
+
+For a finite \'etale map the canonical class pulls back exactly.
+This makes the pluricanonical marking compatible with the arrow.
+We use the same exponent on both sides, independently of the
+degree. All the exceptional directions occur on the target,
+since the cover itself has a unique infinitesimal lift.
+
+\begin{corollary}\label{st:etalearrow}
+Let $f:X\to Y$ be a finite \'etale surjection between smooth
+minimal surfaces of general type. Put $k_X=K_X^2$, $k_Y=K_Y^2$.
+Choose a smooth connected $C\in|rK_Y|$ and put $D=f^{-1}(C)$,
+$h=f|_D$.
+\begin{enumerate}
+\item For the fixed choice $r=35$, the data
+\[
+                       (JD,\lambda_D,V_h)
+\]
+determine the entire marked arrow up to isomorphism. No degree
+or target Jacobian is required. The same holds with any common
+prescribed $r\ge35$, or with $r\ge32$ if $k_Y\ge2$.
+\item Locally it suffices that $r\ge4a(k_Y)+2$. Under the smooth
+proper deformation convention above, the period map of $D$
+alone has kernel of dimension equal to the number of
+$(-2)$-curves on $Y$. If these are required to lift as labelled
+divisors, the period map gives formal uniqueness.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+We have $k_X=(\deg f)k_Y$, so $a(k_X)\le a(k_Y)$. The divisor
+$D\sim rK_X$ is smooth by \'etaleness and connected by vanishing.
+As in Theorem~\ref{st:arrow}, classical Torelli and the
+subspace $V_h$ recover $D,C$ and $h$. For example, adjunction
+and Riemann--Hurwitz read the degree directly from the data,
+\[
+            \deg f=\deg h=\frac{g(D)-1}{\dim V_h-1}.
+\]
+Under the hypotheses of the first assertion,
+Theorem~\ref{st:canonical} recovers both surfaces and extends
+the identifications. To check the maps agree after extension,
+compare their coordinates in $|a(k_Y)K_Y|$. The minors vanish
+along $D$ and are sections of $2a(k_Y)K_X$. Since
+$r>2a(k_Y)$, the minors are zero. The target system is
+birational, so the arrows agree.
+
+A finite \'etale cover has a unique lift up to unique isomorphism
+across a nilpotent thickening, with given identification on
+the reduction. This follows from the invariance of the \'etale
+site, or from the local lifting property for \'etale maps and
+descent. Thus the deformations here are precisely those of
+$(Y,C)$ with the indicated cover on the special fibre.
+The induced map $H^1(C,T_C)\to H^1(D,T_D)$ is injective by
+trace, since $h$ is \'etale. Both curves are nonhyperelliptic
+under the local bound. Infinitesimal Torelli therefore
+identifies the kernel with that for $(Y,C)$ computed in
+Theorem~\ref{st:kernel}. For formal uniqueness, first identify
+the two curve diagrams through small extensions as in
+Theorem~\ref{st:formal}, then apply Theorem~\ref{st:kernel}
+on $Y$ and lift the cover.
+\end{proof}
+
+\section{Unknown surface targets and the degree-two image}
+\label{st:targets}
+\roadmap{When does the rational image in degree two determine
+a surface target without a marked curve or a specified lattice?}
+{Start with the common finite \'etale cover supplied by the
+volume comparison. For base point free canonical systems of
+general type, the canonical ratios make the two covers part
+of a single finite group action. Subtract a quarter of the
+topological Lefschetz number from the holomorphic one to remove
+the irregularity and obtain a sharp numerical test.}
+
+In this section the source $X$ is fixed, smooth and projective,
+possibly of dimension greater than two. For a surjection
+$f:X\to Y$ to a smooth projective surface put
+\[
+                U_f=f^*H^2(Y,\mathbb Q)\subset H^2(X,\mathbb Q).
+\]
+Retaining the image forgets the labelling of the target
+cohomology. Thus we ask for the target and the map up to
+isomorphism over $X$. An isomorphism intertwining the maps,
+if it exists, is unique by surjectivity.
+
+\subsection{A finite \'etale ambiguity}
+
+We first read off a common ample ray from $U_f$. The ray and
+the holomorphic two-forms are precisely the two inputs to the
+comparison in Theorem~\ref{tor:metric-two}. A pointed lifting
+then identifies the largest \'etale factors through which
+the given maps lift.
+
+\begin{proposition}\label{st:subspace}
+Let $f_i:X\to Y_i$, $i=1,2$, be surjections with
+$U_{f_1}=U_{f_2}$. Suppose $p_g(Y_i)>0$ and the canonical
+systems have no fixed curves. Then the normalization $Z$ of
+the joint image is a common finite \'etale cover of the two
+targets.
+
+If $(f_1)_*\pi_1(X)=\pi_1(Y_1)$, there is a unique finite
+\'etale $u:Y_1\to Y_2$ with $f_2=uf_1$. If the second map
+also induces a surjection on fundamental groups, $u$ is an
+isomorphism. In general, take on each side the connected
+pointed cover corresponding to $(f_i)_*\pi_1(X)$, with base
+points induced by a single point of $X$. The two lifted maps
+are uniquely isomorphic over $X$.
+\end{proposition}
+\begin{proof}
+Pullback is an injective morphism of Hodge structures, by
+cutting the source to a generically finite multisection and
+using trace. The $(2,0)$ part gives the common space of
+canonical forms. A curve in $X$ is contracted exactly when
+it pairs to zero with every member of $U_{f_i}$, by testing
+an ample class. Thus the joint projections $a_i:Z\to Y_i$
+are finite as in Theorem~\ref{tor:metric-two}.
+
+For an ample rational class $L_1$ its pullback is $f_2^*L_2$
+for a rational $(1,1)$-class $L_2$, hence a rational divisor
+class. Then $a_2^*L_2\equiv a_1^*L_1$ by lifting curves under
+the surjection $X\to Z$. The right side is ample, so $L_2$ is
+ample by finite descent. Theorem~\ref{tor:metric-two} gives
+the two \'etale covers. Surjectivity on fundamental groups
+forces the corresponding projection to have degree one.
+
+Finally the indicated pointed covers have finite degree as
+in Theorem~\ref{cor:unram}. On them use the pullbacks of the
+two canonical systems and of the two ample classes. The lifted
+maps are surjective, retain the common data for these subsystems
+and induce surjections on fundamental groups. Apply
+Theorem~\ref{tor:metric-two} once more.
+\end{proof}
+
+\subsection{A finite group acting on one smooth cover}
+
+For two general covers of the same source, taking a common
+Galois closure need not be meaningful. One first needs a
+common field of finite index. The next argument finds that
+field using the canonical map. It then checks \'etaleness at
+each stage of the Galois closure.
+
+\begin{lemma}\label{st:galois}
+In Proposition~\ref{st:subspace} suppose in addition that both
+surfaces are of general type and $|K_{Y_i}|$ is base point free.
+Write
+\[
+      F=\mathbb C(Z),\qquad K_i=\mathbb C(Y_i)\subset F,
+                   \qquad M=K_1\cap K_2 .
+\]
+There is a smooth connected finite \'etale cover $T\to Z$
+whose function field is the Galois closure of $F/M$.
+The group $G=\operatorname{Gal}(\mathbb C(T)/M)$ acts faithfully
+on $T$. It is generated by the subgroups
+$H_i=\operatorname{Gal}(\mathbb C(T)/K_i)$ acting freely with
+quotients $Y_i$. Moreover
+\[
+             H^2(T,\mathbb Q)^{H_i}=H^2(T,\mathbb Q)^G .
+\]
+Every nonidentity element of $G$ has only isolated fixed points,
+with tangent eigenvalues $\lambda,\lambda^{-1}$, $\lambda\ne1$.
+\end{lemma}
+\begin{proof}
+The two degree-two images already agree on $Z$, since $X\to Z$
+is surjective and $Z$ is smooth. The common space of pulled-back
+canonical forms therefore has ratios lying in $M$. It defines
+a generically finite map because $|K_{Y_i}|$ is free and
+$K_{Y_i}^2>0$. Thus $F/M$ is finite. Let $L/M$ be its Galois
+closure and define $G,H_i$ using $L$. The two subgroups
+generate $G$ because their common fixed field is $M$.
+
+List the elements of $G$ starting with the identity, each
+new one of the form $gh$ with $g$ already listed and $h\in H_i$
+for some $i$. Start with $Z$. At each step the surface so far
+has function field the compositum of the fields $gF$ already
+listed, and has finite \'etale maps to $Z$ for the corresponding
+embeddings $g:F\to L$. To adjoin $ghF$, take the fibre product
+of this surface and $Z$ over $Y_i$, using the map labelled by
+$g$ on the first factor. Since $g$ and $gh$ agree on $K_i$,
+the two chosen field embeddings into $L$ specify a connected
+component with the desired compositum as function field.
+Both projections are finite \'etale. This proves the induction
+and produces $T$, since all the conjugates together generate
+$L$.
+
+For each $i$ the surface $T$ is the normalization of $Y_i$ in
+$L$. Thus $H_i$ acts on $T$ as the deck group of that \'etale
+cover. These actions realize all of $G$ by generation, since
+relations on the function field give relations on $T$. The
+$H_i$-invariants on cohomology are the pullbacks from $Y_i$.
+Equality of the two images gives the invariant-space identity
+in degree two.
+
+In particular the common system of two-forms on $T$ is fixed
+pointwise by $G$. It has no base points since the two maps to
+the targets are \'etale. At a fixed point, evaluating a nonzero
+member forces the determinant of the tangent action to be one.
+Finite-order linearization proves the last assertion.
+\end{proof}
+
+\subsection{Cancelling the irregularity in the Lefschetz formulas}
+
+We do not know whether the degree-one images agree. To avoid
+assuming this, we use the same linear combination of the
+topological and holomorphic Lefschetz formulas at the identity
+and at every other group element. The coefficient is chosen
+to cancel $q$. It also gives a nonnegative contribution at
+every fixed point.
+
+\begin{theorem}[A sharp test from degree two]\label{st:eight}
+Let $f_i:X\to Y_i$ be surjections onto smooth projective
+surfaces of general type with base point free canonical systems.
+Assume $U_{f_1}=U_{f_2}$. If one of the two targets satisfies
+\[
+            K_Y^2<8\chi(\mathcal O_Y)
+        \qquad\text{or equivalently}\qquad
+            b_2(Y)>4p_g(Y)+2 ,
+\]
+the maps are isomorphic over $X$.
+
+If equality holds and the maps are not isomorphic, every
+nontrivial point stabilizer on $T$ in Lemma~\ref{st:galois}
+has order two. Such a stabilizer exists, and each index
+$[G:H_i]$ is even. The strict inequality cannot be replaced
+by a weak one, even for \'etale maps of the same degree.
+\end{theorem}
+\begin{proof}
+For the action on $T$ write $L_{\rm hol}(g)$ for the alternating
+trace on $H^*(T,\mathcal O_T)$ and $L_{\rm top}(g)$ for the
+alternating trace on $H^*(T,\mathbb Q)$. Put
+\[
+             D(g)=L_{\rm hol}(g)-\tfrac14 L_{\rm top}(g).
+\]
+For $g\ne1$ the Lefschetz formulas \cite{st:ab} and the last
+assertion of Lemma~\ref{st:galois} give
+\[
+             D(g)=\sum_{x\in T^g}\left(
+                 \frac1{|1-\lambda_x|^2}-\frac14\right)\ge0 .
+\]
+For a subgroup $J\subset G$, let $p_J,q_J$ denote the dimensions
+of the invariant spaces of holomorphic two-forms and one-forms,
+and $b_J$ the dimension of the invariants in degree two.
+By Hodge symmetry and duality, averaging gives
+\[
+ \frac1{|J|}\sum_{g\in J} D(g)
+    =1-q_J+p_J-\tfrac14(2-4q_J+b_J)
+    =\tfrac12+p_J-\tfrac14 b_J .
+\]
+The dimensions $p_J,b_J$ agree for $J=H_i$ and
+$J=G$. For $H_i$ the action is free and the average is
+\[
+   D_i=\chi(\mathcal O_{Y_i})-\tfrac14 e(Y_i)
+                  =\tfrac14\big(K_{Y_i}^2-8\chi(\mathcal O_{Y_i})\big)
+\]
+by Noether's formula. In particular $D_1=D_2$. Subtracting
+the identity term from the average over $G$ gives the exact
+identity
+\[
+      \left(1-\frac{1}{[G:H_i]}\right)D_i
+                 =\frac1{|G|}\sum_{1\ne g\in G}D(g)\ge0 .
+\]
+If $D_i<0$ for either target, both $H_i$ equal $G$. Thus both
+target fields equal $F=K_1K_2$, and both projections of $Z$
+are isomorphisms.
+
+When $D_i=0$, equality forces the derivative of every
+nonidentity element fixing a point to be $-I$ there. The
+derivative representation of the stabilizer is faithful by
+linearization. Hence its order is at most two. If the whole
+action were free, $T/G$ would be smooth and
+\[
+ \chi(\mathcal O_{T/G})=1-q_G+p_G
+       \ \ge\ \chi(\mathcal O_{Y_i})
+       \ =\ [G:H_i]\chi(\mathcal O_{T/G}) .
+\]
+The Euler characteristics are positive by general type, so
+both indices would be one. Otherwise a nontrivial stabilizer
+acts freely on each coset space $G/H_i$, since no conjugate
+of $H_i$ contains a nonidentity element with a fixed point.
+Both indices are even. The example below proves sharpness.
+\end{proof}
+
+\begin{corollary}[The odd-index case]\label{st:odd}
+If the arrows in Theorem~\ref{st:eight} are not isomorphic and
+one index $[G:H_i]$ is odd, then both targets satisfy
+$K^2=9\chi(\mathcal O)$ and have equal irregularity.
+Every nontrivial point stabilizer has order three.
+\end{corollary}
+\begin{proof}
+No involution can fix a point, by the coset argument. Average
+now with coefficient $1/3$ in place of $1/4$. Individual
+contributions may be negative, so at each fixed point group
+the terms by the cyclic subgroups generated by the elements
+fixing that point. For a subgroup of order $l>1$ the generators
+have eigenvalues on a chosen eigenline running through the
+primitive $l$th roots. Write $v=\varphi(l)$ for their number.
+Since $l$ is odd, $v\ge2$. By Cauchy--Schwarz,
+\[
+     \sum_{\lambda\ {\rm primitive}}\frac1{|1-\lambda|^2}
+          \ \ge\ \frac{v^2}{2v-2\mu(l)}\ \ge\ \frac v3 ,
+\]
+using the sum $\mu(l)$ of the primitive roots. Equality requires
+$v=2$ and $\mu(l)=-1$, hence $l=3$. Thus the sum over all
+nonidentity elements is nonnegative for the new coefficient.
+
+The new average for $H_i$ is
+$D'_i=(K_{Y_i}^2-9\chi(\mathcal O_{Y_i}))/3\le0$ by
+Miyaoka--Yau. The average for $G$ is
+$D'_i-(q_{H_i}-q_G)/3$. Therefore
+\[
+          \big(1-[G:H_i]^{-1}\big)D'_i
+                       \ \ge\ (q_{H_i}-q_G)/3\ \ge\ 0 .
+\]
+Neither index is one, since in that case the entire action
+would be free and the Euler characteristic argument in the
+theorem would identify the arrows. Thus equality holds
+throughout. Every nonidentity element of a stabilizer has
+order three. A nontrivial stabilizer is consequently a finite
+$3$-group. A nonidentity central element has two distinct
+eigenlines, which all group elements preserve. The stabilizer
+embeds in the diagonal subgroup of $\mathrm{SL}_2$ and so
+has order three.
+\end{proof}
+
+\subsection{Returning to actual maps}
+
+An isomorphism of unknown targets leaves an automorphism when
+the target is fixed. The possibilities for this last ambiguity
+are classical. Peters \cite[Theorem, p.~144]{st:peters} found
+the two exceptional Chern ratios and the prime-power restriction.
+W.~Chen \cite[Theorem~(a), p.~2]{st:wmchen} determined the
+possible orders. We derive this part of their results by the
+same averaging as above, then apply it to arbitrary surjections
+and to the two deck groups of a normalized joint image.
+
+\begin{proposition}\label{st:fixedtarget}
+Let $Y$ be a smooth projective surface of general type with
+base point free canonical system. Put $k=K_Y^2$ and
+$\chi=\chi(\mathcal O_Y)$. The table gives necessary conditions
+on a nonidentity automorphism acting trivially on $H^2(Y,\mathbb Q)$.
+\[
+ \begin{array}{c|c|l}
+     k & \text{order} & \text{additional conclusion}\\ \hline
+     8\chi & 2 & \text{the kernel on degree two is elementary abelian}\\
+     9\chi & 3 & \text{the automorphism acts trivially in every degree.}
+ \end{array}
+\]
+Consequently, if $k<8\chi$, all surjections from a fixed $X$
+to $Y$ are distinguished by the operator on rational degree-two
+cohomology.
+
+For two possibly different targets as in Theorem~\ref{st:eight},
+if both finite Stein parts have degree at most two, the maps
+with equal image are isomorphic over $X$ also in the range
+$8\chi<k<9\chi$. For a fixed target in this range the operator
+again distinguishes the maps of these degrees.
+\end{proposition}
+\begin{proof}
+Let $\sigma$ be such an automorphism of order $l>1$, finite by
+general type. The fixed points are isolated with determinant one
+as in Lemma~\ref{st:galois}, since $\sigma$ fixes the canonical
+system pointwise on sections. There is a fixed point, because
+\[
+ \operatorname{Re} L_{\rm hol}(\sigma)
+    =1+p_g-\operatorname{Re}\operatorname{Tr}
+             (\sigma^*|H^1(\mathcal O_Y))\ge\chi>0.
+\]
+As in the averaging argument, the real part of $D(\sigma)$ is
+$\chi-e(Y)/4$. Here the traces on $H^1$ and $H^3$ in rational
+cohomology are equal by duality and finite order. For $l=2$
+every local contribution to $D$ vanishes, so $k=8\chi$.
+
+For $l>2$ average over all generators of $\langle\sigma\rangle$.
+They have the same fixed set. At a fixed point the tangent
+eigenvalue runs over the primitive $l$th roots by faithfulness
+of linearization. The Cauchy--Schwarz estimate of
+Corollary~\ref{st:odd} applies also for even $l>2$, since
+$\varphi(l)\ge2$. Hence the mean of
+$L_{\rm hol}-L_{\rm top}/3$ is nonnegative, strictly positive
+unless $l=3$. But for each generator the real part is at most
+\[
+            \chi-e(Y)/3=(k-9\chi)/3\le0,
+\]
+by the same trace calculation and the bound
+$\operatorname{Re}\operatorname{Tr}(\sigma^*|H^1(\mathcal O_Y))
+\le q$. Equality requires $l=3$, $k=9\chi$, and trivial action
+on $H^1$, and thus also on $H^3$. When $k=8\chi$ all nonidentity
+elements of the kernel have order two, proving the assertion
+about that group.
+
+For $k<8\chi$, Theorem~\ref{st:eight} identifies two maps
+with equal operators up to postcomposition by an automorphism.
+Injectivity of pullback forces this automorphism to act trivially
+in degree two, so it is the identity.
+
+Finally the degrees of $Z\to Y_i$ divide the respective Stein
+degrees by the inclusion of fields. On $Z$ the canonical system
+is free and the ratio $K^2/\chi$ is unchanged by \'etale
+pullback. For each projection take its deck involution, using
+the identity for degree one. In degree two its invariant space
+is the pullback from the target, and it acts by $-1$ on the
+orthogonal complement for the intersection pairing. The two
+operators thus coincide. In the range $8\chi<k<9\chi$ the
+automorphisms must coincide by the first part. If nonidentity
+they would preserve both projections, impossible since the joint
+map is generically injective. Both projections are therefore
+isomorphisms, and the fixed-target conclusion follows as above.
+\end{proof}
+
+\subsection{Distinct targets at the threshold}
+
+We construct two \'etale double covers with the same source
+and the same rational image in degree two. For the distinction
+between the targets we use the degree-one information discarded
+by that image. For base point freeness we check the entire
+canonical system on a product of two curves.
+
+\begin{example}[The equality $K^2=8\chi$]\label{st:threshold}
+Use $G=\mathbb F_2^4$. To display elements succinctly, write
+an integer from $0$ to $15$ for the vector of its four binary
+digits, with the units digit first. Thus $1,2,4,8$ form a
+basis. A character with label $j$ takes $x$ to
+$(-1)^{j\cdot x}$ using the binary dot product.
+Take two connected $G$-covers $A,B$ of projective lines, with
+five distinct branch points on each line and the following
+inertia generators in order.
+\[
+ \begin{array}{c|rrrrr}
+      A&1&2&7&11&15\\
+      B&5&6&7&11&15
+ \end{array}
+\]
+Each row spans $G$ and sums to zero in the vector space. The
+covers exist by the Riemann existence theorem, and both curves
+have genus five by Riemann--Hurwitz. Let $H_1,H_2$ be the
+kernels of the characters $1,2$. On $T=A\times B$ use the
+diagonal action. The only nonidentity elements with fixed
+points have labels $7,11,15$, each outside both kernels.
+We obtain the two \'etale double covers
+\[
+       X=T/(H_1\cap H_2)\ \longrightarrow\ Y_i=T/H_i .
+\]
+All these surfaces are smooth with ample canonical bundle.
+We have $\chi(\mathcal O_{Y_i})=2$ and $K_{Y_i}^2=16$ by
+multiplicativity.
+
+To calculate the canonical systems, take each nontrivial
+character and count the entries on which it has value $-1$.
+The corresponding intermediate double cover of the line has
+genus one for a count of four and genus zero for a count of
+two. Pullback from that double cover gives exactly the
+character space of one-forms, since the quotient by $G$ is
+rational. The labels with count four are
+\[
+        S_A=\{1,2,7,11,15\},\qquad
+        S_B=\{1,2,4,11,12\}.
+\]
+For instance the value of character $11$ is $+1$ only at
+the entry $7$ in each row. These lists exhaust the dimensions.
+Every character here is real, so the same supports describe
+the first rational cohomology.
+
+No sum of a label of $S_A$ and a label of $S_B$ in the vector
+space equals $1$ or $2$. Hence on the mixed K\"unneth term
+of $H^2(T)$ the invariants under either $H_i$ are precisely
+the $G$-invariants. The two remaining summands are trivial representations.
+Thus the degree-two images from $Y_1,Y_2$ agree on $T$ and
+on $X$, by injectivity under the finite cover $T\to X$.
+Each $G/H_i$ also acts faithfully on $Y_i$ and trivially on
+its $H^2$. Thus the identity and the resulting involution give
+the same degree-two operator on a fixed target. The involution
+acts nontrivially on $H^1$, as the elliptic quotients below show.
+
+The three products of forms with matching labels $1,2,11$
+span the pulled-back canonical systems. On either factor the
+form with a given label vanishes exactly over the one branch
+point omitted by the corresponding double cover. Indeed it
+comes from a nonvanishing differential on that elliptic curve,
+and the intermediate map ramifies exactly over the omitted
+fibre. For these three labels the omitted points are distinct
+on each line. At any point of the product at most two of the
+three products vanish. This proves base point freeness.
+
+Finally $(A/H_i)\times(B/H_i)$ is a product of elliptic curves.
+The map from $Y_i$ to this product induces an isomorphism on
+rational $H^1$ by the character calculation. Its Albanese
+variety is therefore isogenous to that product. Choose the
+two sets of branch points so that all four elliptic curves
+are pairwise nonisogenous. Indeed on each line fix the three
+points with labels $7,11,15$. The remaining two points vary
+independently, each giving a nonconstant $j$-invariant for
+one of the two intermediate double covers. Isogeny classes
+are countable, so the four choices can be made successively.
+The two Albanese varieties are then not isogenous, proving
+that even the unmarked targets are nonisomorphic.
+\end{example}
+
+\subsection{The two measurements for a K3 target}
+
+For a projective K3 surface, Corollary~\ref{tor:holsymp}
+recovers the target and the arrow over $X$ from $U_f$,
+without a degree assumption. Proposition~\ref{st:subspace}
+also gives this directly because the target is simply
+connected and its canonical form is nowhere zero.
+In Theorem~\ref{tor:metric-two} one may instead supply just
+the pulled-back line of holomorphic two-forms and one
+pulled-back ample ray. We compare the integral argument
+with this rational result and test the two measurements
+separately.
+
+\begin{remark}[Comparison with strong Torelli]
+If the two integral images modulo torsion are given and agree,
+there is a second proof. The comparison
+$(f_1^*)^{-1}f_2^*$ is an integral Hodge isomorphism of the K3
+lattices. Cutting $X$ to one general surface shows that it
+rescales the intersection form by the ratio of the two degrees
+on this surface. Taking determinants and using unimodularity
+makes that positive ratio one. The proof of
+Proposition~\ref{st:subspace} shows that the isometry takes an
+ample class to an ample class. Strong K3 Torelli
+\cite[Theorem~2.11]{st:k3ref} realizes it by a unique
+isomorphism. After this identification the two pullbacks
+agree in all degrees, since degree four is generated by cup
+products, and Corollary~\ref{cor:k3} identifies the maps.
+For the rational image alone integrality of the comparison
+is a consequence of Corollary~\ref{tor:holsymp}.
+\end{remark}
+
+The next two examples fix the source while testing the two
+data separately. In each case even the degrees of the competing
+maps agree.
+
+\begin{example}[The ample ray alone]
+Take two smooth transverse sextics in $\mathbb P^2$ and let
+$Y_i$ be the corresponding double planes. They are K3 surfaces
+by the double cover formulas. The fibre product $X$ is smooth,
+as is seen at a crossing by taking independent square roots of
+the two local parameters. It is connected since the two square
+classes are independent by their branch divisors. Its two
+projections have degree two and the pullbacks of the plane
+classes coincide. Their deck involutions change different
+square roots, so no isomorphism of the targets intertwines
+the projections.
+\end{example}
+
+\begin{example}[The two-form alone]
+Take an abelian surface $A=E_1\times E_2$ and its Kummer surface
+$Y$, the minimal resolution of $A/\{\pm1\}$. This is a K3
+surface since the invariant volume form extends without zeros
+across the resolved nodes and the invariant one-forms vanish.
+Precompose the rational quotient $A\dashrightarrow Y$ with
+$([2],1)$ and $(1,[2])$, and resolve both maps on one smooth
+projective surface $X$. The surjections $X\to Y$ have degree
+eight and the same pullback on holomorphic two-forms, since
+both endomorphisms multiply a volume form by two. On $A$ a
+nonzero two-torsion translation in the first factor fixes the
+first rational map and changes the second at a general point.
+An isomorphism of targets intertwining the maps on $X$ would
+give the same relation on $A$, a contradiction.
+\end{example}

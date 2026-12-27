@@ -1,0 +1,105 @@
+\subsection{Ten families with a constant marked curve}
+
+\begin{example}[All ten smaller multiples]\label{st:tenth}
+The bound $r\ge11$ for the description of the period kernel
+is uniform and sharp, even when $K$ is ample. For each
+$1\le r\le10$ there is a smooth connected curve belonging
+to $|rK|$ on infinitely many nonisomorphic surfaces.
+We first treat $r=10$.
+
+Use the classical degree-ten model of a Horikawa surface
+\cite[Proposition~2.3]{st:horikawa}. More explicitly, put
+\[
+ P=\mathbb P(1,1,2,5),\qquad F=x^{10}+y^{10}+z^5+w^2 .
+\]
+The affine cone of $F=0$ is smooth away from its vertex and
+the hypersurface misses the two singular coordinate points
+of $P$. Choose a general independent weighted form $G$ of
+degree ten. The members $S_b=(F+bG=0)$ for $b$ in an open
+neighbourhood of zero are smooth and avoid the same points.
+Weighted adjunction gives $K_{S_b}=\mathcal O_{S_b}(1)$,
+ample with square one. The common curve $C=(F=G=0)$ is smooth
+by Bertini since $\mathcal O_P(10)$ is generated. It is
+connected by vanishing and belongs to $|10K_{S_b}|$ on every
+member. It has genus $56$.
+
+An isomorphism $S_b\to S_{b'}$ inducing the identity of $C$
+forces $b=b'$. Indeed the canonical ring is
+$\mathbb C[x,y,z,w]/(F+bG)$ with the indicated weights.
+For this description take sections in the hypersurface
+sequence. The intermediate cohomology of the twists on $P$
+vanishes by the usual localization complex of the polynomial
+ring in four variables. The same argument works over the
+dual numbers. In degrees $e<10$, restriction from $S_b$ to
+$C$ is injective since the kernel consists of sections of
+$(e-10)K_{S_b}$. The two restrictions of the canonical
+bundle to $C$ are both $\mathcal O_C(1)$, and an
+identification over the identity of $C$ differs from this
+one by a scalar $\lambda$. It follows that in degrees
+$1,2,5$ the induced maps multiply the coordinates by
+$\lambda,\lambda^2,\lambda^5$, respectively. These degrees
+generate the ring. Thus the degree-ten relation on either
+side must span the same line, giving $b=b'$.
+
+Since $\operatorname{Aut}(C)$ is finite, there are only
+finitely many parameters giving any one isomorphism class
+of pairs. Over $\mathbb C[\varepsilon]/(\varepsilon^2)$
+the deformation $b=\varepsilon$ keeps $C$ constant. A
+trivialization reducing to the identity would restrict to
+the identity on $C$, because $H^0(C,T_C)=0$. The same
+graded-ring calculation with $\lambda$ a unit would then
+give $\varepsilon=0$. Thus the period kernel is nonzero
+although there are no exceptional curves.
+
+We check the stronger assertion about the underlying surfaces.
+Every isomorphism induces a graded isomorphism of canonical
+rings. This lifts to a graded automorphism of the polynomial
+ring, since the generators have degrees less than ten and
+the lifted inverse composes to the identity in those degrees.
+Thus the two equations are in the same orbit up to scalar.
+The degree-preserving polynomial automorphisms form an
+algebraic group, given by invertible linear changes in each
+weight and additions of forms in the lower weights. Over
+$\mathbb C$ its orbits are smooth and their tangent spaces
+are the images of the infinitesimal actions. For an equation
+$Q$, the orbit tangent space is the degree-ten part of the
+Jacobian ideal of $Q$, since the infinitesimal changes of
+each variable are arbitrary forms of its weight. Scalars
+are already included by the weighted Euler identity.
+
+At $F$ this ideal is $(x^9,y^9,z^4,w)$ and does not contain
+$x^5y^5$. Thus a general $G$ has nonzero class in the quotient.
+For $Q=F+bG$ near zero the partial derivatives form a regular
+sequence, as the cones stay smooth away from their vertices.
+Their quotient has constant Hilbert series by the Koszul
+resolution. Hence after shrinking the parameter open,
+$G$ stays outside the tangent space to the orbit at every
+$F+bG$. An orbit meeting this open line infinitely often
+would contain a nonempty open part of it by constructibility,
+contradicting the tangent calculation. Thus even after
+forgetting the curve each isomorphism class occurs only
+finitely often.
+
+For each $1\le r<10$ choose general weighted forms $U,V$
+of degrees $r,10-r$ and take $G=UV$. The fixed curve is
+now $C=(F=U=0)$. It is a member of $|rK|$ on every surface
+of the pencil in the smooth parameter open. It is smooth
+by Bertini away from $x=y=0$. On $S_0$ that locus is a
+single point with $z,w$ both nonzero, and $x,y$ in a local
+frame are regular parameters. For even $r$ the monomial
+$z^{r/2}$ avoids the point. For odd $r$ the monomial
+$xz^{(r-1)/2}$ has nonzero differential there, so general
+sections have no singularity there either. Connectedness
+follows by vanishing. The condition $UV$ outside the
+Jacobian ideal of $F$ is nonempty and open in these two
+spaces of forms, since $x^5y^5$ admits a factorization of
+the indicated degrees. The same orbit argument applies.
+Moreover the deformation at zero is already nontrivial as
+a deformation of the surface. A trivialization to first
+order would lift to a change of weighted variables over
+the dual numbers, reducing to the identity. Comparing
+equations modulo $\varepsilon^2$ would put $UV$ in the
+Jacobian ideal. Thus the period kernel is nonzero for
+each of these examples as well. The curve is held fixed
+within the pencil for each chosen exponent.
+\end{example}

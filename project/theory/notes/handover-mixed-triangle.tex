@@ -1,0 +1,379 @@
+% Continues handover-mixed-regular.tex and its four-point continuation.
+\subsection{Mixed Beauville surfaces}
+\label{st:mixed-triangle-section}
+
+Here $S=(C\times C)/G$ is mixed, $q(S)=0$, and the map
+$C\to C/H$ has three branch points. We retain the notation
+of Theorem~\ref{st:regular-mixed-bound}. By eliminating the
+three-point part of the odd-order problem we obtain a result
+for all regular mixed surfaces.
+\begin{theorem}\label{st:mixed-triangle-odd}
+The kernel on integral cohomology of a regular smooth
+complex surface isogenous to a product of mixed type is
+a $2$-group.
+\end{theorem}
+
+Assume $f$ has odd prime order $p$ in the kernel.
+By Theorem~\ref{st:mixed-four-end} it suffices to work with
+three points. Lemma~\ref{st:regular-moving} rules out a
+nonidentity base action, since a triple of equal order two
+or three is not hyperbolic. We thus have $F=(1,c)$,
+$c\in Z(H)$ of order $p$, $\varphi(c)=c^{-1}$ and the
+matching data of Lemma~\ref{st:regular-weights}.
+Write $E_i=\langle c,u_i\rangle$ for $p\mid m_i$.
+Here $u_i$ has order $p$ and $E_i$ is elementary abelian
+of rank two. We shall use the following exact form of the
+matching count.
+
+\begin{lemma}\label{st:mixed-triangle-plane}
+A match between $i,j$ occurs precisely when
+$\varphi(E_i)$ is conjugate to $E_j$.
+If it occurs, put $T_i=[H:N_H(E_i)]$. Then
+\[
+  T_i=T_j,\qquad
+   |R_{ij}|=|N_H(E_i)/C_H(E_i)|,\qquad
+     \frac{|R_{ij}|}{k_i}=\frac1{T_i}.
+\]
+When $i=j$ all matches have the same nonzero sum $a+b$
+in $\mathbb F_p$.
+\end{lemma}
+\begin{proof}
+Conjugate the two planes to coincide. The lines of the two
+inertia elements are independent by freeness and neither
+is the line of $c$. Thus the equation
+$c\varphi(u_i)^a=(u_j')^b$ has a unique solution in nonzero
+labels for each conjugate $u_j'$ in this plane.
+Different such conjugates yield different solutions.
+The converse follows by adjoining $c$ to a matched element.
+This proves the formulas since $C_H(E_i)=C_H(u_i)$.
+
+As in Lemma~\ref{st:regular-weights}, the normalizer acts on
+$E_i$ through a subgroup of $\mathbb F_p^*$ by its action
+modulo $\langle c\rangle$, with no transvections.
+For a self-match let $\theta$ be $\varphi$ corrected by
+conjugation to preserve $E_i$. If the normalizer acts trivially,
+there is only one pair, with nonzero sum by
+Lemma~\ref{st:mixed-odd-loop}. Otherwise its action has a
+unique invariant complementary line to $\langle c\rangle$.
+This line is preserved by $\theta$ since $\theta$ normalizes
+the linear image and preserves $\langle c\rangle$. Write
+$u_i=v+\delta c$ along it in additive notation.
+We have $\delta\ne0$ since otherwise $\theta$ preserves the
+inertia line. The coefficient of $c$ in the matching equation
+gives $\delta(a+b)=1$, as required.
+\end{proof}
+
+The contribution of a match $(a,b)$ to the fixed-point
+count divided by $|H|$ is $1/(m_i m_j k_i)$. The labels
+are its tangent exponents for a fixed primitive $p$-th root.
+Indeed they are the powers of the positive inertia generators
+on the two coordinates. By the holomorphic Lefschetz formula
+for $f'$ on $\mathcal O_X$ and for all its nontrivial powers,
+for $\theta=\pi l/p$, $1\le l<p$, and $A_j=\cot(j\theta)$,
+\[
+          \sum w (A_a+A_b)=0,\qquad
+          \sum w A_a A_b=0.                                  \tag{1}
+\]
+Here each ordered pair is counted with its positive weight
+$w=1/(m_i m_j k_i)$. These are the imaginary part and the
+excess over the real part $1/4$ per fixed point, respectively.
+They exclude a single type of unordered label pair. They also
+exclude any nonempty list whose pairs all satisfy $a+b=s\ne0$,
+since $A_a A_b=1+A_s(A_a+A_b)$.
+If every unordered pair has a common label $a$, the second
+identity gives zero weighted sum of the other cotangents,
+contrary to the first.
+
+\begin{lemma}\label{st:mixed-triangle-top}
+Let $M$ be the indices of maximal $p$-adic valuation of
+the orders. Then $|M|=2$ and all matches are on these two
+indices. Both are active.
+\end{lemma}
+\begin{proof}
+The vectors $a e_i+b e_j$ lie on a single affine line with
+direction $\lambda$ supported on $M$, as in the proof of
+Theorem~\ref{st:regular-mixed-bound}.
+Outside $M$ the coordinates are prescribed.
+A nonzero prescribed coordinate forces every match to contain
+its index. A self-match there would preclude any other
+matching index, because a self-match together with a match
+to another index forces a self-match at the latter by
+Lemma~\ref{st:mixed-triangle-plane}. Otherwise every pair
+has a common fixed label, impossible in (1). If all prescribed
+coordinates vanish, an outside index cannot occur since
+a self-match has nonzero sum. This rules out $|M|=1$.
+
+For $|M|=3$ there is at most one index with a self-match,
+since two singleton supports cannot differ by a vector of full
+support. If such a match occurs, at say $i$, the only other
+possible unordered index pair uses the complementary indices
+$j,k$. It has just one choice of labels $(a,b)$ because the
+line has nonzero direction on the missing coordinate. Let
+$D_0$ be the total weight of the self-matches, all of label
+sum $s$, and $D_1$ the total weight of the complementary pair
+in both directions. Both must be positive. Eliminating the
+self-matches from (1) gives
+\[
+ 1+\frac{D_0}{D_1}
+   =1+A_s(A_a+A_b)-A_a A_b
+   =\frac{\sin((a+b-s)\theta)}
+          {\sin(s\theta)\sin(a\theta)\sin(b\theta)} .
+\]
+The numerator is nonzero. Taking absolute values and products
+over $l=1,\ldots,p-1$ yields
+$1+D_0/D_1=4p^{-2/(p-1)}$ by the standard product of sines.
+This is irrational for $p\ge5$. For $p=3$ the self-matches
+have one equal-sign type and the other pair gives just one
+additional unordered type, contrary to the three sign counts.
+
+In the absence of self-matches, all three different unordered
+pairs cannot occur. Indeed their plane classes would coincide
+and be stable under $\varphi$ by
+Lemma~\ref{st:mixed-triangle-plane}. We are left with two pairs
+$(i,j),(i,k)$ and exactly one label choice for each, up to
+interchange. Write these choices as $(a,b),(a',b')$.
+Taking absolute products in the second identity of (1) over
+$l$ shows that their weights are equal, since multiplication
+by any nonzero label permutes the cotangents up to sign.
+Thus $m_j=m_k$. The direction of the affine line has
+coordinates $\lambda_h=\operatorname{lcm}(m_1,m_2,m_3)/m_h$
+modulo $p$, so $\lambda_j=\lambda_k$. Subtracting the two
+vectors gives $b=-b'$. The first identity now gives
+$a=-a'$ and the second is impossible. This eliminates
+$|M|=3$. Finally one active index alone is impossible by
+the nonzero sum statement and (1).
+\end{proof}
+
+\begin{lemma}\label{st:mixed-triangle-primepower}
+Suppose $H$ is generated by inertia elements of order $p$ whose
+class sizes are powers of the same prime $\ell\ne p$.
+Then $F=(1,c)$ cannot be integrally trivial.
+\end{lemma}
+\begin{proof}
+By Kazarin's theorem on a conjugacy class of prime-power
+size \cite{st:kazarin}, each generator has solvable normal
+closure. Hence $H$ is solvable. Set $Q=O_\ell(H)$ and
+$L=H/Q$. Each given generator in $L$ centralizes every
+normal subgroup of prime-power order prime to $\ell$.
+Indeed the orbit under such a normal subgroup has size
+dividing the class size, a power of $\ell$. Thus these
+generators centralize the Fitting subgroup of $L$, since
+$O_\ell(L)=1$. The Fitting subgroup of a finite solvable
+group contains its centralizer. It follows that $L$ is
+abelian, hence elementary abelian of exponent $p$.
+The image of $c$ there is nonzero. By
+Lemma~\ref{st:regular-obstruction}, $1+\varphi=0$ on $L$,
+since otherwise a linear form nonzero on both $c$ and
+$(1+\varphi)L$ would give a detecting character.
+For a given order-$p$ generator $g$, the elements
+$\varphi(g)$ and $g^{-1}$ consequently have the same image
+in $L$. Their subgroups are Sylow $p$-subgroups in the
+inverse image of that cyclic group of order $p$.
+They are conjugate, contradicting freeness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:mixed-triangle-odd}]
+Write the two maximal orders as $m,n$ and the remaining
+one as $b$. Put $s=1/m+1/n$, so $\mu=1-1/b-s$.
+First let $p=3$. A self-match has equal signs. A pair of
+different indices alone has at most two choices of ordered
+labels in one direction, insufficient for the three sign
+types. Thus a self-match and a match of different indices
+both occur. The plane class is common to both indices
+and is preserved by $\varphi$.
+The common value of $|R_{ij}|$ is one. Indeed the two
+self-match signs must agree in each label pair and their
+sum is fixed and nonzero. By the three sign counts, the
+off-diagonal pair must have opposite signs and the diagonal
+counts are equal. Thus $m=n$ and with their common class
+size $k$ we get
+\[
+                  1-1/b-2/m=2/(m\sqrt{k}).
+\]
+Here $\sqrt{k}$ is an integer. For $m=3$ we have $b>3$,
+$3\nmid b$ and $\sqrt{k}=2+6/(b-3)$, giving $(b,k)=(4,64)$
+or $(5,25)$. Both contradict
+Lemma~\ref{st:mixed-triangle-primepower}.
+For $m\ge6$ one has $m(1-1/b)\le4$, leaving only
+$m=6,b=2,k=4$ by maximality of the valuations.
+The two order-three inertia powers are conjugate up to
+inversion by comparing the diagonal and off-diagonal matches.
+In detail the equal orders give $\beta_1=-\beta_2$ and
+the common vector constraint forces the same first exponent
+on the first diagonal match and the pair from the first
+index to the second. Their normal closure has order at most
+$81$. The four conjugates either commute, or act on their
+four labels as three-cycles, giving order at most 24 by
+the earlier $A_4$ calculation. Killing both order-three
+powers gives a quotient of $(2,2,2)$ of order at most four.
+Thus $|H|\le324$ whereas $|H|\mu^2\ge16$ requires at least
+$576$.
+
+Now suppose $p\ge5$. When all four ordered index pairs
+occur, Lemma~\ref{st:mixed-triangle-plane} gives
+$\mu^2=s^2/T$ with $T$ the common number of conjugate planes.
+Hence $d=s/\mu$ is a positive integer.
+For $d\ge2$ the inequality $s\ge (2/3)(1-1/b)$ forces
+$p=m=n=5$. Substitution then gives $b=2$, $d=4$.
+Both generators of order five have class sizes
+$16|R_{ij}|$ with $|R_{ij}|\mid4$, impossible by
+Lemma~\ref{st:mixed-triangle-primepower}.
+If $d=1$ then $s=(1-1/b)/2$ and the common plane is
+normal. For $b\ge3$ we must have $m=n=5$, whence $b=5$,
+contrary to $|M|=2$. For $b=2$ we need
+$(m-4)(n-4)=16$, leaving only $(5,20)$ up to order
+under the divisibility by $p$. The generator of order five
+lies in the normal plane, so its quotient in $H$ is generated
+by one involution by the sphere relation. This gives
+$|H|\le50$, too small since $\mu=1/4$.
+
+Without all four ordered pairs we have only the two
+self-matches or only the pair of different indices, by
+Lemma~\ref{st:mixed-triangle-plane}. In either case
+$\mu^2\le1/m^2+1/n^2$. This excludes $p\ge7$ since
+$(1/2-2/7)^2>2/49$. For $p=5$ the only possibilities up
+to order are
+\[
+                (m,n,b)=(5,10,2),(5,5,3),(5,5,2).
+\]
+For $(5,10,2)$ a match of different indices requires $T=1$
+and is excluded by the same normal plane bound, now with
+$\mu=1/5$. Two self-matches would require
+$1=1/T_1+1/(4T_2)$, impossible for positive integers.
+For $(5,5,3)$ a match of different indices gives
+$T=9/8$, and two self-matches require
+$1/T_1+1/T_2=16/9$, also impossible.
+For $(5,5,2)$ the different-index case gives $T=8$,
+so both generators have class sizes powers of two, excluded
+by Lemma~\ref{st:mixed-triangle-primepower}.
+In the self-match case the two prescribed nonzero label sums
+are opposite since $\beta_1=-\beta_2$. Taking a suitable
+power of $f'$ makes the sums $2,-2$ modulo five.
+For either sum the two cotangents have the same sign in
+each pair. This contradicts the second identity of (1).
+\end{proof}
+
+\subsubsection{A residual involution and just one even order}
+
+\begin{proposition}\label{st:mixed-triangle-one}
+Suppose a nonidentity involution in the integral kernel of a
+mixed Beauville surface acts trivially on the base. At least
+two of the three branch orders are even.
+\end{proposition}
+\begin{proof}
+Write $F=(1,c)$ as before. There is at least one even order
+by the fixed-point formula. Suppose the orders are $m,a,b$
+with $m$ even and $3\le a\le b$ odd. The inertia involution
+$u$ in the first branch has class size $k$, and
+\[
+       0< m\mu=m-1-m/a-m/b=1/\sqrt k .
+\]
+In particular $m\le6$. For $m=6$ equality requires
+$a=b=3$ and $u$ central. Modulo $u$ the group is a quotient
+of $(3,3,3)$, which has no central involution, impossible
+since $\varphi$ moves $u$.
+For $m=4$ the inequality $1/a+1/b\ge1/2$ leaves
+$(a,b)=(3,3)$ or $(3,5)$. Only the first gives integral
+$\sqrt k$, with $k=9$. In this case $|H|$ is a multiple of
+$1152$, but the normal closure of the nine conjugates of $u$
+has order dividing one of $18,24,54,216,512$ by the universal
+class group calculation in Theorem~\ref{st:mixed-four-end}.
+Killing it leaves a quotient of $(2,3,3)$ of order dividing
+twelve. None of the five bounds times twelve is a multiple
+of $1152$.
+
+For $m=2$, $\sqrt k$ is an odd integer greater than one so
+$1/a+1/b\ge1/3$. If $a=3$ then
+$\sqrt k=3+18/(b-6)$ gives $b=7,9,15$.
+If $a=5$ then $b=5,7$, with only the first giving an integer.
+Thus the four possible pairs and sizes are
+\[
+        (3,7,441),\quad(3,9,81),\quad(3,15,25),\quad(5,5,25).
+\]
+Here $c\in H'$ since $H_{\rm ab}$ has odd order, by the
+sphere relation. Let $J$ be the normal closure of $u$.
+Then $H/J$ is cyclic of odd order. For $k=81,25$ let $\ell$
+be its prime divisor. By Kazarin's theorem $J$ is solvable,
+and the Fitting argument in
+Lemma~\ref{st:mixed-triangle-primepower} applied to $J$
+shows that $J/O_\ell(J)$ is elementary abelian of exponent
+two. Its generators have class sizes in $J$ dividing $k$ by
+normality. In $H/O_\ell(J)$ the derived group is the image of
+$A-1$ on this elementary abelian group, where $A$ denotes the
+action of a generator of $H/J$. This image has no nonzero
+fixed vector since $A$ has odd order. Yet $c$ survives as a
+central involution in the derived group, impossible.
+
+It remains to exclude $(2,3,7)$. The group $H$ is perfect
+and normally generated by the involution $u$ of class size
+$441$. Set $B=H/O_{2'}(H)$, with the denominator the largest
+normal subgroup of odd order. The central involution $c$
+survives in $B$. Every normal $2$-subgroup of $B$ centralizes
+the image of $u$, since its orbit has size dividing the odd
+class size. Thus such a subgroup is central. The solvable
+radical of $B$ is its centre, a $2$-group. Indeed its Fitting
+subgroup is a normal $2$-subgroup of $B$, so is central,
+and contains its centralizer within the radical.
+
+The radical-free group $L=B/Z(B)$ has socle a direct product
+of nonabelian simple groups $T_i$, with trivial centralizer.
+The image of $u$ preserves each $T_i$. If two factors are
+interchanged, the centralizer in their product has diagonal
+order $|T_i|$, giving an orbit of even size under the socle.
+Normal generation now makes every $T_i$ normal in $L$.
+The image $P_i$ of $L$ in $\operatorname{Aut}(T_i)$ is
+perfect and contains its inner group. It is generated by
+an involution $s$ with conjugacy class size dividing $441$
+and an element $y$ with $y^3=(sy)^7=1$.
+By Schreier's theorem on solvability of outer automorphism
+groups of finite nonabelian simple groups, perfectness of
+$P_i$ gives $P_i=T_i$. The action on all factors is faithful
+since the socle has trivial centralizer. Thus $L$ equals
+the direct product of the $T_i$. Taking any maximal subgroup
+of $P_i$ containing $C_{P_i}(s)$ gives a faithful primitive
+action of degree dividing $441$ by simplicity.
+
+We record the small computation used at this point, with
+the primitive library of \textsf{GAP} \cite{st:primgrp}.
+For each divisor $d>1$ of 441 test the perfect primitive
+groups of degree $d$. The involution is conjugate to one
+in the centre of a Sylow $2$-subgroup since its class size
+is odd. Keep these central involutions if the class size
+divides 441 and some element $y$ as above generates the group
+with the chosen involution. Symmetric and alternating groups
+in their natural degrees can be checked by the formula
+$d!/(2^h h!(d-2h)!)$ for an involution with $h$ transpositions.
+The passing rows of the companion script are
+\[
+\begin{array}{c|c|r|r}
+ d&\text{library index}&|P_i|&|\operatorname{Cl}_{P_i}(s)|\\\hline
+ 7&5&168&21\\
+ 9&8&504&63
+\end{array}
+\]
+Both groups have one involution class and Sylow $2$-subgroups
+of order eight, dihedral or elementary abelian.
+
+Now pass from $B$ to a quotient $E$ retaining a central kernel
+of order two over $L$. The group $E$ is still perfect.
+The lifted involution from $H$ has odd class size, so commutes
+with every lift of an element centralizing its image.
+Otherwise its conjugacy class would be paired by multiplication
+by the nonidentity element of the central kernel. The preimages
+of different simple factors commute since their scalar
+commutator factors through both abelianizations.
+Consequently in each factor any two commuting involutions
+have commuting lifts, using conjugacy of all involutions there.
+The square of a lift of an involution is the same central
+element for all involutions of that factor. Applying this to
+the three involutions of a Klein four subgroup shows that this
+square is one. The central extension therefore splits over
+a Sylow $2$-subgroup of each factor. This is immediate in
+the elementary abelian case. For the dihedral case lift two
+generating reflections. Their product has fourth power one
+because its square lifts an involution. Thus a Sylow
+$2$-subgroup of $E$ is a direct product of the central kernel
+and a Sylow subgroup of $L$. Transfer to its abelianization
+would detect the central kernel, since it raises central
+elements to an odd power. This contradicts perfectness of $E$.
+\end{proof}

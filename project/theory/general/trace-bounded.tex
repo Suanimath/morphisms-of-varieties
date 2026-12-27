@@ -1,0 +1,410 @@
+\section{A bounded family of polarizations and all mixed degrees}
+\label{gen:tracebounded}
+\roadmap{How large can the entire mixed degree range be when the polarization is an arbitrary power of one drawn from a bounded family?}{We prove a uniform Fujita vanishing statement in which each nef
+twist is chosen on a single geometric fibre, even when the
+characteristic varies. A finite projection then gives a
+globally generated complement to each map's hyperplane bundle.
+These two facts supply the auxiliary sheaf for the affine
+trace equations with a number of sections linear in the
+top self-intersection.}
+
+Fix a bounded family of polarized sources $(S,A)$, allowing
+singular and nonnormal fibres. The exponent $a$ in $L=A^a$
+can grow without bound. To handle all maps of mixed degree
+at most $\Lambda L^k$ together, we want a common auxiliary
+power of $A$ regardless of the numerical class of $v^*H$.
+The difficulty is that the line bundles to be tested live
+on individual fibres and need not extend over a neighbourhood
+in the family.
+
+\subsection{Vanishing for twists given only on individual fibres}
+
+We first isolate the needed uniform vanishing. The bound must
+be fixed before we choose either the characteristic or the nef
+line bundle. We will use hyperplane sections for cohomological
+degrees at least two. Degree one requires an additional argument
+with the dualizing sheaf.
+
+By a bounded collection of triples $(X,A,\mathcal F)$
+we mean one obtained on geometric fibres of finitely
+many projective families of finite presentation over
+schemes of finite type over $\mathbb Z$, with relatively
+ample line bundles and coherent sheaves. We allow arbitrary
+algebraically closed extensions of the residue fields and
+subcollections of the resulting triples. This includes
+a fixed finite type family over any field, by spreading
+out its defining data. No flatness over the original base
+is needed.
+
+\begin{theorem}\label{gen:fibrefujita}
+For a bounded collection of triples there is an integer
+$t_0$ such that for every triple in the collection and
+every nef line bundle $B$ on that individual $X$,
+\[
+          H^i(X,\mathcal F\otimes A^t\otimes B)=0
+                   \qquad(i>0,\ t\ge t_0).
+\]
+The line bundle $B$ need not extend in the family.
+\end{theorem}
+
+For a single projective scheme this is Fujita vanishing.
+We adapt the dimension induction and Frobenius trace in
+Fujino's account \cite[Theorem~1.1]{gen:fujinofib}.
+Keeler's relative theorem \cite[Theorem~1.5]{gen:keelerfib}
+uses a nef twist on the relative scheme. In the statement
+here the twist is quantified separately on each geometric
+fibre. In particular a choice of fibrewise twists need
+not be parametrized by a scheme of finite type.
+
+\begin{proof}
+Write $\mathcal G(t)=\mathcal G\otimes A^t$.
+The first two steps below reduce the proof to bounded
+collections on integral supports and explain how we can
+make the subsequent dimension induction uniform.
+
+\emph{Bounded operations.}
+On finitely many affine charts of the parameter spaces, take
+a common positive power $A^h$ that embeds the fibres into a
+fixed projective space. Replacing $A$ by $A^h$ and taking the
+finitely many residual twists $\mathcal F(j)$, $0\le j<h$,
+we may assume $X$ embedded in $\mathbb P^n$ by sections of
+$A$.
+Regularity is computed on this projective space.
+Bounded sheaves have a common upper bound on regularity,
+by flat stratification, Serre vanishing and semicontinuity.
+After stratification, kernels, images and cokernels of
+maps in such families compute the corresponding operations
+on fibres. Indeed one makes the terms of the finite
+collection of exact sequences flat over the strata by
+generic flatness and Noetherian induction, forming the
+sequences anew on each remaining locus. The same method
+applies to sheaf Hom and to sheaf Ext in any fixed degree.
+On affine opens of the parameter space take sufficiently
+many steps of a resolution by sums of twists of the
+structure sheaf, using relative generation, and stratify
+for exactness of these steps and the kernels and images
+after applying sheaf Hom. For Ext on projective space
+use the ambient structure sheaf in this procedure.
+In particular the dualizing sheaves of integral fibres
+of a fixed dimension $d$ are bounded, using
+\[
+     \omega_X=
+       \mathcal E xt^{n-d}_{\mathbb P^n}
+                     (\mathcal O_X,\omega_{\mathbb P^n}).
+\]
+Families of subspaces of sections of a bounded sheaf
+in a fixed twist remain bounded, by cohomology and base
+change on flat strata and relative Grassmannians.
+
+\emph{Reduction to integral supports.}
+A bounded collection of sheaves on embedded schemes
+admits, fibre by fibre, filtrations of uniformly bounded
+length whose factors belong to a bounded collection of
+$\mathcal O_Z(b)$ with $Z$ integral closed subschemes
+of the corresponding fibres and $b$ from a finite set.
+To see this, on an integral parameter space use a graded
+prime filtration of a finite graded module for the sheaf
+over the geometric generic fibre. One may use a module
+over the homogeneous coordinate ring of that fibre.
+The graded filtration follows by choosing a homogeneous
+element with maximal annihilator in each successive
+quotient, which gives a homogeneous prime, and using
+the ascending chain condition. Sheafify and discard
+zero factors. Spread the finite data after a finite
+extension of the function field and shrink so that
+the factors have geometrically integral fibres and the
+sequences remain exact on fibres
+\cite[Tags 051Q, 0553, 0574]{gen:stacks}.
+The image of the new parameter space contains a dense open
+of the old one on geometric points, by constructibility and
+dominance. Repeat on its closed complement. Noetherian
+induction gives a finite set of filtration lengths and
+twists, hence a common bound. A nef twist restricts to a nef twist on every
+support in this procedure.
+
+\emph{The inductive step in degrees at least two.}
+Induct on an upper bound $d$ for the dimensions of the
+supports, the case $d=0$ being immediate. For every bounded
+collection in dimension at most $d$, take general hyperplane
+sections avoiding the associated points. Their restrictions
+form a bounded collection of support dimension at most
+$d-1$, using the universal hyperplane. Tensoring the
+restriction sequence by $B$ and applying the induction
+hypothesis gives isomorphisms
+\[
+ H^i(X,\mathcal F(t-1)\otimes B)
+          \longrightarrow H^i(X,\mathcal F(t)\otimes B)
+\]
+for $i\ge2$ and all sufficiently large $t$, uniformly.
+For a given $X,\mathcal F,B$, Serre vanishing makes the
+right side zero for $t$ sufficiently large, possibly depending
+on $B$. The isomorphisms propagate this zero back to the
+\emph{uniform} starting index. No uniform Serre bound on the
+twisted family has been assumed.
+
+It remains to handle $H^1$. By the filtrations it
+suffices to prove the theorem for the structure sheaves
+of bounded integral $X$ of dimension $d$.
+For this purpose we can replace $\mathcal O_X$ by any
+bounded system of torsion-free rank-one sheaves $U_X$
+on these $X$ for which the $H^1$ assertion can be proved.
+Indeed choose a common $c$ making
+$\mathcal H om(U_X,\mathcal O_X)(c)$ generated. A nonzero
+map $U_X\to\mathcal O_X(c)$ is injective by torsion freeness
+and rank one. The cokernels are bounded by the preceding
+parameter-space argument and have lower-dimensional support.
+After twisting by $A^t\otimes B$, the first cohomology of the
+middle term vanishes when those of the two outer terms do.
+The induction hypothesis handles the cokernel, and the shift
+by $c$ is fixed.
+
+\emph{Characteristic zero.}
+In the parameter spaces over $\mathbb Q$ one can choose
+projective resolutions $f:\widetilde X\to X$ in bounded
+families. Over the geometric generic point choose a
+resolution, spread its data as for the prime filtrations
+and shrink to retain smooth integral source fibres and
+the isomorphism on a dense open of each fibre. Noetherian
+induction suffices. Then $U_X=f_*\omega_{\widetilde X}$
+is a bounded system of torsion-free sheaves of rank one.
+For the boundedness, on each family stratify the parameter
+space so that the canonical sheaf on the smooth source
+family and its finitely many higher direct images,
+including degree zero, are flat over the stratum.
+Formation of the direct images commutes with passing
+to parameter fibres. For instance on affine opens of the
+target family over an affine stratum use a finite affine
+\v Cech cover of the inverse image. Its bounded complex
+of sections has flat terms and flat cohomology over the
+stratum, so its cohomology commutes with this base change.
+The Leray injection and Kawamata--Viehweg vanishing
+\cite{cor:kv} give
+\[
+ H^1(X,U_X(t)\otimes B)\ \lhook\joinrel\longrightarrow\
+ H^1(\widetilde X,\omega_{\widetilde X}\otimes
+                           f^*(A^t\otimes B))=0
+ \qquad(t\ge1),
+\]
+since $f^*(A^t\otimes B)$ is big and nef.
+
+\emph{Positive characteristics.}
+Here take $U_X=\omega_X$. It has rank one on the smooth
+locus, and is torsion free since
+$\operatorname{Hom}(\mathcal G,\omega_X)=H^d(X,\mathcal G)^\vee$
+vanishes for sheaves supported in smaller dimension.
+For the absolute Frobenius $F$ of the individual fibre
+in characteristic $p>0$ use the map
+\[
+                 \tau:F_*\omega_X\longrightarrow\omega_X
+\]
+of finite duality, surjective on the smooth locus
+\cite[proof of Theorem~1.1, Step~9]{gen:fujinofib}.
+Equivalently it is evaluation at $1$ on the dual of
+$F_*\mathcal O_X$ with values in the dualizing sheaf.
+At a smooth point Frobenius is finite locally free, and
+$1$ is part of a local basis since its image in the fibre
+algebra is nonzero. Evaluation at $1$ is thus surjective
+there. In the duality statement the absolute Frobenius
+induces an automorphism of the perfect ground field. The
+resulting scalar twist in cohomology does not affect vanishing.
+
+Write $K=\ker\tau$, $C=\operatorname{coker}\tau$.
+In dimension $d>0$ the generic rank of $F_*\omega_X$ is
+$p^d$, so the pushforwards need not form a bounded family.
+We show that $C$ is bounded and that
+\begin{equation}\label{gen:tracekernelvan}
+                  H^2(X,K(t)\otimes B)=0
+                      \quad(t\gg0\text{ uniformly}).
+\end{equation}
+Choose a fixed $s$ for which $G=(F_*\omega_X)(s)$ is
+$0$-regular on every such fibre. This is possible since
+the required cohomology groups are, up to scalar twist,
+\[
+                H^i(X,\omega_X(p(s-i)))\qquad(i>0),
+\]
+and the $\omega_X$ form a bounded collection.
+
+Take $V=H^0(X,G)$ and use the surjective evaluation
+$V\otimes\mathcal O_X\to G$. Compose with $\tau(s)$.
+Its image is generated by a subspace of
+$H^0(X,\omega_X(s))$, which has uniformly bounded
+dimension. Thus $C(s)$ belongs to a bounded family of
+cokernels and has support of dimension less than $d$.
+Write $V'$ for the image of the map on sections. Splitting
+$V\to V'$ as a map of vector spaces expresses the kernel
+$K'$ of the composite as the direct sum of
+$\ker(V'\otimes\mathcal O_X\to\omega_X(s))$ and a
+possibly large trivial bundle. The first summand belongs
+to a bounded family by the Grassmannian description. For
+the second, the number of copies of $\mathcal O_X$ is
+irrelevant to vanishing. The result already proved in cohomological
+degrees at least two gives
+\[
+                H^2(X,K'(t)\otimes B)=0
+                         \quad(t\gg0\text{ uniformly}).
+\]
+With $K_1$ the kernel of evaluation onto $G$, there
+is an exact sequence
+\[
+              0\longrightarrow K_1\longrightarrow K'
+                      \longrightarrow K(s)\longrightarrow0.
+\]
+
+For completeness the needed control of $K_1$ is
+independent of the rank of $G$. Choose $c\ge1$
+so that every $\mathcal O_X(c)$ is $0$-regular.
+If $G_0$ is any $0$-regular sheaf on $X$ then
+\[
+  \ker\big(H^0(G_0)\otimes\mathcal O_X\to G_0\big)(c)
+                         \quad\text{is }0\text{-regular}.
+\]
+For the first cohomology test use surjectivity of
+multiplication of sections of $G_0$ by degree $c-1$
+forms. In the other degrees use
+$H^{i-1}(G_0(c-i))=H^i(\mathcal O_X(c-i))=0$
+for $i\ge2$. These are the usual consequences of
+regularity on projective space
+\cite[Tag 08A2]{gen:stacks}.
+Starting with $G_0=G$, iterate this construction to get
+\[
+ 0\longrightarrow K_{j+1}\longrightarrow
+ H^0(K_j(c))\otimes\mathcal O_X
+       \longrightarrow K_j(c)\longrightarrow0\qquad(j\ge1).
+\]
+The uniform higher vanishing for $\mathcal O_X$ now
+injects $H^3(K_1(t)\otimes B)$ successively into
+$H^4(K_2(t-c)\otimes B)$ and the corresponding groups
+of higher degree, for $t$ sufficiently large. After
+at most $d$ steps the group is zero. There are only
+$d$ possible shifts to allow for in choosing $t$.
+The exact sequence for $K_1,K',K(s)$ now gives
+$H^2(X,K(t+s)\otimes B)=0$. Since $s$ is fixed, this proves
+\eqref{gen:tracekernelvan}.
+
+Combining \eqref{gen:tracekernelvan} with the induction
+hypothesis for $C$ gives a surjection, up to the
+indicated twist of scalars,
+\[
+ H^1(X,\omega_X(pt)\otimes B^p)
+                        \longrightarrow H^1(X,\omega_X(t)\otimes B)
+\]
+for $t$ sufficiently large independently of $p,X,B$.
+Indeed the two obstruction groups are $H^2$ for the
+kernel and $H^1$ for the cokernel with the chosen twist.
+Iterate with $(t,B)$
+replaced by $(pt,B^p)$. Every new twist remains nef and
+every exponent remains at least the uniform threshold.
+For fixed $X,t,B$, Serre
+vanishing for the ample bundle $A^t\otimes B$ kills
+the source after enough iterations. This proves the
+last required vanishing and completes the induction.
+\end{proof}
+
+\subsection{A uniform mixed degree bound}
+
+We now construct a nef complement for every hyperplane
+pullback of bounded mixed degree. Pseudoeffectivity alone
+would not suffice for the vanishing theorem. Taking a norm
+under a finite projection actually produces enough sections
+of the complement to generate it at every point.
+
+\begin{lemma}\label{gen:normcomplement}
+Let $X$ be integral projective of dimension $k\ge1$,
+$A$ ample and globally generated, and $M$ globally
+generated. If $e=A^{k-1}M$, then
+$A^e\otimes M^{-1}$ is globally generated.
+\end{lemma}
+\begin{proof}
+Use the norm construction of
+Theorem~\ref{cor:exactpower} with a finite projection
+$\alpha:X\to\mathbb P^k$ defined by sections of $A$.
+The norm of $M$ is $\mathcal O(e)$. For every point
+choose a section $s$ of $M$ avoiding its whole finite
+fibre. Then $\alpha^*\operatorname{Nm}(s)/s$ is a
+regular section of $A^e\otimes M^{-1}$, by the
+characteristic polynomial identity, and is nonzero
+at the chosen point. This works on nonnormal sources
+and for inseparable projections.
+\end{proof}
+
+\begin{theorem}\label{gen:traceboundedwindow}
+Let $(S,A)$ run over a bounded collection of integral
+projective $k$-folds with ample globally generated
+polarization, $k\ge1$. Let $Y\subset\mathbb P^N$ be
+any projective scheme defined by forms of degree at
+most $r\ge2$. Set $H=\mathcal O_Y(1)$. There is a
+constant $C$, depending only on the bounded collection
+and $N,r$, with
+\[
+ \begin{gathered}
+     \mathcal U_d=\{v:S\to Y\mid A^{k-1}v^*H\le d\},\qquad d\ge0,
+        \\[2pt]
+     \mu(\mathcal U_d),\ b_c(\mathcal U_d)
+                          \le C^{(\lfloor d\rfloor+1)^k}.
+ \end{gathered}
+\]
+In particular for every $a\ge1$, $L=A^a$, $b=L^k$ and
+fixed $\Lambda\ge1$, the whole scheme
+\[
+          \mathcal H_{\le\Lambda b}
+                =\{v:S\to Y\mid L^{k-1}v^*H\le\Lambda b\}
+\]
+satisfies
+\[
+       \boxed{\displaystyle
+         \mu(\mathcal H_{\le\Lambda b}),\
+         b_c(\mathcal H_{\le\Lambda b})\le C_\Lambda^b .}
+\]
+The constants are independent of the field, the
+invertible coefficient prime, the equations of $Y$
+and the chosen power $a$. All degrees from zero are
+allowed, with no dominance assumption, and each
+estimate holds for any open and closed part.
+\end{theorem}
+\begin{proof}
+Write $e_0=\lfloor d\rfloor$. Theorem~\ref{cor:normall}
+gives finite type. Take $t_0\ge1$ in
+Theorem~\ref{gen:fibrefujita} for $\mathcal F=\mathcal O_S$
+and set
+\[
+                q=t_0+(k+1)e_0,\qquad E=A^q .
+\]
+For a closed point of the scheme put $M=v^*H$,
+$e=A^{k-1}M$. For every $1\le j\le k+1$ we have
+\[
+      E\otimes M^{-j} =
+          A^{t_0}\otimes A^{(k+1)e_0-je}
+                         \otimes (A^e\otimes M^{-1})^j .
+\]
+The exponent $(k+1)e_0-je$ is nonnegative, and the final
+factor is globally generated by
+Lemma~\ref{gen:normcomplement}. Their tensor product is nef.
+The uniform vanishing theorem therefore applies to the
+remaining factor $A^{t_0}$ with this nef twist, simultaneously
+for all $j$ and $v$. Apply
+Corollary~\ref{gen:tracekoszul} and
+Theorem~\ref{gen:tracecriterion}.
+
+The numbers $A^k$ are bounded by some $B_0$ in this
+collection, by flat stratification and the Hilbert
+polynomial. The elementary projective degree estimate
+gives
+\[
+       h^0(S,E)\le q^k A^k+k
+                \le B_0(t_0+(k+1)e_0)^k+k
+\]
+by applying it to the nondegenerate image of $|E|$.
+This proves the first estimate. For $L=A^a$ the
+mixed degree condition is exactly the first condition
+with $d=\Lambda a A^k$, since $b=a^k A^k$.
+In particular $(\lfloor d\rfloor+1)^k=O(b)$ with the
+stated dependence, proving the second assertion.
+\end{proof}
+
+One can take any fixed polarized source and all powers
+of its polarization, or, for example, all integral
+subschemes with fixed Hilbert polynomial in a fixed
+projective space with the hyperplane polarization.
+The proof does not require extending $v^*H$ to a
+family of maps. In the absence of a bounded underlying
+collection it gives no common value of $t_0$.

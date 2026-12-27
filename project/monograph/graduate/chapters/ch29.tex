@@ -1,0 +1,277 @@
+\lead{In the calculation of a plane degree we discard the multiplicities at the base points. To compose birational maps we need these multiplicities again. By keeping the exceptional classes on every model we obtain a space on which composition acts by isometries.}
+
+\topic{1}
+\roadmap{What remains of an automorphism group after one passes to divisor classes?}
+{The stabilizer of an ample class is a group of finite type. On a surface the intersection form also constrains the elements of infinite order in the image.}
+
+Let $X$ be a smooth projective complex variety. Cartier divisors
+modulo numerical equivalence form a lattice $N^1(X)_{\ZZ}$.
+An automorphism acts by pullback and preserves the ample, nef
+and effective cones. We use pullbacks as a right action.
+For a left action one can use $(f^{-1})^*$.
+
+\begin{proposition}\label{txt:aut-finite-components}
+The stabilizer of an integral ample numerical class contains
+$\operatorname{Aut}^0(X)$ with finite index. The same holds for
+the kernels of the actions on $N^1(X)_{\ZZ}$ and on rational
+cohomology.
+\end{proposition}
+\begin{proof}
+Replace the ample bundle by a very ample power $H$. For all
+automorphisms in the stabilizer the class $f^*H$ is fixed, so
+their graphs belong to a scheme of finite type by
+Theorem~\ref{txt:onebound}. Invertibility is open and the
+numerical class is locally constant. The stabilizer is therefore
+of finite type and has finitely many connected components.
+Both kernels lie between the identity component and this
+stabilizer.\ix{identity component of the automorphism group}
+\end{proof}
+
+Thus an automorphism trivial on cohomology may have infinite
+order in the identity component. Translation on an elliptic
+curve gives an example. The number of components of a kernel
+may also vary with the variety (see \supp{ch:unbounded}).
+
+Suppose $X$ is a surface. The intersection form has signature
+$(1,\rho-1)$ on $N^1(X)_{\RR}$, where $\rho$ is the Picard
+number. The component of $\{u:u^2>0\}$ containing an ample class
+is the \emph{positive cone}.\ix{positive cone} Two nonzero
+vectors in its closure have nonnegative pairing, with equality
+only for proportional isotropic vectors, by the ordinary
+Cauchy--Schwarz inequality on the negative coordinates.
+
+\begin{proposition}\label{txt:expanding-nef}
+If $f$ is an automorphism of a surface and $\lambda_1(f)>1$,
+there are nef classes $v_+,v_-$ satisfying
+\[
+      f^*v_\pm=\lambda_1^{\pm1}v_\pm,\qquad
+      v_\pm^2=0,\qquad v_+\cdot v_->0 .
+\]
+The orthogonal complement of their span is negative definite,
+and the powers of $f^*$ are bounded on it.
+\end{proposition}
+\begin{proof}
+For an ample class $h$ the coefficients
+$h\cdot(f^*)^m h$ have exponential rate $\lambda_1$. Hence
+the spectral radius on $N^1(X)_{\RR}$ is at least $\lambda_1$.
+It is at most $\lambda_1$ by Theorem~\ref{txt:spectral-degree}
+and the inclusion of divisor classes in $H^{1,1}$.
+The inverse has the same radius since a linear isometry of a
+nondegenerate form is conjugate to its inverse transpose.
+
+We recall why the spectral radius is an eigenvalue on the nef
+cone. Write $A=f^*$ and let $\ell$ be intersection with $h$.
+It is strictly positive on the cone away from zero. The section
+$\ell=1$ is compact and convex. For $\epsilon>0$ replace $A$
+by $A_\epsilon u=Au+\epsilon\ell(u)h$. Normalizing the image
+back to this section gives a continuous self-map, hence a fixed
+point by Brouwer's theorem. It is an interior eigenvector.
+In the order norm of Theorem~\ref{txt:intamp} defined by that
+vector, the operator norm equals the eigenvalue. Thus the
+eigenvalue is the spectral radius. Take a convergent subsequence
+as $\epsilon\to0$ and use continuity of spectral radius.
+Apply this argument also to $A^{-1}$.
+
+Preservation of squares forces both eigenvectors to be isotropic.
+Their eigenvalues are distinct, so their pairing is positive.
+The span has signature $(1,1)$, leaving a negative definite
+complement on which the isometry group is compact.
+\end{proof}
+
+\topic{2}
+\roadmap{How can we make the pullback of birational maps functorial?}
+{Represent a class on any smooth model above $X$ and identify it with its total transform on higher models.}
+
+For a blowup $p:S'\to S$ at a point with exceptional curve $E$,
+\[
+     N^1(S')_{\RR}=p^*N^1(S)_{\RR}\oplus\RR[E],
+             \quad E^2=-1,\quad E\cdot p^*u=0 .
+\]
+A curve of multiplicity $m$ at the center has total transform
+equal to its strict transform plus $mE$.\ix{total transform}
+The pullback is isometric. Form the direct limit
+\[
+         \mathcal Z(X)=\varinjlim_{S\to X} N^1(S)_{\RR}
+\]
+over smooth models obtained by point blowups. Any two models
+admit a common resolution. Pair two classes by pulling them
+there. Over $N^1(X)_{\RR}$ the additional summands are mutually
+orthogonal negative unit vectors indexed by points on successive
+models, with points identified where the models are locally
+isomorphic over $X$. The vectors are the total transforms of
+the exceptional classes at their creation.\ix{Picard--Manin space}
+
+For a birational self-map $f$ and a class represented on $S$,
+resolve $X\dashrightarrow S$ induced by $f$. Pull the class
+back to this resolution and keep it there. This defines
+$f^\star$ on $\mathcal Z(X)$. A common resolution gives
+independence of the choices, and resolving a composite through
+the two models gives $(gf)^\star=f^\star g^\star$. Thus
+$f^\star$ is an isometry with inverse $(f^{-1})^\star$.
+The ordinary pullback on $X$ is recovered by projecting back to
+$N^1(X)_{\RR}$.
+
+\begin{example}[A reflection]
+For the plane let $h$ denote the line class and let $e_1,e_2,e_3$
+be the exceptional classes over the coordinate points. A line
+pulls back under the Cremona involution of Chapter~\ref{ch:28}
+to a conic through the three points. The exceptional curve over
+each point is exchanged with the opposite coordinate line. Thus
+\[
+        J^\star h=2h-e_1-e_2-e_3,\qquad
+        J^\star e_1=h-e_2-e_3 ,
+\]
+with the other formulas obtained by permutation. On their span
+this is $w\mapsto w+(w\cdot r)r$ for $r=h-e_1-e_2-e_3$ of square
+$-2$. Projection to the line class after the first application
+would lose the terms which make the square the identity.
+\end{example}
+
+Fix an ample class $h$ of square one. Complete $\mathcal Z(X)$
+in the norm $\|u\|^2=2(u\cdot h)^2-u^2$, allowing square-summable
+exceptional coordinates. The equality
+\[
+      \|f^\star u\|^2=2(u\cdot(f^{-1})^\star h)^2-u^2
+\]
+shows that $f^\star$ extends continuously, since the intersection
+pairing is bounded for this norm. On the sheet $u^2=1$,
+$u\cdot h>0$, the formula $\cosh d(u,v)=u\cdot v$ gives the
+hyperboloid model of hyperbolic space.\ix{hyperbolic space}
+The triangle inequality reduces to the ordinary model on
+the span of three points. For a plane birational map
+\[
+               \cosh d(h,(f^\star)^m h)=\deg(f^m)
+\]
+by projection onto the line class. As $\log t\le
+\operatorname{arcosh}t\le\log(2t)$ for $t\ge1$, the distance
+divided by $m$ tends to $\log\lambda_1(f)$.
+
+\topic{3}
+\roadmap{How fast can degrees grow if a pencil is preserved?}
+{The class of a general fiber on a resolving model is a fixed isotropic vector. Writing down all isometries fixing this vector gives the bound.}
+
+By an invariant fibration we mean a dominant rational map
+$p:X\dashrightarrow B$ to a smooth projective curve with
+connected general fiber on a resolution and $pf=\tau p$ for
+an automorphism $\tau$ of $B$.\ix{invariant fibration}
+The fiber class in $\mathcal Z(X)$ has square zero since distinct
+fibers are disjoint. It is fixed by $f^\star$ because pulling
+back a point by $\tau$ preserves its degree.
+
+\begin{proposition}\label{txt:pencil-growth}
+If a birational surface map preserves a fibration, then
+$h\cdot(f^\star)^m h=O(m^2)$ for an ample class $h$ of square
+one. In particular no surface automorphism of positive entropy
+preserves such a fibration.
+\end{proposition}
+\begin{proof}
+Normalize the fiber vector $e$ by $h\cdot e=1$ and put
+$e'=h-e/2$. Then $(e')^2=0$ and $e\cdot e'=1$. On the
+orthogonal complement $W$ of their span the form
+$\langle x,y\rangle=-x\cdot y$ is positive definite. For
+$T=f^\star$, write $w$ for the $W$-component of $Te'$.
+Pairing with $e$ and taking squares gives
+\[
+        Te'=e'+w+\tfrac12\|w\|^2e .
+\]
+For $x\in W$, pairing $Tx$ with $e$ and $Te'$ gives
+\[
+        Tx=Ax+\langle w,Ax\rangle e ,
+\]
+where $A$ is the orthogonal transformation induced by $T$ on
+$e^\perp/\RR e$. Iterating replaces $w$ by
+$w_m=\sum_{i=0}^{m-1}A^iw$. Hence
+\[
+            h\cdot T^m h=1+\tfrac12\|w_m\|^2
+                         \le1+\tfrac12 m^2\|w\|^2 .
+\]
+For an automorphism the other two dynamical degrees are one,
+so Theorem~\ref{txt:gromov-yomdin} gives entropy zero.
+\end{proof}
+
+The shear of Chapter~\ref{ch:28} attains quadratic growth.
+Linear growth occurs for the birational map $(x,y)\mapsto(x,xy)$
+of the affine plane, preserving the first projection. Its $m$th
+iterate extends to $[XZ^m:X^mY:Z^{m+1}]$, of degree $m+1$.
+
+The classification of Diller and Favre \cite[Theorem 0.2]{txt:df}
+for birational surface maps with $\lambda_1=1$ goes much further.
+Up to birational conjugacy, bounded growth gives an automorphism
+with an iterate isotopic to the identity. Linear growth gives
+a rational fibration, and quadratic growth gives an automorphism
+preserving a genus-one fibration. In the latter two cases
+the invariant fibration is unique up to identification of the base.
+
+\topic{4}
+\roadmap{When can two automorphisms inducing the same pullback be conjugate?}
+{On an abelian variety compute first the effect of changing the origin, and then the effect of linear changes preserving the lattice.}
+
+Equality of pullbacks says $gf^{-1}$ belongs to the cohomological
+kernel.\ix{cohomological kernel} Conjugacy asks for a solution
+of $uf=gu$ with $u$ invertible.\ix{conjugacy of automorphisms}
+For an abelian variety $A$ the maps $f_b(x)=Tx+b$ for fixed
+linear automorphism $T$ form a whole cohomological fiber by
+Chapter~\ref{ch:27}. If $u(x)=Sx+c$ then
+\[
+       uf_bu^{-1}(x)=STS^{-1}x+Sb+(1-STS^{-1})c .
+\]
+Thus conjugacy by translations gives the quotient $A/(1-T)A$.
+For arbitrary conjugacy one must further divide this quotient
+by the linear centralizer of $T$. If $1$ is absent from the
+spectrum of $dT$, the map $1-T$ is an isogeny and the quotient
+is a point. If $T=1$, translations by points of different
+orders already give distinct conjugacy classes.
+
+\begin{example}[Rational and integral conjugacy]
+Let $A=E^2$ with $\operatorname{End}(E)=\ZZ$, and consider
+\[
+             M=\begin{pmatrix}3&2\\4&3\end{pmatrix},
+        \qquad N=\begin{pmatrix}0&-1\\1&6\end{pmatrix}.
+\]
+Both have characteristic polynomial $t^2-6t+1$ and are conjugate
+over $\QQ$ by rational canonical form. Thus their rational
+actions on $H^1$ and on its exterior algebra are conjugate.
+Both have entropy $2\log(3+2\sqrt2)$. Modulo two the first
+matrix is the identity and the second interchanges the two
+coordinates. So there is no integral conjugacy. Since every
+automorphism of $A$ has linear part in $\operatorname{GL}_2(\ZZ)$,
+there is no geometric conjugacy either.
+
+Even a birational conjugacy would be regular. Resolve such a map
+by point blowups. The exceptional fibers are connected unions
+of rational curves, each mapping to a point on $A$, as follows
+by lifting to the universal cover of $A$. Lemma~\ref{txt:descent}
+then descends the map to $A$. Apply the same argument to its
+inverse.
+\end{example}
+
+\begin{problems}
+\item\label{problem:29.1} Prove that an automorphism of a smooth
+projective variety of Picard number one has a positive power in
+the identity component. Where does integrality enter?
+\item\label{problem:29.2} Check $(J^\star h)^2=1$ and
+$J^\star h\cdot J^\star e_i=0$. Find the fixed hyperplane of
+the reflection in the example.
+\item\label{problem:29.3} In Proposition~\ref{txt:pencil-growth}
+suppose $W$ finite-dimensional. Prove that $\|w_m\|$ is bounded
+or grows linearly. Deduce that an automorphism preserving a
+regular fibration of a projective surface cannot have linear
+degree growth.
+\item\worked{29.4} For $T(x,y)=(x+y,y)$ on $A=E^2$ with
+$\operatorname{End}(E)=\ZZ$, find $A/(1-T)A$ and the action
+of the linear centralizer. When is $Tx+b$ conjugate to $T$?
+\item\worked{29.5} In the completed space of Section~\ref{sec:29.2}
+let $P$ be the orthogonal projection of $W$ onto the fixed
+subspace of $A$. Show that
+$\lim_{m\to\infty}m^{-2}h\cdot T^mh=\tfrac12\|Pw\|^2$.
+\end{problems}
+\hint{1}{The only positive automorphism of a rank-one lattice is
+the identity. Apply Proposition~\ref{txt:aut-finite-components}.}
+\hint{2}{Pair with $r$ using the diagonal form $(1,-1,-1,-1)$.}
+\hint{3}{On the orthogonal complement of $\ker(1-A)$ sum the
+geometric series using $(1-A)^{-1}$. For a regular fibration
+work in $N^1(X)_{\RR}$.}
+\reading{For the Picard--Manin space see \cite[Section 5]{txt:cc}.
+For stable models and growth see \cite{txt:df}. For affine
+actions and deck transformations on self-covers see
+\supp{gen:mixed-growth}.}

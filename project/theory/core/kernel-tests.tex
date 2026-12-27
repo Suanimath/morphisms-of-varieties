@@ -1,0 +1,288 @@
+\section{Recognizing a map with finitely many objects}
+\label{cor:kernels}
+
+Let $Y$ be an integral projective $n$-fold over an algebraically
+closed field, $n\ge1$, and $L$ very ample. Write $S$ for a
+locally noetherian scheme with projections
+$\pi:S\times Y\to S$ and $q:S\times Y\to Y$. Given a kernel
+$K\in D^b_{\rm coh}(S\times Y)$ put
+\[
+                E_j(K)=\mathbf R\pi_*(K\otimes q^*L^j).
+\]
+A line bundle or vector bundle in a test means a bundle in
+cohomological degree zero. No hypothesis on shifts of the
+other objects of the derived category is implicit.
+
+The use of finitely many probes has an important precedent.
+Hein and Ploog \cite[Proposition 5]{cor:heinploog} test
+regularity and a prescribed Hilbert polynomial by
+hypercohomology against a system of auxiliary vector bundles.
+The constant polynomial includes the case of sheaves of
+points. Below we restrict the test objects to powers of one
+line bundle and ask for the optimal number of those powers.
+
+\begin{theorem}[A sharp test by line bundles]\label{cor:ktest}
+The following are equivalent, including when $S$ is nonreduced
+and $Y$ is singular.
+\begin{enumerate}
+\item For a morphism $f:S\to Y$ and a line bundle $B$ on $S$,
+$K\simeq(\mathrm{id},f)_*B$.
+\item Each of $E_0(K),E_2(K),\ldots,E_{2n}(K)$ is a line bundle.
+\item Each of $E_0(K),E_1(K),\ldots,E_{n+1}(K)$ is a line
+bundle.
+\end{enumerate}
+In the second test every step size $b\ge2$ works in place of
+two. The tests require no inspection of the arrows between the
+outputs. One recovers $B$ as $E_0(K)$. A trivialization of
+$E_0(K)$ identifies the transform with the untwisted pullback.
+The number $n+1$ of objects in the second test is best possible
+for uniform tests by powers of a very ample bundle. The $n+1$
+consecutive exponents $0,\ldots,n$ do not suffice in general.
+\end{theorem}
+
+\subsection{A linear complex on projective space}
+
+We recall the required form of Beilinson's construction. On
+$\mathbb P^n$ put $W=H^0(\mathcal O(1))$, so points are
+lines in $W^\vee$. For an object $F$ on $\mathbb P^n$ suppose
+\[
+            V_i=\mathbf R\Gamma(F(i)),\qquad 0\le i\le n,
+\]
+are vector spaces concentrated in degree zero. The object
+$F(n)$ is represented by a complex with terms
+\begin{equation}\label{cor:bei}
+     V_{n-j}\otimes\Omega^j(j)\quad\text{in degree }-j,
+                       \qquad 0\le j\le n .
+\end{equation}
+The differentials use multiplication
+$W\otimes V_i\to V_{i+1}$ and contraction on exterior powers.
+Indeed the diagonal on $\mathbb P^n\times\mathbb P^n$ is the
+zero locus of the map from the tautological line on the first
+factor to the tautological quotient on the second. The section
+is regular by the codimension. Its Koszul resolution has terms
+$\mathcal O(-j)\boxtimes\Omega^j(j)$. Tensor on the first
+factor by $F(n)$ and push to the second. The spectral sequence
+of this finite resolution has just one row, giving the asserted
+cohomology sheaves and the complex. More explicitly, one can
+compute the pushforwards by a finite affine \v Cech cover and
+truncate each column at degree zero, then project to its
+cohomology. The two induced maps of total complexes are
+quasi-isomorphisms. This also works for bounded-above complexes
+whose displayed pushforwards are concentrated in degree zero.
+The diagonal is flat over the first projection, so its derived
+tensor in this argument has the required restriction.
+
+\begin{lemma}\label{cor:bei-one}
+Suppose all $V_i$ are one-dimensional. If every multiplication
+arrow is nonzero, $F$ is a length-one skyscraper sheaf. If
+some arrow is zero, a cohomology sheaf of $F$ has positive
+generic rank at most $\max_j\binom nj$.
+\end{lemma}
+\begin{proof}
+After choosing bases the arrows are vectors $v_i\in W^\vee$.
+Commutation of products gives
+$v_i\wedge v_{i+1}=0$. If all are nonzero, the bases can be
+changed so the vectors are a single nonzero $v$. The complex
+\eqref{cor:bei} is then exactly the resolution obtained by
+restriction of the diagonal to that point on the first factor.
+If a differential between terms of degrees $-a$ and $-a+1$
+is zero, the block ending at degree zero is a direct summand.
+Its generic Euler characteristic is
+\[
+               \sum_{j=0}^{a-1}(-1)^j\binom nj
+                            =(-1)^{a-1}\binom{n-1}{a-1}\ne0.
+\]
+At least one cohomology sheaf has positive generic rank,
+bounded by the rank of its term. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:ktest}]
+Necessity is the projection formula. By derived base change
+and Proposition~\ref{gen:kernel} it suffices for either
+converse to prove that each geometric derived fibre $C$ of
+$K$ is a length-one sheaf. Work over the algebraically closed
+residue field of the geometric point. Choose $n+1$ sections
+of $L^b$ without common zero. They give a finite surjection
+$u:Y\to\mathbb P^n$ of degree $\delta=b^n\int_Y c_1(L)^n$.
+Indeed the linear system is ample and a general choice has
+no common zero by dimension. Set $F=u_* C$. Finite
+pushforward is exact and conservative on the cohomology
+sheaves. For the second test $V_i$ above all have dimension
+one. The generic rank of every pushed-forward sheaf is a
+multiple of $\delta$, whereas
+\[
+                        \max_j\binom nj<2^n\le\delta .
+\]
+Lemma~\ref{cor:bei-one} makes $F$ a point sheaf, hence $C$
+a point sheaf of length one, since the residue field is
+algebraically closed.
+
+For the third test take $b=1$. Tensor the exact Koszul
+complex of the $n+1$ coordinates without common zero by $F$,
+with terms in twists $0$ through $n+1$. Taking derived global
+sections gives an exact complex of vector spaces with terms
+$V_i\otimes\bigwedge^i W^\vee$, up to the fixed convention
+for coordinates. The differentials are exterior multiplication
+by the arrow vectors. The first and last arrows must be
+nonzero. At an intermediate step, the preceding exterior
+multiplication has rank at most $\binom{n}{i-1}$, strictly
+smaller than $\binom{n+1}{i}$ for $1\le i\le n$. Exactness
+therefore prohibits a zero outgoing arrow as well. Again
+apply the lemma.
+
+For sharpness let $Y=\mathbb P^n$ and take any $a\le n$
+integer exponents $t_1,\ldots,t_a$. Complete the list to
+length $n$ and let $u:(\mathbb P^1)^n\to\mathbb P^n$ be
+the finite symmetric product map. Its hyperplane bundle
+pulls back to $\mathcal O(1,\ldots,1)$. The nonzero coherent
+sheaf
+\[
+              u_*\mathcal O(-t_1-1,\ldots,-t_n-1)
+\]
+is acyclic after each tested twist by K\"unneth. Adding it to
+a skyscraper sheaf leaves all outputs unchanged and destroys
+the asserted conclusion. Even the maps induced by morphisms
+between the tested objects are unchanged.
+
+Finally for the exponents $0,\ldots,n$ use
+\[
+                 \bigoplus_{j=0}^n\Omega^j(j-n)[j].
+\]
+Its tested outputs are all one-dimensional in degree zero.
+Indeed $H^*(\Omega^j(j-i))$ for $0\le i,j\le n$ vanishes
+unless $i=j$, when the sole group is the one-dimensional
+group in degree $j$. This follows by exterior powers of the
+Euler sequence. For $i>j$ all the intervening line bundles
+through $\mathcal O(j-i)$ are acyclic. For $i\le j$ the
+complex of sections reduces to the homogeneous Koszul complex
+in degree $j-i$, exact unless that degree is zero. The
+direct sum has cohomology sheaves in several degrees and
+cannot be a point sheaf.
+\end{proof}
+
+\begin{remark}
+Testing for line bundles recognizes the locus of geometric
+kernels. To read the actual map one needs the kernel or some
+of its arrows. In fact the maps from $\mathcal O_Y$ to $L$
+alone suffice after recognition. Divide the arrow
+$E_0\to E_1$ by $E_0$ for every section in an embedding
+system. The resulting sections of $E_1\otimes E_0^{-1}$
+give $f$ in projective coordinates. This proves, in particular,
+that an ordinary natural isomorphism of two pullback functors on
+perfect complexes already forces the maps to be equal for a
+quasi-projective target, with no tensor hypothesis on that
+isomorphism. Use the same sections of a locally closed embedding.
+Recognition of an arbitrary functor without a specified kernel
+is a different question.
+\end{remark}
+
+\subsection{Finite families of points of any length}
+
+We now use intersections of divisors on the support of the
+kernel. The number of tests stays the same and in most spacings
+there is also an exact criterion for the length.
+
+\begin{theorem}[A length test by cutting the support]\label{cor:ktestd}
+Fix $n,d\ge1$. Consider the condition that
+$E_{ib}(K)$ is a vector bundle of rank $d$ for every $0\le i\le n$.
+For every $b\ge3$, this condition is equivalent, uniformly over
+all $n$-dimensional targets, to $K$ being a coherent sheaf flat
+over $S$, finite in support over $S$, with geometric fibres of
+length $d$, precisely in the range
+\[
+                              nb>d .
+\]
+For every fixed $d$ the least spacing working in every dimension
+is $d+1$, including the case $d=1$ of
+Theorem~\ref{cor:ktest}. The number $n+1$ of tested powers is
+sharp among tests by powers of the given bundle.
+\end{theorem}
+
+\begin{proof}
+Necessity of the bundle conditions for a flat sheaf of the
+indicated kind follows from exactness of finite pushforward and
+flat base change, or by testing its geometric fibres.
+
+Take a geometric derived fibre $C$ of $K$. It is bounded:
+as above a finite projection by $L^b$ and \eqref{cor:bei}
+give bounded pushforward, and finite pushforward is conservative
+on the cohomology sheaves. Suppose the union of their supports
+has dimension $s>0$. Choose positive integers
+$a_1,\ldots,a_s$ summing to $n$. Cut by general sections
+of $L^{ba_i}$. They form a successive regular sequence on
+the nonzero cohomology sheaves as long as those sheaves
+remain nonzero. Indeed at every step we can avoid the
+finitely many associated points of the preceding restrictions.
+Consequently the derived restriction has as cohomology the
+ordinary restrictions of these sheaves. The final support is
+finite. On any $s$-dimensional reduced integral component $Z$
+the sections meet in
+\[
+               b^s a_1\cdots a_s\deg_L Z
+\]
+distinct points, by Bertini on the smooth open and avoidance
+of its smaller-dimensional complement. A cohomology sheaf
+supported along $Z$ contributes at least this much length
+in its own degree by Nakayama's lemma.
+
+On the other hand tensor $C\otimes L^{nb}$ with the Koszul
+resolution of the cut and take derived global sections.
+One may equivalently take successive cones of the multiplication
+maps. The term indexed by a subset $I$ uses the twist
+$b(n-\sum_{i\in I}a_i)$, so it contributes a single vector
+space of dimension $d$ in degree $-|I|$. Hence for every
+cohomology sheaf in degree $-j$ with support of dimension $s$,
+\begin{equation}\label{cor:cutbound}
+             b^s a_1\cdots a_s\le d\binom sj .
+\end{equation}
+In particular $0\le j\le s$. The alternating sum of the
+lengths after the cut is $d(1-1)^s=0$. Thus there must be
+a surviving sheaf in each parity. Only the sheaves with
+$s$-dimensional support can survive the general cut.
+
+Take $a_1=n-s+1$ and the other $a_i=1$. For $s=1$ we get
+$nb\le d$. For $s=2$ take an even $j$, so the coefficient
+on the right is one and again $nb\le d$ if $b\ge2$.
+For $s\ge3$ use
+\[
+                 3^{s-1}\ge s\max_j\binom sj .
+\]
+This holds with equality at $s=3$, and induction works because
+the maximum binomial coefficient increases by a factor of at
+most two. Since $s(n-s+1)\ge n$, formula \eqref{cor:cutbound}
+forces $nb\le d$ for $b\ge3$ in all cases. This contradicts
+the stated range. The same argument for $d=1,b=2$ is even
+shorter: take $a_i=1$ and the last twist $sb$ in the Koszul
+argument. Then $2^s>\max_j\binom sj$ gives the contradiction
+directly.
+
+It follows that the support is zero-dimensional. Global
+sections on a finite support are exact and faithful, so the
+test at zero shows that $C$ is a single sheaf of length $d$.
+The argument of Proposition~\ref{gen:kernel} gives finite
+support over $S$ and concentration in degree zero. Flatness
+follows since the direct image to the base is locally free and
+the support is finite.
+
+For the converse bound take $S$ a point and a line
+$D\subset\mathbb P^n$. The object supported on $D$ given by
+\[
+                 \mathcal O_D(-1)\ \oplus\
+                           \mathcal O_D(-nb-1)[1]
+\]
+has derived sections of dimension $nb$ in degree zero after
+every twist from $0$ through $nb$. Indeed the two contributions
+at $i$ are $i$ and $nb-i$. For $d\ge nb$ add a length-$(d-nb)$
+skyscraper sheaf. The result passes all tests but is not a
+sheaf. Taking $n=1$ gives the sharp spacing uniform across
+dimensions. Adding the acyclic summand of
+Theorem~\ref{cor:ktest} to a length-$d$ sheaf proves the
+assertion on the number of objects.
+\end{proof}
+
+A length-$d$ sheaf need not be the structure sheaf of a
+length-$d$ subscheme. If a section of $E_0$ is specified, ask
+whether the induced map $\mathcal O_{S\times Y}\to K$ is
+surjective. This additional condition gives exactly the
+relative Hilbert functor of $d$ points, by taking the kernel
+ideal. Fibrewise surjectivity suffices by Nakayama's lemma.

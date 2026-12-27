@@ -1,0 +1,915 @@
+\section{A common quotient in two cohomology theories}\label{tor:positive}
+\roadmap{What can replace the complex Hodge substructure when the ground field has characteristic $p$?}
+{Keep the source Jacobian as a polarized abelian variety. Compute the intersection of two spaces of pullbacks using an actual abelian quotient of that Jacobian. The same quotient works for rational étale and rational crystalline cohomology, including inseparable maps.}
+
+Let $k$ be algebraically closed of characteristic $p>0$. In this
+chapter $p$ always denotes the characteristic. For smooth projective
+curves write $H_R^1$ for either of the functors
+\[
+ H^1_{\mathrm{\acute{e}t}}(-,\mathbb Q_\ell)\quad(\ell\ne p),
+       \qquad
+ H^1_{\mathrm{cris}}(-/W(k))\otimes_{W(k)}\operatorname{Frac}W(k).
+\]
+Only the underlying coefficient spaces are used in the dimension
+estimates. For the global Torelli assertion we retain the principally
+polarized abelian variety $JC$ itself. The distinction is essential.
+Over an algebraically closed field a symplectic $\ell$-adic space
+on its own cannot distinguish curves of the same genus.
+
+For a finite map $f:C\to Y$ put $V_R(f)=f^*H_R^1(Y)$. Let
+$K_f=f^*k(Y)$, and denote by $K_f^s$ the largest subfield of
+$k(C)$ purely inseparable over $K_f$. This is obtained by adjoining
+all $p$-power roots of elements of $K_f$ that lie in $k(C)$.
+Then $k(C)/K_f^s$ is separable. Indeed $K_f^s$ contains a separating
+element for $k(C)$, since otherwise every element would have a
+$p$th root in $k(C)$ and hence in $K_f^s$. A function field of
+one variable over $k$ is not perfect. The purely inseparable step
+has no effect on $V_R(f)$, since it is a Frobenius twist of smooth
+curves and induces an isomorphism on either rational cohomology.
+
+\begin{theorem}[The common field and the common cohomology]\label{tor:commonR}
+Let $f_i:C\to Y_i$, $1\le i\le s$, be nonconstant maps of smooth
+connected projective curves, and let $K=\bigcap_i K_{f_i}^s$.
+If $K=k$ then $\bigcap_i V_R(f_i)=0$. Otherwise let $B$ be the
+curve of $K$ and $u:C\to B$ its map. In both realizations we have
+\[
+                        \bigcap_i V_R(f_i)=u^*H_R^1(B).
+\]
+The same statement holds using the intersection of the original
+fields, with the corresponding possible Frobenius twist.
+\end{theorem}
+\begin{proof}
+The argument works directly with any list of curve fields, so
+first use the given maps. Recall that the Abel map identifies
+$H_R^1(JC)$ with $H_R^1(C)$. One way to check this in either theory
+is to take $m\ge2g(C)+1$. The $m$th symmetric product is a projective
+bundle over the Jacobian after a choice of base point. Its degree-one
+cohomology pulls back to the invariant part of that of $C^m$, which
+is the diagonal in the direct sum of $m$ copies of $H_R^1(C)$.
+Indeed push-pull for the quotient gives the sum of permutations
+and one can divide by $m!$ in the coefficient field. In cycle
+terms the quotient is finite flat, since its source and target
+are smooth of the same dimension. Its fibre product over the
+symmetric power has the permutation graphs as its top cycle.
+This can be checked over tuples of distinct points, as the
+finite flat projection leaves no component of the same
+dimension over the diagonals. Thus even $p\mid m!$ causes
+no difficulty for this rational calculation. Restriction
+to one moving point gives the desired identification. For
+the Weil cohomology properties used here see
+Chapter~\ref{chap:realizations} and \cite{gen:vddb}.
+
+The induced norm $q_i:JC\to JY_i$ is surjective since its
+composite with pullback on Jacobians is multiplication by the
+total degree. Let $N_i$ be the reduced identity component of its
+kernel and put $A=JC/\sum_iN_i$. Then the pullback of $H_R^1(A)$
+is exactly the intersection in question. To check this, a class
+from $JC$ descends to $JY_i$ precisely when it restricts to zero
+on $N_i$. Every short exact sequence of abelian varieties splits
+up to isogeny by a complementary abelian subvariety. Isogenies
+act invertibly on $H_R^1$, since multiplication by $m$ acts by
+$m$ by K\"unneth and addition. Finally restriction to the sum
+is zero exactly when restriction to the product of the $N_i$
+via addition is zero. This proves the assertion about $A$.
+
+If $\dim A>0$, compose the Abel map with the quotient to $A$.
+Its image generates $A$. A common positive multiple of this map
+factors through every $Y_i$ because $JC/N_i\to JY_i$ has finite
+kernel, killed by some positive integer even if it has an
+infinitesimal part. Normalize the image of that multiple. Its
+function field lies in $K'=\bigcap_i K_{f_i}$, so $K'\ne k$.
+The curve $B'$ of $K'$ maps to $A$ with generating image, hence
+$g(B')\ge\dim A$. Conversely all $2g(B')$ dimensions of
+$H_R^1(B')$ pull back into the intersection by functoriality and
+injectivity. The intersection has dimension $2\dim A$. This proves
+equality, also if $\dim A=0$ by the last inclusion.
+Apply the same proof to the enlarged fields. For a common exponent
+$p^a$ large enough, $K^{p^a}\subset K'\subset K$. This accounts
+for precisely the possible twist.
+\end{proof}
+
+\section{Global recovery from rational cohomology}\label{tor:positive-global}
+\roadmap{How large must a shared subspace be if neither the branch locus nor the inseparable degree is known?}
+{Remove the purely inseparable parts temporarily. The two separable fields have no proper containment at a fixed genus at least two. Compare the degree of their compositum with their degrees over the common curve, then restore the unique Frobenius power of the prescribed total degree.}
+
+For an integer $d\ge2$ let $q$ be the least prime divisor of $d$.
+The letter $q$ need not be the characteristic. A subspace in
+rational cohomology here has twice the natural dimension count
+used for holomorphic forms in Chapter~\ref{chap:torcurves}.
+
+\begin{theorem}[Partial global Torelli in arbitrary characteristic $p$]\label{tor:positive-gap}
+Given the polarized Jacobian of a source curve $C$, the genus
+$g\ge2$, the total degree $d\ge2$ and a coefficient subspace
+$U\subset H_R^1(C)$ of dimension
+\[
+                 \dim U>2\left(1+\left\lfloor
+                                     \frac{g-1}{q}\right\rfloor\right),
+\]
+there is at most one isomorphism class of arrows $f:C\to Y$
+of degree $d$ with $g(Y)=g$ and $U\subset V_R(f)$.
+For a fixed identified $C$ the uniqueness is up to target
+isomorphism. No tameness or ordinarity is required.
+\end{theorem}
+\begin{proof}
+Let $L_i=K_{f_i}^s$ be the saturated fields of two candidates.
+Their curves still have genus $g$, by the Frobenius factorization.
+If $L_1=L_2$, their indices in the source field agree and the
+prescribed total degree fixes the remaining purely inseparable
+degree $p^a$. A one-variable function field $L$ over a perfect
+field has $[L:L^{p^a}]=p^a$. Hence the original subfields are
+both $L_1^{p^a}$.
+
+If the $L_i$ differ, neither contains the other. Such an inclusion
+would give a nontrivial separable map between two genus-$g$ curves,
+contrary to Riemann--Hurwitz. By Theorem~\ref{tor:commonR} their
+intersection is a curve field of genus $b\ge\frac12\dim U$.
+It too is closed under taking $p$th roots inside $k(C)$, so the
+two maps to its curve are separable. We have
+\[
+         1<[L_1L_2:L_1]\mid [k(C):L_1]\mid d,\qquad
+         [L_1L_2:L_1]\le [L_2:L_1\cap L_2].
+\]
+It follows that $g-1\ge q(b-1)$, contradicting the dimension
+hypothesis. Finally use the algebraic Torelli theorem
+\cite[Theorem~12.1]{gen:milnejac} to pass from the polarized
+Jacobian to the source curve. The sign ambiguity preserves $U$.
+\end{proof}
+
+\begin{example}[Equality for a class of degrees]
+Let $q\ne p$ be prime and $g-1=q(h-1)$ with $h\ge2$.
+Choose independent cyclic \'etale degree-$q$ covers of a genus-$h$
+curve $B$ using independent elements of $JB[q](k)$.
+Their fibre product has two degree-$q$ maps with different fields,
+both containing the same $2h$-dimensional pullback of $H_R^1(B)$.
+Thus equality can fail to give uniqueness for the identified source.
+To attain every boundary, even when $q=p$, we will instead
+deform nodal covers.
+\end{example}
+
+The total degree cannot be suppressed in this formulation. Repeated
+postcomposition by relative Frobenius leaves the whole rational
+pullback subspace unchanged but multiplies the degree at every step.
+This is a reason to keep separate the recovery of the separable
+field and the recovery of its embedding with a specified degree.
+
+\section{Sharpness in every positive characteristic}\label{tor:pos-sharp}
+\roadmap{Can the bound be attained even if the least prime divisor of the degree is the characteristic, or if the common curve is elliptic?}
+{Begin with a connected cyclic étale cover. Glue two sheets over each of a chosen set of points and smooth the resulting nodes over the fixed base. The local equation works in characteristic two. Distinct stable limits ensure that the new targets really differ.}
+
+Write
+\[
+    g-1=q(h-1)+t,\qquad 0\le t<q,\qquad q=\min\{r\text{ prime}:r\mid d\}.
+\]
+Throughout this section $g,d\ge2$, and all curves in a completed
+construction are smooth, projective and geometrically connected.
+We use nodal curves only in intermediate degenerations.
+
+\begin{theorem}[Sharpness for both rational realizations]\label{tor:pos-actual}
+Over every algebraically closed field $k$ of characteristic
+$p>0$ and for all $g,d\ge2$ there are two separable maps
+$f_i:C\to Y_i$ of degree $d$ to nonisomorphic curves of genus
+$g$ such that in both rational theories
+\[
+                         \dim(V_R(f_1)\cap V_R(f_2))=2h .
+\]
+In particular the strict inequality of Theorem~\ref{tor:positive-gap}
+is necessary for a uniform assertion even allowing changes of
+coordinates on the source.
+\end{theorem}
+
+We give the construction over a base curve $B$ of genus $h$.
+It will produce two degree-$q$ covers of $B$ with smooth
+connected fibre product. The extra factor $d/q$ can then be
+added on the source side.
+
+\subsection{Two tools for specialization}
+Why can we work over a one-parameter family and still obtain
+an example over $k$ itself? We will use the following two
+facts, including when $k=\overline{\mathbb F}_p$.
+
+First, two stable families of curves of genus at least two
+over a discrete valuation ring with isomorphic geometric
+generic fibres have isomorphic geometric special fibres.
+Indeed an isomorphism is defined over a finite extension of
+the fraction field. After extension of the valuation ring,
+use uniqueness of the stable model
+\cite[Tag~0E97]{tor:patch}.
+
+Second, a finite diagram of smooth curves with finite covers
+over an algebraically closed extension field can be spread
+out over a finitely generated integral $k$-algebra. To check
+this, use projective equations, affine charts for the maps
+and their gluing equations. After shrinking the parameter
+scheme we may require smoothness, geometric connectedness,
+fixed genera and finite flatness of the specified degrees.
+For the finite covers, separability on the general fibre is
+preserved on a nonempty open by requiring a nonempty étale
+locus on each fibre. We may apply these tests to the fibre
+products as well. Geometric nonisomorphism of two genus-$g$
+curves persists after shrinking. For example their relative
+tricanonical embeddings reduce the isomorphism test to the
+existence of a projective transformation identifying the
+images. The image of this incidence is constructible. If it
+misses the geometric generic point, its closure is proper.
+Finally choose a closed point in the resulting nonempty open.
+Its residue field is $k$. The same argument works with a
+fixed base curve.
+
+\subsection{Unramified starting covers}
+How can two covers of the same base be made nonisomorphic
+without assumptions on the characteristic? We make their
+central fibres visibly different.
+
+\begin{lemma}\label{tor:pos-start}
+For every $h\ge1$ there is a genus-$h$ curve $B$ with a
+connected cyclic étale cover of degree $q$. If $h\ge2$ one
+can choose two such covers of the same $B$, nonisomorphic
+as curves and with connected fibre product.
+\end{lemma}
+\begin{proof}
+For $h=1$ take an ordinary elliptic curve. A connected étale
+cyclic isogeny onto it exists for $q\ne p$ by the structure
+of the prime-to-$p$ torsion. For $q=p$ take Verschiebung
+from the Frobenius twist. Ordinarity makes it separable.
+
+For $h\ge2$ take a chain $B_0$ of $h$ pairwise nonisomorphic
+ordinary elliptic curves $E_1,\ldots,E_h$, joined at ordinary
+nodes. Such curves exist since there are only finitely many
+supersingular $j$-invariants \cite[V, Theorem~3.1]{tor:silverman}.
+Choose distinct attaching points on each internal component.
+For $i=1,2$, take a connected cyclic étale cover on $E_i$
+and the trivial cover of $q$ sheets on each other component.
+At each node identify the two sets of lifts by any equivariant
+bijection of their cyclic torsors. The completed local maps
+at the resulting nodes are isomorphisms. This gives connected
+finite étale covers $Y_{i,0}\to B_0$ with the specified cyclic
+group, even when $q=p$.
+
+Their fibre product is connected. Above the first two components
+its incidence graph has $q$ vertices on either side and one
+edge for each pair. Every remaining sheet is attached to this
+connected subgraph. Both covering curves are stable, since
+every elliptic component has an attaching point. In $Y_{2,0}$
+at least $q$ components are isomorphic to $E_1$. In $Y_{1,0}$
+at most one is. Thus these stable curves are nonisomorphic.
+
+The nodal curve $B_0$ is a projective local complete intersection,
+smooth outside finitely many points. Smooth it in a flat projective
+family over $k[[s]]$ by \cite[Tag~0E7S, Lemma~93.17.6]{tor:patch}.
+The covers lift uniquely up to unique isomorphism over each
+nilpotent thickening of the special fibre, with their actions
+\cite[Tag~0BQB]{tor:patch}. Apply projective formal existence
+to the compatible finite locally free algebras
+\cite[Tag~087V, Lemma~30.24.3]{tor:patch}. Full faithfulness
+algebraizes their products, units and actions. Local freeness
+follows near the special fibre by completeness and faithful
+flatness of completed local rings. The étale and torsor
+conditions hold there as well. Properness excludes a failure
+locus disjoint from the special fibre.
+
+The geometric generic curves and the product are connected
+by upper semicontinuity of $h^0(\mathcal O)$, which is one
+on their connected reduced special fibres. The lifted families
+are stable, and the argument on specialization gives
+nonisomorphic geometric generic curves. Spread out to obtain
+the asserted covers over $k$.
+\end{proof}
+
+\subsection{Adding genus over a fixed base}
+How do we increase the genus by one while retaining the
+degree? Identifying two sheets creates a node. We can smooth
+that node as a finite cover without perturbing the base.
+
+\begin{lemma}\label{tor:pos-glue}
+Let $E\to B$ be a connected étale cyclic cover of prime degree
+$q$ with $g(B)=h\ge1$. Given $t\ge1$ and a finite set
+$S\subset B$, there is a finite flat degree-$q$ cover of
+$B_{k[[s]]}$ with the following properties.
+\begin{enumerate}
+\item Its special fibre has normalization $E$ and exactly
+$t$ ordinary nodes, each identifying two points in one fibre
+over a point outside $S$.
+\item Its geometric generic fibre is a smooth connected
+separable cover of genus $1+q(h-1)+t$, unramified over $S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $t$ distinct points off $S$. At each impose equality
+of values on two chosen sheets in the direct image algebra
+of $E$. The quotient as a module has length one at each
+point, so the arithmetic genus increases by $t$. For a local
+parameter $x$ the modified algebra in the two chosen
+coordinates is
+\[
+ \{(a,b)\in k[[x]]^2:a(0)=b(0)\}
+                 \simeq k[[x]][z]/(z(z-x)).
+\]
+The isomorphism evaluates at $z=0,x$. The other $q-2$
+coordinates are unchanged. Thus the new curve is integral
+with the asserted ordinary nodes.
+
+For $A_N=k[s]/(s^{N+1})$ replace this pair of sheets on each
+completed disc by the finite free algebra
+\[
+               A_N[[x]][z]/(z^2-xz+s).
+\]
+After inverting $x$ the roots $0,x$ modulo $s$ are simple.
+Their derivatives $-x,x$ are units, including in characteristic
+two. They have unique compatible lifts through all the
+nilpotent thickenings. Hence the algebra splits on the
+punctured disc with the prescribed labelling.
+
+Glue this algebra and the other unchanged sheets to the
+constant cover off the chosen points. More explicitly, use
+affine neighbourhoods on which the chosen parameter vanishes
+only at the indicated point, with multiplicity one. Beauville--Laszlo
+gluing for the parameter and its completion applies to
+finite projective modules
+\cite[Tag~0BNI, Theorem~15.93.16 and Lemma~15.93.19]{tor:patch}.
+The parameter remains a nonzero divisor after tensoring with
+$A_N$. The compatible products and units glue by full
+faithfulness. The construction commutes with reducing $N$.
+Projective formal existence on $B_{k[[s]]}$ now gives a
+finite locally free algebra just as in Lemma~\ref{tor:pos-start}.
+
+At a special node the completed relative singular locus has
+equations
+\[
+                z^2-xz+s=0,\qquad -z=0,\qquad 2z-x=0 .
+\]
+They imply $z=x=s=0$ in every characteristic. Elsewhere the
+special fibre is smooth. By faithful flatness of completion
+and properness this excludes singularities on the geometric
+generic fibre. Geometric connectedness follows by the same
+semicontinuity argument as before. The cover is étale at all
+points of the special fibre over unmodified values. It is
+therefore generically separable and remains étale above the
+constant sections belonging to $S$. Flatness gives the
+claimed genus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tor:pos-actual}]
+If $t=0$, then $h\ge2$ and Lemma~\ref{tor:pos-start} gives
+both degree-$q$ covers. Suppose $t>0$. Start with $E\to B$
+from that lemma. Apply Lemma~\ref{tor:pos-glue} and spread
+out to obtain a smooth separable degree-$q$ cover
+$Y_2\to B$ over $k$. It has ramification since its genus
+strictly exceeds $1+q(h-1)$.
+
+Use Lemma~\ref{tor:pos-glue} a second time for $Y_1$, avoiding
+the branch values of $Y_2$. The geometric generic fibre of
+this family cannot be isomorphic to the constant curve $Y_2$.
+Indeed the special fibre is a stable nodal curve. Its
+normalization has genus at least one and it has at least
+one node, whereas the constant stable limit is smooth.
+Their generic fibre product is smooth since the branch
+values are disjoint.
+
+To check connectedness, $E\times_B Y_2$ is connected. The
+cyclic degree-$q$ extension is Galois and cannot be contained
+in the distinct ramified extension of the same degree. Hence
+the two fields are linearly disjoint. The connected product
+surjects onto the special fibre of the family of products.
+That fibre is reduced, since the map from $Y_2$ is étale
+over the nodes and the first map is étale over the branch
+values of $Y_2$. Thus $h^0(\mathcal O)=1$ on the special
+fibre, and the geometric generic product is connected.
+Spread out once again. We now have two nonisomorphic curves
+over $k$ and a smooth connected product $Z=Y_1\times_B Y_2$.
+
+Finally choose a connected separable cover $C\to Z$ of degree
+$e=d/q$. For $e=1$ take the identity. For $e>1$ take a
+uniformizer $a$ at a point of $Z$ and normalize in the
+extension defined by $T^e+aT+a$. The polynomial is Eisenstein
+and has nonzero derivative even if $p\mid e$. Each projection
+$C\to Y_i$ now has degree $d$. The two fields intersect in
+$k(B)$ by linear disjointness, unchanged on embedding into
+$k(C)$. Theorem~\ref{tor:commonR} gives intersection dimension
+$2h$ in both theories.
+\end{proof}
+
+The construction establishes sharpness over variable curves.
+It does not give such covers on every prescribed base of
+genus $h$, or inside every stratum of fixed $p$-rank.
+
+\section{Wild poles and the failure of ordinary differentials}\label{tor:wild-form}
+\roadmap{Why can all regular differentials agree when the rational cohomology spaces have zero intersection?}
+{Compute the exact order of the pullback of a differential using the different. Wild ramification can turn a pole downstairs into a regular differential upstairs. Artin--Schreier covers realize the resulting discrepancy.}
+
+Now suppose $f_i:C\to Y_i$ are separable. For the moment use
+$V(f_i)=f_i^*H^0(Y_i,\Omega^1_{Y_i/k})$.
+If their field intersection is constant, the common space has
+dimension at most one, since the ratio of two independent common
+differentials would be a nonconstant function in every field.
+Otherwise let $B$ be the common curve, $u:C\to B$ the composite
+and $v_i:Y_i\to B$ the resulting separable maps. At $y\in Y_i$
+above $x\in B$ write $e_y$ for the ramification index and
+$\delta_y$ for the different exponent of $v_i$.
+
+\begin{proposition}[The exact pole allowance]\label{tor:poles}
+Set
+\[
+               D=\sum_{x\in B}
+                  \min_{i,\ y\in v_i^{-1}(x)}
+                       \left\lfloor\delta_y/e_y\right\rfloor[x].
+\]
+Then, as rational differentials on $C$,
+\[
+        \bigcap_i V(f_i)=u^*H^0(B,\Omega^1_{B/k}(D)).
+\]
+For two distinct index-$d$, genus-$g$ fields with $g,d\ge2$,
+\[
+           \dim\big(V(f_1)\cap V(f_2)\big)
+                     \le 1+\left\lfloor\frac{2(g-1)}q\right\rfloor .
+\]
+When $D=0$ one can replace $2(g-1)$ by $g-1$.
+\end{proposition}
+\begin{proof}
+Choose a separating function $z$ on $B$. Dividing a common
+differential by $dz$ puts its coefficient in the intersection
+field. A rational differential of order $a_x$ at $x$ acquires
+order $e_ya_x+\delta_y$ at $y$. Indeed write it as a unit times
+$t^{a_x}dt$ for a local parameter $t$ and use the order of the
+derivative of $t$ in a uniformizer at $y$. Nonnegativity at every
+$y$ gives exactly the stated divisor. For tame ramification
+$\delta_y=e_y-1$, so a single tame point above $x$ in one of the
+covers precludes poles there.
+
+For the dimension bound assume that the common field is nonconstant
+and write $b=g(B)$, $r=\deg v_1=\deg v_2$. As before $r\ge q$.
+Summing the different exponents gives
+\[
+                   2g-2\ge r(2b-2+\deg D).
+\]
+For $D=0$ the dimension is $b$. Otherwise it is
+$b-1+\deg D$ by Riemann--Roch, at most $(2g-2)/r+1-b$.
+The constant-field case was settled by ratios.
+\end{proof}
+
+\begin{example}[All forms can agree in characteristic two]\label{tor:as-example}
+For a positive integer $m$ prime to $p$ take two degree-$p$
+Artin--Schreier covers
+of the projective line with affine equations
+\[
+            y_1^p-y_1=x^m,\qquad y_2^p-y_2=c x^m ,
+             \qquad p\nmid m,\quad c\in k\setminus\mathbb F_p .
+\]
+Let $C$ be the smooth model of their compositum. The two classes
+are independent over $\mathbb F_p$ because the pole order of
+a nonconstant function of the form $z^p-z$ at a pole is divisible
+by $p$. Thus the intersection field is $k(x)$ and $C\to Y_i$
+has degree $p$.
+
+Each cover is unramified at finite points and totally ramified
+at infinity, with different exponent $(p-1)(m+1)$. Here is the
+local computation. On $Y_i$ at infinity $x$ has order $-p$ and
+$y_i$ has order $-m$. Choose integers $a,b$ with $pa+mb=-1$.
+Then $\pi=x^a y_i^b$ has order one and $p\nmid b$. Each
+nonidentity translation $y_i\mapsto y_i+\epsilon$ changes $\pi$
+by a term of order $m+1$, by expanding
+$(1+\epsilon/y_i)^b-1$. Summing those orders gives the different
+exponent by the derivative of the minimal polynomial of the
+uniformizer over the completed base. Consequently
+\[
+      g=\frac{(p-1)(m-1)}2,\qquad
+      \dim(V(f_1)\cap V(f_2))=
+      \left\lfloor\frac{(p-1)(m+1)}p\right\rfloor-1
+      =1+\left\lfloor\frac{2(g-1)}p\right\rfloor
+\]
+when $g\ge2$. This attains the estimate with $d=p$.
+For $p=2$ and $m=2g+1$ the common dimension is $g$, the entire
+space for both targets. Yet Theorem~\ref{tor:commonR} gives
+$V_R(f_1)\cap V_R(f_2)=0$ in both rational theories. Even the
+separability of all maps has failed to rescue the test by regular
+differentials.
+\end{example}
+
+\subsection{When can the entire space agree?}
+Is characteristic two necessary in this example? The different
+not only explains the coincidence but identifies its full range
+for separable maps of equal degree and target genus.
+
+\begin{theorem}\label{tor:wild-exact}
+Let $g,d\ge2$. There exist separable maps $f_i:C\to Y_i$
+of degree $d$ to curves of genus $g$ with distinct target
+fields and $V(f_1)=V(f_2)$ if and only if $p=2$ and $d$ is even.
+For any such pair with equal spaces the common field is rational.
+Both maps $v_i:Y_i\to B$ to its curve have degree two and their
+different divisors are $v_i^*D$ for the same effective divisor
+$D$ of degree $g+1$ on $B$. Conversely this description of the
+two maps to the common curve implies equality of the spaces.
+\end{theorem}
+\begin{proof}
+The common space has dimension $g\ge2$, so the field intersection
+is nonconstant by ratios. The case $D=0$ in
+Proposition~\ref{tor:poles} gives strictly less than $g$.
+For $D\ne0$ use the estimate before rounding, with $b=g(B)$
+and $r=\deg v_i$,
+\[
+                   g\le(2g-2)/r+1-b,\qquad r\ge q\ge2 .
+\]
+It forces $r=q=2$ and $b=0$. Above a point in the support of
+$D$ all ramification indices must be wild, so $p=2$. Also
+$2=q$ divides $d$. Riemann--Roch gives $\deg D=g+1$.
+The different divisor of each $v_i$ dominates $v_i^*D$
+coefficient by coefficient. Both have degree $2g+2$, so
+they agree. Conversely the formula for the common forms with
+this $D$ gives all $g$ dimensions.
+
+Finally take Example~\ref{tor:as-example} with $m=2g+1$ and
+precompose both maps by a connected separable cover of degree
+$d/2$ as in the proof of Theorem~\ref{tor:pos-actual}.
+Distinct embedded fields stay distinct and the common space
+stays $g$-dimensional.
+\end{proof}
+
+This theorem concerns equality of the two pulled-back
+subspaces. It makes no identification of a basis or of the
+two targets. For inseparable maps of curves the ordinary
+differential pullback already vanishes, so the separability
+hypothesis cannot be dropped.
+
+\section{Partial linear systems in positive characteristic}\label{tor:pos-pluri}
+\roadmap{Can one recover higher-dimensional targets from large subsystems even when every top differential pulls back to zero?}
+{Record a rational map to projective space, or just the field generated by its coordinate ratios. Use a tower of inverse coordinates in place of a primitive element. For comparing two targets a single level suffices. A fixed target gives an asymptotic estimate in every characteristic.}
+
+A purely inseparable dominant map of positive finite degree
+greater than one between smooth varieties of the same dimension
+kills top forms. Nevertheless, composing the map with a rational
+map to projective space still records ratios of sections. These
+are extra rational functions on the source. We compare this
+measurement with Chapter~\ref{chap:torpluri}.
+
+Let $Y$ be a fixed smooth projective $n$-fold of general type
+over $k$. Choose $a$ with $|aK_Y|$ birational, using bigness.
+Let $U_0\subset H^0(Y,mK_Y)$ be nonzero with field of ratios
+$F\subseteq K=k(Y)$. Fix an integer $r\ge2$.
+
+\begin{lemma}[Reciprocals without separability]\label{tor:pos-recip}
+Put $c_m=P_m(Y)-\dim U_0$.
+If $[K:F]\ge r$, allowing infinite degree, then for some
+$1\le j\le\max\{1,\lceil\log_p r\rceil\}$ one has
+\[
+              c_m\ \ge\ (1-1/r)P_{m-ja}(Y)
+                      \qquad(m\ge ja).
+\]
+Here $j=1$ works if any ratio of two $a$-canonical sections
+has degree at least $r$ over $F$, including infinite degree.
+\end{lemma}
+\begin{proof}
+Write $z_i=s_i/s_0$ for generators of $K$ afforded by the
+birational system. For one element $z=s/s_0$ of sufficient
+degree the proof of Lemma~\ref{tor:reciprocals} works verbatim.
+The independence of $1/(z-\lambda_i)$ by clearing denominators
+uses only the degree of $z$. A transcendental extension has
+a transcendental generator, and a separable finite extension
+admits a separating linear combination, since $k$ is infinite.
+
+Suppose $K/F$ is finite inseparable. Choose a $k$-linear
+combination $z$ of the generators distinguishing all distinct
+$F$-embeddings of $K$ and lying outside the maximal separable
+subextension. These are finitely many proper linear subspaces
+to avoid. Thus $[F(z):F]\ge p$ and $K/F(z)$ is purely
+inseparable. Indeed no two embeddings can agree on $z$, so
+the latter extension has separable degree one. As long as
+the current degree over $F$ is less than $r$, adjoin a
+generator outside the current field. Each step has degree
+at least $p$. After at most $\lceil\log_p r\rceil$ steps the
+degree is at least $r$.
+
+At a step of degree $e$ use $e$ independent reciprocals of
+the new element minus distinct constants as a basis over
+the previous field. Products of the successive bases give
+a basis over $F$. Each of these products is $s_0^j/t$ with
+$t$ a section of $jaK_Y$, where $j$ is the number of steps.
+Choose any $r$ of them. The direct sum argument in
+Lemma~\ref{tor:reciprocals} applied to the corresponding
+denominators proves the assertion.
+\end{proof}
+
+\begin{proposition}[Recovery from projective coordinates]\label{tor:pos-ratios}
+Let $m\ge a$ and $c_m=P_m(Y)-\dim U_0$.
+\begin{enumerate}
+\item Let $f:X\dashrightarrow Y$ be dominant of degree $d\ge2$
+on the finite part, in the sense of relative algebraic closure,
+and let $q$ be the least prime divisor of $d$. If
+\[
+                       c_m<(1-1/q)P_{m-a}(Y),
+\]
+the embedded field $f^*F\subset k(X)$ and $d$ determine the
+arrow up to birational equivalence of targets among dominant
+maps to $n$-dimensional varieties of the same finite-part degree
+whose fields contain $f^*F$. No separability is required.
+\item For an identified $Y$, if $c_m<(1-1/r)P_{m-a}(Y)$,
+at most $r-1$ dominant rational maps induce a given pullback
+on $F$, even without prescribing a degree.
+\end{enumerate}
+For each fixed $\delta>0$ the conditions hold for sufficiently
+large $m$ if $\dim U_0/P_m(Y)$ exceeds $1/q+\delta$ or
+$1/r+\delta$, respectively. The lower bound on $m$ may
+depend on $Y$.
+\end{proposition}
+\begin{proof}
+In the second case, $r$ distinct extensions of an embedding
+of $F$ would be distinguished by a single $k$-linear
+combination of the $z_i$. Its degree over $F$ would be at
+least $r$. The one-step case of Lemma~\ref{tor:pos-recip}
+rules this out.
+
+For the first case identify $K=K_1$ with its image under
+$f^*$ and do the same for $F$. The extension $K_1/F$ is
+finite, since otherwise one transcendental ratio already
+contradicts the inequality. Any competing field $K_2$
+of the specified dimension is then also finite over $F$.
+Both fields have index $d$ in the relative algebraic closure
+of $F$ in $k(X)$. If they differ, $K_1K_2/K_2$ has degree
+greater than one dividing $d$, hence at least $q$.
+
+If this extension is separable, its embeddings restrict to
+at least $q$ distinct $F$-embeddings of $K_1$, contradicting
+the same one-step argument. Otherwise $p\mid d$, so $p\ge q$,
+and $K_1/F$ cannot be separable. At least one generator $z_i$
+is inseparable over $F$, of degree at least $p$. Once again
+one step suffices. Thus the two embedded fields coincide.
+
+For any fixed positive multiple $b$ of $a$,
+$P_m(Y)-P_{m-b}(Y)=O_{Y,b}(m^{n-1})$. Indeed take a fixed
+divisor $D$ in $|bK_Y|$ and bound the difference by
+$h^0(D,mK_Y|_D)$. Multiply on $D$ by the $m$th power of a
+section of $H-K_Y$ avoiding all associated points, with $H$
+sufficiently ample. The Hilbert polynomial for $H|_D$ gives
+the bound even if $D$ has multiplicities. Also $P_m(Y)$ grows
+at least as a positive constant times $m^n$ for large $m$.
+To see this, write $a'K_Y\sim H'+E$ for a very ample $H'$ and
+an effective $E$. For each residue $j$ modulo $a'$ the space
+of sections of $tH'+jK_Y$ embeds into the one for $(ta'+j)K_Y$
+and has the required growth. Taking $b=a$ gives
+$P_{m-a}(Y)/P_m(Y)\to1$, proving the last assertions.
+\end{proof}
+
+The proof deliberately leaves the lower bound on $m$ dependent
+on $Y$. To make it uniform, one would need a replacement for the
+birationality and extension estimates used over $\mathbb C$.
+When the map is separably generated the ratios can also be read
+off from the pulled-back top tensors. A purely inseparable map
+shows why we stated the result in projective coordinates.
+
+\section{Local Torelli without a trace denominator}\label{tor:pos-local}
+\roadmap{Does the source still detect deformations of a map when its degree vanishes in the ground field?}
+{Prove injectivity on the target deformation space without dividing by the degree. Use the Galois closure for the separable part and the sheaf of exact differentials for Frobenius. Pass from first order to small extensions and then apply Serre--Tate theory to the source Jacobian.}
+
+Let $Y$ be a smooth projective connected curve of genus at least
+two. The deformation sequence in Proposition~\ref{tor:kernel}
+uses only local gluing and works over $k$. Its trace proof of
+injectivity on $H^1(T_Y)$ needs replacement when $p$ divides
+the degree.
+
+\begin{lemma}[A pullback on negative tangent bundles]\label{tor:pos-inj}
+For a surjection $f:X\to Y$ from a smooth connected projective
+variety of any dimension,
+\[
+       H^0(X,f^*T_Y)=0,\qquad
+       H^1(Y,T_Y)\longrightarrow H^1(X,f^*T_Y)
+                        \quad\text{is injective}.
+\]
+No separability is required.
+\end{lemma}
+\begin{proof}
+Pass to the smooth curve of the finite Stein factor, using projection
+formula and the Leray edge injection for the part with connected
+fibres. The assertion on sections follows from negative degree.
+For a finite map of curves we will first prove two separate
+injectivity statements and then explain the order in which to
+apply them.
+
+Let $v:D\to Y$ be finite separable. Every subbundle of $v_*\mathcal O_D$
+has nonpositive degree. Indeed on a Galois closure its pullback
+injects into a direct sum of copies of the structure sheaf by the
+different embeddings. This holds at the generic point by separability,
+then as a map of sheaves by torsion freeness. Taking determinants
+gives the degree assertion. Hence
+$Q=v_*\mathcal O_D/\mathcal O_Y$ has no positive-degree subbundle
+either, by taking its inverse image. Here $Q$ is locally free by
+normality of $Y$ and the saturation of the constants. Thus
+$\operatorname{Hom}(\Omega_Y^1,Q)=0$. Tensor the defining sequence
+of $Q$ by $T_Y$ and take cohomology to obtain the required
+injection for $v$.
+
+For a relative Frobenius $F:D_0\to D_0^{(p)}$ the differential
+gives an injection
+\[
+       F_*\mathcal O_{D_0}/\mathcal O_{D_0^{(p)}}
+                        \lhook\joinrel\longrightarrow F_*\Omega_{D_0}^1 .
+\]
+Locally its kernel before taking the quotient consists of $p$th
+powers, as one sees in a smooth parameter. If $L$ is a line
+bundle on $D_0^{(p)}$ of degree at least $2g(D_0)-2>0$, then
+\[
+       \operatorname{Hom}(L,F_*\Omega_{D_0}^1)
+                =\operatorname{Hom}(F^*L,\Omega_{D_0}^1)=0
+\]
+by degree. As in the separable case, this proves injectivity on
+$H^1(L^\vee)$ under Frobenius.
+
+Finally order the factors of the given finite map as
+$C\to Y^{(-a)}\to Y$, with the first separable and the second
+an iterated relative Frobenius. This is the factorization by
+the saturated field at the start of the chapter. Pull back
+$\Omega_Y^1$ first along the Frobenius factors, starting at
+degree $2g(Y)-2$ and increasing it at each step. At the last
+step the separable argument works for the dual of any line bundle
+of positive degree. This order is important. After a ramified
+separable pullback the degree of the pulled-back cotangent bundle
+could be small compared with the canonical degree of the new curve.
+\end{proof}
+
+
+\begin{theorem}[Formal recovery from the source]\label{tor:pos-formal}
+Under Lemma~\ref{tor:pos-inj}, a deformation of $X$ over a local
+Artin base with residue field $k$ supports at most one deformation
+of the arrow $f$ up to a unique isomorphism respecting the
+identified source and the marking on the special fibre. This holds
+also over local Artin $W(k)$-algebras with residue field $k$.
+
+If $X=C$ is a curve of genus two or is nonhyperelliptic of genus
+at least three, the deformation of the arrow is determined by
+the deformation of the principally polarized $p$-divisible group
+of $JC$, with the special fibre identified. In particular the
+map to these deformation data is injective on tangent spaces.
+\end{theorem}
+\begin{proof}
+Induct along small extensions with kernel $I$. Given the
+identification over the smaller ring, the difference of local
+lifts of the target identification gives a class in
+$H^1(T_Y)\otimes I$. Its pullback vanishes, since the two arrows
+on the same source supply local primitives. Lemma~\ref{tor:pos-inj}
+kills the class. Under the lifted identification the two maps
+can differ only by an element of $H^0(f^*T_Y)\otimes I$, again
+zero. Uniqueness uses $H^0(T_Y)=0$. This argument compares two
+lifts already known to exist, and makes no assertion that every
+source deformation admits a lift of the arrow.
+
+For the last assertion, Serre--Tate theory
+\cite[Theorem~1.1]{tor:st} lifts an identification of the
+$p$-divisible groups reducing to the identity to an identification
+of the abelian schemes. It respects the polarizations by uniqueness
+applied to maps into the dual. For curves in the stated range the
+differential of the morphism to polarized Jacobians is injective
+over every field \cite[Theorem~1.1]{tor:land}. Its dual is the
+multiplication of canonical forms \cite{tor:landinf}.
+At a small extension, differences of two marked curve liftings
+lie in $H^1(T_C)\otimes I$, and the induced difference on the
+Jacobians is the image under this differential. This follows
+either by gluing the differences or by the action of first-order
+deformations on the set of lifts. Induction again gives the
+identification of the source, unique as $H^0(T_C)=0$. The first
+assertion now recovers the arrow.
+\end{proof}
+
+\begin{remark}[Which characteristic-two assertion fails?]
+The unrestricted differential of the curve Torelli map has a
+kernel of dimension $g-2$ at a hyperelliptic curve of genus
+$g\ge3$. Restricting to the hyperelliptic locus repairs
+infinitesimal injectivity in characteristic different from two.
+In characteristic two the restriction itself has a kernel of
+dimension $g-2$ \cite[Theorem~1.2]{tor:land}. For a relative
+Frobenius $C\to C^{(p)}$, every first-order deformation of $C$
+over $k[\epsilon]/(\epsilon^2)$ supplies an arrow deformation
+with constant target, since Frobenius on the base kills $\epsilon$.
+Thus the kernel of the source Torelli differential survives in
+the two endpoint differentials in this example. This also explains
+the marking and source hypotheses of Theorem~\ref{tor:pos-formal}.
+\end{remark}
+
+\subsection{A higher-dimensional separable case}
+Which part of the negative tangent argument still works for a
+higher-dimensional target? The following condition refers to
+ordinary ample bundles on curves and has no hypothesis on the
+integer $d$ in the field $k$.
+
+\begin{proposition}\label{tor:pos-higher}
+Let $f:X\to Y$ be a surjection of smooth projective varieties
+such that the finite Stein factor is generically separable.
+Suppose the restriction of $\Omega_Y^1$ to a general smooth
+complete intersection curve of sufficiently high multidegree
+for a fixed polarization is ample. Then the two conclusions of
+Lemma~\ref{tor:pos-inj} and the first assertion of
+Theorem~\ref{tor:pos-formal} hold for $f$.
+\end{proposition}
+\begin{proof}
+Let $v:Z\to Y$ be the finite Stein map and put
+$\mathcal E=v_*\mathcal O_Z$. The quotient by the constants is
+torsion free by normality. Take a general curve as in the statement,
+avoiding the codimension at least two failure of local freeness
+of these sheaves. On the normalization of a component of the
+inverse image in the Galois closure that dominates the curve,
+the embeddings of $\mathcal E$ into the direct sum of copies of
+the structure sheaf are jointly injective. Indeed they are so
+above the dense \'etale open met by the curve, and the bundle has
+no torsion. It follows that every subbundle of the restriction
+of $\mathcal E$, and hence of its quotient by constants, has
+nonpositive degree by taking determinants and inverse images.
+The image of a nonzero map from the ample cotangent bundle on
+the curve would have positive degree. A general curve detects
+a generically nonzero map. We have thus proved vanishing of
+$\operatorname{Hom}(\Omega_Y^1,-)$ both for $\mathcal E$ and for
+its quotient by constants. The projection formula, Leray and
+the same small extension argument prove the assertions.
+\end{proof}
+
+\subsection{Allowing an inseparable finite part}
+What condition would make the last argument independent of
+separability? We need to exclude maps between two different
+Frobenius pullbacks of the cotangent bundle. A condition on
+slopes along curves suffices.
+
+For a nonzero bundle $E$ on a smooth projective curve let
+$\mu(E)=\deg(E)/\operatorname{rank}E$. Denote the least slope
+of its nonzero quotient bundles by $\mu_{\min}$ and the
+largest slope of its nonzero subbundles by $\mu_{\max}$.
+A nonzero map $E_1\to E_2$ implies
+$\mu_{\min}(E_1)\le\mu_{\max}(E_2)$ by taking the image
+and then its saturation. Frobenius powers on bundles over
+a single curve in the next statement denote absolute
+Frobenius pullbacks. The corresponding geometric maps over
+$k$ use relative Frobenius and the indicated twists.
+
+\begin{proposition}[A slope criterion]\label{tor:pos-slope}
+Let $f:X\to Y$ be a surjection between smooth projective
+varieties over $k$. On a general smooth complete intersection
+curve $C$ for a fixed polarization, put $E=\Omega^1_Y|_C$.
+Suppose $E$ is ample and for every $j\ge1$ one has
+\[
+             \mu_{\min}\big((F_C^j)^* E\big)>\mu_{\max}(E).
+\]
+Then $H^0(X,f^*T_Y)=0$ and pullback on $H^1(Y,T_Y)$ is
+injective into $H^1(X,f^*T_Y)$. In particular the source
+determines at most one lifting of the target and map in
+the sense of Theorem~\ref{tor:pos-formal}. It suffices to
+test $j$ up to the inseparability exponent of the extension
+on the finite part over its maximal separable subextension.
+\end{proposition}
+\begin{proof}
+Let $X\to Z\to Y$ be the Stein factorization and put
+$K=k(Y)$, $L=k(Z)$. Let $S/K$ be the maximal separable
+subextension of $L/K$. Choose $a$ with $L^{p^a}\subset S$.
+The normalization $W$ of $Y^{(-a)}$ in $S^{1/p^a}$ has
+a finite generically separable map to $Y^{(-a)}$. The
+composite to $Y$ factors through $Z$, since
+$L\subset S^{1/p^a}$ and $Z$ is the normalization of $Y$
+in $L$. Here $k$ is perfect and $Y^{(-a)}$ denotes the
+inverse Frobenius twist.
+
+Write $Y_j=Y^{(-j)}$, let $\phi_j:Y_j\to Y_{j-1}$ be
+relative Frobenius and let $B_j$ be the pullback of
+$\Omega^1_Y$ to $Y_j$. On a smooth variety the differential
+gives an injection
+\[
+  (\phi_j)_*\mathcal O_{Y_j}/\mathcal O_{Y_{j-1}}
+                 \ \hookrightarrow\ (\phi_j)_*\Omega^1_{Y_j}.
+\]
+In smooth formal coordinates a power series with all
+derivatives zero has all exponents divisible by $p$.
+This proves the assertion after completion, hence locally
+by faithful flatness. There is no nonzero map
+$B_j\to\Omega^1_{Y_j}$, by restriction to the twist of a
+general $C$ and the stated slope inequality. Adjunction
+therefore kills all maps from $B_{j-1}$ into the displayed
+quotient. The cohomology sequence after tensoring with
+$B_{j-1}^\vee$ proves injectivity at each step on $H^1$.
+
+The restriction of $B_a$ to the twisted curve remains ample
+under the finite pullback. Apply the determinant argument
+of Proposition~\ref{tor:pos-higher} to $W\to Y_a$ and this
+bundle in place of the cotangent bundle. It gives the final
+injection on $H^1$ and vanishing on $H^0$ over $W$.
+These properties hold over $Z$ since the composite factors
+through it and a section of a bundle cannot vanish only
+after a dominant pullback. Finally use the projection formula
+and the Leray edge injection for $X\to Z$. The same comparison
+over a small extension now proves formal uniqueness.
+\end{proof}
+
+For example, the condition holds when $E$ is ample and
+strongly semistable, meaning that every Frobenius pullback
+is semistable. The slopes then grow by $p^j$. For a product
+of smooth curves of genus at least two, take the canonical
+polarization. The restricted cotangent bundle is a direct
+sum of lines of the same positive degree. Indeed if $H_i$
+are the canonical classes of the individual factors pulled
+back to the product, then $H_i^2=0$ and
+$H_i(\sum H_j)^{n-1}=(n-1)!\prod H_j$ for every $i$.
+The same splitting after Frobenius gives the slope condition.
+Mere positivity of the original slope does not supply the
+required comparison between different bundles.
+
+\begin{question}
+Can one recover the sharp uniform degree test of
+Theorem~\ref{tor:prime} for targets with a numerically trivial
+factor in characteristic $p$? An argument would have to account
+for automorphism group schemes with infinitesimal directions.
+The integral representation of an abelian variety used in the
+complex proof does not control such directions. The examples in
+Chapters~\ref{chap:positiveinf} and~\ref{chap:positiveexamples}
+illustrate two distinct difficulties.
+\end{question}

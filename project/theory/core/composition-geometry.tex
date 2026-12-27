@@ -1,0 +1,544 @@
+\section{Components and projective factorizations}
+\label{cor:lrgeometry}
+\roadmap{How many components and how many projective factorizations can a fixed additive composite have?}
+{We first count flag strata while both maps vary, then impose the open quotient-frame condition at a fixed composite. A pole-order argument characterizes the projective pairs represented by additive maps. Translation of the affine relation and variation of stable planes settle finiteness even for pairs without any prescribed symmetry.}
+
+Return to the additive coefficient spaces of
+Lemma~\ref{cor:lrframe}, with $A=nu$, $B=nv$, $C=A+B$.
+We keep the decreasing order of the partitions and the
+functions $N,D,e$ introduced in Section~\ref{cor:lrflagsec}.
+We work over an algebraically closed field $k$ of characteristic
+$p>0$. In this section parameter spaces are reduced. We first
+let both factors vary. We then hold the composite fixed,
+and finally remove the additivity assumption on its factors.
+
+\begin{theorem}[Pairs in the additive coefficient spaces]
+\label{cor:lrcomponents}
+Let $\mathcal P(a,b;c)$ consist of the pairs in
+$\mathcal A_u\times\mathcal A_v$ with the three indicated
+profiles. Assume that the sizes and the LR test allow them.
+Then $\mathcal P(a,b;c)$ is locally closed and equidimensional
+of codimension
+\begin{equation}\label{cor:lrcodimension}
+           \frac{D(a)+D(b)+D(c)}{2}.
+\end{equation}
+There are $\mathrm{LR}(a,b;c)$ irreducible components.
+They are unirational and are the relative closures of the
+loci with a prescribed sequence \eqref{cor:fieldsequence}.
+Within the product of the two individual profile strata,
+the extra codimension for $c$ is $e(a,b;c)$.
+\end{theorem}
+\begin{proof}
+Local closedness follows from the rank conditions of
+Theorem~\ref{cor:frobsemi}. First vary $T$ over the orbit of
+type $c$, of dimension $C^2-D(c)$. For one chosen sequence
+the space of pairs $(T,W)$ is irreducible. Indeed it is
+the image of $\mathrm{GL}(V)$ times one irreducible locus of
+Lemma~\ref{cor:lrflags}, since on the bijective part the group
+of changes of fixed basis over $\mathbb F_p$ is transitive on
+the permitted subspaces. For each $T$ there are finitely many
+choices of the bijective part, so the dimension of the fibre
+over $T$ is $e(a,b;c)$. Choosing $z$ adds $nC$ parameters
+and two nonempty open conditions. Lemma~\ref{cor:lrframe}
+then removes a factor of dimension $C^2$. The result is an
+irreducible stratum of dimension
+\[
+                    nC-D(c)+e(a,b;c).
+\]
+For a dominant rational parametrization take the product of
+$\mathrm{GL}(V)$, the parametrized flag locus of
+Lemma~\ref{cor:lrflags} and the space of frames. Restrict
+to the two frame conditions and read off the coefficient
+arrays. This proves unirationality of the stratum.
+Since $|c|=|a|+|b|$, the codimension of the stratum in
+the coefficient space is \eqref{cor:lrcodimension}.
+The strata are disjoint and locally closed. Two such strata
+of equal dimension cannot have the same irreducible closure,
+since each contains an open dense subset of its closure.
+There are only finitely many of them, proving the component
+assertion. Subtract $D(a)+D(b)$ by
+Theorem~\ref{cor:allprofiles} for the last claim.
+\end{proof}
+
+\begin{example}
+Take $n=3$, $u=v=1$, $a=b=(2,1,0)$ and $c=(3,2,1)$.
+The single-box condition and the sizes leave three
+candidates for $\gamma^1$. For $(3,2,0)$ the last box
+would have height one, contrary to $\delta_2(1)\le
+\delta_1(0)=0$. For $(3,1,1)$ the last height is two and
+for $(2,2,1)$ it is three. Both work since the first
+step already added a box at height one.
+Thus there are two components. Here $D(a)=D(b)=5$ and
+$D(c)=14$. In the $18$-dimensional coefficient space the
+codimension is $12$ and the extra codimension is $2$.
+\end{example}
+
+\subsection{The composite held fixed}
+
+Fixing the composite fixes the frame. A choice of bijective
+subspace can now fail the quotient-frame test, and it is no
+longer absorbed by varying the operator. We count these
+choices before examining projective changes of coordinates.
+
+For integers $0\le j\le i$ denote by
+$\left[\begin{smallmatrix}i\\j\end{smallmatrix}\right]_p$
+the number of $j$-planes in $\mathbb F_p^i$. It is
+$\prod_{h=0}^{j-1}(p^i-p^h)/(p^j-p^h)$ by counting ordered
+bases.
+
+\begin{theorem}[Factorizations of a given additive map]
+\label{cor:lrfactors}
+Fix $R\in\mathcal A_{u+v}$ of type $c$, and let
+$\mathcal D_R(a,b)$ be its variety of normalized additive
+factorizations $R=Q\circ P$ with $P,Q$ as in
+Theorem~\ref{cor:lrcomponents}. Assume the three profiles
+are allowed.
+\begin{enumerate}
+\item Every nonempty $\mathcal D_R(a,b)$ is equidimensional
+of dimension $e(a,b;c)$ and has at most
+\begin{equation}\label{cor:lrfactornumber}
+       \mathrm{LR}(a,b;c)
+           \begin{bmatrix} C-|c|\\ B-|b|\end{bmatrix}_{p}
+\end{equation}
+irreducible components. Each component admits a dominant
+rational parametrization by affine space with finite purely
+inseparable extension of function fields.
+\item For a general $R$ of this type the space is nonempty and
+the bound is attained, simultaneously for all allowed $a,b$.
+\item If the inner profile $a$ is zero, the space counts
+\emph{all} projective factorizations of degrees $p^u,p^v$
+with separable inner map, up to change of coordinates on
+the intermediate $\mathbb P^n$. For general $R$ with
+$|c|\le B$ their number is
+$\left[\begin{smallmatrix}C-|c|\\ A\end{smallmatrix}\right]_p$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of (1) and (2)]
+Fix the companion operator $T$ and its frame $z$ for $R$.
+By Lemma~\ref{cor:lrframe} the variety consists of the stable
+subspaces $W$ with the prescribed types subject to the open
+condition that $z$ still give a frame in the quotient. For
+this fixed operator the different choices of the bijective
+subspace are distinct and finite. Their number is the Gaussian
+factor in \eqref{cor:lrfactornumber}. Indeed the fixed vectors
+of the bijective block have dimension $C-|c|$ over
+$\mathbb F_p$. The frame test is open, so every surviving
+stratum has the same dimension and the same rational
+parametrization on a dense open as in
+Lemma~\ref{cor:lrflags}. The equal dimension argument in
+the preceding proof gives (1).
+
+For (2) start instead with any one operator of type $c$.
+For each sequence and each choice of the bijective subspace
+choose one admissible $W$, for every possible pair $a,b$.
+There are finitely many choices to make. Each quotient frame
+condition cuts out a nonempty open in $V^n$, as does the
+full frame condition. They hold simultaneously for a general
+$z$. The map from the full frame open to the space of arrays
+of type $c$ is surjective by the companion construction and
+conjugacy. Thus the good choices have constructible dense
+image, containing a nonempty open of that irreducible stratum.
+This proves (2).
+\end{proof}
+
+For the projective interpretation let $G=\mathbb G_a^n$
+be the standard affine chart of the source. Consider arbitrary
+projective factorizations
+\[
+          \mathbb P^n\xrightarrow{f}\mathbb P^n
+                      \xrightarrow{g}\mathbb P^n,\qquad
+                 R=gf,\quad \deg_{\rm alg} f=p^u,\quad
+                            \deg_{\rm alg} g=p^v .
+\]
+Two such pairs are equivalent under $(f,g)\mapsto
+(\alpha f,g\alpha^{-1})$ for an automorphism $\alpha$ of
+the middle projective space. Say the affine relation is
+translation invariant if the closed subscheme of $G\times G$
+defined by $f(x)=f(y)$ is preserved by simultaneous translation.
+The scheme condition includes nilpotent test rings.
+In fact a numerical condition forces this invariance.
+
+\begin{proposition}\label{cor:lrprojective}
+The normalized additive factorizations give exactly one
+representative of every class with translation invariant
+affine relation. This condition always holds when
+$e(a,b;c)=0$. This includes the cases in which either $f$
+or $g$ is separable, or the composite has at most one
+positive entry in its profile.
+\end{proposition}
+\begin{proof}
+\emph{From a relation to a subgroup.}
+Write $H_\infty$ for the hyperplane at infinity and
+$U=g^{-1}(G)$ in the middle. The inverse image under $f$
+is $G$, since $R$ is additive of the prescribed form.
+The restriction $G\to U$ is finite faithfully flat of rank
+$p^A$, by finiteness and flatness of a finite surjection
+between smooth varieties of equal dimension. The affine
+relation is contained, in coordinates $(x,\eta=y-x)$, in
+$G\times\ker R$. If it is translation invariant it is
+$G\times H$, where $H$ is its fibre at $x=0$. Indeed use
+translation by $-x$ over the test scheme. Reflexivity,
+symmetry and transitivity give a subgroup scheme
+$H\subseteq\ker R$, of length $p^A$.
+
+\emph{The subgroup equations.}
+We include the elementary calculation for this finite group
+scheme. For the general anti-equivalence with Frobenius
+modules for finite group schemes of additive type see
+\cite[Theorem~3.13]{pw:Pog}. Let
+\[
+        \mathcal B(V)=\operatorname{Sym}(V)/(w^p-Tw:w\in V)
+\]
+be the coordinate ring of $\ker R$ as in
+Lemma~\ref{cor:kerpol}. The elements of $V$ are primitive for
+the additive coproduct. Every Hopf ideal $I$ in this ring
+is generated by $W=I\cap V$, a $T$-stable subspace. To see
+this first divide by $W$, replacing $V$ by $V/W$. If a
+nonzero relation remains, choose one of least total degree
+in the monomial basis of exponents less than $p$. Its constant
+term is zero by the counit. Its reduced coproduct, obtained
+by subtracting the two pure terms, has strictly lower degree
+in both factors. It vanishes in the quotient tensor square,
+and hence already before quotienting by minimality of the
+degree. But a primitive element in this basis is linear.
+For a monomial of degree at least two, splitting off one
+variable of positive exponent produces a mixed term with
+nonzero coefficient in characteristic $p$ and no other
+monomial produces that pair of exponents. This contradiction
+proves the assertion. Thus $H$ has ring $\mathcal B(V/W)$
+with $\dim V/W=A$.
+
+\emph{The frame forced by projectivity.}
+The frame $z$ of $R$ must give a frame of length $u$ in
+$V/W$. A dependence would give a nonconstant additive
+polynomial $\phi$ on $G$ of total degree less than $p^u$,
+a combination of the $x_j^{p^i}$ with $i<u$, vanishing on
+$H$. It would descend along $G\to U$ by faithfully flat
+descent because $\phi(x+\eta)=\phi(x)$ on the relation.
+This is impossible by the pole order at infinity. Indeed
+$g^{-1}(H_\infty)$ has irreducible support $D=f(H_\infty)$
+by surjectivity, and
+\[
+                   f^*D=p^u\deg(D)\,H_\infty
+\]
+by its support and its degree. A descended nonconstant
+regular function on $U$ has a pole on $D$ by normality and
+projectivity of the middle space. Its pullback has pole order
+at least $p^u$ at infinity, while the pole order of $\phi$
+is its total degree. This proves the frame assertion.
+
+Now Lemma~\ref{cor:lrframe} gives $P,Q$ with $R=QP$.
+Inside $\ker R$ the equations of $\ker P$ generate exactly
+the ideal of $W$, by the basis $T^d w_j$ of that subspace.
+Thus $\ker P=H$ and the two affine relations coincide.
+Faithfully flat descent identifies their intermediate
+function fields inside $k(G)$. Both intermediate projective
+spaces are normal and finite over the final $\mathbb P^n$,
+so are its normalization in this same field. The resulting
+isomorphism is the required coordinate change. Conversely
+a normalized additive pair has translation invariant relation.
+Two normalized representatives in one class coincide. The
+intermediate automorphism preserves infinity and the origin
+by surjectivity of the first map and its normalization. It
+is linear on the affine chart and comparing the leading
+terms $x_j^{p^u}$ forces the identity.
+
+\emph{The case $e(a,b;c)=0$.}
+Let $L\supset K\supset J$ be the fields of $f,g$. By
+\eqref{cor:lrfirstsums} the partial sum defects satisfy
+\[
+        \Delta_j=\sum_{d\le j}(a_d+b_d-c_d)\ \ge\ 0,
+                 \qquad \Delta_n=0 .
+\]
+One has $e(a,b;c)=\sum_{j<n}\Delta_j$. Hence zero is
+equivalent to $c_d=a_d+b_d$ for every $d$. The latter
+holds in each of the cases indicated in the statement,
+using $|c|=|a|+|b|$ and the first-column inequality.
+By the upper-endpoint calculation in the proof of
+Theorem~\ref{cor:lrinterval}, the sequence is unique
+and for every $j$ with $c_j>0$ we have
+\begin{equation}\label{cor:lrfieldcontainment}
+                       K^{p^{b_j}}\subset J L^{p^{c_j}} .
+\end{equation}
+
+By the presentation $\mathcal B(V)$ in the proof above,
+eliminating along each nilpotent chain gives a decomposition
+of group schemes
+\[
+       \ker R\simeq \ker R(k)\times
+                         \prod_{j:c_j>0}\alpha_{p^{c_j}} .
+\]
+Here the first factor denotes the constant group, coming
+from the bijective summand. On the generic point of $G$,
+translation by the $j$th infinitesimal factor defines a map
+$\tau_j:L\to L[t]/t^{p^{c_j}}$, reducing to the identity
+at $t=0$. Denominators remain units. It fixes $J$ by
+additivity of $R$, and fixes $L^{p^{c_j}}$ by nilpotence.
+For $y\in K$, \eqref{cor:lrfieldcontainment} implies
+\[
+       (\tau_j(y)-y)^{p^{b_j}}=0,\qquad
+                       \tau_j(y)-y\in(t^{p^{a_j}}).
+\]
+Thus the subgroup $\alpha_{p^{a_j}}$ fixes $K$, with
+$\alpha_1$ the trivial group. To pass from the field to the
+affine chart, compare the two morphisms to the middle
+projective space given by $f$ before and after this
+translation. They agree over the generic point with the
+whole subgroup scheme retained. Since the coordinate ring
+of $G$ times this subgroup is free over $k[G]$, that
+restriction is schematically dense. Separatedness gives
+equality everywhere, so one may compose the translations
+to obtain invariance under the product of the factors.
+
+Every embedding of $L$ over $K$ sends the tuple $x$ to
+$x+\eta$ for $\eta\in\ker R(k)$, since it preserves $R(x)$
+and all geometric points of the finite kernel are constant.
+Thus the embeddings are automorphisms, forming a translation
+subgroup $\Lambda$ of order $[L:K]_{\rm sep}=p^{A-|a|}$.
+The corresponding translations preserve $f$ by separatedness.
+The product of $\Lambda$ with the infinitesimal subgroups
+just constructed is a constant choice of subgroup scheme
+$H\subseteq\ker R$ of length $p^A$. The inclusion of
+$G\times H$ in the affine relation, in difference coordinates,
+is an equality since both sides are finite locally free of
+the same rank over $G$. This proves translation invariance.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{cor:lrfactors}]
+For $a=0$ one has $b=c$, a single sequence, and
+$e(a,b;c)=0$. Apply the proposition and use the symmetry
+of the Gaussian coefficient in complementary dimensions.
+\end{proof}
+
+\begin{lemma}[Varying a proper subspace of the nilpotent part]\label{ps:lrline}
+Let $N$ carry a nilpotent $p$-semilinear operator $T$
+with at least two chains. Every nonzero proper stable
+subspace $U\subset N$ belongs to a projective line of
+stable subspaces of the same dimension.
+\end{lemma}
+\begin{proof}
+Write $s=\dim N/TN\ge2$. The image of $U$ in $N/TN$
+has dimension at most $s-1$, since $U+TN=N$ would
+imply $U+T^iN=N$ for all $i$ and hence $U=N$.
+Choose a hyperplane $U'\subset U$ containing $TU$
+whose image in $N/TN$ has dimension at most $s-2$.
+If the old image has dimension $s-1$, take the inverse
+image of a hyperplane in it. Otherwise any hyperplane
+containing $TU$ works. Such a hyperplane exists by
+nilpotence. Now the kernel of the induced operator on
+$N/U'$ has dimension
+\[
+                   \dim N/(TN+U')\ge2 .
+\]
+It contains the line $U/U'$. Vary that line in a
+two-dimensional subspace of the kernel containing it,
+and take inverse images in $N$. These planes form the
+required projective line. The types on the planes and
+their quotients may change along it.
+\end{proof}
+
+\begin{theorem}[Finiteness for arbitrary projective factorizations]
+\label{cor:lrarbitrary}
+Let $R\in\mathcal A_{u+v}$ have type $c$. Prescribe $a,b$
+of lengths $n$ and assume that at least one projective
+factorization of the specified degrees and types exists.
+All counts below are modulo change of coordinates in the
+middle. No additivity is required of the factors.
+\begin{enumerate}
+\item There are finitely many classes if and only if
+$c_j=a_j+b_j$ for every $j$ in decreasing order.
+Otherwise there is a positive-dimensional algebraic family
+of inequivalent factorizations, in the sense of a family
+with positive-dimensional image in a Grassmannian of
+linear systems.
+\item In the finite case put $A_0=A-|a|$, $B_0=B-|b|$.
+The number of classes lies between
+\[
+                p^{A_0 B_0}\quad\text{and}\quad
+                    \begin{bmatrix} A_0+B_0\\ B_0\end{bmatrix}_p .
+\]
+For general $R$ of type $c$ the upper bound is attained.
+The proof gives a rank test for nonemptiness and specifies
+when the lower bound is attained.
+\item If $u,v>0$ and there is at least one projective
+factorization with those two degrees, the number of all
+classes of those degrees, without fixing $a,b$, is finite
+if and only if $c$ has at most one positive entry. For
+general $R$ of such a type the number is
+\[
+  \sum_{\max(0,|c|-A)\le j\le\min(B,|c|)}
+                 \begin{bmatrix} C-|c|\\ B-j\end{bmatrix}_p .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Classes are distinguished by the $(n+1)$-plane of sections
+defining $f$, since a basis change acts by a projective
+automorphism, and $g$ is forced by surjectivity once $f$
+is known. When $e(a,b;c)=0$ the preceding proposition and
+Theorem~\ref{cor:lrfactors} give finiteness and the upper
+bound, since the sequence is unique. When $e(a,b;c)>0$,
+any translation invariant factorization supplies a
+positive-dimensional family by those same results and
+uniqueness of normalized representatives.
+
+Suppose instead that a factorization has a relation which
+is not translation invariant. For $h\in G(k)$ and translation
+$t_h$ consider the pairs
+\[
+                    (f t_h,\ t_{-R(h)} g).
+\]
+They are projective factorizations of $R$ with the same
+profiles. They form an algebraic family, and the associated
+map to the Grassmannian cannot be constant. Otherwise for
+every $h$ the affine relation is unchanged by translation by
+$h$. This gives invariance under the whole translation
+scheme, since regular functions in the translation parameter
+with coefficients in the coordinate ring of the relation
+are determined by their values on $G(k)$. The assertion
+holds even for this possibly nonreduced coefficient ring,
+by expanding in a $k$-basis. Thus the image has positive
+dimension. This proves (1).
+
+For the rank test take the distinguished frame $z$ of $R$ and
+write $S$ for the span of $T^i z_j$ with $0\le i<u$.
+Decompose $V$ as in Lemma~\ref{cor:lrflags}. In the finite
+case the nilpotent subspace $W_0$ is unique. Indeed the
+lemma gives a nonempty irreducible reduced locus of dimension
+zero for the unique sequence. Explicitly in the chain of
+length $c_j$ take its terminal $b_j$ vectors, so the quotient
+retains the first $a_j$ vectors. A factorization exists
+precisely when
+\begin{equation}\label{cor:lrtestrank}
+             S\cap W_0=0,\qquad S+W_0+V_{\rm bij}=V .
+\end{equation}
+Necessity follows from the quotient frame condition. Under
+these two conditions $D=(S+W_0)\cap V_{\rm bij}$ has dimension
+$A_0$, and the classes correspond to stable $B_0$-planes in
+$V_{\rm bij}$ complementary to $D$. Indeed a vector in such
+a plane lying in $S+W_0$ would lie in $D$, and conversely.
+The fixed vectors span $V_{\rm bij}$, so one can choose a
+basis modulo $D$ from these vectors. At step $i+1$,
+after $i$ independent choices, the forbidden fixed vectors
+lie in a $k$-space of dimension $A_0+i$, so number at most
+$p^{A_0+i}$. Divide the number of ordered choices by the
+number of ordered bases of $\mathbb F_p^{B_0}$. The resulting
+lower bound is
+\[
+            \prod_{i=0}^{B_0-1}
+              \frac{p^{A_0+B_0}-p^{A_0+i}}{p^{B_0}-p^i}
+                           =p^{A_0B_0}.
+\]
+Equality in this lower bound holds exactly when $D$ is
+stable. If it is stable, every forbidden space is spanned
+by fixed vectors and all estimates are equalities. If
+$B_0>0$ and $D$ is not stable, already the first step is
+strict because its fixed vectors do not span it. If
+$B_0=0$ then $D=V_{\rm bij}$ automatically. The upper
+bound for a general composite follows from
+Theorem~\ref{cor:lrfactors}. This proves (2).
+
+For (3) put $N_0=V_{\rm nil}$ and $d=|c|$. If $c$ has
+at most one positive entry, a stable subspace in $N_0$
+is determined by its dimension $j$ in the stated interval
+and every allowed pair satisfies (1). Summing (2) for a
+general composite gives the formula, also when $d=0$.
+
+Suppose $N_0$ has at least two chains. A factorization
+whose affine relation is not translation invariant already
+gives a positive-dimensional family by the translation
+argument. In the other case we have a stable $B$-plane
+$W=U\oplus W_{\rm bij}$ complementary to $S$. If
+$0<\dim U<d$, Lemma~\ref{ps:lrline} varies $U$ through
+a line of stable planes while keeping $W_{\rm bij}$ fixed.
+Complementarity to $S$ persists on an open of this line.
+This gives infinitely many distinct classes by uniqueness
+of normalized representatives.
+
+It remains to reach such a plane from either endpoint
+$\dim U=0,d$. For any stable $U\subset N_0$, the two tests
+\[
+            S\cap U=0,\qquad S+U+V_{\rm bij}=V
+\]
+are sufficient as well as necessary for a stable complement
+to $S$ with nilpotent part $U$. Indeed the preceding
+fixed-vector argument supplies a complement to
+$(S+U)\cap V_{\rm bij}$ inside $V_{\rm bij}$.
+If $U=0$ works then $S+V_{\rm bij}=V$. Also $T$ is
+injective on $S$, since $v>0$ and $T$ shifts the first
+$u$ levels of the frame to independent levels. Any line
+in $\ker T$ now passes the two tests. If $U=N_0$ works,
+then $S\cap N_0=0$. The image of $S$ spans $V/TV$
+since $u>0$ and the initial frame vectors generate $V$
+under iteration. Thus the two tests hold for any hyperplane
+of $N_0$ containing $TN_0$, since $TV=TN_0+V_{\rm bij}$.
+In either case a plane of intermediate dimension exists.
+This proves the assertion for every composite admitting at
+least one factorization. For a general composite one can
+always choose a stable $B$-plane by taking terminal
+segments of chains and fixed vectors. Its types and those
+of the quotient have at most $n$ chains, by considering
+kernels and cokernels, so Theorem~\ref{cor:lrfactors}
+applies.
+\end{proof}
+
+\begin{example}[Exceptional composites]
+For $u=v=1$, $n=2$ consider
+$R(x,y)=(x^{p^2},y^{p^2}-y)$. There is one nilpotent
+chain of length two and a two-dimensional bijective part.
+The subspace $S$ has one vector in each. Thus the first
+condition in \eqref{cor:lrtestrank} fails if the entire
+nilpotent block belongs to $W$, and the second fails if
+none does. The factorization with both nilpotent lengths
+one does exist, as is also seen directly by splitting
+$y^{p^2}-y$ into two additive polynomials of degree $p$.
+Thus a prescribed profile can fail to occur on a special
+composite.
+
+Even existence without prescribed profiles can fail. For
+the same $n,u,v$ take $R(x,y)=(x^{p^2}-y,y^{p^2})$.
+There is a single chain with successive vectors
+$x,Tx,y,Ty$, where $T^2x=y$ and $T^2y=0$ in the
+kernel presentation. Its only stable two-plane is
+$\langle y,Ty\rangle$, which meets the initial span
+$\langle x,y\rangle$. The quotient frame fails, and
+Proposition~\ref{cor:lrprojective} excludes every other
+projective factorization of these degrees as well.
+\end{example}
+
+\begin{example}[Why the affine condition is needed]
+Use homogeneous coordinates $[x_1:\cdots:x_n:z]$ with
+$n\ge2$. Let $H(x)$ be a homogeneous polynomial of degree
+$p$ with all coefficients of $x_i^p$ zero. Let $H^{(p)}$
+raise its coefficients to the $p$-th power. The two maps
+\[
+ f_H=[x_1^p:\cdots:x_n^p:z^p+H(x)],\qquad
+ g_H=[X_1^p:\cdots:X_n^p:Z^p-H^{(p)}(X)]
+\]
+have composite the second coordinate Frobenius. For
+$H\ne0$ the inverse image of infinity under $g_H$ has
+irreducible support of degree $p$, since $H^{(p)}$ is not
+a $p$-th power in $k(X)$. An intermediate projective
+coordinate change cannot make it a hyperplane. Thus this
+pair is outside the normalized additive description.
+For $H=x_1 x_2^{p-1}$ the origin and $\epsilon e_1$ on the
+affine chart have the same first image over the dual numbers.
+Translation by $e_2$ separates them. On geometric points the
+relation alone is just the diagonal.
+
+The first linear systems are distinct for distinct $H$.
+For nonzero $H$ each map has differential of generic rank
+one, since the nonzero mixed polynomial gives a nonzero
+differential on an affine chart. The field degrees are
+$p^n$, purely inseparable, with exponents at most two
+since their composite is Frobenius squared. For the outer
+map this last assertion also follows from
+$K^{p^2}\subset L^{p^2}=J$. Thus
+$a=b=(2,1^{[n-2]},0)$ and $c=(2^{[n]})$. The family has
+dimension $\binom{n+p-1}{p}-n$, which for fixed $n\ge2$
+and large $p$ exceeds the dimension $2(n-1)$ in the
+normalized additive space.
+The component count
+for normalized additive maps cannot be used to count all
+inseparable projective factorizations.
+\end{example}

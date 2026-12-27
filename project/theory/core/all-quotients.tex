@@ -1,0 +1,333 @@
+\section{Does one quotient work for arbitrary images?}
+\label{cor:allquot}
+
+Theorem~\ref{cor:finite} concerns surjections. If a single
+quotient is required to compare \emph{all nonconstant maps},
+the answer changes considerably. In this section we take
+integral projective complex sources and a normal projective
+target $Y$ of positive dimension, and compare $P$. On smooth targets this is the
+ordinary rational question. The criterion by curves and
+Theorem~\ref{cor:curvecriterion} work unchanged for $P$,
+since the pullback by a map from a smooth projective curve
+factors through the pure quotient of the cohomology of $Y$.
+Write $N(Y)$ for the resulting optimum.
+
+\begin{theorem}[Normal quotients]\label{cor:allnormal}
+If $N(Y)<\infty$, any two dominant maps from a common integral
+source with the same rational action are equal, even after testing
+only on a common dense open in degrees $1$ and $\dim Y$.
+In particular $M_Y=1$. A surjection $q:Y\to Q$ to a normal
+projective variety satisfying
+\[
+      P(f)=P(g)\quad\Longleftrightarrow\quad qf=qg
+          \qquad\text{for every pair of nonconstant maps}
+\]
+exists exactly when $N(Y)=1$. Such a $q$ is an isomorphism.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{cor:curvecriterion} the Albanese map is finite
+onto an image containing no sum of two curves. A positive
+dimensional stabilizer of the image would put such a sum
+there. Apply Theorem~\ref{srf:maximal} and Corollary~\ref{srf:NtoM}
+over an abelian image with finite translation stabilizer. It also applies to
+equal $P$-actions from a projective source, by passing to a
+resolution.
+
+A quotient testing all maps cannot contract any curve $C$.
+Take the two projections of $\widetilde C\times\widetilde C$
+to its normalization and compose to $Y$. An ample class
+distinguishes their pullbacks, whereas the two composites
+to $Q$ would be constant with the same value. Thus $q$ is
+finite. All lifts of one nonconstant map through $q$ are
+bounded in number by the maximum size of a geometric fibre.
+For instance one can evaluate at a common point distinguishing
+any finite list of different lifts. Hence $N(Y)<\infty$ and
+$M_Y=1$. The two projections of every component dominating
+$Y$ in $Y\times_Q Y$ now coincide. Separability forces the
+degree to be one, and $Q$ is normal. The converse uses
+the identity of $Y$.
+\end{proof}
+
+\subsection{A closed relation before forming any quotient}
+
+There is a geometric test that does not assume existence of
+a quotient scheme. Call an integral positive-dimensional closed
+subset $D\subseteq Y^2$ admissible in this section if the
+projections from its normalization agree on $P(Y)$. Both
+projections are finite onto their images. Indeed the pullbacks
+of an ample class are numerically equal and their sum is ample.
+Every integral positive-dimensional subvariety of such a $D$
+is again admissible. To see this last assertion, first descend
+the equality to $P(D)$ by injectivity from $D$ to its
+normalization, then restrict. Write $\mathcal D(Y)$ for the
+maximal admissible subsets under inclusion. Every admissible
+subset lies in a maximal one by dimension.
+
+\begin{theorem}[Finite relations]\label{cor:allrelation}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\mathcal D(Y)$ is finite.
+\item There is a reduced closed set $R\subseteq Y^2$ finite
+over both factors, an equivalence relation on complex points,
+such that for every pair of nonconstant maps
+\[
+      P(f)=P(g)\quad\Longleftrightarrow\quad
+                         (f,g)(X)\subseteq R .
+\]
+\end{enumerate}
+When they hold, the least such relation is obtained from the
+union of $\mathcal D(Y)$ by adding only finitely many pairs
+of points. Its positive-dimensional irreducible components
+are exactly the members of $\mathcal D(Y)$. In particular
+$N(Y)$ is finite. A testing quotient onto a projective variety,
+allowed to be nonnormal, implies both conditions.
+\end{theorem}
+\begin{proof}
+The joint image of two maps with common action is admissible
+by injectivity of $P$ under surjections. The converse follows
+by restriction. If a relation as in the second condition exists,
+it contains every admissible set by applying it on the
+normalization. Its positive-dimensional components are
+themselves admissible since the projections are finite, giving
+the first condition.
+
+Conversely write $R_0$ for the finite union in the first
+assertion. It is symmetric and contains the diagonal. The
+set $R_0^2$ of paths of length two, recorded by their endpoints,
+is closed and finite over both factors. On every positive
+dimensional component of the space of paths the two endpoint
+actions agree through the middle one. This equality descends
+to the image, which is again positive dimensional by finiteness.
+Thus $R_0^2\setminus R_0$ consists of finitely many pairs.
+Let $E$ be the set of their endpoints.
+
+In a shortest path in $R_0$ of length at least two, any two
+vertices two steps apart give an ordered pair in
+$R_0^2\setminus R_0$. In particular the two endpoints of
+the path lie in $E$. The transitive closure consequently adds
+only pairs in $E\times E$. This proves finiteness and
+closedness of the least equivalence relation. A joint image
+of nonconstant maps is irreducible of positive dimension,
+so adding these pairs introduces no new comparisons. Evaluating
+at a point separating any given finite list bounds the size
+of a pullback fibre by the maximum degree in points of a
+fibre of $R\to Y$. Finally a testing map to a projective
+variety is finite by the contracted-curve argument above and
+its reduced fibre product gives the required relation.
+\end{proof}
+
+For a general finite set-theoretic equivalence relation the
+existence of a scheme quotient and its projectivity are separate
+issues, see \cite{cor:kollar}. The theorem uses neither. The
+following examples separate three different conclusions even
+when the optimum is two.
+
+\subsection{Three possibilities with the same optimum}
+
+\begin{theorem}\label{cor:threequot}
+In each dimension $n\ge3$ there are smooth projective targets
+with $N(Y)=2$ exhibiting each of the following behaviours.
+\begin{enumerate}
+\item Every morphism to a separated variety coequalizing all
+pairs of nonconstant maps with equal action is constant.
+There is no finite closed relation as in
+Theorem~\ref{cor:allrelation}.
+\item A finite quotient to a proper variety tests equality.
+Every morphism to a projective variety coequalizing all the
+pairs is constant.
+\item A finite quotient to a projective variety tests equality.
+Its target is necessarily nonnormal.
+\end{enumerate}
+All three have $M_Y=1$.
+\end{theorem}
+\begin{proof}
+For the first assertion take a general high-degree complete
+intersection of dimension $n$ in an abelian variety of dimension
+$2n-1$. Theorem~\ref{cor:rankopt} gives $N(Y)=2$. Every
+$(x,y)\in Y^2$ lies in a positive-dimensional fibre of the
+difference map to the abelian variety, since $2n-(2n-1)=1$.
+Take a projective curve in this fibre through the given point.
+Both projections are nonconstant and differ by a translation
+in the ambient variety. On the normalization of the curve
+their full pullbacks agree by weak Lefschetz in degrees one
+and two, since $n\ge3$. Thus the union of admissible sets
+is all of $Y^2$. This gives both claims.
+
+For the other assertions take an abelian variety $A$ of
+dimension at least $2n+1$. Choose a smooth complete intersection
+curve $C\subset A$ with no nonzero translation stabilizer,
+using Lemma~\ref{cor:alltranslates}. For $t\notin C-C$ take a
+smooth high-degree complete intersection $Y\subset A$ of
+dimension $n$ through $C$ and $C+t$ as in Lemma~\ref{srf:prescribed},
+using a point for its additional projective factor. The only
+two distinct curves in $Y$ differing by translation are
+$C$ and $C+t$. Indeed the lemma puts both in this support
+and a translation from one copy to the other is unique.
+
+Any two distinct nonconstant maps with equal action differ in
+$A$ by a nonzero constant translation. The same lemma, applied
+to curves through general points of the images, puts the two
+images in those copies of $C$. Conversely the two inclusions
+after translation have equal full pullbacks by weak Lefschetz
+as above. Every other comparison is obtained by precomposition
+or interchange of the two maps. In particular $N(Y)=2$ and
+the relation consists of the diagonal and the two graphs of
+translation between the copies. Identifying the copies by
+the pushout along $C\sqcup(C+t)\to C$ gives a finite testing
+map to a proper variety \cite{cor:pushout}. Indeed the closed
+immersion is into a projective variety, so each finite
+identified set lies in an affine open. The pushout is integral
+by the affine ring description and the surjective image of an
+irreducible variety. It is of finite type by finiteness and
+Artin--Tate. Its diagonal is closed, as one sees by pulling it
+back as a set by the finite surjection from $Y^2$ and using
+closedness of the relation. It is therefore separated, and
+properness follows by finite surjective descent.
+
+For the second assertion choose $t$ generating a Zariski
+dense subgroup of $A$. Such points exist outside $C-C$,
+since the proper algebraic subgroups are contained in a
+countable union of translates of proper abelian subvarieties.
+These subvarieties are determined by sublattices on homology
+and the finite component groups require only torsion translates.
+Suppose a morphism to a projective variety coequalizes the
+pair. Pull back a very ample bundle to a bundle $L$ on $Y$.
+By integral weak Lefschetz and the exponential sequence
+$L$ extends to a bundle $M$ on $A$. Indeed degree two is
+unchanged with its Hodge structure and so is $\operatorname{Pic}^0$.
+The two restrictions to $C$ are isomorphic, so
+\[
+                   (T_t^*M\otimes M^{-1})|_C\simeq\mathcal O_C .
+\]
+The restriction $\operatorname{Pic}^0(A)\to\operatorname{Pic}^0(C)$
+is injective by the surjection on integral first homology from
+weak Lefschetz. Thus $t$ lies in the kernel of the homomorphism
+$x\mapsto T_x^*M\otimes M^{-1}$. Density makes this homomorphism
+zero, so $M$ is algebraically trivial by the theorem of the
+square and duality for abelian varieties \cite{cor:av}.
+Consequently $L$ is numerically trivial. A morphism with such
+a pullback of a very ample bundle is constant.
+
+For the third assertion choose $t$ torsion outside $C-C$,
+possible by density of torsion. The map to its reduced image
+under $Y\to A/\langle t\rangle$ is finite and projective.
+If two composites agree, the maps differ by a constant multiple
+of $t$. Unless they coincide, the prescribed-intersection
+lemma leaves just the two translated curves. Their actions
+agree as seen above. Conversely all equal-action pairs have
+equal composites. Theorem~\ref{cor:allnormal} shows in each
+case that $M_Y=1$ and rules out a normal projective testing
+quotient for the last case.
+\end{proof}
+
+\subsection{From a coequalizing map to a testing quotient}
+
+In the preceding examples a single map with a weaker property
+already decides projectivity. Call $u:Y\to Z$ coequalizing if
+$uf=ug$ whenever the two nonconstant arrows have equal
+$P$-pullback. This imposes only one of the two implications
+required of a testing quotient.
+
+\begin{proposition}\label{cor:onecoequalizer}
+A projective testing quotient exists if and only if
+$\mathcal D(Y)$ is finite and some coequalizing map to a
+projective variety contracts no curve. When it exists one
+can take the least relation of Theorem~\ref{cor:allrelation}
+as the set of geometric pairs identified by the quotient.
+\end{proposition}
+\begin{proof}
+Necessity follows from Theorems~\ref{cor:allnormal}
+and~\ref{cor:allrelation}, using the contracted-curve
+argument in the former proof. Conversely replace the image
+of a coequalizing map $u$ by its reduced structure and call
+it $Z$. As no curve is contracted, $u$ is finite.
+The least relation $R$ is contained in $Y\times_Z Y$ as
+a reduced closed subscheme, since every generating pair is
+coequalized. Write $v:R\to Z$ for the finite projection.
+Take the equalizer of sheaves of algebras
+\[
+ \mathcal E=\operatorname{Eq}\bigl(
+          u_*\mathcal O_Y\rightrightarrows v_*\mathcal O_R\bigr).
+\]
+It is a finite $\mathcal O_Z$-module, as a submodule of a
+finite module over a noetherian base. The factorization
+$Y\to Q=\operatorname{Spec}_Z\mathcal E\to Z$ is finite on
+both steps, with surjective first map by integrality.
+Thus $Q$ is integral and projective.
+
+We check separation of the different $R$-classes inside a
+fibre. The equalizer commutes with flat base change, being
+a kernel on the underlying modules. Pass to the strict
+henselization at a geometric point of $Z$. The two finite
+algebras for $Y$ and $R$ are products of local rings indexed
+by the points of the corresponding closed fibres. The
+idempotent of a union of local factors forming one $R$-class
+of points of $Y$ has the same two images in the algebra
+for $R$. Indeed their values agree at each closed point and
+an idempotent of a local ring is determined by that value.
+This idempotent belongs to the equalizer and separates the
+class from all other classes. The reverse inclusion of
+relations is built into the equalizer. Now apply
+Theorem~\ref{cor:allrelation}.
+\end{proof}
+
+\begin{theorem}[A projectivity test in an abelian variety]
+\label{cor:coequalizingrank}
+Let $i:Y\hookrightarrow A$ be a closed embedding into an
+abelian variety such that $\operatorname{Pic}(A)\to
+\operatorname{Pic}(Y)$ is surjective. For each pair of
+nonconstant maps with equal action, $ig-if$ is constant.
+Let $T\subset A$ be the closed subgroup generated by all
+these differences and $\pi:A\to A/T$ the quotient.
+Suppose $T$ is already generated as a closed subgroup by
+differences from pairs on smooth projective curves for which
+\[
+            (if)^*:\operatorname{Pic}^0(A)\longrightarrow
+                        \operatorname{Pic}^0(C)
+                    \quad\text{is injective}.
+\]
+Then the largest possible image dimension of a coequalizing
+map to a projective variety is $\dim\pi i(Y)$. Every such
+map factors through the connected contraction in the Stein
+factorization of $\pi i$. A projective testing quotient exists
+precisely when $\mathcal D(Y)$ is finite and $\pi i$ is finite.
+\end{theorem}
+\begin{proof}
+The constant difference assertion follows from degree one
+by passing to a resolution of the source and using its
+Albanese variety. Thus $\pi i$ itself coequalizes all the
+pairs. Let $u:Y\to Z$ be any other coequalizing map with
+$Z$ projective. Extend the pullback of a very ample bundle
+on $Z$ to a line bundle $M$ on $A$. For a generating pair
+on $C$ with difference $t$,
+\[
+                         (if)^*(T_t^*M\otimes M^{-1})
+                                     \simeq\mathcal O_C .
+\]
+The injectivity hypothesis puts $t$ in the kernel of
+$\phi_M:A\to\operatorname{Pic}^0(A)$. Thus $T\subseteq\ker\phi_M$.
+On every translate of $T^0$ the bundle $M$ is algebraically
+trivial, by the theorem of the square. Consequently $u$
+contracts every curve contracted by $\pi i$, so is constant
+on the connected components of its fibres. The Stein space
+is normal by normality of $Y$. The joint image with $u$ is
+finite and birational over this space, giving the claimed
+factorization. This proves the dimension statement and the
+necessity of finiteness of $\pi i$ for any testing quotient.
+Sufficiency follows from Proposition~\ref{cor:onecoequalizer}.
+\end{proof}
+
+For the two translated copies of $C$ above, let $q=\dim A$ and
+$b=\dim\overline{\langle t\rangle}$. The hypotheses hold by
+the two weak Lefschetz arguments in the proof of
+Theorem~\ref{cor:threequot}. The largest image dimension
+is exactly $\min(n,q-b)$. Indeed $Y$ is a complete intersection
+of ample divisors. For $s=\min(n,q-b)$, inverse images of
+$s$ general ample divisors on the quotient meet $Y$ with
+positive intersection against $n-s$ additional ample
+classes, since the inverse intersection on $A$ is nonempty
+of codimension $s$ and all the remaining factors are ample.
+This gives the lower bound, and the upper bound follows
+from the two dimensions. Even full image dimension only
+gives generic finiteness. The testing criterion asks whether
+any curve of $i(Y)$ lies in a translate of $T^0$.

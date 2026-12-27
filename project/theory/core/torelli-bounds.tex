@@ -1,0 +1,328 @@
+\section{A finite reduction without the prime-degree condition}\label{tor:arbitrary-count}
+\roadmap{Can one bound the number of choices without a genus bound on the source, even for a single common differential?}
+{Replace the source by the normalization of the joint image. Castelnuovo--Severi bounds its genus after only a few strict field extensions. Integral correspondences then give projectors whose pairwise traces lie in a finite list. Polynomial interpolation counts the possible projectors.}
+
+Fix $d\ge1$, $g\ge2$ and $0\le l\le g$. For a curve $C$ and a subspace
+$U\subset F(C)$ of dimension $l$, count all index-$d$ subfields of
+$\mathbb C(C)$ of genus $g$ carrying $U$. Here $l=0$ means that we
+ask for no common forms. We seek a bound independent of the genus
+of $C$. For context, the finiteness of targets of general type
+and the use of Hodge lattices in bounding maps have a substantial
+history. See \cite{cor:gp} and the discussion preceding
+\cite[Theorem~1.1]{cor:np}. We will allow the target to vary and
+use projectors on a single smaller source.
+
+\subsection{The genus of a joint image}
+How much does a common differential improve the ordinary
+Castelnuovo--Severi estimate? We keep the mixed part of the
+class of a correspondence instead of estimating its square
+just by zero.
+
+\begin{lemma}[The common forms in the genus bound]\label{tor:cs}
+Let $Z\to A\times B$ be birational onto its image $\Gamma$,
+with projections $\alpha,\beta$ of degrees $k,D>0$ between
+smooth connected projective curves. Write $G,G_A,G_B$ for
+the genera of $Z,A,B$. If the two pullback spaces of forms
+on $Z$ share an $l$-plane, then
+\[
+ G-1\le k(G_A-1)+D(G_B-1)+kD(1-l).
+\]
+\end{lemma}
+\begin{proof}
+Set $M=\beta_*\alpha^*$ on rational first cohomology. Use a
+symplectic basis $e_j,f_j$ on $A$, with
+$\int_A e_i f_j=\delta_{ij}$. The middle Künneth component of
+$[\Gamma]$ is
+\[
+            \sum_j(f_j\otimes Me_j-e_j\otimes Mf_j).
+\]
+Indeed contraction against a class on $A$ and pushforward
+to $B$ give $M$. The sign comes from passing the class on
+$A$ through an odd class on $B$. Squaring this component
+gives $-2\sum_j\langle Me_j,Mf_j\rangle_B$, where the pairing
+is cup product followed by integration. The two remaining
+components are multiples of the fibre classes. Hence
+\[
+               \Gamma^2=2kD-\operatorname{tr}_{H^1(A)}
+                                                   (M^\dagger M),
+\]
+where the adjoint uses the two symplectic pairings. On
+holomorphic forms this adjoint is the Hermitian adjoint
+for the metric $i\int\omega\wedge\overline\eta$.
+
+Let $P,Q$ be the orthogonal projectors onto the two pullback
+spaces in $F(Z)$. By the projection formula
+$P=\alpha^*\alpha_*/k$ and $Q=\beta^*\beta_*/D$. Cyclically
+permuting factors gives
+\[
+       \operatorname{tr}_{F(A)}(M^\dagger M)
+                              =kD\operatorname{tr}(PQ)\ge kDl.
+\]
+Indeed on the common space the two projectors are the
+identity and on its orthogonal complement the trace of
+$PQP$ is nonnegative. The trace on rational first cohomology
+is twice this real number, by Hodge decomposition.
+Now $2G-2\le\Gamma^2+K_{A\times B}\Gamma$ by adjunction and
+normalization. Substitution proves the inequality.
+\end{proof}
+
+To iterate the bound consider all ordered factorizations
+$D=k_1\cdots k_s$ with $k_i\ge2$, using the empty one for
+$D=1$. Put
+\[
+ G_D=1+D\max_{(k_i)}
+   \left((g-1)+\sum_{i=1}^s\big(g-1-(l-1)k_i\big)\right),
+       \qquad s_D=D^2(g-l).
+\]
+For $l\ge1$ this can be computed without searching,
+\[
+ G_D=1+D\left((1+\Omega(D))(g-1)
+            -(l-1)\sum_{q\mid D,\ q\ {\rm prime}}q\,v_q(D)\right).
+\]
+Indeed splitting a composite factor $uv$ adds
+$g-1+(l-1)(uv-u-v)>0$ inside the parentheses. Here
+$\Omega(D)=\sum_qv_q(D)$ counts prime factors with multiplicity.
+For $l=0$ use the first, finite formula. In all cases retain
+only divisors $D\mid d$ with $G_D\ge1+D(g-1)$. Call this set
+$\mathcal D$. It contains one.
+
+\subsection{Counting integral correspondences}
+Can a projective space of varying subspaces give a finite
+count? The forms alone give a point of a Grassmannian.
+Correspondences attach integral matrices to those points,
+and a trace turns integrality into a separation property.
+
+\begin{theorem}[A bound uniform in the source]\label{tor:interpolation}
+Fix $g\ge2,d\ge1$ and $0\le l<g$. For every $C,U$ the number
+of genus-$g$ fields of index $d$ carrying $U$ is at most
+\[
+              \max_{D\in\mathcal D}
+              \binom{(G_D-l)^2-1+s_D}{s_D}.
+\]
+For $l=g$ the maximum is one. In every case the exact
+maximum over all $C,U$ is already attained by taking a
+source of genus at most $G_D$ and maps of degree $D$ for
+some $D\in\mathcal D$, and then precomposing with a cover
+of degree $d/D$. This yields a finite algebraic decision
+procedure for the maximum, with no claim of practical
+efficiency.
+\end{theorem}
+\begin{proof}
+It suffices to bound any nonempty finite collection. Generate
+its compositum $L$ successively, starting at one field and
+adding only fields which enlarge the current field. Write
+$D_i$ for the degree of the current compositum over the first
+field, $G_i$ for its genus, and $D$ for the final degree.
+Thus $D_0=1$, $G_0=g$, and $D\mid d$. Every field in the
+collection has index $D$ in $L$.
+
+At a strict step put $k_i=D_i/D_{i-1}\ge2$. On the product
+of the preceding curve and the new target the image of the
+new compositum curve is birational to it, with projection
+degrees $k_i,D_i$. The common forms descend from both factors.
+Their pullbacks agree on this curve since they agree on $C$
+and pullback of forms from the intermediate curve is injective.
+Lemma~\ref{tor:cs} gives
+\[
+ \frac{G_i-1}{D_i}
+       \le\frac{G_{i-1}-1}{D_{i-1}}+(g-1)-(l-1)k_i.
+\]
+Consequently the curve $Z$ of $L$ has genus $G\le G_D$.
+The map from $Z$ to the first target gives
+$G\ge1+D(g-1)$ by Riemann--Hurwitz. Thus $D\in\mathcal D$.
+
+For one of the maps $f:Z\to Y$ let $P_f=f^*f_*$ on $H^1(Z)$, with
+$f_*$ the integral Gysin map. On $F(Z)$ this is $D$ times the
+orthogonal projector onto $V_f$ for the Hodge metric. Indeed the
+adjoint is given by integration along $f$ and $f_*f^*=D$.
+Restrict $P_f$ to the orthogonal complement of the descended $U$
+and call the resulting Hermitian operator $Q_f$. We have
+\[
+             \operatorname{tr}(Q_f^2)=s_D,\qquad
+             0\le\operatorname{tr}(Q_fQ_{f'})\le s_D .
+\]
+The trace in the second formula is an integer. To see this first
+work on all of $F(Z)$. Its trace is real and twice that trace is
+the integral trace on $H^1$. By cyclic invariance the latter is
+the trace of $M^\dagger M$ where $M=f'_*f^*$ and $\dagger$ is
+the adjoint for the integral symplectic pairings. On a symplectic
+basis $e_i,f_i$ of the domain this is
+$2\sum_i\langle Me_i,Mf_i\rangle$. Finally subtract $D^2 l$ on
+the holomorphic part to remove $U$.
+
+At the upper endpoint of the interval, the squared norm of
+$Q_f-Q_{f'}$ is zero. Equality then forces the same whole pullback
+space, hence the same field by Corollary~\ref{tor:forget}. The
+polynomials in a Hermitian variable $Q$
+\[
+               \prod_{j=0}^{s_D-1}\big(\operatorname{tr}(Q_fQ)-j\big)
+\]
+are therefore independent, by evaluation at the $Q_{f'}$. They
+remain independent on the affine hyperplane
+$\operatorname{tr}(Q)=D(g-l)$ containing all the $Q_f$.
+For $l<g$ this hyperplane has real dimension $(G-l)^2-1$.
+Counting monomials of degree at most $s_D$ on it proves the
+bound. If $l=g$ uniqueness follows directly from
+Corollary~\ref{tor:forget}. The identity on a curve of genus
+$g$ followed on the source side by a connected degree-$d$
+cover supplies one candidate.
+
+Conversely every configuration on $Z$ lifts to one on any
+connected cover of the missing degree. Equality of fields after
+pullback would already be equality before pullback. This proves
+the reduction of the maximum. We detail the finite test next.
+\end{proof}
+
+\subsection{Turning the reduction into an existence test}
+How does one test a proposed count $k$ without recognizing complex
+period matrices? For each $D\in\mathcal D$ and $1+D(g-1)\le G\le G_D$ use
+tricanonical embeddings of $Z$ and of $k$ target curves.
+Take separate projective spaces even for isomorphic targets.
+The Hilbert polynomial of a source curve is
+$(6G-6)m+1-G$ and that of a target has $g$ in place of $G$.
+For a graph in the corresponding Segre embedding the polynomial is
+\[
+                 \big(6G-6+D(6g-6)\big)m+1-G .
+\]
+It is enough to use \emph{all} smooth connected curves with these
+embedding polynomials. The tricanonical embeddings ensure
+that no abstract curve is missed.
+
+Use the projective Hilbert schemes for these polynomials and the
+incidence conditions for the graphs. Their equations can be
+constructed at a Gotzmann bound, as in \cite{tor:hilbert}.
+One may impose that a graph is a smooth connected curve whose
+first projection has degree one and whose second has degree $D$.
+The first projection is then an isomorphism. Degrees are read
+from the two hyperplane bundles. Smoothness, connectedness and
+these degrees are tested by the Jacobian criterion, proper
+projection and the dimensions or Hilbert polynomials of sheaf
+cohomology on the fibres. In particular on the smooth locus
+$h^0(\mathcal O)=1$ tests connectedness.
+
+On these families the spaces of forms are vector bundles and
+pullback gives matrices after local trivialization. To keep
+the test algebraic, impose rank $>g$ on every concatenated
+pair of pullback matrices. By Corollary~\ref{tor:forget} this
+excludes exactly the repeated fields. Introduce a variable
+$l$-plane in the space of source forms and impose rank $g$ after
+adjoining its columns to each pullback. These tests express
+containment without specifying any transcendentally given forms.
+All the matrices can be computed on finite affine stratifications
+by graded module presentations and base change. Equivalently one
+can represent sections of the cotangent bundle in projective
+charts and impose their compatibility by polynomial equations.
+The resulting constructible conditions are defined over
+$\mathbb Q$. Elimination over algebraically closed fields decides
+nonemptiness. Trying the finitely many integers up to the bound
+in Theorem~\ref{tor:interpolation} suffices.
+
+The use of an algebraic test here is important. Deciding the
+maximum over variable complex curves and deciding whether a
+particular transcendental Hodge structure is a Jacobian are
+different problems. The construction above addresses the first one.
+
+\section{One differential and double covers of genus two}\label{tor:four}
+\roadmap{How many degree-two maps to genus-two curves can share a nonzero differential, when there is no pair of forms from which to construct the minimal field?}
+{Replace each index-two field by its involution. The group they generate has a quotient of positive genus. Count ramification over that quotient and then realize each extremal configuration by an explicit monodromy action.}
+
+When $d=2$ the boundary $h(g,d)=1$ occurs only for $g=2$.
+The answer below keeps the source marked, just as in the
+preceding count. It also records the effects of fixing its
+genus $G$. We write $D_8$ for the dihedral group of order
+eight.
+
+\begin{theorem}\label{tor:four-max}
+For a fixed genus $G$ of the source, the maximum number of
+distinct degree-two quotients of genus two carrying a common
+line of holomorphic differentials is
+\[
+\begin{array}{c|ccccc}
+ G & 0,1,2 & 3 & 4 & 5 & \ge6\\ \hline
+ \text{maximum} &0&4&3&2&1 .
+\end{array}
+\]
+In particular $\mathcal N(2,2,1)=4$. Whenever four occur, the
+group generated by the four involutions is $D_8$ and its
+quotient is an elliptic curve with one branch value of
+inertia order two.
+\end{theorem}
+\begin{proof}
+Let $k\ge1$ be the number of chosen fields. Each corresponds
+to a distinct involution on $C$. Each involution fixes the
+given differential, since it comes from the quotient. By
+Riemann--Hurwitz, the number of fixed points of each is
+\[
+                            2(G-3).
+\]
+Thus $G\ge3$. The automorphism group of $C$ is finite. Let
+$H$ be the subgroup generated by the chosen involutions.
+The quotient $B=C/H$ has genus $b\ge1$, since an invariant
+holomorphic one-form descends to the quotient. Locally for
+$z\mapsto z^e$ an invariant form is
+$z^{e-1}a(z^e)\,dz$, which verifies regularity downstairs.
+
+First let $G>3$. Point stabilizers on a smooth curve are
+cyclic, so a point cannot be fixed by two distinct involutions.
+Consequently the total ramification of $C\to B$ is at least
+$2k(G-3)$. Since $b\ge1$, Riemann--Hurwitz gives
+\[
+                       k\le\frac{G-1}{G-3}.
+\]
+This gives all the required upper bounds for $G>3$.
+
+Now let $G=3$. Every chosen involution acts freely. For
+$b\ge2$ the degree $|H|$ is at most two. For $b=1$ the total
+ramification is four. Each branch value contributes at least
+$|H|/2$, whence $|H|\le8$. A group of order at most seven
+contains at most three involutions. Indeed only orders two,
+four and six can contribute, and a group of order six has
+an element of order three and its distinct inverse.
+
+At order eight there is exactly one branch value, of inertia
+order two. In the once-punctured torus the puncture loop
+is a commutator up to inversion. Its image is nontrivial, so
+$H$ is nonabelian. It has an element $a$ of order four, since
+a group of exponent two would be abelian. A generating
+involution $s$ outside $\langle a\rangle$ acts on this normal
+cyclic subgroup by inversion, since centralizing it would
+make $H$ abelian. Hence $H=D_8$. Its commutator subgroup
+$\langle a^2\rangle$ is the inertia group. The only free
+involutions in this group are its four reflections. This gives
+the upper bound and the equality assertion.
+
+\emph{Realizing the bounds.}
+For $G=3$ send the two handle generators on a once-punctured
+elliptic curve to $a,s$ in $D_8$. Their commutator is $a^2$.
+The connected regular cover with these permutations extends
+over the puncture with inertia $\langle a^2\rangle$ by the
+Riemann existence theorem. The four ramification points give
+$2G-2=4$. Each reflection acts freely, hence its quotient has
+genus two. All four fields carry the same differential from
+the elliptic curve.
+
+For $G=4,5$ take an elliptic base and the regular group
+$(\mathbb Z/2)^2=\{0,u,v,u+v\}$. Send the two handle
+generators to zero. Use respective lists of puncture images
+\[
+                (u,v,u+v),\qquad (u,u,v,v).
+\]
+Each list sums to zero and generates the group. Each branch
+value contributes two ramification points. In the first list
+all three nonzero elements have two fixed points. In the
+second list each of $u,v$ has four. The genus and fixed-point
+formulas now give the asserted quotients, with a common form
+from the base.
+
+For $G\ge6$ take a smooth curve of genus two and a reduced
+divisor of degree $2(G-3)$ on it. Its line bundle admits a
+square root because multiplication by two is surjective on
+the Jacobian. The associated branched double cover supplies
+one quotient of the prescribed source genus.
+\end{proof}
+
+The four quotient fields in the first construction need not
+give four isomorphism classes of abstract diagrams. Conjugate
+reflections already give isomorphic diagrams when changes of
+source are allowed. This is why the counting convention is
+part of the theorem.

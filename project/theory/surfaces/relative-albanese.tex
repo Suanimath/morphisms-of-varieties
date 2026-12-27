@@ -1,0 +1,858 @@
+\section{The optimum for moving images in a family}
+\label{srf:relativealb}
+\roadmap{How does the largest number of indistinguishable maps of a given
+image dimension vary when the target moves in a smooth projective
+family?}{For the degree-one test we bound the dimension of an incidence of
+translated Albanese images. A bound in the next image dimension
+then lets us test full cohomology on finitely many families of
+resolutions. We exhibit two limits of these arguments by
+specializing prescribed translates and by detecting torsion with
+two line bundles on a ruled surface cover.}
+
+Let $\mathcal Y\to S$ be a smooth projective family of
+connected $n$-folds over a smooth connected complex
+quasi-projective variety. On each fibre we let both the source and
+the pullback vary. Here the rank of a list means the common
+dimension of the images of its maps. For $1\le r\le n$ write
+$B_r(Y)$ for the bound testing $H^1$ in
+Theorem~\ref{cor:rankonecriterion}, and write $N_r(Y)$ for
+the corresponding supremum for full rational pullback on
+integral \emph{projective} sources, with image of dimension
+$r$. Thus
+\[
+          N_1(Y)=N(Y),\qquad B_1(Y)=N^{(1)}(Y),\qquad
+                N_r(Y)\le N_r^{\rm all}(Y)\le B_r(Y).
+\]
+All bounds are in $\mathbb Z_{>0}\cup\{\infty\}$. In rank
+one the two outer tests can differ, whereas
+$N_1^{\rm all}(Y)=B_1(Y)$ by Theorem~\ref{cor:sheetcount}
+and the unbounded case of Theorem~\ref{cor:curvecriterion}.
+
+The three counts have different behaviour under specialization. We
+first determine where $B_r$ is infinite and prove constructibility
+of all its finite levels. We then ask when the passage from $B_r$
+to $N_r$ preserves constructibility.
+
+\subsection{A finite test for the infinite locus}
+The obstruction to finiteness involves all translated subvarieties
+of the Albanese image. To avoid a parameter space of unbounded
+degree, intersect a fixed number of translates of the image itself.
+The number needed depends only on the image dimension, the
+dimension of the abelian variety and the rank being tested.
+
+Work \'etale locally on $S$, choosing a section of $\mathcal Y$
+and the resulting relative Albanese map
+$a:\mathcal Y\to\mathcal A$. Here $\mathcal A$ is the dual
+of the abelian scheme $\operatorname{Pic}^0_{\mathcal Y/S}$.
+One may use the Poincar\'e bundle rigidified along the section
+to construct $a$, compatibly with the fibre maps
+\cite[Section~3]{srf:FGA}. Changing the section translates the
+image and leaves all the tests below unchanged. Write
+$q=\dim\mathcal A_s$, $\mathcal W=a(\mathcal Y)$ with its
+reduced structure, and
+\[
+  \mathcal E=\{y\in\mathcal Y:\dim_y a^{-1}(a(y))>0\}.
+\]
+These are closed sets, with the required fibrewise
+descriptions on points, by properness and the local dimension
+of fibres. Throughout this section dimensions of fibres and
+their components refer to the underlying geometric sets.
+In particular no simultaneous normalization of the Albanese
+images is required.
+
+\begin{lemma}[Dimension of a translation incidence]
+\label{srf:translateincidence}
+Let $W$ be an integral projective $n$-fold in an abelian
+variety $A$ of dimension $q$. For $l>0$ put
+\[
+ \Xi_l(W)=
+       \left\{(t_1,\ldots,t_l)\in A^l:
+           \dim\bigl(W\cap\bigcap_{i=1}^l(W-t_i)\bigr)\ge r\right\}.
+\]
+For $l=q(n-r)+1$, there exist an integral $r$-fold $T$ and
+an integral curve $D$ in $A$ with $T+D\subset W$ if and only
+if $\dim\Xi_l(W)\ge l$.
+\end{lemma}
+\begin{proof}
+If such a sum exists, translate $T,D$ in opposite directions
+so that $0\in D$. Then $D^l\subseteq\Xi_l(W)$.
+
+Conversely assume there is no such sum. The same holds over
+an algebraically closed extension of $\mathbb C$. Otherwise
+spread out the two projective subvarieties and their sum
+condition over a finite type base. After shrinking, their
+dimensions and geometric integrality persist. The inclusion
+persists since the locus of pairs whose sum lies outside
+$W$ has constructible image missing the generic point.
+A complex fibre would give a contradiction.
+
+Take the geometric generic point $(t_1,\ldots,t_l)$ of an
+irreducible component of $\Xi_l(W)$. Choose an integral $r$-fold in
+the intersection in the definition of $\Xi_l(W)$. We keep this
+$r$-fold inside a descending sequence of integral varieties,
+beginning with $W$. Whenever the current variety fails to lie in
+some $W-t_i$, intersect with that translate and retain an
+irreducible component containing our $r$-fold, with its reduced
+structure. Each step lowers the dimension strictly. After at most
+$n-r$ steps the resulting integral $U$ lies in all the translates
+and has dimension at least $r$.
+The coordinates used in these steps define $U$ over the
+algebraic closure of the field they generate, by taking
+geometric components successively. The remaining coordinates
+belong to
+\[
+                        \{t\in A:U+t\subset W\}.
+\]
+The displayed set is closed, being the intersection of $W-u$ over
+all geometric points $u$ of $U$. A positive-dimensional component
+would contain an integral curve $D$, and an $r$-fold in $U$
+together with $D$ would give the excluded sum. Hence the set is
+finite and defined over the same algebraically closed field. The
+remaining coordinates contribute no new transcendence degree. The
+first $n-r$ choices cost at most $q(n-r)=l-1$ parameters, which
+proves the converse.
+\end{proof}
+
+\begin{theorem}[Constructibility and uniform boundedness]
+\label{srf:rankfamily}
+For each $r$, the function $s\mapsto B_r(Y_s)$ is
+constructible with finite range, including the possible
+value $\infty$. The locus where it is infinite is closed.
+On the complementary open set all finite values have a
+common bound. The assertions hold simultaneously for all
+$r$. In particular the unbounded locus of $N(Y_s)$ is
+closed and its finite values are uniformly bounded.
+\end{theorem}
+\begin{proof}
+First $\dim\mathcal E_s\ge r$ is a closed condition on $s$
+by properness. On its complement the image $W_s$ has
+dimension $n$. The sets $\Xi_l(W_s)$ form a closed subset
+of $\mathcal A^l_S$, using the proper incidence with an
+additional point in the intersection and upper
+semicontinuity of fibre dimension. This subset is proper
+over $S$. Lemma~\ref{srf:translateincidence} and
+Theorem~\ref{cor:rankonecriterion} prove closedness of the
+infinite locus.
+
+On the remaining open use a relative projective embedding
+of the abelian scheme, locally on the base. The degrees of
+the $W_s$ are bounded by the top intersection number of the
+pulled-back polarization on $Y_s$. Indeed, this intersection
+number is locally constant and equals $\deg(W_s)$ times
+the generic degree of $a_s$ over its image. The number of distinct
+points in a fibre of $a$ outside $\mathcal E$ has a uniform
+bound, since this restriction is quasi-finite of finite type.
+For every integral $r$-fold $T\subset W_s$ the set of
+translations carrying $T$ into $W_s$ is finite, of size at
+most $(\deg W_s)^{n+1}$ by the intersection argument of
+Theorem~\ref{cor:curvecriterion}. The generic point of such
+a translate avoids $a(\mathcal E_s)$ by dimension.
+The formula of Theorem~\ref{cor:rankonecriterion} therefore
+gives the required common bound. Finitely many local
+choices suffice by quasi-compactness.
+
+For a specified $j\ge2$ consider the relative difference map
+\[
+   \mathcal Y^j_S\longrightarrow\mathcal A^{j-1}_S,\qquad
+       (y_1,\ldots,y_j)\longmapsto
+                    (a(y_i)-a(y_1))_{2\le i\le j}.
+\]
+Remove the pairwise diagonals and the inverse images of
+$\mathcal E$ under all the projections. Where
+$\dim\mathcal E_s<r$, the inequality $B_r(Y_s)\ge j$ is
+equivalent to the existence of a fibre of this restricted
+map over $s$ of dimension at least $r$. Indeed each
+coordinate projection on such a fibre is quasi-finite since
+all the differences are fixed. Take an integral slice of
+dimension $r$, then a smooth projective model of its closure.
+The maps have equal $H^1$-action by translation and
+distinctness by the diagonal exclusion. Conversely a common
+source with the required list can be replaced by a smooth
+projective model as in Theorem~\ref{cor:rankonecriterion}.
+The Albanese differences are then constant by the
+degree-one test. Every image has dimension $r$, so its
+general point is outside $\mathcal E_s$. The tuple on
+a dense open therefore maps into such a fibre, and its
+image has dimension at least $r$. This is a constructible
+test by fibre dimension and
+Chevalley's theorem. Together with the uniform bound it
+proves finite constructibility. The claims descend from
+the \'etale neighbourhoods, by openness and Chevalley's
+theorem. The assertion for $N$ uses
+Theorem~\ref{cor:curvecriterion}.
+\end{proof}
+
+\subsection{A constructible range for full cohomology}
+Testing full cohomology requires knowing the joint image of a
+proposed list. We first give a condition under which that image is
+an entire component of an already bounded family. The strict
+inequality at rank $r+1$ excludes the possibility that an arbitrary
+$r$-fold inside a larger component is needed as a witness.
+
+\begin{theorem}[Above the next rank]\label{srf:nextrank}
+Put $B_{n+1}=1$ by convention and fix $l\ge2$. On the locus
+\[
+                \dim\mathcal E_s<r,\qquad B_{r+1}(Y_s)<l
+\]
+the condition $N_r(Y_s)\ge l$ is constructible. Whenever
+it holds one can realize $l$ distinct maps by the projections
+from a smooth projective model of an entire component of a
+fibre of the $l$-fold difference map. These resolving models
+with their maps can be taken from finitely many finite type
+families. In particular the joint images have uniformly
+bounded degree for any fixed relative projective embedding.
+\end{theorem}
+\begin{proof}
+The specified locus is constructible by
+Theorem~\ref{srf:rankfamily}. Consider the proper difference
+map used there and again take the open off the diagonals and
+off the preimages of $\mathcal E$. Each coordinate projection
+is quasi-finite on the part of any fibre in this open.
+That part has dimension at most $r$, since an
+$(r+1)$-dimensional slice would witness $B_{r+1}\ge l$.
+For $r=n$ use quasi-finiteness directly.
+
+If a projective source gives the required list, its joint
+image meets the open and lies in a single difference fibre.
+The closure of this image is an entire $r$-dimensional
+component $D$, by the dimension bound and the assumed rank.
+The cohomology condition can be tested on any smooth projective
+resolution $\widetilde D$ of this component. Indeed resolve the
+rational lift of the original source to obtain a smooth projective
+model dominating $\widetilde D$. Pullback from $\widetilde D$ to
+that model is injective. To see this, cut a generically finite
+multisection, resolve it, and compose pullback with trace. The
+composite is multiplication by the nonzero degree. Equality on the
+original source therefore forces equality on $\widetilde D$.
+Conversely its projections themselves furnish the required list
+whenever they pass the test.
+
+As in Theorem~\ref{srf:finitepoly}, stratify the target of
+the proper difference map, passing to finite covers on each
+stratum to label geometric fibre components. One can arrange
+simultaneous smooth projective resolving models of those
+components on the strata. Indeed one first chooses the
+components and resolutions at a geometric generic point,
+descends these finite data to a finite extension, and spreads
+out over an open of the normalization in that extension.
+After shrinking, geometric integrality, smoothness of the
+models, and the birational isomorphisms on dense opens
+persist. The components exhaust the fibres and none is
+contained in another after further shrinking by constructibility.
+Noetherian induction treats the complement. We may refine
+all parameter spaces into smooth connected strata. Meeting the
+specified open is constructible. Equality of pullbacks from
+$Y_s$ is locally constant on each such smooth projective
+family by transport. Taking the images of these tests in $S$
+proves constructibility and gives the asserted families.
+Flat stratification of the joint images supplies the degree
+bound.
+\end{proof}
+
+\begin{proposition}\label{srf:surfconst}
+For smooth projective families with $n\le2$ the function
+$s\mapsto N(Y_s)$ is constructible with finite range.
+In any dimension, each finite threshold locus
+$\{s:N_r(Y_s)\ge l\}$ is a countable union of constructible
+sets.
+\end{proposition}
+\begin{proof}
+For the last assertion it suffices to consider smooth
+projective $r$-dimensional sources. Resolve and cut by
+general hyperplanes to preserve the ranks, distinctness and
+equalities. For a fixed projective embedding dimension
+and a fixed Hilbert polynomial use the relative Hilbert
+scheme in $\mathbb P^m_S\times_S\mathcal Y^l_S$, taking the
+open of smooth connected $r$-dimensional members. Every list
+occurs by embedding the source and taking the joint graph.
+Dimensions of projection images and distinctness are
+constructible conditions. Equality of the cohomological
+pullbacks is locally constant on this open by transport
+of smooth proper families. Taking images and allowing all
+embedding dimensions and Hilbert polynomials proves the
+countable assertion.
+
+For $N$ restrict to the complement of its closed infinite
+locus. There $a_s$ is finite. We first note in any dimension
+that
+\[
+                             N(Y_s)\ge B_n(Y_s).
+\]
+Indeed a finite list in the rank-$n$ degree-one problem can
+be taken on a smooth projective $n$-fold $X$, and the
+composites to the Albanese differ by translations. Thus for
+an ample class $h$ pulled up from the Albanese the pullbacks
+by the maps $f_i$ all equal a single class $M$, and their
+degrees coincide. Take the normalized joint image of the
+list in place of $X$. It maps finitely to each copy of $Y_s$,
+since all maps contract the same curves and the joint image
+has no such contracted curve. Now $M$ is ample. A general
+complete intersection curve for a very ample multiple of
+$M$, followed by normalization, has the same pushforward
+class for all maps by the projection formula. It retains
+distinctness and the degree-one equalities. This proves
+the inequality, also for $n=1$ by taking the domain curve.
+
+For $n=1$ it follows that $N=B_1$. For $n=2$ the threshold
+$N\ge l$ holds automatically where $B_2\ge l$. Where
+$B_2<l$ apply Theorem~\ref{srf:nextrank} in rank one.
+The uniform bound from Theorem~\ref{srf:rankfamily}
+finishes the proof.
+\end{proof}
+
+\subsection{Imposing translated subvarieties}
+We will build target varieties containing just the desired pairs of
+translates. To rule out extra pairs, sample several points on a
+hypothetical translated curve and count the conditions they impose
+on the defining equations. A separate tangent-space count keeps the
+complete intersection smooth, even when it must contain an
+infinitesimal thickening.
+
+\begin{lemma}[Complete intersections with a prescribed subscheme]
+\label{srf:prescribed}
+Let $A$ be an abelian variety of dimension $q\ge2n+1$,
+let $P$ be a smooth connected projective variety, possibly
+a point, and put $M=A\times P$, $m=\dim M$. Fix a very
+ample line bundle $L$ on $M$. Let $Z\subset M$ be a closed
+subscheme whose reduced support is a disjoint union of smooth
+subvarieties, each projecting isomorphically to a subvariety
+of $A$, with disjoint projected images. On a component of
+dimension $d$ suppose that
+\[
+                   d+\dim T_z Z\le n
+                   \quad\text{at every point }z.
+\]
+Here $T_z Z$ is the Zariski tangent space of the prescribed subscheme, including its possibly nonreduced structure. Replacing $Z$ by its support in this inequality would miss conditions on the first derivatives of the defining sections.
+Assume also that projection to $A$ is injective on each
+$T_z Z$. For $b$ sufficiently large a general intersection $Y$ of
+$m-n$ members of $|\mathcal I_Z L^b|$ has the following
+properties.
+\begin{enumerate}
+\item It is a smooth connected $n$-fold, with all successive
+partial intersections smooth, and projection $Y\to A$ is a
+closed immersion.
+\item After identification with its image in $A$, if an
+integral curve $C$ and $C+t$ lie in $Y$ for some $t\ne0$,
+then both lie in the projected support of $Z$.
+\end{enumerate}
+The same degree suffices in any fixed finite type flat
+projective family of such data with $M,L$ fixed.
+\end{lemma}
+\begin{proof}
+Put $c=m-n$ and $k=q+1$. For large $b$ the system generates
+$\mathcal I_Z L^b$. At a point of the support with
+$\dim T_zZ=u$, the possible differentials fill the
+$(m-u)$-dimensional annihilator of $T_zZ$. For $c$ sections
+the rank drop has codimension $m-u-c+1=n-u+1>d$.
+Stratifying by $u$ and using incidence gives smoothness
+there, also for every shorter initial list. Away from the
+support use Bertini. The successive intersections are
+connected by the ample hyperplane theorem. For large $b$
+the system also prescribes values independently at every
+list of at most $2k$ distinct points off $Z$, and separates
+first jets there. Indeed multiply generators of
+$\mathcal I_Z L^{b_0}$ by products of hyperplanes as in
+Lemma~\ref{cor:alltranslates}. For first jets multiply a
+generator nonzero at the point by a very ample system.
+Relative generation and cohomology and base change give a
+uniform $b_0$ after a finite subdivision in the family case.
+
+Two distinct points off $Z$ above a common point of $A$
+vary in dimension $2m-q$ and impose $2c$ independent
+conditions on the tuple. If the first is on a component of
+$Z$ of dimension $d$, the parameters have dimension
+$d+m-q$ and the second point imposes $c$ conditions.
+The respective differences are $2n-q<0$ and $d+n-q<0$.
+Pairs on the support are already separated. A vertical
+tangent line off $Z$ varies with its point in dimension
+$m+(m-q)-1$, imposing $2c$ conditions. At a point on the
+support its parameter dimension is at most $d+m-q-1$ and
+it imposes $c$ differential conditions. Indeed no vertical
+line belongs to $T_z Z$ by the tangent hypothesis. The
+two differences are again negative. Thus
+projection is proper, injective on points and unramified,
+hence a closed immersion. Indeed at each closed image point
+the fibre consists of a single reduced point. For the finite
+map the unit therefore generates the direct image algebra
+as a module by Nakayama's lemma.
+
+Finally, for a proposed pair of curves as in the second
+assertion choose $k$ points on the first curve so that the
+resulting $2k$ projected points are distinct. This is
+possible because $t\ne0$ and the curves are positive
+dimensional. If both curves are generically off the
+support, use $k$ pairs in $M$ with a common difference $t$
+on projection to $A$. Their parameter dimension minus the
+conditions on sections is at most
+\[
+                   q+k(2m-q)-2kc=q+k(2n-q).
+\]
+If only the first curve is in the support, the same bound
+is $q+k(d+m-q)-kc=q+k(d+n-q)$. Interchanging the curves
+covers the remaining case. Each bound is strictly less
+than $k$. The existence of a curve would give a fibre of
+dimension at least $k$ over the tuple of sections. Thus
+the constructible bad locus has smaller dimension than
+the parameter space. These incidence bounds apply also
+to families, by the same constructible tests.
+\end{proof}
+
+\subsection{Arbitrary jumps of the finite values}
+A list of translates can disappear in the special fibre when the
+translates coalesce. A second, independent list can appear in that
+fibre if we require the special equations to vanish along it. We
+combine these operations in different dimensions and then check the
+stated counts on full cohomology by weak Lefschetz.
+
+\begin{theorem}[Two prescribed lists of optima]\label{srf:jumps}
+Let $r\ge1$, $n\ge2r+1$ and $q\ge2n+1$. Given any two
+nonincreasing lists of positive integers
+\[
+                  l_1\ge\cdots\ge l_r,\qquad
+                  m_1\ge\cdots\ge m_r ,
+\]
+there is a smooth projective family over a pointed smooth
+connected curve $(S,0)$ of smooth complete intersections
+in a fixed abelian $q$-fold. All fibres have dimension $n$
+and irregularity $q$. For $1\le j\le r$,
+\[
+       B_j(Y_s)=N_j(Y_s)=N_j^{\rm all}(Y_s)
+          =\begin{cases}
+                    l_j,&s\ne0,\\
+                    m_j,&s=0 .
+             \end{cases}
+\]
+For every larger rank up to $n$ the three optima are one.
+All the lower bounds are attained by closed immersions of
+smooth projective sources. In particular even where all the
+bounds are finite, neither direction of semicontinuity holds
+in general.
+\end{theorem}
+
+\begin{proof}
+\emph{Independent subvarieties.}
+Use $A=E\times A_0$ with $E$ elliptic. For each
+$1\le j\le r$ choose two smooth connected $j$-folds
+$T_j,T'_j$ in $A$. We may require that two of the chosen
+subvarieties, including a repeated choice, have at most
+zero-dimensional intersection after any relative translation,
+except for the identical subvariety and the zero translation.
+We may also require that their tangent spaces nowhere
+contain the fixed direction of $E$. To see this, take
+independent general complete intersections of high degree.
+For self-intersections use Lemma~\ref{cor:alltranslates}.
+For two different choices of dimensions $i,j$, the incidence
+with $k=q+1$ points as above has parameter dimension minus
+conditions at most $q+k(i+j-q)<k$, even allowing the zero
+translation. At a point of $A$ the values and derivatives in
+the $E$-direction impose $2(q-j)>q$ conditions for each
+chosen $j$-fold. All these requirements are finite in number.
+By initial translations the different subvarieties can be
+made disjoint, by dimension.
+
+\emph{Coalescing translations.}
+Use an open of $E$ about its origin as parameter curve $S$.
+For each $j$ take the divisor $\mathcal D_j\subset E\times S$
+given by the sum of the graphs of $s\mapsto [a]s$ for
+$0\le a<l_j$. This is finite flat of degree $l_j$ with
+special fibre $l_j[0]$. Map $T_j\times\mathcal D_j$ to
+$A\times S$ by addition in the first abelian factor.
+After shrinking about zero, this is a closed immersion.
+Indeed it is proper and quasi-finite since the added
+coordinate has only finitely many possible values in each
+fibre. On the special fibre it is injective on points and
+tangent spaces by the chosen direction of $E$, so is a
+closed immersion there. More explicitly, in a local parameter on
+$E$ the thickening $l_j[0]$ has one tangent direction when $l_j>1$.
+Addition sends this direction to the chosen direction in $A$, which
+lies outside $T_z T_j$. The differential is therefore injective
+even on the thickening. Together with pointwise injectivity this
+makes the map of the special fibre a closed immersion by the
+finite-map criterion in Lemma~\ref{srf:prescribed}. Surjectivity on
+structure sheaves persists near the special fibre by Nakayama's
+lemma and properness. The resulting subschemes for different $j$
+stay disjoint after shrinking.
+Write $\mathcal Z$ for their union. Over a punctured open
+its fibres consist of $l_j$ disjoint translates of each
+$T_j$. At the origin their reduced supports are single
+copies of the $T_j$, with tangent dimension at most $j+1$.
+
+At the special point alone add to $\mathcal Z_0$ a disjoint
+union of $m_j$ general translates of each $T'_j$, obtaining
+$Z_0^+$. This is possible by dimension. Use
+Lemma~\ref{srf:prescribed} with $M=A$ and $P$ a point.
+Its tangent inequality holds since $2j+1\le n$. In one
+sufficiently high degree take a general defining tuple
+for $Y_0$ through $Z_0^+$. To extend it, use the vector
+bundle of tuples of sections vanishing on $\mathcal Z$.
+It is locally free with formation commuting with base
+change in that degree by flatness and relative Serre
+vanishing. Our chosen tuple at zero belongs to this
+bundle. Extend it to a section general at the generic
+point. In a trivialization one may add a local parameter
+times a general constant tuple, since evaluation then
+ranges over the whole space at each point of a punctured
+open. The required conditions hold on a constructible
+set containing a dense open by the incidence calculations.
+Shrink the base again. The Jacobian criterion gives a
+smooth projective family through the chosen special fibre.
+
+\emph{Counting.}
+In each fibre any two distinct nonconstant maps with equal
+action on $H^1$ differ in $A$ by a nonzero translation.
+If their images have positive dimension, the argument
+of Lemma~\ref{srf:prescribed} puts both images in the
+prescribed union. Indeed if either image were generically
+outside it, a general curve in the image closure and its
+translate would violate that lemma. The independence of
+the chosen subvarieties forces the images into copies of
+the same $T_i$ or the same $T'_i$, with exactly the
+translation taking one copy to the other. A list of maps
+of rank $j$ therefore has length at most the largest
+number of copies of one chosen variety of dimension at
+least $j$.
+
+Conversely the inclusions of translated copies of a
+$j$-fold give the stated number of maps. Their pullbacks
+agree in all degrees because $H^a(Y_s)$ is induced by
+$H^a(A)$ for $a\le2j<n$ by weak Lefschetz, and translations
+act trivially on $A$. Larger degrees vanish on the source.
+If the bound is one, a smooth ample complete intersection
+of the required dimension always suffices. Weak Lefschetz
+also gives the irregularity assertion.
+\end{proof}
+
+\subsection{A failure of constructibility for full pullbacks}
+We next keep the answer to the degree-one test fixed. Two
+translated images will differ by prescribed line bundles in two
+projective coordinates. Equality on $H^2$ forces these bundles to
+have degree zero on certain curves, and the existence of such a
+curve will be equivalent to torsion of the parameter.
+
+\begin{theorem}[A torsion locus for the optimum]
+\label{srf:nonconstructible}
+Fix $r\ge1$, $n\ge2r+2$ and $q\ge2n+1$. Let $E$ be an
+elliptic curve. Over a nonempty Zariski open
+$S\subset\operatorname{Pic}^0(E)$ there is a smooth projective
+family of connected $n$-folds $Y_s$ of irregularity $q$,
+each embedded in a fixed abelian $q$-fold, such that
+\[
+     B_r(Y_s)=N_r^{\rm all}(Y_s)=2,\qquad
+     N_r(Y_s)=
+        \begin{cases}
+        2,&s\text{ is torsion},\\
+        1,&s\text{ is nontorsion}.
+        \end{cases}
+\]
+For all $s$ both $B_j(Y_s)$ and $N_j^{\rm all}(Y_s)$
+equal two for $1\le j\le r+1$ and one for $j>r+1$.
+Also $N_j(Y_s)$ is two for $j<r$ and one for $j>r$.
+In particular the
+full optimum with projective sources need not be constructible,
+even in rank one and even among targets with a common
+finite bound for all nonconstant maps.
+Thus the strict inequality in Theorem~\ref{srf:nextrank}
+cannot in general be replaced by $B_{r+1}(Y_s)\le l$.
+\end{theorem}
+
+We give the construction in three steps. All subsequent
+shrinkings of $S$ are by nonempty Zariski opens.
+
+\begin{lemma}[Two divisor tests on a surface]\label{srf:twodivisors}
+Over such an open $S$ there is a smooth projective family
+of connected surfaces $P_s$ with two line bundles $H,D$
+on the family such that
+\[
+ \begin{split}
+  &\text{some integral curve }\Gamma\subset P_s
+         \text{ has }\deg_\Gamma H=\deg_\Gamma D=0\\
+  &\hspace{36mm}\Longleftrightarrow\quad s\text{ is torsion}.
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+Write $L_s$ for the degree-zero line bundle corresponding
+to $s$. We need curves on which $L_s$ becomes trivial and must
+exclude two obvious curves that exist for every $s$. Start with the
+Poincar\'e bundle and form
+\[
+         R_s=\mathbb P_E(\mathcal O_E\oplus L_s)
+\]
+in the quotient convention, with tautological bundle $H_0$.
+Let $C_0,C_\infty$ be the two disjoint sections of the
+coordinate quotients. Both are numerically equivalent to
+$H_0$, since the sections are cut out by the two coordinate
+maps to the tautological quotient and $\deg L_s=0$.
+Thus $C_i^2=0$, $H_0 C_i=0$ and $H_0$ has degree one on a
+ruling fibre.
+
+A curve other than these sections of $H_0$-degree zero
+must be disjoint from both and dominate $E$. Its
+normalization is a finite cover of $E$ on which the two
+coordinate maps to the tautological quotient are both
+isomorphisms. Consequently the pulled-back $L_s$ is trivial,
+so $L_s$ is torsion by the norm. Conversely for torsion
+$L_s$ a finite isogeny trivializes it. A constant section
+of the pulled-back ruled surface away from the two coordinate
+sections then gives such a curve on $R_s$.
+
+We must exclude the two sections themselves without
+excluding the other curves. Take a sufficiently positive
+relatively very ample line bundle $M$ on the family of
+ruled surfaces. On each of the disjoint relative sections
+choose a section of $M$ with simple zeros and lift the
+pair of squares to a section of $M^2$ on the total family.
+Here one can first choose over the generic point and then
+spread out. In large enough degree
+$M^2(-C_0-C_\infty)$ is fibrewise generated and has vanishing
+first cohomology, by relative Serre vanishing. The restrictions
+therefore lift simultaneously. A general lift is smooth off
+the two sections by Bertini, and at each simple zero of
+the chosen sections one can require a nonzero normal
+derivative. Indeed varying the lift by the sections of
+$M^2(-C_0-C_\infty)$ gives an arbitrary value of that
+derivative at any one zero. These are finitely many open
+conditions on the geometric generic fibre. They hold
+simultaneously and persist after shrinking by properness.
+
+Use this branch divisor and root $M$ for a smooth double
+cover $\pi_s:P_s\to R_s$. The fibres are connected since
+the branch is nonempty and reduced. The inverse image of
+each $C_i$ is a pair $C_i^+,C_i^-$ of sections over $C_i$,
+defined in the family by the chosen square root and its
+negative. They cross transversely at the simple zeros, by
+the local equations on the double cover. In parameters
+$x,t$ with $C_i=(x=0)$ the equation is
+$z^2=t^2+x a(x,t)$ at a zero, where $a(0,0)\ne0$.
+Thus $t,z$ are parameters upstairs and the two branches
+are $z=t$ and $z=-t$. With
+$d_i=\deg_{C_i}M>0$ this gives
+\[
+       C_i^+ C_i^-=d_i,\qquad (C_i^\pm)^2=-d_i .
+\]
+Indeed their sum pairs to zero with each by the projection
+formula. Pairs over the two different sections are disjoint.
+Take
+\[
+               H=\pi^* H_0,\qquad
+               D=\mathcal O(C_0^++C_\infty^+).
+\]
+On both components the first degree is zero, whereas the
+second degree is $-d_i$ on $C_i^+$ and $d_i$ on $C_i^-$.
+A curve of $H$-degree zero outside these four curves
+projects finitely onto one of the other curves just described
+on $R_s$. Conversely all components lying over any such
+curve are disjoint from the four curves and have both degrees
+zero. This proves the equivalence.
+\end{proof}
+
+\begin{lemma}[A finite cover embedded in an abelian variety]
+\label{srf:finiteauxiliary}
+Let $V$ be a smooth connected projective $d$-fold and $A$
+an abelian variety of dimension $q>2d$. There is a smooth
+connected projective $d$-fold $T$ with a finite surjection
+$T\to V$ and a closed immersion $T\hookrightarrow A$.
+One can require that the intersection of $T$ with every
+nonzero translate of $T$ in $A$ have dimension at most
+zero. The construction works over a nonempty open in any
+smooth projective family of such $V$ over an integral base.
+\end{lemma}
+\begin{proof}
+Take $q$ general sufficiently ample equations in $A\times V$.
+Lemma~\ref{srf:prescribed} with empty prescribed subscheme,
+applied with target dimension $d$, gives the assertion about
+the immersion and intersections. To ensure finiteness over
+$V$ take $k>d$ distinct points on a proposed positive
+dimensional fibre of the intersection. Above a given
+point of $V$ they vary in dimension $kq$, and vanishing
+imposes $kq$ independent conditions on the tuple, by
+interpolation in high degree. Including the point of $V$
+leaves dimension at most $d$ in excess of the parameter
+space dimension. A positive-dimensional fibre would give
+at least $k$ dimensions of choices over the tuple of
+equations. Thus a general tuple gives a proper quasi-finite
+map to $V$, surjective by dimension. All conditions hold
+geometrically for a general tuple. The same incidence
+bounds over the generic point, followed by shrinking, give
+the family assertion. In particular a tuple over the
+function field exists, since it is an infinite field and
+the good set contains a nonempty open in a vector space.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{srf:nonconstructible}]
+\emph{The two subvarieties.}
+Set $V_s=P_s\times\mathbb P^{r-1}$, of dimension $r+1$.
+Apply Lemma~\ref{srf:finiteauxiliary} over an open of $S$,
+using a fixed abelian $q$-fold $A$. We obtain
+\[
+          T_s\hookrightarrow A,\qquad
+          T_s\xrightarrow{\ \gamma_s\ }V_s
+                      \xrightarrow{\ \operatorname{pr}_1\ } P_s .
+\]
+Write $\sigma_s=\operatorname{pr}_1\gamma_s$.
+Choose $t\in A(\mathbb C)$ so that $T_s$ and $T_s+t$ are
+disjoint after shrinking. Such a $t$ exists because
+$\dim(T_s-T_s)\le2r+2<q$, and incidence with the difference
+is closed by properness. Concretely one can first choose
+one closed fibre and choose $t$ outside its difference
+variety, then shrink about that fibre.
+
+Choose two sufficiently positive relatively ample line
+bundles $L_1,L_2$ on the family of the $T_s$. Obtain two
+graphs in a fixed product
+\[
+                   M=A\times\mathbb P^a\times\mathbb P^b .
+\]
+The first projects to $T_s$ in $A$ and uses $L_1,L_2$ for
+its two projective coordinates. The second projects to
+$T_s+t$ and uses respectively
+\[
+                 L_1\otimes\sigma_s^*H,\qquad
+                 L_2\otimes\sigma_s^*D .
+\]
+The four systems may be taken generated after shrinking,
+and their spaces of sections trivialized over the open.
+The two lists for each projective factor can be made the
+same length by adding zero coordinates. Thus both graphs
+are defined on the same family, before translating in $A$.
+
+\emph{The ambient family.}
+Use Lemma~\ref{srf:prescribed} with the disjoint union of
+the two graphs. Its dimension inequality holds because
+$2(r+1)\le n$. Take a general tuple over the function
+field followed by a further shrinking. Its complete
+intersection $Y_s$ is smooth connected of dimension $n$
+and embeds in $A$. For $j\le2r<n$ weak Lefschetz gives
+\[
+                  H^j(M,\mathbb Q)\simeq H^j(Y_s,\mathbb Q).
+\]
+In particular $H^1(Y_s)=H^1(A)$ and the irregularity is
+$q$. For any two distinct maps of positive rank with
+the same $H^1$-action, their projections to $A$ differ by
+a nonzero translation. The only possibility is the pair of
+prescribed graphs, in one order or the other, composed
+with a common map to $T_s$. Indeed the incidence lemma
+puts both images in the graphs, and the intersection
+property of $T_s$ forbids any other translation. The
+projections to $A$ are closed immersions, so the two maps
+to $T_s$ agree. This proves the upper bounds for $B_j$,
+and the corresponding lower bounds follow by restriction
+to subvarieties of $T_s$.
+
+\emph{The full pullback.}
+Suppose a pair occurs in rank $r$ with equal full pullback
+from a projective source. Write $u:X\to T_s$ for the
+common map. The hyperplanes of the two projective factors
+give
+\[
+                   c_1(u^*\sigma_s^*H)=
+                   c_1(u^*\sigma_s^*D)=0
+                       \quad\text{in }H^2(X,\mathbb Q).
+\]
+The image of $\sigma_s u$ has positive dimension. Otherwise the
+$r$-fold $u(X)$ would map finitely under $\gamma_s$ into one copy
+of $\mathbb P^{r-1}$. Every integral curve in $\sigma_s u(X)$ is
+dominated by a curve in $X$, obtained by taking a multisection over
+it. The displayed equalities give zero degrees on the latter curve.
+Dividing by the degree of the multisection gives zero for both
+degrees downstairs. Lemma~\ref{srf:twodivisors} forces $s$ to be
+torsion.
+
+Conversely at a torsion parameter take a curve $\Gamma$
+as in that lemma. Take a component over
+$\Gamma\times\mathbb P^{r-1}$ under $\gamma_s$ dominating
+this product and resolve it. Both first Chern classes
+vanish on the resolution, since the maps to $\Gamma$
+factor through its normalization and both degrees are
+zero. The two composite maps from this smooth projective
+$r$-fold into $Y_s$ now agree on all ambient cohomology
+by K\"unneth and translation invariance. Weak Lefschetz
+gives equality in all degrees up to $2r$, and the higher
+degrees vanish on the source. This proves the asserted
+formula for $N_r$.
+
+In every smaller rank use a resolution of a subvariety of
+a fibre of $\sigma_s$, which has dimension $r-1$. The
+pullbacks of both line bundles are trivial. At rank $r+1$
+a projective witness would force both degrees to vanish
+on every curve in $P_s$, impossible over a ruling fibre
+of $R_s$. For arbitrary sources take a smooth affine dense open in
+$T_s$ trivializing the pullbacks of $H$ and $D$. On that open the
+two maps agree through degree $2r+1<n$ by weak Lefschetz and the
+ambient ring generators. In higher degrees the cohomology of the
+open vanishes, since it is noncompact, smooth, connected and of
+complex dimension $r+1$. Restricting to subvarieties gives
+$N_j^{\rm all}=2$ for every $j\le r+1$. Finally the torsion
+points of any nonempty open of $\operatorname{Pic}^0(E)$
+form an infinite set with infinite complement. On an
+irreducible algebraic curve such a set is not constructible.
+\end{proof}
+
+\begin{corollary}[Degree of the smallest witnessing image]
+\label{srf:witnessdegree}
+In the family of Theorem~\ref{srf:nonconstructible} fix a
+relative polarization $J$ of $\mathcal Y$. At a torsion
+point $s$ of order $m_s$ let $\delta_s$ be the smallest
+$J_s$-degree of the image of one of two distinct rank-$r$
+maps with a common projective source and equal full
+pullback. There are positive constants $c,C$, independent
+of $s$, such that
+\[
+                         c m_s\le\delta_s\le C m_s .
+\]
+In particular a uniform bound of two on the number of maps
+does not imply a uniform degree bound for the images needed
+to realize that number.
+\end{corollary}
+\begin{proof}
+Write $Z\subset T_s$ for the common $r$-dimensional image
+before the two graph embeddings. Its projection to $P_s$
+is an integral curve $\Gamma$. Indeed we have seen that
+positive dimension is necessary and that every curve in
+the projection has both degrees zero, which rules out
+the entire surface. Thus $\Gamma$ maps onto a curve
+$C'\subset R_s$ of $H_0$-degree zero different from the
+two coordinate sections. The norm argument of
+Lemma~\ref{srf:twodivisors} shows that $m_s$ divides the
+degree of $C'\to E$. The map
+$Z\to\Gamma\times\mathbb P^{r-1}$ is finite onto this
+product by dimension. It follows that the composite
+\[
+                      Z\longrightarrow E\times\mathbb P^{r-1}
+\]
+is finite of degree at least $m_s$.
+
+Let $F$ be the pullback to the family of the $T_s$ of the
+exterior tensor product of a degree-one bundle on $E$ and
+the hyperplane bundle on $\mathbb P^{r-1}$. Write $J_i$
+for the pullback of $J$ by either graph. For one integer
+$b>0$ both $bJ_i-F$ are relatively ample, in additive
+notation, since both $J_i$ are relatively ample. Thus
+\[
+                     b^r J_i^r Z\ \ge\ F^r Z\ \ge\ r m_s
+\]
+by nefness and the projection formula.
+
+For the opposite bound the choice of a trivialization of
+$L_s^{m_s}$ gives a finite \'etale cover of $E$ of degree
+$m_s$ trivializing $L_s$, by the algebra
+$\bigoplus_{i=0}^{m_s-1}L_s^i$. It is connected since the
+nontrivial summands have no sections. A constant section
+off the two coordinate sections after this base change
+gives a curve $C'\subset R_s$ as above, of degree exactly
+$m_s$ over $E$ by divisibility. Numerically
+$C'\equiv m_s C_0$, by pairing with $H_0$ and a ruling
+fibre in the ruled surface. The pullback of this effective
+Cartier divisor by
+\[
+                   T_s\xrightarrow{\sigma_s}P_s
+                       \xrightarrow{\pi_s}R_s
+\]
+is therefore numerically $m_s$ times the pullback of $C_0$.
+Any component dominating $C'$ gives, after resolution, a
+pair of maps as in Theorem~\ref{srf:nonconstructible}.
+Its $J_i^r$-degree is bounded by that of the whole divisor.
+The intersection numbers with the pullback of $C_0$ are
+constant in the smooth projective family. This gives the
+upper bound.
+\end{proof}

@@ -1,0 +1,248 @@
+\section{Branch divisors and logarithmic growth}
+\label{cor:branchgrowth}
+\roadmap{If pair degrees are bounded, how fast can the number of
+connected components grow with the degree of the finite part?}
+{We use the cover given by the pair criterion to attach a
+translated branch divisor to each map. Adjoining a field that
+introduces a new branch prime at least doubles the compositum degree.
+Lifting the connected stabilizer of the divisor then bounds
+the number of components giving the same ramification data.}
+
+Return to an arbitrary normal complex projective target $Y$
+of positive dimension and assume only $J_2(Y)<\infty$.
+Use the diagram of
+Theorem~\ref{cor:paircriterion} obtained from $N$ in its proof.
+Write $B=B_p$ using ordinary composition of automorphisms in
+this section, and $F=\operatorname{Aut}(T/Q)$. Normalize the
+dominating component of the fibre product, writing
+\[
+ \begin{array}{ccc}
+ W &\xrightarrow{\ u\ }& Y\\
+ {\scriptstyle v}\downarrow &&\downarrow{\scriptstyle q}\\
+ T &\xrightarrow{\ p\ }& Q .
+ \end{array}
+\]
+The generic fibre product is integral. In fact $H$ maps
+onto $NH/N$, so the Galois extension for $T$ is linearly
+disjoint from $K=\mathbb C(Y)$ over $\mathbb C(Q)$.
+Thus $u$ is Galois with group $F$, acting compatibly on
+$W$ and $T$, and $v$ has degree $e=\deg q$.
+
+Let $D=\bigcup_{j=1}^k D_j$ be the reduced divisorial branch
+locus of $v$ on $T$. This is $F$-invariant. Set
+\[
+ C=\operatorname{Stab}_B(D)^0,\qquad
+ t=\min\left\{|J|:\ J\subseteq\{1,\ldots,k\},\
+          \left(\bigcap_{j\in J}\operatorname{Stab}_B(D_j)\right)^0=C
+                   \right\}.
+\]
+The empty intersection is $B$. Connected groups cannot
+permute the finitely many components nontrivially, so this
+minimum exists. In particular $t=0$ means $B^0$ preserves
+the branch divisor. The integer $t$ here refers to this
+diagram.
+
+For $d\ge1$ put
+\[
+   c_Y(d)=\max_f\#\pi_0(\mathcal R_f),\qquad
+   C_Y(d)=\max_{1\le l\le d}c_Y(l),
+\]
+where the first maximum uses surjections from normal
+projective sources with finite part of degree $d$. The
+bounds that follow justify use of the maximum.
+
+\begin{theorem}[A bound from the moving divisors]
+\label{cor:loggrowth}
+For a constant $A_Y$ independent of the source and degree,
+\[
+                   c_Y(d)\le A_Y\,(1+\log d)^t .
+\]
+The following are equivalent.
+\begin{enumerate}
+\item $J_\infty(Y)$ is finite.
+\item The numbers $c_Y(d)$ are bounded independently of $d$.
+\item The divisor $D$ has finite orbit under $B$, or
+equivalently $t=0$.
+\end{enumerate}
+If $t>0$ then $e\ge2$, $r=J_2(Y)\ge2$ and
+\[
+            C_Y(d)\ \ge\ 1+\max\{\lfloor\log_r d\rfloor,
+                                 \lfloor\log_e(d/|F|)\rfloor\}.
+\]
+These conclusions allow uniruled targets.
+\end{theorem}
+
+\subsection{The finite amount of ramification available}
+
+The source may have arbitrarily many branch primes. We need
+only those visible in the degree-$e$ intermediate covers
+arising from the pair criterion. By Stein reduction fix a
+finite $f:S\to Y$ of degree $d$ from a normal variety.
+Use the first marking to take the normalization $S'$ in
+$\mathbb C(S)\mathbb C(T)$, with maps $a:S'\to S$ and
+$z:S'\to T$. The first map is Galois with group $I\le F$,
+the image of the source group on $\mathbb C(T)$. The
+second is finite of degree $ed|I|/|F|\le ed$, by comparing
+degrees in $pz=qfa$.
+
+For each $g\in R_f$ there is an element $b\in B$, unique
+up to left multiplication by $F$, with
+\[
+                 qga=pbz .
+\]
+Indeed the embedding giving $qg$ acts on $\mathbb C(T)$
+through an automorphism since $N$ is normal in $G$.
+Uniqueness modulo $F$ follows from the Galois property
+and dominance of $z$. The maps $ga$ and $bz$ give a finite
+map $w:S'\to W$ by normality. In particular $z$ factors
+as $b^{-1}v w$. The intermediate field $L_b$ in
+$\mathbb C(S')/\mathbb C(T)$ thus obtained has degree $e$.
+Its branch divisor is precisely $b^{-1}D$. Replacing $b$ by
+$\gamma b$ for $\gamma\in F$ changes the lift but keeps this
+divisor unchanged, since $\gamma$ preserves the full union $D$.
+
+\begin{lemma}\label{cor:ramaccount}
+The union of all the $b^{-1}D$ arising on this source has
+at most $k\lfloor\log_2(ed)\rfloor$ prime components. The
+divisor $b^{-1}D$ is constant on each connected component
+of $\mathcal R_f$.
+\end{lemma}
+\begin{proof}
+Select intermediate fields successively, each introducing
+a branch prime not yet in the union. Their compositum is
+unramified at every prime omitted so far. This follows by
+tensoring the finite \'etale algebras over the local
+discrete valuation ring and taking a factor. A subfield of
+that compositum is also unramified at such a prime, by
+multiplicativity of ramification indices and separability
+of residue extensions. Thus each selected field strictly
+enlarges the compositum, increasing its degree by a factor of
+at least two. Its final degree is at most $ed$, and each
+step contributes at most $k$ primes. This proves
+the first assertion, including when $D$ is empty.
+
+For the second, the map
+\[
+           F\backslash B\longrightarrow\mathrm{Mor}(S',Q),
+                      \qquad Fb\longmapsto pbz
+\]
+is a closed immersion by the same proof as in
+Theorem~\ref{cor:jointtable}. Hence $g\mapsto qga$ determines
+a morphism from the reduced fibre to $F\backslash B$.
+Each specified value of $b^{-1}D$ cuts out a closed set
+there, since a divisor stabilizer is closed and $D$ is
+$F$-invariant. There are only finitely many possible
+values by the first assertion. This gives a closed and
+open partition.
+\end{proof}
+
+\subsection{Uniform control for one branch divisor}
+
+We must still control the maps whose branch data agree.
+The connected stabilizer $C$ need not act on the chosen
+cover directly. We first construct a finite cover of $C$
+that does act, and then impose descent back to $S$.
+
+\begin{lemma}\label{cor:liftbranch}
+There is a connected algebraic group $\widetilde C$ acting
+on $W$ and mapping onto $C$ by a finite homomorphism, with
+$v$ equivariant.
+\end{lemma}
+\begin{proof}
+Over $T_{\rm reg}\setminus D$ the cover is finite \'etale by
+purity \cite{cor:purity}. Each $b\in C$ acts on this open
+by a map homotopic to the identity, by a path in $C$.
+The pulled back cover is thus isomorphic to the original
+one, algebraically by Riemann existence \cite{cor:ret}.
+Every resulting lift extends by normality to $W$.
+The scheme of pairs $(b,\beta)$ with
+$v\beta=bv$ is finite over $C$ by
+Proposition~\ref{gen:finite-post} for maps from $W$.
+The lifts are automorphisms, either by the extension
+description or by degree and normality. This scheme is an
+algebraic group. Its identity component still maps onto
+$C$, since the map is finite surjective and $C$ connected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:loggrowth}]
+Choose a subset $J$ achieving $t$. Specify the ordered
+primes $b^{-1}D_j$ for $j\in J$. By
+Lemma~\ref{cor:ramaccount} there are at most
+\[
+                 (1+k\lfloor\log_2(ed)\rfloor)^t
+\]
+choices. For each choice all possible $b$ lie in a fixed
+finite number of cosets of the form $C b_0$,
+by the definition of $t$ and finiteness of the component
+group of the stabilizer intersection.
+
+An individual prime $b^{-1}D_j$ can depend on the choice
+of representative of $Fb$. We count all the ordered choices,
+which can only increase the upper bound.
+For one such translate, maps $w:S'\to W$ lifting $bz$
+lie in at most $e$ orbits under $\widetilde C$. Indeed move
+$b$ to $b_0$ by a lift from Lemma~\ref{cor:liftbranch}.
+The map $b_0z$ has at most $e$ lifts by the degree of $v$.
+In each orbit contributing to $R_f$, take $w_0$ for which
+$uw_0$ descends along $a$. There is a homomorphism
+$\rho:I\to F$ with $w_0\gamma=\rho(\gamma)w_0$ by the
+Galois property of $u$. For $\beta\in\widetilde C$ descent
+of $u\beta w_0$ is equivalent to
+\[
+                         \beta\rho(I)\beta^{-1}\subseteq F
+                          \quad\text{in }\operatorname{Aut}(W).
+\]
+Necessity follows by dominance and uniqueness of the deck
+transformation, and sufficiency by the finite quotient.
+The locus is a union of at most $|F|^{|F|}$ translates
+of the centralizer of $\rho(I)$ in $\widetilde C$. There
+are only finitely many subgroups of $F$, hence a uniform
+bound on the number of connected components of these
+loci. Each component gives an algebraic family of descended
+maps by the same quotient property over the parameter
+scheme. The pair criterion puts every member in $R_f$,
+because $qfa=pz$ and the other composite has the form
+$pbz$. The image of each connected parameter space lies in
+one connected component of $\mathcal R_f$. These images
+cover its closed points, which proves the upper estimate.
+
+If $t=0$, all the fields obtained from the maps $b^{-1}v$
+inside a fixed algebraic closure of $\mathbb C(T)$ form a
+finite set. Indeed there are finitely many translates
+$C b_0$ and all the lifts within one are isomorphic covers
+of $T$ by Lemma~\ref{cor:liftbranch}. A finite field extension
+has only finitely many embeddings. Their compositum has
+bounded degree. Every finite joint field after adjoining
+$\mathbb C(T)$ lies in this compositum by the factorization
+through $W$. This proves $J_\infty(Y)<\infty$.
+
+If $t>0$, there are arbitrarily many distinct divisors
+$b^{-1}D$, and $e\ge2$. Start with $b_1=1$ and take $s-1$
+more elements with distinct divisors. Over $\mathbb C(T)$
+form the compositum of one field for each cover $b_i^{-1}v$.
+The degree is at most $e^s$, and its normalization over $T$
+has $s$ projections to $W$. Composing with $u$ gives maps to
+$Y$ with equal pure pullbacks. The first map has degree at
+most $|F|e^{s-1}$. One can also normalize $Y$ in the
+subfield generated by the $s$ image fields. This gives
+degree at most $r^{s-1}$ by \eqref{cor:jointformula}.
+All the indicated maps descend, by the finite projections
+of the normalized joint image. In both constructions, on
+adjoining $\mathbb C(T)$ by the original marking the
+equalities $qg_i a=pb_i z$ persist. Thus the different
+divisors distinguish $s$ connected components by
+Lemma~\ref{cor:ramaccount}. Since $s$ is arbitrary, the
+uniform component bound fails. In particular $r\ne1$ since
+$r=1$ forces $J_\infty(Y)=1$. Taking the largest $s$
+allowed by either estimate proves the lower bound.
+Together with Theorem~\ref{cor:jointtable} this proves
+all equivalences.
+\end{proof}
+
+\begin{remark}
+The upper bound uses the number of independent conditions
+needed to fix the branch divisor up to connected components.
+The exponent need not be asserted optimal for a given
+diagram. The next construction realizes every nonnegative
+integer exponent, with exact dependence on the degree.
+\end{remark}

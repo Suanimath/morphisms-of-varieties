@@ -1,0 +1,142 @@
+\section{Semilinear flags and their dimensions}\label{cor:lrflagsec}
+\roadmap{How large is the space of stable subspaces that induce one fixed Littlewood--Richardson sequence?}
+{We separate the finite choices in the bijective part and build the nilpotent flag backwards. At each step the quotient type prescribes intersection dimensions with a kernel flag. A Frobenius base change makes these flags into vector subbundles and gives a parametrization by open subsets of Grassmann bundles.}
+
+For a partition $d$ in decreasing order set
+\[
+      N(d)=\sum_{i\ge1}(i-1)d_i
+          =\sum_{s\ge1}\binom{d'_s}{2},\qquad
+      D(d)=\sum_{s\ge1}(d'_s)^2=|d|+2N(d).
+\]
+For a triple allowed in Theorem~\ref{cor:lrcomposition} put
+$e(a,b;c)=N(c)-N(a)-N(b)$. This dimension function on a
+triple is distinct from the earlier exponent of geometric
+multiplicity of a field extension. In the flag calculation
+$A,B$ are arbitrary nonnegative integers, $C=A+B$ and $V$
+has dimension $C$. Both nilpotent and bijective summands of
+operators on $V$ will matter.
+
+For ordinary linear nilpotent operators the description of
+components by tableaux is classical. See
+\cite[Theorem~4.3 and Proposition~4.4]{pw:vL} and the
+discussion of varieties of embeddings in \cite{pw:KS}.
+We give the semilinear calculation so that the role of the bijective
+summand and the restriction to projective factorizations are
+explicit. For decomposition of additive polynomials in one
+variable over finite fields see \cite{pw:GGZ}.
+
+\subsection{Subspaces with a given sequence}
+
+Fixing the intermediate quotient types is stronger than
+fixing only the types of a subspace and its quotient. The
+point of the next lemma is that one sequence and one
+bijective subspace give an irreducible locus. We use its
+reduced structure throughout.
+
+\begin{lemma}\label{cor:lrflags}
+Fix a $p$-semilinear $T$ on $V$ of type $c$. Suppose that
+$|a|\le A$, $|b|\le B$ and $\mathrm{LR}(a,b;c)>0$. Write
+\[
+                V=V_{\rm nil}\oplus V_{\rm bij}
+\]
+for its nilpotent and bijective summands. Fix one allowed
+sequence $\gamma$ and one stable subspace
+$W_{\rm bij}\subset V_{\rm bij}$ of dimension $B-|b|$.
+The locus of $T$-stable $B$-planes $W$ with this bijective
+part, type $b$ on $W$ and type $\gamma^i$ on $V/T^iW$
+for each $i$, is nonempty, locally closed, irreducible and
+of dimension $e(a,b;c)$. It admits a dominant rational map
+from $\mathbb A^{e(a,b;c)}$ inducing a finite purely
+inseparable extension of function fields.
+\end{lemma}
+\begin{proof}
+Every stable subspace splits as the direct sum of its two
+parts by applying the stabilized image and kernel to the
+restriction. The bijective part has a basis in the
+$\mathbb F_p$-space of fixed vectors, as in
+Lemma~\ref{cor:semilinear}. It can be prescribed arbitrarily
+among such subspaces. For the nilpotent part existence follows
+from the module construction over $\mathbb F_p[\pi]$ and the
+uniqueness of the chain type. For the rest of this proof
+discard the bijective blocks from $V$ and $W$.
+
+Write $W_i=T^iW$. Start with $W_q=0$ for $q\ge b_1$
+(take $b_1=0$ if $b$ is empty), and choose $W_{i-1}$
+after $W_i$ in descending order. In $E=V/W_i$ the choice
+amounts to
+\[
+ U=W_{i-1}/W_i\subset\ker\bar T,\qquad
+ \dim U=m_i=b'_i,\qquad
+ \operatorname{type}(E/U)=\gamma^{i-1},
+\]
+with the additional open condition $T W_{i-1}=W_i$. Indeed
+the containment is built in, and equality is maximal rank.
+The operator $\bar T$ on $E$ has type $\gamma^i$.
+Set
+\[
+  g_s=(\gamma^i)'_s,\quad
+  u_s=g_s-(\gamma^{i-1})'_s,\quad
+  D_s=\ker\bar T\cap\operatorname{im}\bar T^{s-1}.
+\]
+Then $\dim D_s=g_s$ by the chains. The type condition is
+equivalent to
+\[
+                      \dim(U\cap D_s)=\sum_{j\ge s}u_j .
+\]
+Indeed passage from $E$ to $E/U$ decreases the dimension of
+the $(s-1)$st image by exactly $\dim(U\cap D_s)$.
+
+Construct the intersections in order of decreasing $s$.
+With $U\cap D_{s+1}$ fixed, choose a $u_s$-plane in
+$D_s/(U\cap D_{s+1})$ meeting $D_{s+1}/(U\cap D_{s+1})$
+trivially. This is a nonempty open in a Grassmannian whenever
+the step is possible. Its dimension is
+$u_s(g_s-\sum_{j\ge s}u_j)$. Summing gives
+\begin{align*}
+ \sum_s u_s\left(g_s-\sum_{j\ge s}u_j\right)
+   &= \sum_s u_s g_s-\tfrac12\sum_s u_s^2-\tfrac12 m_i^2\\
+   &= N(\gamma^i)-N(\gamma^{i-1})-\binom{m_i}{2}.
+\end{align*}
+
+There is a point about working over the parameter space of
+the preceding choices. Constant rank makes the images of
+powers into subbundles, using the linear maps from the
+Frobenius twists. But if $\bar T$ has local matrix $M$,
+its kernel in the original coordinates is given by
+$Mx^{[p]}=0$. Pull the parameter space back by Frobenius.
+The equation becomes $(Mx)^{[p]}=0$, which on reduced
+schemes is equivalent to $Mx=0$. Hence after base change
+and reduction the kernels in the original coordinates, and
+their intersections with the image bundles, are subbundles
+by the same constant rank criterion. The construction
+recovers the reduced kernel on every geometric fibre.
+Equivalently one may adjoin the required $p$-th roots on
+affine charts. The base changes are universal homeomorphisms,
+so they preserve dimension and irreducibility.
+
+It follows that each step over the modified base is an open
+of a tower of Grassmann bundles. The required maximal rank
+conditions are open and are nonempty on the full construction
+because we already have one complete flag. Induction thus
+gives irreducibility and the sum of the displayed dimensions.
+The flag is recovered regularly from $W$ by taking images of
+constant rank. Its locus is locally closed by the rank
+conditions on powers and quotients. The dimensions telescope to
+$N(c)-N(a)-\sum_i\binom{b'_i}{2}=e(a,b;c)$.
+
+The same induction gives the claimed rational parametrization.
+Suppose the preceding base already has a dominant rational
+parametrization inducing a finite purely inseparable field
+extension. Pull back to a dense open of that affine space
+and raise each parameter to its $p$-th power. Since $k$ is
+perfect, the entries of $M$ now have $p$-th roots in the
+parameter field. The successive Grassmann bundles have
+rational charts there, with the prescribed open conditions
+nonempty over the generic point. This adds exactly the
+computed number of independent parameters. Over the
+original step the resulting extension of function fields is
+still finite purely inseparable, since the only base changes
+were of this kind and the Grassmann charts are birational
+after base change and reduction. The induction starts with
+a point.
+\end{proof}

@@ -1,0 +1,159 @@
+\section{Detecting lifts on one finite \'etale cover}
+\label{cor:onetwist}
+\roadmap{Can one character on one finite \'{e}tale cover detect all relations among maps on the geometric generic fibre of a singular target?}
+{We discard the characters for which a perverse constituent of the target fails to concentrate in degree zero. Every surviving relation vanishes on the full-support image of the perverse map because that image has positive Euler characteristic if nonzero. Altering the source turns this into a test on the quotient by classes killed under projective surjections.}
+
+Corollary~\ref{srf:adicmaximum} treated a singular target
+under a condition on the map from ordinary to intersection
+cohomology. Here we allow one finite \'{e}tale base change
+instead. We first work at a single prime $\ell\ne p$.
+The next section chooses the cover and the character
+simultaneously for all such primes and for rational rigid
+cohomology, even over a base field of positive transcendence
+degree.
+
+Let $k$ be algebraically closed of characteristic $p>0$.
+Fix a projective morphism $a:Y\to A$ from an integral
+projective variety to an abelian variety of dimension $g>0$.
+Put $W=a(Y)$ and $b=\dim W$. Suppose the translation
+stabilizer of $W$ is finite. For a projective variety
+$V$ over $A$ set
+\[
+              V_m=V\times_{A,[m]}A,\qquad m\ge1,\quad (m,p)=1.
+\]
+This cover is finite \'{e}tale, possibly disconnected. As in
+Section~\ref{cor:onecomplex} a character $\chi$ of $A[m](k)$
+specifies an eigenspace. We always extend the coefficient
+field to an algebraic closure when taking these summands.
+For $E=\overline{\mathbb Q}_\ell$, let $L_\chi$ be the
+corresponding rank-one summand of $[m]_*E$.
+
+For a projective scheme $V$ with several components let
+$P_R^d(V)$ be the image of $H_R^d(V)$ on the disjoint
+union of smooth projective alterations of its reduced
+components. Equivalently one
+divides out the classes killed on a projective surjection,
+by multisections as in Lemma~\ref{cor:alter}. The classes
+so killed form a vector space since the fibre product of
+two projective surjections is still surjective over the
+base. Base change of a killing surjection gives functoriality,
+and composition gives injectivity under projective surjections.
+We use this convention also on geometric generic fibres.
+In particular $P_R^0$ consists of functions on connected
+components.
+
+\begin{lemma}[How many characters must be discarded?]
+\label{cor:badcharacters}
+For a finite list of perverse $E$-sheaves on $A$ there are
+at most $C m^{2g-2}$ characters for which some twist of a
+listed sheaf has nonzero cohomology outside degree zero.
+The constant depends only on the list.
+\end{lemma}
+\begin{proof}
+By Roy Choudhury and Shuddhodan
+\cite[Corollary~5.4]{pw:RS}, for a listed sheaf $Q$,
+\[
+ \sum_{\chi}\dim H^i(A,Q\otimes L_\chi)
+          =\dim H^i(A,[m]^*Q)
+          \le C_Q m^{2(g-|i|)}.
+\]
+The equality is the projection formula and the decomposition
+of the regular representation. The coefficient field has
+characteristic zero, so even $\ell\mid m$ causes no problem.
+Each exceptional character contributes at least one to
+the sum in some degree $i\ne0$. There are only finitely
+many such degrees, all with $|i|\le g$, giving the stated
+bound. This is our only quantitative vanishing input.
+\end{proof}
+
+\begin{theorem}[A singular target and an arbitrary source]
+\label{cor:elltwist}
+For every $m$ prime to $p$, all but at most
+$C_{a,\ell}m^{2g-2}$ characters have the following property
+simultaneously. Let $X$ be integral projective and let
+$f_i:X\to Y$ be any finite list with common composite
+$v=af_i$ of image $W$. For $j\ge0$ and $c_i\in E$, vanishing of
+\[
+ \sum_i c_i f_{i,m}^*:
+       P_\ell^{b+j}(Y_m)_\chi\longrightarrow
+                         P_\ell^{b+j}(X_m)_\chi
+\]
+implies vanishing of
+\[
+ \sum_i c_i f_{i,\bar\eta}^*:
+       P_\ell^j(Y_{\bar\eta})\longrightarrow
+                            P_\ell^j(X_{\bar\eta})
+\]
+at a geometric generic point $\bar\eta$ of $W$. If $X$ is
+smooth one recovers the operator on \emph{ordinary}
+cohomology of the geometric generic fibres, even when the
+fibres are singular. No separability assumption is imposed
+on the morphisms.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{cor:badcharacters} to the finite list
+of all simple factors of the perverse cohomology sheaves
+of $K=\mathbf Ra_*E_Y$. This is the only step where we
+discard characters. For a remaining $\chi$ write
+$F_\chi=H^0(A,-\otimes L_\chi)$. Induction on length in
+the perverse heart proves that other degrees vanish and
+$F_\chi$ is exact on objects with these composition factors.
+
+Suppose first that $X$ is smooth. Since $X_m$ is smooth,
+a relation on the indicated quotients gives a relation on
+ordinary cohomology of the cover. Let
+$D:K\to\mathbf Rv_*E_X$ be the linear combination of the
+adjunction maps induced by the $f_i$, and put $d=b+j$.
+By the projection formula the map on the character summand
+is the map on twisted hypercohomology in degree $d$.
+
+Restrict to a smooth dense open of $W$ on which the ordinary
+cohomology sheaves are lisse. The perverse map $\,{}^pH^d D$
+there is the map on ordinary direct images in degree $j$,
+shifted by $b$. Proper base change therefore identifies its
+generic value with the operator on ordinary fibre cohomology.
+If this operator is nonzero, the perverse image has a
+nonzero direct summand $I$ with strict support $W$. Indeed
+the decomposition theorem for the smooth source $X$ makes
+the target complex split with semisimple perverse cohomology.
+Take the sum of the simple summands of the image with support
+$W$ and project the target complex onto $I[-d]$ accordingly.
+
+Concentration for the source of $D$ collapses its twisted
+perverse spectral sequence in degree $d$ to
+$F_\chi({}^pH^d K)$. By naturality and exactness the
+composite with the projection just chosen induces a
+surjection onto $F_\chi I$. This uses no vanishing estimate
+for $X$. For each simple summand $Q$ of $I$ one has
+$\chi(A,Q\otimes L_\chi)>0$ by
+Lemma~\ref{srf:adicpositive} and its proof applied to $X$.
+The finite twist descends after a finite extension of the
+chosen field of definition, preserves simplicity and keeps
+the support $W$. Weissauer's positivity argument thus
+applies to the twist itself. Consequently $F_\chi I$ has
+dimension at least the length of $I$, contradicting the
+ordinary relation.
+
+For arbitrary $X$ precompose all the maps with a single
+smooth projective alteration. This preserves the relation
+on $P_\ell$ and gives a projective surjection of geometric
+generic fibres. The induced pullback on $P_\ell$ of the
+fibre is injective, which proves the assertion.
+\end{proof}
+
+\begin{remark}
+The theorem detects the maps on fibre cohomology from the
+operators in the indicated total degrees. Its implication
+does not run in reverse. Embed a smooth curve $C$ of genus
+at least two in its Jacobian and blow up $C\times\mathbb P^1$
+at $(c,0)$ and $(c,\infty)$. Take $X=Y$ equal to this
+blowup. The involution $z\mapsto 1/z$ lifts and exchanges the
+two exceptional curves. It agrees with the identity on
+cohomology of the general fibre. In degree $b+1=2$ the two
+operators differ for \emph{every} character. The exceptional
+classes over each centre give a regular representation of
+the deck group, and the involution exchanges the two copies.
+This follows directly from the blowup formula, also for a
+disconnected base change.
+\end{remark}

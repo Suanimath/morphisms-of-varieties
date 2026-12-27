@@ -1,0 +1,226 @@
+\lead{Suppose we know which curves a morphism contracts. If the morphism is finite we know very little. At the other extreme, a proper map of normal projective varieties with connected fibers is determined up to an isomorphism of its image, provided the image too is normal. We separate these two cases.}
+
+\topic{1}
+\roadmap{How much of a map can we recover by contracting curves?}
+{First take the connected components of the fibers. The functions on inverse images of open sets give this intermediate space its structure sheaf.}
+
+For a proper morphism $f:X\to Y$ the Stein factorization
+theorem \cite[Tag 03GX]{gen:stacks} gives a diagram
+\[
+     X\xrightarrow{c} S=\operatorname{Spec}_Y(f_*\cO_X)
+                   \xrightarrow{p}Y,\qquad pc=f,
+\]
+in which $p$ is finite, $c$ is onto with connected geometric
+fibers, and $c_*\cO_X=\cO_S$.\ix{Stein factorization}
+For instance if $X=B\times\PP^1$ and $f$ is obtained from a
+finite map $B\to Y$ by projection, then $S=B$. In a fiber over
+a branch value several of the lines may have coalesced.
+
+\begin{lemma}[Descent]\label{txt:descent}
+Suppose $c:X\to S$ is proper and surjective and
+$\cO_S\to c_*\cO_X$ is an isomorphism. A map $g:X\to W$ constant
+on the points of each geometric fiber of $c$ factors uniquely
+through $c$.
+\end{lemma}
+\begin{proof}
+Choose an affine open $V$ containing the value of $g$ on a fiber.
+The open $U=S\setminus c(X\setminus g^{-1}V)$ contains the base
+point of that fiber. A map $c^{-1}U\to V$ is given by a homomorphism
+\[
+       \cO(V)\longrightarrow \cO(c^{-1}U)=\cO(U),
+\]
+so comes from a map $U\to V$. Two such factorizations agree
+on overlaps, as may be checked on points by surjectivity and
+then on functions by the displayed equality.
+\end{proof}
+
+\begin{proposition}\label{txt:stein}
+Let $f:X\to Y$ and $g:X\to W$ be maps of projective varieties.
+If every curve contracted by $f$ is contracted by $g$, then
+$g$ factors through the connected part $c$ of $f$. If the
+contracted curves are the same, the two connected parts are
+uniquely isomorphic under $X$.
+\end{proposition}
+\begin{proof}
+Were the image by $g$ of an irreducible component of a closed
+fiber of $c$ of positive dimension, there would be a curve on
+that component with positive-dimensional image. To see this
+take a curve in the image and cut a component dominating it by
+general hyperplanes. Thus each component goes to a point, and
+these points coincide by connectedness. The proof of
+Lemma~\ref{txt:descent} on closed fibers suffices, since an
+open set containing all closed points of a variety is the whole
+variety. In the second assertion descend each connected part
+through the other. The composites are identities by uniqueness.
+\end{proof}
+
+If $X$ is normal, so is $S$. Indeed the ring of regular
+functions on an open subset of a normal variety is integrally
+closed. For $f$ dominant the field $\CC(S)$ is then the relative
+algebraic closure of $\CC(Y)$ in $\CC(X)$ (Exercise~5.1).
+
+Let $p:S\to Y$ be finite and surjective with $S$ normal. Its
+degree is $[L:K]$ for $L=\CC(S)$, $K=\CC(Y)$, where the
+inclusion $K\hookrightarrow L$ is $p^*$. One recovers $S$ over
+$Y$ by normalization in $L$.\ix{normalization} On an affine
+open $\operatorname{Spec} A$ the algebra of the inverse image
+is integral over $A$ and integrally closed in $L$, hence is the
+integral closure of $A$ in $L$. Conversely the integral closure
+in any finite extension is finite for varieties over a field.
+
+\topic{2}
+\roadmap{Where do sheets of a finite map come together?}
+{In characteristic zero one can measure the loss of rank of the differential along a divisor by differentiating a single local equation.}
+
+Assume $S,Y$ smooth over $\CC$. Taking determinants in
+$p^*\Omega^1_Y\to\Omega^1_S$ gives a nonzero section of
+$\omega_S\otimes p^*\omega_Y^{-1}$, since the extension is
+separable. Its zero divisor $R$ is the \emph{ramification
+divisor}.\ix{ramification divisor} The \emph{branch locus} is
+$p(|R|)$.\ix{branch locus} Away from it $p$ is finite étale.
+At a general point of a prime divisor $D$ over $E$, write
+$p^*t=uz^e$ with $u$ a unit and $t,z$ local equations of $E,D$.
+The map $D\to E$ is generically étale, so the tangential
+coordinates pulled back from $E$ can be completed by $z$ to
+a system of parameters. The coefficient of $dz$ in $d(uz^e)$
+has order $e-1$. Thus
+\[
+                K_S\sim p^*K_Y+\sum_D(e_D-1)D .
+\]
+For normal $S$ and smooth $Y$ purity of the branch locus
+\cite{cor:purity} still detects branching in codimension one.
+Smoothness of the base matters. The quotient of the affine plane
+by $(x,y)\mapsto(-x,-y)$ branches only at the vertex of the cone
+with coordinates $x^2,xy,y^2$.
+
+\begin{example}[A polynomial cover]
+Let $p(t)=t^m-t$ on $\PP^1$, $m\ge3$. The $m-1$ roots of
+$mt^{m-1}=1$ are simple critical points. Their images
+$-(m-1)t/m$ are distinct. Infinity has index $m$. The total
+degree of $R$ is therefore $(m-1)+(m-1)=2m-2$, in agreement
+with the formula.
+\end{example}
+
+\topic{3}
+\roadmap{How can a cover without nontrivial automorphisms acquire many sections after base change?}
+{Both questions reduce to counting fixed letters of permutation groups. The subgroups that fix the letters will be different.}
+
+For finite surjective $p:S\to Y$ with both varieties normal,
+restrict to a smooth dense open over which $p$ is étale. Lifting
+loops based at a point of this open permutes the fiber. The
+resulting \emph{monodromy group} $F$ is transitive because the
+cover is connected.\ix{monodromy group} By the Riemann existence
+theorem \cite{gen:riemann} this agrees with the algebraic
+description. Take the normal closure $M$ of $L/K$ in an algebraic
+closure $\overline K$. Then $F=\operatorname{Gal}(M/K)$ acts
+on the embeddings $L\to M$, and a choice of one embedding
+identifies this set with $F/B$ for $B=\operatorname{Gal}(M/L)$.
+
+\begin{proposition}\label{txt:coset}
+The deck group of $S/Y$ is isomorphic to $N_F(B)/B$.
+For a second finite cover $S'\to Y$ with $S'$ normal and integral,
+put $L'=\CC(S')\subset\overline K$. The maps $S'\to S$ over $Y$
+correspond bijectively to $(F/B)^J$, where $J$ is the image in
+$F$ of $\operatorname{Gal}(\overline K/L')$.
+\end{proposition}
+\begin{proof}
+An embedding $L\to M$ has image in $L'$ precisely when $J$
+fixes it. Such an embedding extends to a map of the normalizations
+by integrality. For the first assertion take $S'=S$. An
+equivariant self-map of $F/B$ takes $B$ to $aB$ with
+$a^{-1}Ba\subset B$, hence $a\in N_F(B)$ by equality of orders.
+Every such right translation works. Taking inverses corrects
+the order of composition.\ix{deck transformation}
+\end{proof}
+
+For the polynomial above, loops about the finite branch values
+generate the fundamental group of their complement in the affine
+line. Each acts as a transposition. A transitive group generated
+by transpositions is symmetric. Indeed the graph with the letters
+as vertices and the generating transpositions as edges is
+connected, and along a path one generates the transposition of
+its endpoints. Thus $F=S_m$. A point stabilizer is self-normalizing
+for $m\ge3$, whereas the trivial subgroup fixes $m$ letters.
+There is one deck transformation and there are $m$ maps from
+the normal closure.
+
+\topic{4}
+\roadmap{When do several finite maps out of $S$ begin with the same quotient of $S$?}
+{Put the maps together into one map to a product. This amounts to adjoining their fields of functions.}
+
+Given $p_i:S\to Y_i$, form the normalization $T$ of the
+image of $(p_i)_i$ for a finite list of maps. On affine charts
+the ring of the joint image is generated by the images of the
+coordinate rings.\ix{joint image} Its field is therefore the
+compositum of the fields $K_i=p_i^*\CC(Y_i)$ in $L=\CC(S)$.
+
+\begin{proposition}\label{txt:commonfactor}
+For two finite surjections of normal projective varieties with
+common source $S$, the greatest degree of a finite surjection
+out of $S$ through which both factor is $[L:K_1K_2]$. For any
+nonempty collection of such maps of degree $d$, one can select
+at most $1+\lfloor\log_2d\rfloor$ determining the common normal
+quotient of greatest degree.
+\end{proposition}
+\begin{proof}
+By normality $S$ maps to $T$. The map is proper with finite
+fibers, as are the maps $T\to Y_i$, so all are finite. Every
+intermediate field giving a common quotient contains the
+compositum, proving maximality. Starting with one field, adjoin
+another whenever this enlarges the compositum. Each enlargement
+at least halves its index in $L$. At the end every remaining
+field is contained in the compositum. Each remaining map descends
+to $T$, since $T$ is the normalization of the first target in
+that field compositum and the joint construction with one more
+map gives the same normalization.
+\end{proof}
+
+\begin{example}[Two involutions]
+The substitutions $a(t)=1-t$ and $b(t)=1/t$ generate $S_3$
+on $\{0,1,\infty\}$. Their degree-two quotients have identical
+cohomological action after identifying the target lines. The
+fixed fields are distinct of index two, so generate $\CC(t)$.
+The maps admit no common first factor of degree greater than one.
+In particular, postcomposition with an automorphism cannot
+relate them. Conjugacy of the involutions does identify the
+covers if one allows a change of source and suitable target
+coordinates.
+
+In the other direction, postcomposing one map with an automorphism
+moving the branch set leaves its image field unchanged but changes
+its isomorphism class over the fixed base.
+\end{example}
+
+A common map \emph{out of the targets} leads to an intersection
+of fields. This intersection can even be $\CC$ (Exercise~5.5).
+
+\begin{problems}
+\item\label{problem:5.1} Prove the assertion of Section~\ref{sec:5.1}
+about relative algebraic closure for a dominant proper map with
+normal source.
+\item\label{problem:5.2} Count the lifts from each intermediate
+cover of the normal closure when the monodromy is cyclic regular
+of order $m$. Give the corresponding rule for $S_m$ on $m$ letters.
+\item\worked{5.3} For $a,b$ in the example, give generators for
+the two fixed fields and for their intersection.
+\item\label{problem:5.4} In $S_5$ let $B$ fix one letter. Which
+numbers of letters can $J\le B$ fix if $[B:J]$ divides $12$?
+What if it divides $24$?
+\item\worked{5.5} Exhibit two quadratic maps $\PP^1\to\PP^1$
+whose image fields intersect in $\CC$.
+\item\worked{5.6} Replace $\lfloor\log_2d\rfloor$ in
+Proposition~\ref{txt:commonfactor} by the number of prime factors
+of $d$ counted with multiplicity. Prove that the resulting bound
+is sharp when $d$ is a prime power.
+\end{problems}
+\hint{1}{A rational function on the generic fiber algebraic over
+the base field is integral in each local ring. Use normality
+and compute the global functions of this fiber.}
+\hint{2}{For the intermediate subgroup $J$ count its orbits of
+length one. A nonidentity translation has none.}
+\hint{4}{If $k$ letters are fixed, $J$ embeds in $S_{5-k}$.
+Test the full symmetric groups on the remaining letters.}
+\reading{For Stein factorization in families see \supp{gen:stein}.
+The polynomial of this chapter reappears in \supp{cor:polynomial}
+and the possible lift counts in \supp{cor:degreeprofile}.
+For intersections of function fields see \cite{cor:krish}.}

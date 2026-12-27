@@ -1,0 +1,159 @@
+
+\subsection{An integral curve with four successive triple points}
+\label{cor:explicit8}
+
+We construct a curve satisfying the converse criterion in
+Theorem~\ref{srf:rationalconverse}. The calculation takes
+place on the covering quadric. One cluster of four successive
+triple points in the smooth part of the del Pezzo model lifts
+to four clusters on the quadric, each of length four. We must
+check both integrality and the absence of further singularities
+after the prescribed blowups.
+
+\begin{theorem}[Realization of the rational branch]\label{cor:cluster}
+The rational case of Theorem~\ref{cor:separation} occurs. In
+particular the two constructions in this chapter give at least
+six pairwise nonisomorphic smooth minimal surfaces with
+$p_g=q=0$, $K^2=7$ and an automorphism of order four acting
+nontrivially on cohomology.
+\end{theorem}
+
+\begin{proof}
+On $\mathbb P^1\times\mathbb P^1$ let $\sigma(x,y)=(y,-x)$.
+Use the affine polynomials
+\[
+ S_{ij}=x^iy^j+x^jy^i\ (i<j),\quad S_{jj}=x^jy^j,
+ \qquad A_{ij}=x^iy^j-x^jy^i .
+\]
+For $j=0,2,4,6,8$ list $S_{ij}$ for even $0\le i\le j$,
+then $A_{i,j-1}$ for odd $1\le i<j-1$, each in increasing
+order. This gives a basis of the invariant sections of
+$\mathcal O(8,8)$ for the indicated action. Indeed the square
+of $\sigma$ negates both variables, leaving only pairs of
+exponents of the same parity. The even pairs give symmetric
+sums, and the odd pairs give alternating differences. The
+Jacobian determinant in this affine chart is one, so this
+is the anticanonical linearization raised to the
+fourth power. Define $P$ by the following coefficients in that
+order, with one row per $j$.
+\[
+\begin{array}{c|rrrrr}
+0&-146484375\\
+2&-45312500&26312080\\
+4&-99930&3976200&3024260&33000960\\
+6&-90900&-293104&-67000&-454000&537600\\
+ &-4998656\\
+8&-7&-18100&47750&-12500&15625\\
+ &81408&-76800&192000
+\end{array}
+\]
+The corner coefficients are nonzero. Thus the curve avoids
+all points with nontrivial stabilizer.
+
+Here are short certificates for the properties of this equation.
+Reduction modulo $11$ preserves both degrees, and the leading
+and constant coefficients in $y$ are coprime as polynomials
+in $x$. At $x=0$ the monic polynomial in $y$ is
+\[
+                 g=y^8+y^6+4y^4+5y^2-1.
+\]
+One has $y^{11^4}=-y\bmod g$. Thus $g$ divides $y^{11^8}-y$
+and is relatively prime to $y^{11^4}-y$ since $g(0)\ne0$.
+Each irreducible factor has degree dividing eight and no
+factor can have degree dividing four. Thus $g$ is irreducible.
+Any factor of positive $y$-degree would keep
+its degree upon specialization at zero since the leading
+coefficient does not vanish. Hence the reduced curve is
+irreducible over $\mathbb F_{11}$. The point $(1,4)$ on it
+has $P_y=9\bmod11$. An irreducible curve with a smooth rational
+point over a perfect field is geometrically irreducible, since
+otherwise the conjugate components would all contain that point.
+The reduction is also reduced. Thus the original curve is
+geometrically integral. Indeed a factorization of its bihomogeneous
+form over a number field would reduce after scaling each factor to
+have a unit coefficient at a place over $11$, preserving the
+positive bidegrees.
+
+At $(1,3)$ put
+\[
+ x=1+t,\qquad y=q(t)+t^4u,\qquad
+ q(t)=3-2t+\tfrac{15}{8}t^2-\tfrac{135}{64}t^3 .
+\]
+The expansion of $P$ starts in degree twelve in $t$. The coefficient
+is $\tfrac{25}{64}$ times
+\[
+  536870912u^3-3899392000u^2+9424000000u-7591796875 ,
+\]
+of discriminant $-2^{59}5^{22}$. Equivalently the equation in
+$t,y-q(t)$ lies in $(t^4,y-q(t))^3$ with nonzero coefficient
+of $(y-q(t))^3$ at $t=0$. In the chart $y-q(t)=t^j v$ divide the equation by
+$t^{3j}$ after $j$ blowups. For $0\le j\le2$ the lowest
+ordinary degree is three and the cubic tangent cone is a nonzero
+multiple of $v^3$. At $j=3$ it is the homogenization of the
+displayed cubic, still of degree three and with nonzero
+$v^3$ coefficient. At each stage the tangent directions
+thus avoid the direction of the preceding exceptional curve.
+At $j=4$ the displayed
+cubic has simple roots.
+There are three distinct smooth
+branches after the fourth blowup, transverse to the last
+exceptional curve. The same holds at all four translates.
+The arithmetic genus is $49$, and the genus drop accounted for
+already is $4\cdot4\cdot3=48$.
+
+To prove that nothing else drops the genus, write
+\begin{align*}
+ f_4(x)&=35x^4+10x^2+147,\\
+ f_{12}(x)&=1225x^{12}-19150x^{10}+634495x^8-5824420x^6\\
+          &\qquad+25791543x^4-776750x^2-932575 .
+\end{align*}
+The discriminant in the second coordinate is
+\[
+ \operatorname{disc}_y(P)
+   =-2^{100}5^{39}\big((x^2-1)(x^2-9)\big)^{24} f_4(x) f_{12}(x).
+\]
+One may check the identity without a symbolic discriminant.
+The binary discriminant is homogeneous of degree fourteen
+in the coefficients, each of degree at most eight in $x$.
+Both sides have degree at most $112$, so it suffices to
+evaluate at $x=0,\ldots,112$ using the Sylvester determinant
+of $P,P_y$ divided by the leading coefficient of $P$ in $y$,
+which is nonzero at those values.
+The product $f_4(x)f_{12}(x)(x^2-1)(x^2-9)$ is squarefree
+even modulo $11$.
+Each of the sixteen simple zeros of $f_4 f_{12}$ contributes
+ramification to the degree-eight projection of the normalization.
+Indeed a simple binary discriminant zero is one transverse
+collision of two sheets. Equivalently, the local discriminant
+order is the ramification contribution plus twice the length
+lost under normalization. There is no vertical component.
+Riemann--Hurwitz gives genus at least one, hence exactly one.
+This verifies smoothness after the indicated blowups.
+
+The group acts freely on the normalization, so the image has
+elliptic normalization. The invariant section descends over
+the smooth part of the del Pezzo model. It has no zero over
+the quotient singularities, so its divisor on the crepant
+resolution belongs to $|-4K_U|$ and avoids the seven exceptional
+curves. More explicitly the quotient is \'etale in codimension
+one, so the invariant section extends by normality as a section
+of the invertible fourth anticanonical bundle. Its pullback
+has nonzero corner coefficients. The four consecutive triple
+points downstairs lie over the orbit of $(1,3)$ with slope $-2$.
+Apply Theorem~\ref{srf:rationalconverse} on the rational model.
+It gives a target $T$ and the two different sources counted
+by Theorem~\ref{cor:separation}. The explicit Enriques construction
+gives four more. They cannot coincide across the two cases. An
+isomorphism would identify the unique cyclic groups of order four
+and identify their quotient surfaces birationally, whereas one is
+rational and the other birational to an Enriques surface.
+\end{proof}
+
+\begin{remark}[Reproduction of the calculation]
+In the checks directory the script \texttt{rational\_cluster.py} uses the displayed
+basis and integer coefficients. It checks the identities over
+$\mathbb Q$, the separate reduction arguments over $\mathbb F_{11}$
+and the determinant used below. The modular test supplies a proof
+of integrality. Existence of a point in a search over a finite
+field alone would not suffice for this step.
+\end{remark}

@@ -1,0 +1,366 @@
+\section{An irregular cover and infinitesimal rigidity}
+\label{gen:irregular-section}
+\roadmap{Can the smooth fake quadrics in the MacLane diagrams deform in directions on which their distinguished involution acts by $-1$?}{We study one-forms on the common smooth cover of the plane. A quotient with forty-eight nodes singles out the relevant character, and the exterior square of that character space produces a symplectic form on the Albanese variety. The tangent sequence of the resulting Lagrangian immersion excludes the remaining first-order directions.}
+
+Corollary~\ref{gen:odd-fake} ruled out invariant deformations
+of the smooth surfaces. To test the other eigenspace we pass to
+the common cover $\widehat Z$ and let the full group of the
+cover of the plane act. Two features of the line arrangement
+matter, the local commutators of \cite[(5.5)]{srf:FQ} and the
+line through the four double points in the proof of
+\cite[Proposition~6.1]{srf:FQ}. We derive the needed representation
+on one-forms from these data.
+
+\begin{theorem}\label{gen:irregular}
+Write $V=\widehat Z$. Then $q(V)=4$. Its Albanese variety is
+isogenous to $E_0^4$ for an elliptic curve $E_0$ of $j$-invariant zero.
+The Albanese map is a Lagrangian immersion for a translation
+invariant symplectic form. In particular
+\[
+        H^1(V,T_V)^{z=-1}=0,\qquad H^1(S_k,T_{S_k})=0
+             \quad\text{for every } k .
+\]
+The four smooth fake quadrics of the two diagrams are therefore
+infinitesimally rigid as surfaces.
+\end{theorem}
+
+\subsection{A quotient with forty-eight nodes}
+
+We first look for a quotient whose nodes encode the central
+characters of the covering group. The choice of pairs here is
+dictated by the ordinary double points of the arrangement.
+We write the group of deck transformations of $V$ over the
+plane multiplicatively. Take the four pairs of lines
+\[
+ \mathcal P_1=(A_0,A_2),\quad\mathcal P_2=(A_1,A_3),\quad
+ \mathcal P_3=(B_0,B_2),\quad\mathcal P_4=(B_1,B_3).
+\]
+Two distinct lines meet in an ordinary double point precisely
+when they are in one pair. At each triple point exactly three
+different pairs occur. Let $\mathcal A=\operatorname{Gal}(V/Q)$,
+of order $256$, an extension by $\langle z\rangle$ of the seven
+independent projective sign changes. By \cite[(5.5)]{srf:FQ}
+each single sign lifts to an involution. Lifts from the same
+pair commute, and lifts from different pairs have commutator $z$.
+These identities can also be read off at a double point, where
+the square roots are coordinates, and at a triple point, where
+the smooth cover of the node has parameters $r,s$ with the
+three roots proportional to $r^2-s^2,r^2+s^2,rs$.
+
+Let $r_i$ be the lift of the product of the signs in $\mathcal P_i$
+which is in the inertia group above their double point. Exactly
+one of the two lifts is in that group since $V\to Z$ is \'etale
+there. It is central in $\mathcal A$ by the commutator rule, so
+this choice is independent of the point over the intersection.
+Set
+\[
+          C=\langle z,r_1,r_2,r_3,r_4\rangle,\qquad X=V/C .
+\]
+The group $C$ is elementary abelian of order $16$, since modulo
+$z$ the only relation on the four paired changes is their product.
+The product upstairs will be determined below.
+
+Write $l_i,l'_i$ for the equations of the lines of $\mathcal P_i$.
+The invariants given by the products of their two square roots
+realize $X$ in $\mathbb P^6$ as
+\[
+                 m_i^2=l_il'_i,\qquad 1\leq i\leq4 ,
+\]
+with three plane coordinates and the four $m_i$. Indeed the
+four square classes are independent by their valuations along
+the lines. The displayed model is finite of degree $16$ over
+the plane and normal by the following local calculation, so it
+is the quotient. Over each of the four double points three of the square roots
+are units with two choices each, and the remaining equation is
+$m_i^2=xy$. This gives eight nodes. Over a triple point one
+square root is a unit. The other three equations adjoin roots of
+three different linear forms through the point, after absorbing
+units analytically. Eliminating the first two linear forms
+gives a node for each of the two choices of the unit root.
+Elsewhere the cover is smooth. Thus the count is
+$4\cdot8+8\cdot2=48$. In particular $K_X=\mathcal O_X(1)$,
+$p_g(X)=7$, $q(X)=0$ by the complete intersection resolution.
+The inertia of $V\to X$ at the first set of nodes is generated
+by the respective $r_i$, and at the second by $z$. Indeed at
+a triple point the three individual signs project independently
+modulo $C$, whereas $z$ fixes the point. There is no other
+inertia.
+
+This construction can be compared with Beauville's two families
+of canonical double covers of complete intersections with
+forty-eight nodes \cite{gen:beau48}. We derive the required
+cover and its representation directly from the eight lines.
+No identification with a member of either family is needed.
+
+\begin{lemma}\label{gen:opposite}
+One has $r_1r_2r_3r_4=1$. Let $\psi$ be the character of $C$
+negative on $z$ and on every $r_i$. Then $V/\ker\psi$ is smooth,
+has $\chi(\mathcal O)=4$ and has irregularity at least four.
+\end{lemma}
+\begin{proof}
+In any complex representation of $\mathcal A$ on which $z$
+acts by $-1$, choose lifts $a,b,d,e$ of one sign from each
+successive pair. They are four pairwise anticommuting involutions.
+The commuting involutions $\sqrt{-1}\,ab$ and $\sqrt{-1}\,de$
+have four joint eigenspaces of the same dimension. Indeed $a$
+interchanges the two eigenvalues of the first and preserves the
+second, and $d$ does the reverse. Thus the dimension is divisible
+by four. This applies separately to each central character with
+value $-1$ at $z$.
+
+For any such character $\theta$ put
+$h=\#\{i:\theta(r_i)=-1\}$. The double cover $V/\ker\theta\to X$
+is the smooth local cover over $16+8h$ nodes and unramified over
+all other points. Its holomorphic Euler characteristic is
+\[
+             2\chi(\mathcal O_X)-\frac{16+8h}{4}=12-2h.
+\]
+Indeed on the minimal resolution one takes the double cover
+branched along precisely the selected exceptional curves. Its
+half-branch class has square $-(16+8h)/2$ and is perpendicular
+to the canonical class. Apply the double cover formula and use
+invariance under blowups and resolution of the remaining nodes.
+Equivalently the local model over a selected node is the blowup
+of its smooth double cover.
+
+Subtracting $\chi(\mathcal O_X)=8$ gives $4-2h$ as the alternating
+dimension of the $\theta$-part of $H^*(V,\mathcal O_V)$ by taking
+invariants. Each cohomology group in this alternating sum is a
+representation of $\mathcal A$ with $z=-1$, since $C$ is
+central. Thus $4-2h$ is divisible by four and $h$ is even.
+Every such $\theta$ has $\theta(r_1r_2r_3r_4)=1$. Since a
+character negative on $z$ exists and the product in question
+is either $1$ or $z$, the product must be $1$. This is the
+only relation among the $r_i$ modulo $z$, hence the specified
+values of $\psi$ define a character.
+For this character all nodes are selected, and $p_g(V/\ker\psi)$
+is at least seven by pullback from the canonical system of $X$.
+The formula gives $\chi=4$, hence irregularity at least four.
+\end{proof}
+
+\subsection{The exterior square of the one-forms}
+
+The nodal quotient has given at least four independent one-forms
+in one character space. To prove there are no others, we use
+the absence of maps from $V$ onto curves of genus at least two
+to bound the dimension of the kernel of exterior multiplication. We will then compute
+which canonical sections are wedges.
+
+Let $D=H^0(V,\Omega^1_V)$. Its $z$-invariant part vanishes since
+$H^1(Z,\mathcal O_Z)=0$. We use the character decomposition under
+$C$. Write $D_\theta$ for the corresponding eigenspaces.
+
+\begin{lemma}\label{gen:oneforms}
+One has $D=D_\psi$ of dimension four. The wedge map
+\[
+                 \bigwedge^2D\longrightarrow H^0(V,K_V)
+\]
+has a one-dimensional kernel generated by a nondegenerate
+alternating form on $D^\vee$. Its image contains the pullbacks
+of all four coordinate sections $m_i$ of $K_X$.
+\end{lemma}
+\begin{proof}
+The line $\ell$ of \cite[Proposition~6.1]{srf:FQ} given by
+$t_2=-t_0$, $t_3=-t_1$ meets the arrangement at exactly the
+four double points. Every irreducible component of its inverse
+image on $V$ has normalization of genus one. Indeed the local
+map to the plane at such a point is $(u,v)\mapsto(u^2,v^2)$.
+The line is transverse to both axes, so each branch above it
+has index two. On a component of degree $d$ over $\ell$ each
+of the four values contributes $d/2$ to the ramification.
+Riemann--Hurwitz gives $2g-2=-2d+4(d/2)=0$. Since the sum of the components is ample,
+there is no morphism from $V$ onto a curve of genus at least two.
+Such a map would contract every component, contradicting positive
+intersection of the ample divisor with a general fibre.
+By Castelnuovo--de Franchis the wedge of two independent elements
+of $D$ is nonzero.
+
+The image of $\bigwedge^2D_\psi$ lies in
+$H^0(V,K_V)^C=H^0(X,K_X)$ of dimension seven. Since the
+projectivized kernel misses the Grassmannian of two-planes,
+a projective variety of dimension $2(m-2)$ for $m=\dim D_\psi$,
+its codimension must be at least $2m-3$. Hence $2m-3\leq7$. By
+Lemma~\ref{gen:opposite}, Hodge symmetry and $q(X)=0$, one has
+$m\geq4$. Divisibility by four forces $m=4$.
+
+For a second nonzero $D_\theta$ the mixed wedge would have
+image of dimension at least $\dim D_\theta+4-1\geq7$ in the
+$\theta\psi$-space, by applying the same dimension argument to
+the Segre variety. But this is a nontrivial $C$-character trivial
+on $z$. In
+\[
+           H^0(V,K_V)^{\langle z\rangle}
+                 =H^0(Z,K_Z)=H^0(Z,\mathcal O_Z(2))
+\]
+each such character occurs at most four times. Indeed paired
+signs have determinant one on the ambient coordinates and fix
+all defining equations, so the adjunction action is the ordinary
+one on quadrics. A nontrivial character can occur only in a
+product of two coordinates from different pairs, with four
+choices for the specified two pairs. This proves $D=D_\psi$.
+
+The action on $\bigwedge^2D$ factors through
+$\mathcal A/C=(\mathbb Z/2)^4$. Index its characters by the set
+of sign generators on which they are negative. In the order
+of subsets of cardinalities $0,1,2,3,4$, the multiplicity
+\emph{per character} in $\bigwedge^2 D$ is
+\[
+                              (1,0,0,1,1).
+\]
+To verify the multiplicities, let $B$ be the product of $j>0$
+distinct anticommuting involutions on $D$. Conjugate by one of
+the factors if $j$ is even and by an omitted involution if $j$
+is odd. This sends $B$ to $-B$, so its trace is zero. Also
+$B^2=(-1)^{j(j-1)/2}$. The formula
+\[
+  \operatorname{Tr}(\textstyle\bigwedge^2 B)
+       =\tfrac12\big((\operatorname{Tr} B)^2-
+                         \operatorname{Tr}(B^2)\big)
+\]
+gives traces $6,-2,2,2,-2$ for $j=0,1,2,3,4$. The proposed
+six characters give $1+(-1)^j(4-2j)+(-1)^j$, the same list.
+
+On the target $H^0(X,K_X)$ adjunction multiplies the action on
+linear forms by the product of the four signs. Indeed each
+generator changes one $m_i$ and fixes every equation. Thus the
+four characters with three minus signs are the lines generated
+by the $m_i$, and the character with four minus signs occurs
+three times. There is no invariant vector. The trivial character
+of $\bigwedge^2D$ therefore lies in the kernel. The kernel has
+dimension at most one, since every projective line in
+$\mathbb P(\bigwedge^2D)$ meets the quadric of decomposable
+two-vectors. Its nonzero elements are consequently nondegenerate
+and the four indicated character lines map isomorphically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gen:irregular}]
+Let $A=\operatorname{Alb}(V)$ and $\alpha:V\to A$ be the
+Albanese map. The normalization of every component over $\ell$
+is isogenous to the double cover $E_0$ of $\ell$ branched at the
+four double points. The normalized fibre product with $E_0$ is
+unramified over both curves, since their ramification indices
+agree. In the coordinate $t_0/t_1$ the branch values are
+$0,\infty,-c,1/c$, with cross-ratio $-c^2=1-c$, so $j(E_0)=0$.
+The images of the elliptic curves generate $A$ up to translation.
+Otherwise the map to the remaining abelian quotient would
+contract an ample divisor and hence be constant. Indeed the
+pullback of an ample bundle along a nonconstant map has positive
+intersection with every ample divisor on $V$. This proves the
+isogeny $A\sim E_0^4$.
+
+Under the identification $H^0(A,\Omega^1_A)=D$,
+Lemma~\ref{gen:oneforms} gives a translation invariant symplectic
+form $\omega$ on $A$ with $\alpha^*\omega=0$. The four canonical
+sections $m_i$ on $X$ have no common zero, since this would require
+four concurrent branch lines. Their pullbacks have no common zero
+on $V$, as $K_V$ is the pullback of $K_X$ by the quasi-\'etale
+map and both are line bundles. Thus $d\alpha$ has rank two
+everywhere. Its image is Lagrangian, giving an exact sequence
+\[
+ 0\longrightarrow T_V\longrightarrow
+     \mathcal O_V\otimes D^\vee
+   \xrightarrow{\ v\mapsto\alpha^*(\iota_v\omega)\ }
+     \Omega^1_V\longrightarrow0 .
+\]
+On global sections the last map is an isomorphism by
+nondegeneracy of $\omega$ and the defining property of the
+Albanese. Hence
+\[
+               H^1(V,T_V)\hookrightarrow
+                       H^1(V,\mathcal O_V)\otimes D^\vee .
+\]
+The injection is $z$-equivariant. Indeed $z$ acts as $-1$ on
+$D$ and fixes the form $\omega\in\bigwedge^2 D$. Any translation
+arising from the choice of origin on the Albanese variety has
+trivial differential. By Hodge symmetry, $z$ acts as $-1$ on
+$H^1(V,\mathcal O_V)$ as well. The two signs cancel on the
+right, so there is no odd part on the left.
+
+The covering $V\to S_k$ is \'etale. Consequently $H^1(S_k,T_{S_k})$
+embeds equivariantly into $H^1(V,T_V)$, with $z$ inducing $\iota$
+on $S_k$. Its even part vanishes by Corollary~\ref{gen:odd-fake}
+and its odd part vanishes by the injection. This proves the
+theorem.
+\end{proof}
+
+In particular the virtual character in Remark~\ref{srf:characters}
+now computes the actual multiplicities in $H^2(S_k,T_{S_k})$,
+namely $(1,1,2,2)$ in the order used there. Each marked formal
+deformation of $S_k$ is trivial, by the small extension criterion.
+The argument proves immersion of $\alpha$ without any assertion
+that it separates distinct points.
+
+\subsection{The first irregular intermediate covers}
+
+The representation on $D$ also detects irregular intermediate
+covers. A quotient of $V$ by a subgroup of $H_k$ has positive
+irregularity exactly when the subgroup fixes a nonzero one-form.
+We determine the largest such subgroups and check their
+conjugacy, retaining the central signs in the lifts.
+
+\begin{proposition}\label{gen:eight}
+Among connected \'etale covers of $S_k$ dominated by the given
+cover $V\to S_k$, the least degree with positive irregularity is
+eight. At that degree the irregular covers have $q=2$ and Albanese
+variety isogenous to $E_0^2$. The two subgroups giving them are
+conjugate, hence there is just one isomorphism class over $S_k$.
+\end{proposition}
+\begin{proof}
+We use $H_k\simeq J_\epsilon$ from Section~\ref{cor:maclane}.
+Write $\gamma$ for the lift in $H_k$ of
+$(a_0+\epsilon d_0)\rho$ in its projective sign notation. Then
+$H_k=J\rtimes\langle\gamma\rangle$ with $J$ a Klein group
+and $\gamma$ of order eight. Here and below denote elements of
+$J$ and their unique lifts in $H_k$ by the same notation.
+Conjugation by $\gamma$ acts on $J$ by the shift of order two.
+Put $U=\gamma^4$. Since $E^4$ in the notation of
+Section~\ref{cor:maclane} belongs to $H_k$ and projects to $U_0$,
+it equals $U$.
+
+For clarity write $A'_i,B'_i$ for single sign lifts on $V$, chosen
+by conjugating $A'_0,B'_0$ with successive powers of a lift of
+$\rho$ as in \cite[p.~22]{srf:FQ}. Then
+\[
+ U=A'_0 A'_1 A'_2 A'_3=z\,r_1r_2 .
+\]
+Indeed $A'_0 A'_2$ and $A'_1 A'_3$ differ from $r_1,r_2$
+by the same power of $z$, by conjugacy. Hence $U$ acts by
+$-1$ on $D$. If $j\in J$, an element $j\gamma^l$ with $l$
+odd has fourth power $U$. For $l\equiv2\bmod4$ its square is
+$U$. A subgroup with a nonzero invariant one-form must therefore
+lie in $K'=J\times\langle U\rangle$ of order eight and must avoid
+$U$. Its order is at most four. Since $|H_k|=32$, the degree
+of the corresponding cover of $S_k$ is at least eight.
+
+Let $M=d_0+d_2$ and $D'=d_0+d_1$ in the notation of $J$.
+The lift of $M$ lies in $C$, whereas the lift of $D'$ anticommutes
+on $D$ with a single sign from $\mathcal P_1$, by the commutator
+rule. Thus $D|_{K'}$ consists of two characters of multiplicity
+two, with opposite values on $D'$ and the same values on $M,U$.
+The two kernels have order four. They are exactly the subgroups
+of that order with invariant differentials. Their quotients of
+$V$ have irregularity two and Albanese variety isogenous to $E_0^2$,
+by the isogeny for $V$ and pullback on one-forms.
+
+To check conjugacy, the two central signs $A'_0 A'_2,B'_0 B'_2$
+differ from $r_1,r_3$ by the same power of $z$. Indeed a lift of
+the substitution $P$ in Lemma~\ref{cor:repaired} sends one product
+to the other. It conjugates a lift of $\rho$ to a lift of
+$\rho^{-1}$, so the squares of those shifts correspond exactly,
+and any sign choice on the two individual lifts cancels in the
+product. It also sends the inertia choice $r_1$ to $r_3$.
+Now $\delta=A'_0 B'_0$ and
+\[
+ E^2\delta E^{-2}=zA'_2 B'_2,\qquad
+ M=\delta(E^2\delta E^{-2})^{-1}=z\,r_1r_3.
+\]
+The first equality follows by commuting $A'_0 A'_1$ past
+$A'_2 B'_2$, with three noncommuting pairs. The middle expression
+is in $H_k$ by the character formula and projects to $d_0+d_2$.
+Thus $M$ acts by $-1$ on $D$. Conjugation by $\gamma$ replaces
+$D'$ by $D'M$, interchanging the two characters and their kernels.
+\end{proof}
+
+The restriction to covers dominated by $V$ matters. The calculation
+does not determine the minimum over every finite-index subgroup
+of $\pi_1(S_k)$.

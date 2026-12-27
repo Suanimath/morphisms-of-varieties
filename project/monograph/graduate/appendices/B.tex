@@ -1,0 +1,197 @@
+\lead{On the projective line the Laurent monomial $z^{-1}$
+represents a nonzero class in $H^1(\cO(-2))$. Multiply
+it by a parameter $t$. The resulting class vanishes on
+the fiber at zero. Does it vanish in a neighborhood, or
+even on the first infinitesimal neighborhood?}
+
+\section{Cocycles on an affine cover}\label{sec:B.1}
+\roadmap{Where does the obstruction to gluing local lifts
+live?}
+{Subtract the lifts on pairwise intersections. We shall
+compute the resulting quotient explicitly on the
+projective line.}
+
+Let $X$ be separated with a finite affine open cover
+$(U_i)$. For a quasi-coherent sheaf $\mathcal F$, the
+Čech complex\ix{Čech cohomology} has terms
+\[
+             C^p=\prod_{i_0<\cdots<i_p}
+                   \mathcal F(U_{i_0}\cap\cdots\cap U_{i_p}).
+\]
+Its differential is the alternating sum of restrictions,
+omitting one index at a time. In particular
+$(dv)_{ij}=v_j-v_i$ on $U_i\cap U_j$. Finite intersections
+are affine by separatedness, so the higher cohomology
+there vanishes. The acyclic cover theorem identifies the
+cohomology of $C^\bullet$ with $H^*(X,\mathcal F)$.
+
+Suppose now that the local lifts of an object form a torsor
+under $\mathcal F$. Given lifts $s_i$, the differences
+$c_{ij}=s_j-s_i$ satisfy $c_{jk}-c_{ik}+c_{ij}=0$ on
+triple overlaps. Replacing $s_i$ by $s_i+v_i$ adds $dv$.
+Thus $[c]$ vanishes exactly when the lifts can be changed
+to glue. This is the calculation in Theorem~\ref{txt:small}.
+
+Take the two standard affine opens in $\PP^1_k$. In the
+frame of $\cO(d)$ on the $z$-chart the two spaces of
+sections are $k[z]$ and $z^dk[z^{-1}]$. Their intersection
+has dimension $\max(0,d+1)$, and
+\[
+          H^1(\PP^1,\cO(d))=
+             \frac{k[z,z^{-1}]}{k[z]+z^dk[z^{-1}]} .
+\]
+The missing monomials are $z^{d+1},\ldots,z^{-1}$ when
+$d\le-2$. There are none for $d\ge-1$. The same computation
+works over any coefficient ring. For $d=-2$ over $k[t]$
+we get the free module $k[t]z^{-1}$. Thus $tz^{-1}$
+survives modulo $t^2$, as in the extension of
+Chapter~\ref{ch:1}.
+
+On $\PP^n$, $n\ge1$, decompose the complex of the standard
+cover into homogeneous Laurent monomials of total degree
+$d$. Let $I$ be the set of variables occurring with negative
+exponents in a fixed monomial. It occurs on an intersection
+indexed by $J$ precisely when $I\subset J$. For $I$ empty
+we have the complex of a simplex and get one class in
+degree zero. For $I$ the entire set we get a single term
+in degree $n$. In the remaining cases insertion of a fixed
+vertex outside $I$, with its alternating sign, contracts
+the complex. In particular all intermediate groups vanish.
+
+\section{Cohomology in a family}\label{sec:B.2}
+\roadmap{If all the fiber dimensions are constant, can we
+choose bases locally on the base?}
+{A complex of finite free modules represents the family.
+Its matrices have ranks at points, but splitting a
+differential also requires the vanishing of certain minors
+as functions.}
+
+Let $p:X\to S$ be proper, flat and of finite presentation,
+$S$ noetherian, and $E$ a vector bundle on $X$. We use the
+perfect complex form of cohomology and base change
+\cite{t:cohbase}.\ix{cohomology and base change}
+Locally on $S$ there is a bounded complex $K^\bullet$ of
+finite free modules representing $\mathbf Rp_*E$. For
+every change of base $S'\to S$, pulling back its terms
+and maps gives a complex representing $\mathbf Rp'_*E'$.
+
+Write $r_i(s)$ for the rank over the residue field at $s$
+of the differential out of $K^i$. Then
+\[
+             h^i(X_s,E_s)=\operatorname{rank}K^i
+                                      -r_i(s)-r_{i-1}(s).
+\]
+A nonzero minor stays nonzero on an open set. Hence $h^i$
+is upper semicontinuous. In the alternating sum the ranks
+$r_i$ cancel in pairs, so the Euler characteristic is
+locally constant.
+
+\begin{proposition}\label{txt:constantbase}
+Suppose $S$ is reduced and all $h^i(X_s,E_s)$ are locally
+constant. Each $R^ip_*E$ is then locally free and its
+formation commutes with arbitrary base change.
+\end{proposition}
+\begin{proof}
+Starting with the first nonzero term of $K^\bullet$,
+the formula determines the $r_i$ successively. They too
+are locally constant. Invert a minor of size $r_i$ and use
+elementary operations to put the corresponding block in
+identity form, with zeros elsewhere in its rows and
+columns. The complementary block vanishes in every
+residue field. Reducedness makes it zero. The identity
+pair splits off as a subcomplex, since consecutive maps
+compose to zero. Repeating gives a direct sum of such
+pairs and free modules with zero differentials. The
+description survives every base change.
+\end{proof}
+
+\begin{example}[A single matrix entry]
+Let $A=k[t]$ and put $A\xrightarrow{t}A$ in degrees zero
+and one. Its kernel is zero. After reduction modulo $t$
+the kernel has dimension one. Over $A/(t^2)$ the fiber
+dimensions are constant since the base has just one point,
+but the cokernel is still killed by $t$ and is not free.
+The minor of size one vanishes at the point and survives
+as a function.
+\end{example}
+
+There is a useful exception to the need for reducedness.
+If the derived fiber of a perfect complex at a point is
+concentrated in one degree, the complex is locally a
+vector bundle in that degree. Over the local ring split
+off all identity pairs. The remaining differentials have
+entries in the maximal ideal. Reduction now displays the
+ranks of the remaining terms, so only one degree is left.
+The finitely many operations are valid on a neighborhood.
+
+For instance, a line bundle $L$ on $\PP^n_S$ trivial on
+each fiber comes from $S$. The projective space calculation
+shows that $\mathbf Rp_*L$ is locally a line bundle in
+degree zero. Evaluation $p^*p_*L\to L$ is an isomorphism
+on fibers by base change, hence everywhere.
+
+\section{Moving a cohomology calculation}\label{sec:B.3}
+\roadmap{How can we test an obstruction class without
+computing cocycles on the source?}
+{A bundle pulled back from the target can be taken out of
+a direct image. On a smooth projective source we can also
+pair the obstruction with sections or cohomology classes
+of a dual bundle.}
+
+Let $p:X\to Y$ be proper and $E$ a vector bundle on $Y$.
+The natural map
+\[
+           (\mathbf Rp_*\mathcal F)\otimes E
+              \longrightarrow \mathbf Rp_*(\mathcal F\otimes p^*E)
+\]
+is an isomorphism. This can be checked on an open set
+trivializing $E$, where it is the assertion for finite
+direct sums. Filtering a bounded complex of vector bundles
+by its terms gives the derived projection formula for
+perfect $E$. In particular, if $p_*\cO_X=\cO_Y$ and
+$R^1p_*\cO_X=0$, the low degree terms of the Leray sequence
+give
+\[
+                       H^1(Y,E)\simeq H^1(X,p^*E).
+\]
+For smooth $Y$ and $E=T_Y$ the left side parametrizes
+first order deformations of $Y$. The right side is an
+obstruction space for $p$.
+
+Let $X$ now be smooth and projective of dimension $n$ and
+write $K_X=\Omega_X^n$. For a vector bundle $F$ on $X$,
+Serre duality\ix{Serre duality} says that the pairing
+\[
+    H^i(X,F)\times H^{n-i}(X,F^\vee\otimes K_X)
+        \longrightarrow H^n(X,K_X)\xrightarrow{\operatorname{tr}}k
+\]
+is perfect. For $F=\Omega_X^j$ the bundle on the right of
+the pairing is $\Omega_X^{n-j}$ by exterior multiplication.
+For $F=p^*T_Y$ and $i=1$ we obtain precisely the space
+\[
+                        H^{n-1}(X,K_X\otimes p^*\Omega_Y^1)
+\]
+in which the transpose of the semiregularity map takes
+values in Chapter~\ref{ch:23}. On a singular scheme the
+dualizing complex can have several cohomology sheaves.
+Even when there is only one, the top exterior power of
+Kähler differentials need not give it.
+
+\begin{problems}
+\item\label{problem:B.1} Take the monomial bases of
+$H^1(\PP^1,\cO(-4))$ and $H^0(\PP^1,\cO(2))$. Write down
+the matrix of their Serre pairing.
+\item\worked{B.2} Replace $t$ by $t^a$ in the complex
+in Section~\ref{sec:B.2}, with $a\ge1$. Can one recover
+$a$ from the complexes over residue fields? From the
+cokernel over $A$?
+\item\label{problem:B.3} Show that a perfect complex whose
+derived fiber at a point is zero vanishes in a neighborhood.
+\end{problems}
+\hint{1}{Normalize the trace by sending $z^{-1}$ to one.
+In the product take the coefficient of $z^{-1}$.}
+\hint{3}{Split off all units in the matrices over the
+local ring. Which terms can remain?}
+\reading{See \cite{t:cohbase} for cohomology and base change,
+projective space and duality. Our conventions on complexes
+are given in Appendix~\ref{ap:C}.}

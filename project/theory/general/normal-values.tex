@@ -1,0 +1,385 @@
+\section{One fewer value for a target unibranch in codimension one}
+\label{pt:normal-section}
+\roadmap{Can a normal target without rational curves require all
+$\dim Y+1$ values?}
+{In a family of the largest possible dimension, exchange the roles
+of the source and the parameter. A deck transformation with a fixed
+point must move at least three translation directions if it moves
+any. This also lets us lift evaluations of codimension one.
+When the two parameter dimensions differ, the projected image curves
+in an Albanese variety constrain the deck transformations.}
+
+\begin{theorem}[Unibranch targets in codimension one]\label{pt:normal-values}
+Let $Y$ be a complex projective variety of dimension $n\ge2$ without
+rational curves. Suppose that outside a closed subset of codimension
+at least two every geometric fibre of the normalization is a single
+point. In particular $Y$ may be normal. For any positive-dimensional
+complex variety $X$, values at $n$ very general points distinguish
+all rational maps $X\dashrightarrow Y$, of all image dimensions.
+This bound is sharp even among normal Gorenstein varieties with
+terminal singularities and ample canonical bundle which are finite
+over an abelian variety.
+\end{theorem}
+
+\subsection{The translation action and fixed points}
+
+We use a normal projective target $Y$ without rational curves and
+the finite Galois cover $W\to Y$ of Lemma~\ref{pt:lift}. Write $J$
+for the group and $T=\operatorname{Aut}^0(W)$ for the abelian
+variety of translations. Divide $W$ by the kernel of the conjugation
+representation $J\to\operatorname{Aut}_{\rm gp}(T)$, obtaining
+$p:V\to Y$ with group $\Gamma$. The action of $T$ descends to $V$
+since this kernel centralizes $T$. It has finite stabilizers because
+the stabilizers on $W$ and the fibres over $V$ are finite. We may
+factor out the finite kernel of the action on $V$ and denote the
+resulting abelian variety by $A$. The representation
+$\rho:\Gamma\to\operatorname{Aut}_{\rm gp}(A)$ remains faithful,
+as passage through an isogeny does not change the tangent
+representation. Write $av$ for translation of $v$ by $a$.
+
+For an Albanese map $\alpha:V\to\operatorname{Alb}(V)$, rigidity
+gives $\alpha(av)=\alpha(v)+\lambda(a)$ with $\lambda$ a
+homomorphism of finite kernel \cite[Theorem~2]{gen:brion}.
+Indeed, for an ample line bundle $L$ and an orbit map
+$o_v:A\to V$, restricting the line bundles $a^*L\otimes L^{-1}$
+by $o_v$ gives the polarization of $o_v^*L$. This is an isogeny
+since $o_v$ is finite. Thus $o_v^*$ on connected Picard varieties
+is surjective and its dual $\lambda$ has finite kernel.
+
+\begin{lemma}\label{pt:age-three}
+If $1\ne\delta\in\Gamma$ fixes a point of $V$, then
+\[
+                   r_\delta=\dim(1-\rho_\delta)A\ge3 .
+\]
+The morphism $p$ is \'etale outside a closed subset of $Y$ of
+codimension at least three.
+\end{lemma}
+\begin{proof}
+At a fixed point $v$ the orbit $Av$ is the abelian variety
+$A/\operatorname{Stab}(v)$ with $v$ as origin. The induced group
+automorphism has the same tangent representation as $\rho_\delta$.
+If $r_\delta\le2$, the ages of this automorphism and of its inverse
+sum to $r_\delta$, by pairing the nontrivial eigenvalues with
+their inverses. Here the age is the sum of the $a_j\in[0,1)$
+for eigenvalues $\exp(2\pi\mathrm i a_j)$ on the tangent space.
+One of the ages is at most one. By Im and Larsen
+\cite[Theorem~13]{pt:im-larsen} the cyclic quotient of this orbit
+contains a rational curve. The quotient maps finitely to $Y$,
+a contradiction. For the last assertion, on every $A$-orbit a
+nonempty fixed locus has codimension $r_\delta$ in the orbit.
+Equivalently, under the action morphism $A\times V\to V$ the
+inverse image of $V^\delta$ has fibres of dimension at most
+$\dim A-r_\delta$ over the second factor, and is isomorphic to
+$A\times V^\delta$. Thus $\operatorname{codim}_V V^\delta\ge3$.
+The assertion follows by removing the images of these fixed loci.
+\end{proof}
+
+\begin{lemma}\label{pt:lift-divisor}
+Let $X$ be smooth projective, $R$ normal projective, and
+$G:R\times X\to Y$ a family whose evaluations are finite onto
+their images. Suppose $\dim R\ge n-1$. There are a finite normal
+cover $R'\to R$ and a connected finite \'etale cover $D\to X$
+on whose product $G$ lifts to a morphism $R'\times D\to V$.
+\end{lemma}
+\begin{proof}
+On $R_{\rm reg}\times X$ the exceptional set of
+Lemma~\ref{pt:age-three} pulls back to codimension at least two.
+Indeed in each slice the inverse image has dimension at most
+$n-3$ by finite evaluation. Normalize in a component of the
+pullback cover dominating this smooth product. The result is
+finite \'etale by purity of the branch locus \cite{cor:purity}.
+It is dominated by a product of connected finite \'etale covers
+of the factors. This follows from the product formula for the
+topological fundamental group, since a subgroup of finite index
+contains the product of its intersections with the factors,
+and from the Riemann existence theorem
+(SGA~1, Expos\'e~XII, Th\'eor\`eme~5.1). Normalize $R$ in the
+first cover to obtain $R'$. The lift extends over $R'\times D$
+since $p$ is finite, the underlying map to $Y$ extends, and the
+product is normal. Indeed the closure of the graph of the lift in
+the finite pullback is finite birational over the product.
+\end{proof}
+
+\subsection{The two possible parameter dimensions}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{pt:normal-values}]
+As in Corollary~\ref{pt:allchar-values}, we can test morphisms
+on a smooth projective model $X$, of dimension $m>0$. Consider two
+projective families $F,G$ with parameters $S,R$ and finite
+evaluations. Suppose the closure $I$ of an irreducible incidence
+of distinct maps with $n$ common values dominates $X^n$. Replace
+the parameters by the images of $I$ and normalize, always lifting
+to an irreducible component dominating the previous incidence.
+Let $P\subset S\times R$ be the image of parameter pairs and
+$I_i\subset P\times X$ the image retaining input $i$.
+Write $b=\dim P$ and $m-k_i=\dim I_i-b$. Then
+\[
+ k_i\ge1,\qquad
+      \sum_i k_i\le b,\qquad b\le\min(\dim S,\dim R)+k_i .
+\]
+The first inequality uses distinctness at the generic pair, the
+second the dimension of the incidence over $P$, and the third
+finite evaluation. In particular
+$\dim I_i=b+m-k_i\ge m+n-1$. Hence each parameter has dimension
+at least $n-1$, and the common value in $I_i$ varies in dimension
+at least $n-1$, by finite evaluation over the chosen input.
+We can therefore pass to the normalization of $Y$. Both joint maps
+lift, because they have normal source and generically a unique
+point above their values. More precisely the reduced graph in
+the finite pullback is birational in characteristic zero.
+At the generic point of every $I_i$ the lifted values still agree.
+Thus assume $Y$ normal.
+
+If both parameters have dimension $n-1$, apply
+Theorem~\ref{pt:picard-values} to this pair of families.
+For $n=2$ its extra hypothesis holds because the evaluation
+curves in $Y$ have positive geometric genus. We can
+therefore take $\dim S=n$. The maps $F(-,x):S\to Y$ are finite
+surjections. As in the proof of Theorem~\ref{pt:complete}, use
+Lemma~\ref{pt:lift} with $x$ as parameter, and then pass to $V$.
+After a finite normal cover of $S$ and a connected finite \'etale
+cover $D\to X$ we have
+\[
+                    F(s,z)=p\bigl(a(z)u(s)\bigr)
+\]
+with $u:S\to V$ finite surjective and $a:D\to A$. We rename the
+covered parameter. The source cover here is \'etale since it
+arises by pulling back an isogeny of the parameter abelian
+variety. When $\dim R=n$, do this for $G$ as well using the same
+cover of $Y$. Otherwise use Lemma~\ref{pt:lift-divisor} for $G$.
+We always take a common connected finite \'etale cover of $X$,
+and write
+\[
+                          G(t,z)=p(H(t,z)).
+\]
+Choose $z_0\in D$ and absorb a fixed translation in $u$ to make
+$a(z_0)=0$.
+
+Lift the incidence by these finite covers, keeping the same notation.
+Its input projection is still surjective onto $D^n$ by dimension
+and properness. The projections to $S,R$ are dominant and the
+dimensions $b,m-k_i$ are unchanged. On the chosen irreducible
+incidence there are fixed $\sigma_i\in\Gamma$ with
+\[
+           u(s)=(-a(z_i))\,\sigma_i H(t,z_i).
+\]
+Indeed the fibres of $p$ on points are the $\Gamma$-orbits.
+These closed equations continue to hold over the diagonal input
+$(z_0,\ldots,z_0)$, even if the two specialized maps coincide.
+Consequently every $\delta=\sigma_j\sigma_i^{-1}$ fixes a
+point of $V$.
+
+\emph{Both parameters have dimension $n$.}
+Here $H(t,z)=b_0(z)v(t)$ with $v:R\to V$ finite surjective and
+$b_0(z_0)=0$. Put $c_i=\rho_{\sigma_i}b_0-a:D\to A$.
+Every $c_i$ is nonconstant, since a constant would give equality
+of the maps at all inputs. Moreover $\dim c_i(D)\le k_i$.
+In fact over a general parameter pair the input varies in
+dimension $m-k_i$ while $c_i(z_i)$ takes finitely many values by
+finite stabilizers. The generic input is general in $D$, so its
+fibre under $c_i$ has dimension $m-\dim c_i(D)$.
+
+For $n\ge3$ there are two indices $i,j$ with $k_i=k_j=1$.
+Indeed $\sum k_i\le n+\min k_i$ forces $\min k_i=1$ and at most
+one excess unit. For $n=2$ use both indices. If $\sigma_i=\sigma_j$,
+independence of the two inputs contradicts nonconstancy, since
+$c_i(z_i)-c_j(z_j)$ stabilizes a point. All such stabilizers lie in
+a fixed finite subgroup, by the translation homomorphism to
+$\operatorname{Alb}(V)$ \cite[Theorem~2]{gen:brion}.
+If the labels differ, Lemma~\ref{pt:age-three} already excludes
+$n=2$. For $n\ge3$, at a general $w=\sigma_i v(t)$ we have
+\[
+                  \delta w\in \bigl(c_i(D)-c_j(D)\bigr)w .
+\]
+The set of allowed translations has dimension at most two.
+Replacing $w$ by $hw$ for general $h\in A$ adds
+$(\rho_\delta-1)h$ to the translating element, up to the finite
+stabilizer of $w$. Hence $r_\delta\le2$, again a contradiction.
+
+\emph{The second parameter has dimension $n-1$.}
+The inequalities force $k_i=1$ for all $i$ and $b=n$. Every
+$I_i$ dominates $R\times D$. At a geometric generic $t$ the
+parameter $s$ varies on a curve in $P_t$. Choose the component
+containing the generic pair and let $C\subset V$ be its image
+under $u$, still a curve by finiteness. The maps
+\[
+                h_i(z)=(-a(z))\,\sigma_i H(t,z)
+\]
+all have image $C$. Indeed $z_i$ is generic over $t$ and its
+image is the common generic point $u(s)$ of this curve.
+
+To show that the labels agree, put $B=\operatorname{Alb}(V)$ and
+write $\alpha:V\to B$ for an Albanese map. The maps
+\[
+               z\longmapsto \alpha h_i(z)-\alpha h_i(z_0)
+\]
+are independent of $t$ by rigidity on the product $R\times D$.
+Their images $B_i\subset B$ are points or curves, and
+\[
+       B_i+\alpha(\sigma_i H(t,z_0))
+          =\alpha(C)=B_j+\alpha(\sigma_j H(t,z_0)).
+\]
+Hence for $w=\sigma_i H(t,z_0)$ the difference
+$\alpha(\delta w)-\alpha(w)$ lies in the fixed closed set
+$B_i$, of dimension at most one, since $0\in B_j$.
+As $t$ varies, $w$ fills a divisor in $V$, by finite evaluation.
+On each $A$-orbit the map $w\mapsto\alpha(\delta w)-\alpha(w)$
+is a translate of a homomorphism of rank $r_\delta$, since the
+translation homomorphism $A\to B$ has finite kernel.
+The preimage of a set of dimension at most one therefore has
+codimension at least $r_\delta-1$ in $V$, by the same action
+argument as in Lemma~\ref{pt:age-three}. This excludes
+$\delta\ne1$.
+
+We now have a single nonconstant map $h:D\to C$ over the
+geometric generic parameter with $h(z_i)=h(z_j)$ at independent
+inputs. These values are generic on $C$ and hence agree in the
+normalization $\widetilde C$. Its genus is positive because
+$V$ is finite over $Y$. The induced nonzero homomorphism
+$\operatorname{Alb}(D)\to J(\widetilde C)$ kills the difference
+of the two Albanese images. Its reduced kernel descends to
+$\mathbb C$ by the torsion argument preceding
+Lemma~\ref{pt:picard-pair}. Independence over $\mathbb C$ now
+forces it to contain all differences, which generate the entire
+Albanese variety. This contradiction proves the upper bound.
+\end{proof}
+
+\subsection{Sharpness with a normal target}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{pt:normal-values}]
+Put $m=n-1$ and use the construction of
+Proposition~\ref{sj:pinch}. In the notation of
+Lemma~\ref{sj:smooth} take $Z$ to be just one elliptic curve,
+with $H$ of degree at least three, even when $m>1$. The resulting
+double cover $Y$ of $B\times Z$ contains $W_N$ in the prescribed
+slice. We check its singularities for a general branch section.
+Off the slice the branch is smooth by Bertini. In a local normal
+coordinate $z$ for the slice the equation is
+\[
+                    w^2=s^{2N}+z\,b(x,z).
+\]
+Here $x$ denotes the coordinates on $B$. The restriction
+$b(x,0)$ is general in the base point free system $|M^{2N}|$
+after fixing frames along the slice. It cuts every coordinate
+stratum of $\{s=0\}$ transversely, avoiding the zero-dimensional
+strata. The singular locus is contained in
+$\{w=z=s=b=0\}$, of codimension at least three on the cover.
+The branch is nonempty and reduced, giving integrality, and the
+hypersurface is normal by Serre's criterion.
+
+At a singular point choose coordinates so that $s$ is the
+product of the vanishing coordinate functions times a unit,
+and $u=b(x,z)$ is a further coordinate. Absorb the unit in one
+of the vanishing coordinates before using $u$. Thus $s$ depends
+only on the remaining coordinates and we have locally
+\[
+                      zu=(w-s^N)(w+s^N).
+\]
+Blow up $(z,w-s^N)$. In the chart $w-s^N=zv$ the equation
+becomes $u=v(zv+2s^N)$. In the chart $z=(w-s^N)v$ it becomes
+$vu=w+s^N$. Both charts are smooth. This modification is an
+isomorphism away from $\{z=u=w=s=0\}$, and its fibres there
+are at most one-dimensional. It is small and crepant. Every
+exceptional divisor over the original germ is still exceptional
+over the smooth modification and thus has positive discrepancy.
+This proves terminality. The local calculation suffices,
+without any global choice between the two factors.
+Adjunction gives the ample Cartier canonical bundle $\pi^*L$.
+Finiteness over the abelian variety excludes rational curves.
+
+Take all $E_j$ equal to a fixed elliptic curve $E$. By
+Proposition~\ref{sj:pinch}, applied to the diagonal $E\to E^m$,
+$m$ arbitrary values on $E$ fail to distinguish the exhibited
+maps into $W_N\subset Y$, even with one fixed integral pullback.
+This proves sharpness with the same source in all dimensions.
+\end{proof}
+
+\subsection{All mixed thresholds with a fixed elliptic source}
+
+The same construction can give exact orders for every partition
+of the observations into jets. Increasing the degree on each
+elliptic factor permits independent interpolation away from the
+prescribed slice. The orders on the slice depend only on the
+multiplicity of its reduced coordinate divisors.
+
+\begin{theorem}\label{pt:fixed-elliptic-jets}
+Fix one elliptic curve $E$ and integers $m,N\ge1$. There are
+two kinds of complex projective targets $Y$ with ample canonical
+bundle, finite of degree two over an abelian variety.
+\begin{enumerate}
+\item A normal Gorenstein target of dimension $m+1$ with terminal
+singularities.
+\item A smooth target of dimension $2m$.
+\end{enumerate}
+For either target, jets of orders $q_i\ge0$ at a very general
+tuple of points of $E$ distinguish all maps $E\to Y$ if and only if
+\[
+                      \sum_i\left\lceil\frac{q_i+1}{N}\right\rceil>m.
+\]
+When the inequality fails, every tuple fails even for one fixed
+integral cohomology pullback independent of the list. The smallest
+order at a single point is $mN$ at every point.
+\end{theorem}
+\begin{proof}
+Use $A=E^m$ and the isogeny $A\to B$ of
+Proposition~\ref{sj:pinch}. Take $Z$ to be a power of an elliptic
+curve not isogenous to $E$, of dimension $c=1$ or $m$ respectively.
+Change the bundle $M$ on $B$ to an external tensor product of
+degree-$(m+2)$ line bundles $M_j$, and take $s$ to be the
+product of sections with simple zeros, including the origin on
+each factor. Denote the zero sets by $D_j$. Keep $H$ very ample
+on $Z$ and prescribe the same equation $w^2=s^{2N}$ in the
+slice $z_0$. The preceding local calculation when $c=1$ and
+Lemma~\ref{sj:smooth} when $c=m$ apply unchanged. We will make
+a very general choice of branch section in this affine space.
+
+The projection of a map $E\to Y$ to $B\times Z$ is of the form
+$(a+\lambda(x),z)$ for a homomorphism $\lambda:E\to B$ and
+constant $a,z$. One first derivative together with the value
+determines this projection. Two very general values also do so
+simultaneously for all maps, since a nonzero homomorphism from $E$
+has finite kernel. The stated inequality always supplies at least
+one of these tests. A constant projection is immediate. For a
+nonconstant projection two distinct lifts are opposite square
+roots of the pulled-back branch section, which is nonzero. To
+have the same $q_i$-jet requires vanishing of that section to
+order at least $2(q_i+1)$ at each input.
+
+In the prescribed slice, a nonconstant coordinate is \'etale and
+can meet $D_j$ at most once among the inputs. Indeed for a very
+general tuple its pairwise differences avoid the finite set
+$D_j-D_j$, for every nonzero coordinate homomorphism. A constant
+coordinate in $D_j$ would leave just one lift. The same counting
+as in Proposition~\ref{sj:pinch} gives the upper bound there.
+For the lower bound translate the diagonal map $E\to A=E^m$,
+assigning disjoint sets of coordinates to the inputs and sending
+the assigned coordinates to the origin in $B$. The two maps
+differ by translation by $\tau$ before composing with the
+normalization and the inclusion of the slice. All their integral
+pullbacks are the same by homotopy.
+
+It remains to exclude contact away from the slice. Fix a nonzero
+$\lambda$ and a nonzero coordinate $\lambda_j$. For a tuple
+whose $\lambda_j$-images are distinct, choose integers
+$0\le d_i\le 2(q_i+1)$ with $\sum d_i=2m+1$. This is possible
+since $\sum(q_i+1)\ge m+1$. At any fixed $(a,z)$ with $z\ne z_0$
+the variations of the branch section restrict surjectively to
+the jets of lengths $d_i$ along $a+\lambda$ at these inputs.
+In fact the factor on $Z$ can vanish at $z_0$ without vanishing
+at $z$. On every other elliptic factor choose a section nonzero
+at all the images. On the $j$th factor we use the full linear
+system of $M_j^{2N}$, of degree $2N(m+2)>2m+1$. Restriction
+to the indicated disjoint jets is surjective by Riemann--Roch
+on the elliptic curve, and $\lambda_j$ is \'etale.
+
+Thus the unwanted incidence has codimension at least $2m+1$ in
+the branch space at each fixed tuple and $(a,z)$. Varying
+$(a,z)$ costs only $m+c\le2m$ dimensions. Its projection to the
+product of the branch space and the tuple space is not dense.
+There are countably many $\lambda$ and lists of orders, so for
+a very general branch section the unwanted tuples lie in a
+countable union of proper closed subsets. This proves the upper
+bound. Finally translations of $E$ transport a single input to
+any other, preserving the full collection of maps, so the
+one-point assertion holds everywhere.
+\end{proof}

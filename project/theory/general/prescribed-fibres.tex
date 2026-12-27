@@ -1,0 +1,112 @@
+\section{An arbitrary projective scheme as a pullback fibre}
+\label{pl:fibresection}
+\roadmap{Which projective schemes can occur as one entire
+cohomological pullback fibre, with the source curve fixed?}
+{Use a curve without automorphisms. On its product with the
+desired scheme, a condition on degree cuts out precisely the
+constant sections. A smooth complete intersection preserves
+these sections and makes degree the full cohomological test.}
+
+Fix a smooth projective connected curve $B$ of genus $g\ge3$
+over an algebraically closed field $k$, with trivial
+automorphism group. Such a curve exists in each of these genera
+and in every characteristic \cite[Theorem~1]{pl:poonen}.
+For a projective target with polarization $H$, write
+$\mathcal H_d(B,V)$ for the open and closed scheme of maps
+with $\deg f^*H=d$.
+
+\begin{theorem}\label{pl:universal}
+Fix $B$ as above and $d\ge2g+1$. Given any nonempty projective
+$k$-scheme $P$ there exists a smooth connected complete
+intersection $V$ with ample canonical bundle such that
+\[
+              \mathcal H_d(B,V)\simeq P,
+              \qquad \dim V=\max(3,\tau(P)+2).
+\]
+Here $H=\mathcal O_V(1)$. This scheme is one entire fibre of
+the pullback on graded integral $\ell$-adic cohomology for
+every prime $\ell$ invertible in $k$, and on graded integral
+singular cohomology if $k=\mathbb C$. Every map in it is a
+closed immersion. The target has trivial geometric \'etale
+fundamental group and Picard group $\mathbb Z H$. If $P$
+has no rational curves neither does $V$.
+\end{theorem}
+
+A pullback fibre here has the full open and closed scheme
+structure for the locally constant action on cohomology. In
+particular the invariant itself need not be evaluated on
+nilpotents. For comparison, Vakil's Murphy's law theorem
+\cite[Theorem~1.1, M1b]{pl:vakil} concerns singularity types,
+up to smooth equivalence, in moduli of maps of smooth curves to
+projective space. Here the source stays fixed, the target
+varies, and the isomorphism is global with no smooth factors.
+It also prescribes components with their mutual disjointness
+or intersections.
+
+\begin{lemma}\label{pl:lefschetz}
+If $V$ is a smooth projective complete intersection of dimension
+at least three, the cohomological action of a map $B\to V$ in
+Theorem~\ref{pl:universal} is determined by, and determines,
+its degree. Also $\operatorname{Pic}(V)=\mathbb Z H$ and
+$\pi_1^{\mathrm{\acute et}}(V)=1$.
+\end{lemma}
+\begin{proof}
+The Picard statement is Grothendieck--Lefschetz
+\cite[Expos\'e XII, Corollaire~3.7]{pl:sga2}. Weak Lefschetz
+gives $H^1=0$ and $H^2(1)$ free of rank one with basis
+$c_1(H)$, with the indicated coefficients. In characteristic
+zero the fundamental group statement is also Lefschetz,
+using comparison and base change. For the positive
+characteristic statements one can lift the homogeneous equations
+to the Witt ring. The Jacobian criterion on the closed fibre
+and properness give a smooth proper complete intersection
+over this ring. Apply smooth proper base change to cohomology
+and surjectivity of specialization to the fundamental group
+\cite[Expos\'e X]{cor:ret}. The characteristic-zero statements
+are available over an arbitrary algebraically closed field of
+characteristic zero by descent to a finitely generated field
+and comparison over $\mathbb C$.
+Finally cohomology of $B$ vanishes above degree two, and in
+degree two the trace of the first Chern class is the degree.
+The map from $\mathbb Z$ to $\mathbb Z_\ell$ is injective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pl:universal}]
+Take $Z=B\times P$. Choose a line bundle $A$ of degree $d$ on
+$B$ and a very ample line bundle $M$ on $P$. Embed $Z$ by
+$A\boxtimes M^a$ with $a>d$. Since each tangent dimension
+and each stratum dimension goes up by one,
+$\tau(Z)=\tau(P)+2$. Use Theorems~\ref{pl:main} and
+\ref{pl:maps} with $b>2g-2$.
+
+A map of degree $d$ to $Z$ is constant in the second coordinate
+since a nonconstant projection would contribute at least $a$.
+The first coordinate has degree one, hence is the identity.
+These assertions are scheme-theoretic. The identity is an
+isolated reduced point of the scheme of endomorphisms, since
+$H^0(B,T_B)=0$. The scheme of constant maps to $P$ is $P$
+itself. Indeed a family whose fibres are constant lands locally
+on the base in an affine open of $P$ by properness of $B$,
+and $\mathcal O_S\to(\operatorname{pr}_S)_*\mathcal O_{B\times S}$
+is an isomorphism for any $S$. Thus the degree-$d$ scheme for
+$Z$, and hence for $V$, is precisely $P$. The remaining
+assertions follow from Lemma~\ref{pl:lefschetz} and
+Corollary~\ref{pl:curves}.
+\end{proof}
+
+\begin{corollary}\label{pl:chow}
+For this construction the same set of maps is one entire
+fibre of the action on integral Chow rings, and also of the
+action on the Grothendieck groups of vector bundles.
+\end{corollary}
+\begin{proof}
+All the maps in question have $f^*H=A$. In codimension one
+the assertion follows from the Picard statement. In higher
+codimension the Chow groups of $B$ vanish. For $K_0(B)$ use
+rank and determinant. Conversely either action recovers the
+degree of $f^*H$.
+\end{proof}
+
+These last equalities are statements on geometric points.
+They do not postulate a scheme structure on a space of
+homomorphisms of Chow groups.

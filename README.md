@@ -4,7 +4,7 @@
 
 A graduate text and a research volume on reconstruction, realization and deformation of morphisms. When two morphisms induce the same pullback on cohomology, how can we distinguish them geometrically?
 
-The published HTML includes 2,105 permalinks covering both volumes. Each item has a citation, a link to its printed context and a list of explicit references. Search is local to your browser. Download this repository as a ZIP, extract it and open [index.html](index.html) to read offline.
+The published HTML includes 2,399 permalinks covering both volumes. Each item has a citation, a link to its printed context and a list of explicit references. Search is local to your browser. Download this repository as a ZIP, extract it and open [index.html](index.html) to read offline.
 
 The books are independent working manuscripts developed with AI assistance. The research arguments are available for mathematical review and have not undergone independent peer review. To propose a correction, please open an issue with the **MV tag** and the relevant passage.
 

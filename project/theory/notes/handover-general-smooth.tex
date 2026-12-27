@@ -1,0 +1,3281 @@
+\section{Coincidence divisors and maps of corank at most one}
+\label{pt:corank-values}
+\roadmap{Can one keep the sharp smooth-cover bound when the
+branch locus has cusps, self-intersections or worse singularities?}
+{Use the diagonal in the fibre product itself. At a coincidence
+a one-dimensional relative cotangent space makes the equalizer
+a Cartier divisor. Its conormal line supplies the missing factor
+in the determinant of the differential. This determinant recovers
+a common Gauss map on the whole incidence.}
+
+\begin{theorem}\label{pt:curvilinear-values}
+Let $Y$ be a smooth complex projective $n$-fold, $n\ge4$, with
+no rational curves. Suppose there is a morphism $\pi:Y\to A$ to
+an abelian variety such that
+\[
+                     \dim\ker d\pi_y\le1
+                         \qquad\text{for all }y\in Y .
+\]
+Then $n-1$ very general values distinguish all rational maps
+to $Y$ from any integral source of positive dimension.
+In particular this holds for a smooth finite cover with
+curvilinear fibres of a smooth projective subvariety of an
+abelian variety, including every such finite cover of degree
+two or three. No assumption is made on its branch locus.
+\end{theorem}
+
+We include maps with positive-dimensional fibres. If the
+image of $\pi$ has dimension $n-1$, the rank condition means
+that all differentials have rank $n-1$.
+
+\begin{lemma}\label{pt:contact-determinant}
+Let $F,G:Q\to Y$ be distinct morphisms from an integral variety,
+with $\pi F=\pi G$. Under the differential hypothesis of
+Theorem~\ref{pt:curvilinear-values}, their scheme-theoretic
+equalizer $D$ is an effective Cartier divisor, possibly empty.
+On $D_{\rm red}$ the image of $d\pi$ at $F$ defines a map
+\[
+               \gamma:D_{\rm red}\to
+                        \operatorname{Gr}(n-1,\operatorname{Lie} A)
+\]
+with
+\[
+       \gamma^*\mathcal O(1)\simeq
+           \bigl(F^*K_Y\otimes\mathcal O_Q(D)\bigr)|_{D_{\rm red}} .
+\]
+Here the Cartier divisor in the formula retains its full
+multiplicities.
+\end{lemma}
+\begin{proof}
+For the ideal $\mathcal J$ of the diagonal in $Y\times_A Y$,
+one has $\mathcal J/\mathcal J^2=\Omega^1_{Y/A}$.
+At each diagonal point its fibre has dimension at most one.
+Nakayama's lemma gives a single local generator of $\mathcal J$
+there. Its pullback to $Q$ is a nonzerodivisor at a coincidence,
+since the source is integral and the maps are distinct. Thus
+$D$ is Cartier. At a coincidence the differential cannot have
+full rank, since then the diagonal would contain a neighbourhood
+in the fibre product and the maps would agree on an open set.
+
+Consequently $d\pi$ has constant rank $n-1$ on $F(D_{\rm red})$.
+The natural surjection
+\[
+       F^*\Omega^1_{Y/A}|_{D_{\rm red}}\longrightarrow
+                           \mathcal O_Q(-D)|_{D_{\rm red}}
+\]
+is an isomorphism of line bundles. Dually, the kernel of
+$d\pi$ is $\mathcal O_Q(D)|_{D_{\rm red}}$. Taking determinants
+of the quotient of $F^*T_Y$ by this line gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:curvilinear-values}]
+On a smooth projective model $X$ of the source all rational
+maps extend. Choose two irreducible projective families in the
+scheme of morphisms. Their projections to $A$ are translates of
+fixed based maps by rigidity. Suppose an incidence of distinct
+maps agreeing at $r=n-1$ inputs has irreducible closure $I$
+dominating $X^r$. Two independent inputs force the based
+projections to agree. On the reduced projective image $P$ of
+the parameter pairs write the common projection as
+\[
+                 h(p,x)=a(p)+u(x).
+\]
+Let $F,G:P\times X\to Y$ be the two maps and $D$ their
+equalizer. Write $m=\dim X$. Each input over a general pair
+varies in dimension at most $m-1$, so $\dim P\ge r$.
+
+First suppose $\pi$ is finite onto its image. Each $a$ admits
+only finitely many lifts of $a+u$ by looking at the generic
+point of $X$. Thus $P\to A$ is generically finite. At a
+general point of $I$ all $r$ equalities hold and the image
+of $da$ has dimension at least $r$. It is contained in
+$\operatorname{im}(d\pi)_{F(p,x_i)}$ for each $i$, by
+differentiating in the $P$-direction at fixed input. The latter
+spaces have dimension $r$, hence coincide. On the projective
+incidence the maps to the Grassmannian agree everywhere by
+closedness. Lemma~\ref{pt:contact-determinant} and
+Lemma~\ref{pt:equal-slices} applied to
+\[
+                 \mathcal L=F^*K_Y\otimes\mathcal O_{P\times X}(D)
+\]
+force numerical triviality on the $X$-slices. But $K_Y$ is nef
+by the cone theorem, since $Y$ is smooth and contains no rational
+curve. The restriction of $D$ to a general slice is effective,
+nonempty and proper. This contradiction proves the assertion in
+the finite case.
+
+The preceding argument needs only that $P\to A$ be generically
+finite. Otherwise take a general point of the original incidence
+and write $p$ for its parameter. A projective integral curve
+through $p$ in the fibre of $a$ varies at least one of the
+two maps. After interchanging them, normalize the curve to
+obtain a smooth projective curve $T$ and a family
+$\Phi:T\times X\to Y$ over the fixed map $h_p:X\to A$, with
+$\Phi(t_0,-)=F_p$. Every evaluation on $T$ is finite, by
+rigidity and nonconstancy of the parameter in the scheme of
+morphisms. Put $g=G_p$.
+
+In $X\times_A Y$ the image $Z$ of $T\times X$ over $X$ is a
+smooth projective family of integral curves. To verify this,
+the image is irreducible of dimension $m+1$ and each of its
+fibres is the image of the corresponding $T$. At any point
+of $Z$, the tangent space of the ambient fibre product has
+dimension at most $m+1$ by the kernel bound on $d\pi$. Thus the
+ambient space is smooth there, the projection has surjective
+differential, and $Z$ is a connected component with its reduced
+structure. The graph of $g$ meets this component at a coincidence
+and therefore lies in it. The fibres have genus at least one
+since they are curves in $Y$.
+
+Let $J\to X$ be the relative Jacobian of $Z/X$, and let
+$\epsilon$ be the class of the difference of the two sections
+$F_p,g$. Fibrewise pullback by $\Phi$ defines a morphism
+\[
+              X\longrightarrow J(T),\qquad
+                      x\longmapsto \Phi_x^*\epsilon_x .
+\]
+At the first two inputs it vanishes. Two very general points
+of the fixed $X$ distinguish maps to \emph{every} abelian
+variety simultaneously. Indeed the difference of their Albanese
+images avoids every proper algebraic subgroup of the Albanese,
+since these are countable and the differences generate it.
+Equivalently, one can use two independent generic inputs over
+the original algebraically closed field and descent of algebraic
+subgroups as in Lemma~\ref{pt:picard-pair}. Thus the displayed
+map is zero. Its fibrewise norm gives $d\epsilon=0$, with $d$
+the common positive degree of the maps $\Phi_x$. The degree
+is constant since $\Phi:T\times X\to Z$ is finite flat by
+smoothness and equal dimensions. In characteristic zero the
+kernel $J[d]$ is finite \'etale. Its section $\epsilon$, zero
+at one point, is zero everywhere. The Abel map is injective
+on points of a smooth curve of positive genus, whence $F_p=g$,
+a contradiction.
+
+Finally, any finite cover in the last assertion is flat by
+smoothness and equal dimensions. If the differential had
+corank $c\ge2$, the local fibre would be a complete intersection
+of $c$ equations with no linear terms in $c$ variables, after
+eliminating the independent linear terms. Its length is at least
+four. Indeed the constant and linear pieces already give
+$1+c$, and at least one quadratic term survives when $c=2$.
+This excludes degrees two and three. A finite map to an abelian
+variety excludes rational curves automatically.
+\end{proof}
+
+\subsection{Actual algebraic marks for monic covers}
+
+\begin{theorem}\label{pt:monic-values}
+Let $U$ be a smooth projective $n$-fold embedded in an abelian
+variety $A$ over an algebraically closed field $k$ of
+characteristic zero, with $n\ge4$. Let $L$ be a line bundle
+on $U$. Suppose $Y$ is smooth and is cut out in the total
+space of $L$ by a monic equation
+\[
+              w^d+s_1 w^{d-1}+\cdots+s_d=0,
+                  \qquad s_i\in H^0(U,L^i).
+\]
+For any integral source of positive dimension there is an
+infinite set of smooth $k$-points any $n-1$ distinct members
+of which distinguish all rational maps to $Y$. This includes
+smooth monic covers with singular discriminant.
+\end{theorem}
+
+\begin{proof}
+The case $d=1$ follows from the result for abelian varieties.
+Write $\pi:Y\to U$ for the finite projection. Its critical locus
+$R$ is given the reduced structure. Since $\pi$ is induced by a
+line bundle projection, the kernel of its differential along
+$R$ is $\pi^*L$. The map
+\[
+               \gamma:R\to \operatorname{Gr}(n-1,\operatorname{Lie} A)
+\]
+defined by the differential thus satisfies
+\[
+             \gamma^*\mathcal O(1)
+               =(K_Y\otimes\pi^*L)|_R
+               =\pi^*(K_U\otimes L^d)|_R
+\]
+by adjunction.
+
+For each $2\le j\le d$ let $\Delta_j$ be the sum of the
+squared Vandermonde determinants on all $j$-subsets of the
+$d$ labelled roots, including repeated roots with their labels.
+This is a symmetric polynomial homogeneous of degree $j(j-1)$
+in the roots. Substitution of the coefficients gives a section
+of $L^{j(j-1)}$. If fewer than $j$ distinct roots occur then
+$\Delta_j$ vanishes. If exactly $j$ distinct roots occur,
+it is the square of the Vandermonde determinant of these
+distinct roots times the product of their multiplicities,
+nonzero in characteristic zero.
+
+Work on a smooth projective model $X$ of the source and use the
+projections $h_a=a+u_m$ as in Theorem~\ref{pt:analytic-jets}.
+After the tests comparing two projected values, impose the
+following bad test for each $j$, with $r=n-1$. Ask whether
+there exist $a\in A$ and $y_1,\ldots,y_r\in R$ such that
+\[
+\begin{gathered}
+ h_a(X)\subset U,\quad h_a^*\Delta_j\ne0,\quad
+             \Delta_j(h_a(x_i))=0,\quad \pi(y_i)=h_a(x_i),\\
+        dh_a(T_{x_i}X)\subset \operatorname{im}d\pi_{y_i}
+                                         \quad(1\le i\le r).
+\end{gathered}
+\]
+Here nonvanishing means that the section is not identically
+zero. These tests are constructible by
+Lemma~\ref{pt:analytic-contain} and Chevalley's theorem.
+Two distinct lifts with the specified coincidences force a bad
+test. Indeed the two root sections on $X$ are distinct and
+agree at each $x_i$. Divide the pulled-back polynomial by the
+two corresponding linear factors, which is possible locally
+over the integral source by monic division. At specialization
+the number of distinct roots drops at each coincidence.
+One can check this on an affine trivialization after a finite
+surjective cover splitting the remaining monic polynomial,
+since any equality between generic roots persists. Take $j$
+equal to the number of distinct generic roots. The derivative
+condition follows by lifting $h_a$.
+
+Suppose a bad test for fixed $m,j$ dominates $X^r$. Keep the
+$y_i$ in the incidence, take its irreducible closure $I$ and
+let $P\subset A$ be the image of its translations. The choices
+of $y_i$ are finite, and the nonzero section forces each input
+to vary in dimension at most $\dim X-1$ over a general $a$.
+Thus $\dim P\ge r$. Differentiate $\pi(y_i)=a+u_m(x_i)$ on
+$I$ at a general point. The input term belongs to
+$\operatorname{im}d\pi_{y_i}$, so surjectivity of $d(I\to P)$
+gives $T_aP\subseteq\operatorname{im}d\pi_{y_i}$. Equality
+follows by dimension. Hence all $\gamma(y_i)$ agree everywhere
+on $I$. The Pl\"ucker formula implies equality of the restrictions
+of $h^*(K_U\otimes L^d)$, with $h:P\times X\to U$ the common
+evaluation. These line bundle isomorphisms are obtained on
+$I$, which may be finite over the incidence without the $y_i$.
+The proof of Lemma~\ref{pt:equal-slices} works unchanged using
+the two proper dominant projections from $I$. This is impossible
+since $K_U$ is nef and $h_a^*L^{j(j-1)}$ has a nonzero effective
+divisor on a general slice. Thus all tests are generically false.
+Use Corollary~\ref{pt:analytic-infinite} to conclude.
+\end{proof}
+
+\subsection{Galois covers with local permutations of roots}
+
+The rank of the differential may drop by more than one over a
+singular discriminant. Here is a class for which one can correct
+the Pl\"ucker line along these deeper strata. The correction
+depends on whether two inertia groups commute.
+
+\begin{theorem}\label{pt:permutation-values}
+Let $\pi:Y\to U=Y/J$ be a finite quotient by a faithful action
+of a finite group on a smooth complex projective $n$-fold,
+$n\ge4$, with $U$ embedded in an abelian variety. Assume that
+at each $y$ the tangent representation of the stabilizer $J_y$
+is a direct product of the following representations on
+independent summands, together with a trivial summand.
+\begin{enumerate}
+\item A cyclic group acting faithfully on a line.
+\item A symmetric group $S_d$ acting on the sum-zero hyperplane
+of its permutation representation.
+\end{enumerate}
+Then $n-1$ very general values distinguish all rational maps
+to $Y$ from any integral source of positive dimension.
+The local hypothesis permits arbitrary collisions of roots,
+including intersections of several discriminants.
+\end{theorem}
+
+Write $\mathcal R$ for the ramification prime divisors of $\pi$.
+For $R\in\mathcal R$ let $I_R$ denote the subgroup fixing $R$
+pointwise and put $e_R=|I_R|$. These groups are cyclic. For
+$1\ne\sigma\in J$ let
+\[
+                   D_\sigma=\sum_{\sigma\in I_R} R.
+\]
+It is the disjoint union of the divisorial fixed components of
+$\sigma$. Indeed fixed loci of finite order automorphisms on a
+smooth complex variety are smooth, by local linearization.
+In the present local representations the ramification divisors
+through $y$ are exactly the coordinate or reflection hyperplanes
+of the stabilizer. To see that no two different local hyperplanes
+belong to the same prime $R$, take a generator of its pointwise
+inertia. Its fixed divisor at $y$ is smooth, and contains every
+local branch of $R$ there. The local descriptions hold in analytic
+coordinates by averaging a coordinate map into the tangent space
+over the finite stabilizer. They show in particular that $U$
+is smooth.
+
+\begin{lemma}\label{pt:permutation-gauss}
+For nonempty $D_\sigma$ the map to
+$\operatorname{Gr}(n-1,\operatorname{Lie} A)$ given generically
+by the image of $d\pi$ extends to a morphism $\gamma_\sigma$
+on $D_\sigma$, where $A$ is the ambient abelian variety of $U$.
+For $R\not\subset D_\sigma$ put
+\[
+        b_R=\begin{cases}
+           2(e_R-1)&\text{if $\sigma$ centralizes $I_R$,}\\
+           1&\text{otherwise.}
+        \end{cases}
+\]
+In additive notation for line bundles one has
+\[
+ \gamma_\sigma^*\mathcal O(2)=
+ \left(2K_Y+2D_\sigma-
+              \sum_{R\not\subset D_\sigma} b_R R\right)|_{D_\sigma}.
+\]
+\end{lemma}
+\begin{proof}
+A coordinate power quotient has a smooth branch hyperplane with
+its evident normal covector. In a symmetric group block choose
+root coordinates $z_j$ of sum zero. The quotient coordinates
+are the nonleading coefficients below degree $d-1$ of
+$\mathcal P(T)=\prod_j(T-z_j)$. On $z_1=z_2=t$ the normal
+covector on coefficient space is evaluation at $t$ of the
+variation of $\mathcal P$. Indeed the polynomial has a double
+root there. This covector is nonzero even when further roots
+coalesce, since it takes value one on variation of the constant
+coefficient. Include all remaining blocks in the kernel. These
+formulas give local extensions of the Gauss map and agree by
+density. They give an algebraic map, for instance by the
+projective graph and normality of $D_\sigma$.
+
+Write $D=D_\sigma$. The differential of $D\to U$ takes values
+in the pulled-back tautological hyperplane. Its top exterior
+power gives a section of $K_D-\gamma_\sigma^*\mathcal O(1)$.
+Compute its divisor in codimension one on $D$. At a general
+point where a commuting second reflection hyperplane meets
+the chosen one, the transverse quotient is
+$(z,w)\mapsto(z^a,w^b)$. The section vanishes to order $b-1$
+on $z=0$ along $w=0$. If the stabilizer has an irreducible
+rank-two block, it is $S_3$ and the chosen hyperplane meets
+two other hyperplanes on the same divisor. In the sum-zero
+coordinates $(t,t,-2t)$ the restriction to this line has
+quotient coordinates proportional to $t^2,t^3$, with nonzero
+coefficients. The determinant vanishes to order one. Each
+other inertia group has order two and fails to commute with
+the chosen transposition. The two restricted divisors each
+have multiplicity one. These are all possibilities, since
+three independent hyperplane equations have codimension at
+least three in $Y$. Thus twice the determinant divisor is the
+restriction of the indicated sum of the $b_R R$. Apply
+adjunction on the disjoint smooth components of $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:permutation-values}]
+As in Theorem~\ref{pt:curvilinear-values} assume a dominating
+incidence of $r=n-1$ independent inputs. The two universal
+maps $F,G:P\times X\to Y$ have equal projections. Since the
+fibres are orbits and $P\times X$ is integral, $G=\sigma F$
+for one nonidentity $\sigma\in J$. The common projection is
+$a(p)+u(x)$ and $da$ has rank at least $r$ at a general
+parameter. At each generic coincidence $y$, $d\pi_y$ must
+therefore have rank exactly $r$. The local description then
+shows that the stabilizer acts on just one line, so $y$ lies
+in $D_\sigma$. In particular, at such a point no ramification
+prime outside $D_\sigma$ is present. The Gauss maps at all
+inputs agree generically with the translated image of $da$,
+and hence agree on the entire incidence.
+
+The line bundle of Lemma~\ref{pt:permutation-gauss} is the
+restriction of a divisor on $Y$ which can also be written
+\[
+   2\pi^*K_U+\sum_{R\subset D_\sigma}2e_R R+
+          \sum_{R\not\subset D_\sigma}\bigl(2(e_R-1)-b_R\bigr)R .
+\]
+Indeed this follows from the ramification formula in codimension
+one. All the coefficients displayed are nonnegative, and
+$K_U$ is nef. On a general slice the image of $F$ lies in
+none of these divisors. Containment in $D_\sigma$ would give
+identical maps, and containment in another ramification prime
+would contradict rank $r$ at a generic coincidence. The slice
+meets $D_\sigma$ nontrivially. Its pullback of the displayed
+line bundle cannot be numerically trivial. This contradicts
+Lemma~\ref{pt:equal-slices} and proves the theorem.
+\end{proof}
+
+\subsection{Intermediate covers of a symmetric quotient}
+
+\begin{corollary}\label{pt:young-values}
+Suppose $W$ is a smooth projective complex $n$-fold with faithful
+$S_N$-action and $U=W/S_N$ is embedded in an abelian variety,
+$n\ge4$. Assume every stabilizer is a Young subgroup, meaning
+a product of full permutation groups on disjoint sets of
+letters, and acts on the tangent space by its sum-zero
+representations and a trivial summand. Then the same $n-1$
+bound holds for any smooth intermediate quotient $Y=W/H$.
+\end{corollary}
+\begin{proof}
+First take $H$ to be a Young subgroup. Use the same dominating
+incidence for $F,G:P\times X\to Y$ as in the preceding proof,
+normalizing $P$ and lifting the incidence if needed. The common
+projection $h:P\times X\to U$ has image of dimension at least
+$n-1$. Over a geometric generic point lift $F$ to $w\in W$
+and write $G$ as the class of $\sigma w$ for a fixed
+$\sigma\in S_N$. The closure of this lift gives a finite
+surjective cover of the parameter product. At any coincidence
+the coset $H\sigma$ meets the stabilizer $J_w$ of the lifted
+point.
+
+At a general coincidence the differential of $Y\to U$ has
+corank one, by the rank argument and the open diagonal over the
+unramified locus. In one block of $J_w$ of size $m$, the subgroup
+$H\cap J_w$ splits the block into groups of sizes $m_i$. The
+local map on this block multiplies monic polynomials of degrees
+$m_i$ at a point where all their roots are zero. Its differential
+has image the variations divisible by $T^{m-\max m_i}$, by
+varying a largest factor. Imposing the common zero trace deletes
+one dimension on both sides. Thus precisely one block is split,
+into sizes $m-1,1$. Every nonidentity left coset of
+$H\cap J_w$ in $J_w$ has a transposition representative. Here
+$H\sigma\ne H$ since the two maps are distinct. Replace $\sigma$
+by the transposition $s$ in $H\sigma$. It is unique globally,
+because a transposition outside a Young subgroup exchanges two
+specific letters between distinct blocks, determined by its
+left coset.
+
+Put $K=H\cap sHs$. The finite map
+\[
+                 W/K\longrightarrow Y\times_U Y,\qquad
+                        [w]\longmapsto([w],[sw])
+\]
+admits a lift of $(F,G)$ on the entire parameter product.
+We check uniqueness over its geometric generic point. The
+stabilizer there is trivial or generated by a single
+transposition $t$, since the images of higher rank strata have
+dimension at most $n-2$. A second choice of lift is $h_1w$
+for $h_1\in H$, with $sh_1=h_2sv$ for $h_2\in H$ and
+$v\in J_w$. For $v=1$ we obtain $h_1\in K$. In the other
+case $st\in HsH$. If $t$ is disjoint from $s$ and moves
+letters between distinct blocks of $H$, the product moves four
+letters between blocks, impossible for this double coset.
+If $t$ shares one letter with $s$ and both $t,sts$ lie outside
+$H$, the three letters belong to three different blocks and
+$st$ moves all three between blocks, again impossible. Hence
+$t\in H$ or $sts\in H$. In the first case $h_1t\in K$ and
+$h_1tw=h_1w$. In the second case $h_1\in K$. This proves
+uniqueness. The finite birational graph over the normal
+parameter product is an isomorphism, as desired.
+
+The group $K$ centralizes $s$ by uniqueness of the transposition
+in its coset. Thus a positive power of the line bundle on $W$
+in Lemma~\ref{pt:permutation-gauss} descends to $W/K$.
+Explicitly, the corresponding rational divisor built from
+$K_U$ and the ramification divisors is $K$-invariant, and a
+multiple descends. Here $K$ is again a Young subgroup and the
+local invariant rings are polynomial in the elementary symmetric
+functions of each subblock. The quotient is smooth. Use the
+pullback of this descended line bundle on $P\times X$.
+
+At a generic coincidence every representative $w$ of the
+lifted pair is fixed by $s$ by the coset calculation.
+The extended Gauss plane of $D_s$ there equals the image of
+the differential of $Y\to U$, by the polynomial multiplication
+calculation above. Equivalently both agree on the simple
+branch stratum and extend at every point where this differential
+has rank $n-1$. On the incidence take a common finite surjective
+cover choosing all representatives $w_i$ and a component still
+dominating the incidence. Their Gauss maps agree everywhere
+by closedness. The pulled-back line bundles therefore agree
+there. Lemma~\ref{pt:equal-slices} applies on this cover as
+in Theorem~\ref{pt:monic-values}.
+
+To check positivity, the general image of $h$ either avoids
+the branch locus generically or lies generically on just one
+simple branch. In the latter case a ramification prime $R_t$
+containing the general lifted point has $t\ne s$. If $t$
+commutes with $s$, its coefficient in the corrected divisor
+is zero. If $t$ does not commute, the coefficient is positive,
+which requires a separate check below.
+
+Write $D_{ij}$ for the sum of divisorial fixed components of
+$(ij)$, allowing zero, and write $L_{ij}$ for the corrected
+divisor on $W$. The ramification formula gives
+\[
+ L_{ij}=2\pi^*K_U+4D_{ij}
+           +\sum_{a\ne i,j}(D_{ia}+D_{ja}),
+                  \qquad \pi:W\to U.
+\]
+If the general lifted point belongs to $D_t$ for a transposition
+not commuting with $s$, rename $s=(12)$ and $t=(23)$. On
+$D_{23}$ one has $D_{2a}|_{D_{23}}=D_{3a}|_{D_{23}}$ for
+$a\ne2,3$, by conjugation. Consequently
+\[
+ (4L_{12}-L_{23})|_{D_{23}}=
+ \left(6\pi^*K_U+15D_{12}+3D_{13}
+             +\sum_{a>3}(4D_{1a}+2D_{2a})\right)|_{D_{23}} .
+\]
+Moreover $L_{23}|_{D_{23}}$ is nef by the Gauss formula.
+Thus also in this case the corrected line bundle for $s$
+has positive degree on a curve meeting $D_s$ and not contained
+in any of the remaining ramification primes.
+
+More precisely, pull back $W\to W/K$ to the parameter product
+and take an integral component dominating it. It is finite
+surjective. At a general parameter one may choose a component
+over the $X$-slice still covering $X$ and having the indicated
+generic ramification type. All representatives over a generic
+coincidence belong to $D_s$, so this component meets $D_s$
+without being contained in it. The preceding positivity applies
+by intersecting with ample hypersurfaces on the component.
+This contradicts the numerical triviality on $X$-slices.
+
+For arbitrary $H$, let $H_0$ be generated by its transpositions.
+It is normal in $H$ and is a Young subgroup, by taking connected
+components of the graph of its transpositions. At each point
+of $W$ the subgroup $H\cap J_w$ is generated by reflections
+by smoothness of $Y$ and the Chevalley--Shephard--Todd theorem.
+In the indicated tangent representation these are transpositions.
+Hence $H/H_0$ acts freely on $W/H_0$. The conclusion now follows
+by the next descent lemma.
+\end{proof}
+
+\begin{lemma}[Descent of several values]\label{pt:etale-multivalue}
+Let $Y'\to Y$ be a finite \'etale cover of complex projective
+varieties without rational curves. If $r$ very general values
+distinguish all rational maps to $Y'$ from every integral
+positive-dimensional source, the same holds for $Y$.
+\end{lemma}
+\begin{proof}
+Replace the cover by a connected Galois refinement with group
+$J$. The assertion for the refinement follows by projecting to
+$Y'$ and using unique lifting on a connected source with one
+common value. Work on a smooth projective source model $X$.
+If an incidence of distinct maps dominates $X^r$, take its
+projective image $P$ of parameter pairs. After a projective
+alteration of $P$ assume $P$ smooth. The two families lift over
+a product $P'\times X'$ of connected finite \'etale covers,
+by the product formula for fundamental groups applied to both
+pullback covers. Pull the incidence back to $P'\times (X')^r$
+and take a component dominating $(X')^r$ with the two projected
+maps generically distinct. Such a component exists by surjectivity
+and the dominance of the original incidence.
+
+Write the lifted maps as $F',G'$. On this component one has
+$F'(p,z_i)=\sigma_i G'(p,z_i)$ for fixed $\sigma_i\in J$,
+since the group is finite and the component irreducible.
+The component is proper and dominates $(X')^r$. Specialize all
+$z_i$ to a common point of $X'$. Freeness forces every $\sigma_i$
+to be the same. This contradicts the assumed $r$-value property
+upstairs, by comparing $F'$ with that single translate of $G'$.
+\end{proof}
+
+\section{The normalized image of a family dominated by a product}
+\label{pt:trace-isotrivial}
+\roadmap{Which evaluation images could obstruct the bound of
+$n-1$ values on a smooth projective $n$-fold?}
+{Lift base vector fields by taking the trace of their action on
+the dominating product. This trivializes the normalization of
+each evaluation image after a finite cover. Adjunction then
+identifies a necessary contribution from the conductor of a
+nonnormal divisor in the product of the target and source.}
+
+\begin{theorem}\label{pt:trace-product}
+Let $B$ be smooth and connected over an algebraically closed
+field of characteristic zero. Let $Z$ be normal and integral
+and $Z\to B$ projective. Suppose some projective integral variety
+$T$ admits a surjective morphism
+\[
+                              T\times B\longrightarrow Z
+\]
+over $B$. Then $Z$ is \'etale locally a product over $B$.
+In particular all fibres are isomorphic normal varieties.
+If the fibres have no rational curves, one connected finite
+\'etale cover of $B$ makes the family a product.
+\end{theorem}
+\begin{proof}
+Replacing $T$ by a general complete intersection if necessary,
+we can assume that the given morphism $f$ is generically finite.
+Indeed a complete intersection of dimension the relative
+dimension of $Z/B$ meets the generic fibre of $f$ in a nonempty
+finite set for general choices. These choices can be made over
+the constant field by density, and the resulting map is still
+surjective by properness. For relative dimension zero one may
+take a closed point of $T$. Write $d$ for the generic degree.
+
+Let $\partial$ be a local vector field on $B$. Lift it to
+$T\times B$ by keeping $T$ fixed. There is a regular derivation
+on $Z$ over the chosen base open given by
+\[
+        D(g)=d^{-1}\operatorname{Tr}_{k(T\times B)/k(Z)}
+                                             \bigl(\partial(f^*g)\bigr).
+\]
+For an affine open of $Z$ the differentiated function is regular
+on its inverse image. Its ring of regular functions is a finite
+module over the coordinate ring by properness. The trace is
+therefore regular by normality. The product rule follows from
+linearity over $k(Z)$, and $D$ lifts $\partial$.
+
+At a closed point $b$ choose \'etale parameters $z_1,\ldots,z_m$
+vanishing at $b$ and lift their coordinate derivatives to
+$D_1,\ldots,D_m$. On the formal completion along $Z_b$ use
+\[
+        g\longmapsto\sum_{\alpha\in\mathbb N^m}
+           \left.(D_1^{\alpha_1}\cdots D_m^{\alpha_m}g)\right|_{Z_b}
+                                       \frac{z^\alpha}{\alpha!}.
+\]
+The lifts need not commute. Their fixed order and the iterated
+Leibniz rule suffice for multiplicativity. The formula is
+continuous since each derivation lowers the ideal filtration by
+at most one. It is the identity on the base and on the special
+fibre. It is an isomorphism on associated graded rings since the
+graded ring of the source is a quotient of the polynomial ring
+over $\mathcal O_{Z_b}$ on the $z_i$, and the composite from
+that polynomial ring is the identity. Completeness gives
+formal triviality and flatness along each fibre, by the local
+flatness criterion after completion.
+
+The projective relative isomorphism scheme from $Z_b\times B$
+to $Z$ is locally of finite presentation. The compatible formal
+isomorphisms give a point over the completed local base, by
+using an affine neighbourhood of the identity in this scheme.
+After this base change the isomorphism scheme is the constant
+automorphism scheme of $Z_b$, which is smooth in characteristic
+zero. Smoothness descends at the points over $b$ by faithful
+flatness of completion. Thus an \'etale neighbourhood of $b$
+trivializes the family. The fibre isomorphism types give a
+partition into opens, so there is a single type $V$. Normality
+and integrality of $V$ follow from the local product, normality
+of $Z$ and irreducibility of the fibres as images of $T$.
+
+For the last assertion choose a relatively ample line bundle
+on $Z$. In local trivializations its restriction to $V$ has
+locally constant class modulo algebraic equivalence. The orbit
+of the class under $\operatorname{Aut}(V)$ is therefore constant
+on $B$. The isomorphisms respecting a chosen such class form a
+torsor for the subgroup preserving it. This subgroup is of
+finite type, since its graphs have one Hilbert polynomial with
+respect to the product polarization defined by a representative
+of the class. After a finite \'etale cover given by the
+component group we have a torsor under
+$A=\operatorname{Aut}^0(V)$, an abelian variety by the absence
+of rational curves.
+
+A fixed point of $T$ gives a section of $Z/B$. Evaluating each
+inverse trivialization at it gives a map from this torsor to
+$V$. Compose with the Albanese map of $V$ and a homomorphism
+$\operatorname{Alb}(V)\to A$ which on the orbit homomorphism
+$A\to\operatorname{Alb}(V)$ gives multiplication by a positive
+integer $m$. Such a homomorphism exists by the finite kernel
+argument in Section~\ref{pt:normal-section} and Poincar\'e
+reducibility. The resulting map changes by $-ma$ under $a\in A$.
+The inverse image of zero is thus an $A[m]$-torsor over the
+base, finite \'etale, on which the family is trivialized.
+Take a connected component.
+\end{proof}
+
+\subsection{A necessary conductor contribution}
+
+Work over $\mathbb C$. Let $Y$ be smooth projective of dimension
+$n\ge4$ with no rational curves. Let $X$ be smooth projective
+of dimension $m>0$. Put $r=n-1$. Suppose $S,T$ are normal
+projective parameter varieties of dimension $r$ and
+\[
+          F:S\times X\to Y,\qquad G:T\times X\to Y
+\]
+have finite evaluations at every input. Write $\widehat F$ and
+$\widehat G$ for the maps to $Y\times X$ retaining the input.
+They are finite onto their images, respectively the prime
+divisors $Z_F,Z_G$. Use the following incidence assumptions.
+\begin{enumerate}
+\item A reduced irreducible projective incidence $I$ of $r$
+coincidences dominates $X^r$ and has generically distinct maps.
+\item Its parameter image $P\subset S\times T$ has dimension
+$r$ and dominates $S,T$. Each image $I_i\subset P\times X$
+retaining just the $i$th input has dimension $r+m-1$.
+\end{enumerate}
+Write $a_F,a_G$ for the degrees of $P\to S,P\to T$ and
+$d_F,d_G$ for the generic degrees of $\widehat F,\widehat G$
+onto their images. Fix a very ample divisor $H$ on $X$.
+
+For the normalization $\nu_F:V_F\to Z_F$, denote the conductor
+divisor on $V_F$ by $C_F$. Let $\widetilde F:S\times X\to V_F$
+be the induced finite map and $R_F$ its ramification divisor.
+A finite pullback of a Weil divisor, with the valuation
+multiplicities in codimension one, will be denoted by
+$\widetilde F^\#$. Use the subscript $G$ in the other case.
+
+\begin{proposition}\label{pt:conductor-necessary}
+Under these incidence assumptions the following hold.
+\begin{enumerate}
+\item For every line bundle on $Y\times X$ its two pullbacks
+to $P\times X$ are numerically equivalent. In particular
+\[
+                    a_Fd_F Z_F\equiv a_Gd_G Z_G.
+\]
+\item If $Z_F\ne Z_G$, both are nonnormal. For general $s\in S$
+and $t\in T$ one has
+\[
+\begin{aligned}
+ &\bigl((\widetilde F^\# C_F-R_F)|_{\{s\}\times X}\cdot H^{m-1}\bigr)\\
+ &\qquad =
+ \bigl((G_t^*K_Y+\widehat G_t^* Z_F)\cdot H^{m-1}\bigr)>0 .
+\end{aligned}
+\]
+Here $G_t=G(t,-)$, and the analogous strict inequality holds
+after interchanging the families. In particular a conductor
+supported only over a proper closed subset of the parameter
+space cannot account for such an incidence.
+\item If $Z_F=Z_G$, this common divisor is nonnormal. At most
+one of the $r$ generic coincidences is an equality of the lifted
+values in the normalization. Thus at least $r-1$ generic
+coincidences occur between distinct branches of the common
+evaluation image.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The difference of the two pullbacks restricts trivially at
+each of the $r$ coincidences. The proof of
+Lemma~\ref{pt:equal-slices} writes it as an external product
+$M\boxtimes N$ with $N$ numerically trivial. Then $M$ is
+numerically trivial too, by pulling back to $I$ and using
+surjectivity onto $P$. The projection formula now gives equality
+of the intersections of $a_Fd_F Z_F$ and $a_Gd_G Z_G$ with
+every product of $n+m-1$ divisors on $Y\times X$. Numerical
+equivalence follows by the Hodge index theorem for divisors,
+using $n+m-2$ copies of one ample class.
+
+For a prime divisor $Z$ in the smooth product, adjunction gives
+$\omega_{Z/X}=(p_Y^*K_Y+Z)|_Z$ in additive notation.
+In codimension one on its normalization $V$ one has
+$\nu^*\omega_{Z/X}=\omega_{V/X}(C)$, where $C$ is the conductor
+divisor. Indeed finite duality identifies the canonical module
+of the normalization with the homomorphisms from its structure
+sheaf into the canonical module of the hypersurface. The latter
+module is invertible, and the homomorphisms into the structure
+sheaf are exactly the conductor, by evaluating at the generic
+point. The ordinary ramification formula on the normal varieties
+therefore gives
+\[
+ \widehat F^*(p_Y^*K_Y+Z_F)
+              =p_S^*K_S+\widetilde F^\# C_F-R_F
+\]
+as a Weil divisor class. Intersections on the stated general
+slice can be read on a general complete intersection curve
+there. It avoids the discarded subsets of codimension at least
+two, by varying the parameter and the ample sections.
+If $Z_G$ is distinct, the pullback of $Z_F$ by $\widehat G_t$
+is effective, nonzero and proper for general $t$, by dominance
+of the incidence over $T$ and distinctness of the divisors.
+Use nefness of $K_Y$ and the equality of pullbacks from the
+first part to get the formula. The proof of this strict
+inequality when $Z_F$ is normal can also be read directly on
+the smooth locus of $Z_F$ by the differential determinant.
+
+Suppose now that the images are equal. The normalization is
+projective over $X$ and dominated finitely by $S\times X$.
+Each fibre has no rational curves since it is finite over
+its image in $Y$. By Theorem~\ref{pt:trace-product} after a
+connected finite \'etale cover of $X$ this normalization is
+$V\times X'$ for a fixed normal projective $r$-fold $V$ without
+rational curves. The two lifted families into $V$ have finite
+surjective evaluations for all inputs, since the original
+maps to the normalization were finite surjections. The
+incidence lifts to a component dominating the former incidence
+and $(X')^r$, preserving the individual dimensions.
+
+For clarity we explain why two equalities in the normalization
+already suffice here even though the other inputs could identify
+different branches. Apply the argument for two full-dimensional
+parameters in Theorem~\ref{pt:normal-values}, with target $V$.
+After its finite covers we have a common quotient $W\to V$
+with group $J$ acting faithfully on a translation abelian
+variety $A_0$ by conjugation $\rho$. The two families lift to
+$a(z)u(s)$ and $b(z)v(t)$ with $u,v$ finite surjective, on a
+common connected finite \'etale source cover $D\to X'$.
+The translation maps may be based at the same $z_0$.
+If the lifted values in $V$ agree at two indices $i,j$, then
+on a lifted incidence
+\[
+        u(s)=c_i(z_i)\sigma_i v(t)=c_j(z_j)\sigma_j v(t),
+        \qquad c_l=\rho_{\sigma_l} b-a,
+                \quad \sigma_l\in J.
+\]
+Neither $c_l$ is constant, since this would give equality of
+the original maps. Both have one-dimensional image because
+each input has relative dimension $m-1$ over $P$ and the
+stabilizers of the translation action are finite. Equal labels
+are impossible by independence of the inputs and the common
+finite bound on stabilizers from the Albanese homomorphism.
+If the labels differ, $\delta=\sigma_j\sigma_i^{-1}$ fixes
+a point by specialization to $z_i=z_j=z_0$. At general
+$w=\sigma_i v(t)$ one has
+$\delta w\in(c_i(D)-c_j(D))w$. Varying $w$ along a general
+translation orbit forces $\dim(1-\rho_\delta)A_0\le2$ by
+finiteness of stabilizers. This contradicts
+Lemma~\ref{pt:age-three}. Hence at most one equality can hold
+in the normalization. It follows in particular that the common
+divisor is nonnormal.
+\end{proof}
+
+\subsection{A simplification of the parameter argument}
+
+The line bundle comparison used above gives more than numerical
+equivalence. It also removes the need for the unequal-dimension
+cases in the earlier point bounds.
+
+\begin{lemma}\label{pt:torsion-pair}
+Let $X$ be smooth projective over an algebraically closed field
+of arbitrary characteristic, $P$ projective and integral,
+and let an integral projective variety $I$ dominate $P$ and
+$X^r$ separately, $r\ge3$. Let $e_i:I\to P\times X$ retain the
+parameter and the $i$th input. If all $e_i^*\mathcal L$ are
+isomorphic, then $\mathcal L=M\boxtimes N$ with $N$ torsion.
+If the common restriction is torsion, $M$ is numerically trivial
+and its pullback to the normalization of $P$ is torsion.
+\end{lemma}
+\begin{proof}
+The Picard and see-saw proof of Lemma~\ref{pt:equal-slices}
+works in arbitrary characteristic. The only additional
+observation is that a line bundle on a normal integral
+projective variety trivialized by a proper surjection from
+an integral projective variety is torsion.
+Indeed cut down to a generically finite proper multisection,
+normalize it and take the norm over the function fields
+and push forward a Cartier divisor representing the line bundle.
+The divisor of the norm is the pushforward of the principal
+divisor upstairs, which gives triviality of the power indexed
+by the generic degree. One can equally use the finite normal
+Stein factor and the projection formula. We need this assertion
+for the smooth target $X^r$ to show that the quotient of two
+distinct pullbacks of $N$ is torsion. Fixing all but one input
+shows $N$ torsion.
+
+If the common restriction is torsion, normalize $I$ and
+factor the resulting dominant map through the normalization
+of $P$. The pullback of $M$ to the latter is torsion by the
+same argument, which is sufficient for numerical equivalence
+on $P$.
+\end{proof}
+
+\begin{corollary}\label{pt:finite-pair}
+Let $F:S\times X\to Y$ and $G:T\times X\to Y$ be projective
+families with finite point evaluations into a projective
+variety $Y$. If a projective irreducible incidence of at least
+three coincidences dominates the input product, both projections
+from its parameter image $P\subset S\times T$ are finite onto
+their images.
+\end{corollary}
+\begin{proof}
+For an ample $H$ on $Y$, the difference of its two pullbacks
+to $P\times X$ is numerically trivial by
+Lemma~\ref{pt:torsion-pair}. Restrict to a fixed input. Any
+curve contracted under the first projection has degree zero
+on the second pullback too, and is therefore contracted under
+the second projection by finiteness of evaluation. This is
+impossible for a curve in a product. Both projections are
+proper with finite fibres.
+\end{proof}
+
+Thus after replacing each parameter by its image the dimensions
+of $P,S,T$ all equal the same $b$. If the two maps at the
+generic pair are distinct, every input contributes codimension
+at least one over $P$, and $b\ge r$. For $b\le d$ this proves
+the $d+1$ bound when $d\ge2$ directly. For smooth complex
+targets of dimension $n\ge4$ without rational curves and
+$r=n-1$, the only options are $b=n-1$ and $b=n$. In the latter
+case use the full-dimensional translation description of
+Theorem~\ref{pt:normal-values}. The reduced quotient cover of
+that proof is \'etale by purity since $Y$ is smooth and the
+branch locus has codimension at least three. Specializing the
+lifted inputs to the diagonal forces the deck labels to agree.
+Two independent inputs then give equality of the maps by the
+translation argument. For $b=n-1$ every input has relative
+codimension one, exactly the situation of
+Proposition~\ref{pt:conductor-necessary}.
+
+\section{Higher corank over a small exceptional set}
+\label{pt:small-rank}
+\roadmap{How much can the rank of a finite map drop without
+altering the point bound?}
+{Resolve the common Gauss map. On a geometric generic fibre
+over two inputs its discrepancies are numerically trivial
+exceptional divisors. On a fibre over just one input, positivity
+of the remaining input then contradicts the negativity lemma.}
+
+\begin{theorem}\label{pt:finite-higher-corank}
+Let $Y$ be a smooth complex projective $n$-fold, $n\ge5$, with
+a finite map $\pi:Y\to A$ into an abelian variety. Suppose
+\[
+            B=\{y\in Y:\dim\ker d\pi_y\ge2\},
+                         \qquad \dim B\le n-5 .
+\]
+Then $n-1$ very general values distinguish all rational maps
+to $Y$ from any integral source of positive dimension.
+In particular finite exceptional loci are allowed.
+\end{theorem}
+
+\begin{proof}[Reduction for Theorem~\ref{pt:finite-higher-corank}]
+Suppose a projective incidence of distinct maps dominates the
+product of $r=n-1$ inputs. The two projections to $A$ agree,
+as before, and have form $a(p)+u(x)$ on $P\times X$. For
+each $a$ the possible lifts are finite, so $a:P\to A$ is
+finite onto its image. We can work with a smooth projective
+curve source $C$. Indeed on a smooth projective model $X$
+of higher dimension take a sufficiently ample smooth complete
+intersection curve. For a general such curve the restricted
+incidence still dominates $C^r$ with generically distinct
+restricted maps. To see this, take $r$ general inputs and a
+witness pair distinct somewhere, then a further general point
+where they differ. Sufficiently ample complete intersections
+through these points form a nonempty open in a product of
+linear systems. The space of these curves with the $r+1$
+points marked is irreducible over the open of distinct tuples,
+by independent conditions on sections. Thus the property that
+the first $r$ inputs have a witness differing at the last holds
+on a dense constructible subset of this space. Projecting to a
+general curve and its first $r$ marks proves the assertion.
+One may now start the incidence argument afresh on $C$.
+
+The common based projection $u:C\to A$ is nonconstant since a
+lift of a constant is constant. Take the parameter image $P$
+normal by normalization. Write $F,G:P\times C\to Y$ for the
+two families. At a general coincidence the common value does
+not belong to $B$. Indeed at a fixed input the evaluation
+from $P$ is finite, so points mapping into $B$ account for
+at most $1+\dim B$ dimensions in $P\times C$. In contrast
+each incidence image retaining only one input has dimension
+$\dim P\ge r$, since all inputs over a generic parameter are
+finite choices and the tuple varies freely. At the generic
+coincidence $d\pi$ has rank at most $n-1$, and its image
+contains that of $da$. Hence $\dim P=r$, the incidence is
+generically finite over $C^r$ and these two differential
+images are equal at every generic coincidence.
+\end{proof}
+
+\subsection{Exceptional divisors on a pair of independent inputs}
+
+We recall the form of the negativity lemma used below. Let
+$f:Z\to V$ be projective birational between normal projective
+varieties, with $Z$ smooth. An exceptional divisor $E$ which is
+nef on the contracted curves has all coefficients nonpositive.
+Indeed take a general very ample divisor $A$ on $Z$. Choose an
+effective Cartier divisor $H$ on $V$ containing $f(A)$. Then
+$B=f^*H-A$ is effective, $-B$ is relatively ample, and every
+exceptional prime occurs in $B$. Its centre belongs to $f(A)$
+since a positive-dimensional fibre meets $A$, and $A$ contains
+no exceptional prime. If $E$ has a positive coefficient, choose
+the least $t>0$ with $tB-E$ effective. An exceptional prime
+having zero coefficient in this difference contains a contracted
+curve not contained in its support, by taking a general point
+and cutting down a fibre. But $E-tB$ has strictly positive
+degree on this curve, a contradiction.
+
+\begin{proof}[Conclusion of Theorem~\ref{pt:finite-higher-corank}]
+Resolve $P$ projectively and pull back the incidence, always
+choosing a component dominating the old one. Write $P'$ for
+the smooth parameter and $D$ for the divisorial part of the
+equalizer on $P'\times C$ with its multiplicities. Set
+\[
+                       L=F^*K_Y+D
+\]
+in additive notation. Its degree on a general $C$-slice is
+strictly positive by the nonempty generic equalizer and nefness.
+
+Take a smooth projective resolution $J$ of the incidence
+resolving also the common rational Gauss map to the
+Grassmannian of $r$-planes in $\operatorname{Lie}A$.
+Let $M$ be its Pl\"ucker bundle, $e_i:J\to P'\times C$ the
+parameter and input projections and $\theta_i:J\to C$ the
+inputs. On the complement of
+\[
+                B_i=\{z:F(e_i(z))\in B\}
+\]
+one has $e_i^*L\simeq M$ by
+Lemma~\ref{pt:contact-determinant}, which applies locally on
+this open set. The Gauss maps agree by the generic rank
+calculation. We obtain divisors $E_i$ supported in $B_i$ with
+\[
+                           e_i^*L=M+E_i.
+\]
+No sign of these divisors is assumed.
+
+Fix two indices $i,j$ and take a component $Z$ of the smooth
+geometric generic fibre of $(\theta_i,\theta_j)$. Its dimension
+is $r-2\ge2$. The map $Z\to P$ to the original finite parameter
+is generically finite over its image, because this is true on
+the whole incidence. The difference $(E_i-E_j)|_Z$ is
+numerically trivial, being pulled back from the difference of
+two restrictions of $L$ to $P'$ at two points of $C$.
+Both supports map to dimension at most $\dim B$ in $P$,
+by finiteness of the original evaluations at fixed input. This
+is at most $r-4=\dim Z-2$. Thus the difference is zero as a
+divisor by the negativity lemma applied to it and its negative
+over the normal Stein factor of the map to the image. In
+particular the restrictions of $e_i^*L$ and $e_j^*L$ agree on
+$Z$. Also the coefficients of $E_i,E_j$ agree at any prime
+divisor of $J$ dominating the pair of inputs.
+
+The Picard argument in Lemma~\ref{pt:picard-pair} uses only
+this agreement on all the geometric generic pair fibres in
+order to conclude $L=M_0\boxtimes N$. In particular
+\[
+                   E_i-E_j=\theta_i^*N-\theta_j^*N
+                          \quad\text{in }\operatorname{Pic}(J).
+\]
+Now take a component $Z'$ of the smooth geometric generic fibre
+of the single input $\theta_j$. Its dimension is $r-1$. The
+map $Z'\to P$ is generically finite onto its image. The support
+of $E_j|_{Z'}$ maps to dimension at most $\dim B$. The support
+of $E_i|_{Z'}$ maps to dimension at most $1+\dim B$, by
+allowing the $i$th input to vary and using finiteness of
+evaluation at each input. Both bounds are at most $r-3$.
+Consequently $(E_i-E_j)|_{Z'}$ is exceptional over the
+normal Stein factor. But it is numerically equivalent to
+$\theta_i^*N|_{Z'}$, nef since $\deg N>0$. By the negativity
+lemma its coefficients are nonpositive. Its intersection
+with a power of an ample divisor must be nonpositive too.
+This is impossible since $\theta_i$ is nonconstant on $Z'$
+and $\deg N>0$. This completes the proof.
+\end{proof}
+
+\subsection{A separate reduction when the projected curve
+generates a small abelian subvariety}
+
+In the reduction for Theorem~\ref{pt:finite-higher-corank}, now
+allow $\dim B\le n-4$ and $n\ge4$. The same dimension argument
+gives $r=\dim P=n-1$ and the common tangent plane at generic
+coincidences. The next observation rules out projected curves
+generating an abelian subvariety of any dimension from two
+through $r$. It is independent of the two applications of
+negativity above.
+
+Put $P_0=a(P)$ and let $H\subset A$ be the abelian subvariety
+generated by $u(C)$ with $u$ based at zero. Write $e=\dim H$.
+
+\begin{lemma}\label{pt:stable-orbit}
+In this situation $2\le e\le r$ is impossible.
+\end{lemma}
+\begin{proof}
+If $e\le r$, the tangent directions of $u$ at the independent
+inputs span $\operatorname{Lie}H$. Indeed the tangent directions
+span the Lie algebra since a finite sum of differences of the
+curve dominates $H$. They belong to the common translated
+tangent space of $P_0$, by differentiating the common projection
+in the input direction. The quotient map $P_0\to A/H$ therefore
+has fibres of dimension $e$ at a general point, by the rank
+theorem in characteristic zero. Thus $P_0$ is stable by $H$.
+Every orbit in it is a translate of $H$.
+
+Fix a general orbit $O$ in $P_0$ and a component $P_O$ of its
+inverse image dominating $O$. Use its normalization. On
+$P_O\times C$ take the normalization $V$ of the image of
+$(F,G)$ in $Y\times_A Y$. It maps finitely onto $O$ and
+the product maps to $V$ with finite surjective evaluations.
+These statements follow by composition with the finite map
+to $A$ and by equality of dimensions. The map $V\to O$ is
+\'etale. Indeed its branch locus is contained in the branch
+locus of $a|_{P_O}+u(x)$ for every $x$. A branch divisor of
+$V\to O$ would give a divisor all of whose translates by
+$-u(x)$ lie in the fixed branch locus of $a|_{P_O}$. They
+would have to be one fixed irreducible component by
+irreducibility of $C$, contradicting generation of $H$.
+Apply purity of the branch locus. With suitable origins $V$
+is consequently an abelian variety isogenous to $H$. By
+rigidity the map to $V$ has the form $v(p)+w(x)$ and $w(C)$
+generates $V$ up to a translation.
+
+Denote by $f,g:V\to Y$ the two finite projections. Their
+equalizer is Cartier away from $f^{-1}(B)$. This latter set
+has dimension at most $\dim B-(r-e)\le e-3$ on a general
+orbit, by finiteness and the dimension of the orbit base.
+Take the closure of the Cartier divisor with multiplicities,
+an effective Cartier divisor $D$ on $V$. We need only components
+for which coincidences outside $f^{-1}(B)$ occur generically,
+so $D\ne0$. At these coincidences the differential image
+of $\pi$ equals the constant translated tangent space of
+$P_0$ on $O$. To justify this on each component $D_0$ of $D$,
+observe that $D_0-w(C)=V$. Otherwise the translates of the
+divisor would all coincide, contradicting generation of $V$.
+Thus a general point of $D_0$ can be written as $v(p)+w(x)$
+with $p$ a general point of $P_O$. At such a point one may
+differentiate the original family on all of $P$, where
+$da$ has rank $r$ at a general point above a general orbit.
+This proves the claim by density and closedness.
+
+Lemma~\ref{pt:contact-determinant} now makes
+$(f^*K_Y+D)|_{D_0}$ trivial on the normalization of each
+component. Indeed the equality holds outside the inverse image
+of a set of codimension at least two in $D_0$ and extends there
+by normality. Since $K_Y$ is nef and effective divisors on
+an abelian variety are nef, this gives
+$D^2\cdot M^{e-2}=0$ for an ample $M$ on $V$.
+A nonzero effective divisor on an abelian variety is pulled
+back from an ample divisor on the quotient by its connected
+stabilizer. The displayed vanishing makes the quotient an
+elliptic curve. For a parameter of $V$ such that
+$v(p)+w(x_i)$ belongs to $D$ for all inputs, it therefore
+suffices to record its one-dimensional image in this quotient.
+Over a fixed value each input has only finitely many choices,
+since the projection of $w$ is nonconstant. Thus for each
+general orbit the possible input tuples from this incidence
+have dimension at most one. The choices of component over the
+orbit are finite. Adding the orbit base gives dimension at most
+$r-e+1<r$ when $e\ge2$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{pt:elliptic-exception}
+Suppose $e=1$. No subvariety of the incidence on which one
+input is fixed and the parameter varies in dimension at most
+$\dim B$ can dominate the product of the other $r-1$ inputs.
+\end{lemma}
+\begin{proof}
+Again $P_0$ is stable under $H$. Take the normalization $V$
+of the image of $(F,G)$ on $P\times C$ in $Y\times_A Y$.
+It is finite over $P_0$, of dimension $r$ and without rational
+curves. The map into $V$ has finite surjective evaluations.
+Apply the translation description of Lemma~\ref{pt:lift}
+with source $P$ and parameter $C$. After the indicated finite
+covers of both factors, write the resulting map as
+\[
+            (p,z)\longmapsto q\bigl(b(z)v(p)\bigr),
+\]
+where $q:W\to V$ and $v:P'\to W$ are finite surjective and
+$b:C'\to A_0=\operatorname{Aut}^0(W)$ is based at zero.
+The composition $W\to A$ is finite onto $P_0$. By rigidity it
+is equivariant for a homomorphism $A_0\to A$ of finite kernel,
+because the action has finite stabilizers. Hence $b(C')$
+is an elliptic curve $E\subset A_0$, mapping isogenously to
+$H$.
+
+Write $D'$ for the closed locus on $W$ where the two maps to
+$Y$ agree. Lift the incidence to a component dominating it and
+map the component to $W\times E^r$ by $v(p),b(z_i)$. Its image
+is an irreducible component of
+\[
+      \{(w,t_1,\ldots,t_r): t_iw\in D'\text{ for every }i\}
+\]
+dominating $W$. Indeed the image has dimension $r$ and over a
+general $w$ the choices are finite by generic distinctness.
+This component is stable under simultaneous translation of
+$w$ by $t$ and of all inputs by $-t$, since $E$ is connected.
+A subvariety as in the statement would lift to a subvariety
+with one elliptic input fixed, the remaining inputs independent,
+and parameter image of dimension at most $\dim B$.
+Its translates have union of dimension at least $r$ by varying
+the fixed input. But their parameter image has dimension at
+most $1+\dim B<r$, contradicting irreducibility and dominance
+over $W$.
+\end{proof}
+
+
+\begin{proposition}\label{pt:codimension-four}
+Let $n\ge4$ and $\pi:Y\to A$ be as in
+Theorem~\ref{pt:finite-higher-corank}, except that
+$\dim B\le n-4$ is allowed. If the $n-1$ bound fails on a
+smooth projective curve $C$, the common projection of a
+dominating incidence must generate, up to translation, an
+elliptic curve $E\subset A$. Moreover a component $B_0$ of
+$B$ of dimension exactly $n-4$ must have
+\[
+                  \operatorname{Lie}E\subset
+                     \operatorname{im}d\pi_y
+                           \quad\text{at general }y\in B_0 ,
+\]
+and the common evaluations on the incidence with values in
+$B_0$ must dominate $B_0\times C$ when the input is retained.
+In particular $n-1$ very general values suffice if the source
+has no elliptic quotient of its Albanese.
+\end{proposition}
+\begin{proof}
+Continue with the notation of the preceding reduction. For
+each input consider the closed locus in $P\times C$ of
+coincidences with value in $B$, using the original normal
+finite parameter and restricting to the corresponding
+incidence image. It maps finitely to $B\times C$ by retaining
+the common evaluation and the input. If none of these loci
+dominates a product $B_0\times C$ of dimension $n-3$, their
+dimensions are all at most $n-4=r-3$. Over a fixed generic
+input their dimensions are at most $r-4$. These are precisely
+the two estimates used in the preceding negativity argument.
+For $r=3$ the latter bound means emptiness, so the corresponding
+divisor on a pair fibre is simply zero. Thus the point bound
+would hold. Some locus must therefore dominate such a product.
+At each coincidence $du_x(T_xC)$ is contained in the translated
+image of $d\pi_y$. By independence of $y,x$ over this product
+the image at a general $y$ contains the entire Lie algebra
+of $H$. Therefore $e\le n-2$. Lemma~\ref{pt:stable-orbit}
+excludes $e\ge2$, proving the assertion.
+\end{proof}
+
+For sources of higher dimension the same reduction applies
+whenever the original source has no nonconstant map to an
+elliptic curve on a smooth projective model. Indeed one can
+restrict the original projected map $u:X\to A$ to the curve
+in the reduction. The image of this curve generates the
+same abelian subvariety up to translation, by the Lefschetz
+hyperplane theorem on first homology.
+
+\subsection{Coalescence and local algebras of length two}
+
+There is another restriction in codimension four. Define
+\[
+             B^{(j)}=\{y\in Y:
+                  \operatorname{length}_y\pi^{-1}(\pi(y))\ge j\}.
+\]
+These are closed for finite $\pi$. For example one can test
+length at least $j$ after quotienting the local fibre algebra
+by the $j$th power of its maximal ideal, using the $j$th
+infinitesimal neighbourhood of the diagonal in the relative
+fibre product and upper semicontinuity for the resulting finite
+module. We have $B\subset B^{(3)}$.
+
+\begin{theorem}\label{pt:triple-orbit}
+Keep the assumptions of Proposition~\ref{pt:codimension-four}.
+If the $n-1$ bound fails, there is an elliptic subgroup $E$ of
+$A$ and a component $B_0$ of $B$ of dimension $n-4$ such that
+\[
+                          \pi(B_0)+E\subseteq\pi(B^{(3)}).
+\]
+In particular the bound holds if the triple-fibre locus in
+$A$ contains no elliptic translate through a general point of
+any such component image.
+\end{theorem}
+
+The proof uses a local observation about a moving zero of a
+difference. The two parameters normal to a codimension-two
+locus must still be visible in the base at the first order
+where the square of that difference can be detected.
+
+\begin{lemma}\label{pt:coalescing-arc}
+Let $C$ be a smooth projective curve, $P$ an integral
+$r$-fold and $a:P\to A$ finite onto its image. Suppose
+$F,G:P\times C\to Y$ are distinct, with common projection
+$a(p)+u(x)$ under a finite map $\pi:Y\to A$ from a smooth
+$(r+1)$-fold. Let $T\subset P$ have dimension $r-2$.
+At its geometric generic point $p_0$, suppose $F_{p_0}=G_{p_0}$
+and put $f_0=F_{p_0}$. Suppose the local length of $\pi$ at
+$f_0(x)$ for generic $x$ is two.
+
+Let a divisorial valuation over $P$, allowing a generically
+finite cover, have centre $T$. Suppose there are two coinciding
+inputs over its valuation ring, that is, two points of $C$ over
+that ring at which the two maps agree. Suppose the reduction
+of the first input is algebraic over $\mathbb C(T)$ and gives
+a value in $B$, while the reduction of the second input is
+transcendental over $\mathbb C(T)$. Then this configuration
+is impossible.
+\end{lemma}
+\begin{proof}
+Choose local coordinates on $A$ at the generic point of $a(T)$
+in the following way. Take $r-2$ regular functions on an open
+of $A$ restricting to a separating transcendence basis on $a(T)$
+and independent there. For the completed valuation ring choose
+a coefficient field containing their pullbacks under $a$.
+Indeed these pullbacks embed the rational function field in
+$r-2$ variables into the valuation ring with injective residue
+map. Lift a further transcendence basis of the residue field
+and extend over its separable algebraic part by Hensel's lemma.
+After enlarging the residue field we can work over $K[[t]]$
+with $\mathbb C(T)$ embedded in the coefficient field and
+$k_0=\overline{\mathbb C(T)}\subset K$. The reductions of the
+two inputs are $x_0\in C(k_0)$ and $x_1\in C(K)$, the latter
+generic over $k_0$. The formal displacement $b(t)$ of $a(p)$
+from $a(p_0)$ lies in a smooth local slice $V$ on which the
+chosen $r-2$ functions are fixed. Use coordinates on this
+slice vanishing at the centre. All the initial data at $p_0$
+are defined over $k_0$.
+
+Take affine coordinates on a neighbourhood of $y_0=f_0(x_0)$
+in $Y$ and denote the two coordinate vectors at the moving
+parameter by $f(t,x),g(t,x)$. Use the open of $C_{k_0}$ where
+$f_0$ belongs to this affine chart. Every coefficient in $t$
+is regular there after extension to $K$, by working modulo
+each power of $t$. Let $l>0$ be the first order at which the
+coordinate vectors differ for generic $x$. This exists since
+the generic parameter dominates $P$. The leading vector of
+$f-g$ vanishes at both $x_0,x_1$, by dividing by $t^l$ before
+specialization.
+
+At the generic point of $C_{k_0}$ the two values are the two
+branches of a finite local algebra generated as module by two
+elements over the completed local ring of $A$ at the projected
+point. In detail take the factor of the completed finite algebra
+at $f_0(x)$ and use Nakayama's lemma and the length-two
+assumption to choose generators $1,w$. Lift multiplication by
+each coordinate to a two-by-two matrix over the completed base.
+After substitution of $b(t)$ and translation by $u(x)$,
+the two evaluations on $1,w$ are independent left eigenvectors
+over $K(C)((t))$. Otherwise the two evaluations on every element
+would coincide. The coordinate sums and products are therefore
+the traces and determinants of the matrices. This does not
+require flatness of $\pi$ onto the ambient variety.
+
+Write $N=2l$ and let $R_N\subset K[t]/(t^{N+1})$ be the
+$k_0$-algebra generated by the coordinates of $b(t)$.
+We have just shown, for each coordinate $\alpha$, that
+\[
+        f_\alpha+g_\alpha,\quad (f_\alpha-g_\alpha)^2
+           \pmod{t^{N+1}}
+           \ \in\ R_N\otimes_{k_0} k_0(C).
+\]
+In particular at $x_0$ the midpoint of the two vectors modulo
+$t^{N+1}$ is $H(b(t))$ for a vector of polynomials $H$ over
+$k_0$. Indeed choose a $k_0$-basis of $R_N$. Its elements are
+still linearly independent over $k_0(C)$ inside the truncated
+series ring over $K(C)$. The rational coefficients of this
+basis in a coordinate sum cannot have a pole at $x_0$, as seen
+by taking their highest polar terms and using independence.
+This step is important because the local length at $y_0$ itself
+can exceed two.
+
+At $x_0$ one has $f-g=O(t^{l+1})$. The midpoint consequently
+satisfies the equations of $Y$ and has the same projection
+modulo $t^{N+1}$, by Taylor expansion to first order and
+cancellation of the opposite linear terms. In local smooth
+coordinates at $y_0$ we may thus use a formal map
+$H:V\to Y$ with these midpoint values to the required order.
+For example take the coordinates of the midpoint in an
+\'etale chart and apply its formal inverse. The displacement
+$b(t)$ satisfies
+\[
+               a(p_0)+b(t)+u(x_0)=\pi H(b(t))
+                              \pmod {t^{N+1}},
+\]
+where the left side denotes the point in the chosen slice
+translated by $u(x_0)$.
+
+The image of $d\pi_{y_0}$ has dimension at most $r-1$ and
+contains $da(T_{p_0}T)$ of dimension $r-2$, by differentiating
+the original family at fixed input. The tangent space of $V$
+is complementary to this latter space. Hence the kernel
+of the linearized displayed equation on $V$ has dimension
+at most one. By the formal implicit function theorem, all
+coordinates of $b(t)$ modulo $t^{N+1}$ are power series over
+$k_0$ in a single coordinate $v(t)$ of positive order, or
+are all zero.
+
+Choose a coordinate for which $f_\alpha-g_\alpha$ has order
+$l$. The coefficient of $t^{2l}$ in its square must be a
+nonzero scalar in $K$ times a nonzero function of $k_0(C)$.
+Indeed distinct surviving powers of $v(t)$ have distinct
+orders, so the leading coefficient comes from just one power.
+This cannot vanish at the point $x_1$ generic over $k_0$.
+It contradicts the vanishing of the leading difference there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:triple-orbit}]
+Use the curve reduction and Proposition~\ref{pt:codimension-four}.
+Retain the notation of the negativity argument on $J$.
+Suppose that for every component $B_0$ of dimension $r-3$,
+$\pi(B_0)+E$ is not contained in $\pi(B^{(3)})$.
+
+For a prime divisor $\Gamma$ of $E_i$ on $J$ let $T$ be its
+image in the original parameter $P$, and let $W_i\subset
+P\times C$ be its image retaining the input $i$. We have
+$\dim W_i\le r-2$ by finite evaluation. Equality implies that
+$W_i$ dominates $B_0\times C$ for some such $B_0$, retaining
+the common value and the input. In that case the projected
+parameters have image
+\[
+                               a(T)=\pi(B_0)+E ,
+\]
+since the based projection is the surjection $u:C\to E$.
+If the right side has dimension $r-3$ it equals $\pi(B_0)$,
+contrary to assumption. Thus $\dim T=r-2$ and the input $i$
+is algebraic over $\mathbb C(T)$.
+
+If some other input $j$ were transcendental over this field
+on $\Gamma$, the two maps would agree on the whole curve at
+the geometric generic parameter of $T$. At a generic point
+of this curve the projection has local length at most two by
+the assumption on $\pi(B_0)+E$, since this set is stable under
+$E$. The length cannot be one, by the open diagonal at an
+unramified coincidence and distinctness of the original maps.
+Lemma~\ref{pt:coalescing-arc} applies to the valuation of
+$\Gamma$ with inputs $i,j$ and gives a contradiction.
+Thus if $\dim W_i=r-2$, every input on $\Gamma$ is algebraic
+over $\mathbb C(T)$.
+
+We check the two exceptional-dimension bounds explicitly.
+On a generic pair fibre for $i,j$, only divisors dominating
+that pair contribute. If $\dim W_i\le r-3$, fixing $x_i$
+lowers the image dimension to at most $r-4$. In the remaining
+case both inputs are algebraic over $\mathbb C(T)$, so fixing
+the pair lowers the image dimension in $T$ by two to at most
+$r-4$. The same applies to $E_j$. On the single generic fibre
+of $x_j$, either $\dim W_i\le r-3$ already, or the varying
+$x_j$ is algebraic over $\mathbb C(T)$, which lowers the image
+dimension in $T$ to at most $r-3$. The support of $E_j$ has
+this bound by finite evaluation at the fixed input. The two
+negativity arguments now apply, including the empty support
+on a generic pair fibre if $r=3$. This is the required
+contradiction.
+\end{proof}
+
+\subsection{A common direction at a moving zero}
+
+Continue with the divisorial valuation used in
+Theorem~\ref{pt:triple-orbit}, now allowing local length
+$\mu\ge3$ at the generic point of the common curve $f_0(C)$.
+Assume $\dim T=r-2$ and that $x_0,x_1$ are as in
+Lemma~\ref{pt:coalescing-arc}. In particular the common curve
+is not contained in $B$, since evaluation at a fixed input on
+$T$ is finite and $\dim B\le r-3$. Keep the coefficient field
+$k_0$, its extension $K$, the slice $V$ and the displacement
+$b(t)$ chosen in that lemma. Identify the tangent space of
+$V$ with
+\[
+                 U=\operatorname{Lie}A/da(T_{p_0}T)
+\]
+and write $L_x\subset U$ for the two-plane induced by
+$\operatorname{im}d\pi_{f_0(x)}$ at general $x$. Extend this
+map to the Grassmannian over $C$ by properness.
+
+\begin{lemma}\label{pt:direction-moving-zero}
+In this situation $x\mapsto L_x$ is nonconstant. The planes
+have a common line $v\subset U$, containing the image of
+$d\pi_{f_0(x_0)}$ modulo $da(T_{p_0}T)$. The first nonzero
+coefficient of $b(t)$ belongs to $v_K$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal K$ be the kernel line of
+$d\pi:f_0^*T_Y\to\operatorname{Lie}A\otimes\mathcal O_C$,
+saturated as a subbundle. The leading difference of the two
+families gives a nonzero global section of $\mathcal K_K$
+vanishing at $x_0,x_1$. Indeed the maps agree modulo $t^l$
+on the whole curve for their first differing order $l$ by
+coefficientwise regularity, and the difference in that order
+is a derivation. The determinant of the induced map from
+$f_0^*T_Y/\mathcal K$ to the extended image bundle gives
+\[
+                \deg L^*\mathcal O_{\rm Gr}(1)
+                   \ \ge\ K_Y\cdot f_{0*}C+\deg\mathcal K >0 ,
+\]
+where $L$ is the map $x\mapsto L_x$. This proves
+nonconstancy. At the moving input the limiting Gauss plane
+is the plane at $x_1$, because there is no rank drop there.
+At the other input its limit contains the image of the
+specialized differential. These two limits agree on the
+resolved incidence. As $x_1$ is generic over $k_0$, the
+asserted containment holds for all $L_x$.
+
+Write $b_M$ for the first nonzero coefficient of $b(t)$.
+Suppose it lies outside $L_x$ for generic $x$. Work over
+$k_0(C)$ in completed local coordinates on $Y$ and the
+ambient abelian variety, translating back by $u(x)$. By the
+implicit function theorem the finite map has the form
+\[
+                   (z,w)\longmapsto (w,\Phi(z,w))
+\]
+with $w$ a vector of $r$ coordinates, $d\Phi(0)=0$ and
+$\Phi(z,0)=c z^\mu+O(z^{\mu+1})$ with $c\ne0$. Indeed the
+fibre after eliminating $w$ is cut out in a one-variable
+power series ring. The first transverse coefficient on the
+base is the nonzero image of $b_M$ modulo $L_x$.
+Substitution gives $\operatorname{ord}_t z=M/\mu$ for both
+lifts, with leading coefficients two different roots of
+the same nonzero $\mu$th power. For distinctness, use a
+coordinate of $\Phi$ with nonzero leading coefficient and
+divide its equation by $t^M$ after putting
+$z=t^{M/\mu}Z$. A simple residual root has a unique lift.
+
+Thus $l=M/\mu$, and the difference $\delta\in K(C)$ of the
+leading $z$-coefficients satisfies two constraints. First,
+$b_M$ lies in the span of $L_x$ and one more vector defined
+over $k_0(C)$, the image of $c$ in the normal space
+$U/L_x$ lifted to $U$. Consequently its coordinates span a
+space of dimension at most three over $k_0$. Indeed the
+same bound holds over $k_0(C)$ by the displayed normal
+form, and linear independence of elements of $K$ over $k_0$
+is preserved over $k_0(C)$ in $K(C)$. Second, $\delta^\mu$
+is a $k_0(C)$-linear combination of these coordinates, by
+the root-of-unity ratio of the two leading coefficients.
+
+This is impossible. The function $\delta$ has a zero of
+some order $h>0$ at $x_1$, since a generic coordinate along
+the kernel detects the leading difference there without
+introducing any poles. Choose a derivation of $K$ over $k_0$
+moving $x_1$ and extend it to $K(C)$ by holding $k_0(C)$
+fixed. Such a derivation exists by separability, using a
+separating rational parameter on $C$ evaluated at $x_1$ as
+one member of a transcendence basis. Each successive derivative
+of $\delta^\mu$ through order $\mu h$ has order one less at
+$x_1$, as follows by using that rational parameter minus its
+value at $x_1$ as uniformizer. These $\mu h+1\ge4$ functions
+are independent over $K$, contradicting the expression as
+a sum of at most three fixed functions of $x$ with coefficients
+in $K$. Hence $b_M$ is in every plane. Nonconstancy makes
+the intersection a line, as claimed.
+\end{proof}
+
+\subsection{A tangency obstruction for cubic coalescence}
+
+Keep the hypotheses of Lemma~\ref{pt:direction-moving-zero}.
+At the generic point of $C$ let $k$ generate the kernel of
+the differential, and choose a vector $w$ mapping to a lift
+of the common direction $v$ in $\operatorname{Lie}A$.
+Take the Hessian of $\pi$ at the generic value on $C$.
+Its value on $(k,w)$ modulo the differential image is
+well-defined, up to the chosen scalings. Indeed a different
+source coordinate system contributes a term in the image
+and a change of target coordinates contributes a term
+involving $d\pi(k)=0$. Adding a kernel vector to $w$ does
+not matter since the local length is at least three. Adding
+a tangent lift along $T$ does not matter either. Differentiate
+the kernel equation along the common family on $T$ at a
+generic fixed input, where the rank is constantly $r$.
+
+\begin{proposition}\label{pt:cubic-contact}
+If the generic local length on the common curve is three,
+then necessarily
+\[
+                d^2\pi(k,w)=0
+                   \quad\bmod\operatorname{im}d\pi .
+\]
+In particular the first-order unfolding of the cubic fibre
+in the common direction cannot have a nonzero linear
+coefficient in a depressed cubic equation.
+\end{proposition}
+
+\begin{proof}
+Use formal additive coordinates on $A$ translated by $u(x)$,
+so that the projected displacement is independent of $x$.
+These exist by the formal logarithm in characteristic zero.
+Write $b(t)$ also for the displacement in these ambient
+coordinates and $b_M$ for its leading coefficient of order
+$M$. Normalize the parameter by extracting a root of a unit
+so that a fixed linear coordinate nonzero on this coefficient
+is $t^M$. This may enlarge the residue field algebraically.
+The coefficient $b_M$ is now defined over $k_0$ by
+Lemma~\ref{pt:direction-moving-zero}, since the chosen
+transverse slice has tangent space complementary to
+$da(T_{p_0}T)$. Use $b_M$ as the lift of $v$.
+
+Let $\partial$ be a derivation of $K$ over $k_0$ moving
+$x_1$ as before. We may work with $K$ algebraic over a
+one-variable function field over $k_0$, by the dimensions
+of the valuation divisor and its centre. Thus $\partial$
+has constants $k_0$. It acts coefficientwise, fixing $t$.
+There is a first order $d>M$ with $\partial b_d\ne0$.
+Otherwise the finite local equations give algebraic lifts
+over the constant Laurent series field at the generic input,
+and their derivatives vanish in characteristic zero. This
+would be impossible for the leading difference with a moving
+zero. The vector $\partial b_d$ is tangent to the slice at
+its origin and has zero normalized coordinate. Hence its
+image modulo $L_x$ is nonzero for generic $x$ by
+Lemma~\ref{pt:direction-moving-zero}.
+
+Project the base linearly to $r$ coordinates independent on
+the differential image and one further coordinate $\lambda$
+vanishing on that image. Make these choices over $k_0(C)$.
+Choose $\lambda$ general so that it detects the cubic term
+after eliminating the first $r$ variables, detects
+$\partial b_d$ and, towards a contradiction, detects the
+assumed nonzero Hessian class. In fixed smooth coordinates
+on $Y$ around the bad value, take a linear coordinate $z$
+on the displacement vector, nonzero on the kernel at $x_0$
+and generically. Normalize $k$ by $z(k)=1$. The vector $k$
+is regular at $x_0$ using the saturated line on the curve.
+
+Eliminate the first $r$ variables and apply Weierstrass
+preparation to the last equation, shifting the scalar source
+coordinate by a function of the base to remove the quadratic
+term. The equation is
+\[
+                     Z^3+A(b)Z+B(b)=0 .
+\]
+Here $A,B$ vanish at zero, $B'(0)=-\lambda/c$ where $c$
+is the nonzero cubic coefficient before making the equation
+monic, and $A'(0)b_M\ne0$. Indeed the coefficient of $z$
+to first order along $b_M$ before preparation is the mixed
+Hessian paired with $\lambda$, since the eliminated variables
+lift $b_M$ to $w$ modulo the kernel. The constant coefficient
+in this direction is zero, so preparation divides the mixed
+coefficient by $c$, and the shift does not affect it to
+first order. In particular $\operatorname{ord}_t A=M$.
+The derivative $\partial B$ has order $d$ and $\partial A$
+has order at least $d$.
+
+Write the two shifted roots as $h+\delta,h-\delta$, so that
+$\operatorname{ord}_t\delta=l$ and $\delta_l$ has a moving
+zero. The sum and product identities with the third root
+$-2h$ give
+\[
+            A=-3h^2-\delta^2,\qquad
+            B=2h(h^2-\delta^2).
+\]
+Put $m=\operatorname{ord}_t h$. In particular $h\ne0$ since
+$\partial B\ne0$. We analyze two cases.
+
+\emph{Case $m\ge l$.}
+The order of $\partial B$ is at least $3l$, so the coefficient
+of order $2l$ in $A$ is constant under $\partial$. Since
+$\partial\delta_l\ne0$, one has $m=l$. Also $d=3l$,
+since if the coefficient of $B$ at $3l$ were constant, both
+leading roots would be algebraic over the constants and
+$\partial\delta_l$ would vanish. We have $M\ge2l$.
+
+If $M>2l$ then $3h_l^2+\delta_l^2=0$. Hence $\delta_l^3$
+is a nonzero multiple over $k_0(C)$ of $\lambda b_{3l}$.
+The coordinates of $b_{3l}$ span a space of dimension at
+most three over $k_0$. To see this in ambient dimension
+larger than $n$, apply the same preparation for each general
+$\lambda$ with the same first $r$ projected coordinates.
+The leading roots are independent of $\lambda$, because
+the shift starts at order $M>l$. Thus the class of $b_{3l}$
+modulo the differential image belongs to the single line
+of the intrinsic cubic coefficient. Moreover $b_{3l}$ is
+tangent to the chosen slice since $3l<2M$. The rank
+contradiction in Lemma~\ref{pt:direction-moving-zero}
+applies to $\delta_l^3$. We conclude $M=2l$.
+
+Now $3h_l^2+\delta_l^2$ is a nonzero function in $k_0(C)$.
+Factoring it over $k_0$ gives, with $\epsilon^2=-3$,
+\[
+              \delta_l+\epsilon h_l=a(x)u,\qquad
+              \delta_l-\epsilon h_l=b(x)u^{-1},
+           \quad a,b\in k_0(C)^*,\quad u\in K^*.
+\]
+Here is the separation argument. The coefficients of the
+leading roots lie in $K\otimes_{k_0} k_0(C)$ by regularity
+on a fixed open set and the fact that the shift starts later.
+Both factors are units of this ring. For a smooth projective
+curve with function field a finite extension containing the
+finitely many coefficients from $K$ over a rational function
+field in one variable, each factor on its product with $C$
+has divisor supported on fibres of the two projections.
+Indeed the factors and reciprocals are regular on a product
+of dense opens. Divide by the restrictions to general fibres
+to remove these two parts of the divisor. The resulting
+function on the product is constant by properness. This
+proves the separation assertion, with reciprocal factors
+on the parameter curve because their product lies in $k_0(C)$.
+
+The moving zero implies that $u$ and $a/b$ are both
+nonconstant. Regularity at $x_0$ and $\delta_l(x_0)=0$
+force $a(x_0)=b(x_0)=0$ by independence of $u,u^{-1}$.
+Hence both leading roots vanish also at $x_0$. In the
+unshifted smooth coordinates on $Y$, the coefficients of
+either lift of orders $l$ through $2l-1$ are multiples of
+$k$, by the order of the base displacement and the implicit
+function theorem. This remains true at $x_0$. At order
+$3l$ in the projection there, the linear contribution
+belongs to the specialized differential image, which modulo
+$da(T_{p_0}T)$ lies in $v$. Cubic contributions vanish since
+the coefficient of order $l$ is zero. Both entries of any
+remaining quadratic contribution have orders strictly
+between $l$ and $2l$, so the contribution lies on the
+fixed line of the Hessian on $(k(x_0),k(x_0))$. Thus
+$\lambda b_{3l}$ is a product of a function of $x$ and
+one element of $K$, because $\lambda$ annihilates $v$
+and $da(T_{p_0}T)$. On the other hand
+\[
+               -\lambda b_{3l}/c
+                      =2h_l(h_l^2-\delta_l^2)
+\]
+is a nonzero constant multiple of
+$a(x)^3u^3-b(x)^3u^{-3}$, as is seen by substitution.
+This has tensor rank two, a contradiction.
+
+\emph{Case $m<l$.}
+Differentiate the two cubic identities. Eliminating
+$\partial h$ gives
+\[
+        \partial B=
+        -\left(h-\frac{\delta^2}{3h}\right)\partial A
+        -2\delta\left(3h-\frac{\delta^2}{3h}\right)\partial\delta .
+\]
+The first term has order strictly larger than $d$, and the
+second has order $2l+m$. Therefore
+\[
+             d=2l+m,\quad M=2m,\quad
+        (\partial h)_{2l-m}=-\frac{\delta_l\partial\delta_l}{3h_m},
+\]
+with no earlier nonzero coefficient in $\partial h$. The
+leading coefficient formulas for $B,\partial B$ read
+\[
+      -\lambda b_{3m}/c=2h_m^3,\qquad
+      -\lambda\,\partial b_d/c=-6h_m\delta_l\partial\delta_l.
+\]
+They hold for every general $\lambda$ annihilating the
+differential image, since the shift starts later than $m$
+and cancels from the difference.
+
+In the fixed smooth coordinates on $Y$ the inverse after
+elimination and shift has the expansion
+\[
+      y=f_0(x)+k Z+U(b)+V Z^2+
+                    O(Z^3,Zb,b^2),
+\]
+where $U$ is linear in $b$ and $z(V)=0$ by the linear choice
+of $z$ before shifting. Apply $\partial$ to the midpoint of
+the two coordinate vectors. The coefficient at $2l$ modulo
+the line of $k$ is
+\[
+                  \frac43 V\delta_l\partial\delta_l .
+\]
+Indeed $2h_m(\partial h)_{2l-m}+2\delta_l\partial\delta_l$
+is the indicated scalar factor. All higher terms start later,
+using $M=2m$, $d=2l+m$, and cancellation of odd powers of
+$\delta$ in the midpoint. Consequently
+$V\delta_l\partial\delta_l$ is regular at $x_0$, since
+$z(V)=0$ and $z(k)=1$ there. The cubic coefficient $c$
+is the value of $\lambda$ on the sum of a regular third
+derivative term on $(k,k,k)$ and a Hessian term on $(k,V)$,
+with the usual Taylor factors. This follows by projecting
+the expansion at $b=0$, where $\lambda$ kills the linear
+image. Thus $c\delta_l\partial\delta_l$ is regular at $x_0$
+for any $\lambda$ regular there.
+
+If $h_m(x_0)=0$, the second leading formula shows that
+$\lambda\,\partial b_d$ vanishes at $x_0$. If $h_m(x_0)\ne0$,
+the first formula makes $c$ regular there, and the same
+conclusion follows from $\delta_l(x_0)=0$. Here $h_m$ is
+regular since it is the unshifted coefficient of order
+$m<M$. Taking a regular frame of the annihilator of the
+extended planes shows that $\partial b_d$ belongs to the
+plane at $x_0$ modulo $da(T_{p_0}T)$. Since its normalized
+coordinate is zero and this plane contains $v$, the class
+of $\partial b_d$ belongs to a single fixed line over $k_0$.
+Thus $\lambda\,\partial b_d$ has tensor rank at most one.
+The second leading formula contradicts this, because
+$\delta_l\partial\delta_l$ is nonzero and still vanishes
+at a point generic over $k_0$, while $c h_m$ belongs to
+$k_0(C)^*$. This completes the proof.
+\end{proof}
+
+\subsection{Higher length at a point of corank two}
+
+The second derivative condition below holds, in particular,
+for a local complete intersection fibre of length four and
+corank two. The two residual quadratic leading forms then
+have no common projective zero. Indeed the Hilbert function
+must start with $1,2,1$ and vanish afterwards. If the two
+quadrics share a linear factor their linear multiples fail
+to span the cubics, and no constant combination can cancel
+independent quadratic terms to create an additional cubic.
+
+\begin{proposition}\label{pt:higher-contact}
+In the setting of Lemma~\ref{pt:direction-moving-zero},
+suppose $\mu\ge4$ and $y_0=f_0(x_0)$ satisfies
+\[
+          \dim\ker d\pi_{y_0}=2,\qquad
+          d^2\pi_{y_0}(k_0',k_0')\notin\operatorname{im}d\pi_{y_0},
+\]
+where $k_0'$ is a nonzero vector on the specialization of
+the saturated generic kernel line. Then again
+$d^2\pi(k,w)=0$ modulo the generic differential image.
+\end{proposition}
+
+\begin{proof}
+Assume the contrary. Normalize $b_M$ and use $\partial,d$
+as in Proposition~\ref{pt:cubic-contact}. At first work over
+$k_0(C)$, with a general last projection $\lambda$ as in
+that proof. Preparation now gives
+\[
+          P(Z)= Z^\mu+\sum_{j=0}^{\mu-2} A_j(b)Z^j ,
+          \qquad A_0'(0)=-\lambda/c ,
+\]
+where $c$ is the coefficient of the first nonzero pure
+power after eliminating the first $r$ variables. All
+$A_j$ have order at least $M$ after substitution,
+and $A_1$ has order exactly $M$ by the nonzero mixed
+Hessian. Its first coefficient $a$ is in $k_0(C)^*$.
+Put $m=M/(\mu-1)$.
+
+If $A_0$ has order $q<\mu m$, every root has order
+$q/\mu$ with simple leading roots. Thus $l=q/\mu$ and
+$\delta_l^\mu$ is proportional over $k_0(C)$ to
+$\lambda b_q$, writing $\delta$ for half the difference.
+Since $q<2M$, the vector $b_q$ belongs to the tangent
+space of the slice. Its class modulo the differential
+image lies on the line of the pure power coefficient,
+by varying $\lambda$ with the other projections fixed.
+The shift starts at $M>q/\mu$. The tensor-rank contradiction
+in Lemma~\ref{pt:direction-moving-zero} applies.
+
+If $A_0$ has order greater than $\mu m$, the initial
+equation after scaling by $t^m$ is
+$Z^\mu+aZ=0$, with distinct roots algebraic over $k_0(C)$.
+One may extract a root of $t$ in making the comparison.
+The leading difference cannot have a moving zero. Thus
+$\operatorname{ord} A_0=\mu m$ and $m$ is an integer.
+The leading roots $f,g$ satisfy a common equation
+$Z^\mu+aZ+c_0=0$. If distinct, then
+\[
+            \prod_{\zeta^\mu=1,\ \zeta\ne1}(f-\zeta g)=-a.
+\]
+Each factor is a unit of $K\otimes_{k_0} k_0(C)$, hence
+a pure tensor by the separation argument above. There are
+at least three factors. Two independent pure tensors whose
+nontrivial linear combination is again a pure tensor must
+share one of their two lines of factors, as follows from
+a two-by-two minor. Thus $f-g$ is a pure tensor, also in
+the case where the factors are proportional. This contradicts
+its moving zero.
+
+Consequently the lifts start with a common nonzero
+double root $h_m$ of $Z^\mu+aZ+c_0$ and first differ
+at $l>m$. In particular $\mu h_m^{\mu-1}=-a$.
+Write the shifted roots $h+\delta,h-\delta$ and put
+$\Delta=\delta_l$. We claim
+\[
+\begin{split}
+      d&=(\mu-2)m+2l,\\
+      \lambda\,\partial b_d
+          &=c\,\mu(\mu-1)h_m^{\mu-2}\Delta\partial\Delta,\\
+      \operatorname{ord}_t\partial h&=2l-m,\qquad
+      (\partial h)_{2l-m}
+          =-\frac{\mu-2}{3h_m}\Delta\partial\Delta .
+\end{split}
+\]
+Indeed $P''(h)$ starts with
+$\mu(\mu-1)h_m^{\mu-2}t^{(\mu-2)m}$.
+Subtracting the root equations shows that $P'(h)$
+has order at least $(\mu-3)m+2l$. Thus
+$P'(h\pm\delta)$ starts with the opposite terms
+$\pm P''(h)\delta$ to leading order. Differentiate the
+root equations using $\partial$. The derivatives of the
+coefficients evaluated at either root start with
+$-\lambda\,\partial b_d\,t^d/c$. The two root derivatives
+therefore have opposite leading terms, which must occur
+at $l$ because $\partial\Delta\ne0$. This gives the first
+two identities. Differentiate the odd divided difference
+\[
+     P'(h)+P'''(h)\delta^2/6+
+                   P^{(5)}(h)\delta^4/120+\cdots=0 .
+\]
+The derivative with respect to $h$ starts with $P''(h)$,
+the term from differentiating $\delta$ starts with
+$P'''(h)\delta\partial\delta/3$, and derivatives of
+the coefficients have order at least $d$. Comparison gives
+the last identity.
+
+Now work over the discrete valuation ring of $C$ at
+$x_0$. Eliminate $n-2$ variables using target coordinates
+independent on the specialized differential image. In the
+two remaining variables $z,u$ choose the first direction
+to be the saturated kernel and the second complementary.
+The remaining linear image of the second direction has
+a common factor of order $e>0$ in the local parameter
+of $C$, times a primitive vector. Choose a further target
+coordinate $R$ detecting this vector. On setting the
+first $n-2$ target displacements to zero its equation is
+\[
+               R(z,u)=g u+p z^2+\cdots ,
+                    \qquad \operatorname{ord}_{x_0}g=e .
+\]
+Here $p$ is a unit. The quadratic vector on the kernel
+is in the generic differential image by $\mu\ge3$, and
+its specialized image modulo the special differential
+is nonzero by hypothesis. Replacing the second direction
+by itself plus a regular multiple of the first kills
+the $zu$ coefficient of $R$. Use these choices for the
+original preparation. The two source coordinates may
+be chosen among linear forms on the displacements depending
+regularly on $x$.
+
+Over the function field solve $R(z,u)=0$ as
+$u=\sum_{j\ge2}V_j z^j$. The pole order of $V_2$ is
+exactly $e$, that of $V_j$ is at most $(j-1)e$ by
+induction, and that of $V_3$ is at most $e$ since there is
+no mixed quadratic term. Take $\lambda$ regular at $x_0$
+annihilating the extended differential image, and denote
+its projected equation after the first $n-2$ eliminations
+by $\Psi(z,u)$. This has regular coefficients and no linear
+terms. Write $\Psi_{ij}$ for its coefficients. Then
+\[
+                    \Psi_{11}V_2+\Psi_{30}=0
+\]
+since $\mu\ge4$. Thus $\Psi_{11}$ is divisible by $g$.
+The mixed Hessian paired with $\lambda$ is regular at
+$x_0$. In coordinates with the first $n-2$ target
+variables retained, the only possibly polar term in the
+mixed Hessian is $\Psi_{11}$ times the $u$-component of
+the lift of $b_M$, which has pole order at most $e$.
+The first direction contributes zero since $\Psi_{20}=0$.
+Hence $c h_m^{\mu-1}$ is regular by the formula for $a$.
+Also $c$ has pole order at most $(\mu-2)e$, by expanding
+$\Psi(z,\sum V_jz^j)$ and using the absence of linear
+terms. For $\mu=5$ the bound improves to $2e$. Indeed
+$\Psi_{11}V_4$ gains a factor of $g$, $V_2V_3$ has pole
+order at most $2e$ and terms of degree at least three
+have the same bound directly.
+
+The elements $h_m,\Delta,\partial\Delta$ are regular at
+$x_0$, since the shift starts at $M>m$ and cancels from
+the difference. Also $(\partial h)_{2l-m}$ is regular
+because dependence of the shift on the varying base
+starts only at $d$. In the $u$-coordinate of the lifts,
+the coefficient of order $2l$ in the derivative of
+their midpoint is
+\[
+                     \frac{2(5-\mu)}{3}
+                          V_2\Delta\partial\Delta .
+\]
+Indeed expand $V_2(h^2+\delta^2)$ using the formula for
+$\partial h$. Mixed terms involving the base start later
+after differentiation since $M>m$, $d>2l$ and the midpoint
+is even in $\delta$. Likewise the coefficient of order
+$l+m$ in half the difference of the $u$-coordinates is
+$2V_2h_m\Delta$. Both coefficients are regular at $x_0$.
+
+Suppose $\lambda\,\partial b_d$ is a unit at $x_0$.
+Let $b,\alpha,\alpha'$ denote the orders at $x_0$ of
+$h_m,\Delta,\partial\Delta$ and $q$ the pole order of $c$
+with its sign. We have $\alpha'\ge\alpha>0$. By the
+regularities of $ch_m^{\mu-1}$ and $(\partial h)_{2l-m}$
+and the formula for $\lambda\,\partial b_d$,
+\[
+      q=(\mu-2)b+\alpha+\alpha'\le(\mu-1)b,\qquad
+                      \alpha+\alpha'\ge b.
+\]
+Thus $q=(\mu-1)b$ and $\alpha+\alpha'=b$. For $\mu\ne5$
+the derivative of the midpoint forces $b\ge e$, contrary
+to $q\le(\mu-2)e$. For $\mu=5$ the half-difference gives
+$b+\alpha\ge e$, hence $3b/2\ge e$, contrary to
+$4b=q\le2e$.
+
+It follows as in Proposition~\ref{pt:cubic-contact} that
+$\partial b_d$ belongs to the fixed specialized plane
+modulo $da(T_{p_0}T)$. Indeed otherwise we could choose
+a regular $\lambda$ giving a unit while meeting all generic
+conditions. Its normalized coordinate is zero, so its class
+lies on a fixed line. This contradicts the identity for
+$\lambda\,\partial b_d$ since $\Delta\partial\Delta$ has
+a moving zero and $c h_m^{\mu-2}$ is defined over $k_0(C)$.
+\end{proof}
+
+\subsection{Transversality along the corank-two locus}
+
+Suppose now that $\dim A=n$. At a point $y$ of corank two
+the derivative of the differential matrix induces a canonical
+map
+\[
+     T_yY\longrightarrow
+               \operatorname{Hom}(\ker d\pi_y,\operatorname{coker} d\pi_y),
+     \qquad \eta\longmapsto [d^2\pi_y(\eta,-)].
+\]
+Call the rank condition transverse there if this map is
+surjective. Equivalently the determinantal scheme of corank
+at least two is smooth of codimension four near $y$. To see
+this, eliminate an invertible minor of size $n-2$. The four
+remaining matrix entries are local equations and the displayed
+map is their differential.
+
+\begin{theorem}\label{pt:transverse-four}
+Let $\pi:Y\to A$ be a finite map from a smooth complex
+projective $n$-fold to an abelian $n$-fold, $n\ge4$.
+Assume $\dim B\le n-4$ and that at a general point $y$ of
+each component $B_0$ of dimension $n-4$ the corank is two,
+the rank condition is transverse and
+\[
+                d^2\pi_y(\eta,\eta)\notin\operatorname{im}d\pi_y
+                       \quad(0\ne\eta\in\ker d\pi_y).
+\]
+If the $n-1$ bound fails, the image $\pi(B_0)$ of one such
+component is stable under translation by an elliptic subgroup.
+In particular $n-1$ very general values suffice for a
+degree-four cover with transverse corank-two locus and
+no elliptic stabilizer of any component image of dimension
+$n-4$. When $n=4$ the last stabilizer condition is automatic.
+\end{theorem}
+
+We first record the local estimates for the only remaining
+generic length, namely three.
+
+\begin{lemma}\label{pt:simple-pole-cubic}
+In Lemma~\ref{pt:direction-moving-zero} suppose $\mu=3$,
+$\dim A=n$, and the differential has corank two at $y_0$.
+Suppose that after eliminating $n-2$ independent linear
+terms the residual differential matrix on $f_0(C)$ vanishes
+to order exactly one at $x_0$. Let $\lambda_0$ be the normal
+covector of the limiting rank-$r$ image plane at $x_0$, and
+$k_0'$ the specialization of the saturated kernel generator.
+If
+\[
+      \lambda_0\,d^2\pi_{y_0}(k_0',L)\ne0
+                        \quad\text{for some }L\in\ker d\pi_{y_0},
+\]
+then the configuration of that lemma is impossible.
+\end{lemma}
+
+\begin{proof}
+Use the notation of Proposition~\ref{pt:cubic-contact},
+without assuming that the mixed Hessian in the common
+direction is nonzero. The same preparation gives
+$P(Z)=Z^3+A(b)Z+B(b)$ with roots $h\pm\delta$, and
+$\partial B$ has order $d$ while $\partial A$ has order
+at least $d$. The leading coefficient of $\partial B$
+is $-\lambda\,\partial b_d/c$. We choose $\lambda$
+regular and nonzero at $x_0$ as a generator of the
+annihilator line of the extended images. The coefficient
+$c$ has at most a simple pole there. Indeed solve the
+first $n-2$ coordinates regularly and one further
+coordinate with linear coefficient vanishing simply.
+Its quadratic correction has at most a simple pole and
+enters the cubic normal coefficient only linearly.
+This is the elimination used in
+Proposition~\ref{pt:higher-contact} without any assumption
+of a nonzero special quadratic vector.
+
+We will show $\lambda(x_0)\partial b_d=0$. As before,
+the normalized coordinate of $\partial b_d$ is zero, and
+the plane at $x_0$ contains the common direction. Thus
+the class of $\partial b_d$ modulo $da(T_{p_0}T)$ would
+belong to a fixed line over $k_0$ and
+$\lambda\,\partial b_d$ would have tensor rank at most
+one. Write $m=\operatorname{ord}_t h$.
+
+If $m\ge l$, the cubic identities still give $m=l$ and
+$d=3l$ without any condition on $M$. The coefficient
+$3h_l^2+\delta_l^2$ belongs to $k_0(C)$. The shifted
+leading coefficients belong to $K\otimes_{k_0} k_0(C)$,
+since the shift at this order uses only constant
+coefficients of the base displacement. If the displayed
+coefficient vanishes, $(\partial B)_{3l}$ is a nonzero
+multiple of $\delta_l^2\partial\delta_l$. This has a
+moving zero and vanishes to order at least three at $x_0$.
+If the displayed coefficient is nonzero, use the same
+separation of the two factors as in the cubic proof.
+Both $a,b$ in that separation are regular and vanish at
+$x_0$, since $\delta_l$ is regular and vanishes there
+and $u,u^{-1}$ are independent. Differentiating
+$a^3u^3-b^3u^{-3}$ gives a tensor of rank two, still
+vanishing to order at least three at $x_0$. Indeed
+$\partial u\ne0$, and $u^2\partial u$ and
+$u^{-4}\partial u$ are independent. In both cases the
+pole bound for $c$ proves the required vanishing, in
+contradiction with tensor rank one.
+
+Suppose $m<l$. The same differentiation gives
+\[
+                   d=2l+m,\qquad
+           \lambda\,\partial b_d
+                         =6 c h_m\delta_l\partial\delta_l.
+\]
+In this case $h_m$ is defined over $k_0(C)$ but the
+depressing shift need not be regular at $x_0$. We prove
+that $c h_m$ has at most a simple pole. This suffices
+since $\delta_l\partial\delta_l$ vanishes to order at
+least two there and has a moving zero.
+
+Let $s$ be a uniformizer at $x_0$. Eliminate the first
+$n-2$ equations over $K[[s,t]]$. In the remaining source
+coordinates $u,z$, choose the $z$-direction to generate
+the kernel on the central curve and the $u$-direction
+complementary. Use as remaining equations $R,\Psi$,
+where $\Psi$ is the chosen normal coordinate and $R_u$
+has order exactly one in $s$ on the central curve. These
+coordinates can depend regularly on $s$. Evaluate the
+residual derivative matrix
+\[
+                J=\begin{pmatrix}g&p\\ q&r'\end{pmatrix}
+                 =\begin{pmatrix}R_u&R_z\\ \Psi_u&\Psi_z\end{pmatrix}
+\]
+at the midpoint of the two unshifted pairs of source
+coordinates. Thus $p,q,r'$ vanish modulo $t$. Taylor
+expansion at the midpoint gives $\det J\in (t^{2l})$.
+Indeed the half-difference of the pairs has order $l$
+at generic $s$ and its product with $J$ is in $(t^{3l})$,
+so apply the adjugate at generic $s$ and use regularity.
+
+Over $K((s))[[t]]$ put
+\[
+     k'=(-p/g,1),\qquad \lambda'=(-q/g,1),\qquad
+     \Phi=\lambda'\,d^2(R,\Psi)(k',k').
+\]
+The Hessian is in the two residual source variables at the
+midpoint. The first nonzero coefficient of $\Phi$ is at
+order $m$ and equals $6ch_m$. To verify this, solve $R=0$
+locally over $K((s))$ with the prescribed displacement
+included in the equation. The value of $u$ on this graph
+at the midpoint $z$ differs from its actual midpoint by
+$O(t^{2l})$. On the graph the expression for $\Phi$ is
+the second derivative of the remaining scalar equation.
+After preparation this equation is a unit times $P(Z)$.
+At $Z=h$ one has
+\[
+       P(h)=-3h\delta^2,\quad P'(h)=-\delta^2,\quad
+       P''(h)=6h .
+\]
+The translating shift in $Z$ does not depend on $z$.
+The assertion follows since the unit has constant term $c$.
+
+Use $s'=g(s,t)$ in place of $s$. Since $g(s,0)$ vanishes
+simply this is a formal coordinate change over $K[[t]]$.
+The pole order of the first nonzero $t$-coefficient of
+$\Phi$ is unchanged. Write
+\[
+            p/g=P_0+A(t)/s',\qquad q/g=Q_0+B(t)/s'
+\]
+with $P_0,Q_0$ regular. The determinant congruence implies
+$A(t)B(t)\in(t^{2l})$, on setting $s'=0$. Up to order
+$m<l$ at most one of these two polar parts occurs. If
+only the polar part of $q/g$ occurs, the bound follows
+from linearity in $\lambda'$. Otherwise the only
+potential double pole is quadratic in $A(t)/s'$.
+If $A(t)$ began at an order $a<m$, the coefficient of
+$\Phi$ at this order would have a nonzero simple pole,
+because its polar term is $-2A_a/s'$ times the mixed
+Hessian on the two central directions paired with the
+limiting normal covector. This is a unit times $1/s'$
+by hypothesis. The earlier vanishing of $\Phi$ excludes
+this case. Thus $A(t)$ starts no earlier than $m$, and
+the coefficient at $m$ again has at most a simple pole.
+This proves the required estimate and the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:transverse-four}]
+Suppose no indicated image is stable by an elliptic
+subgroup. Repeat the proof of Theorem~\ref{pt:triple-orbit}.
+For a discrepancy component with $\dim W_i=r-2$, its
+parameter image $T$ has dimension $r-2$ because
+$a(T)=\pi(B_0)+E$. If another input moves over $T$ we
+are in Lemma~\ref{pt:coalescing-arc} or in the setting of
+Lemma~\ref{pt:direction-moving-zero}. The first case is
+already excluded. In the second case the image of the
+differential at $y_0$ is precisely
+$da(T_{p_0}T)$ plus the common line. The input $x_0$ is
+general over the original complex field by dominance of
+$W_i\to B_0\times C$. Thus $du_{x_0}$ is nonzero and its
+direction is not tangent to $\pi(B_0)$ at the corresponding
+general point, since $\dim(\pi(B_0)+E)=\dim B_0+1$.
+The derivative of $f_0$ there is consequently transverse
+to $B_0$ in the sense of not belonging to its tangent space.
+By the transversality hypothesis the residual differential
+matrix therefore vanishes to order exactly one on $C$.
+
+Write $k_0'$ for the limiting kernel direction and
+$\lambda_0$ for the limiting annihilator. The mixed
+Hessian in the common direction vanishes generically
+by Proposition~\ref{pt:cubic-contact} if $\mu=3$ and
+Proposition~\ref{pt:higher-contact} if $\mu\ge4$. A lift
+of this direction to $f_0^*T_Y$ exists regularly near
+$x_0$. Indeed eliminate the first $n-2$ independent
+coordinates. The remaining scalar to solve for has a
+simple zero in its linear coefficient, and the residual
+right side vanishes at $x_0$ because the direction belongs
+to the special differential image. Hence the mixed
+vanishing specializes for this lift. It also holds on
+the regular lifts of $da(T_{p_0}T)$, obtained from the
+family over $T$ by differentiation.
+
+Transversality now implies
+\[
+             \lambda_0 d^2\pi_{y_0}(k_0',L)\ne0
+                     \quad\text{for some }L\in\ker d\pi_{y_0}.
+\]
+Indeed otherwise the functional on $T_{y_0}Y$ would vanish
+on the kernel and on lifts spanning the differential image,
+contradicting surjectivity onto the space of matrices.
+For $\mu=3$ this contradicts Lemma~\ref{pt:simple-pole-cubic}.
+For $\mu\ge4$ it contradicts the identity
+$\Psi_{11}V_2+\Psi_{30}=0$ from the proof of
+Proposition~\ref{pt:higher-contact}. The pole of $V_2$
+forces that mixed coefficient to vanish at $x_0$.
+
+Thus all the other inputs are algebraic over the parameter
+image field in every remaining discrepancy component of
+maximal image dimension. The two exceptional-dimension
+estimates from Theorem~\ref{pt:triple-orbit} give the
+contradiction. In degree four flatness between smooth
+varieties and the local length-four calculation above
+give the quadratic condition. A corank of at least three
+would give a complete intersection fibre of length greater
+than four by retaining the constant, linear and surviving
+quadratic terms. This proves the assertion.
+\end{proof}
+
+\subsection{Eliminating the invariant component}
+
+For a translation-invariant component image there is a
+different obstruction. The determinant of the normal bundle
+to the corank-two locus has the wrong sign on the moving
+curve unless the canonical degree is zero. The quadratic
+forms then exclude a section of the kernel with a zero.
+
+\begin{corollary}\label{pt:transverse-all}
+Under the hypotheses of Theorem~\ref{pt:transverse-four},
+assume that on every component of $B$ of dimension $n-4$
+the points of higher corank or of failure of transversality
+have dimension at most $n-6$. Then $n-1$ very general values
+distinguish all rational maps to $Y$ from every integral
+source of positive dimension. In particular this holds
+for a degree-four finite cover whose corank-two locus is
+everywhere transverse, allowing arbitrary dimension of
+the abelian target equal to $n\ge4$.
+\end{corollary}
+
+\begin{proof}
+In the discrepancy argument it remains to exclude a locus
+$W_i$ of dimension $r-2$ with parameter image $T$ satisfying
+\[
+                         a(T)=\pi(B_0)+E=\pi(B_0).
+\]
+In this case $\dim T=n-4$, and $W_i=T\times C$ by
+irreducibility and dimension. At a geometric generic
+parameter $p_0$ of $T$ the two maps agree on the entire
+curve and the common map $f_0$ has image in $B_0$. Its
+projection is a general elliptic orbit in $\pi(B_0)$.
+The excluded locus has dimension at most $n-6$, so its
+image in $\pi(B_0)/E$ cannot cover that quotient of
+dimension $n-5$. Thus the whole curve lies in the smooth
+transverse locus of $B_0$, with differential of corank
+exactly two. The quadratic condition holds at least at
+the generic point of the curve, by dominance onto $B_0$.
+
+Put $a_Y=\deg f_0^*K_Y$ and let $\mathcal K,\mathcal Q$
+be the kernel and cokernel bundles of the differential
+on the curve. Both have rank two. The exact sequences give
+\[
+                   \deg\mathcal Q-\deg\mathcal K=a_Y .
+\]
+The bundle $f_0^*T_{B_0}$ is trivial. In fact differentiating
+the common family on $T\times C$ in the $T$ direction at
+$p_0$ gives $n-4$ everywhere independent vector fields
+along $f_0$ tangent to $B_0$, since their projections under
+$d\pi$ are constant and independent. Consequently
+$\deg f_0^*N_{B_0/Y}=-a_Y$. Transversality identifies this
+normal bundle with $\mathcal K^\vee\otimes\mathcal Q$,
+of degree $2a_Y$. It follows that $a_Y=0$.
+
+The two binary quadratic forms on the kernel with values
+in the cokernel have no common projective zero at the
+generic point. Thus the multiplication map
+\[
+       \mathcal K^\vee\otimes\mathcal Q^\vee
+                      \longrightarrow\operatorname{Sym}^3\mathcal K^\vee
+\]
+induced by the Hessian is generically invertible. Indeed
+two relatively prime quadrics admit no relation with linear
+coefficients. The degree of its determinant line is
+$2\deg\mathcal Q-4\deg\mathcal K$, hence is nonnegative.
+Since the two degrees coincide and $\mathcal Q$ is globally
+generated, both degrees are zero. A globally generated
+bundle of degree zero on a smooth projective curve is
+trivial, by taking sections independent at a point and
+using their determinant.
+
+Finally take the valuation of the discrepancy component
+over $T$. The first nonzero difference of the two families
+is a nonzero section of $\mathcal K$ after residue field
+extension, by the same derivation argument as in
+Lemma~\ref{pt:direction-moving-zero}. It vanishes at the
+reduction of the $i$th input. Its square under the Hessian
+would give a nonzero section of the trivial bundle
+$\mathcal Q$ vanishing there, impossible. This excludes the
+remaining discrepancy components and proves the assertion.
+\end{proof}
+
+\section{A shorter determinant proof at a simple rank drop}
+\label{pt:simple-determinant-section}
+\roadmap{Can the order of vanishing of the first minors
+replace the entire classification of higher local lengths?}
+{Differentiate in the residue field of a divisorial valuation.
+At a fixed bad input, two distinct leading roots which meet
+there have stationary coefficients. The Jacobian determinant
+vanishes once more at the same input. The adjugate therefore
+annihilates the first moving displacement at a simple drop
+of rank.}
+
+The argument below supersedes the preceding cubic and higher
+normal-form calculations for transverse rank conditions.
+It does not assume a bound on the local length or any
+nondegeneracy of the quadratic forms. The calculations for
+a nontransverse locus remain separate.
+
+\begin{theorem}\label{pt:reduced-corank-two}
+Let $Y$ be a smooth complex projective $n$-fold, $n\ge4$,
+and $\pi:Y\to A$ finite into an abelian variety. Give
+\[
+             B=\{y:\operatorname{rank}d\pi_y\le n-2\}
+\]
+the scheme structure defined by the minors of size $n-1$.
+Suppose $\dim B\le n-4$ and $B$ is generically reduced
+along each component of dimension $n-4$.
+If $n-1$ very general values fail to distinguish rational
+maps from some integral variety, the image of one such
+component is invariant by an elliptic subgroup.
+
+If also $\dim A=n$, it suffices for the $n-1$ bound that
+$B$ have dimension at most $n-4$ and that on each component
+of dimension $n-4$ its nonsmooth locus have dimension at most
+$n-6$. In particular an empty or smooth determinantal
+corank-two locus of the expected codimension suffices,
+with no restriction on the degree or on higher ramification
+at its points.
+\end{theorem}
+
+\subsection{Two coefficients on a parameter curve}
+
+\begin{lemma}\label{pt:principal-parts}
+Let $k_0$ be algebraically closed of characteristic zero,
+$K$ an extension of transcendence degree one, $C$ a smooth
+curve over $k_0$ and $x_0\in C(k_0)$. Suppose $f,g$ are
+distinct elements of
+$K\otimes_{k_0}\mathcal O_{C,x_0}$ with $f(x_0)=g(x_0)$.
+If
+\[
+                 P(f)=P(g),\qquad P\in k_0(C)[Z]
+\]
+for a nonconstant polynomial, then their common value at
+$x_0$ lies in $k_0$.
+\end{lemma}
+\begin{proof}
+Choose a smooth projective parameter curve over $k_0$
+whose function field inside $K$ contains the finitely
+many coefficients occurring in the two expressions.
+There is nothing to prove if all are constant.
+As functions on this curve over $k_0(C)$, both expressions
+have poles only at fixed $k_0$-points, because they are
+finite sums of products. At each pole they have the same
+order, and the ratio of the leading coefficients is a
+root of unity $\zeta$ of order dividing $\deg P$. It
+cannot be one. Otherwise the leading term of the divided
+difference of $P$ would be nonzero, since the characteristic
+is zero. If $g/f$ has leading coefficient $\zeta$, then
+$g-\zeta f$ is regular at this pole. Indeed a pole of
+strictly smaller positive order in the difference would
+give a noncancelling term in $g^{\deg P}-f^{\deg P}$
+of order larger than every lower-degree contribution.
+
+All coefficients of the principal parts are regular as
+functions of $x$ at $x_0$, by the tensor-product assumption.
+After specialization, the common value has principal part
+equal to $\zeta$ times itself at every possible pole.
+Hence it has no pole and is constant on the parameter curve.
+\end{proof}
+
+\subsection{The leading moving coefficient}
+
+Consider a discrepancy component over $T$ with
+$\dim T=r-2$, as in the proof of
+Theorem~\ref{pt:triple-orbit}. Suppose that the first input
+specializes to $x_0\in C(k_0)$ with value $y_0$ of corank
+two, and another specializes to $x_1$ generic over $k_0$.
+The common special map is denoted by $f_0$. Keep the slice,
+coefficient fields, and displacement $b(t)$ of
+Lemma~\ref{pt:coalescing-arc}. As there, the two arcs of maps
+are denoted by $F,G$ and their first differing order by $l$.
+Work in formal additive coordinates on the abelian variety,
+so the same ambient displacement occurs at every input.
+
+\begin{lemma}\label{pt:stationary-coefficient}
+Assume that an $(n-1)$-minor of $d\pi$ on the common curve
+has order precisely one at $x_0$. The above discrepancy
+configuration is impossible.
+\end{lemma}
+\begin{proof}
+Set $U=\operatorname{Lie} A/da(T_{p_0}T)$ and denote by
+$L_x\subset U$ the extended two-plane of the differential
+along $f_0$ at a generic input. The proof of the first
+paragraph of Lemma~\ref{pt:direction-moving-zero} works
+at every local length. It gives nonconstancy and shows that
+the common intersection of these planes is the line $v$
+given by the image of $d\pi_{y_0}$ modulo $da(T_{p_0}T)$.
+In particular $v\subset L_{x_0}$.
+
+Use a linear coordinate on the ambient displacement
+annihilating $da(T_{p_0}T)$ and nonzero on both $v$ and
+the first nonzero coefficient of $b(t)$, which is tangent
+to the slice. Change the parameter by a unit after enlarging
+the residue field algebraically so that this coordinate
+is exactly a power of $t$. Take a derivation $\partial$
+of $K$ over $k_0$ moving $x_1$, fixing $t$ and the variable
+of $C$. As before $K$ may be taken of transcendence degree
+one over $k_0$. Let $d$ be the first order with
+$\partial b_d\ne0$. It exists by finiteness and separability
+in characteristic zero. Indeed if $\partial b=0$, every
+coordinate of either lift at the generic input is algebraic
+over the constant field of the derivation on $K(C)((t))$,
+and the leading difference could not have a moving zero.
+Write $b'=\partial b_d$. This nonzero vector belongs to
+the tangent space of the slice and its normalized coordinate
+vanishes. Hence its class in $U$ is nonzero and lies outside
+$L_x$ for generic $x$.
+
+Choose a fixed smooth affine coordinate system near $y_0$,
+\'etale on an open containing the generic point of the common
+curve. Choose one of its coordinates $z$ nonzero on the
+generic kernel, meaning that its differential detects this
+line. The first difference in $z$ has order $l$ and its
+coefficient has a moving zero. All coefficients of the two
+coordinate expansions belong to
+$K\otimes_{k_0}\mathcal O_{C,x_0}$, by working with the
+fixed affine chart and each finite infinitesimal thickening
+of the curve.
+
+We claim that the first order at which any coordinate of
+either lift varies under $\partial$ is $l$. Work over the
+function field of $C$. Choose a general linear projection
+of the base onto $n$ coordinates so that the projected
+differential still has rank $r$ and $b'$ is transverse to
+its image. Eliminate $r$ independent linear coordinates
+keeping $z$ as the last source parameter. The remaining
+scalar equation has the form
+\[
+                    H(z,b)=0,\qquad H_z(0,0)=0
+\]
+after subtracting the special value of $z$. Its linear
+part on the base detects $b'$. This is a formal equation
+over $k_0(C)$, and all the other source coordinates are
+formal functions of $z,b$.
+
+Let $j$ be the first order at which one of the two scalar
+lifts varies under $\partial$. We have $j\le l$, since
+the difference at $l$ has a moving zero. Differentiation
+of its scalar equation shows $j<d$, since $H_z$ has positive
+order along the arc and the base derivative has order $d$.
+The two scalar lifts have a common truncation $z_{<j}$
+over $k_0(C)$ below order $j$. Substitute
+$z=z_{<j}+t^j Z$ into $H$. The first nonzero coefficient
+occurs at or before $d$, because the coefficient at $d$
+has moving constant term with derivative detecting $b'$.
+At any earlier order the coefficient is a polynomial over
+$k_0(C)$ and cannot vanish at the varying, hence
+transcendental, leading coefficient. Thus the first
+coefficient is at $d$ and has the form
+\[
+                       P(Z)+\alpha,\qquad
+             P\in k_0(C)[Z],\quad \partial\alpha\ne0 .
+\]
+Both leading roots are transcendental over $k_0(C)$ and
+simple, since $P$ is nonconstant and separable as a map
+in characteristic zero. If $j<l$ these roots agree, and
+uniqueness of a formal lift of a simple root forces the two
+maps to agree at the generic input. Thus $j=l$. Elimination
+shows there are no earlier varying coefficients in the
+other coordinates. This proves the claim.
+
+The same argument applies to every affine coordinate
+detecting the generic kernel. If a coordinate does not
+detect it, its moving coefficient at order $l$ is zero
+by differentiation of the common projection and $d>l$.
+For a detecting coordinate, the two coefficients at $l$
+agree at $x_0$ since the leading difference vanishes there.
+By Lemma~\ref{pt:principal-parts} their common specialization
+belongs to $k_0$. Consequently the whole nonzero vector
+$F'=(\partial F)_l$ vanishes at $x_0$.
+
+For a general linear projection as above let $J_F$ denote
+the projected square differential matrix along $F$ and
+$J_0$ its specialization at $t=0$, using the fixed \'etale
+coordinates on $Y$ and invariant coordinates on the base.
+Denote the projections of $b',b$ by the same letters.
+Differentiating and applying the adjugate gives
+\[
+               \det(J_F)\,\partial F
+                       =\operatorname{adj}(J_F)\,\partial b .
+\]
+Since $\operatorname{adj}(J_0)b'\ne0$ for generic $x$,
+the determinant starts at order $d-l$. Write $\rho(x)$
+for this coefficient. We obtain
+\[
+                   \rho(x)F'(x)=\operatorname{adj}(J_0(x)) b'.
+\]
+At both coinciding inputs the determinant vanishes identically
+on the arc. Otherwise $\pi$ would be unramified there, forcing
+equality of the distinct generic maps by the open diagonal.
+Since all lower coefficients of the determinant vanish,
+$\rho$ vanishes at both $x_0$ and $x_1$. All expressions
+are regular at both inputs.
+
+The left hand side now vanishes to order at least two at
+$x_0$. By the simple minor hypothesis, the extended wedge
+of $n-1$ differential columns of full generic rank has a
+choice vanishing simply there. After division by a local
+parameter its value spans the determinant of the extended
+image plane before quotienting by $da(T_{p_0}T)$. The
+adjugate equation says that the wedge with $b'$ of these
+columns vanishes to order at least two after every general
+projection to $n$ coordinates. General projections detect a
+nonzero wedge, so $b'$ modulo $da(T_{p_0}T)$ belongs to
+$L_{x_0}$. It therefore belongs to a fixed line over $k_0$,
+the intersection of that plane with the kernel of the
+normalized coordinate. At $x_1$ the equation says that
+this same line belongs to $L_{x_1}$, since the rank
+there is $r$. But $x_1$ is generic over $k_0$, so this
+line would be contained in all $L_x$. Their common line
+is $v$, where the normalized coordinate is nonzero. This
+contradiction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the first assertion of
+Theorem~\ref{pt:reduced-corank-two}]
+Use the reduction in Theorem~\ref{pt:triple-orbit}.
+If no indicated component image is invariant by an elliptic
+subgroup, the only possible discrepancy obstructing the two
+dimension estimates has $\dim T=r-2$ and another input
+generic over $T$. The fixed bad value $y_0$ is general in
+$B_0$, so the determinantal scheme is smooth there. Its
+corank is exactly two since all defining minors have zero
+first derivatives at higher corank. The derivative of
+$f_0$ at $x_0$ does not belong to $T_{y_0}B_0$. Indeed
+its projection points along the elliptic subgroup and is
+nonzero by generality of the input, whereas
+$\dim(\pi(B_0)+E)=\dim\pi(B_0)+1$. Thus one of the
+defining minors vanishes simply on the curve. Apply
+Lemma~\ref{pt:stationary-coefficient} and then the two
+dimension estimates. This proves the first assertion.
+\end{proof}
+
+\subsection{The canonical degree in the invariant case}
+
+\begin{lemma}\label{pt:positive-canonical}
+In the saturated finite-map incidence of
+Proposition~\ref{pt:codimension-four},
+$\deg F_p^*K_Y>0$ on a general source curve slice.
+\end{lemma}
+\begin{proof}
+Suppose this degree is zero. The same holds for $G_p$
+by Lemma~\ref{pt:torsion-pair}. Choose a translation-invariant
+$n$-form on $A$ whose pullback to $Y$ is nonzero, possible
+by generic separability, and let $R$ be its zero divisor
+on $Y$. For a general $p$ both curves meet $R$ at every
+coinciding input and have degree zero on $R$. Thus both
+lie in $R$. By finite evaluation the image of $F$ has
+dimension at least $r$, so it is an irreducible component
+$R_0$ of $R$.
+
+For general $p$ the entire curve $F_p$ avoids $B$ by
+finite evaluation and $\dim B+1<r$. At each input the
+differential image contains the same $r$-plane $da(T_pP)$.
+If $\dim A=n$, the chosen form vanishes precisely at rank
+drop, so the differential image on $F_p$ equals this
+fixed plane. For larger ambient dimension one can instead
+choose the form after observing that every invariant
+$n$-form pulls back to a section vanishing at each coincidence
+and hence everywhere on $F_p$ by degree zero. Thus the
+differential also drops rank everywhere in this case.
+The kernel line on $F_p$ consequently has degree zero.
+Differentiating a local equation of $R_0$ gives a morphism
+from the kernel to $F_p^*\mathcal O_Y(R_0)$ nonzero
+generically, since $\pi|_{R_0}$ is generically separable
+and finite onto its image. Hence this last bundle has
+nonnegative degree. The other components of $R$ have
+nonnegative degree too, as $F_p$ is contained in none
+of them. The total degree being zero, the indicated
+line morphism is an isomorphism and no other component
+meets $F_p$. In particular $R_0$ is smooth along $F_p$
+and $\pi|_{R_0}$ is unramified there. Since $G_p$ lies
+in $R$ and meets $F_p$, it lies in the same component
+$R_0$. The open diagonal at a coincidence forces equality
+of these two maps, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the second assertion of
+Theorem~\ref{pt:reduced-corank-two}]
+When $\dim A=n$, the only remaining invariant case gives
+$W_i=T\times C$ with $\dim T=n-4$ as in the proof of
+Corollary~\ref{pt:transverse-all}. A general elliptic
+orbit avoids the nonsmooth locus by the stated dimension
+bound. The bundle calculation of that proof, up to and
+including $\deg f_0^*K_Y=0$, uses only smoothness of the
+determinantal locus in codimension four. The quadratic
+hypothesis was used only afterwards. Degrees on curve
+slices of $F$ are constant over the integral parameter
+$P$. Thus the vanishing contradicts
+Lemma~\ref{pt:positive-canonical}. This proves the assertion.
+\end{proof}
+
+\begin{remark}\label{pt:collision-multiplicity}
+The same argument bounds the number of inputs specializing
+to one bad point even when a determinantal component is
+nonreduced. In the situation of
+Lemma~\ref{pt:stationary-coefficient}, drop the assumption
+of a simple minor and put
+\[
+    e=\operatorname{ord}_{x_0}
+          f_0^{-1}\mathcal I_B\cdot\mathcal O_{C,x_0},
+     \qquad
+    h=\#\{i:x_i(t)\text{ specializes to }x_0\}.
+\]
+Then $2h\le e$. Indeed all input sections are distinct at
+the generic point of the arc by independence of the original
+inputs. In $K[[s,t]]$, with $s$ a local coordinate on $C$,
+their distinct linear factors $s-s_i(t)$ divide every
+coordinate difference and the projected determinant,
+also after dividing by their respective initial powers of
+$t$. Their product thus divides each such series. Reduction
+modulo $t$ gives vanishing to order at least $h$ at $x_0$
+of the leading differences and of $\rho$. The principal
+parts proof in Lemma~\ref{pt:principal-parts} works modulo
+$s^h$ as well. Each coefficient of the common jet has
+no pole on the parameter curve and belongs to $k_0$.
+Hence $F'$ vanishes to order at least $h$. If $e<2h$ the
+same adjugate argument forces $b'$ into the fixed line,
+again impossible.
+\end{remark}
+
+\begin{corollary}\label{pt:base-rank-scheme}
+In the first assertion of Theorem~\ref{pt:reduced-corank-two}
+one may instead require generic reducedness of the
+scheme-theoretic image $\pi(B)$ along its components of
+dimension $n-4$.
+\end{corollary}
+\begin{proof}
+At a general bad value above a component whose image is
+not invariant, the projected derivative points along the
+elliptic subgroup, outside the tangent space of the smooth
+scheme-theoretic image at this general point. Thus the
+source derivative is outside the tangent space of $B$.
+One defining minor therefore vanishes simply. In particular
+the corank is exactly two there. The rest of the proof
+is unchanged.
+\end{proof}
+
+\section{Reflection groups and a weighted determinant}
+\label{pt:reflection-section}
+\roadmap{Can the corrected determinant for symmetric quotients
+be made independent of a chosen coordinate description?}
+{A unit normal to one mirror pairs with all the other mirror
+normals. The squared pairings need not be rational or constant
+across local representations of the same inertia groups.
+Averaging over mirrors generating the same subgroup gives
+rational coefficients which are intrinsic to the global action.}
+
+We formulate a local test for a finite complex reflection group
+$G$ acting irreducibly on a vector space of dimension $d\ge2$.
+For a reflecting hyperplane $H$ write $I_H$ for its pointwise
+stabilizer and $e_H=|I_H|$. Put
+\[
+          h_G=\frac1d\sum_H e_H,\qquad N_G=\sum_H(e_H-1).
+\]
+Take homogeneous basic invariant polynomials $f_1,\ldots,f_d$
+with one distinguished last invariant. Consider the following
+condition on this choice.
+\begin{equation}\label{pt:regular-invariants}
+     \deg f_d=h_G,\qquad
+     H\cap\{f_1=\cdots=f_{d-1}=0\}=\{0\}
+                          \quad\text{for every mirror }H.
+\end{equation}
+We use this explicit condition so that the argument does
+not require classification of reflection groups.
+
+\begin{theorem}\label{pt:reflection-values}
+Let $Y$ be a smooth projective complex $n$-fold, $n\ge4$,
+with a faithful action of a finite group $J$, and let
+$U=Y/J$ be smooth and embedded in an abelian variety.
+Assume that every irreducible nontrivial block of every
+tangent stabilizer in dimension at least two admits basic
+invariants satisfying \eqref{pt:regular-invariants}.
+Then $n-1$ very general values distinguish all rational
+maps to $Y$ from any integral source of positive dimension.
+The allowed blocks include all finite real reflection groups
+in their complexified representations, as well as the
+monomial groups $G(m,1,d)$ and $G(m,m,d)$.
+Different types may occur on different strata and need
+not be compatibly labelled.
+\end{theorem}
+
+\subsection{An intrinsic average}
+
+Use an invariant Hermitian metric. Given a reflection $s$
+with mirror $H$ and any mirror $K$, write $c(H,K)$ for
+the squared absolute value of the inner product of their
+unit normals. It is zero for distinct orthogonal mirrors
+and equals one for $K=H$. For an irreducible reflection
+group $G$ on this block one has
+\[
+                    \sum_K e_K c(H,K)=h_G .
+\]
+Indeed the weighted sum of orthogonal projections to the
+normal lines commutes with $G$, so is scalar by irreducibility.
+Its trace gives the displayed value.
+
+\begin{lemma}\label{pt:mirror-average}
+For a reflection $s$ and a distinct mirror $K$, put
+$G'=\langle s,I_K\rangle$. There is a rational number
+$\omega(s,I_K)\in[0,1]$ determined solely by the abstract
+group $G'$, the element $s$ and the specified subgroup
+$I_K$. For each fixed subgroup $G'$ obtained in this way,
+\[
+     \sum_{\langle s,I_L\rangle=G',\ L\ne H}
+                     e_L\,\omega(s,I_L)
+       =\sum_{\langle s,I_L\rangle=G',\ L\ne H}
+                     e_L c(H,L).
+\]
+Here the inertia groups in the sums are taken in the
+ambient reflection group. If $s$ commutes with $I_K$ one
+can use zero.
+\end{lemma}
+
+\begin{proof}
+The commuting case follows from orthogonality of the two
+normal lines. In the noncommuting case $G'$ acts faithfully
+and irreducibly on the two-dimensional span of the two
+normal lines, fixing its orthogonal complement. The group
+$I_K$ is still the full inertia of its mirror in $G'$.
+
+We first recover all mirror inertia groups of $G'$ as
+abstract subgroups. For each orbit of mirrors, the product
+of their defining linear forms is semi-invariant. A
+reflection acts on it by the normal eigenvalue or its
+inverse, according to conventions, if its own mirror is
+in this orbit, and trivially otherwise. This follows by
+taking the value or the first normal coefficient at a
+general point of the mirror. Thus every orbit has a
+representative among the two generating mirrors $H,K$.
+They belong to the same orbit precisely when $s$ belongs
+to a conjugate of $I_K$. In this case all the inertia
+groups are conjugates of $I_K$. Otherwise the character
+of the orbit of $H$ is generated by its value on $s$,
+since it is trivial on $I_K$. It is faithful on the
+inertia of $H$. Thus this latter inertia is exactly
+$\langle s\rangle$. All the inertia groups are now
+known by conjugation.
+
+Every mirror of $G'$ whose inertia in $G'$ generates $G'$
+together with $s$ has its full ambient inertia already
+in $G'$. Indeed it must belong to the orbit of $K$ if
+there are two orbits, by the character of that orbit.
+The assertion follows by conjugation in either case.
+Conversely all ambient mirrors occurring in the sum are
+among these mirrors of $G'$.
+
+Define $\omega(s,I_K)$ to be the weighted average of
+$c(H,L)$ over these generating mirrors, with weights
+their inertia orders. We prove this average is rational
+and independent of the representation by induction on
+$|G'|$. In the sum over all mirrors of $G'$ the weighted
+total is $h_{G'}$ by the scalar formula. Remove the
+contribution of $H$, equal to its inertia order in $G'$.
+Group the remaining mirrors by the subgroup generated
+with $s$. The contributions of every proper subgroup are
+known by induction, applied with $G'$ as ambient group.
+The preceding full-inertia observation makes the same
+grouping valid at each stage. Thus the remaining total
+is rational and intrinsic, and so is its denominator,
+the sum of the orders of the generating inertias. This
+proves the claim. The bounds follow from the interpretation
+as an average.
+\end{proof}
+
+\subsection{Divisibility of the maximal minors}
+
+Use the ramification primes $\mathcal R$, their cyclic
+groups $I_R$ of orders $e_R$, and the disjoint divisorial
+fixed locus $D_s$ as in Lemma~\ref{pt:permutation-gauss}.
+These descriptions apply to all the stabilizers here.
+Indeed smoothness of the quotient implies that they are
+generated by reflections, and the tangent representation
+splits as an orthogonal product of irreducible reflection
+representations and a trivial summand. Each generating
+reflection acts on a single nontrivial summand. Distinct
+mirrors at the same point belong to distinct global primes,
+by smoothness of each divisorial fixed component.
+
+For $R$ outside $D_s$ meeting it, use
+$\omega_R=\omega(s,I_R)$ from
+Lemma~\ref{pt:mirror-average}. Put $\omega_R=0$ for primes
+disjoint from $D_s$, and set
+\[
+                         b_R=e_R-1-e_R\omega_R .
+\]
+Write $\pi:Y\to U$ for the quotient morphism.
+
+\begin{lemma}\label{pt:reflection-gauss}
+The Gauss map of $D_s\to U$ extends to an algebraic morphism
+$\gamma$ on $D_s$. In the rational Picard group one has
+\[
+ \gamma^*\mathcal O(1)=
+     \left(K_Y+D_s-\sum_{R\not\subset D_s} b_R R\right)|_{D_s}.
+\]
+\end{lemma}
+\begin{proof}
+Work in linearized quotient coordinates at a point. At a
+generic codimension-one stratum in a chosen mirror $H$
+there is just one independent additional mirror direction.
+If the transverse rank-two group is the product of two
+cyclic groups, the maximal minors on $H$ have common
+vanishing order $e_K-1$ along the second mirror $K$.
+This is the product power map calculation, and agrees
+with $b_K$. If the transverse group $G_2$ is irreducible,
+the first basic invariant of this block is nonzero on
+the chosen mirror away from the origin by
+\eqref{pt:regular-invariants}. Its derivative gives the
+exact common order $\deg f_1-1=N_{G_2}-h_{G_2}+1$.
+Here $\sum_j(\deg f_j-1)=N_{G_2}$ by the ramification
+formula applied to the Jacobian polynomial. By the scalar
+formula and Lemma~\ref{pt:mirror-average} this is exactly
+\[
+              \sum_{K\ne H} b_K
+                 = N_{G_2}-(e_H-1)-(h_{G_2}-e_H)
+\]
+in that transverse group. Every distinct mirror there
+restricts with multiplicity one to the same divisor on $H$.
+The calculation applies also when only a proper power of
+a distinguished reflection fixes the chosen component.
+
+We check that division by all these factors leaves no base
+point at a higher-rank stratum. In an irreducible block
+$G$ containing the chosen mirror, the total degree of
+the common factors just computed is
+\[
+           \sum_{K\ne H} b_K = N_G-h_G+1 ,
+\]
+again by the scalar formula and the intrinsic average.
+This is an equality of total degrees of actual integral
+divisors on $H$. Individual rational coefficients $b_K$
+are grouped by the equal hyperplanes $H\cap K$ before
+division. The minor obtained by restricting the first
+$d-1$ basic invariants to $H$ is nonzero. Indeed these
+invariants give a finite map on $H$, since homogeneous
+polynomials with no common nonzero zero define a finite
+map to affine space of the same dimension. For example
+lift a homogeneous basis of the finite-dimensional quotient
+by their ideal and use induction on degree to get module
+generators. The map is generically separable. Its determinant
+has degree
+\[
+       \sum_{j<d}(\deg f_j-1)= N_G-h_G+1 .
+\]
+It is therefore a nonzero constant after division by the
+common factors. A cyclic block containing the chosen mirror
+requires no division within that block. Every independent
+block contributes its full Jacobian to the minor, cancelled
+by the factors $e_K-1$ of its commuting mirrors. This
+exhibits a nonvanishing Pl\"ucker coordinate on each
+linearized neighbourhood after the indicated division.
+
+The extended maps agree by density and are algebraic, for
+instance by properness of the graph and normality of the
+fixed divisors. The determinant section of
+$K_{D_s}-\gamma^*\mathcal O(1)$ now has exactly the
+codimension-one divisor computed above. Adjunction gives
+the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:reflection-values}]
+Use the incidence of Theorem~\ref{pt:permutation-values}.
+The two maps differ by a single $s\in J$ and each generic
+coincidence has differential rank $n-1$. Such a point has
+cyclic stabilizer acting on one line, since linear invariants
+give the rank on a linearized quotient. Thus the generic
+coincidences all lie on $D_s$ and on no other ramification
+primes. Their Gauss planes agree. The corrected class just
+constructed on $Y$ is
+\[
+           \pi^* K_U+\sum_{R\subset D_s} e_R R
+                   +\sum_{R\not\subset D_s} e_R\omega_R R .
+\]
+After clearing denominators, its pullbacks at the marked
+inputs agree. The class has positive degree against an
+ample complete intersection curve on a general source
+slice, since $K_U$ is nef, all coefficients are nonnegative,
+and the slice meets $D_s$ without lying in it or in any
+other ramification divisor. This contradicts
+Lemma~\ref{pt:equal-slices}.
+\end{proof}
+
+For completeness the explicit blocks in the theorem satisfy
+the local test directly. In the sum-zero representation of
+$S_m$ the degrees are $2,\ldots,m$ and the first $m-2$
+invariants vanish only on root tuples of $T^m+c$. Nonzero
+such tuples have distinct entries. In $G(m,1,d)$, with
+$m\ge2$, the invariants are the elementary symmetric functions
+of the $m$th powers. The hyperplanes are the coordinate
+hyperplanes of inertia order $m$ and the phase equalities
+$z_i=\zeta z_j$ of inertia order two, where $\zeta^m=1$.
+Thus $h_G=md$. Vanishing of the first $d-1$ invariants
+makes the powers roots of $T^d+c$, all distinct and nonzero
+for a nonzero tuple. For $G(m,m,d)$ omit the coordinate
+hyperplanes, retain the first $d-1$ elementary symmetric
+functions of the powers and adjoin $z_1\cdots z_d$.
+These generators follow directly by taking diagonal
+invariants on monomials and then symmetric functions.
+Here $h_G=m(d-1)$. Omitting the invariant of degree
+$m(d-1)$ leaves the root polynomial $T^d+cT$ with
+distinct roots when $c\ne0$, which suffices since the
+coordinate hyperplanes are absent. The reducible case
+$m=d=2$ is a product of two cyclic blocks.
+
+\subsection{Monomial groups with an intermediate determinant condition}
+
+The remaining imprimitive monomial groups allow another
+explicit calculation if the coordinate and phase labels
+are global. Put $m=pq$ with $p,q\ge2$. The group
+$G(m,p,N)$ consists of monomial matrices with nonzero
+entries in $\mu_m$ whose product belongs to $\mu_q$.
+Its reflections are coordinate multiplications by a
+nonidentity $q$th root and the phase exchanges having
+mirrors $z_i=\zeta z_j$, $\zeta\in\mu_m$.
+
+\begin{theorem}\label{pt:monomial-reflections}
+Let $W$ be a smooth projective complex $n$-fold with a
+faithful $G(m,p,N)$-action and quotient $U$ embedded in
+an abelian variety. Suppose that every stabilizer with
+its tangent representation has the following form up to
+conjugation and trivial summands. On one subset of the
+coordinates there is a full $G(m,p,d)$ in its natural
+representation, possibly absent. On disjoint subsets of
+the remaining coordinates there are full symmetric groups
+with their sum-zero representations. One may conjugate
+these permutation blocks by diagonal phase changes. Then
+$n-1$ very general values distinguish all rational maps to
+$W$ when $n\ge4$.
+\end{theorem}
+\begin{proof}
+On a monomial block take as basic invariants the first
+$d-1$ elementary symmetric functions $\sigma_j$ of the
+$m$th powers and
+\[
+                         Q=(z_1\cdots z_d)^q.
+\]
+Indeed invariance of a monomial under the diagonal group
+requires all exponents congruent modulo $m$ and divisible
+by $q$. Taking permutations gives the stated polynomial
+ring since the last elementary symmetric function equals
+$Q^p$. For $d=1$ the block is cyclic. In particular $U$
+is smooth. The normal covector along a coordinate mirror
+in this block is $dQ$. On a phase mirror put $t=z_i^m=z_j^m$.
+Evaluation of the variation of the monic polynomial with
+these $m$th powers as roots gives the normal covector
+\[
+         \sum_{a=1}^{d-1}(-1)^a t^{d-a}\,d\sigma_a
+                         +(-1)^d p Q^{p-1}\,dQ .
+\]
+Every coefficient is divisible by $t$ on the mirror
+since $2q(p-1)\ge m$. After division the coefficient of
+$d\sigma_{d-1}$ is a unit. Thus the Gauss map extends at
+all collisions, including those with several zero roots.
+
+For a chosen reflection $s$, specify the coefficients
+$w_R$ of the other ramification primes in the corrected
+class
+\[
+          \pi^*K_U+\sum_{R\subset D_s} e_R R+
+                          \sum_{R\not\subset D_s} w_R R .
+\]
+If $s$ is a coordinate reflection at $i$, use $1/p$
+on each phase exchange involving $i$, and zero elsewhere.
+If $s$ is a phase exchange of $i,j$, use the following.
+\begin{itemize}
+\item On another phase exchange of the same two indices
+use $(m-2)/(m-1)$.
+\item On phase exchanges sharing just one index use $1/2$.
+\item On the other primes, including coordinate mirrors,
+use zero.
+\end{itemize}
+These rules are independent of the point, by the global
+labelling. Distinct phases on the same pair can belong to
+one stabilizer only on the monomial block. Every local
+coordinate inertia there has the full order $q$.
+
+To verify the determinant formula, the correction subtracted
+from $K_W+D_s$ at another prime is $e_R-1-w_R$ as before.
+For a coordinate mirror meeting another zero coordinate,
+the transverse quotient is $G(m,p,2)$. On the chosen
+line the two invariant coordinates restrict to a nonzero
+multiple of $z^m$ and zero. The determinant order equals
+$m-1$, exactly
+\[
+                      q-1+m(1-1/p)=m-1 .
+\]
+For a phase mirror in this same rank-two group the two
+restricted coordinates have degrees $m,2q$ with nonzero
+coefficients. The order is $2q-1$ since $m\ge2q$, exactly
+\[
+               2(q-1)+(m-1)\left(1-\frac{m-2}{m-1}\right).
+\]
+The remaining rank-two intersections are independent
+cyclic factors or a three-letter permutation block with
+phases. Indeed two distinct phase equalities sharing one
+index prescribe three proportional coordinates, with a
+nonzero free common value at a general point of their
+intersection. Two disjoint equalities impose independent
+conditions. This leaves precisely the previously computed
+orders. The determinant formula follows on the fixed
+divisors by adjunction. All $w_R$ are nonnegative, so
+the same incidence and positivity argument as in
+Theorem~\ref{pt:reflection-values} proves the assertion.
+\end{proof}
+
+\subsection{The local test for real reflection groups}
+
+Here is a classification-free verification for all the
+real groups, using the classical geometry of the Coxeter
+plane. This verification concerns only the local hypotheses
+of Theorem~\ref{pt:reflection-values}.
+
+\begin{lemma}\label{pt:regular-vector}
+Suppose an irreducible reflection group $G$ of rank $d$
+has an element $c$ with a simple eigenvalue $\zeta$ of
+order $h_G$, with an eigenvector $v$ outside all mirrors.
+Then basic invariants can be labelled to satisfy
+\eqref{pt:regular-invariants}.
+\end{lemma}
+\begin{proof}
+At $v$ the differentials of basic invariants form a basis
+by the Jacobian formula. An invariant of degree $a$ has
+$d f_v\circ c=\zeta^{1-a}d f_v$ by homogeneity.
+Consequently precisely one degree is divisible by $h_G$,
+since $\zeta$ is simple. Use that invariant last. All the
+other invariants vanish at $v$ and the last one is nonzero
+there, since the quotient is finite with fibre over the
+origin supported at zero. The common nonzero zero set of
+the other invariants consists of scalar multiples of the
+orbit of $v$. Indeed one can match the last invariant by
+scaling, and fibres of the quotient are orbits. Thus this
+zero set misses the mirrors.
+
+It remains to see that the distinguished degree is $h_G$.
+For this step alone, it suffices that the rank-two
+stabilizers transverse to the codimension-two intersections
+satisfy \eqref{pt:regular-invariants}, or are products of
+cyclic groups. The divisibility argument in
+Lemma~\ref{pt:reflection-gauss} then gives the lower bound
+$N_G-h_G+1$ for the degree of the nonzero determinant
+of the restrictions to a mirror of all the other invariants.
+The degree is $N_G-\deg f_d+1$, so $\deg f_d\le h_G$.
+Together with divisibility this gives equality.
+\end{proof}
+
+\begin{proposition}\label{pt:real-reflections}
+Every irreducible finite real reflection group in its
+complexified reflection representation satisfies
+\eqref{pt:regular-invariants}.
+\end{proposition}
+\begin{proof}
+The rank-two case is dihedral, already covered by
+$G(m,m,2)$. Let the rank be $d\ge3$ and work in the
+real representation with an invariant Euclidean metric.
+Choose a chamber of the mirror arrangement. Its inward
+unit facet normals $\alpha_i$ have pairwise nonpositive
+inner products. Otherwise the reflection of one of these
+normals across the other mirror takes opposite signs on
+relative interior points of the two facets, so the
+corresponding mirror cuts the open chamber. The normals
+are independent. Indeed in a nontrivial relation collect
+positive and negative terms on opposite sides. Their
+inner product is nonpositive although the vectors are
+equal, and a positive sum cannot be zero by evaluation on
+the interior. They span, since the chamber is pointed in
+an essential representation. Thus there are $d$ facets.
+Every positive tuple of the $d$ linear coordinates defined
+by these normals gives a point in the chamber.
+
+The facet reflections generate the group. Their subgroup
+acts transitively on the chambers, by crossing successive
+walls along a general path. Each wall reflection is therefore
+a conjugate of a facet reflection by this subgroup. Put
+$W_{ii}=0$ and $W_{ij}=-(\alpha_i,\alpha_j)$ for $i\ne j$.
+The graph of positive entries is connected by irreducibility.
+Each positive entry is at least $1/2$. Indeed the two
+corresponding reflections generate a finite dihedral
+group, and their sector contains no other mirror of the
+dihedral group since all positive coordinate tuples occur
+in the chamber. Its angle is thus $\pi/k$ with $k\ge3$.
+The graph has no cycle, as the indicator of the vertices
+on a cycle would have nonpositive quadratic form for the
+positive definite Gram matrix $I-W$.
+
+Divide the vertices into two colour classes $I,J$.
+Let $a_i>0$ be a Perron eigenvector of $W$, with simple
+eigenvalue $\rho\in(0,1)$. Write
+\[
+                    u=\sum_{i\in I}a_i\alpha_i,\qquad
+                    w=\sum_{j\in J}a_j\alpha_j.
+\]
+The two vectors have the same norm and their normalized
+inner product is $-\rho$, by the eigenvector equations.
+The projection of each $\alpha_i$ to their plane is a
+positive multiple of $u$ for $i\in I$, and of $w$ for
+$i\in J$. Thus the intersection of the chamber with this
+plane is an open sector of angle $\theta=\arccos\rho$.
+The products of the commuting facet reflections of each
+colour act on this plane as the two boundary reflections.
+The finite dihedral group so obtained tiles it by $2h$
+sectors of angle $\pi/h=\theta$. Indeed no further
+reflection line of that group can cut the sector.
+Every reflected sector lies in an open chamber.
+
+No mirror contains this plane since it meets the chamber.
+Hence every mirror meets it in two opposite boundary rays.
+Exactly $|I|$ mirrors contain the first boundary ray, where
+the coordinates of colour $I$ vanish. To check this, orient
+any mirror normal to be positive on the chamber. In the
+simple basis its coefficients are nonnegative since all
+positive coordinate tuples occur. If the mirror contains
+the ray, these coefficients are supported on $I$. If at
+least two were positive, one of the commuting reflections
+would give a normal with both signs, impossible. The
+other boundary has $|J|$ mirrors by the same argument.
+Counting incidences over all the sectors gives twice the
+number of mirrors equal to $h(|I|+|J|)=hd$.
+Consequently $h=h_G$.
+
+The product of the two colour reflections has on this
+plane eigenvalues $\exp(\pm2\pi i/h)$. They are simple in
+the full representation. For clarity, the two colour spans
+have orthonormal bases formed by their simple normals.
+Apply singular value decomposition to their matrix of
+cross inner products. The resulting pairs of principal
+vectors span mutually orthogonal planes, with angle
+parameter $\arccos\rho'$ for each singular value $\rho'$.
+Unpaired directions give eigenvalue $-1$. The largest
+singular value $\rho$ has multiplicity one, by simplicity
+of the Perron eigenvalue of the bipartite matrix $W$.
+Thus no other plane gives the indicated eigenvalues.
+A complex eigenvector in the first plane is outside all
+mirrors, since its real and imaginary parts span the plane.
+Apply Lemma~\ref{pt:regular-vector} with the dihedral
+rank-two calculation. This proves the proposition.
+\end{proof}
+
+\subsection{Two generating reflections in dimension two}
+
+The local invariant test also admits the following elementary
+verification for complex representations of rank two. Its
+input is the action on the projective line.
+
+\begin{proposition}\label{pt:rank-two-reflections}
+Let $G$ be an irreducible finite complex reflection group
+of rank two generated by two reflections. Then $G$ satisfies
+\eqref{pt:regular-invariants}.
+\end{proposition}
+
+\begin{proof}
+Let $u,v$ be homogeneous basic invariants of degrees $a\le b$.
+Put $g=\gcd(a,b)$, $a'=a/g$, $b'=b/g$. The scalar subgroup
+has order $g$. Indeed these scalars leave both invariants
+unchanged, so each takes every vector into its orbit. A
+finite union of proper linear subspaces cannot cover the
+representation, so each such scalar is a group element.
+The converse is immediate.
+
+The induced group $\overline G$ on the projective line is
+noncyclic, since otherwise $G$ is generated by one element
+and scalars, contrary to irreducibility. It has precisely
+three orbits of exceptional points, meaning points with
+nontrivial stabilizer. For if their stabilizer orders are
+$r_i$, Riemann--Hurwitz gives
+\[
+                \sum_i(1-1/r_i)=2-2/|\overline G|.
+\]
+There are at most three orbits. Two would require two fixed
+points, making the group cyclic, and fewer are impossible.
+Here the quotient has genus zero by the same formula.
+The projective stabilizers are cyclic by the faithful
+action on the tangent line at a fixed point.
+
+At a representation line let $e$ be the order of its
+pointwise stabilizer, allowing $e=1$. Its projective
+stabilizer has order
+\[
+              e b' \text{ on }u=0,\qquad
+              e a' \text{ on }v=0,\qquad
+              e \text{ elsewhere}.
+\]
+Indeed the scalar factors realized on the line are precisely
+those preserving the nonzero invariant values, by separation
+of orbits. Divide the resulting stabilizer order by $g$.
+The loci $u=0$ and $v=0$ each give a single projective
+orbit, by rescaling the other invariant.
+
+Call mirrors in neither of these two orbits ordinary for
+this proof. The image of such a mirror in the invariant
+plane is an irreducible curve
+$u^{b'}-\lambda v^{a'}=0$, $\lambda\ne0$. This follows
+by parametrizing the line and using coprimality. Distinct
+mirror orbits give distinct curves. The reduced branch
+polynomial is the product of the corresponding factors,
+including $u$ or $v$ for a mirror on that axis. Its weighted
+degree is $\sum_H e_H=2h_G$, since the vanishing order of
+its pullback at a general point of a mirror is the inertia
+order. There are at most two orbits of mirrors by the
+semi-invariant character argument of
+Lemma~\ref{pt:mirror-average}. There is at least one ordinary
+orbit since three exceptional projective orbits are required.
+If there are two mirror orbits, the two generators must
+come from different orbits, again by those characters.
+
+If there are two ordinary orbits, then $a'=1$, since
+otherwise both axes are also exceptional. Neither axis
+is a mirror. Thus $2h_G=2ab/g=2b$.
+
+If there is just one mirror orbit, necessarily ordinary,
+the three projective stabilizer orders are $a',b',e$,
+all at least two. If $a'\ge3$, their reciprocal sum being
+greater than one forces $e=2$. The two generating
+reflections are involutions. Their projective group would
+be dihedral, whose signature has at least two orders equal
+to two. Indeed the product generates a cyclic subgroup of
+index two, its fixed points give a stabilizer of that
+index, and the formula above gives the other two orders.
+This contradicts $b'\ge a'\ge3$. Thus $a'=2$ and
+$2h_G=ab/g=2b$.
+
+Suppose an ordinary orbit and the axis $u=0$ are mirror
+orbits, with inertia orders $e$ and $e_u$. The three
+orders are $e,a',e_u b'$, so $a'\ge2$. Since $b'>a'$
+by coprimality, the reciprocal sum can exceed one only for
+$a'=e=2$. The projective group has order $2e_u b'$,
+and the cyclic stabilizer of order $e_u b'$ is normal
+of index two. The generator from this axis has order
+at most $e_u$ and generates a characteristic subgroup of
+the cyclic stabilizer. The other generator is an involution,
+so together they give at most $2e_u$ elements. This is
+impossible.
+
+Finally suppose the two mirror orbits are ordinary and
+$v=0$, with inertia orders $e$ and $e_v$. If $a'\ge2$,
+the three orders $e,e_v a',b'$ have reciprocal sum greater
+than one only when $e=e_v=a'=2$ and $b'=3$. Once again
+two involutions cannot give this projective signature.
+Hence $a'=1$ and $2h_G=b+ab/g=2b$.
+
+In all possible cases $b=h_G$, and no mirror lies on
+$u=0$. These are exactly the required conditions.
+\end{proof}
+
+\subsection{Removing the coordinate labelling}
+
+Even the common monomial group in
+Theorem~\ref{pt:monomial-reflections} is unnecessary. A
+different choice of weights permits both integers $m,p$
+to vary across the strata.
+
+\begin{theorem}\label{pt:mixed-reflections}
+In the quotient setting of Theorem~\ref{pt:reflection-values},
+allow at each point at most one extra tangent block
+$G(m,p,d)$ with $m=pq$, $p,q\ge2$, including a cyclic
+coordinate block for $d=1$. All the other irreducible
+blocks are as in that theorem. Assume that the nonidentity
+elements belonging to divisorial inertia groups are
+partitioned globally into two classes, constant on the
+nonidentity part of each inertia group. The first class
+consists locally of the coordinate reflections of the
+extra block, and the second of all the other reflections.
+Then the same $n-1$ bound holds.
+
+For example no extra data are needed if every $q$ is
+odd and the remaining blocks are real reflection groups.
+The first class then consists of elements of odd order
+among the nonidentity divisorial inertia elements.
+\end{theorem}
+\begin{proof}
+Call the two classes $A_1,A_2$. For $s\in A_1$ give every
+other prime of type $A_1$ weight $w_R=e_R$ and every
+prime of type $A_2$ weight zero in the corrected class
+of Theorem~\ref{pt:monomial-reflections}. For $s\in A_2$
+give the primes of type $A_1$ weight zero and use
+$w_R=e_R\omega(s,I_R)$ on the other primes of type $A_2$,
+with zero if they do not meet the chosen fixed locus.
+
+The Gauss extension is local, already verified for each
+type. At a rank-two intersection of two coordinate
+mirrors of the extra block the transverse group is
+$G(m,p,2)$, since two distinct coordinate reflections
+can only occur in that single block. For a chosen
+coordinate mirror the corrections $e_R-1-w_R$ now sum to
+\[
+                           -1+m=m-1.
+\]
+For a chosen phase mirror, the $m$ phase mirrors alone
+form the dihedral arrangement $G(m,m,2)$. The weights
+of the other phase mirrors sum to $m-2$ by
+Lemma~\ref{pt:mirror-average} in that dihedral subgroup,
+since the phase inertia groups have unchanged order two.
+The two coordinate primes have zero weight. The
+corrections thus sum to
+\[
+                    (m-1)-(m-2)+2(q-1)=2q-1
+\]
+as required. All independent intersections have zero
+cross weights. All remaining rank-two blocks contain
+only the second class and satisfy the original determinant
+calculation. This proves the line bundle identity, and
+nonnegativity of the weights again proves the bound.
+\end{proof}

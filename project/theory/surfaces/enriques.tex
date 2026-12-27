@@ -1,0 +1,272 @@
+\subsection{The Enriques case and its four roots}
+\label{srf:enriques}
+For an Enriques minimal model the numerical lattice determines the
+possible halves of the branch classes. We have to decide which
+halves are line bundles with the prescribed square. First descend
+an equivariant line bundle through the involution, then use the
+torsion on the Campedelli surface to measure the discrepancy
+between linear and numerical equivalence.
+
+We use the involution data of Theorem~\ref{srf:camp}. To agree with
+Proposition~\ref{srf:config} we write $\rho:\widehat W\to Y$ for
+the double cover denoted by
+$q:W^+\to Z$ in Proposition~\ref{cor:signseq}. Thus $Y$ is the
+minimal resolution of $W/\tau$, and $\nu:\widehat W\to W$ blows
+up the six isolated fixed points. We reserve $Z$ for a minimal
+Enriques model of $Y$ when it exists. Write $C$ for the image of
+$B$ on $Y$ and $T_0$ for the image of $N_4,N_5$. Write $a,b,c$
+for the sums of the respective vertices of the three chains
+$a_j,b_j,c_j$, and put $Q_j=a_j+2b_j+c_j$.
+
+\begin{proposition}[The necessary fourth root]\label{srf:fourroot}
+There is an orientation of the three chains and a line bundle
+$M_1$ on $Y$ such that
+\[
+                  4M_1\sim C+a+2b+3c+2T_0 .
+\]
+If $Y$ is birational to an Enriques surface $Z$, the map
+$f:Y\to Z$ consists of two blowups, the second at a point on
+the first exceptional curve. For the total exceptional classes
+$e_1,e_2$ one has $T_0=e_1-e_2$. The three chains avoid both
+centres. The integral curve $C_Z=f(C)$ has multiplicity two
+at each successive centre. With $h=[C_Z]$ there is a line bundle
+$H$ on $Z$ satisfying
+\[
+ \begin{gathered}
+ h^2=4,\qquad h\ \text{nef and perpendicular to the chains},\\
+ C\sim f^*h-2e_1-2e_2,\qquad M_1\sim f^*H-e_2,\qquad
+ 4H\sim h+a+2b+3c .
+ \end{gathered}
+\]
+Here and below the same letters denote the chains and their images.
+\end{proposition}
+
+\begin{proof}
+Let $F_a,F_c$ be the sums of the ramification curves over the
+corresponding ends. Give $\nu^*L$ its $\tau$-linearization with
+positive sign along $B$. On each $N_j$, $j\leq3$, the signs at
+the two fixed points are opposite since $LN_j=-1$. Indeed the
+action on a projective line is induced by a diagonal involution
+with opposite eigenvalues, and the two fibre signs of the
+tautological bundle differ. Orient each chain so the negative sign
+is over $c_j$. Along the exceptional curve over a fixed point the
+sign of $\nu^*L$ is the fibre sign at that point. Twisting by the
+exceptional curve changes just this sign, since the normal
+multiplier is $-1$. Thus twisting by $F_c$ makes every stabilizer
+act trivially on the fibres, so by descent
+\[
+                       \rho^* M_1\simeq \nu^*L+F_c .
+\]
+Let $M_2$ be the actual root defining $\rho$, so
+$2M_2\sim C+a+c$ and $\rho^*M_2\sim B+F_a+F_c$ with $B$
+also denoting its strict transform. The total transform of
+$\sum N_i$ is $\rho^*(b+T_0)+F_a+F_c$. Squaring the descended
+bundle and using $2L\sim B+\sum N_i$ gives
+\[
+             2\rho^* M_1\sim\rho^*(M_2+b+c+T_0).
+\]
+Pullback is injective as in Proposition~\ref{cor:signseq}.
+Doubling again gives the required fourth root on $Y$.
+
+Assume now that $Z$ is Enriques. Since $K_Y^2=-2$ by the
+order-four quotient calculation in Theorem~\ref{srf:full}, there
+are two blowups. The canonical class of $Y$ is numerically
+$e_1+e_2$. Every nonexceptional nodal curve on $Y$ avoids both
+centres downstairs, since its canonical intersection is zero
+and equals the sum of its two nonnegative multiplicities. The
+ten curves in $3A_3+A_1$ span a negative definite lattice of
+rank ten. They cannot all descend unchanged to $Z$, whose
+numerical lattice has signature $(1,9)$. The only way to obtain
+an exceptional nodal curve is to blow up a point on the first
+exceptional curve. This gives $e_1-e_2$, disjoint from all the
+other nine roots, so it is $T_0$.
+
+The elliptic curve $C$ has square $-4$ by the double-cover
+formula, whence $K_YC=4$. Its two multiplicities are equal by
+$CT_0=0$ and add to four. This gives the formula for $C$ and
+$h^2=4$. The class $h$ is nef since $C_Z$ is integral of positive
+square. In the fourth-root equation the exceptional contribution
+is now $-4e_2$. The direct-sum decomposition of the Picard group
+under blowup proves the remaining linear equivalences.
+\end{proof}
+
+\begin{theorem}\label{srf:torsion}
+In every Enriques case of Proposition~\ref{srf:fourroot},
+\[
+ \pi_1(W)\simeq\pi_1(T)\simeq C_4\times C_2,\qquad
+ \operatorname{Pic}(W)_{\rm tors}\simeq C_4\times C_2.
+\]
+The involution $\tau$ acts trivially on this Picard torsion.
+Of the three divisors
+\[
+                   E_{ij}=a_i+c_i+a_j+c_j \qquad(i<j)
+\]
+on $Z$, exactly one belongs to $2\operatorname{Pic}(Z)$.
+Equivalently, exactly one of $h-Q_k$ belongs to
+$2\operatorname{Pic}(Z)$, with $\{i,j,k\}=\{1,2,3\}$.
+There are exactly four invariant roots $2L\sim B+\sum_j N_j$ on
+$W$.
+\end{theorem}
+
+\begin{proof}
+\emph{Numerical halves.}
+The lattice of the three chains is $R=3A_3$ with determinant of
+absolute value $64$. It spans $h^\perp$ rationally. The numerical
+lattice of an Enriques surface is even and unimodular. The vector
+$h$ of square four is primitive by evenness. Hence $h^\perp$
+has absolute determinant four and $[h^\perp:R]=4$. The quotient
+is isotropic in $(\mathbb Z/4)^3$ for the quadratic form
+$-3\sum u_i^2/4$ modulo $2\mathbb Z$. Since a square modulo eight
+is $0,1$ or $4$, the only nonzero isotropic elements are the three
+permutations of $(2,2,0)$. They are represented by $E_{ij}/2$,
+by the chain generator in Lemma~\ref{srf:pic}. Thus there are
+line bundles $M_{ij}$ on $Z$ satisfying
+\[
+             2M_{ij}\sim E_{ij}+\epsilon_{ij}K_Z,\qquad
+                         \epsilon_{ij}\in\{0,1\},
+\]
+since $K_Z$ generates the torsion of $\operatorname{Pic}(Z)$.
+The sum of the three $\epsilon_{ij}$ is even, by summing
+$E_{ij}$ and using that $K_Z$ has no half.
+
+\emph{Torsion upstairs.}
+Let $F_{ij}$ be the reduced ramification divisor above $f^*E_{ij}$,
+and on $\widehat W$ put
+\[
+    \lambda=\rho^*f^*K_Z,\qquad
+    \eta_{ij}=F_{ij}-\rho^* f^*M_{ij}.
+\]
+Then $\lambda$ has order two by injectivity of pullback, and
+$2\eta_{ij}=\epsilon_{ij}\lambda$. These classes are invariant
+and descend through the blowdowns to $W$ because they are torsion.
+The subgroup generated by $\lambda,\eta_{12},\eta_{13}$ has order
+eight. Indeed it has order at most eight by the doubling relations.
+Modulo pullbacks the classes $\eta_{12},\eta_{13}$ are independent
+by their signs. The natural linearization of
+$\mathcal O_{\widehat W}(F_{ij})$ has negative sign at the four
+selected ramification curves and positive sign elsewhere on the
+fixed locus. A pullback has constant signs, since any two
+linearizations differ by a global sign. Neither pattern nor their
+symmetric difference is constant.
+
+This subgroup of the character group of $\pi_1(W)$ gives a
+connected \'etale abelian cover of degree eight by Kummer theory.
+Since $W$ is a smooth minimal numerical Campedelli surface,
+\cite[Corollary~1.2]{srf:MPR} implies this is its topological
+universal cover. The subgroup already accounts for every torsion
+line bundle. Contracting the disjoint $N_j$ does not change
+$\pi_1$, by van Kampen applied to the simply connected curve
+neighbourhoods and the cones on their connected links.
+
+\emph{Excluding the elementary abelian group.}
+Suppose all three $\epsilon_{ij}$ vanish. Then the deck group of
+the universal cover $V\to W$ is $J=C_2^3$. We have $q(V)=0$ by
+simple connectedness and $p_g(V)=7$, $K_V^2=16$ by the degree.
+By \cite[Theorem~1.1]{srf:MPR} the canonical model is a complete
+intersection of four quadrics in $\mathbb P^6$. On
+$H^0(V,K_V)$ every nontrivial character occurs exactly once.
+Indeed the invariant space is zero and the trace at every
+nonidentity deck element is $-1$ by free action and holomorphic
+Lefschetz.
+
+In a corresponding eigenbasis the seven coordinate squares are
+invariant. Their restrictions lie in
+$H^0(V,2K_V)^J=H^0(W,2K_W)$, of dimension three. Consequently at
+least four independent diagonal quadrics vanish. These are all
+the defining quadrics, since the complete intersection has
+precisely four independent quadratic equations. The $64$
+projective sign changes therefore preserve the canonical model.
+They act faithfully. Indeed the fixed points of any nonidentity
+projective sign change lie in a union of two proper linear
+subspaces. An irreducible variety in that union would lie in one of
+them, whereas the canonical model spans $\mathbb P^6$. The sign
+changes commute with $J$. An automorphism inducing the identity on
+the quotient is a deck transformation, so they descend modulo $J$
+to give at least eight automorphisms of $W$, using uniqueness of
+the smooth minimal model. This contradicts
+Lemma~\ref{cor:campzero} and Theorem~\ref{cor:campfib}, which give
+$|\operatorname{Aut}(W)|=|\operatorname{Aut}(T)|\leq4$.
+
+Thus exactly two of the three $\epsilon_{ij}$ are nonzero. The
+resulting group is $C_4\times C_2$, with trivial $\tau$-action by
+the invariant generators above. Reducing the fourth-root relation
+of Proposition~\ref{srf:fourroot} modulo twice the Picard group
+shows $h-Q_k\equiv E_{ij}$ in that quotient. Finally one invariant
+root on $W$ is given, and all four elements of
+$\operatorname{Pic}(W)[2]$ act on the roots by translation.
+\end{proof}
+
+\subsection{The explicit Enriques model}
+We return to the explicit Enriques surface of the first manuscript.
+The four roots just found could be permuted by automorphisms of the
+branch data. To distinguish the resulting surfaces we fix the
+parameter of a genus-one pencil and then test for automorphisms of
+its generic fibre using one more rational function.
+
+\begin{lemma}\label{srf:rigidZ}
+An automorphism of the Enriques surface $Z$ of Example~\ref{srf:realisation} preserving
+$C_Z$ and each of the three chains setwise is the identity. It is
+enough to preserve each chain as a set, allowing reversal of its ends.
+\end{lemma}
+
+\begin{proof}
+Such an automorphism preserves $h$ and $Q_3$, hence preserves the
+original genus-one pencil $|h-Q_3|=|2E|$. The first two chains lie
+in the fibres at $0$ and $\infty$. The unique tacnode lies over
+$\kappa=-(1+i)/2$. These are three distinct fixed parameters, so
+the automorphism preserves the rational function $t$.
+
+Use $A$ from Example~\ref{srf:realisation} and write
+$a=(44-8i)/25$, $b=-(24+32i)/25$. The function $A-a-bt$ has divisor
+$C_Z-F_\infty-Q_3$ by \cite[(E6) and p.~7]{srf:K7}. This divisor
+is preserved, so the function is multiplied by a constant. On
+the first chain $t=0$ and $A=2$, so the nonzero value $2-a$ is
+preserved. The constant is one and $A$ itself is fixed.
+
+It remains to exclude a symmetry of the geometric generic fibre
+fixing $A$. After adjoining $s$ with $s^2=(4t^2+1)/5$, that fibre
+is the Legendre elliptic curve in the example. Write $O$ for its
+origin, $P$ for the indicated section and $R$ for a variable point.
+The expression $A=g_0+\iota^*g_0$ of \cite[pp.~6--7]{srf:K7} reads
+\[
+ (t^2-1)A(R)=(s+1)(x(R)-1)+(1-s)(x(R-P)-1).
+\]
+The poles are precisely $2O+2P$. The generic $j$-invariant is
+nonconstant and $2P\ne O$, as the $y$-coordinate of $P$ is
+nonzero. A permutation of $\{O,P\}$ by an automorphism of this
+elliptic curve is therefore induced only by the identity or by
+$R\mapsto P-R$. The latter exchanges $x(R)$ and $x(R-P)$, which
+have distinct poles, and the coefficients differ by $2s\ne0$.
+It cannot preserve $A$. This proves the lemma on the generic
+fibre and hence on $Z$.
+\end{proof}
+
+\begin{corollary}\label{srf:fourK}
+For this construction $A_T=1$ and
+$\operatorname{Aut}(T)=\langle\tau\rangle$. The four invariant
+roots give four pairwise nonisomorphic smooth minimal surfaces
+with $p_g=q=0$, $K^2=7$ and automorphism group $C_4$.
+Each admits precisely two dominant rational maps to $T$, and
+each of the two pullback fibres has cardinality one.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{cor:campfib}, a nontrivial cohomologically trivial
+automorphism of $T$ would descend on the resolved involution
+quotient preserving the elliptic branch image and each of the
+three chains. The minimal model of that quotient is $Z$.
+The induced birational self-map of $Z$ is biregular by minimality
+and Kodaira dimension zero. It preserves $C_Z$ and the three chains
+since they are the images of the specified curves. By
+Lemma~\ref{srf:rigidZ} the induced automorphism is trivial. The
+original automorphism upstairs would then be the identity or $\tau$
+at the function-field level. The latter acts nontrivially on the
+rational cohomology of $T$, giving a contradiction.
+
+Now Theorem~\ref{cor:campfib} gives the automorphism group of
+$T$ and the assertions on the maps. Every automorphism of
+$(W,B,\{N_j\},\tau)$ descends to $T$. Its group is thus exactly
+$\langle\tau\rangle$, which fixes each of the four roots.
+Apply Corollary~\ref{srf:forget} and Theorem~\ref{srf:full}.
+\end{proof}
+

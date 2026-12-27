@@ -1,0 +1,483 @@
+\section{Recovering the maps on general fibres}
+\label{srf:untie}
+\roadmap{When do equal pullbacks on two total spaces force equal pullbacks
+on a general fibre over the same base?}{For smooth projective total spaces use the decomposition theorem to
+bound the rank of the global difference from below by the
+contribution of the fibrewise difference. Compute this contribution
+over a curve and over a base mapping to an abelian variety. For
+surjections over a curve the adjoint trace gives a second test that
+only uses canonical forms.}
+
+Let $p:Y\to B$ and $v:X\to B$ be surjections of complex
+projective varieties and let $f,g:X\to Y$ satisfy $pf=pg=v$.
+The equation $pf=pg$ provides fibre maps $f_t,g_t:X_t\to Y_t$.
+Equality of the two global pullbacks alone need not determine their
+effect on cohomology. We begin with a rank inequality valid even
+for maps with proper image, for spaces of different dimensions, and
+for disconnected fibres.
+
+\subsection{A rank estimate from the decomposition theorem}
+The difference of the two fibrewise pullbacks varies in a local
+system on the smooth locus of the base. Its intermediate extension
+is the part of the global calculation that records this difference.
+We first isolate its rank contribution, leaving contributions
+supported on smaller strata for later.
+
+Assume first that $X,Y$ are smooth. Set $b=\dim B$.
+On a smooth dense open $j:U\hookrightarrow B$ over which both
+families are smooth, put
+\[
+ \mathcal D_i=\operatorname{im}\left(
+ R^ip_*\mathbb Q|_U\xrightarrow{\ f^*-g^*\ }
+ R^iv_*\mathbb Q|_U\right),\qquad r_i=\operatorname{rk}\mathcal D_i .
+\]
+Thus $r_i$ is the rank of the difference on the $i$th cohomology of
+the general fibres. Denote by $d_k$ the corresponding rank on
+$H^k(Y,\mathbb Q)\to H^k(X,\mathbb Q)$. Use the perverse
+normalization $\operatorname{IC}_B(L)=j_{!*}L[b]$ for a local
+system $L$ on $U$. Hypercohomology dimensions are written $h^a$.
+
+\begin{theorem}[Ranks on the total space and on fibres]
+\label{srf:transport}
+For every $k$,
+\[
+       d_k\ \ge\ \sum_{i\ge0}
+       h^{\,k-i-b}\big(B,\operatorname{IC}_B(\mathcal D_i)\big).
+\]
+In particular if $f^*=g^*$ in all degrees, every simple
+constituent of $\operatorname{IC}_B(\mathcal D_i)$ has zero
+hypercohomology in all degrees. If $B$ has no such full-support
+constituent then $f_t^*=g_t^*$ in all degrees for general $t$.
+\end{theorem}
+
+\begin{proof}
+The two adjunction maps define a difference
+$\mathbf Rp_*\mathbb Q_Y\to\mathbf Rv_*\mathbb Q_X$ whose
+hypercohomology maps are the given differences.
+By the decomposition theorem and semisimplicity
+\cite[Theorem~2.1.1]{cor:dcm} both complexes split into their
+shifted perverse cohomology sheaves. Here the constant sheaves
+have been left unshifted on $X$ and $Y$. A diagonal block in
+perverse degree $a$ induces the canonical map on $\,{}^pH^a$.
+A block from degree $a$ to degree $c>a$ vanishes, since this
+would give a negative extension between perverse sheaves. Thus
+on hypercohomology the matrix is triangular, and its rank is at
+least the sum of the ranks of its diagonal blocks.
+
+The image of a diagonal block splits off both semisimple perverse
+sheaves in that degree. Consequently the rank of the block on
+$H^k$ is the dimension of $H^{k-a}$ of its perverse image. Over
+$U$, perverse degree $a=i+b$ gives the ordinary degree $i$
+local systems shifted by $b$. The full-support part of the
+image is precisely $\operatorname{IC}_B(\mathcal D_i)$. Omitting
+the other direct summands gives the inequality. This proof does
+not require a functorial choice of splittings.
+\end{proof}
+
+The same estimate applies after resolving an arbitrary projective
+source and composing $f,g$ with the resolution. Then $r_i$ refers
+to pullback on the resolved general fibre. The rank downstairs on
+the total space is at least the rank upstairs. In particular one
+can conclude equality of the original \emph{maps} whenever their
+composites with a resolution agree. For a singular fibre the
+argument alone need not recover the lower weight part of ordinary
+cohomology.
+
+\begin{corollary}[A curve as base]\label{srf:curvebase}
+Let $B$ be a smooth curve of genus $b_0$ and write $T_x$ for local
+monodromy of $\mathcal D_i$ at $x\in B\setminus U$. Then
+\[
+ d_{i+1}\ \ge\ (2b_0-2)r_i+
+             \sum_{x\in B\setminus U}\operatorname{rk}(T_x-I).
+\]
+For $b_0\ge2$, equality on $H^{i+1}(Y)$ forces equality on
+$H^i(Y_t)$ for a general $t$. For $b_0=1$, equality globally in
+all degrees forces every $\mathcal D_i$ to extend across $B$ as
+a semisimple local system with no trivial constituent.
+\end{corollary}
+
+\begin{proof}
+On a curve the intermediate extension is $(j_*\mathcal D_i)[1]$. At $x\in B\setminus U$ the unshifted stalk is $\ker(T_x-I)$. Thus each missing point costs $\operatorname{rk}(T_x-I)$ relative to a rank-$r_i$ local system on the whole curve. The shift reverses the sign, giving
+\[
+ \chi(B,\operatorname{IC}_B(\mathcal D_i))=
+     (2b_0-2)r_i+\sum_{x\notin U}\operatorname{rk}(T_x-I).
+\]
+Since the only possible degrees of hypercohomology are $-1,0,1$, this Euler characteristic is at most $h^0$. Apply Theorem~\ref{srf:transport} with $k=i+1$. In genus one
+the zero ranks of $T_x-I$ give extension, and a trivial constituent
+would give nonzero hypercohomology in degree $-1$.
+\end{proof}
+
+\begin{corollary}[An image in an abelian variety]
+\label{srf:abelianbase}
+Suppose $B$ admits a generically finite morphism of degree $l$
+onto a closed subvariety $Z$ of an abelian variety $A$. Write
+$\nu(Z)$ for the degree of the projection to $H^0(A,\Omega_A^1)$
+of the closed conormal variety of $Z$ in $T^*A$, taken to be
+zero for a nondominant projection. Then
+\[
+                          d_{i+b}\ge l\,\nu(Z)\,r_i .
+\]
+In particular one recovers the fibre action in degree $i$ from
+degree $i+b$ when the translation stabilizer of $Z$ is finite.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{srf:transport} over $Z$ by composing both
+structure maps. A general fibre is the disjoint union of $l$
+fibres over $B$, so the rank to be used is $lr_i$. Extend the
+resulting intermediate extension to $A$ by the closed embedding
+and denote it by $\mathcal P$. Its perverse characteristic
+cycle is effective, with coefficient $lr_i$ over $Z$.
+The index formula and conormal criterion
+\cite[Theorem~2.6 and Proposition~3.2]{gen:dhl} give
+$\chi(A,\mathcal P)\ge lr_i\nu(Z)$, with $\nu(Z)>0$ precisely
+in the asserted case. For a general rank-one twist all
+hypercohomology of $\mathcal P$ outside degree zero vanishes
+by \cite[Theorem~1.1]{gen:bss}. The Euler characteristic is
+unchanged by twisting. Upper semicontinuity at the trivial
+character gives $h^0(A,\mathcal P)\ge\chi(A,\mathcal P)$.
+\end{proof}
+
+\begin{corollary}[Further bases]\label{srf:amplebase}
+If $B$ is smooth with ample cotangent bundle, equality globally
+in all degrees implies equality on the general fibres in all
+degrees. This holds also if $B$ admits a generically finite
+morphism onto such a smooth variety.
+\end{corollary}
+
+\begin{proof}
+Every nonzero perverse sheaf on the smooth variety has strictly
+positive Euler characteristic by the ample cotangent argument
+in \cite[proof of Theorem~1.5, Section~4]{srf:AW}. Indeed one
+pairs the effective characteristic cycle with the zero section
+of the ample bundle. Use Theorem~\ref{srf:transport}, composing
+with the generically finite morphism when needed.
+\end{proof}
+
+\begin{corollary}[Two ways to get equality of maps]
+\label{srf:overbase}
+Let $p:Y\to B$ be as in any of the preceding three corollaries
+in a case giving recovery in every degree. Let $f,g$ be
+surjections over $B$ with the same rational pullback. Then
+$f=g$ in either of the following cases.
+\begin{enumerate}
+\item $p$ is generically finite.
+\item Its general fibre components are curves of genus at least two.
+\end{enumerate}
+The statement holds for any projective source. Under the hypotheses
+of Corollary~\ref{srf:abelianbase} with $\nu(Z)>0$ one only needs
+equality in degree $b$ when $p$ is generically finite.
+\end{corollary}
+
+\begin{proof}
+Resolve the source. Degree zero on a fibre recovers the map of
+connected components. This proves the first case. In the second
+case, the restrictions to a general source component dominate
+the same target curve. Indeed the surjections are dominant at
+the generic point, and every general component meets the open
+locus of maximal relative rank for both maps. Equality in degree
+one determines a surjection to a curve of genus at least two by
+the Abel--Jacobi argument following Theorem~\ref{cor:uniform}.
+Thus the maps agree on a dense set.
+\end{proof}
+
+
+\subsection{A second argument using only top forms}
+A comparison of all cohomology groups may be unavailable when only
+canonical forms are known. Over a curve, we can test those forms by
+composing the difference of the two relative pullbacks with its
+adjoint trace. This cuts out a nef direct summand whose degree
+detects the difference.
+
+\begin{proposition}[The relative trace]\label{srf:tracebundle}
+Let $B$ be a smooth projective curve of genus $b_0\ge1$, let
+$p:Y\to B$ have smooth projective total space of dimension $n$,
+and let $f,g:X\to Y$ be surjections from a smooth projective
+variety over the same base. Suppose
+\[
+        f^*\omega=g^*\omega \quad
+                     \text{for all }\omega\in H^0(Y,\omega_Y).
+\]
+If $b_0\ge2$, the two pullbacks agree on every top form of a
+general fibre $Y_t$. If $b_0=1$ they agree on the fibres of
+every ample subbundle of $E=p_*\omega_{Y/B}$.
+\end{proposition}
+
+\begin{proof}
+If $\dim X>n$, cut $X$ by general very ample divisors to a
+smooth complete intersection $W$ of dimension $n$ dominating $Y$
+under both maps. On a general smooth fibre of $X\to B$ this
+induces a complete intersection of dimension $n-1$. Restriction
+of $(n-1)$-forms to that intersection is injective by weak
+Lefschetz and Hodge theory. We may therefore replace $X$ by $W$.
+
+Write $E_X=v_*\omega_{X/B}$. Pullback defines maps $f^*,g^*:E\to
+E_X$. There are also regular trace maps in the reverse direction.
+Indeed for a generically finite proper morphism between smooth
+varieties, the sum of a top form over the sheets extends across
+each branch divisor. At its general point one has local coordinates
+$(s,u)\mapsto(s,u^e)$ with $s$ tangential coordinates. A term
+$u^j\,ds\wedge du$ in a regular form, $j\ge0$, contributes only
+if $e\mid j+1$, in which case the exponent $(j+1)/e-1$ downstairs
+is nonnegative. The nonfinite locus in the target has codimension
+at least two by the dimension formula. Extension in codimension
+two gives the absolute trace. Tensor by the inverse of the canonical
+bundle of $B$ and push to $B$. Over the general fibre this is the
+usual trace there, as one sees by wedging relative forms with a
+base differential.
+
+Set
+\[
+ D=f^*-g^*,\qquad
+ P=(\operatorname{Tr}_f-\operatorname{Tr}_g)D\in
+                           H^0(B,\operatorname{End}(E)).
+\]
+On a smooth general fibre, $P_t=D_t^\dagger D_t$ for the
+positive Hermitian pairing on top forms given by integration,
+with the usual factor $\mathrm{i}^{(n-1)^2}$. This holds on
+disconnected fibres by adding the integrals. Thus $P_t$ is
+diagonalizable with nonnegative eigenvalues and $\ker P_t=\ker
+D_t$. The coefficients of its characteristic polynomial are regular
+functions on the projective curve $B$ and hence constant. The
+polynomial with these distinct eigenvalues as simple roots
+annihilates $P$ on a dense open and therefore everywhere.
+Interpolation gives an idempotent equal to zero on the zero
+eigenspace and one on each nonzero eigenspace. Its image is
+$\operatorname{im}P$, a direct summand of $E$ even over the
+singular fibres. Our hypothesis on global forms gives
+\[
+                      H^0(B,\omega_B\otimes\operatorname{im}P)=0 .
+\]
+
+The bundle $E$ is nef by Fujita's theorem
+\cite[Theorem~1]{srf:CD}. If $p$ has disconnected fibres, take
+its Stein factorization through $\ell:B'\to B$. With $E'$ the
+nef relative direct image over $B'$, finite duality gives
+$E^\vee=\ell_*((E')^\vee)$. A positive-slope semistable
+subbundle of the latter would give a nonzero map from its
+semistable pullback of positive slope to $(E')^\vee$,
+which is impossible. Thus the assertion persists in this case.
+In particular $\operatorname{im}P$ is nef. Riemann--Roch gives
+\[
+       0\ge\deg(\operatorname{im}P)
+                   +(b_0-1)\operatorname{rk}(\operatorname{im}P).
+\]
+For $b_0\ge2$ the image is zero. For $b_0=1$ any nonzero image
+is semistable of degree zero, so the projection onto it kills
+every ample subbundle of $E$. This proves both assertions.
+\end{proof}
+
+\subsection{Why positivity of the Euler number alone is insufficient}
+The rank estimate requires a condition on the local system carrying
+the difference. A base with positive Euler number can still support
+a nontrivial local system with zero total contribution. We
+construct such a failure by arranging for an involution to be
+invisible on the total space and to act as minus the identity on
+the first cohomology of the general fibre.
+
+\begin{proposition}\label{srf:badbase}
+There are smooth projective bases $B$ of general type with both
+$e(B)>0$ and $\chi(\mathcal O_B)>0$ and projective fibrations
+over $B$ with smooth total space and connected general fibre of
+genus at least two for which the conclusion of
+Corollary~\ref{srf:overbase} fails.
+\end{proposition}
+
+\begin{proof}
+Here is a construction of the obstruction. Let $G=C_2^2$ with
+generators $a,b$. For two elliptic curves take connected
+$G$-covers $C_i\to E_i$, each the fibre product of a branched
+double cover and a connected \'etale double cover. Identify
+their respective inertia generators with $a$ and $b$. The
+diagonal action is free, so $S=(C_1\times C_2)/G$ is smooth
+of general type. The involution $s$ induced by $(ab,1)$ has
+only isolated fixed points, over pairs of branch points.
+It acts trivially on $H^*(S,\mathbb Q)$. Indeed on the first
+curve any nontrivial character occurring in degree one must
+be nontrivial on $a$, since the quotient by $a$ is elliptic
+and the residual translation acts trivially. On the second
+curve the same holds with $b$. In the invariant tensor product
+only equal characters pair, so every such pair is fixed by
+$(ab,1)$. The other K\"unneth terms are immediate.
+
+Blow up all fixed points to obtain $S'$. The action remains
+trivial on cohomology, and $B=S'/s$ is the smooth crepant
+resolution of $S/s$. It is of general type since $S\to S/s$
+is unramified in codimension one and $K_S$ is ample. In particular
+both stated numbers are positive. Take a hyperelliptic curve $F$
+of genus at least two with hyperelliptic involution $\iota$.
+Blow up $S'\times F$ along the fixed locus of $(s,\iota)$ and
+take the quotient by this involution. The fixed centres have
+codimension two with scalar normal action $-1$, so the quotient
+is smooth. Its morphism to $B$ has general fibre $F$ and hence
+connected fibres by normality and Stein factorization.
+
+The commuting involution $(1,\iota)$ acts trivially on the
+invariant cohomology of the product, since $s$ acts trivially.
+It fixes the blowup centres pointwise and preserves the
+exceptional hyperplane classes. By the blowup formula and
+rational finite quotient cohomology, its descent acts trivially
+on the total cohomology. Its restriction to a general fibre
+acts as $-1$ on $H^1(F)$. Taking this descent and the identity
+gives the assertion.
+\end{proof}
+
+
+\section{Counting with one differential}
+\label{srf:oneform}
+\roadmap{How many maps to a curve of genus at least two can have the same
+pullback of a single nonzero differential?}{Local primitives determine each map up to a root of unity once its
+value at one point is known. On the normalization of the joint
+image, the ramification indices of a short list of maps control the
+genus. The abelian quotient generated by the differential gives a
+bound independent of degree unless the form comes from an elliptic
+curve.}
+
+The method of the preceding section can lose information over a
+rational or elliptic base. We will use the weaker datum of a common
+pullback of a single differential on a target fibre. The local
+integration argument goes back to Tanabe, as used by Naranjo and
+Pirola \cite[Section~3.1]{cor:np}. Passing to the joint image makes
+the resulting estimate depend on the degree of a map without
+involving the genus of its original source.
+
+\begin{theorem}[Maps preserving one differential]
+\label{srf:logcurve}
+Let $F$ be a smooth connected projective curve of genus $g\ge2$
+with a nonzero holomorphic one-form $\theta$, and let $C$ be any
+smooth connected projective curve. Consider distinct maps
+$h:C\to F$ of degree $\delta\ge1$ with the same pullback
+$\eta=h^*\theta$. Write
+$m$ for the largest zero order of $\theta$. Then the number $N$
+of maps satisfies
+\[
+       N\le (1+1/m)(2g-2)(1+\lambda(\delta)).
+\]
+Here $\lambda$ counts prime factors with multiplicity. There
+are two useful estimates independent of $\delta$.
+\begin{enumerate}
+\item If there are $w\in C$ and a finite set $P\subset F$ with
+$h(w)\in P$ for every map, then
+\[
+                       N\le \sum_{z\in P}(1+\operatorname{ord}_z\theta).
+\]
+\item Unless $\theta$ is pulled back from a holomorphic
+differential on an elliptic curve, one has $N\le g-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed $w,z$ with $h(w)=z$, write $r=\operatorname{ord}_w\eta$
+and $a=1+\operatorname{ord}_z\theta$. A primitive vanishing at
+the marked point can be made the $(r+1)$st power, respectively
+the $a$th power, of a local coordinate by taking a root of a
+unit. In these coordinates $h$ is multiplication by an $a$th
+root of unity after the power map of degree $(r+1)/a$. This
+proves the first estimate because a germ determines the map.
+
+For the degree estimate take a finite subcollection. Replace
+$C$ by the normalization $W$ of its joint image, so the maps
+on $W$ generate $\mathbb C(W)$ and have common degree
+$\delta'$ dividing $\delta$. Their pulled-back forms are
+still equal by injectivity from $W$ to $C$. Keep the notation
+$\eta$ for the common form on $W$. Choose
+$k\le1+\lambda(\delta')$ of the maps generating the field,
+by the index argument of Proposition~\ref{cor:short}. At $w\in W$
+write $r=\operatorname{ord}_w\eta$ and, for these generators,
+\[
+ a_i=1+\operatorname{ord}_{h_i(w)}\theta,\qquad
+ e_i=e_w(h_i),\qquad r+1=e_i a_i .
+\]
+The ramification indices of these generators have greatest common
+divisor one. Indeed the primitive coordinate $t$ of $\eta$ at $w$
+is the same for all the maps. For each $i$ the field pulled back by
+$h_i$ lies in $\mathbb C((t^{e_i}))$. If $c>1$ divided every $e_i$,
+their compositum $\mathbb C(W)$ would lie in $\mathbb C((t^c))$,
+where every valuation is divisible by $c$. This contradicts the
+existence of a uniformizer at $w$ on the smooth curve $W$. Since
+$e_i=(r+1)/a_i$, we have $r+1=\operatorname{lcm}_i a_i$. In
+particular
+\[
+       r\le\sum_{i=1}^k e_i(a_i-1).
+\]
+Indeed after division by $r+1$ the inequality is immediate
+when two $a_i$ are at least two, and otherwise is equality.
+Summing over $W$ gives
+\[
+                      2g(W)-2\le k\delta'(2g-2).
+\]
+
+Now choose a zero $z$ of order $m$. At $w$, at most $m+1$
+of the maps can take the value $z$, and each contributes
+$(r+1)/(m+1)$ to the degree of the inverse image of $z$.
+Only $r\ge m$ contribute. Consequently
+\[
+ N\delta'\le\sum_{r\ge m}(r+1)
+         \le(1+1/m)(2g(W)-2).
+\]
+Together the estimates give the first assertion, for every
+finite subcollection.
+
+For the last assertion take the smallest rational Hodge
+substructure of $H^1(F,\mathbb Q)$ whose complexification
+contains $\theta$. It is the pullback from an abelian quotient
+$A$ of the Jacobian, by the equivalence up to isogeny between
+abelian varieties and polarizable rational Hodge structures
+of weight one. Equivalently one may quotient the Jacobian by
+the largest abelian subvariety on which $\theta$ vanishes.
+Write $a:F\to A$ for the resulting map. The kernel of the
+difference of two pullbacks on $H^1$ is a rational Hodge
+substructure. Thus all $ah$ differ by translations, since they
+pull back every invariant one-form identically.
+
+If $\dim A\ge2$, the normalization $D$ of $a(F)$ has genus
+at least two since $a(F)$ generates $A$ up to translation.
+Its translation stabilizer $J$ is finite for the same reason.
+It acts freely on $D$, so $|J|\le g(D)-1$ by
+Riemann--Hurwitz. There are at most $\deg(F\to D)$ maps for
+each translation, by evaluation at a general point. Applying
+Riemann--Hurwitz again gives $N\le g-1$. If $\dim A=1$, the
+form indeed comes from an elliptic curve.
+\end{proof}
+
+\begin{corollary}[A common fibration by curves]\label{srf:logfib}
+Let $Y$ be smooth projective of any dimension $n\ge2$ with
+$p_g(Y)>0$. Suppose a dominant rational map
+$\pi:Y\dashrightarrow B$ has geometrically integral generic
+fibre with smooth projective model of genus $g\ge2$.
+Consider a collection of
+surjections $f:X\to Y$ with the same pullback from a normal
+projective source, finite part of degree $d$, and common
+rational map $\pi f$. Their number is at most
+\[
+                         (4g-4)(1+\lambda(d)).
+\]
+If division of a nonzero top form by a local volume form
+on $B$ gives a one-form on a general fibre that does not come
+from an elliptic curve, the number is at most $g-1$.
+\end{corollary}
+
+\begin{proof}
+Take a finite subcollection and pass to its common finite source
+by Theorem~\ref{cor:main}. Resolve the rational maps to the base
+and to a smooth model of $Y$ over it. On the general fibre $F$
+of the target resolution, a chosen nonzero canonical form gives
+a nonzero regular one-form $\theta$ by dividing by a local base
+volume form, using the relative canonical bundle. Equality of
+the pulled-back top forms by Hodge theory gives equality of
+the relative forms on a general source fibre component $C$.
+All restricted maps $C\to F$ are distinct because a general
+component meets the open set where the original maps have
+pairwise distinct values.
+
+The restricted maps have degree $d/l$, where $l$ is the degree
+of the finite part of the common map to $B$. In fact
+$\mathbb C(B)$ is relatively algebraically closed in
+$\mathbb C(Y)$ by connectedness of the general fibre, so the
+finite base extension of degree $l$ is linearly disjoint
+from $\mathbb C(Y)$ over $\mathbb C(B)$. The remaining degree
+is the degree of a general component map. Apply
+Theorem~\ref{srf:logcurve}.
+\end{proof}
+
+

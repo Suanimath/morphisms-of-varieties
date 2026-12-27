@@ -1,0 +1,5 @@
+# 标记与长度估计的未核验片段
+
+截至停止工作时已记下的构想。未完成核验，不作为定理引用。
+
+先处理 prescribed-lengths.tex 旧 pl:jetupper 改进：Y×P^p×Sym^d B, p=n(d−g), 对n投影坐标减去首值乘 s0 后取 E_x^- frame，截断分母固定，节省 ng，pl:asymptotic 变 N+3+4d−3g。带标记z固定，次数≤CΔ，先用有界次数的投影限制切到切空间维a，再取a个Δ方程，界CΔ^a。a≤h_B(2d−t)+(n−1)h_B(d−t)来自线性投影至无基点P^1，h_B(e)为次数e的线束最大h0，负数0。我的新结论：T长度t，B gonality γ，d≥2g+1。对任意次数d的非直线像，T上相等推出同一态射且概形monomorphism只要t>2d−γ，证明饱和秩2子丛E⊂V⊗O_B by wedge pairs/tangent，δ=deg det E^∨≥γ，故t≤2d−δ。span≥s⇒δ≥γ_{s−1} via quotient by general section of E^∨。当t>3d/2，任何两个标记切向量泛点成比例 by wedge^3 V⊗L³(-2T)，故切维≤h_B(2d−t−γ)，且t>d图像落在给定值之固定公共线性包P^s,s≤d−g。Bézout前切有界低次标记方程，再切Δ，故非直线像孤立解总长与分量数≤CΔ^{h_B(2d−t−γ)}，直线像一律有界。尖锐：g≥2, d≥2g+1，γ≤g，3d/2<t≤2d−γ。取e=2d−γ−t,H度e最大h0，T'有效度d−e，L=H(T')，A=g^1_γ=(u,v)，a∈H⁰(LA^{-1})非零(D)，b∈H⁰(L)一般。f=[au:av:b]平面双有理像C(γ pencil 可分，一般b/a区分一条好纤维)。T=D+T'，变化 b + H⁰(L(-T'))给h_B(e)维光滑族全同T，匹配切界。取Z平面厚曲线F_C^M=0，τ=3，μ=1，pl:main n=3,r=8,N=11,b0=2g−1, Δ线性M，pl:maps使所有次数d态射因子化。到C仅有限(归一B的自同构)，故孤立；上述族截断≥binom(M+h-1,h)长度，下界匹配，t=2d−γ时h=1且可证local length恰M。阈值sharp甚至光滑曲面：两不同b给C,C'，用平面约化并τ=2，V^2；三维同上同调。若T指定任意t=2d−γ，用L²=A(T)，a存在，f切方向来自L²/A(-T)=O，V³厚曲线容纳。需核查文献和正式落地。

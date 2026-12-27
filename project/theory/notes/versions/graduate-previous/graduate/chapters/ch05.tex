@@ -1,0 +1,326 @@
+\lead{If two finite maps out of the same variety have the same
+degree, do they describe the same cover? We will distinguish
+a marked embedding of function fields, its image subfield, and a
+cover up to isomorphism. The three answers can differ even in
+degree three.}
+
+\topic{1}
+\roadmap{Which part of a proper map can be identified from its contracted curves alone?}
+{Separate connected fibres from finite ambiguity by Stein
+factorization. To compare connected parts, descend functions
+on an affine target chart along each of them.}
+
+
+Consider a projection $c:C\times\PP^1\to C$ followed by a
+finite map $p:C\to B$ of smooth projective curves. The fibres
+of $pc$ are collections of projective lines, counted with
+multiplicities. The curves it contracts tell us which lines
+to collapse. The finite map $p$ describes how the resulting
+points are grouped together. We will find both stages for an
+arbitrary proper morphism.
+
+A finite map is affine and locally given by a finite algebra.
+For a finite surjection $p:S\to Y$ of normal varieties the field
+extension $L=\CC(S)$ over $K=p^*\CC(Y)$ determines the map over
+$Y$ up to isomorphism. On an affine open $\operatorname{Spec} A$
+of $Y$ the inverse image is the spectrum of the integral closure
+of $A$ in $L$. Indeed its ring is integral over $A$ and integrally
+closed in its own field. Conversely normalization\ix{normalization}
+in a finite extension of the function field of a variety is finite.
+The degree is $[L:K]$. In characteristic zero there is a dense
+open where the map is finite étale of that degree. For example,
+normalizing $\CC[x]$ in $\CC(t)$ with $x=t^m$ gives $\CC[t]$.
+Inverting $x$ removes the only possible branch value on this
+chart.
+
+A proper morphism $f:X\to Y$ has a canonical factorization
+\[
+       X\xrightarrow{c} S=\operatorname{Spec}_Y f_*\cO_X
+                                      \xrightarrow{p}Y .
+\]
+The Stein factorization theorem\ix{Stein factorization} gives
+$p$ finite and $c$ surjective with connected geometric fibers
+and $c_*\cO_X=\cO_S$ \cite[Tag 03GX]{gen:stacks}. If $X$ is
+normal, so is $S$. Sections over the inverse image of an affine
+open are intersections of normal local rings inside $\CC(X)$,
+and hence integrally closed. When $f$ is dominant, the finite
+part has field the relative algebraic closure of $\CC(Y)$ in
+$\CC(X)$ in this normal case. One can see this over the generic
+point, as a rational function algebraic over the base field on
+a normal proper variety over that field is everywhere regular.
+
+\begin{lemma}[Descent through the connected part]\label{txt:descent}
+Let $c:X\to S$ be proper and surjective with $c_*\cO_X=\cO_S$.
+Suppose $g:X\to W$ is constant on the underlying points of
+every geometric fiber of $c$. Then $g=vc$ for a unique
+$v:S\to W$.
+\end{lemma}
+\begin{proof}
+Choose an affine neighborhood of the common value on a fiber.
+The image under $c$ of the complement of its inverse image is
+closed and misses the chosen base point. Thus over an open
+neighborhood of that point $g$ lands in the affine chart.
+There the functions defining $g$ descend by
+$c_*\cO_X=\cO_S$ and satisfy the same equations. The maps
+glue by uniqueness on overlaps. The same argument works after
+a product with a test scheme over the field, by flat base change.
+\end{proof}
+
+\begin{proposition}\label{txt:stein}
+Let $f:X\to Y$ and $g:X\to W$ be maps between projective
+varieties. Write $f=pc$ for the Stein factorization of $f$.
+Suppose $g$ contracts every curve contracted by $f$. Then $g$ factors through $c$. If
+the two sets of contracted curves agree, the connected parts
+of the two factorizations agree up to a unique isomorphism
+under $X$.
+\end{proposition}
+\begin{proof}
+If a connected fiber had nonconstant image, some irreducible
+component would have positive-dimensional image. Intersect that
+component, with its reduced structure, by general hyperplanes to
+obtain a noncontracted curve as in Proposition~\ref{txt:rank}.
+This contradicts the hypothesis. It suffices to test closed
+fibers, since the equalizer of the two induced maps from
+$X\times_S X$ is closed and contains all closed points.
+Apply Lemma~\ref{txt:descent}. For the last assertion each
+connected part factors through the other since finite maps
+contract no curves. The composites are the identities by
+uniqueness.
+\end{proof}
+
+Consequently equality on a single ample numerical class of a
+fixed target determines the connected part, even when the images
+of the maps are different. The common Stein space is the natural source for studying
+the remaining finite choices. In the opening example all
+nonconstant choices of $p$ give the same $c$. Even for a
+branched $p$, we recover $c$ by ignoring multiplicities
+on the individual fibres. The equality $c_*\cO_X=\cO_S$ is
+what permits this in Lemma~\ref{txt:descent}. The normalization
+of a cuspidal curve has one point over every point but fails
+that equality.
+
+\topic{2}
+\roadmap{Which information about the finite part is recorded by ramification?}
+{Take the determinant of the differential and compute its order
+along a prime using one transverse coordinate. Compare the
+resulting divisor on the source with the branch set on the target.}
+
+
+Let $p:S\to Y$ be finite surjective between smooth $n$-folds.
+The determinant of the differential is a generically nonzero
+section of $\omega_S\otimes p^*\omega_Y^{-1}$. Its divisor
+$R_p$ is the ramification divisor\ix{ramification divisor} and
+\[
+                         K_S=p^*K_Y+R_p
+\]
+as divisor classes. At a general point of a prime over a branch
+divisor choose transverse parameters $x,u$ on $Y,S$. Then
+$p^*x=u^e$ up to a unit, where $e$ is the ramification index.
+The other parameters can be taken étale along the divisor at
+a general point. Differentiation gives coefficient $e-1$ on
+that prime in $R_p$. Here it matters that $e$ is nonzero in
+the field. The same formula holds as a Weil divisor calculation
+for normal varieties by working in codimension one, with
+compatible choices of canonical divisors.
+
+The reduced branch locus\ix{branch locus} in $Y$ consists of
+the values over which $p$ fails to be étale at some point.
+It forgets the ramification indices. All maps $t\mapsto t^m$
+of $\PP^1$ with $m\ge2$ have branch set $\{0,\infty\}$, whereas
+$R_p=(m-1)([0]+[\infty])$. For a finite generically étale map from a normal
+variety to a smooth variety, purity of the branch locus says that
+when nonempty this set is pure of codimension one
+\cite{cor:purity}. Over a singular point of the target the
+conclusion can fail. The quotient of the affine plane by
+$(x,y)\mapsto(-x,-y)$ has coordinates $u=x^2$, $v=xy$, $w=y^2$
+with $uw=v^2$. On $u\ne0$ one recovers $x$ by an étale square
+root and $y$ by division. The same argument on $w\ne0$ leaves
+only the origin. Its fibre is defined by $(x^2,xy,y^2)$ and
+is nonreduced, so this isolated value is a branch point.
+
+\begin{example}
+For the polynomial $t\mapsto t^m-t$ on the projective line,
+$m\ge3$, the finite critical points satisfy $mt^{m-1}=1$.
+They are distinct, with distinct images $-(m-1)t/m$. Each
+ramifies simply. Infinity has ramification index $m$.
+The total ramification degree is $2m-2$, as the canonical
+bundle formula requires. We will use the fact that infinity is
+the only point with this index and that all the other local
+permutations are transpositions.
+\end{example}
+
+\topic{3}
+\roadmap{How many lifts can a connected finite cover admit when it has no nonidentity deck transformations?}
+{Remove the branch locus and label one fibre. Describe deck
+transformations by a normalizer and lifts by fixed cosets.
+A polynomial with simple finite branch values separates
+these counts.}
+
+
+Fix a finite surjection $p:S\to Y$ of normal complex varieties.
+A deck transformation is an automorphism $\sigma$ of $S$ with
+$p\sigma=p$. A lift of a map $p':S'\to Y$ is a map $u:S'\to S$
+satisfying $pu=p'$. These two sets of solutions can have very
+different sizes.
+
+Remove the branch locus and the singular locus of the target.
+Over the remaining connected open $U$ choose a base point $y$.
+Path lifting permutes the finite fiber over $y$. The image of
+$\pi_1(U,y)$ in its permutations is the monodromy
+group\ix{monodromy group}. The action is transitive since the
+cover is connected. The Riemann existence theorem identifies
+finite étale covers of a smooth complex variety with finite
+topological covering spaces \cite{gen:riemann}. Normalization
+then recovers the branched cover from this data and the base.
+
+Write $F$ for the monodromy group and $B$ for the stabilizer
+of the chosen sheet. The set of sheets is $F/B$. The common
+kernel in the fundamental group gives the regular cover with
+group $F$. Equivalently take the normal closure $M$ of $L/K$.
+The geometric sheets are the $K$-embeddings of $L$ in $M$,
+with transitive action of $F=\operatorname{Gal}(M/K)$ and
+stabilizer $B=\operatorname{Gal}(M/L)$.
+
+\begin{proposition}\label{txt:coset}
+Let $F$ act transitively on the sheets of $p:S\to Y$ with
+stabilizer $B$ as above. The group of deck transformations
+\ix{deck transformation} is isomorphic to $N_F(B)/B$. If a
+connected finite cover $S'\to Y$ with normal source and field
+$L'$ is given, choose compatible embeddings into
+an algebraic closure of $K$. The maps from that cover to $S$
+over $Y$ are the points of $(F/B)^J$, where $J$ is the image
+on $M$ of the group fixing $L'$.
+\end{proposition}
+\begin{proof}
+An equivariant self-map of $F/B$ is determined by the image
+of $B$, and a coset $aB$ is fixed by $B$ precisely when
+$a^{-1}Ba\subset B$. Since $B$ is finite this means $a\in N_F(B)$.
+These right translations compose in opposite order, which
+inversion corrects. For the lifting assertion the embeddings
+with image in $L'$ are exactly those fixed by $J$. Integrality
+over the base gives an everywhere defined map between the
+normalizations. This argument also extends deck transformations
+across the omitted branch locus.
+\end{proof}
+
+For $t^m-t$ the fundamental group of the punctured sphere is
+generated by loops around the finite branch values. The loop
+at infinity is determined by their product. Thus $F$ is
+transitive and generated by transpositions. Join two letters if
+they occur in one of these generators. Transitivity makes the
+graph connected and edge transpositions on a connected graph
+generate all permutations. Hence $F=S_m$. For $m\ge3$ the point
+stabilizer is self-normalizing. The deck group is trivial even
+though there are $m$ maps from the regular cover to the original
+cover over the base.
+
+For $m=3$ this can be seen without the normalizer notation.
+The subgroup fixing the first of three letters interchanges
+the other two. Its only fixed letter is the first, so a
+self-lift has just one possible value on that sheet. On the
+regular six-sheeted cover the subgroup is trivial. There
+are three possible images of a chosen sheet and each gives
+one lift.
+
+\topic{4}
+\roadmap{Do two maps of the same degree factor through a common nontrivial finite quotient of their source?}
+{Normalize their joint image. Its function field is a
+compositum. An intersection of fields describes a different
+construction, a common quotient of the two targets.}
+
+
+Let $p,v:S\to Y$ be finite surjections between normal projective
+varieties. Retain $L=\CC(S)$ but now distinguish
+\[
+                 K_1=p^*\CC(Y),\qquad K_2=v^*\CC(Y).
+\]
+Let $T$ be the normalization of the image of $(p,v):S\to Y^2$.
+The function field of $T$ is generated by the two sets of
+coordinate functions, hence is the compositum $K_1K_2\subset L$.
+Both projections to $Y$ are finite. Before normalization
+their fibres are images of finite sets and the projections are
+proper. Normalization is finite as well.
+
+If $K_1=K_2$, the two maps differ by an automorphism of the
+target. In this case both
+projections are finite birational onto the normal target and
+hence isomorphisms. The joint image construction also answers
+a more general question.\ix{joint image}
+
+\begin{proposition}\label{txt:commonfactor}
+Let $p,v:S\to Y$ be finite surjections of normal projective
+varieties with image fields $K_1,K_2\subset L=\CC(S)$.
+The largest degree of a finite surjection $S\to T$ through which
+both factor is $[L:K_1K_2]$. For any nonempty collection of finite
+surjections of common degree $d$ from $S$ to normal projective
+varieties, at most $1+\lfloor\log_2 d\rfloor$
+of them suffice to determine their maximal common factor in this
+sense.
+\end{proposition}
+\begin{proof}
+Since $S$ is normal, the dominant map to the joint image
+lifts to its normalization. This lift has the indicated degree.
+It is proper, with fibres contained in those of $p$, hence
+finite. Any common factor has field
+containing both $K_i$, hence containing their compositum and
+giving the required inequality. For a collection start with
+one field and add another whenever the compositum increases.
+Each strict step reduces the index in $L$ by at least a factor
+of two. Maps left out of the final list factor through the same
+normalization, since adjoining any one of them gives a finite
+birational map of normal joint images.
+\end{proof}
+
+\begin{example}[Two maps of degree two]
+Take $a(t)=1-t$ and $b(t)=1/t$. They act on $\{0,1,\infty\}$
+as distinct transpositions and generate a group isomorphic to
+$S_3$, since an automorphism of $\PP^1$ fixing three points is
+the identity. Identify each of the two quotient
+curves with $\PP^1$. Their quotient maps have the same rational
+cohomological action, given by degree two. The two fixed fields
+are distinct. Their compositum is the full field $\CC(t)$
+since an extension of degree two has no proper intermediate
+field. Consequently there is no common factor of degree greater
+than one out of the source, and no target automorphism takes
+one map to the other. Nevertheless the two involutions are
+conjugate. With compatible choices of target coordinates the
+two maps become isomorphic as covers.
+
+For comparison, postcompose a quadratic quotient with a target
+automorphism moving its branch set. This preserves the subfield
+of $\CC(t)$ but changes the cover over the identified target,
+since an isomorphism over the target preserves branch values.
+\end{example}
+
+A common map \emph{out of the target} is another question. For
+the quotient of $\PP^1$ by $S_3$ the two intermediate degree-two
+quotients each have a further map of degree three to this base.
+One can choose the identifications using the conjugacy so these
+further maps coincide. In general the search for a single map
+$q$ with $qp=qv$ concerns the subfield of elements on which
+the two embeddings agree, with the markings retained. In the
+next chapters we will require the same $q$ to work for every
+surjection in a pullback fiber.
+
+\begin{problems}
+\item\label{problem:5.1} Prove the relative algebraic closure assertion in
+Section~\ref{sec:5.1} for a dominant map with normal projective
+source by considering the generic fiber.
+\item\label{problem:5.2} A connected cover has cyclic regular monodromy of order
+$m$. Count the lifts to it from the intermediate covers of its
+regular closure. Repeat for the action of $S_m$ on $m$ letters.
+\item\worked{5.3} Take $a(t)=1-t$ and $b(t)=1/t$. Write explicit generators
+of their invariant fields and an invariant rational function of
+degree six for the generated group.
+\item\label{problem:5.4} Let $m=5$ and $B=S_4$ in $S_5$. For $J\le B$ determine
+all possible numbers of fixed letters when $[B:J]$ divides
+$12$. How does the answer change for $24$?
+\end{problems}
+\hint{4}{Fixing $k$ letters puts $J$ in $S_{5-k}$.
+For $k=1,2,3,5$ the smallest indices are $1,4,12,24$.
+Exactly four fixed letters are impossible.}
+\reading{For the Stein reduction with its scheme structure see
+\supp{gen:stein}. For the degree problem and its realization
+on smooth rational surfaces see \supp{cor:polynomial} and
+\supp{cor:degreeprofile}. Compare the distinction between a
+compositum and a common subfield with \cite{cor:krish}.}

@@ -1,0 +1,318 @@
+\section{Effective classes over an abelian image}
+\label{srf:multisections}
+\roadmap{Can the action on first cohomology reduce realization after a
+finite cover to a finite list of tests?}{Assume the normalization of the target maps finitely onto its image
+in the abelian variety determined by the visible degree-one
+classes. Clear denominators of the proposed Hodge map and form
+fibre products over translates in that abelian variety. Their
+components give a finite list of classes and actions, with a convex
+hull description for effective cycles.}
+
+Let $X,Y$ be integral projective varieties with $n=\dim X>0$.
+Use $\nu:V\to Y$ and $a:V\to A$ from \eqref{cor:abobs}, and
+suppose that $a$ is finite onto its image. Neither $X$ nor $Y$ is
+required to be normal. Passing from ordinary $H^1$ to its pure
+weight-one quotient gives the identification
+\[
+       \iota:H^1(A,\mathbb Q)\xrightarrow{\ \sim\ }P^1(Y),
+                          \qquad P(\nu)\iota=a^* .
+\]
+Fix a rational unital graded algebra map $\phi:P(Y)\to P(X)$
+and write $C_\phi$ for its graph class defined by evaluation
+on products, using the pure quotients. This class lies in
+$H_{2n}(X\times Y,\mathbb Q)$.
+There are three increasingly restrictive tests on these data. We
+may ask for an effective multiple of $C_\phi$, for a multiple
+represented by one integral subvariety, or for a map from a finite
+cover that induces the given action itself. An integral subvariety
+is both irreducible and reduced. Its fundamental class alone need
+not decide the third test.
+
+\subsection{A finite list from the first cohomology}
+The first task is to turn a rational homomorphism in degree one
+into an actual equation on a product. The two normalizations serve
+different purposes. On the source they let the map to the abelian
+variety descend from a resolution. On the target they make the
+fibres of the resulting equation finite.
+
+Write $w:\overline X\to X$ for normalization.
+If $\phi^1$ is a Hodge map, choose a positive integer $m$ and
+a morphism $\beta:\overline X\to A$ satisfying
+\begin{equation}\label{srf:beta}
+     \beta^*=m P(w)\phi^1\iota
+             \quad\text{on }H^1(A,\mathbb Q).
+\end{equation}
+Indeed on a projective resolution the rational morphism of
+weight-one Hodge structures is induced by a homomorphism of
+abelian varieties after clearing denominators
+\cite[Theorem~6.8]{gen:milne}. Compose with the Albanese map of
+the resolution. This composite is constant on each fibre over
+$\overline X$, since the pullback of $H^1(A)$ to each resolved
+fibre component vanishes and the fibres are connected. Normality
+gives the indicated descent, as for \eqref{cor:abobs}. Put
+$a_m=[m]\circ a$ and form the closed sets
+\[
+        Z_t=\{(x,y)\in\overline X\times V:
+                      a_m(y)=\beta(x)+t\},\qquad t\in A(\mathbb C).
+\]
+Each $Z_t$ is finite over $\overline X$. Consider all integral
+$n$-dimensional components of the reduced closed sets and take
+their images $W$ under $w\times\nu$, counting the same image only
+once. Write $\mathcal W$ for this collection and $p_W,q_W$ for the
+projections to $X,Y$. Each component is finite over $X$, so its
+image $W$ also has finite fibres there. Properness gives finiteness
+of $p_W$, and the dimension $n$ gives surjectivity.
+To each $W$ attach
+\begin{equation}\label{srf:triples}
+        e_W=\deg p_W,\qquad c_W=[W]/e_W,\qquad \psi_W .
+\end{equation}
+Here $\psi_W$ is the unique map satisfying
+$P(q_W)=P(p_W)\psi_W$ if it exists, and an empty symbol
+otherwise. It exists precisely when the image of $P(q_W)$ is
+contained in the image of $P(p_W)$. In that case it is a
+rational unital graded Hodge algebra map. This follows from the
+injectivity of $P(p_W)$.
+
+\begin{theorem}[Finite tests for arbitrary image dimension]
+\label{srf:finitepoly}
+If $C_\phi$ is in the cone of classes of effective cycles,
+without closure, then $\phi^1$ is a Hodge map.
+Assume now that $\phi^1$ is a Hodge map. The list of triples
+\eqref{srf:triples} is finite, even if $\mathcal W$ is infinite.
+It depends only on the degree-one data and the choices in
+\eqref{srf:beta}. The following statements hold.
+\begin{enumerate}
+\item One has
+\[
+ \begin{aligned}
+ &C_\phi\text{ effective over }\mathbb R\\
+ &\quad\Longleftrightarrow\
+     C_\phi\in\operatorname{conv}\{c_W:W\in\mathcal W\}\\
+ &\quad\Longleftrightarrow\
+     d C_\phi\text{ effective over }\mathbb Z
+                        \text{ for some integer }d>0 .
+ \end{aligned}
+\]
+Every positive representative of a multiple uses only members
+of $\mathcal W$. For a specified $d>0$ the integral test is
+$dC_\phi=\sum_W k_W e_W c_W$ with nonnegative integer $k_W$
+of finite support.
+\item A positive multiple is the class of an integral
+subvariety precisely when $C_\phi=c_W$ for some $W$.
+\item A map $v:U\to Y$ on a normal finite cover $b:U\to X$
+satisfies $P(v)=P(b)\phi$ precisely for actions $\phi$
+occurring among the nonempty $\psi_W$. The possible degrees
+of such covers are the positive multiples of the individual
+$e_W$ with $\psi_W=\phi$.
+\item The actual morphisms $X\to Y$ inducing $\phi$ are
+the graphs $W$ with $\psi_W=\phi$ and $p_W$ an isomorphism.
+For normal $X$ this last condition is just $e_W=1$.
+\end{enumerate}
+In particular, fixing $X,Y$ and the action on degree one leaves
+only finitely many actions on the entire pure quotient that
+can be realized after finite covers. No positivity assumption
+on a proposed pullback of an ample class is needed.
+\end{theorem}
+
+\begin{proof}
+\emph{Locating the components.}
+The radical of the top pairing on $P(X)$ is zero in degree
+one. Indeed the Hermitian form on $P^1(X)^{1,0}$ obtained by
+integrating $i\omega\overline\omega$ against the $(n-1)$st
+power of an ample class is positive definite. Pull back to a
+resolution, where the ample class has a representative positive
+on a dense open. This proves the assertion by Hodge types.
+If $C_\phi$ is effective, evaluation against complementary
+classes of pure type shows that $\phi$ preserves Hodge types
+modulo the radical, by integration on resolutions of the
+components. Hence $\phi^1$ is a Hodge map.
+
+Suppose $\sum_j t_j[W_j]=c C_\phi$ with all $t_j,c>0$.
+For every $\omega\in H^{1,0}(A)$ use
+\[
+                 u=p^*\phi^1\iota(\omega)-q^*\iota(\omega)
+\]
+on the product. The evaluation of $iu\overline u\,\ell^{n-1}$
+on $C_\phi$ is zero for a product polarization $\ell$, by
+multiplicativity. Each component contributes nonnegatively,
+so the two forms agree on its resolution, as in
+Lemma~\ref{cor:posforms}. On any component over $W_j$ dominating
+it under $w\times\nu$, the maps $a_m(y)$ and $\beta(x)$ thus
+have the same pullbacks of invariant one-forms. Their difference
+is constant. This component has dimension $n$ and is contained
+in some $Z_t$, so it is an $n$-dimensional component there.
+In particular $W_j\in\mathcal W$. This argument does not
+require $W_j$ to dominate $X$ in advance.
+
+\emph{Finiteness of the data.}
+The sets $Z_t$ are the fibres of a single projective map
+$\overline X\times V\to A$. Over an integral closed subset
+of the parameter space, make a finite extension of its
+function field defining all geometric components of the
+generic fibre. Spread them out over a dense smooth open of
+a finite cover. After shrinking, the fibres of the resulting
+families are geometrically integral of the indicated dimensions
+by generic flatness and openness of geometric integrality
+\cite[Theorem~12.2.4]{gen:ega}. Their union exhausts the
+fibres set-theoretically, since the image of the complement
+is constructible and misses the generic point. Distinct
+components of dimension $n$ stay distinct by the dimension
+bound on their intersections. Shrinking on the original
+parameter space is possible because the cover is finite.
+Noetherian induction treats the remaining parameters.
+
+For each family of $n$-dimensional components, take a projective
+resolution of its total space. After another shrinking, and
+induction on the complement, its fibres are smooth connected
+projective and map birationally to the corresponding components.
+Indeed generic smoothness applies, and the isomorphism locus of
+the resolution is dense in each general fibre by the fibre
+dimension bound on its complement. We may therefore work in
+finitely many smooth proper families with maps to $X$ and $Y$. We
+do not assume that the degree of a component over its image stays
+one along the nonnormal locus. For a fibre $S$, let $W$ be its
+projected image, and let $p_S,q_S$ be its maps to $X,Y$. On each
+connected
+parameter stratum, topological transport fixes the two
+cohomological pullbacks to the fibres and their fundamental
+classes. In particular
+\[
+       c_W=\frac{(p_S,q_S)_*[S]}{\deg p_S}
+\]
+is constant. In fact the generic degree of $S\to W$ occurs in the
+numerator and in the denominator, so it cancels. Pullback along
+$S\to W$ is injective on $P$, and the test for $\psi_W$ is
+therefore unchanged on replacing $W$ by $S$. Its value, including
+the empty symbol, is constant as well. Finally $e_W$ divides the
+fixed positive integer $\deg p_S$. These facts prove finiteness of
+the triples.
+
+\emph{The tests.}
+Pairing with an ample top power from $X$ gives
+$\sum_j t_j e_{W_j}=c$. This proves the convex hull criterion
+in one direction, and the other follows by taking the
+corresponding sum of components. A rational point in the convex
+hull of finitely many rational points is a rational convex
+combination, by taking an affinely independent sublist.
+Clearing denominators gives the integral assertion including
+the factors $e_W$. The single-component assertion follows
+from the same evaluation.
+
+A realizing diagram $(b,v)$ gives a joint image of class
+$\deg(p_W)C_\phi$ by the projection formula. Pullback to $U$
+is injective on $P(W)$, so $\psi_W=\phi$. Conversely the
+normalization of such a $W$ gives the desired diagram. The
+degree of $b$ is divisible by $e_W$, and any further positive
+degree is possible by adjoining a root of a function of
+valuation one along a prime divisor and normalizing. Finally a
+component is the graph of a morphism precisely when $p_W$ is an
+isomorphism. This proves all the tests.
+\end{proof}
+
+\subsection{The exact polytope for curve images}
+When the image in $A$ is a curve, the homology class of a
+translated sheet determines its entire higher-degree contribution.
+We normalize the class by the degree of the sheet over that curve.
+Convex combinations describe effective cycles, while the list of
+individual classes records which actions a single cover can
+realize.
+
+Suppose $\phi^1$ is a Hodge map and $T=\beta(\overline X)$
+is a curve. Use the set $\mathcal L_T$ and the classes $\xi_z$
+of Theorem~\ref{cor:sheetcount}, with $a_m$ in place of $a$.
+The definition by translated generic points makes sense even
+if $T$ itself is not contained in $a_m(V)$. Put
+\[
+             \Xi_T=\{\xi_z:z\in\mathcal L_T\}
+                           \subset H_2(Y,\mathbb Q).
+\]
+Choose an ample line bundle on $A$ with class $l$. The class
+\[
+              D\in P^2(X),\qquad
+                 P(w)D=\beta^*l/\deg_T l
+\]
+exists since $l$ is a sum of products of degree-one classes
+and \eqref{srf:beta} holds. Uniqueness follows from injectivity
+of $P(w)$. Equivalently $P(w)D$ is the pullback of the point
+class of $T$. In particular $D$ is independent of $l$, and for
+an ample class $h_X$ on $X$ we have
+$\int_X D h_X^{n-1}>0$.
+
+For $\xi\in\Xi_T$ or a rational convex combination of such
+classes define $\psi_\xi$ by the unit, by $\phi^1$ in degree
+one, and by
+\[
+        \psi_\xi(\alpha)=\langle\alpha,\xi\rangle D
+                \quad(\alpha\in P^2(Y)),\qquad
+        \psi_\xi|_{P^{>2}(Y)}=0 .
+\]
+Evaluation on $\xi$ is well defined on $P^2$ by the
+description using smooth curve sources. Write $R_X$ for the
+radical of the top pairing on $P(X)$.
+
+\begin{theorem}[Curve images]\label{srf:curvepoly}
+The set $\Xi_T$ is finite, and each $\psi_\xi$ just defined
+is a graded rational Hodge algebra map. Then
+\begin{enumerate}
+\item $C_\phi$ is effective over $\mathbb R$ if and only if
+$\phi\equiv\psi_\xi\bmod R_X$ for some rational
+$\xi\in\operatorname{conv}(\Xi_T)$.
+\item A positive multiple of $C_\phi$ is the class of an
+integral subvariety if and only if this congruence holds for
+some $\xi\in\Xi_T$.
+\item The given action is realizable on a finite cover of
+$X$ if and only if $\phi=\psi_\xi$ for some $\xi\in\Xi_T$.
+\end{enumerate}
+In the first two assertions $\xi$ is unique whenever it exists.
+All the finite-cover realizations in the third assertion have
+curve image.
+\end{theorem}
+
+\begin{proof}
+An $n$-dimensional component of $Z_t$ projects in $V$ onto
+a curve $C$ finite over $T+t$. Conversely every such $C$
+is obtained by taking a component of the fibre product with
+$\overline X\to T$ that dominates $\overline X$. If
+$\epsilon_C=\deg(C\to T+t)$, its generic sheets give the
+class
+\[
+                 \xi=(\nu|_C)_*[C]/\epsilon_C .
+\]
+This describes all of $\Xi_T$ by passage to common fields
+of definition. On a resolution $S$ of the component of $Z_t$
+we have $P(q_S)=P(p_S)\psi_\xi$. In degree one this follows
+from \eqref{srf:beta} and the translation relation. In degree
+two, pullback of the point class of $T+t$ to $C$ is
+$\epsilon_C$ times the point class. This gives the formula
+for $\psi_\xi$ by pulling back further to $S$. Higher degrees
+vanish on $C$. Thus $\psi_W=\psi_\xi$ by injectivity, so no
+empty symbol occurs. Conversely every $\xi$ occurs in this
+way.
+
+Distinct classes $\xi$ give distinct actions even modulo
+$R_X$, by pairing the degree-two formula against $h_X^{n-1}$
+and using the full duality between rational homology and
+ordinary cohomology in degree two. Thus the preceding theorem
+gives finiteness of $\Xi_T$. Each action at a member of
+$\Xi_T$ is a Hodge algebra map. Their rational convex
+combinations are still algebra maps. Indeed all have the
+same degree-one values, the degree-one products are therefore
+fixed, all degree-two values are multiples of $D$, and
+$D^2=0$ and $D\phi^1=0$ by pullback to $\overline X$.
+The class $C_{\psi_\xi}$ depends affinely on $\xi$ and
+equals $c_W$ for the corresponding components by the
+projection formula. Equality with $C_\phi$ is exactly the
+stated congruence. The claims follow from
+Theorem~\ref{srf:finitepoly}.
+\end{proof}
+
+\begin{remark}
+When $\beta$ is constant all the projected components are
+constant graphs. At the other extreme the set $\mathcal L_T$
+for a curve can be infinite while only finitely many classes
+occur. The full set counts maps, as in
+Theorem~\ref{cor:sheetcount}. Its finite image in homology
+distinguishes membership in a list of individual classes from
+membership in their convex hull. Proposition~\ref{srf:movingfail}
+exhibits a strict difference between these last two tests.
+\end{remark}

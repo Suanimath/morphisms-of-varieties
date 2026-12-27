@@ -1,0 +1,401 @@
+\section{When the whole scheme belongs to a bounded family}
+\label{cor:formaltable}
+\roadmap{What uniform bound on the schemes of maps forces all infinitesimal coefficients to descend to one finite extension?}
+{We count associated points with their local torsion lengths and prove strict growth under proper closed embeddings. A field test on every local Artin ring then gives equations in a fixed finite-dimensional space. We finally filter the coefficient extension by infinitesimal order to isolate the extra symmetries possible in characteristic $p$.}
+
+A first-order test like Theorem~\ref{cor:wholecriterion}
+uses linearization of a finite group in characteristic zero.
+Even the automorphism $t\mapsto t/(1+t)$ of a formal disc
+can have order $p$ and identity tangent in characteristic
+$p$. We give a criterion which keeps every infinitesimal
+order. In return the numerical condition on the morphism
+scheme itself will involve no jet scheme. We continue with
+the normal projective varieties and the fields in
+Section~\ref{cor:postables}.
+
+\subsection{Counting associated points with multiplicity}
+
+A strictly larger closed subscheme may have exactly the
+same support and even the same generic multiplicities.
+We need a measure that also records growth along embedded
+components. For a scheme $Z$ of finite type over $k$ put
+\[
+ a_i(Z)=\sum_{\substack{z\in\operatorname{Ass} Z\\
+                             \dim\overline{\{z\}}=i}}
+    \operatorname{length}_{\mathcal O_{Z,z}}
+            H^0_{\mathfrak m_z}(\mathcal O_{Z,z}) .
+\]
+Here $H^0_{\mathfrak m}$ consists of elements killed by
+some power of the maximal ideal. The sum is finite. For
+a reduced scheme $a_i$ counts irreducible components of
+dimension $i$. An embedded point can contribute to $a_i$
+even when it is strictly contained in a component of
+larger dimension.
+
+\begin{lemma}\label{cor:asslength}
+For a nonisomorphic closed immersion $Z'\hookrightarrow Z$
+of finite type schemes of dimension at most $m$, the vector
+$(a_m,\ldots,a_0)$ strictly increases from $Z'$ to $Z$
+in lexicographic order. In a finite type family over a
+finite type base these vectors, padding by zeroes, range
+over a finite set on the geometric fibres. Here the
+dimensions for each geometric fibre are taken over its
+own algebraically closed field.
+\end{lemma}
+
+\begin{proof}
+For the first assertion let $\mathcal I$ be the nonzero
+ideal and $i$ the dimension of its support. Above dimension
+$i$ the local rings in question agree. At a point of
+dimension $i$ the stalk of $\mathcal I$ has finite length.
+The exact sequence with this kernel stays exact on taking
+maximal-ideal torsion. Indeed a lift of a torsion element
+is itself torsion, since a sufficiently high power sends
+it into the kernel. The lengths therefore increase by
+the lengths of these stalks, with a strict increase
+somewhere.
+
+For the second assertion take finitely many affine charts.
+It suffices to bound the sum of the lengths on each chart.
+For a short exact sequence of coherent modules this sum
+for the middle term is bounded by the sum of those for the
+two outer terms, by left exactness of maximal-ideal torsion
+at every stalk. We may work over a reduced integral base
+and prove boundedness over a nonempty open, using Noetherian
+induction. On the geometric generic fibre a prime filtration
+of the coordinate ring has factors the coordinate rings of
+integral closed subschemes. This finite list of equations,
+modules and maps descends to a finite extension of the
+generic field. After normalization over a base open, spread
+it out. Shrinking further makes it exact and the successive
+quotients flat with geometrically integral fibres, by
+generic flatness and spreading out geometric integrality
+\cite{pw:primefiltr}. Indeed exactness can be checked by
+removing the images of the supports of the finitely many
+error modules. Their constructible images miss the generic
+point. The filtration now remains exact on fibres, each
+factor contributing one. The open reached by this procedure
+lies over a nonempty open of the original base by finite
+dominance, which is enough for the induction. The uniform
+dimension bound follows already from finite type.
+\end{proof}
+
+\subsection{Descent of all infinitesimal coefficients}
+
+We now translate a lifting problem on the entire normal
+source into a field membership test on the generic fibre
+over an Artin ring. For a local Artin $k$-algebra $A$ with
+residue field $k$
+and finite $L/K$ in $\Omega$, a member
+$g\in\mathcal R_L(A)$ gives a homomorphism
+\[
+                         g^\#:K\to L\otimes_k A .
+\]
+It is defined at the generic point because the closed
+member is dominant and a lift of a unit modulo a nilpotent
+ideal is a unit. Call the coordinates of all $g^\#x$,
+$x\in K$, in any $k$-basis of $A$ its coefficients.
+The field they generate over $K$ is independent of the
+basis. Define $E_{\rm form}$ as their compositum for
+\emph{all} $L,A,g$. In particular $L_*\subseteq E_{\rm form}$
+when the least simultaneous cover exists, and in general
+$D_*\subseteq E_{\rm form}$.
+
+\begin{lemma}\label{cor:formaldesc}
+If $K\subseteq M\subseteq L$ are as above, then
+$g\in\mathcal R_L(A)$ descends to $\mathcal R_M(A)$
+if and only if $g^\#K\subseteq M\otimes_k A$. It suffices
+to test field generators. For any two finite extensions
+$M_1,M_2$ in a common finite $L$, one has
+\[
+           \mathcal R_{M_1}\cap\mathcal R_{M_2}
+                      =\mathcal R_{M_1\cap M_2}
+                          \quad\text{inside }\mathcal R_L
+\]
+as closed subschemes.
+\end{lemma}
+
+\begin{proof}
+Testing generators suffices since any denominator used
+in the field has nonzero residue. The condition on the
+residues gives descent of the closed member by
+Theorem~\ref{cor:perfectquot}. Let $r:S_L\to S_M$ be
+the projection. Cover $S_M$ by affine opens $U$ on
+which the descended closed member lands in affine opens
+of $Y$. The same target opens contain the corresponding
+images from $r^{-1}U$ over $A$. For their coordinate
+functions use the equality inside $L\otimes_k A$
+\[
+   \big(\mathcal O_{S_L}(r^{-1}U)\otimes_k A\big)
+        \cap(M\otimes_k A)=\mathcal O_{S_M}(U)\otimes_k A .
+\]
+It follows coefficient by coefficient by normality and
+finiteness. The local maps thus descend, and the equations
+and compatibility hold by injectivity on functions.
+For the intersection statement apply this test to all
+local Artin rings. Such tests determine the ideals of
+closed subschemes, by taking the Artin quotients at every
+closed point and using Krull intersection.
+\end{proof}
+
+\begin{theorem}\label{cor:formalbound}
+For all surjections from normal projective sources to $Y$,
+the following are equivalent.
+\begin{enumerate}
+\item The schemes $\mathcal R_f$ occur among the fibres
+of a single finite type family over a finite type base.
+\item Their dimensions and $\sum_i a_i(\mathcal R_f)$
+are uniformly bounded.
+\item $E_{\rm form}$ is finite over $K$.
+\item There exists a finite $E/K$ such that for every
+finite $L/E$ the closed immersion
+$\mathcal R_E\to\mathcal R_L$ is an isomorphism.
+\end{enumerate}
+When these hold the least $E$ is $E_{\rm form}$, and
+the entire scheme for a finite marked field $L$ is
+already that for $L\cap E_{\rm form}$. If the least
+extension is separable only finitely many isomorphism
+types occur.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{cor:asslength} gives (2) from (1). Under (2)
+choose a maximizing vector for the finite maps, and let $E$
+be its field. The first part of the lemma gives (4).
+Every coefficient obtained on any $L$ can also be obtained
+on $LE$, by pullback. Hence (4) puts them all in $E$,
+proving (3). Conversely if (3) holds, apply
+Lemma~\ref{cor:formaldesc} to all local Artin tests.
+Every such map on $S_L$ descends to $S_{L\cap E_{\rm form}}$.
+This proves the entire scheme assertion, (4) and minimality.
+
+It remains to prove (1) from (3). The argument of
+Theorem~\ref{cor:posredcriterion} produced sets in finitely
+many charts. We must now control the ideals and their
+compatibility on overlaps. Take
+$Z=\mathcal R_{E_{\rm form}}$, now possibly nonreduced.
+On a finite affine open cover of $Z$ use field generators
+of $K/k$ and represent their images under the universal
+morphism by fractions $N_i/D_i$ with entries in
+$E_{\rm form}\otimes_k\mathcal O_Z$ on the charts. These
+charts exist even in the presence of nilpotents. At the
+generic source point above a given closed parameter a
+denominator is invertible if its
+residue is nonzero. A presentation by such a fraction
+extends to a neighbourhood, and one shrinks the parameter
+open to keep the residue nonzero at each generic source
+point in the chart.
+
+For an intermediate $M$ the equations
+\[
+           N_i\otimes D_i-D_i\otimes N_i=0
+                  \quad\text{in } E_{\rm form}\otimes_M
+                                              E_{\rm form}
+\]
+on parameters, read with their coefficient functions, now
+define $\mathcal R_M$ as a closed subscheme of $Z$ locally.
+Indeed after evaluation in $A$ the target of the equation
+is tensored over $k$ with $A$. Dividing by the two units
+gives exactly membership in $M\otimes_k A$ by expanding
+in an $M$-basis containing $1$. Apply
+Lemma~\ref{cor:formaldesc}. As before the equations on each
+chart range through linear subspaces of a single finite
+dimensional span of functions.
+
+To glue these charts without changing the nilpotents,
+take the product, one factor per chart, of the finite
+unions of Grassmannians of spaces of equations. The
+universal subspaces define ideals on the charts. On each
+overlap let $\mathcal I,\mathcal J$ be the two ideals
+and impose equality
+on fibres. Stratify the parameter base so that the
+quotients by $\mathcal I,\mathcal J$ and $\mathcal I+\mathcal J$
+on the overlaps are flat there, using generic flatness
+and induction. On each stratum the modules
+$(\mathcal I+\mathcal J)/\mathcal I$ and
+$(\mathcal I+\mathcal J)/\mathcal J$ commute with taking
+fibres by these exact sequences. Their vanishing on fibres
+is a constructible condition, by projecting their supports.
+Stratify the allowed loci into finitely many locally closed
+pieces. After restriction the modules vanish by Nakayama,
+so the ideals agree on overlaps as sheaves. Glue the
+families and take their finite disjoint union. All the
+parameter choices associated with actual $M$ have been
+retained. This proves (1) by Stein reduction. Finally
+a finite separable extension has only finitely many
+intermediate fields.
+\end{proof}
+
+This argument with all Artin rings also works in
+characteristic zero. There Theorem~\ref{cor:wholecriterion}
+identifies the least field with $E_1$ whenever finite.
+The lengths in the criterion include embedded points.
+Counting just the multiplicity at the generic point of
+each irreducible component would omit the possible growth
+of embedded infinitesimal structure.
+
+\subsection{What the higher coefficients can add}
+
+Characteristic $p$ presents two separate questions. One
+concerns new coefficients under purely inseparable source
+extensions. The other concerns new separable coefficients
+of higher order. Perfection removes the first ambiguity
+when studying the second.
+
+For $j\ge0$ let $E_j$ be the field defined like $E_{\rm form}$
+but using all local Artin rings with
+$\mathfrak m_A^{j+1}=0$. Thus $E_0=D_*$, and
+$E_{\rm form}=\bigcup_j E_j$. For $E_1$ it suffices to
+use the dual numbers, including constant lifts. Indeed
+every square-zero maximal ideal is a vector space, and
+linear functionals recover its coefficients by maps to
+the dual numbers. Write $E_\infty=E_{\rm form}$ and
+$E^{\rm perf}$ for the purely inseparable closure of a
+field $E$ in $\Omega$.
+
+\begin{proposition}\label{ps:radformal}
+Fix $0\le j\le\infty$ and let $D_j=E_j\cap K^{\rm perf}$.
+For a finite purely inseparable extension $K'/K$, the
+following conditions are equivalent.
+\begin{enumerate}
+\item For every finite $L/K'$ and every finite purely
+inseparable $M/L$, the map $\mathcal R_L\to\mathcal R_M$
+induces a bijection on $A$-points for every Artin ring
+of the indicated order.
+\item $D_j\subseteq K'$.
+\end{enumerate}
+At $j=\infty$, condition (1) is equivalent to the closed
+immersions being isomorphisms. Thus there is a least
+finite radicial change of target for this form of stability
+if and only if $D_j/K$ is finite. Its field is $D_j$.
+\end{proposition}
+
+\begin{proof}
+Each $E_j$ is stable under $H=\operatorname{Aut}(\Omega/K)$
+by change of marking. The orbit polynomial argument of
+Section~\ref{cor:posjoints} shows $E_j/D_j$ is Galois.
+If $D_j\subseteq K'$, each coefficient of a test on $S_M$
+is separable over $L$ and lies in the purely inseparable
+extension $M/L$. Thus it lies in $L$, giving (1) by
+Lemma~\ref{cor:formaldesc}.
+
+Conversely take any such test, initially defined over
+a finite field extension $M_0/K$. Form $M=M_0K'$ and
+let $L$ be the maximal separable subextension of $M/K'$.
+By (1) the test pulled back to $S_M$ descends to $S_L$.
+Every coefficient is therefore separable over $K'$, so
+$E_jK'/K'$ is separable and $D_j\subseteq K'$. For all
+orders together, isomorphism follows by testing the
+ideals of the closed immersions on the Artin quotients
+of the local rings at closed points.
+\end{proof}
+
+At $j=0$ this recovers Theorem~\ref{ps:radstable}, with
+$D_0=K^\sharp$. The normalization in $D_\infty$ when finite
+stabilizes the fibres under the specified changes of source.
+It need not control arbitrary separable extensions by
+this argument.
+
+\begin{proposition}\label{cor:formalpro}
+For every $j\ge1$ the group
+$\operatorname{Gal}(E_j^{\rm perf}/E_1^{\rm perf})$ is
+pro-$p$, nilpotent of class at most $j-1$ and of exponent
+dividing $p^{\lceil\log_p j\rceil}$. Consecutive factors
+of this filtration are central and killed by $p$. In particular
+\[
+        \operatorname{Gal}(E_{\rm form}^{\rm perf}/E_1^{\rm perf})
+\]
+is pro-$p$, without a finiteness hypothesis.
+
+Over $\mathbb C$ the same reasoning gives $E_{\rm form}=E_1$
+even for infinite extensions. There \eqref{cor:firstjetfield}
+gives $E_1$ and every finite marked field $L$ satisfies
+$\mathcal R_L=\mathcal R_{L\cap E_1}$ under pullback.
+\end{proposition}
+
+\begin{proof}
+Put $H_j=\operatorname{Aut}(\Omega/E_j)$. The coefficient
+fields are $H$-stable, so these are closed normal subgroups
+of $H$, with fixed fields $E_j^{\rm perf}$ in characteristic
+$p$. Work on a finite normal extension $L/K$ in $\Omega$,
+allowing inseparability. Each element of $H_1$ restricts to
+a deck transformation acting on $\mathcal R_L$. It fixes
+every closed point and every tangent vector, since it fixes
+the corresponding coefficients.
+
+More generally, for $\sigma\in H_1$ membership in $H_i$ is
+equivalent to inducing the identity modulo $\mathfrak m^{i+1}$
+on every local ring of $\mathcal R_L$ at a closed point, for
+\emph{all} finite normal $L/K$. Indeed a map over a local
+Artin ring is determined by its generic coefficients. The
+closed member is determined by its function field map, and
+over affine opens restriction to $L\otimes_k A$ is injective
+on functions. Acting trivially on all tests of order $i$
+therefore means exactly fixing their coefficients. Such
+tests factor through the stated local quotients, which are
+themselves test rings. Any test on an arbitrary finite
+extension can be pulled back to a finite normal enlargement
+without changing its coefficients.
+
+On any of these local rings, write $D_\sigma=\sigma-1$ for
+the difference as a $k$-linear operator. For $\sigma\in H_i$
+one has
+\[
+          D_\sigma(\mathfrak m^r)\subseteq
+                    \mathfrak m^{r+i}\qquad(r\ge1)
+\]
+by expanding products. For $\rho\in H_l$ the difference
+$\sigma\rho-\rho\sigma=D_\sigma D_\rho-D_\rho D_\sigma$
+therefore raises order by at least $i+l$. Composition with
+inverses preserves the filtration. Moreover
+$\sigma^p-1=D_\sigma^p$ raises order by at least $pi$.
+Since these automorphisms fix $k$ and the residue field
+is $k$, it follows that
+\[
+                  [H_i,H_l]\subseteq H_{i+l},\qquad
+                  H_i^p\subseteq H_{pi}\qquad(i,l\ge1).
+\]
+In particular $H_i/H_{i+1}$ is central in $H_1/H_{i+1}$
+and killed by $p$. This proves the bounds and the pro-$p$
+assertion for $H_1/H_j$. Taking the inverse limit gives the
+assertion for $E_{\rm form}$.
+
+In characteristic zero every element of the finite deck
+group acting trivially to first order acts trivially on all
+higher local quotients. Indeed the first possible nonzero
+difference at a given order is multiplied by the order of
+the element upon iteration. Thus $H_1$ fixes all coefficients.
+To identify $E_1$ there, a point with marking $\sigma$
+contributes $\sigma K$, and changing the marking back by
+$\sigma^{-1}$ identifies the derivative coefficients with
+the $\sigma(Dx)$ in \eqref{cor:firstjetfield}. Conversely
+one realizes each such coefficient on a finite normal
+extension as in Theorem~\ref{cor:wholecriterion}. Apply
+Lemma~\ref{cor:formaldesc} for the last assertion.
+\end{proof}
+
+\begin{corollary}\label{ps:finitetrunc}
+Suppose $[G:H]<\infty$ and $E_1/K$ is finite. Then
+$E_j/K$ is finite for each fixed $j$. The schemes
+$\mathcal R_f$ belong to a single finite type family
+if and only if the integers $[E_j:K]$ are bounded as
+$j\to\infty$.
+\end{corollary}
+\begin{proof}
+Consider finite normal fields $L/K$ containing $E_1$.
+They are cofinal among all finite marked fields. Since
+$E_1$ contains $D_*$, the set of closed points is fixed
+and finite. All tangent vectors descend to $E_1$ by
+Lemma~\ref{cor:formaldesc}. Thus the embedding dimensions
+are bounded by a common integer $d$. At each closed point
+the quotient by the $(j+1)$st power of the maximal ideal
+has length at most $\binom{d+j}{d}$, by counting monomials.
+Under field enlargement these lengths are nondecreasing.
+Choose $L$ maximizing their sum at the fixed order $j$.
+All subsequent closed immersions induce isomorphisms on
+these quotients, by equality of lengths. Therefore every
+test of order $j$ descends to this $L$ after a common
+enlargement. This gives $E_j\subseteq L$. The final
+equivalence follows from $E_{\rm form}=\bigcup_j E_j$
+and Theorem~\ref{cor:formalbound}.
+\end{proof}

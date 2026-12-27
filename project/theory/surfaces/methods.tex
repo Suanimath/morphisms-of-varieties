@@ -1,0 +1,697 @@
+\section{Finite actions detected by pullback}
+\label{srf:finite}
+\roadmap{How much of a finite action can we recover from the pullback of its
+quotient map?}{The image of pullback is the invariant subspace, and averaging over
+a coset translates the condition on pullbacks into a trace
+identity. We distinguish the order of a geometric generator from
+the order of its cohomological action. The two surface manuscripts
+then supply a common test using the lattice and the fixed curves of
+an involution.}
+
+For a connected complex projective variety $V$, write
+\[
+ A_V=\ker\bigl(\operatorname{Aut}(V)\longrightarrow
+                  \operatorname{GL}(H^*(V,\mathbb Q))\bigr),
+\]
+using $u\mapsto (u^{-1})^*$ when a left action is wanted.  A quotient
+$\pi\colon S\longrightarrow T=S/G$ carries three distinct pieces of
+information.  They are the subgroup $G\subset\operatorname{Aut}(S)$, the
+representation on the cohomology of $S$, and the identification of the
+quotient with a specified target.  In this section all finite group actions
+are faithful and cohomology is rational unless specified otherwise.  We
+start with statements valid independently of dimension and of $K^2$.
+
+\begin{proposition}[A test using a whole coset]
+\label{srf:coset}
+Suppose that $S$ is smooth and projective. Let
+$u\in\operatorname{Aut}(S)$ and put $W=\pi^*H^*(T)$. Write
+\[
+ L(v)=\sum_j(-1)^j\operatorname{Tr}(v^*|H^j(S)).
+\]
+If $(\pi u)^*=\pi^*$, then
+\[
+ \sum_{g\in G} L(gu)=\sum_{g\in G}L(g)=|G|e(T).
+\]
+If $u$ and $G$ generate a finite group, the left side is the sum of
+the Euler characteristics of the corresponding fixed loci. If $G$
+acts freely and $e(S)\ne0$, every such coset contains an element
+with a fixed point. Under these last two assumptions, freeness of
+the entire generated group forces $u\in G$.
+\end{proposition}
+
+\begin{proof}
+Finite quotient cohomology identifies $W$ with $H^*(S)^G$. Indeed,
+a finite map has no higher direct images of the constant sheaf over
+$\mathbb Q$, and taking invariants on the direct image gives the constant
+sheaf, as the fibres are single orbits. Taking invariants is exact.
+The projector $P_G=|G|^{-1}\sum g^*$ has image $W$.
+The hypothesis is precisely $u^*P_G=P_G$. Taking alternating traces
+gives the identity because $(gu)^*=u^*g^*$. The finite-order
+topological Lefschetz formula identifies each trace sum with the
+Euler characteristic of the fixed locus, for instance by
+equivariant triangulation and subdivision. For the last assertions
+only the implication from nonzero Lefschetz number to existence of
+a fixed point is needed. Under freeness of $G$ the sum is
+$e(S)\ne0$, so some $gu$ fixes a point. If the entire group acts
+freely then $gu=1$.
+\end{proof}
+
+The identity $u^*P_G=P_G$ gives a test degree by degree.  For an
+involution $s$, $P_{\langle s\rangle}=(1+s^*)/2$. More generally the
+fixed subspace determines this projector when the acting group preserves a
+perfect pairing, since its kernel is the orthogonal complement. Thus two
+finite quotients of the same smooth projective source with the same
+pullback image have the same averaging projector.  When the groups have
+order two this recovers the involutions on cohomology, leaving a possible
+difference in $A_S$.  The equality of the pullback maps themselves also
+records the identification of the target.
+
+\begin{proposition}[Order and markings]
+\label{srf:mark}
+Let $a$ generate a cyclic subgroup of order $m$ and write
+$r=\operatorname{ord}(a^*|H^*(S))$.  Then
+$\langle a\rangle\cap A_S=\langle a^r\rangle$. Exactly
+$\varphi(m)/\varphi(r)$ generators of this fixed subgroup have the
+prescribed action $a^*$, with $\varphi(1)=1$.
+If $S$ is smooth and $H^{\rm odd}(S)=0$, then
+\[
+ r=\min\{k\geq 1:e(\operatorname{Fix}(a^k))=e(S)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+The assertion on generators follows from the surjection
+$(\mathbb Z/m)^\times\to(\mathbb Z/r)^\times$ by the Chinese remainder
+theorem. In the last assertion there are $e(S)$ eigenvalues,
+counted with multiplicity, because odd cohomology vanishes. All are
+roots of unity. Their sum can be $e(S)$ only when every eigenvalue
+is one. The finite-order action is semisimple, so the operator is
+the identity. The parity hypothesis matters. On a product of two
+elliptic curves the involution $(-1,1)$ acts nontrivially although
+the Euler numbers of the fixed locus and the whole surface are both
+zero.
+\end{proof}
+
+\subsection{A lattice and a trace test for surfaces}
+\label{srf:lattice}
+The two manuscripts use different values of $K_S^2$, but both
+exploit the same fact. When $p_g=q=0$, all of the rational
+cohomology action is detected on the divisor lattice. We compute
+the trace there by separating fixed curves from isolated points,
+keeping $K_S^2$ as a variable.
+
+For a smooth minimal surface $S$ of general type with $p_g=q=0$, let
+$k=K_S^2$.  Noether's formula gives $e(S)=12-k$ and $b_2(S)=10-k$.
+The exponential sequence and Poincar\'e duality identify
+$\operatorname{Num}(S)$ with the unimodular lattice
+$H^2(S,\mathbb Z)/\mathrm{tors}$.  The canonical vector is characteristic
+by adjunction.  Its orthogonal complement is negative definite.  The
+cohomological image embeds in the finite integral stabilizer of the
+canonical vector, and $1\leq k\leq 9$ already follows from minimality
+and the existence of an ample class.
+
+An involution $s$ has a disjoint union of smooth fixed curves $R$ and
+isolated points, say $b$ of them. The formulas used in both manuscripts
+\cite[pp.~4,15]{srf:K7} and \cite[pp.~5--7]{srf:FQ} take the form
+\begin{equation}\label{srf:involution}
+ b=4+K_SR,\qquad
+ \operatorname{Tr}(s^*|H^2(S))=2-R^2,\qquad
+ \operatorname{Tr}(s^*|H^0(S,2K_S))=1+K_SR .
+\end{equation}
+For clarity, the holomorphic Lefschetz contributions for $mK_S$ at
+a point of tangent eigenvalues $x,y$ and a fixed curve $D$ of normal
+eigenvalue $\lambda$ are, respectively,
+\begin{equation}\label{srf:local}
+ \frac{(xy)^m}{(1-x)(1-y)},\qquad
+ \lambda^m\left(\frac{mK_SD+1-g(D)}{1-\lambda}
+          -\frac{\lambda D^2}{(1-\lambda)^2}\right).
+\end{equation}
+These are the dimension-two terms of the equivariant index formula
+\cite[Theorem~4.6]{srf:AS}. For $m=0$ the curve term at $\lambda=-1$
+is $-K_SD/4$, and for $m=2$ it is $3K_SD/4$. Thus the trace on
+$\mathcal O_S$ gives $1=(b-K_SR)/4$. For $2K_S$ the higher
+cohomology vanishes by Kawamata--Viehweg vanishing since $K_S$ is
+big and nef, so the trace on sections equals $(b+3K_SR)/4$. Finally
+the topological sum is $b+e(R)=b-K_SR-R^2$. Removing the two unit
+contributions in degrees zero and four gives
+\eqref{srf:involution}. In particular
+\[
+ s\in A_S\ \Longleftrightarrow\ R^2=k-8,\qquad
+ K_SR\leq k,
+\]
+using $h^0(2K_S)=1+k$.  There is no base-point-freeness assumption here.
+
+
+\section{Quasi-\'etale quotients with Du Val singularities}
+\label{srf:quotients}
+\roadmap{Which finite actions on surfaces with $p_g=q=0$ can be free in
+codimension one with only Du Val quotient singularities?}{We leave the canonical square unspecified and average local
+Lefschetz contributions over the generators of each cyclic
+subgroup. Orbit counts determine a necessary list of singularity
+configurations. For a given target the converse requires lifting
+classes in the exceptional lattice to line bundles and checking the
+irregularity of the resulting cover.}
+
+We now impose a geometric condition in place of fixing the canonical square.
+The group is free away from finitely many points, and $T=S/G$ has only
+Du Val singularities.  In particular, a nontrivial local stabilizer is a
+finite subgroup of $\mathrm{SL}_2(\mathbb C)$. Indeed, there are no
+pseudoreflections, and the pullback of a local generator of the Cartier
+canonical bundle of $T$ is a nowhere vanishing two-form off the origin.
+It extends as a generator across the origin, so the determinant is one.
+This condition will be removed for a specified branch divisor in
+Section~\ref{srf:ramified}.
+
+\begin{theorem}[Necessary list and cohomological kernels]
+\label{srf:table}
+Let $S$ be a smooth complex minimal surface of general type with $p_g=q=0$.
+Suppose $1\ne G\subset\operatorname{Aut}(S)$ is finite and satisfies
+the preceding two conditions.  Then $G$ is abelian. Write
+$d=|G|$, $t=K_T^2$, and $C_j=\mathbb Z/j\mathbb Z$.
+One has $K_S^2=dt$.  The possibilities satisfy the following table,
+where the last column is the subgroup of $G$ acting trivially on
+$H^*(S)$, and $G[2]$ denotes its subgroup killed by two.
+\[
+\begin{array}{c|c|c|c|c}
+G&t&\operatorname{Sing}(T)&b_2(T)&G\cap A_S\\ \hline
+ C_2&1,2,3,4&4A_1&6-t&G\ (t=4),\ 1\ (t<4)\\
+ C_3&1,2,3&3A_2&4-t&G\ (t=3),\ 1\ (t<3)\\
+ C_4&1,2&2A_3+A_1&3-t&G[2]\ (t=2),\ 1\ (t=1)\\
+ C_2^2&1,2&6A_1&4-t&G\ (t=2),\ 1\ (t=1)\\
+ C_5&1&2A_4&1&1\\
+ C_6&1&A_5+A_2+A_1&1&1\\
+ C_4\times C_2&1&2A_3+2A_1&1&G[2]\\
+ C_3^2&1&4A_2&1&G
+\end{array}
+\]
+This is a list of restrictions. It makes no existence assertion for
+each row. The only additional numerical row, $C_2^3$ with $7A_1$ and
+$t=1$, is excluded using \cite[Theorem~1.1]{srf:CS}.
+\end{theorem}
+
+\begin{proof}
+Let $W\to T$ be the minimal resolution. The quotient is unramified in
+codimension one and the resolution is crepant.  Thus $K_T$ is Cartier,
+nef and big, $K_W^2=t$, and $d\mid K_S^2\leq9$.
+The resolution has $p_g=q=0$, since the singularities are rational and
+the invariant summand of the direct image of $\mathcal O_S$ is
+$\mathcal O_T$.
+
+For $g$ of order $r>1$, let $N_r$ be its number of fixed points.
+At each such point the eigenvalues are $\zeta,\zeta^{-1}$ with $\zeta$
+primitive of order $r$. Local linearization implies primitivity.
+The Lefschetz number on $\mathcal O_S$ is one, so a fixed point exists.
+Average \eqref{srf:local} for $m=0$ over all generators of
+$\langle g\rangle$.  These generators have the same fixed set.
+Writing $\xi=\exp(2\pi i/r)$ gives
+\[
+ 1=\frac{N_r}{\varphi(r)}
+       \sum_{(a,r)=1}\frac1{(1-\xi^a)(1-\xi^{-a})},\qquad
+ N_r=\frac{12}{r\prod_{p\mid r}(1+1/p)} .
+\]
+For the sum, the logarithmic derivative of
+$(z^r-1)/(z-1)$ and its derivative at $z=1$ give the sum over
+$1\leq a<r$ as $(r^2-1)/12$. M\"obius inversion gives the primitive
+sum $r^2\prod_{p\mid r}(1-p^{-2})/12$. Thus
+\[
+ (N_2,N_3,N_4,N_5,N_6)=(4,3,2,2,1).
+\]
+The value for $r=7$ is nonintegral. If $N_r=1$, the original local
+formula forces $2-2\cos(2\pi a/r)=1$ for a primitive exponent $a$.
+This gives $r=6$, excluding $8$ and $9$.
+
+We check all nonabelian groups of order at most nine. In $S_3$ the
+normal subgroup of order three fixes exactly three points. On that
+set the residual involution must have a fixed point, since the set
+has odd cardinality. Such a point would have stabilizer $S_3$,
+whereas the only involution in $\mathrm{SL}_2(\mathbb C)$ is $-I$.
+This is impossible. If $d=8$, then $e(S)=4$ and
+\[
+ e(T)=\frac{4+4j+2(7-j)}8,
+\]
+where $j$ is the number of involutions. The dihedral group of order
+eight has $j=5$ and the quaternion group has $j=1$. Neither gives an
+integer.
+
+Every remaining local stabilizer is cyclic, since an abelian subgroup
+of $\mathrm{SL}_2$ is simultaneously diagonalizable here. For each
+nontrivial cyclic subgroup $B\subseteq G$ let $n_B$ be the number of
+orbits with stabilizer exactly $B$. Then
+\[
+ N_{|B|}=\sum_{C\supseteq B} n_C\frac{d}{|C|},
+\]
+where $C$ runs over cyclic subgroups. Each such orbit contributes
+$A_{|C|-1}$.  Descending on $|B|$ gives the third column. For example,
+in $C_4\times C_2$ the two cyclic subgroups of order four give one
+orbit each. They account for all four fixed points of their common
+involution. Each other involution gives one orbit. In $C_2^3$ one
+gets seven nodes, contradicting the bound of six disjoint $(-2)$-curves
+on the numerical Godeaux surface $W$ in \cite{srf:CS}.
+
+Contracting each exceptional tree removes its number of components from
+$b_2(W)=10-t$.  This gives the fourth column. Finally
+$g\in A_S$ precisely when $N_{|g|}=12-dt$ by
+Proposition~\ref{srf:mark}. This proves the last column.
+\end{proof}
+
+\begin{corollary}\label{srf:kernel}
+For these quotients every action is cohomologically faithful if
+$K_S^2\leq7$. An order-four action detected with order two can occur
+in the table only at $K_S^2=8$. The absence of fixed curves is essential
+for the first statement.
+\end{corollary}
+
+\begin{remark}
+The calculation specializes to the order-four quotient of a fake
+quadric in \cite[pp.~13--16]{srf:FQ}. The fake projective plane cases
+over three or four cusps have direct antecedents in
+\cite[Theorem~1.1]{srf:KeumQ} and \cite[Theorem~0.4]{srf:KeumC}.
+An order-eight automorphism of a fake quadric, if present, cannot
+satisfy both geometric conditions imposed here. The order-eight
+alternative of \cite[Theorem~1.2]{srf:FQ} is not thereby ruled out.
+\end{remark}
+
+\subsection{The quotient determines a finite lifting problem}
+\label{srf:roots}
+The preceding table describes possible local stabilizers. To
+recover a global cover of a fixed target we must realize their
+characters simultaneously. We first compute the numerical
+candidates from the exceptional curves and then locate the
+obstruction to representing them by torsion line bundles on the
+smooth locus.
+
+Fix a normal projective surface $T$ with only singularities
+$A_{r_i-1}$ and minimal resolution $W$ satisfying $p_g=q=0$.
+Let $U=T_{\rm reg}$, let $R\subset\operatorname{Num}(W)$ be the
+exceptional lattice and set
+\[
+ \overline R=(R\otimes\mathbb Q)\cap\operatorname{Num}(W),\quad
+ D=\overline R/R,\quad F=\operatorname{Pic}(W)_{\rm tors},\quad
+ M=\operatorname{Pic}(U)_{\rm tors}.
+\]
+Here $D$ is a group of numerical classes. An actual cover requires a
+lift to line bundles.
+
+\begin{lemma}\label{srf:pic}
+There is a natural exact sequence
+\begin{equation}\label{srf:picseq}
+       0\longrightarrow F\longrightarrow M
+        \stackrel{\rho}{\longrightarrow} D\longrightarrow0.
+\end{equation}
+In the discriminant group
+$R^\vee/R=\bigoplus_i\mathbb Z/r_i$, the subgroup $D$ is isotropic
+for the quadratic form
+\[
+ q_R((a_i))=-\sum_i\frac{r_i-1}{r_i}a_i^2\pmod{2\mathbb Z}.
+\]
+The restrictions to local links of a class in $M$ are the coordinates
+of $\rho$ in this inclusion, up to the choices of local generators.
+\end{lemma}
+
+\begin{proof}
+Restriction identifies $\operatorname{Pic}(U)$ with
+$\operatorname{Pic}(W)$ modulo the free group on the exceptional
+curves. This group injects into $\operatorname{Num}(W)$ by negative
+definiteness, so $F$ survives. The remaining quotient is
+$\operatorname{Num}(W)/R$, whose torsion is $D$. A lift of a torsion
+element through a finite kernel is torsion. Orthogonality to $K_W$
+and characteristic parity make $\overline R$ even.
+For a chain $E_1,\ldots,E_{r-1}$ the class
+$r^{-1}\sum_{j=1}^{r-1}jE_j$ generates the discriminant group and
+has square $-(r-1)/r$.
+
+For the local assertion take a closed regular neighbourhood of one
+exceptional tree, with boundary its lens-space link. The neighbourhood
+retracts onto the tree. The map from relative to absolute second
+integral cohomology is its intersection matrix by duality, with
+cokernel the second cohomology of the link. A line bundle maps to its
+degrees on the components, modulo that matrix. The Bockstein on the
+link identifies finite-order characters with these Chern classes
+because its first and second rational cohomology vanish. This also
+identifies the restrictions with the local monodromies.
+\end{proof}
+
+\begin{theorem}[Existence, counting and the marking]
+\label{srf:splitting}
+Assume in addition that $W$ is minimal of general type, and choose
+a row of Theorem~\ref{srf:table} with the indicated $t$ and singularities.
+Write $\widehat G=\operatorname{Hom}(G,\mathbb C^\times)$. A connected
+smooth $G$-Galois cover $S\to T$ that is \'etale over $U$ exists
+if and only if
+\[
+ D\simeq\widehat G,\qquad D\longrightarrow\mathbb Z/r_i
+ \text{ is onto for each }i,\qquad
+ \eqref{srf:picseq}\text{ splits}.
+\]
+Here the type of the deck group is specified. When the conditions hold,
+the isomorphism classes of such covers over the fixed $T$, without a
+chosen identification of the deck group, form a torsor under
+$\operatorname{Hom}(D,F)$. In particular their number is
+\[
+                |\operatorname{Hom}(D,F)|.
+\]
+A chosen identification of the deck group multiplies this number by
+$|\operatorname{Aut}(G)|$. If the target marking is also forgotten, take
+orbits by $\operatorname{Aut}(T)$ on the corresponding set. Every
+source is minimal of general type with $K_S^2=dt$ and
+$\chi(\mathcal O_S)=1$. The condition $q(S)=0$ will be addressed
+separately in Proposition~\ref{srf:regular}.
+\end{theorem}
+
+\begin{proof}
+Normality and projectivity of $T$ give
+$H^0(U,\mathcal O_U^\times)=\mathbb C^\times$.
+Kummer theory and comparison give
+\[
+ \operatorname{Pic}(U)[n]\simeq H^1(U,\mu_n)
+ \simeq \operatorname{Hom}(\pi_1(U),\mu_n)
+\]
+compatibly with characters of finite covers \cite{srf:Kummer}.
+A connected abelian
+cover of $U$, up to isomorphism over $U$, corresponds to a subgroup
+$H\subseteq M$ isomorphic to $\widehat G$. Indeed, a surjection from
+the fundamental group to $G$ dualizes to an injection of its character
+group. Two such injections have the same image exactly when they
+differ by an automorphism of the character group.
+Normalize $T$ in the resulting extension. At a singular point of order
+$r_i$ let $s_i$ be the size of the projected character group.
+The local model at any point over it is
+\[
+ \mathbb C^2/\mu_{r_i/s_i}\longrightarrow\mathbb C^2/\mu_{r_i},
+ \qquad \zeta(x,y)=(\zeta x,\zeta^{-1}y).
+\]
+This follows from the simply connected punctured ball and its cyclic
+quotient. The normalization is smooth there precisely when $s_i=r_i$.
+
+For a smooth cover the invariants follow without assuming regularity.
+One has $K_S=\pi^*K_T$ and
+\[
+ e(S)=d\left(e(T)-\sum_i(1-1/r_i)\right)
+     =d\left(12-t-\sum_i(r_i-1/r_i)\right)=12-dt,
+\]
+where the final equality is checked directly in each row.
+Noether's formula gives $\chi(\mathcal O_S)=1$. We claim that
+$\rho|_H$ is injective, or equivalently that the inertia groups generate
+$G$. The proof uses only the local projections and isotropy.
+
+Every cyclic row has a local order $d$, forcing generation.
+For $G=C_2^2$ the image of $H$ in $D$ is a binary code whose union
+of supports covers all six coordinates. Each nonzero word has weight
+four by isotropy, so this image has dimension at least two. For
+$G=C_3^2$ a word supported on all four coordinates would violate
+isotropy, so the image also has dimension at least two. For
+$G=C_4\times C_2$ a proper image projecting onto both order-four
+coordinates would be cyclic of order four. A generator would then
+have odd entries at the two $A_3$ points and nonzero entries at both
+nodes, giving square $-5/2$ modulo $2\mathbb Z$, which is impossible.
+
+We verify $|D|\leq d$. For $4A_1$ an isotropic binary word has
+weight zero or four. For $6A_1$ all nonzero words have weight four.
+If the code has dimension $a$, the sum of word weights is both
+$4(2^a-1)$ and at most $6\cdot2^{a-1}$ when $a>0$, so $a\leq2$.
+For $3A_2$ and $4A_2$ the dimension over $\mathbb F_3$ is at most
+half the number of coordinates, rounded down, by nondegeneracy.
+For $2A_3+A_1$ the only isotropic element of exact order two is
+$(2,2,0)$, so the group is cyclic of order at most four.
+In each remaining row $|R^\vee/R|=d^2$ and the bound follows from
+$D\subset D^\perp$. Hence $\rho|_H$ is an isomorphism to $D$,
+giving a splitting. Conversely a splitting gives exactly such an $H$,
+and surjective local projections ensure smoothness.
+Two splittings differ by a homomorphism to $F$ and have the same image
+only when identical. Since the deck group is abelian, conjugation by
+an automorphism over $T$ does not change a marking. This proves the
+counts and the target-orbit statement.
+\end{proof}
+
+\begin{corollary}[Rank one and the Campedelli root]
+\label{srf:rankone}
+When $b_2(T)=1$, the first two tests of Theorem~\ref{srf:splitting}
+are automatic. If $|F|$ is coprime to $d$, the cover exists and is unique
+over $T$ without a deck marking. In particular, for $2A_3+A_1$ with
+$t=2$, orient the two chains so that
+\[
+ B=\sum_{j=1}^2(E_{j1}+2E_{j2}+3E_{j3})+2N
+\]
+is numerically divisible by four. The remaining test is the existence
+of $L\in\operatorname{Pic}(W)$ with $4L\sim B$. When it holds there
+are $|\operatorname{Pic}(W)[4]|$ covers over $T$. For a fixed cover
+both generators of the deck group have the same nontrivial action on
+cohomology.
+\end{corollary}
+
+\begin{proof}
+Here $\overline R=K_W^\perp$. The canonical vector is primitive, since
+$t\in\{1,2,3\}$. Unimodularity gives
+$|\det(\overline R)|=t$, so
+$|D|^2=\prod_i r_i/t=d^2$. We check the possible projections.
+In $3A_2$ and $4A_2$ isotropic words of nonzero weight have weight
+three. In the latter case a two-dimensional isotropic subspace cannot
+be supported on just three positions. In $2A_4$ a nonzero isotropic
+word must have both entries nonzero. In $A_5+A_2+A_1$ an isotropic
+element of order six must project with orders $6,3,2$, as is seen on
+its order-two and order-three parts. In $2A_3+A_1$ a generator of order
+four is $(\pm1,\pm1,1)$, up to choices of generators.
+In $2A_3+2A_1$ the isotropic vectors killed by two have the form
+$(2a,2b,c,c)$ with $a+b+c=0$ in $\mathbb F_2$. Thus $D$ has type
+$C_4\times C_2$, contains all four of these vectors and has full
+projection to both nodes. An order-four isotropic vector must be odd
+in both order-four coordinates, giving the other projections.
+
+Coprimality gives the unique splitting by primary decomposition.
+For $2A_3+A_1$ reversal of a chain changes the sign of its generator.
+Fix $(1,1,1)$ and lift $B/4$ numerically to $L_0$. A splitting exists
+exactly when $4L_0-B$ vanishes in $F/4F$. Each splitting has one
+lift of this chosen generator of order four. This proves the root
+description and recovers \cite[Theorem~4.4]{srf:FQ} together with
+Proposition~\ref{srf:regular} below. The action has order two by
+Theorem~\ref{srf:table}.
+\end{proof}
+
+\begin{corollary}\label{srf:h1}
+For every cover in Theorem~\ref{srf:splitting}, the map
+$\pi_1(S)\to\pi_1(T)$ on topological fundamental groups is surjective.
+In particular the same holds on integral first homology.
+\end{corollary}
+
+\begin{proof}
+The map $\pi_1(U)\to\pi_1(T)$ is onto, because locally $T$ is obtained
+by adjoining cones on connected links. The images of the local link
+groups in the deck group generate $G$, as proved above. Multiplying
+a loop by suitable conjugates of link loops kills its monodromy without
+changing its image in $\pi_1(T)$. It then lifts to a loop on $S$.
+\end{proof}
+
+\subsection{When regularity follows from the intersection form}
+The construction so far gives $\chi(\mathcal O_S)=1$. To infer
+$p_g=q=0$ we must still exclude holomorphic one-forms on the
+source. Such a form can produce an invariant class of square zero.
+We examine when the intersection form rules out that class, taking
+care over its field of definition.
+
+\begin{lemma}[An obstruction to irregularity]
+\label{srf:isotropy}
+Let a finite abelian group $G$ act on a smooth projective surface $S$.
+Suppose that $H^0(S,K_S)^G=0$. If $H^2(S,\mathbb R)^G$ has dimension
+one, then $q(S)=0$. If every character of $G$ has order in
+$\{1,2,3,4,6\}$, the weaker condition that $H^2(S,\mathbb Q)^G$
+contain no nonzero isotropic vector suffices.
+\end{lemma}
+
+\begin{proof}
+If $q>0$, choose a nonzero eigenform $\alpha\in H^0(S,\Omega^1_S)$.
+Then $[i\alpha\wedge\overline\alpha]$ is invariant, has square zero
+and pairs positively with a K\"ahler class. This proves the real
+assertion. Such a class need not be rational.
+
+For the rational assertion choose a character $\chi$ occurring on
+one-forms. The part belonging to $\chi$ and $\bar\chi$ comes from an
+abelian quotient $B$ of $\operatorname{Alb}(S)$. Indeed the projector
+onto the union of these characters belongs to $\mathbb Q[G]$ by the
+order condition. After clearing denominators, take the image of the
+corresponding endomorphism of the Albanese variety. The resulting map
+$S\to B$ is equivariant up to translations, which act trivially on
+cohomology. It pulls one-forms back injectively.
+
+If $\chi$ is real, all wedges of these forms vanish by the hypothesis
+on $K_S$. If $\chi$ and $\bar\chi$ are distinct and both occur, all
+cross wedges vanish. At the generic point a nonzero form of either
+type therefore makes all forms of the other type proportional to it.
+Thus in either case the image in $B$ is a curve. Pulling back an ample
+class averaged over the linear part of $G$ gives a nonzero invariant
+rational class of square zero.
+
+In the remaining case only one of the two nonreal types occurs.
+On the universal cover of $B$ an element generating the image acts
+by a scalar primitive root $\zeta$ of order $3,4$ or $6$. The period
+lattice $\Lambda$ is stable under $\mathbb Z[\zeta]$.
+A nonzero $\mathbb Q(\zeta)$-linear functional
+$\Lambda\otimes\mathbb Q\to\mathbb Q(\zeta)$ can be scaled to send
+$\Lambda$ into $\mathbb Z[\zeta]$. Its real extension is complex linear,
+since it commutes with the nonreal scalar $\zeta$. It gives an elliptic
+quotient equivariant for the linear action. The resulting map from $S$
+is nonconstant by injectivity on one-forms. The pullback of a point
+class is the required rational isotropic vector.
+\end{proof}
+
+\begin{proposition}\label{srf:regular}
+Every cover counted by Theorem~\ref{srf:splitting} with
+$G\ne C_2,C_2^2$ automatically has $p_g(S)=q(S)=0$.
+In the remaining rows let $\pi_*\mathcal O_S=\bigoplus_\chi\mathcal F_\chi$
+be its character decomposition on $T$. The required number of regular
+covers is obtained by retaining the splittings for which
+$H^1(T,\mathcal F_\chi)=0$ for every nontrivial $\chi$.
+\end{proposition}
+
+\begin{proof}
+The invariant holomorphic two-forms come from the resolution $W$,
+since the cover is unramified on $U$ and Du Val singularities are
+crepant. Thus their space vanishes. As $\chi(\mathcal O_S)=1$,
+it suffices to check irregularity. Lemma~\ref{srf:isotropy} handles
+rank one. For the other rows, $H^2(S,\mathbb Q)^G$ has the form of
+$R^\perp\subset H^2(W,\mathbb Q)$ scaled by $d$. This follows by
+pulling back from $T$ and the degree formula, using the exceptional
+trees to identify $H^2(T,\mathbb Q)$ with their orthogonal complement.
+
+For $(G,t)=(C_3,2),(C_4,1)$ this is a binary form whose absolute
+determinant modulo squares is $3$ or $2$, respectively, by
+unimodularity and $\det R$. Hence it is anisotropic.
+For $(C_3,1)$ the rational form on $W$ is
+$\langle1,-1,\ldots,-1\rangle$ of rank nine. Over $\mathbb Q$
+the eight negative directions are isometric to four copies of the
+negative $A_2$ form. Indeed $A_2$ diagonalizes to
+$\langle-2,-6\rangle$, and each of $2I_4,6I_4$ is congruent to $I_4$
+by the four-square identity using vectors of norm $2,6$.
+Witt cancellation of $3A_2$ leaves $\langle1,-2,-6\rangle$.
+A primitive integral solution of $x^2=2y^2+6z^2$ would have
+$3\mid x,y$ by reduction modulo three and then $3\mid z$.
+Apply the rational assertion of the lemma. Finally finiteness of $\pi$
+gives the stated eigensheaf test since $H^1(T,\mathcal O_T)=0$.
+\end{proof}
+
+\begin{example}[Why the source must be checked]
+\label{srf:irregular}
+Write $J=\mathbb F_2^3$ with basis $a,b,c$. Choose two $J$-covers
+$C,D$ of $\mathbb P^1$ with local monodromies at five distinct points
+on each base given by
+\[
+ (a,b,a+b,c,c),\qquad
+ (a,a+b+c,b+c,a+c,a+c).
+\]
+Both tuples generate and sum to zero. Riemann existence gives connected
+covers of genus three. Put $H=\ker(a^\vee)$, where $a^\vee$ is the
+first coordinate, and let
+$S=(C\times D)/\Delta H$, $T=(C\times D)/\Delta J$.
+Only $a$ occurs in both tuples, once on each side. It has four fixed
+points on each curve. Thus $\Delta H$ acts freely and the sixteen
+points with nontrivial $\Delta J$-stabilizer give four nodes on $T$.
+One has $K_S^2=8$, $\chi(\mathcal O_S)=1$, $K_T^2=4$ and $e(T)=4$
+by the quotient formula. The resolution has $q=0$ from the two
+base curves and Euler number eight, hence $p_g=0$. But $C/H$ and
+$D/H$ are double covers of $\mathbb P^1$ with two and four branch
+points. Consequently $q(S)=1$ and $p_g(S)=1$. The smooth double
+cover passes the local and numerical tests.
+\end{example}
+
+\subsection{First-order deformations of actions}
+\label{srf:defsection}
+For $p_g=q=0$ the Hodge filtration of the surface is constant in a
+smooth local family. Lifting an action along the family can still
+impose conditions. We compute the first-order codimension by
+averaging the equivariant Euler characteristic of the tangent
+bundle and isolate the contribution from $H^2(S,T_S)$.
+
+\begin{proposition}\label{srf:deformation}
+Let $S,G,T,d,t$ be as in Theorem~\ref{srf:table}.
+For a representation $V$ put $V_{\rm mov}=\ker(|G|^{-1}\sum_{g\in G}g)$.
+Then
+\[
+ \dim H^1(S,T_S)_{\rm mov}
+ =
+ \dim H^2(S,T_S)_{\rm mov}+10-(2d-1)t-b_2(T).
+\]
+For $t=1$ and $G=C_2,C_3,C_4$ this gives lower bounds $2,2,1$,
+respectively, for the codimension of the first-order deformations
+admitting a lift of the given action. The assertion is conditional on
+the indicated action existing.
+\end{proposition}
+
+\begin{proof}
+For a first-order deformation, an individual automorphism lifts
+exactly when its action fixes the Kodaira--Spencer class, by
+classification of first-order deformations with identified special
+fibre. Since $H^0(S,T_S)=0$ for a general type surface, such lifts
+are unique once the action on the special fibre is fixed. They therefore
+respect multiplication. The tangent subspace for the action is precisely
+$H^1(S,T_S)^G$.
+
+Let $\chi_g(T_S)$ denote the alternating trace for the tangent sheaf
+using pullback. A fixed point of a nonidentity element of order $r$
+has weights $x,x^{-1}$. Its local term is
+\[
+ \frac{x+x^{-1}}{(1-x)(1-x^{-1})}
+    =\frac{2}{(1-x)(1-x^{-1})}-1.
+\]
+Summing gives $\chi_g(T_S)=2-N_r$.
+Riemann--Roch gives $\chi_1(T_S)=2dt-10$, and averaging gives
+\[
+ \frac1d\sum_g\chi_g(T_S)
+ =\frac{2dt-10+2(d-1)-d e(T)+e(S)}d=t-b_2(T).
+\]
+Subtract and use $H^0(S,T_S)=0$.
+\end{proof}
+
+\subsection{Fixed quotient data in families}
+\label{srf:family}
+In a family the local singularity types can stay fixed while
+monodromy permutes the choices of a cover. The exact sequence for
+the character groups lets us follow these choices without choosing
+a family of line bundles in advance.
+
+Consider a smooth proper family of resolutions with $p_g=q=0$
+and a labelled exceptional divisor locally trivial as a pair in the
+topological category. Assume the contractions to the indicated
+quotient families are given. The fibres of \eqref{srf:picseq} then
+form local systems of finite abelian groups. Indeed, the two torsion
+Picard groups are finite character groups of the fundamental groups of
+the resolution and of its complement, respectively, by Kummer theory.
+Finiteness for the complement follows directly from
+\eqref{srf:picseq}. The maps and restrictions to links are topological.
+It follows that the splittings and, in the order-eight case, the pairs
+consisting of a subgroup and a splitting, form finite locally constant
+sets. This describes isomorphism classes in each fibre. A class can
+continue around a loop with its marking exactly when it is fixed by
+that loop's monodromy. On forgetting labels one takes the induced
+permutation action as well. No universal family over a coarse moduli
+space is asserted. Such a statement would require descent of objects,
+including the deck automorphisms, rather than just descent of classes.
+
+\subsection{Lifting involutions through a double cover}
+For a double cover with a branch divisor, a lift must preserve both
+the branch and its square root. The action on the normal line at a
+fixed branch component then detects whether a lift has order four.
+This is the passage from an involution on the quotient to a cyclic
+subgroup on the original surface.
+
+\begin{proposition}[A lifting criterion for a branched double cover]
+\label{srf:lift}
+Let $W$ be smooth projective and connected. Let
+$\Delta\ne0$ be a smooth, possibly disconnected, reduced divisor.
+The double cover branched along $\Delta$ with root $L$,
+$2L\sim\Delta$, admits a lift of an involution $\tau$ preserving
+$\Delta$ if and only if $\tau^*L\simeq L$. If $\tau$ fixes a component
+of $\Delta$ pointwise then each lift has order four, and $\tau$ has
+no fixed point outside $\Delta$. If an invariant root exists, their
+set is a torsor under $\operatorname{Pic}(W)[2]^\tau$.
+\end{proposition}
+
+\begin{proof}
+The anti-invariant line in the pushforward algebra is $L^{-1}$.
+A lift has to preserve it. Conversely a chosen isomorphism of the
+roots preserves the equation up to a nonzero constant, which has a
+square root over $\mathbb C$. There are two lifts, differing by the
+deck involution. At a point of a fixed component the normal multiplier
+downstairs is $-1$ and upstairs it squares to $-1$. Thus the square of
+either lift is the deck involution. At an unbranched fixed point a lift
+would permute two sheets with square the transposition, an impossibility.
+The torsor assertion follows by subtracting invariant roots.
+\end{proof}

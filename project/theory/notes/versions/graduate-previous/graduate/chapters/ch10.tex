@@ -1,0 +1,424 @@
+\lead{Suppose a double cover has a symmetry of its branch divisor.
+Does the symmetry lift? If the symmetry is an involution, must its
+lift be an involution too? These questions lead us from invariant
+functions to the line bundle used to build a cover. We will see an
+order-four action appear on a double cover of the projective line.}
+
+\topic{1}
+\roadmap{How can one recognize a finite quotient both on affine charts and on function fields?}
+{Separate finite orbits by averaging. Construct invariant
+affine neighbourhoods using products of translates of
+sections. Normalization then extends the field automorphisms
+across the branch locus.}
+
+
+Let a finite group $G$ act faithfully on a normal complex projective
+variety $X$. We seek a variety whose closed points are the orbits and
+on which regular functions are precisely the invariant
+functions upstairs. On an invariant affine open
+$\operatorname{Spec}R$ this suggests
+the quotient\ix{finite quotient} $\operatorname{Spec}R^G$. Every
+$r\in R$ satisfies the monic equation
+\[
+                       \prod_{g\in G}(t-g^*r)=0
+                              \qquad\text{at }t=r.
+\]
+Adjoin the coefficients of such polynomials for finitely many
+algebra generators to $\CC$. Over the resulting Noetherian ring
+$R$ is finite, hence its submodule $R^G$ is finite too. In
+particular the invariant ring is finitely generated and the
+quotient map is finite. The invariant ring is normal. An element
+of its fraction field integral over it belongs to $R$ by normality
+and is invariant. Distinct closed orbits are separated by invariant
+functions, since one can prescribe values zero and one on two
+finite orbits and average.
+
+For the projective construction take a very ample bundle $H$,
+replace it by $\bigotimes_g g^*H$ and use the linearization
+permuting the factors. Each orbit admits a section nonzero at all
+its points. The product of its translates is an invariant section
+of a positive power, still nonzero there. The complements of the
+resulting divisors are invariant affine opens. Taking invariants
+commutes with localization at invariant elements. Thus the affine
+quotients glue and agree with the projective spectrum of the
+invariant section ring. The same finite generation argument in
+the graded ring gives a projective quotient $Y$.
+
+\begin{proposition}\label{txt:srfdeck}
+For the quotient $\pi:X\to Y=X/G$ of a normal projective
+complex variety by a faithful action of a finite group, one has
+\[
+                \CC(Y)=\CC(X)^G,\qquad \deg\pi=|G|,
+                    \qquad \operatorname{Aut}_Y(X)=G .
+\]
+Conversely a finite dominant map between normal projective
+varieties with Galois function field extension is the quotient
+by its group of deck transformations\ix{deck transformation}.
+\end{proposition}
+\begin{proof}
+An invariant rational function can be given an invariant
+denominator by multiplying through by the other translates of
+a chosen denominator. This proves the field identity. The
+fixed field theorem gives the degree and the entire group of
+field automorphisms. An automorphism over $Y$ is determined by
+its action at the generic point. Conversely if the field
+extension is Galois, every field automorphism over the base
+preserves the integral closure of each affine coordinate ring
+downstairs. Since the finite normal source is the normalization,
+the automorphisms are regular. The quotient maps finitely and
+birationally to the normal base, hence is isomorphic to it.
+\end{proof}
+
+For an intermediate cover $X/H\to Y$ the degree is $[G:H]$,
+while its deck group is $N_G(H)/H$. Indeed automorphisms of
+the intermediate field over $\CC(Y)$ extend to the normal
+extension $\CC(X)$, and the extensions must carry the
+intermediate field to itself. Its stabilizer is the normalizer
+of $H$. This calculation separates the number of sheets from
+the number of automorphisms that move them.
+
+\begin{example}
+The map $\PP^1\to\PP^1$ given by $z\mapsto z^3-3z$ has local
+degree three at infinity. Its two finite critical points $1,-1$
+are simple and have distinct images. Thus its monodromy contains
+a three-cycle and a transposition, giving $S_3$. In the Galois
+closure the subgroup belonging to the original cover is a point
+stabilizer of order two. It is its own normalizer, so the degree
+three map has no nonidentity deck transformation. For a general
+target value all three inverse images are present, but varying
+the value around a branch point prevents an arbitrary choice of
+a permutation from extending to a global automorphism.
+\end{example}
+
+\topic{2}
+\roadmap{Why is a general branch point smooth on the quotient, while an isolated fixed point can give a singularity?}
+{Linearize the stabilizer. In codimension one its action is
+cyclic on a normal line. In two transverse directions compute
+the invariant monomials, resolve the resulting equation,
+and compare canonical classes.}
+
+
+Assume from now on that $X$ is smooth. At a point $x$ the
+analytic germ of the quotient is the germ of the quotient
+of $T_xX$ by the stabilizer of $x$, by
+Lemma~\ref{txt:srflocal}. One may first choose disjoint
+neighborhoods of the points of the orbit. Along a prime divisor
+$R$, the inertia group\ix{inertia group} consists of automorphisms
+acting trivially on its function field. This is the stabilizer
+of a general point of $R$ in the following sense. Remove all
+proper fixed subsets cut on $R$ by elements failing to fix it
+pointwise. On the remaining open the stabilizer is exactly
+the inertia group.
+
+The inertia group acts faithfully on the one-dimensional normal
+space, and hence is cyclic. With order $e$ its quotient map in
+suitable coordinates is
+\[
+             (z_1,z_2,\ldots,z_n)\longmapsto
+                       (z_1^e,z_2,\ldots,z_n).
+\]
+When $e>1$ the fixed divisor maps onto a branch divisor\ix{branch divisor}
+$D$. At this general point the quotient is smooth. The Jacobian
+vanishes to order $e-1$. Since all divisors above $D$ form one
+orbit, the same ramification index $e_D$ occurs along them.
+Why do fractions appear downstairs? For one such component
+$R$ the pullback $\pi^*D$ has coefficient $e_D$, while the
+Jacobian divisor has coefficient $e_D-1$. Dividing gives the
+ramification formula
+\[
+             K_X\sim_{\QQ}\pi^*\left(K_Y+
+                         \sum_D(1-1/e_D)D\right).
+\]
+It is enough to check it off a subset of codimension at least
+two. Locally on the quotient a Weil divisor has a Cartier
+multiple, since one can multiply local equations of its
+pullback over all translates to obtain an invariant equation
+for a multiple. In particular the rational pullback used here
+is defined.
+
+In codimension two, freeness away from one point can
+still give a singularity. The subscript in the notation
+$A_j$ for the following surface singularity counts the
+components of the exceptional chain in its minimal resolution.
+
+\begin{example}[The cyclic surface singularity $A_{r-1}$]
+\label{txt:srfcyclic}
+On $\CC^2$ let a generator act by
+$(z,w)\mapsto(\zeta z,\zeta^{-1}w)$ for a primitive $r$th
+root $\zeta$, $r\ge2$. An invariant monomial has exponents
+congruent modulo $r$. Removing powers of $zw$ leaves a power
+of either $z^r$ or $w^r$. Thus the quotient has coordinates
+\[
+                u=z^r,\qquad v=w^r,\qquad t=zw,\qquad uv=t^r .
+\]
+The preimage of a general point has $r$ points. Every point
+except the origin has trivial stabilizer.
+
+Blow up the singular point. In the $u$-chart, writing
+$v=uv_1$, $t=ut_1$ gives $v_1=u^{r-2}t_1^r$, which is
+smooth. The $v$-chart is similar. In the $t$-chart one gets
+$u_1v_1=t^{r-2}$. For $r=2$ the exceptional curve is a
+smooth conic. For $r=3$ it is a pair of lines meeting in one
+smooth point of the surface. For $r\ge4$ the two lines meet
+at a point of the same form with exponent $r-2$. Resolving
+there inserts a chain between their strict transforms.
+The two original axes meet opposite ends in the two smooth
+outer charts. Induction gives a chain of $r-1$ smooth rational
+curves with consecutive intersections transverse.
+
+Each step is crepant\ix{crepant resolution}, meaning that
+the canonical divisor pulls back without an exceptional
+correction. In the ambient smooth threefold the blowup adds
+twice the exceptional divisor to the canonical class, and
+the strict transform of the hypersurface subtracts twice
+that divisor because the equation has multiplicity two.
+Adjunction cancels the two terms. Hence the canonical class
+pairs to zero with every exceptional component on the final
+surface. Adjunction on each rational curve now gives square
+$-2$. This is the minimal resolution.
+\end{example}
+
+What changes when the action no longer preserves $dz\wedge dw$?
+The determinant condition in this calculation is significant.
+The scalar action $(z,w)\mapsto(\zeta z,\zeta w)$ of order
+three has invariants generated by the four degree-three
+monomials. Its quotient is the affine cone over the twisted
+cubic. Blowing up the vertex gives the total space of
+$\cO_{\PP^1}(-3)$, since each point of the twisted cubic
+parametrizes a line through the vertex. The exceptional section
+has square $-3$. If its coefficient in the canonical correction
+is $a$, then adjunction gives $-3a=1$. Thus the correction
+is $-1/3$ and this resolution is not crepant.
+
+\topic{3}
+\roadmap{Do the branch divisor and degree specify a cyclic cover?}
+{Write down the algebra of the cover one character at a time.
+Use valuations to correct the algebra after normalization.
+Then vary the line bundle whose power gives the branch
+divisor.}
+
+
+We next construct the cover from data on a smooth connected
+projective base $Y$. Choose a line bundle $L$, an integer
+$m\ge2$, and a nonzero section $b\in H^0(Y,L^m)$. The cyclic
+cover\ix{cyclic cover} in the total space of $L$ has equation
+$z^m=b$. Equivalently its algebra is
+\begin{equation}\label{txt:srfalgebra}
+             \cO_Y\oplus L^{-1}\oplus\cdots\oplus L^{-(m-1)} .
+\end{equation}
+When the exponents in a product reach $m$, the factor $L^{-m}$
+is mapped to $\cO_Y$ by $b$. This construction explains why a
+local equation written using a different frame defines the same
+cover. Pullback by $z\mapsto\zeta z$ acts on $L^{-j}$ with
+weight $\zeta^j$.
+
+This algebra is locally free of rank $m$, so the resulting
+map $\pi:X\to Y$ is finite flat of degree $m$. A nonzero
+section by itself does not ensure connectedness. For example,
+$z^m=1$ in the trivial line bundle gives $m$ disjoint copies
+of $Y$.
+
+If the zero divisor $B$ is smooth and nonempty, the cover is
+smooth. At a branch point take the local equation of $B$ as
+the first base coordinate and eliminate it using $z^m=b$.
+The cover is connected since at any component of $B$ this
+polynomial is Eisenstein in a local frame. If $R$ is the
+reduced ramification divisor, the tautological coordinate is
+a section of $\pi^*L$ vanishing on $R$. Thus
+\[
+                  K_X=\pi^*(K_Y+(m-1)L)
+\]
+in additive notation for line bundles. For a double cover of
+smooth surfaces, the algebra and Riemann--Roch give in addition
+\begin{equation}\label{txt:srfdoubles}
+ \begin{split}
+  \chi(\cO_X)&=2\chi(\cO_Y)+\tfrac12 L(K_Y+L),\\
+  K_X^2&=2(K_Y+L)^2,\\
+  p_g(X)&=p_g(Y)+h^0(Y,K_Y+L).
+ \end{split}
+\end{equation}
+For the first identity compute $\chi(\cO_Y)+\chi(L^{-1})$.
+For the last, push forward the expression for $K_X$ and use
+the projection formula. These formulas apply also to a branch
+divisor with several disjoint smooth components.
+
+\subsection*{Correcting the algebra}
+What if the defining equation gives a cover that is not
+normal? Write $B=\sum a_iD_i$ with $D_i$ distinct prime
+divisors. Assume $0<a_i<m$ and that the generic
+equation is irreducible. In the normalization, the eigensheaf
+of weight $\zeta^j$ is
+\[
+       L^{-j}\otimes\cO_Y\left(\sum_i
+                         \left\lfloor\frac{ja_i}{m}\right\rfloor D_i
+                          \right).
+\]
+To verify the formula, write an eigenfunction in a local frame
+as $h z^j$. A valuation above $D_i$, normalized to take value
+one on a uniformizer downstairs, takes value $a_i/m$ on $z$.
+Regularity is equivalent to $\operatorname{ord}_{D_i}h\ge
+-\lfloor ja_i/m\rfloor$. All prime divisors upstairs lie over
+prime divisors downstairs, and a normal variety tests regularity
+in codimension one. The local exponent also gives the inertia
+order $m/\gcd(m,a_i)$, by taking an $m$th root of the unit
+factor on a small analytic neighborhood.
+
+For example $z^3=t^2$ is an integral cusp. The summand with
+$j=2$ gains one pole along $t=0$, so $z^2/t$ becomes regular
+in the normalization. Writing $s=z^2/t$ gives $s^2=z$ and
+$s^3=t$. The corrected algebra is the polynomial algebra in
+$s$ over $\CC$ on this affine chart.
+
+\subsection*{Changing the root}
+How many global algebras can have the same local equations?
+The branch divisor alone leaves a choice of root\ix{root of a line bundle}
+$L^m\simeq\cO_Y(B)$. If a root exists, all the roots are
+$L\otimes P$ for $P\in\operatorname{Pic}(Y)[m]$. Changing a
+chosen root isomorphism multiplies the section by a nonzero
+constant, which is absorbed by rescaling $z$.
+
+\begin{example}[Four covers with the same two branch points]
+Take two distinct points $P,Q$ on an elliptic curve $E$.
+The map $\operatorname{Pic}^1(E)\to\operatorname{Pic}^2(E)$
+given by squaring a bundle becomes multiplication by two on
+$E$ after choices of origins. There are four roots of
+$\cO_E(P+Q)$. Each yields a connected double cover of genus
+two, by Riemann--Hurwitz. No two are isomorphic over the
+identity of $E$. Indeed for a double cover the trace-zero
+summand of the algebra is intrinsically $L^{-1}$. Recovering
+it recovers the root. Allowing an automorphism of the marked
+elliptic curve could identify some of these covers.
+\end{example}
+
+\topic{4}
+\roadmap{Which symmetries of the branch divisor lift, and what orders can their lifts have?}
+{Compare the character line bundles before and after the
+symmetry. At a fixed branch component compare the normal
+multipliers on the two spaces. The first test decides existence
+and the second determines the order.}
+
+
+Let $B$ again be smooth and nonempty. Given an automorphism
+$\tau$ of $Y$ preserving $B$, a lift\ix{lifting an automorphism}
+is an automorphism $g$ of $X$ satisfying $\pi g=\tau\pi$.
+In the elliptic example take $Q=P+t$, where $t$ is a nonzero
+point of order two. Translation by $t$ preserves $P+Q$.
+Yet it fixes no root in $\operatorname{Pic}^1(E)$, since every
+bundle of degree one is the bundle of a unique point. The
+next proposition shows that this symmetry does not lift.
+
+For a cyclic cover we first ask for a lift commuting with the
+chosen generator of the deck group.
+
+\begin{proposition}\label{txt:srflift}
+Let $X\to Y$ be the cover $z^m=b$ with $Y$ smooth projective,
+$b\in H^0(Y,L^m)$ and $B=(b=0)$ smooth and nonempty. An
+automorphism $\tau$ of $Y$ preserving $B$ has a lift commuting
+with the deck generator exactly when $\tau^*L\simeq L$. If it
+exists, the set of lifts commuting with the generator has
+$m$ elements. For $m=2$ every lift commutes with the deck
+involution. If in this case $\tau$ is a nonidentity involution
+fixing a component of $B$ pointwise, every lift has order four.
+\end{proposition}
+\begin{proof}
+A commuting lift preserves the character summands in
+\eqref{txt:srfalgebra}, so it preserves $L^{-1}$. Conversely
+choose an isomorphism $\tau^*L\simeq L$. Its $m$th power sends
+$\tau^*b$ to a scalar multiple of $b$ because the two sections
+have the same divisor. Rescale the isomorphism to remove that
+scalar. It now identifies the two covering algebras, respecting
+multiplication and the characters. Two lifts differ by a deck
+transformation. For a double cover the unique nonidentity deck
+transformation $s$ is fixed under conjugation by any lift.
+
+In the last case take a general point on the specified branch
+component. The normal eigenvalue of $\tau$ is $-1$ by local
+linearization. The map in the normal coordinate is $z\mapsto z^2$,
+so the multiplier $\lambda$ of a lift satisfies $\lambda^2=-1$.
+The square of the lift is a deck transformation with multiplier
+$-1$. It must be $s$. Both lifts therefore generate the same
+cyclic group of order four.
+\end{proof}
+
+The order-four phenomenon is part of a general constraint on
+the order of a lift. For the reduced branch divisor used here
+one can also dispense with the commuting condition.
+
+\begin{corollary}[Orders at a branch component]\label{txt:lift-order}
+In Proposition~\ref{txt:srflift} every lift commutes with the
+deck group. Suppose $\tau$ has finite order $r$ and fixes a
+component of $B$ pointwise. If there exists a lift, one of the
+lifts has order $r$ if and only if $\gcd(m,r)=1$. If every
+prime divisor of $m$ divides $r$, every lift has order $mr$.
+\end{corollary}
+\begin{proof}
+A lift conjugates the deck generator $\sigma$ to a power
+$\sigma^j$. Along every ramification component the action
+of $\sigma$ on the normal line is multiplication by the same
+primitive $m$th root $\zeta$. Conjugation carries that line to
+the corresponding line at the image point. Thus
+$\zeta=\zeta^j$, so $j\equiv1\bmod m$. This uses the simple
+branch equation at every component.
+
+Over the specified branch component each lift fixes the
+ramification component pointwise. Its $r$th power is a deck
+transformation, so the lift has finite order. Its order equals
+the order of its normal multiplier by local linearization.
+The multiplier $\mu$ downstairs has order $r$ for the same
+reason. Using $z^m$ as transverse coordinate shows that the
+normal multipliers upstairs satisfy $\lambda^m=\mu$. Composing
+with deck transformations gives all $m$ solutions.
+
+A primitive $r$th root can occur as $\lambda$ precisely when
+raising to the $m$th power permutes the primitive $r$th roots,
+equivalently when $\gcd(m,r)=1$. Finally write
+$\mu=\exp(2\pi i a/r)$ with $(a,r)=1$. Each solution is
+$\exp(2\pi i (a+kr)/(mr))$. If all prime divisors of $m$ divide
+$r$, the numerator $a+kr$ is coprime to $mr$, as required.
+\end{proof}
+
+\begin{example}[An order-four lift on an elliptic curve]\label{txt:cover-curve}
+The smooth projective model of $w^2=x^3-x$ is a double
+cover of $\PP^1$ branched at $0,1,-1,\infty$. The involution
+$x\mapsto-x$ fixes two branch points and exchanges the other
+two. Its lifts are $(x,w)\mapsto(-x,\pm i w)$. Each squares
+to the deck involution, and the two lifts are inverse. The
+one-form $dx/w$ has eigenvalue $i$ under the lift with $+i$.
+Here the two generators are distinguished on cohomology.
+In Chapter~\ref{ch:13} the same local lifting phenomenon
+will occur with identical actions of the two generators.
+\end{example}
+
+There are three decisions in using these constructions in
+reverse. Fix the base, decide whether the abstract cyclic
+group has a specified generator, and decide whether the root
+belongs to the data. A cover with its deck group forgotten
+can still remember its root through the trace-zero summand.
+A common list of local inertia orders is a much weaker
+condition. Even an unramified double cover requires a
+nontrivial line bundle of order two.
+
+\begin{problems}
+\item\label{problem:10.1} For a connected Galois cover with group $S_4$, compute
+the degree and the deck group of the intermediate cover
+belonging to $\langle(12)\rangle$. Repeat for a point stabilizer.
+\item\label{problem:10.2} Resolve the quotient of type $A_3$ in the charts of
+Example~\ref{txt:srfcyclic}. Write its intersection matrix
+and compute the absolute value of its determinant.
+\item\worked{10.3} Normalize $z^6=t^4$ locally over a disk. Find the number
+of branches, their degrees, and the local inertia groups.
+\item\label{problem:10.4} Let $X\to Y$ be a double cover of smooth projective curves
+with nonempty simple branch locus. If an involution of $Y$ lifts
+and fixes a point away from the branch locus, prove that both
+lifts are involutions. Deduce a restriction on where its other
+fixed points may lie.
+\end{problems}
+\hint{4}{A permutation of a two-element fiber squares to the
+identity. A nonidentity deck transformation has no fixed point
+on that fiber. Compare with Proposition~\ref{txt:srflift}.}
+\reading{For the general construction by character line bundles
+and multiplication maps see Pardini \cite{txt:srfPardini}.
+For roots on the open smooth locus of a singular quotient see
+\cite{srf:Kummer} and \supp{srf:splitting}. The local resolution
+calculation extends to the continued fractions of cyclic
+quotient singularities in \cite{txt:srfBarth}.}

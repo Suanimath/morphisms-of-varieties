@@ -1,0 +1,165 @@
+\section{Coincidence divisors and maps of corank at most one}
+\label{pt:corank-values}
+\roadmap{Can one keep the sharp smooth-cover bound when the
+branch locus has cusps, self-intersections or worse singularities?}
+{Use the diagonal in the fibre product itself. At a coincidence
+a one-dimensional relative cotangent space makes the equalizer
+a Cartier divisor. Its conormal line supplies the missing factor
+in the determinant of the differential. This determinant recovers
+a common Gauss map on the whole incidence.}
+
+\begin{theorem}\label{pt:curvilinear-values}
+Let $Y$ be a smooth complex projective $n$-fold, $n\ge4$, with
+no rational curves. Suppose there is a morphism $\pi:Y\to A$ to
+an abelian variety such that
+\[
+                     \dim\ker d\pi_y\le1
+                         \qquad\text{for all }y\in Y .
+\]
+Then $n-1$ very general values distinguish all rational maps
+to $Y$ from any integral source of positive dimension.
+In particular this holds for a smooth finite cover with
+curvilinear fibres of a smooth projective subvariety of an
+abelian variety, including every such finite cover of degree
+two or three. No assumption is made on its branch locus.
+\end{theorem}
+
+We include maps with positive-dimensional fibres. If the
+image of $\pi$ has dimension $n-1$, the rank condition means
+that all differentials have rank $n-1$.
+
+\begin{lemma}\label{pt:contact-determinant}
+Let $F,G:Q\to Y$ be distinct morphisms from an integral variety,
+with $\pi F=\pi G$. Suppose $\dim\ker d\pi\le1$ at every
+common value of the two maps. Their scheme-theoretic
+equalizer $D$ is an effective Cartier divisor, possibly empty.
+On $D_{\rm red}$ the image of $d\pi$ at $F$ defines a map
+\[
+               \gamma:D_{\rm red}\to
+                        \operatorname{Gr}(n-1,\operatorname{Lie} A)
+\]
+with
+\[
+       \gamma^*\mathcal O(1)\simeq
+           \bigl(F^*K_Y\otimes\mathcal O_Q(D)\bigr)|_{D_{\rm red}} .
+\]
+Here the Cartier divisor in the formula retains its full
+multiplicities.
+\end{lemma}
+\begin{proof}
+For the ideal $\mathcal J$ of the diagonal in $Y\times_A Y$,
+one has $\mathcal J/\mathcal J^2=\Omega^1_{Y/A}$.
+At each relevant diagonal point its fibre has dimension at most one.
+Nakayama's lemma gives a single local generator of $\mathcal J$
+there. Its pullback to $Q$ is a nonzerodivisor at a coincidence,
+since the source is integral and the maps are distinct. Thus
+$D$ is Cartier. At a coincidence the differential cannot have
+full rank, since then the diagonal would contain a neighbourhood
+in the fibre product and the maps would agree on an open set.
+
+Consequently $d\pi$ has constant rank $n-1$ on $F(D_{\rm red})$.
+The natural surjection
+\[
+       F^*\Omega^1_{Y/A}|_{D_{\rm red}}\longrightarrow
+                           \mathcal O_Q(-D)|_{D_{\rm red}}
+\]
+is an isomorphism of line bundles. Dually, the kernel of
+$d\pi$ is $\mathcal O_Q(D)|_{D_{\rm red}}$. Taking determinants
+of the quotient of $F^*T_Y$ by this line gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:curvilinear-values}]
+On a smooth projective model $X$ of the source all rational
+maps extend by Lemma~\ref{pt:surface-extension}. By
+Corollary~\ref{pt:allchar-values} and its proof we may work
+with two of the countably many irreducible projective families
+in the scheme of morphisms. Their projections to $A$ are translates of
+fixed based maps by rigidity. Suppose an incidence of distinct
+maps agreeing at $r=n-1$ inputs has irreducible closure $I$
+dominating $X^r$. Two independent inputs force the based
+projections to agree. On the reduced projective image $P$ of
+the parameter pairs write the common projection as
+\[
+                 h(p,x)=a(p)+u(x).
+\]
+Let $F,G:P\times X\to Y$ be the two maps and $D$ their
+equalizer. Write $m=\dim X$. Each input over a general pair
+varies in dimension at most $m-1$, so $\dim P\ge r$.
+
+First suppose $\pi$ is finite onto its image. Each $a$ admits
+only finitely many lifts of $a+u$ by looking at the generic
+point of $X$. Thus $P\to A$ is generically finite. At a
+general point of $I$ all $r$ equalities hold and the image
+of $da$ has dimension at least $r$. It is contained in
+$\operatorname{im}(d\pi)_{F(p,x_i)}$ for each $i$, by
+differentiating in the $P$-direction at fixed input. The latter
+spaces have dimension $r$, hence coincide. On the projective
+incidence the maps to the Grassmannian agree everywhere by
+closedness. Lemma~\ref{pt:contact-determinant} and
+Lemma~\ref{pt:equal-slices} applied to
+\[
+                 \mathcal L=F^*K_Y\otimes\mathcal O_{P\times X}(D)
+\]
+force numerical triviality on the $X$-slices. But $K_Y$ is nef
+by the cone theorem, since $Y$ is smooth and contains no rational
+curve. The restriction of $D$ to a general slice is effective,
+nonempty and proper. This contradiction proves the assertion in
+the finite case.
+
+The preceding argument needs only that $P\to A$ be generically
+finite. Otherwise take a general point of the original incidence
+and write $p$ for its parameter. The fibre of $a$ through $p$ then
+contains a projective integral curve through $p$. It varies at least one of the
+two maps. After interchanging them, normalize the curve to
+obtain a smooth projective curve $T$ and a family
+$\Phi:T\times X\to Y$ over the fixed map $h_p:X\to A$, with
+$\Phi(t_0,-)=F_p$. Every evaluation on $T$ is finite, by
+rigidity and nonconstancy of the parameter in the scheme of
+morphisms. Put $g=G_p$.
+
+In $X\times_A Y$ the image $Z$ of $T\times X$ over $X$ is a
+smooth projective family of integral curves. To verify this,
+the image is irreducible of dimension $m+1$ and each of its
+fibres is the image of the corresponding $T$. At any point
+of $Z$, the tangent space of the ambient fibre product has
+dimension at most $m+1$ by the kernel bound on $d\pi$. Thus the
+ambient space is smooth there, the projection has surjective
+differential, and $Z$ is a connected component with its reduced
+structure. The graph of $g$ meets this component at a coincidence
+and therefore lies in it. The fibres have genus at least one
+since they are curves in $Y$.
+
+Let $J\to X$ be the relative Jacobian of $Z/X$, and let
+$\epsilon$ be the class of the difference of the two sections
+$F_p,g$. Fibrewise pullback by $\Phi$ defines a morphism
+\[
+              X\longrightarrow J(T),\qquad
+                      x\longmapsto \Phi_x^*\epsilon_x .
+\]
+At the first two inputs it vanishes. We may work throughout
+this second case over an algebraic closure of the function
+field of $I$, with the geometric generic parameter pair. The
+two inputs are then independent over $\mathbb C$. The kernel
+of the induced homomorphism $\operatorname{Alb}(X)\to J(T)$
+descends as a reduced subgroup, as in
+Lemma~\ref{pt:picard-pair}. It contains the difference of the two
+Albanese images and is therefore the whole Albanese.
+Thus the displayed map is zero. Its fibrewise norm gives $d\epsilon=0$, with $d$
+the common positive degree of the maps $\Phi_x$. The degree
+is constant since $\Phi:T\times X\to Z$ is finite flat by
+smoothness and equal dimensions. In characteristic zero the
+kernel $J[d]$ is finite \'etale. Its section $\epsilon$, zero
+at one point, is zero everywhere. The Abel map is injective
+on points of a smooth curve of positive genus, whence $F_p=g$,
+a contradiction.
+
+Finally, any finite cover in the last assertion is flat by
+smoothness and equal dimensions. If the differential had
+corank $c\ge2$, the local fibre would be a complete intersection
+of $c$ equations with no linear terms in $c$ variables, after
+eliminating the independent linear terms. Its length is at least
+four. Indeed the constant and linear pieces already give
+$1+c$, and at least one quadratic term survives when $c=2$.
+This excludes degrees two and three. A finite map to an abelian
+variety excludes rational curves automatically.
+\end{proof}

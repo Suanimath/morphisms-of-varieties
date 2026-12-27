@@ -1,0 +1,124 @@
+\begin{lemma}[Splitting on a product]\label{pt:picard-pair}
+Let $X$ be smooth projective and $P$ projective. Suppose the
+integral projective variety $I$ has surjections to $P$ and to
+$X^r$, with $r\ge3$. Write $e_i:I\to P\times X$ for the
+parameter and the $i$th input. Let $\mathcal L$ be a line
+bundle on $P\times X$. Suppose for each $i\ne j$ that
+$e_i^*\mathcal L$ and $e_j^*\mathcal L$ become isomorphic on
+the reduction of every component of the geometric generic fibre
+over inputs $i,j$. Then
+\[
+              \mathcal L\simeq p_P^*M\otimes p_X^*N
+\]
+for line bundles $M$ on $P$ and $N$ on $X$.
+\end{lemma}
+\begin{proof}
+For a fixed $p_0\in P(k)$ let
+\[
+ \beta:P\longrightarrow\operatorname{Pic}^0(X)_{\rm red},
+ \qquad p\longmapsto
+ [\mathcal L|_{\{p\}\times X}\otimes
+ (\mathcal L|_{\{p_0\}\times X})^{-1}].
+\]
+We show that $\beta$ is constant. Fix two indices $i\ne j$ and
+work over $K=\overline{k(X^2)}$ with corresponding geometric generic
+pair $x_i,x_j$. Take a smooth projective alteration $Z$ of the
+reduction of any component of the geometric generic fibre of
+$I\to X^2$ for these indices, using \cite[Theorem~4.1]{cor:dejong}.
+Pull back $\mathcal L$ to $Z\times X_K$ via the map $Z\to P_K$.
+Write $L_x$ for its restriction to $Z\times\{x\}$.
+
+Fix $x_0\in X(k)$ and let $a:X\to A=\operatorname{Alb}(X)$ be
+based at $x_0$. The map $x\mapsto[L_x\otimes L_{x_0}^{-1}]$
+induces a homomorphism
+\[
+            A_K\longrightarrow\operatorname{Pic}^0(Z)_{\rm red}.
+\]
+Here the Albanese of a smooth projective variety commutes with
+algebraically closed extension, by duality with the reduced Picard
+variety, compare \cite{ps:alb}. The bundles $L_{x_i}$ and $L_{x_j}$ are isomorphic
+by hypothesis. The kernel therefore contains
+$a(x_i)-a(x_j)$. Its support is defined over $k$ by the observation
+above, so it contains the whole difference image of $X\times X$.
+This image generates $A$. Thus the homomorphism is zero.
+
+All the $L_x$ are isomorphic. By the see-saw principle
+\cite[Chapter~I, Corollary~5.17]{cor:av}, the line bundle on
+$Z\times X_K$ is an external product. It follows that $\beta$
+is constant on each geometric generic fibre component under
+consideration. Consequently the image of $I$ in
+$X^2\times\beta(P)$ has dimension $2m$, and the coordinates
+of its $\beta$-value are algebraic over $k(x_i,x_j)$ at the
+generic point.
+
+This holds for every pair. A quantity algebraic over both
+$k(x_1,x_2)$ and $k(x_1,x_3)$ is algebraic over $k(x_1)$,
+by independence of the three inputs. Indeed if the quantity
+were transcendental over $k(x_1)$, adjoining it would reduce
+the transcendence degree of each of $x_2,x_3$ by one, whereas
+their joint transcendence degree would drop by only one.
+Using $k(x_2,x_3)$ as well gives algebraicity over $k$.
+Hence $\beta$ is constant. Another application of see-saw gives
+the assertion.
+\end{proof}
+
+\begin{lemma}[Torsion on the factors]\label{pt:torsion-pair}
+If all the $e_i^*\mathcal L$ of Lemma~\ref{pt:picard-pair}
+are isomorphic on $I$, then $N$ is torsion. If their common
+class is torsion, the pullback of $M$ to the normalization of
+$P$ is torsion as well. In the latter case $\mathcal L$ is
+numerically trivial.
+\end{lemma}
+\begin{proof}
+A line bundle on a normal projective variety trivialized by
+a proper surjection from a projective variety is torsion.
+Indeed, cut the source by hyperplanes to obtain a generically
+finite multisection. Normalize it and take the norm of a
+rational function trivializing the pullback of a divisor
+representing the bundle. The divisor of the norm is the
+pushforward of the principal divisor upstairs. By the projection
+formula this gives the generic degree times the original
+divisor. The degree here includes the inseparable part.
+
+By Lemma~\ref{pt:picard-pair} we can cancel the common factor
+from $P$. The difference of two distinct projections of $N$
+on $X^r$ is then trivialized by $I$, hence torsion. Varying
+just one input shows that $N$ is torsion. In the second case
+the pullback of $M$ to $I$ is now torsion. The normalization
+of $I$ maps onto the normalization of $P$, so the same norm
+argument applies to a power of $M$ there. Numerical triviality
+descends along a finite surjection by the projection formula
+on curves.
+\end{proof}
+
+\begin{corollary}[Finiteness of both projections]\label{pt:finite-pair}
+Consider projective families $F:S\times X\to Y$ and
+$G:T\times X\to Y$ with finite point evaluations. Let $I$
+be a closed integral subvariety of $S\times T\times X^r$
+on which $F(s,x_i)=G(t,x_i)$ for all $i$. If $r\ge3$ and
+$I$ dominates $X^r$, the reduced parameter image
+$P\subset S\times T$ projects finitely to both $S$ and $T$.
+Moreover, for any line bundle $H$ on $Y$, the two pullbacks
+of $H$ to $P\times X$ are numerically equivalent.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{pt:torsion-pair} to
+$F^*H\otimes(G^*H)^{-1}$ on $P\times X$. Its pullbacks to
+$I$ are all trivial, giving the numerical assertion.
+Take $H$ ample and fix an input. A curve in $P$ contracted by
+the first projection has degree zero on the second pullback
+as well. By finiteness of evaluation, it is contracted by the
+second projection too. This is impossible for a curve in a
+product. Both projections are proper with finite fibres.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:picard-values} for $d\ge2$]
+For a general parameter pair giving distinct maps, each input
+varies in dimension at most $m-1$. Hence an incidence dominating
+$X^r$ requires
+\[
+        rm\le\dim I\le\dim P+r(m-1),\qquad \dim P\ge r.
+\]
+For $r=d+1\ge3$, Corollary~\ref{pt:finite-pair} would give
+$\dim P\le d$, a contradiction.
+\end{proof}

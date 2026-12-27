@@ -1,0 +1,104 @@
+\section{Killing torsion with connected fibres}
+\label{ia:torsion-section}
+\roadmap{Which integral pullback distinctions can disappear
+under precomposition even when there is no finite cover in
+the Stein factorization?}
+{A finite character can be made to lift to integral degree one
+by using translations on an elliptic curve. A finite class of
+degree two can be made to lift to an integral divisor by
+splitting its Brauer class. After taking products, general
+hyperplane sections reduce the relative dimension to one.}
+
+In the next result, integral cohomology means singular
+cohomology of complex points. Connected fibres of a proper
+morphism imply surjectivity on first homology in many familiar
+situations. Surjectivity of a group homomorphism does not imply
+surjectivity on its torsion subgroups. Integral pullbacks in
+degree two can therefore behave very differently from
+degree-one pullbacks.
+
+\begin{theorem}[Simultaneous vanishing in degrees two and three]\label{ia:torsion}
+Let $Y$ be smooth connected projective over $\mathbb C$.
+There is a smooth projective surjective morphism
+$p:Z\to Y$ with connected fibres such that
+\[
+            p^* H^j(Y,\mathbb Z)_{\rm tors}=0
+                           \qquad(j=2,3).
+\]
+One may take a fibre product of bundles with elliptic curves
+and projective spaces as geometric fibres. If smoothness of
+the morphism is dropped, there is such a projective surjection
+from a smooth connected projective variety of dimension
+$\dim Y+1$ with connected fibres and smooth general fibre.
+This dimension is least possible whenever one of the indicated
+torsion subgroups is nonzero.
+\end{theorem}
+\begin{proof}
+It is enough to treat one torsion class at a time and form
+the fibre product over $Y$, since there are only finitely
+many generators. We may choose a positive integer $n$
+annihilating the class and use the integral Bockstein for
+$\mathbb Z/n$.
+
+In degree two write the class as the Bockstein of
+$\eta\in H^1(Y,\mathbb Z/n)$. Represent $\eta$ by the
+corresponding finite \'etale torsor $P\to Y$ under $C_n$.
+Choose an elliptic curve $E$ with a translation action of
+$C_n$ given by a point of exact order $n$. On
+$Z=(P\times E)/C_n$ for the diagonal action, the pullback
+of $P$ from $Y$ identifies with the pullback of $E$ from
+$E/C_n$. Indeed both torsors are $P\times E\to Z$. The
+class from $E/C_n$ lifts to integral degree one since its
+first homology is free. Thus the indicated Bockstein vanishes
+on $Z$. The map to $Y$ is smooth and projective with
+geometrically connected fibres, by the construction as a
+free finite quotient of a projective variety and \'etale
+local triviality.
+
+In degree three choose $\eta\in H^2(Y,\mathbb Z/n)$ with
+the given Bockstein. By comparison and a choice of roots of
+unity this is a class in $H^2_{\rm et}(Y,\mu_n)$. The Kummer
+sequence gives a class in $\operatorname{Br}'(Y)[n]$.
+Gabber's theorem \cite[Theorem~1.1]{ia:gabber} represents
+it by an Azumaya algebra because $Y$ has an ample line bundle.
+On the associated Brauer--Severi scheme the algebra splits.
+There the pulled-back $\eta$ comes from a line bundle by the
+Kummer sequence, so it lifts to the integral first Chern
+class. Its Bockstein vanishes as required.
+
+The fibre product is smooth projective with connected fibres.
+Include a trivial projective-line factor if necessary to make
+its relative dimension positive. In relative dimension $r>1$
+cut by $r-1$ general very ample divisors. Bertini gives a
+smooth connected total space and a smooth connected curve
+over a fixed general point of $Y$, with the intersection
+transverse also in that fibre. Thus the map is dominant with
+geometrically connected general fibre by proper smoothness
+near this point. It is surjective by properness. The finite
+part of the Stein factorization is birational and $Y$ normal,
+so all fibres are connected. The two vanishings persist by
+functoriality. In equal dimensions connected fibres would give
+a birational map, whose degree-one push-pull is the identity
+on integral cohomology.
+\end{proof}
+
+\begin{corollary}[One precomposition for all surface targets]\label{ia:erase}
+For a smooth connected projective complex $Y$ one can choose
+a single projective surjection $p:X\to Y$ from a smooth
+connected projective variety of dimension $\dim Y+1$ with
+connected fibres such that the following holds. For every
+smooth connected projective complex surface $S$ and all
+$f,g:Y\to S$ agreeing on rational cohomology, $fp$ and $gp$
+agree on integral cohomology in every degree. The same holds
+for any target whose integral cohomology ring is generated
+in degrees at most three.
+\end{corollary}
+\begin{proof}
+The differences have torsion image, which is zero in degree
+zero or one and killed in degrees two and three by
+Theorem~\ref{ia:torsion}. The remaining generator for a surface
+is the point class in degree four. It is a product of two
+integral degree-two classes by unimodularity of the free
+intersection lattice, which has positive rank by projectivity.
+The general assertion follows by multiplication as well.
+\end{proof}

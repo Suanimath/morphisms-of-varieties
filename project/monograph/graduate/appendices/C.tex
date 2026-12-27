@@ -1,0 +1,219 @@
+\lead{A map of complexes may carry a cocycle to a boundary.
+In a deformation problem we often need to choose a cochain
+having that boundary. This choice accounts for a shift of
+one degree in the complex of a diagram.}
+
+\section{The sign conventions}\label{sec:C.1}
+\roadmap{In which degree does a homotopy between maps of
+complexes occur?}
+{Regard maps of every degree as elements of one complex.
+Its differential is determined by the rule for
+differentiating a product.}
+
+Write $d_K^i:K^i\to K^{i+1}$ with $d_K^{i+1}d_K^i=0$.
+The shift\ix{shift of a complex} is given by
+\[
+                    K[r]^i=K^{i+r},\qquad
+                    d_{K[r]}=(-1)^r d_K .
+\]
+Thus a module $M$ in degree zero has $M[1]$ in degree
+$-1$, and $H^i(K[r])=H^{i+r}(K)$.
+
+If $x$ and $y$ have degrees $a$ and $b$ the tensor product
+has differential and symmetry given by
+\[
+ \begin{aligned}
+          d(x\otimes y)&=dx\otimes y+(-1)^a x\otimes dy,\\
+          x\otimes y&\longmapsto(-1)^{ab}y\otimes x.
+ \end{aligned}
+\]
+The first sign cancels the two mixed terms of $d^2$.
+The second makes the interchange a chain map. This is
+also the sign in the product of external products in
+Chapter~\ref{ch:3}.\ix{Koszul sign rule}
+
+A map $u:K\to L$ of degree $a$ is a family of maps
+$K^i\to L^{i+a}$. Requiring evaluation $u\otimes x\mapsto
+u(x)$ to be a chain map gives the differential
+\[
+                        du=d_Lu-(-1)^a u d_K .
+\]
+Degree zero cocycles are chain maps. Two of them give the
+same cohomology class in this complex precisely when their
+difference is $d_Lh+hd_K$ for a map $h$ of degree $-1$.
+Such an $h$ is a homotopy.
+
+The homotopy category takes chain maps modulo homotopy.
+The derived category is obtained by inverting all
+quasi-isomorphisms, the maps inducing isomorphisms on
+cohomology. In particular any acyclic complex becomes zero.
+It may still be nonzero in the homotopy category. Place
+$\ZZ\xrightarrow{2}\ZZ\to\ZZ/2$ in three consecutive
+degrees. A homotopy from the identity to zero would split
+the last surjection, which is impossible.
+
+\section{A compatibility and its witnesses}\label{sec:C.2}
+\roadmap{Which cohomology group classifies compatible
+deformations of the two endpoints together with a lift
+of the map?}
+{We write the homotopy fiber as a shifted cone. Its exact
+sequence separates the condition on the two endpoints
+from the choice of a lift.}
+
+For a chain map $u:K\to L$ put
+\[
+  \operatorname{Cone}(u)^i=L^i\oplus K^{i+1},\qquad
+             d(y,x)=(d_L y+u(x),-d_K x).
+\]
+The mapping cone\ix{mapping cone} contains $L$ as a
+subcomplex with quotient $K[1]$. The resulting exact
+sequence in cohomology is that of the triangle
+\[
+                  K\xrightarrow{u}L\longrightarrow
+                   \operatorname{Cone}(u)\longrightarrow K[1].
+\]
+In a stable enhancement the fiber of $u$ is
+$\operatorname{Cone}(u)[-1]$. Interchanging the two
+coordinates and changing the sign on the $L$ coordinate
+gives the convenient model
+\[
+              F^i=K^i\oplus L^{i-1},\qquad
+              d(x,y)=(d_Kx,u(x)-d_L y).
+\]
+Thus a cocycle is a pair with $d_Kx=0$ and $u(x)=d_Ly$.
+Forgetting $y$ gives the right-hand arrow in
+\[
+   0\longrightarrow\operatorname{coker}H^{i-1}(u)
+       \longrightarrow H^i(F)\longrightarrow
+                   \ker H^i(u)\longrightarrow0.
+\]
+To see exactness directly, subtract a boundary if necessary
+to make $x=0$ in a class mapping to zero. Then $y$ is
+closed, and its class is determined up to the image of a
+closed element of $K^{i-1}$.
+
+In Chapter~\ref{ch:17} take $i=1$. The two endpoint
+cocycles form $x$. Their images must agree in cohomology
+for the map to lift. The local corrections to the map
+form $y$. The cokernel on the left measures exactly the
+ambiguity remaining after the endpoint classes have been
+fixed.
+
+\section{Intersections and integral transforms}\label{sec:C.3}
+\roadmap{What is lost if we take an ordinary tensor product
+at an intersection?}
+{Resolve one factor before restricting to the other.
+The resulting negative degrees also explain why a graph
+kernel naturally gives derived pullback.}
+
+A projective resolution of an $A$-module $M$ in degrees
+at most zero computes
+\[
+ \begin{aligned}
+ H^{-j}(M\otimes_A^{\mathbf L}N)&=\operatorname{Tor}^A_j(M,N),\\
+ H^j(\mathbf R\operatorname{Hom}_A(M,N))
+                       &=\operatorname{Ext}^j_A(M,N).
+ \end{aligned}
+\]
+For complexes of sheaves use a K-flat resolution for the
+tensor product, or a K-injective resolution of the second
+argument for derived Hom. A complex is K-flat if tensoring
+it with any acyclic complex gives an acyclic complex.
+A bounded complex of flat modules has this property, by
+filtering by the terms. A complex $I$ is K-injective if
+the mapping complex into $I$ from every acyclic complex
+is acyclic.
+
+A perfect complex\ix{perfect complex} is locally represented
+by a bounded complex of finite rank vector bundles. On
+such a representative finite free duality gives
+\[
+                      P^\vee\otimes^{\mathbf L} Q
+                      \simeq\mathbf R\mathcal Hom(P,Q).
+\]
+Here the right side is a complex of sheaves. Applying
+$\mathbf R\Gamma$ gives the mapping complex.
+
+\begin{example}[Intersecting the origin with itself]
+Take $A=k[x]$ and $M=A/(x)$. The resolution
+$[A\xrightarrow{x}A]$ becomes $[M\xrightarrow{0}M]$ on
+tensoring with $M$. The ordinary intersection sees only
+the copy in degree zero. In general, for a regular
+immersion $W\hookrightarrow P$ with ideal $\mathcal I$,
+\[
+          \operatorname{Tor}^{\cO_P}_j(\cO_W,\cO_W)
+                   =\bigwedge^j(\mathcal I/\mathcal I^2).
+\]
+To prove the formula resolve by the Koszul complex of local
+generators forming a regular sequence. Every differential
+becomes zero on $W$. Changes of generators act by exterior
+powers of the change of conormal basis, so the formulas
+for cohomology glue. This does not prove that the complexes
+split globally.
+\end{example}
+
+In a kernel on $X\times Y$ we put the output first.
+The associated integral transform sends $M$ on $Y$ to
+\[
+                  \mathbf Rp_{X*}
+                   (K\otimes^{\mathbf L}\mathbf Lp_Y^*M).
+\]
+For the graph $i:X\to X\times Y$ of $f$ take $K=i_*\cO_X$.
+The projection formula and $p_Xi=1$, $p_Yi=f$ give
+$\mathbf Lf^*M$. For more general kernels the Chern
+character can occupy several degrees. In a convolution,
+Grothendieck--Riemann--Roch contributes the Todd class
+of the middle variety when we push forward. This explains
+why composition on cohomology needs a normalization.
+
+\section{The structure on a functor}\label{sec:C.4}
+\roadmap{Why is exactness insufficient for a functor to
+be a pullback?}
+{Apply the functor first to the structure sheaf and then
+to a product of two objects. The identifications so
+obtained must be compatible as the objects vary.}
+
+An exact functor of triangulated categories respects
+distinguished triangles with its given shift isomorphism.
+A differential graded enhancement keeps the complexes
+of maps and their compositions. A stable $\infty$-category
+keeps mapping spaces with coherent composition. In the
+homotopy category we retain the components of these spaces
+and can recover their homotopy groups by shifting. Those
+groups alone need not determine the higher compositions.
+
+A strong symmetric monoidal functor has compatible
+equivalences
+\[
+                F(\mathbf1)\simeq\mathbf1,\qquad
+                F(A\otimes B)\simeq F(A)\otimes F(B)
+\]
+satisfying the unit, symmetry and associativity
+coherences. On perfect complexes of a nonempty ordinary
+scheme, $[1]$ is exact but sends the structure sheaf to a
+different object. Tensoring by a nontrivial line bundle
+fails the same test. In reconstruction for families the
+coherences must persist under change of base, including
+passage to square-zero extensions. This is the point of
+using the enhanced functor in Chapter~\ref{ch:25}.
+
+\begin{problems}
+\item\label{problem:C.1} Verify $d^2=0$ for $F$ in
+Section~\ref{sec:C.2}. Find $H^i(F)$ for $u$ an
+isomorphism and for $u=0$.
+\item\worked{C.2} Let $A=k[x,y]$. Compute the derived
+tensor square of the residue field at the origin and
+give its dimensions in all degrees.
+\item\label{problem:C.3} Compute
+$\mathcal Ext^j_P(\cO_W,\cO_W)$ for a regular immersion
+of codimension $r$. How does the answer compare with
+the Tor sheaves?
+\end{problems}
+\hint{1}{Use $ud_K=d_Lu$. In the second case the fiber
+already splits as a direct sum of complexes.}
+\hint{3}{Apply sheaf Hom from the local Koszul complex to
+$\cO_W$. Identify the dual of the term in degree $-1$
+after restriction.}
+\reading{For resolutions and cones see \cite{t:derive}.
+For mapping problems in derived algebraic geometry
+see \cite{Toen,gen:hp}.}

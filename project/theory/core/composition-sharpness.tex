@@ -1,0 +1,415 @@
+\section{Sharpness and modularity}\label{cor:lrsharp}
+\roadmap{For a fixed composite, when are all profile splittings realized, and when can the intermediate fields vary in families?}
+{We count the separable choices by paths in a subgroup lattice and test the inseparable choices by disjointness from Frobenius powers. Sweedler's criterion identifies modularity as the condition for realizing all entrywise splittings. In the modular case a stable subspace of a truncated polynomial algebra gives explicit generators for each intermediate field.}
+
+\subsection{Counting by the separable part}
+
+The interval in Theorem~\ref{cor:lrinterval} is a field
+lattice of a finite separable extension. We first count a
+single level without assuming that extension is Galois.
+
+For positive integers $t\mid N$ define
+\[
+  B(N,t)=\prod_{i=0}^{s-1}\frac{N-t_i}{t-t_i},
+    \qquad t_0=1,\qquad t_i=q_1\cdots q_i ,
+\]
+where $t=q_1\cdots q_s$ lists the prime factors of $t$ in
+decreasing order, with repetitions. Put $B(N,1)=1$.
+For $N=q^d$, $t=q^j$ with $q$ prime this becomes the Gaussian
+coefficient $\left[\begin{smallmatrix}d\\j\end{smallmatrix}\right]_q$,
+the number of $j$-dimensional subspaces of $\mathbb F_q^d$.
+
+\begin{lemma}\label{cor:lrblock}
+For a finite separable extension $S/J$ of degree $N$, the
+number of $M$ with $J\subseteq M\subseteq S$ and $[S:M]=t$
+is at most $B(N,t)$.
+\end{lemma}
+\begin{proof}
+Use the Galois closure group $G$ and write $H$ for the
+stabilizer of the chosen embedding of $S$. We count
+overgroups $U$ of $H$ with $[U:H]=t$. Start at $F=H$.
+While $[F:H]<t$, choose a uniform element of $G$ outside
+$F$ and adjoin it to the subgroup. Stop as soon as the
+index over $H$ reaches or exceeds $t$.
+
+Fix one of the desired $U$. Conditional on being at a
+subgroup $F\subsetneq U$, with $x=[F:H]$, the chance of
+remaining inside $U$ on the next step is
+$(t-x)/(N-x)$. Conditional on doing so the new element
+is uniform in $U\setminus F$. Thus the probability of
+ending at $U$ is the average, over paths of this process
+run entirely in $U$, of
+\[
+                           \prod_x\frac{t-x}{N-x}
+\]
+where the product is over the successive proper indices
+on that path. The probability identity follows by multiplying
+the conditional probabilities and summing over the possible
+paths in $U$. Each path gives a chain of divisors of $t$
+from $1$ to $t$. Refining the numerical chain, even if the
+extra steps are not subgroup indices, can only decrease
+the product. Among saturated divisor chains the largest
+possible $i$th index is $t_i$, and the displayed factor is
+nonincreasing in $x$. Thus each $U$ has probability at
+least $1/B(N,t)$. Different endpoints are disjoint events.
+\end{proof}
+
+For $N=q^d$ the same estimate follows from
+\cite[Proposition~2.1]{pw:GMS}. Indeed a Sylow $q$-subgroup
+of $G$ containing a Sylow $q$-subgroup of $H$ acts
+transitively on $G/H$ by orbit size. Each $G$-block
+containing the base point is a block for this transitive
+$q$-group, so counting the latter gives an upper bound.
+The path argument allows arbitrary $N,t$. For broader
+bounds on the total number of overgroups see \cite{pw:GMS}.
+
+\begin{corollary}[Sharp counts at prime-power separable degree]
+\label{cor:lrgaussian}
+Under the hypotheses of Theorem~\ref{cor:lrinterval}, let
+$N=[S:J]$ and prescribe the separable degree $t$ of the
+relative algebraic part of $L/K$. There are no solutions
+unless $t\mid N$, and otherwise the number of allowed
+middle fields is at most $B(N,t)$. If there is a solution,
+$t\mid[S:M_0]$ and the bound improves to $B([S:M_0],t)$.
+When $N=q^d$ and $t=q^j$ for a prime $q$, the first bound
+can be attained simultaneously for every $j$ and every
+splitting $c=a+b$ of a given profile $c$. This includes
+$q=p$.
+\end{corollary}
+\begin{proof}
+The relative algebraic closure of $K$ in $L$ is $D$,
+and $[D:K]_{\rm sep}=[E:K]=[S:M]$. Apply the lemma with
+base $J$ or $M_0$.
+
+For sharpness take $J=k(z_1,\ldots,z_n)$ and a finite
+Galois extension $S/J$ with group $\mathbb F_q^d$ under
+addition. For $d>0$ and $q=p$, use $w^{p^d}-w=z_1$. Its
+degree is $p^d$ by the rational function degree in $w$,
+and all translations by $\mathbb F_{p^d}$ act. If $q\ne p$,
+adjoin $q$th roots of $d$ distinct functions $z_1-\alpha_i$
+with constants $\alpha_i\in k$. Their classes are independent
+modulo $q$th powers by their valuations, so Kummer theory
+gives the required group. For $d=0$ take $S=J$.
+Set
+\[
+     D_0=J(z_i^{1/p^{c_i}}:1\le i\le n),\qquad
+     L=S D_0(w_1,\ldots,w_{m-n})
+\]
+with independent new variables. The relative algebraic
+closure is $S D_0$, purely inseparable over $S$. For every
+$M$ intermediate in $S/J$ take
+\[
+             K=M(z_i^{1/p^{b_i}}:1\le i\le n).
+\]
+The profiles are $a,b$ by the separate coordinates, since
+adjoining separable constants and independent variables on
+the top does not affect them. The $K$ are distinct by
+intersection with $S$. Every subgroup of order $q^j$ in
+the Galois group supplies one, giving the Gaussian count.
+\end{proof}
+
+\subsection{Which of the entrywise splittings occur?}
+
+The Gaussian construction uses a tensor product of independent
+one-variable extensions. We ask whether this independence
+is forced if every entrywise splitting can be realized.
+For a finite purely inseparable extension $P/J$, the term
+\emph{modular} means that $P$ is a tensor product over $J$
+of simple purely inseparable extensions. Sweedler's theorem
+\cite[Theorem~1 and correction]{pw:Sweedler} identifies this
+condition with linear disjointness of $P^{p^t}$ and $J$
+over their intersection for every $t$. We now read that
+criterion directly from particular profile splittings.
+
+\begin{lemma}\label{cor:lrmodular}
+Let $P/J$ be finite purely inseparable of profile $c$. For a
+given $t\ge0$ the two profiles
+\[
+                a_j=(c_j-t)_+,\qquad b_j=\min(t,c_j)
+\]
+are realized through $K\subset P$ if and only if $P^{p^t}$
+and $J$ are linearly disjoint over their intersection.
+In this case $K=P\cap J^{1/p^t}$.
+Consequently every entrywise splitting $c=a+b$ by two
+partitions is realized if and only if $P/J$ is modular.
+\end{lemma}
+\begin{proof}
+Set $D_t=P\cap J^{1/p^t}$. One has
+\[
+  [P:D_t]=[P^{p^t}:P^{p^t}\cap J]
+           \ge [J P^{p^t}:J]=p^{|c|-h_t(c)} .
+\]
+Equality is precisely the indicated linear disjointness.
+For a purely inseparable extension the largest profile
+entry is its exponent, since \eqref{cor:lrht} first
+attains the full logarithmic degree at that entry.
+Any desired $K$ therefore has exponent at most $t$ over
+$J$ and lies in $D_t$. Its prescribed degree over $J$
+forces equality in the display and $K=D_t$.
+
+Conversely suppose equality holds. Let $\alpha$ be the
+profile of $P/D_t$. In the LR sequence for this tower,
+after $t$ steps the last field is $J$ because $D_t^{p^t}
+\subset J$. Hence $\alpha_j\ge(c_j-t)_+$, and equality
+of the sum forces equality of each entry. The profile
+of $D_t/J$ has all entries at most $t$, and at most the
+corresponding entries of $c$. For the latter use the
+LR sequence for $P/D_t/J$. At step $s+1$ the number of
+boxes added equals the $(s+1)$st conjugate entry of the
+profile of $D_t/J$. By the lattice word condition all these
+boxes have height at least $s+1$, and they occupy distinct
+columns. Their number is at most $c'_{s+1}$. This proves
+the comparison. Again the sum forces equality with the
+desired $b$.
+
+If all splittings occur, the disjointness test holds for
+all $t$. Conversely in the modular case take independent
+simple generators $x_j$ of exponents $c_j$, padding with
+zeros. Those exponents are the entries of $c$ by applying
+\eqref{cor:lrht} to the tensor basis. The field generated
+by the $x_j^{p^{a_j}}$ realizes $a,b$.
+\end{proof}
+
+\begin{theorem}\label{cor:lrmaximum}
+For arbitrary $L/J$ with the notation of
+Theorem~\ref{cor:lrinterval} the following hold.
+\begin{enumerate}
+\item Every entrywise splitting $c=a+b$ has a finite
+intermediate model if and only if $L/D$ is separably
+generated and $D/S$ is modular.
+\item Let $I(S/J)$ be the number of intermediate fields in
+the finite separable extension $S/J$. The total number of
+embedded finite intermediate fields giving entrywise
+splittings is at most
+\[
+                  I(S/J)\prod_{j=1}^n(c_j-c_{j+1}+1),
+                          \qquad c_{n+1}=0 .
+\]
+Equality holds if and only if, for $P=D\cap J^{\rm perf}$,
+the extension $L/P$ is separably generated and $P/J$ is
+modular.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose every splitting occurs and take $a=0$. Then $L/K$
+is separably generated, so $D/K$ is finite separable.
+A separating transcendence basis of $L/K$ remains one
+over $D$ because $D/K$ is algebraic. Thus $L/D$ is
+separably generated. For any splitting replace $K$ by
+$SK$, a separable extension of $K$. The profiles
+are unchanged. Since $S/J$ is separable and $L/D$ is
+separably generated, the same pair of profiles is realized
+in the purely inseparable tower $D/SK/S$. This last
+invariance follows from \eqref{cor:comporder} for the top
+extension and $J(SK)^{p^i}=S(SK)^{p^i}$ for the bottom one.
+Apply Lemma~\ref{cor:lrmodular}. Reversing the construction
+proves (1).
+
+Each choice of the integers $a_j-a_{j+1}$ between $0$
+and $c_j-c_{j+1}$ gives exactly one splitting, with
+$a_{n+1}=0$. The interval theorem bounds each count by
+$I(S/J)$. Equality requires every splitting to have a
+solution with $K\cap S=J$, that is, $K$ purely inseparable
+over $J$ and contained in $P$. Conversely one such solution
+per splitting gives equality by adjoining every intermediate
+field of $S/J$. If these solutions exist, the one with
+$a=0$ gives $L/P$ separably generated. Indeed $P$ is purely
+inseparable over that $K$ and contained in $L$, so $P=K$.
+All the splittings then occur for $P/J$, which is modular
+by the lemma. Conversely use its simple generators and
+the given separable generation of $L/P$.
+\end{proof}
+
+\subsection{Every possible pair on a fixed modular extension}
+
+If the composite has modular algebraic part, the full
+Littlewood--Richardson test of Section~\ref{cor:lrfields}
+can be realized inside this fixed field. We will use
+coefficients first in $k$, then in the relative separable
+field $S$. This distinction matters when counting parameters.
+
+\begin{theorem}[A fixed composite]\label{cor:lrmodfinite}
+Assume $L/D$ separably generated and $D/S$ modular.
+Every pair $a,b$ allowed by $\mathrm{LR}(a,b;c)>0$ is
+realized by a finite intermediate field $K$ containing $S$.
+For any such prescribed pair the set of all finite intermediate
+fields is finite if and only if $c=a+b$ entry by entry. More
+precisely, when some inequality in \eqref{cor:lrfirstsums} is
+strict, the solutions containing $S$ include the distinct
+fields parametrized by the $k$-points of a variety of dimension
+\[
+                 N(c)-N(a)-N(b)
+                    =\sum_{j<n}\sum_{i\le j}(a_i+b_i-c_i)>0 .
+\]
+For any one allowed sequence in this strict case, and for
+every $d\ge1$, one can even choose generators depending
+polynomially on $d$ independent scalar parameters so that
+distinct points of $k^d$ give distinct fields. This last
+statement concerns embedded fields with no bound on the
+degrees of their generators over $k$.
+\end{theorem}
+\begin{proof}
+By the same invariance arguments as in
+Theorem~\ref{cor:lrmaximum}, it suffices to work with $D/S$.
+Take simple generators $x_j$ of the modular extension, with
+the $j$th exponent $c_j>0$, and omit zero exponents.
+In difference coordinates $\xi_j=1\otimes x_j-x_j\otimes1$
+the tensor basis gives
+\[
+          D\otimes_S D\simeq
+             D[\xi_j:j\le c'_1]/(\xi_j^{p^{c_j}}).
+\]
+Consider the $k$-vector space $V$ with basis the monomials
+$\xi_j^{p^s}$ for $0\le s<c_j$ in this algebra. Taking
+$p$-th powers defines a nilpotent semilinear operator $T$
+of type $c$. For $w=\sum w_{js}\xi_j^{p^s}$ put
+$\phi_w(x)=\sum w_{js}x_j^{p^s}$.
+
+Use Lemma~\ref{cor:lrflags} with a purely nilpotent operator
+and subspaces of dimension $|b|$. The lemma uses only the
+three vector space dimensions, which here are $|a|,|b|,|c|$.
+For each stable subspace $W$ of the required sequence put
+\[
+                          K_W=S(\phi_w(x):w\in W).
+\]
+Passing from $D\otimes_S D$ to $D\otimes_{K_W}D$ means
+dividing by the ideal generated by $W$. Indeed an additive
+generator has difference exactly $w$, and identifying
+generators identifies the subfield they generate. The ideal
+meets the subspace $D\otimes_k V$ exactly in $D\otimes_k W$.
+After quotienting, we have the presentation by $p$-th power
+relations on $V/W$, in which the monomials of exponents less
+than $p$ in any basis are linearly independent as in
+Lemma~\ref{cor:kerpol}. This argument is valid over the
+imperfect field $D$: the leading monomials are still the
+separate $p$-th powers. Thus $K_W$ determines $W$.
+
+More generally, in
+$D\otimes_{S K_W^{p^i}D^{p^t}}D$ the killed subspace is
+$T^iW+T^t V$, after extension of scalars to $D$. The
+degree is $p^{\dim V/(T^iW+T^t V)}$, so for every $i$ the
+profile of $D/S K_W^{p^i}$ is the assigned type on $V/T^i W$.
+At $i=0$ this gives $a$, and the changes in total size give
+$b$ by Lemma~\ref{cor:lrstep}. This realizes every
+sequence. The dimension follows from the flag lemma and the
+prefix inequalities. In the equality case apply
+Theorem~\ref{cor:lrinterval}.
+
+For the last assertion take the same flag locus over $k$ but
+allow its $S$-points. In the tensor calculation above, $W$
+now denotes an $S$-subspace of $S\otimes_k V$, and $T^iW$
+means the span of the indicated images. The calculation
+still applies. Coefficients in $S$ have equal images in the
+two tensor factors, and the intersection of the ideal of
+relations with $D\otimes_k V$ recovers $D\otimes_S W$, hence
+$W$ by descent of vector spaces.
+
+If $e(a,b;c)>0$, restrict the dominant rational
+parametrization of Lemma~\ref{cor:lrflags} to a line
+through two points with distinct images. This gives a
+nonconstant rational map from a line to the flag locus.
+After shrinking to a Grassmann chart the same construction
+can be made in the chart. The map is
+generically injective on geometric points if the line is
+taken in an open where the parametrization is radicial.
+Such an open exists because the induced extension of
+function fields is finite purely inseparable. Explicitly,
+on affine charts a common $p$-power of every source
+coordinate is a rational function of the target coordinates,
+and we can avoid the poles. The restricted map is therefore
+injective on a nonempty open of the line. Choose a basis of
+the varying $W$ on that open by row reduction, with entries
+rational in the line coordinate $t$. Clear the denominators
+of each basis vector. After shrinking the open this gives
+polynomial entries and the same subspaces.
+
+Choose $z\in S$ transcendental over $k$, possible since
+$n\ge1$. For $(a_1,\ldots,a_d)\in k^d$ take
+\[
+                 t=z+\sum_{j=1}^d a_j z^{j+1}.
+\]
+All these values are transcendental over $k$ and mutually
+distinct. Thus they lie in the chosen open and give distinct
+$S$-subspaces. The corresponding $\phi_w(x)$ are polynomial
+in the parameters with coefficients in $D$. This proves
+the assertion. The dimension $e(a,b;c)$ measures the
+locus of subspaces over the original constants. It is not
+an upper bound for the number of scalar parameters in
+generators with unrestricted coefficients in $S$.
+\end{proof}
+
+\begin{corollary}[A universal finiteness criterion]\label{cor:lruniversal}
+Fix $m\ge n=r\ge1$ and a possible triple $a,b,c$. For every
+fixed dominant morphism from a normal $m$-fold to a normal
+$n$-fold, are there only finitely many normal finite
+intermediate models of the prescribed profiles, up to
+isomorphism of diagrams? The answer is affirmative exactly
+for $c=a+b$. Even if the morphism is required to be projective
+and surjective between smooth projective varieties and the
+two separable degrees of the algebraic parts are prescribed
+positive integers, the same criterion holds.
+\end{corollary}
+\begin{proof}
+The affirmative case is Theorem~\ref{cor:lrinterval}. In
+the other case take the diagonal modular extension
+$D_0/J$ from Corollary~\ref{cor:lrgaussian}. It has
+infinitely many distinct $K_W$ by the preceding theorem.
+To prescribe the two separable degrees, take a separate
+rational tower $S/M/J$ of finite separable maps of these
+degrees, acting in the first variable. For instance a map
+of degree $d>1$ is given by $z\mapsto z^d+z$, whose
+derivative is not identically zero in any characteristic.
+Take the identity for degree one. Replace the top field by
+$S D_0$ and each intermediate field by $M K_W$. They are
+still distinct by pure inseparability over $J$ of $D_0$ and
+separability over $J$ of $M$. Their profiles are unchanged
+and their separable degrees are $[S:M]$ and $[M:J]$.
+
+Here the top field can be taken rational with a regular
+projective map to the original product of lines. Indeed
+write $z_1=P(w)$ for the composite separable polynomial.
+Then $k(w,z_1^{1/p^{c_1}})=k(w^{1/p^{c_1}})$ inside the
+chosen algebraic closure. The inclusion into the right side
+and equality of degrees follow from separability of
+$k(w)/k(z_1)$. Use coordinate powers on the remaining factors
+and project off $m-n$ further factors. This gives the
+desired morphism of smooth products. The normal finite
+intermediate models are obtained by normalization as before.
+\end{proof}
+
+\begin{example}[An isolated field outside the equality case]
+\label{cor:lrnonmodular}
+The quantifier over composites in the corollary is essential.
+We exhibit a unique field even though the prefix inequalities
+have positive total slack. Take $L=k(x,y,u,z)$ and
+$J=k(s,t,u,v)$ where
+\[
+                  s=x^{p^3},\qquad
+          t=y^{p^2}-u x^{p^2},\qquad v=z^p .
+\]
+Adjoining $x,y,z$ in that order gives degrees $p^3,p^2,p$
+by the independent variables. One has
+$J L^p=J(x^p,y^p)$ of degree $p^3$ over $J$,
+$J L^{p^2}=J(x^{p^2})$ of degree $p$, and
+$J L^{p^3}=J$. Thus $c=(3,2,1,0)$.
+
+For $w\in J$, its differential in $L$ is
+$(w_u-x^{p^2}w_t)\,du$, using the displayed rational
+coordinates on $J$. As $x^{p^2}\notin J$, this vanishes
+precisely when $w_u=w_t=0$. Hence
+\[
+    J\cap L^p=k(s,t^p,u^p,v),\qquad
+          L\cap J^{1/p}=K=J(x^{p^2},z).
+\]
+The field $K$ has degree $p^2$ and exponent one over
+$J$, so it is the only possible field with
+$b=(1,1,0,0)$. Since $K L^p=J(x^p,y^p,z)$ we have
+$[L:K L^p]=p^2$, while $K L^{p^2}=K$ and $[L:K]=p^4$.
+Thus $a=(2,2,0,0)$ and $c\ne a+b$. The two indices
+$[J L^p:J]=p^3$ and $[L:L\cap J^{1/p}]=p^4$ differ.
+The extension therefore fails the disjointness test for
+modularity of Lemma~\ref{cor:lrmodular} at $t=1$. On the diagonal
+modular extension with this same composite profile the
+pair is realized by infinitely many fields. The profiles
+alone cannot decide finiteness for an individual composite.
+\end{example}

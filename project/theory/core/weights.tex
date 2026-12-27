@@ -1,0 +1,354 @@
+\section{Finite maps, lower weights and the full pullback}
+\label{cor:weightsection}
+
+A finite surjection of normal projective varieties is cancellable
+on ordinary rational cohomology. A contraction need only be
+cancellable on $P$. This leads to two different optimal bounds
+even when the target is a normal surface. We give the entire
+sequence of bounds obtained by retaining successively more
+weights.
+
+For an integer $j\ge0$ and a proper variety $V$ set
+\[
+ P_j^i(V)= H^i(V,\mathbb Q)/W_{i-j-1}H^i(V,\mathbb Q),
+ \qquad P_j(V)=\bigoplus_i P_j^i(V).
+\]
+Thus $P_0=P$ and we also use $P_\infty=H^*$. These are graded
+algebras since properness bounds the weights in degree $i$ by $i$.
+For the normal projective target $Y$ let $M_j^{\rm fin}(Y)$ be
+the optimal bound for maps with equal $P_j$-pullback from
+a common normal projective source, both maps and all their
+competitors being finite surjections. Write $M_j^{\rm sur}(Y)$
+when all surjections from such sources are allowed. As before, an
+unbounded supremum is denoted by $\infty$.
+
+\begin{theorem}[The two counts]\label{cor:weightcounts}
+Use $G,H$ from Section~\ref{cor:field}. There are nested subgroups
+\[
+ H\subseteq G_\infty\subseteq\cdots\subseteq G_{j+1}
+      \subseteq G_j\subseteq G_0=G
+\]
+defined by retaining a double coset precisely when the two
+projections from the normalized correspondence have equal
+$P_j$-pullback. Then
+\begin{align*}
+ M_j^{\rm fin}(Y)&=[G_j:H],&
+ M_j^{\rm sur}(Y)&=[G:H]=M_Y .
+\end{align*}
+The same optimal bounds hold if nonnormal integral projective
+sources are allowed as well. For the finite count each finite
+map $p:S\to Y$ from a normal source with marking $U$ has fibre
+$(G_j/H)^U$.
+
+A finite bound on finite surjections is equivalent to the
+existence of a finite surjection $q_j:Y\to Q_j$ to a normal
+projective variety testing equality of $P_j$ for these maps by
+equality after composition. It can be chosen with $P_j(q_j)$
+an isomorphism and degree $M_j^{\rm fin}(Y)$. Whenever defined
+these quotients form a tower, with $q_j$ factoring through
+$q_{j+1}$.
+
+There exists a finite quotient testing equality of $P_j$ on
+\emph{all} projective surjections if and only if
+\[
+                      M_j^{\rm fin}(Y)=M_Y<\infty.
+\]
+Equivalently, in the finite case the quotient $q_0$ of
+Theorem~\ref{cor:finite} has to be a $P_j$-isomorphism.
+\end{theorem}
+\begin{proof}
+If $b:T\to S$ is a finite surjection of normal projective
+varieties, take the normalization $T'$ in a Galois closure over
+$S$. Pullback from $S$ identifies its cohomology with the
+invariants on $T'$ by the finite group calculation in
+Lemma~\ref{cor:intermediate}. This holds also on $P_j$ by
+strictness and exactness of invariants. Thus $P_j(b)$ is
+injective. A pair of finite surjections from normal $T$ has equal
+$P_j$-action precisely when the normalized joint image has this
+property. In fact the map to that normalization is finite and
+surjective.
+
+Each retained double coset includes its whole set of markings.
+The diagonal and transposes are retained when required.
+Composition of retained correspondences retains every dominant
+term by the same finite injectivity, applied on the normalizations
+of the fibre product components. In particular for
+$\sigma,\tau\in G_j$ this includes the term of $\sigma\tau$.
+Explicitly use the compositum of $K,\sigma K,\sigma\tau K$,
+marking the first two and the last two entries in turn. The two
+pair models have a common finite model given by normalization
+in the compositum, using the middle copy of $Y$. The outer pair
+then descends. This proves the subgroup assertion. The point
+formula follows from Theorems~\ref{cor:main} and~\ref{cor:double}.
+Every finite list in $G_j/H$ can be tested simultaneously on the
+normalization in the compositum of its fields and $K$. This gives
+the first optimal count.
+
+Every $P_j$-equality implies $P$-equality. Conversely, any finite
+list with equal $P$ can be pulled back to a smooth projective
+resolution of its source, where the resulting maps have equal
+ordinary pullbacks. They remain distinct and surjective. This
+gives the second count. Normalizing a source preserves the
+distinctness, the given equalities and, for finite maps, finiteness.
+The optimal counts are therefore unchanged by the stated enlargement.
+This argument concerns the supremum. It gives no cancellation
+of a normalization on ordinary cohomology and no coset formula
+for the individual fibres of a nonnormal source.
+
+Suppose $[G_j:H]$ is finite. Apply the construction of
+Lemma~\ref{cor:intermediate} to $J=G_j$. On the common model
+$T$ used there, each element of $J/V$ fixes $p^*P_j(Y)$
+pointwise by finite injectivity and the double coset test.
+Consequently
+\[
+                     P_j(T)^{J/V}=P_j(T)^{H/V}=p^*P_j(Y).
+\]
+Hence $P_j(q_j)$ is an isomorphism. Equality for finite maps
+implies equality on the fixed subfield, hence equality after
+$q_j$. The reverse follows by surjectivity of $P_j(q_j)$.
+The argument extends to nonnormal sources by normalizing for
+the forward implication only. The factorization statement
+follows from nested subgroups. Conversely a finite quotient
+testing equality bounds the number of maps by its degree.
+
+Finally suppose some finite quotient tests $P_j$-equality for
+all surjections. Pass to a smooth resolution to see that it
+coequalizes every pair with equal $P$. Equality of the composites
+descends from the resolution by surjectivity. Applied back to
+finite maps the test forces $G_j=G$, and the quotient bounds
+$M_Y$. Conversely equality of the two finite indices gives
+$G_j=G$, so $q_0$ is a $P_j$-isomorphism. Theorem~\ref{cor:finite}
+and the latter isomorphism give the two implications for all
+maps. For arbitrary integral projective sources use normalization
+as above.
+\end{proof}
+
+For a fixed proper surjection $f=pc$ with normal source the
+intermediate count also admits a direct test. Take the finite
+maps $v$ indexed by $(G/H)^U$ in Theorem~\ref{cor:main}. Keep $v$
+precisely when
+\[
+   \operatorname{im}\big(P_j(v)-P_j(p)\big)
+                                \subseteq \ker P_j(c).
+\]
+In contrast with the finite case this tests a subspace depending
+on the contraction. The following construction shows that the
+difference between the two uniform questions can be arbitrarily
+large.
+
+\subsection{A surface with any prescribed gap}
+
+\begin{theorem}\label{cor:weightgap}
+For every integer $m\ge2$ there is a normal projective surface
+$Y_m$ with exactly $m$ singular points and a faithful action of
+$\mu_m$ such that
+\begin{enumerate}
+\item for projective surjections to $Y_m$, equality on $P$ is
+equivalent to differing by an element of $\mu_m$,
+\item the only lower weights on $Y_m$ occur in $W_1H^2(Y_m)$,
+whose complex representation contains every nontrivial
+character and no trivial character,
+\item $M_\infty^{\rm fin}(Y_m)=1$ and
+$M_\infty^{\rm sur}(Y_m)=m$.
+\end{enumerate}
+In particular no finite quotient can test equality of ordinary
+pullbacks on all projective surjections to $Y_m$.
+\end{theorem}
+
+\begin{proof}
+\emph{The contraction.}
+Take a smooth projective curve $C$ of genus at least two and a
+point $p\in C$. On $C\times\mathbb P^1$ write $t$ for the second
+coordinate, $B=\{p\}\times\mathbb P^1$ and $D$ for the class of
+a fibre of $t$. Blow up the $m$ points $(p,\zeta)$ for
+$\zeta\in\mu_m$. Write $E_\zeta$ for the exceptional curves.
+The disjoint strict transforms $D'_\zeta$ of the corresponding
+fibres of $t$ have self-intersection $-1$ and genus $g(C)$.
+
+They contract simultaneously on a normal projective surface.
+Here are details giving projectivity. Choose $b\ge2g(C)$ and
+$k>mb$. The system of
+\[
+          kD+bB-b\sum_{\zeta\in\mu_m}E_\zeta
+\]
+is base point free. Sections obtained from the distinguished
+section of $\mathcal O_C(bp)$ times varying degree-$k$ forms
+generate off the line over $p$. Sections obtained from all
+sections of $\mathcal O_C(bp)$ times the $b$th power of the
+homogeneous form for $t^m-1$ times forms of degree $k-mb$
+generate away from the indicated $t$-fibres. On each exceptional
+line these two systems give the two pure $b$th powers of local
+parameters, with no common zero. For any other strict transform
+of a curve $Z$ different from the indicated fibres the degree
+is at least
+\[
+                       (k-mb)D\cdot Z+b B\cdot Z>0,
+\]
+since multiplicity at each centre is at most $D\cdot Z$. The
+displayed system has degree zero on each $D'_\zeta$. Take the
+connected Stein contraction of the map of this system. It is
+birational, is an isomorphism off the contracted curves, and
+has normal projective target. The contracted points are singular
+since an exceptional curve over a smooth surface point in a
+birational morphism between smooth surfaces is rational.
+
+Blow up in addition one point on each fibre over $0,\infty$,
+away from $B$. These last blowups commute with the contraction.
+Write $S$ for the smooth surface with all the blowups and
+$\rho:S\to Y_m$ for the contraction of the $D'_\zeta$. The
+action $t\mapsto\lambda t$, $\lambda\in\mu_m$, descends and
+$t$ defines a morphism $u:Y_m\to\mathbb P^1$. We retain a
+rational first projection to $C$.
+
+\emph{The weights.}
+Put $E=\coprod_\zeta D'_\zeta$. For positive degrees the
+cohomology is computed by the exact sequence of the contraction
+\[
+ \cdots\longrightarrow H^{i-1}(S)\longrightarrow H^{i-1}(E)
+       \longrightarrow H^i(Y_m)\longrightarrow H^i(S)
+       \longrightarrow H^i(E)\longrightarrow\cdots
+\]
+for $i\ge2$, with the degree-zero terms from the contracted
+points included for $i=1$. This follows from the relative
+cohomology of the two pairs with their common open complement,
+compatibly with mixed Hodge structures \cite{gen:deligne}.
+Restriction $H^1(S)\to H^1(E)$ is the diagonal on $m$ copies
+of $H^1(C)$. Restriction on $H^2$ is onto, already on the
+classes of the $E_\zeta$, which map to the standard basis.
+Thus $H^1(Y_m)=0$,
+\[
+ W_1H^2(Y_m)= H^1(C)\otimes(\mathbb Q^{\mu_m}/\mathbb Q\mathbf1),
+ \qquad H^3(Y_m)\simeq H^3(S)=H^1(C)\,D .
+\]
+Here $D$ is the pulled-back point class, and the last product
+includes the usual Hodge shift. On $H^2(S)$ the only nontrivial
+constituents for $\mu_m$ are on the permutation space of the
+$E_\zeta$. This space maps isomorphically onto $H^2(E)$.
+Consequently the whole action on $P(Y_m)$ is trivial. The
+assertion on lower weights follows as well.
+
+\emph{Recovering the first coordinate.}
+Let $f,g:X\to Y_m$ be projective surjections with equal $P$.
+After passing to a common smooth projective resolution of the
+lifts to $S$, retain the notation $X$ and write
+$c_f,c_g:X\to C$ for the first coordinates. Let $N=\dim X$.
+The common class
+\[
+                    L=(uf)^*[\mathrm{pt}]=(ug)^*[\mathrm{pt}]
+\]
+is pulled back from $Y_m$. The calculation in degree three gives
+\[
+                  (c_f^*\alpha-c_g^*\alpha)L=0
+                         \qquad(\alpha\in H^1(C)).
+\]
+For a holomorphic one-form $\alpha$ put
+$\omega=c_f^*\alpha-c_g^*\alpha$. If $A$ is ample on $X$ and
+$F$ a general smooth fibre of $uf$, then
+\[
+              0=\int_X i\omega\overline\omega\, L A^{N-2}
+               =\int_F i\omega\overline\omega\, A^{N-2}.
+\]
+Positivity on each component shows that $\omega$ restricts to
+zero on every component. On each of these components $c_f$
+is nonconstant. Indeed the product map from $X$ to the Stein
+curve of $uf$ times $C$ is surjective, since it dominates
+$\mathbb P^1\times C$ after a finite projection. The two
+restrictions to a component thus have identical $H^1$-action
+and are nonconstant. They are equal. To recall the short
+argument, the point class of $C$ is a cup product of two
+degree-one classes. Equality on $H^1$ gives equality on all
+cohomology. The coincidence class, cut by the required number
+of ample factors, has degree a positive multiple of $2-2g(C)$
+by self-intersection of the diagonal. Distinct maps would give
+an effective coincidence divisor. This is impossible. It follows
+that $c_f=c_g$ on $X$.
+
+\emph{Recovering the second coordinate.}
+On $Y_m$ the two fibres over $0,\infty$ each consist of a
+strict transform of self-intersection $-1$ and an exceptional
+line of self-intersection $-1$, each with multiplicity one.
+They avoid the singularities. The four prime Cartier divisors
+have individually equal numerical pullbacks by $f,g$. By
+Theorem~\ref{cor:negative} these pullbacks agree as divisors.
+Thus $(ug)/(uf)$ is a nonzero constant $\lambda$. The two
+coordinates determine the function field, so $g$ is the
+composite of $f$ and the birational map of $Y_m$ given by
+$(c,t)\mapsto(c,\lambda t)$. This birational map is regular
+with regular inverse. Indeed the normalized joint image has
+finite projections by Stein reduction and both have degree one
+by the field description. Normality gives the assertion. It
+must permute the singular points. Their images under $u$ are
+exactly $\mu_m$, forcing $\lambda\in\mu_m$. The conclusion
+descends to the original source.
+
+This proves the first assertion, including its converse. For
+finite maps from normal sources pullback is injective on all
+weights. The action on $W_1H^2$ is faithful, so only the
+identity can relate maps with equal ordinary pullback. On $S$
+the $m$ translates of $\rho$ have identical ordinary pullback.
+Theorem~\ref{cor:weightcounts} finishes the proof.
+\end{proof}
+
+\subsection{Prescribing the successive indices}
+
+\begin{theorem}[Every finite divisibility pattern]\label{cor:weightprofile}
+Fix $s\ge1$ and any integers $a,m_1,\ldots,m_s\ge1$.
+There is a normal projective variety $Y$ with
+\[
+          M_j^{\rm fin}(Y)=a\prod_{\substack{1\le r\le s\\r>j}}m_r,
+          \qquad M_j^{\rm sur}(Y)=a\prod_{1\le r\le s}m_r
+                           \quad(0\le j\le\infty).
+\]
+For a nonempty list of nontrivial factors one can take dimension
+$2\sum_{m_r>1}r$ plus two if $a>1$. In particular a strict drop can occur at an
+arbitrarily late weight, even when no intermediate nontrivial
+action occurs.
+\end{theorem}
+\begin{proof}
+For a required factor $m=m_r>1$ take $r$ copies of $Y_m$ and
+put
+\[
+ Z_{r,m}=(Y_m)^r/
+ \ker\big((\mu_m)^r\xrightarrow{\ \mathrm{product}\ }\mu_m\big).
+\]
+On the product every pair of surjections with equal $P$ differs
+by an element of $(\mu_m)^r$, by projecting to the factors.
+The group acts trivially on $P$ by K\"unneth and the weight
+filtration. Thus pullback from the quotient is an isomorphism on
+$P$. Given two surjections to the quotient with equal $P$, take
+a common finite cover of the source lifting both to the product.
+Both lifts are surjective and have equal $P$ by this isomorphism.
+Projecting back proves that the two original maps differ by the
+residual $\mu_m$. This action is faithful, as can be seen at a
+general point with free orbit upstairs.
+
+To compute the lower weights, a summand of
+$\operatorname{Gr}_{i-d}^W H^i$ will be said to have weight
+difference $d$. These differences add under tensor product.
+Over $\mathbb C$ every nontrivial character on a single factor
+is present, and occurs only with difference one. A character of
+$(\mu_m)^r$ is trivial on the product kernel precisely when its
+$r$ entries are all the same character. Every nontrivial character
+of the residual group therefore occurs with difference exactly
+$r$. It actually occurs, by tensoring $r$ degree-two classes
+of weight one. Exactness of finite group invariants, K\"unneth
+and strictness give the calculation on the quotient. The residual
+action on $P_j$ is trivial for $j<r$ and faithful for $j\ge r$.
+Here passing from graded pieces to the filtered space introduces
+no extra finite-order action, by semisimplicity.
+
+Take the product of the $Z_{r,m_r}$ for $m_r>1$, adjoining also
+the smooth rational surface of Theorem~\ref{cor:polynomial} for
+$P(t)=t^a$ when $a>1$. This factor contributes a cyclic group
+of order $a$ acting trivially on all cohomology, and accounting
+for all ambiguity on its factor. If there are no factors take
+a curve of genus at least two. For the product,
+equality on $P$ again gives precisely the product group action.
+The kernel on $P_j$ is the product of the individual kernels,
+since every weight difference is nonnegative and classes from
+each factor are visible by projection. For finite surjections
+ordinary and truncated pullbacks are injective. The kernel size
+is therefore the exact finite count, already attained on the
+identity map. The count for all surjections follows by taking
+a resolution. This proves the formulas.
+\end{proof}

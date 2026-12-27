@@ -1,0 +1,166 @@
+% Reading paths on the part title pages. Each link targets a chapter.
+\newcommand{\route}[1]{\par\noindent\hangindent=9mm
+  \hyperref[#1]{\makebox[9mm][l]{\bfseries\ref*{#1}}\nameref*{#1}}%
+  \nobreak\hfill\pageref{#1}\par\vskip3.6pt}
+\newcommand{\routequestion}[1]{\par\medskip
+  {\large\raggedright\color{ink}\itshape #1\par}\vskip7mm\noindent}
+\newcommand{\routelist}{\par\vfill\noindent
+  {\small\color{accent}\bfseries Chapters in this part}\par
+  \vskip 4pt{\color{rulegrey}\hrule height .5pt}\vskip10pt}
+
+\newcommand{\routeI}{
+\routequestion{If two maps have the same pullback, must one
+come from the other by an automorphism?}
+A finite comparison becomes a question about field embeddings
+once an ample class has identified the common contraction.
+A field automorphism fixing the cohomology can lie outside
+the normalizer of the subgroup fixing the function field. This
+difference accounts for maps that cannot be obtained by a
+change of coordinates on the target.
+
+For arbitrary images the test changes. A curve can enter
+a small subvariety of the target, and translations in an
+abelian variety may erase precisely the information that
+distinguishes two such maps. The later chapters compare
+arbitrary images, dense open sources, movement inside a
+connected component, and growth under abelian covers.
+\routelist
+\route{chap:found}\route{chap:fields}\route{chap:weights}\route{chap:virtual}
+\route{chap:all}\route{chap:generic}\route{chap:connected}
+\route{chap:branchsets}\route{chap:conductor}\route{chap:abqc}}
+
+\newcommand{\routeII}{
+\routequestion{What has to move with a graph if the
+corresponding map is to persist?}
+The class of the graph, the complex defining a kernel, and
+the graph as an embedded family carry different deformation
+data. The first two chapters locate the extra conditions
+needed to pass to an actual morphism. The third treats a
+family over a prescribed base by comparing relative actions.
+
+The final chapters study maps whose pullbacks agree on
+forms. Positivity can constrain the ramification or force
+a correspondence to preserve a geometric structure. The
+hypotheses on the forms and their vanishing are essential
+in applying these tests.
+\routelist
+\route{chap:families}\route{chap:category}\route{chap:fibre}
+\route{chap:metric}\route{chap:rigidity}}
+
+\newcommand{\routeIII}{
+\routequestion{Which bounds survive variation of the source,
+the target, or the degree?}
+A Hilbert scheme bound uses a polarization and a numerical
+constraint. A bound expressed using dimension and degree
+alone asks for additional geometry. Compare the role of
+canonical volume with the much more local information
+required to test a map using a marked divisor.
+
+An unramified cover also brings a group of deck
+transformations into the problem. Its action on cohomology
+need not record the way intermediate covers fit together.
+The chapters on characters and arithmetic growth describe
+how a tower can change the count.
+\routelist
+\route{chap:bounds}\route{chap:allestimates}\route{chap:tracecovers}
+\route{chap:estimatezero}
+\route{chap:relativecurve}\route{chap:etale}\route{chap:characters}
+\route{chap:arithmetic}\route{chap:single}\route{chap:points}
+\route{chap:rational}\route{chap:jetrecovery}\route{cor:end}}
+
+\newcommand{\routeIV}{
+\routequestion{Which parts of a morphism can be read from
+the geometric sheets, and which require their lengths?}
+The two degrees already differ on the projective line.
+Starting with a finite quotient, follow the geometric
+sheets using \'etale cohomology and examine the missing
+multiplicities using logarithmic symbols. The first five
+chapters lead from these tests to a criterion for the
+profiles of a composite and a count of its factorizations.
+
+For questions about the choice of coefficients, begin with
+Chapter~\ref{chap:realizations}. The last chapter studies how
+the argument using an abelian variety changes for arbitrary
+images in positive characteristic. A finite \'etale cover
+can sometimes refine several rational tests at once.
+\routelist
+\route{chap:other}\route{chap:witt}\route{chap:pstrata}
+\route{chap:lrfields}\route{chap:lrfactors}
+\route{chap:realizations}\route{chap:pall}}
+
+\newcommand{\routeV}{
+\routequestion{How many choices remain, and how large can
+an isolated point of the scheme of maps be?}
+The first chapters compare a bound for two maps with a
+bound for all lists. The difference can be measured on
+the separable part of a cover once the purely inseparable
+contribution is under control. Open sources have their
+own degree tests.
+
+For general type targets follow the separability hypothesis
+through the chapters on self-maps and foliations. The final
+chapters compare local lengths with numbers of reduced
+points. On surfaces the order to which an arc extends
+can be read from a tower of inseparable quotients under
+the stated regularity conditions.
+\routelist
+\route{chap:posjoint}\route{chap:positivewild}\route{chap:popen}
+\route{chap:radicial}\route{chap:positivebound}
+\route{chap:positiveiteration}\route{chap:positiveheight}
+\route{chap:positiveinf}\route{chap:estimatepos}
+\route{chap:quotienttowers}\route{chap:positiveexamples}}
+
+\newcommand{\routeVI}{
+\routequestion{What does one recover on a surface after
+the numerical restrictions have been removed?}
+The first chapter separates the consequences of the
+Kodaira dimension, the canonical system, and the Albanese
+map. The second studies the torsion lost by rationalizing
+cohomology. The third lets the degree grow and looks for
+a criterion on the target for the count to stay bounded.
+The fourth develops tests on a finite group action from
+traces, branch data, and quotient singularities.
+
+The final three chapters return to two particular diagrams.
+Use the first four chapters of this part to distinguish an
+argument that works for an entire class of surfaces from
+one that uses a special branch configuration. The last
+chapter then asks which of these configurations persist in
+families.
+\routelist
+\route{chap:surface}\route{chap:intactions}
+\route{chap:surfacecount}\route{chap:actions}\route{chap:camp}
+\route{chap:mac}\route{chap:deform}}
+
+\newcommand{\routeVII}{
+\routequestion{If the target is unknown, how much of the
+pullback determines both the target and the map?}
+For the global question, begin with the comparison of two
+possible targets by their volume forms. On curves we then
+remove the target Jacobian and keep only some of its
+differentials on the source. The chapter on counting at
+equality is optional on a first reading. In higher dimension
+we use either one Albanese quotient or ratios of top forms.
+For targets of general type we estimate the fraction of a
+pluricanonical system needed for recovery. The surface
+chapter examines the effect of marking a curve.
+
+For the local question, write down the three terms of
+a deformation of an arrow. The source, target and map can
+each contribute to the kernel of the period differential.
+Two chapters compare their contributions over the complex
+numbers. The final chapter starts afresh in characteristic
+$p$, with a global test and a separate deformation argument.
+\routelist
+\route{chap:torprinciples}\route{chap:torcurves}\route{chap:torcount}
+\route{chap:toralb}\route{chap:torpluri}\route{chap:torsurfaces}\route{chap:torlocal}
+\route{chap:torrelative}\route{chap:torpos}}
+\ifdefined\mainonly\let\routeVI\routeVII\else\fi
+
+\renewcommand{\part}[1]{\clearpage\thispagestyle{plain}
+ \refstepcounter{part}\addcontentsline{toc}{part}{\thepart\texorpdfstring{\enspace}{ }#1}
+ \noindent{\color{accent}\large\bfseries Part \thepart\par}
+ \vskip 10pt{\parindent=0pt\raggedright\color{ink}\fontsize{24}{28}\selectfont
+ \bfseries #1\par}\nobreak\vskip11pt{\color{accent}\hrule height .9pt}
+ \vskip6pt\csname route\thepart\endcsname
+ \clearpage}

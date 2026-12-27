@@ -1,0 +1,293 @@
+\section{A curvature obstruction to concentration}
+\label{gen:connection}
+\roadmap{Can effective cycles with no copy of a given smooth centre converge as currents to the centre itself?}{Blowing up the centre records possible limiting normal
+directions as lines in the normal bundle. Under nonpositive
+mean curvature, the exceptional intersection forces a
+nonzero closed horizontal part of the limiting current.
+Parallel transport then supplies a line invariant under
+restricted holonomy, which excludes concentration for many
+Ricci-flat diagonals.}
+
+There are two distinct steps in a rigidity argument by
+limits. The first identifies a limiting current from its
+cohomology class. The second asks whether the cycles
+approaching it must actually contain its support as a
+component. Small translations of an abelian variety illustrate
+the difficulty of the second step. Their graphs can approach
+the diagonal without containing it.
+
+On a surface Lemma~\ref{cor:noconcentration} tests a divisor
+class on the exceptional divisor of the blowup. In higher
+dimension the lifted current may have higher codimension there.
+The Chern connection of the normal bundle allows us to test the
+individual tangent planes of the limiting measure instead.
+We work with an arbitrary smooth centre.
+
+Let $Y^n\subset M$ be a connected smooth closed subvariety of a smooth
+projective variety, of codimension $r\ge2$, with $n>0$. Write
+$N=N_{Y/M}$. For a Hermitian metric on $N$ and a K\"ahler form
+$\omega$ on $Y$ put
+\[
+                    K_N=\frac{i}{2\pi}\Lambda_\omega F_N ,
+\]
+where $F_N$ is the Chern curvature and the sign convention is
+$c_1(N)=\frac{i}{2\pi}\operatorname{Tr} F_N$. Restricted holonomy
+means parallel transport around contractible loops.
+
+\begin{theorem}\label{gen:normal-obstruction}
+Suppose $K_N$ is negative semidefinite everywhere. If effective
+real $n$-cycles with no component $Y$ converge as currents to
+$[Y]$, there is, at every base point, a complex line preserved
+by restricted holonomy whose parallel transports lie in
+$\ker K_N$. In particular such convergence is impossible if
+either
+\begin{enumerate}
+\item $K_N$ is negative definite at one point, or
+\item the restricted holonomy has no invariant complex line.
+\end{enumerate}
+For a Hermitian--Einstein metric this covers negative slope,
+and zero slope with no such line. Irreducibility of the
+restricted holonomy suffices in rank at least two.
+\end{theorem}
+
+\begin{proof}
+Blow up $Y$ and write $b:\widetilde M\to M$,
+$j:E=\mathbb P_{\rm lines}(N)\hookrightarrow\widetilde M$,
+$\rho:E\to Y$. The following steps distinguish horizontal mass
+from planes having a vertical direction.
+
+\emph{Lifting the current.}
+Let $H$ be ample on $M$ with $D=kb^*H-E$ ample for large $k$.
+On any strict transform under consideration the degree of
+\[
+        (kb^*H)^n-D^n
+             = E\sum_{a=0}^{n-1}(kb^*H)^a D^{n-1-a}
+\]
+is nonnegative, by proper intersection with $E$ and nefness.
+The degree of the first term is bounded because the original
+currents converge. We thus obtain a uniform bound on the
+$D$-volumes of the strict transforms. As in
+Section~\ref{cor:currents} pass to a limit of their positive
+measures on complex tangent $n$-planes. The resulting current
+$\widetilde T$ is closed and supported on $E$, since its
+pushforward is $[Y]$ and $b$ is an isomorphism off $E$.
+The plane measure has the same support on the base as its
+trace measure by positivity. Its planes are tangent to $E$
+almost everywhere. Indeed for a local defining function $z$,
+the equalities $z\widetilde T=d\widetilde T=0$ give
+$dz\wedge\widetilde T=0$. Test against $i\,d\bar z$
+times the $(n-1)$st power of a K\"ahler form and a cutoff.
+The nonnegative integral detects exactly the planes not
+contained in $\ker dz$.
+
+We therefore have $\widetilde T=j_*S$ for a closed current $S$
+given by a positive measure on complex $n$-planes of $E$,
+and $\rho_*S=[Y]$ on $Y$. Let $\xi$ be the curvature form for
+$\mathcal O_E(1)$ in the metric induced by $N$. Since
+$j^*E=-[\xi]$, effectivity of the intersections of the strict
+transforms with $E$ gives
+\[
+                \int_E S\wedge\xi\wedge\rho^*\omega^{n-1}\leq0 .
+                                                        \tag{*}
+\]
+To justify this limiting intersection, set
+$\alpha=\rho^*[\omega^{n-1}]$ and use the Gysin map $j_*$
+to form a class on $\widetilde M$. A smooth
+representative of $j_*\rho^*[\omega^{n-1}]$ pairs with each
+strict transform by integration of $\rho^*\omega^{n-1}$ on
+its effective intersection with $E$. In the limit use
+$j^*j_*(\alpha)=-[\xi]\alpha$. This does not require $\omega$
+to extend to $M$.
+
+\emph{The sign and the possible planes.}
+Use the horizontal distribution of the Chern connection on
+$E$. With respect to the horizontal and vertical splitting,
+$\xi$ is the sum of a vertical Fubini--Study form $\xi_v$
+and a horizontal form $\xi_h$. At a line $[v]$ the latter is
+\[
+             \xi_h=-\frac{i}{2\pi}
+                        \frac{\langle F_N v,v\rangle}{|v|^2}.
+\]
+These identities follow by computing $\partial\bar\partial$
+of the logarithm of the squared norm of a tautological vector
+in a normal holomorphic frame at the base point. First
+derivatives of the metric vanish there, so there are no mixed
+terms. Consequently
+\[
+ \xi_h\wedge\rho^*\omega^{n-1}
+       =-\frac{\langle K_N v,v\rangle}{n|v|^2}\,\rho^*\omega^n .
+\]
+Both contributions in $(*)$ are nonnegative. Each must vanish
+on almost every plane. By $\rho_*S=[Y]$ the horizontal trace
+condition alone already excludes strict negativity on an open
+set.
+
+On a plane of full projection rank we can write the plane as
+the graph of a map from the horizontal to the vertical space.
+The vertical term is then a positive constant times the squared
+norm of that map with respect to the induced base volume. It
+vanishes only for a horizontal plane. On a plane of projection rank
+$n-1$ the one-dimensional vertical kernel contributes strictly
+positively against the other $n-1$ directions. Hence the measure
+is supported on the horizontal planes and on the planes of
+complex projection rank at most $n-2$. Write $S=S_h+S_d$
+for this decomposition. Then $\rho_*S_h=[Y]$, and over every
+point of the support of $S_h$ the represented line lies in
+$\ker K_N$, by continuity.
+
+\emph{Closedness of the horizontal part.}
+Closedness of $S$ does not in itself imply closedness of a
+piece of its measure. The missing projection rank $n-1$ is
+what allows us to separate the two pieces. Test $dS_h$ against a local $(2n-1)$-form, expanded into products
+of pullbacks of base coordinate differentials and one-forms
+annihilating the horizontal distribution. For a term containing
+at least two of the latter one-forms, its differential vanishes
+on the horizontal planes. Every other term contains at least
+$2n-2$ base coordinate differentials, all still present after
+differentiation. Such a differential vanishes on the planes
+contributing to $S_d$, whose real projection rank is at most
+$2n-4$. Hence $dS=0$ gives $dS_h=0$ in all cases.
+
+\emph{Parallel transport.}
+The current $S_h$ is a scalar measure times the oriented
+horizontal multivector. Every horizontal vector field contracts
+the associated distributional form to zero. By Cartan's formula
+its flow preserves $S_h$, its support and the horizontal planes
+on that support, as in Theorem~\ref{cor:currentlimit}. The
+horizontal lifts of commuting coordinate fields therefore
+commute on the support. In fact their bracket is vertical by
+projection, and horizontal there by preservation of the planes.
+More explicitly, compose their local flows for small
+independent times through a support point. The derivatives in
+each time variable remain horizontal, since each successive
+flow preserves the support planes. Their projections are the
+coordinate fields. The resulting map thus gives a horizontal
+graph over a small base neighbourhood.
+Transport along any base path preserves the support by the
+flow statement, using time-dependent horizontal lifts. Nearby
+paths with fixed endpoints in a coordinate box have the same
+transport on the support by the horizontal graphs and uniqueness
+of the lifted ordinary differential equation. One can take
+uniformly small boxes by compactness of the support, or
+subdivide a homotopy into such boxes. Transport around a
+contractible loop therefore fixes the line at the starting
+point. The support meets every fibre since $\rho_*S_h=[Y]$,
+which proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{gen:cy-no-concentration}
+Let $Y$ be smooth projective of dimension at least two with a
+Ricci-flat K\"ahler metric whose restricted holonomy preserves
+no complex line. Effective real cycles without a diagonal
+component cannot converge as currents to $[\Delta_Y]$.
+This applies in particular to irreducible holomorphic symplectic
+manifolds and to manifolds of restricted holonomy $SU(n)$.
+\end{corollary}
+\begin{proof}
+The normal bundle of the diagonal is $T_Y$, with zero mean
+curvature for the Ricci-flat metric. For an irreducible holomorphic
+symplectic manifold such a metric with holonomy $Sp(n/2)$
+exists by \cite[Proposition~4]{gen:beau-bb}. The standard
+representations of $Sp(n/2)$ and $SU(n)$ are irreducible. Apply
+Theorem~\ref{gen:normal-obstruction}.
+\end{proof}
+
+The conclusion also holds when the tangent bundle is a direct
+sum of higher-dimensional irreducible summands with no invariant
+line for the restricted holonomy. The distinction between full
+and restricted holonomy matters. A projectively flat bundle can
+have nontrivial global monodromy but admits local parallel lines.
+For a positive-dimensional abelian variety small nonzero
+translations give graphs tending to the diagonal.
+
+\subsection{Separating finitely many tangent planes}
+
+We return to the first step, identifying a limiting current
+from its cohomology class. Suppose several planes satisfy all
+the tensor tests at a point. If they are pairwise transverse
+and few enough, suitable differential forms let us test
+closedness on one family of planes at a time. We can then
+apply the local isometry argument separately to each family.
+
+\begin{proposition}\label{gen:finite-planes}
+In Theorem~\ref{cor:currentlimit}, replace the assumption of
+trivial unitary stabilizers by the following one. On an open
+set of full volume the stabilizer of $\mathcal T_x$ has order at
+most $n$, and no nonidentity member fixes a nonzero tangent
+vector. The conclusion on convergence of currents still holds.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{cor:tensors} the possible planes at a support
+point over the good open sets are graphs of finitely many
+unitary maps, a coset of the stabilizer. Their real dimension
+is $p=2n$ and any two are transverse by the hypothesis on
+fixed vectors. The implicit function argument in
+Theorem~\ref{cor:currentlimit} applies at each solution since
+the stabilizer Lie algebra is zero. Apply it to each of the
+finitely many solutions at the given point. Compactness of
+the unitary group excludes other solutions outside these
+neighbourhoods after shrinking the base chart. By openness
+of transversality we therefore get smooth pairwise transverse plane fields
+$\mathcal D_1,\ldots,\mathcal D_k$, $k\leq n$, containing
+all the possible support planes. Separate the measure into
+the corresponding pieces and write the current locally as
+$T_1+\cdots+T_k$, where $T_j$ is carried by $\mathcal D_j$.
+
+Each $T_j$ is closed. To see this fix $j$ and choose a
+$(p-1)$-form with two one-form factors annihilating
+$\mathcal D_l$ for each $l\ne j$. Its differential vanishes
+on every $\mathcal D_l$ with $l\ne j$, since each term in
+the derivative still has at least one factor annihilating
+that plane field. Such tests therefore
+pair to zero with $dT_j$. The annihilator of each
+$\mathcal D_l$, $l\ne j$, restricts isomorphically to
+$\mathcal D_j^\vee$. Consequently products of $p-2$ factors
+with the prescribed pairs can realize every $(p-2)$-form on
+$\mathcal D_j$ by sums and smooth coefficients, since
+$2(k-1)\leq p-2$. Multiply these products by a one-form
+$\alpha$ annihilating $\mathcal D_j$. Testing with cutoffs
+shows that $d\alpha$ restricts to zero on $\mathcal D_j$ on
+the support of $T_j$, since all other terms of the derivative
+contain $\alpha$.
+
+Now a general test $(p-1)$-form can be matched on
+$\mathcal D_j$ by a sum of the preceding paired tests with
+arbitrary remaining factors. The difference is a sum of
+terms with one annihilator of $\mathcal D_j$ as factor,
+so its derivative also vanishes on the support planes just
+considered. This proves closedness with no assumptions about
+the relative densities of the pieces. Apply the local flow
+argument and analytic continuation of
+Theorem~\ref{cor:currentlimit} to each nonzero piece separately.
+Every resulting isometry is the identity, giving the assertion.
+\end{proof}
+
+\begin{corollary}\label{gen:limit-coefficient}
+Under the hypotheses of Theorem~\ref{cor:currentlimit} or
+Proposition~\ref{gen:finite-planes}, suppose also that the
+normal bundle of the diagonal satisfies one of the exclusion
+conditions of Theorem~\ref{gen:normal-obstruction}. Then
+cohomological convergence of effective cycles to the diagonal
+forces the diagonal coefficient to tend to one. The same holds
+for numerical convergence whenever numerical and homological
+equivalence agree on real middle-dimensional algebraic cycles
+on $Y\times Y$.
+\end{corollary}
+\begin{proof}
+Pass to a convergent subsequence of the diagonal coefficients.
+They are nonnegative and have upper limit at most one by an
+ample degree. If the limit were less than one, remove the
+diagonal terms and divide by one minus the limiting coefficient.
+By current convergence for the original cycles, the resulting
+currents would converge to the diagonal, contrary to
+Theorem~\ref{gen:normal-obstruction}. For the numerical
+statement, the map from the span of the real cycle classes to
+the numerical quotient is an isomorphism under the stated
+assumption. Its inverse is continuous by finite dimensionality.
+\end{proof}
+
+For higher-dimensional Ricci-flat targets
+Corollary~\ref{gen:cy-no-concentration} resolves the obstruction
+to concentration once current convergence is known. It does not
+supply the tensor stabilizer hypothesis or identify numerical
+and homological equivalence in general.

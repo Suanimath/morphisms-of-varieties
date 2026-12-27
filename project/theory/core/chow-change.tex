@@ -1,0 +1,567 @@
+\section{Removing torsion by changing the source}\label{ch:change}
+\roadmap{When can two distinct integral graph classes become
+equal after the same generically finite change of source?}
+{First construct a single change of source whose graph is
+congruent to a constant graph modulo a prescribed integer.
+It sends every correspondence of that torsion order to a
+constant one. For graphs the remaining class is a difference
+of two points, detected by the Albanese variety.}
+
+Work over $\mathbb C$ with smooth connected projective
+varieties. There is no assumption on Kodaira dimension or
+on the image of a map. An \emph{alteration} here means a proper
+surjective generically finite morphism, with smooth connected
+projective source unless indicated otherwise. In particular,
+exceptional fibres are allowed. We will specify when the
+maps can be taken finite. The positive characteristic argument
+appears separately in Section~\ref{ch:positive}.
+
+\subsection{One alteration for all correspondences}
+
+\begin{lemma}\label{ch:support}
+Let $D_1,\ldots,D_l$ be smooth prime divisors on $Z$, and
+$m\ge1$. There is an alteration $a:Z'\to Z$ such that for
+every smooth projective $Y$ the pullback of any Chow class
+supported on $\bigcup_i D_i\times Y$ belongs to
+$m\,\mathrm{CH}^*(Z'\times Y)$.
+\end{lemma}
+\begin{proof}
+We arrange that each $a^*D_i$ is $m$ times an effective Cartier
+divisor, possibly with several components.
+For a fixed $D_i$, cover $Z$ by finitely many opens with
+local equations $u_j$ viewed as nonzero rational functions.
+Adjoin $m$th roots of all these functions, for all the divisors,
+in a common finite field extension. Normalize and resolve.
+At the generic point of every prime divisor upstairs one of
+the local equations at its image applies, so the multiplicity
+in $a^*D_i$ is divisible by $m$. This includes exceptional
+divisors of the resolution. Smoothness upstairs makes the
+divided Weil divisor Cartier.
+
+Write a supported class as a sum of pushforwards from
+$D_i\times Y$ by localization. For one term $i_*z$ put
+$E=a^*D_i$ and write $j:E\times Y\to Z'\times Y$ and
+$v:E\times Y\to D_i\times Y$ for the natural maps. The
+intersection formula in this Cartesian square gives
+\[
+          (a\times1)^*(i_*z)=
+                    j_*\bigl(v^*z\ \cap [E\times Y]\bigr).
+\]
+Here $z$ is viewed as an operational class on the smooth
+$D_i\times Y$. Equivalently factor $a\times1$ by its graph
+and the smooth projection. The graph equations remain a
+regular sequence after restriction over $D_i\times Y$ since
+the inverse image is still Cartier and has the expected
+codimension. Refined intersection commutes with proper
+pushforward and with the operation defined by $z$
+\cite[Chapters~6 and~17]{gen:fulton}.
+The fundamental cycle on the right has all coefficients
+divisible by $m$. This proves the assertion even for
+classes supported over proper subsets of the $D_i$.
+\end{proof}
+
+\begin{theorem}[A graph congruent to a constant]\label{ch:universal}
+Fix $x_0\in X$ and $m\ge1$. There is one alteration $a:X'\to X$
+such that
+\[
+     [\Gamma_a]-[X'\times\{x_0\}]
+                    \in m\,\mathrm{CH}^{\dim X}(X'\times X).
+\]
+For every smooth projective $Y$ and $z\in\mathrm{CH}^*(X\times Y)$,
+write $z_0$ for the restriction to $\{x_0\}\times Y$. Then
+\[
+       (a\times1)^*z-\operatorname{pr}_Y^*z_0
+                  \in m\,\mathrm{CH}^*(X'\times Y).
+\]
+For $m z=0$ this difference is actually zero.
+\end{theorem}
+\begin{proof}
+The difference of the diagonal and the constant graph
+restricts at the generic point of the first factor to
+$[\eta]-[x_0]\in\mathrm{CH}_0(X_{\mathbb C(X)})$.
+Over an algebraic closure this degree-zero class is divisible
+by $m$. For instance join the two points on a smooth projective
+curve in $X$ over that field and use surjectivity of
+multiplication on its Jacobian. Such a curve is obtained by
+Bertini with the two assigned points in dimension at least
+two. In dimension one use $X$ itself, and dimension zero is
+immediate.
+
+The cycle giving divisibility and the rational equivalence
+use only finitely many algebraic coefficients. Thus they are
+defined over a finite extension of $\mathbb C(X)$. Take a
+smooth projective model $b:Z\to X$ dominating the normalization
+in this extension. Spread the equality out over a nonempty
+open $U\subset Z$ and take the closure of a cycle representing
+the divided class. By localization the difference
+\[
+        [\Gamma_b]-[Z\times\{x_0\}]-m w
+\]
+is supported over $Z\setminus U$ for some integral Chow
+class $w$ on $Z\times X$. Resolve the boundary, pulling
+the equality back, to make it a union of smooth divisors.
+Apply Lemma~\ref{ch:support} and take the composite alteration.
+
+Finally compose the congruence with the correspondence $z$.
+Graph composition on the first variable is pullback along
+$a\times1$, and the constant correspondence gives the indicated
+restriction. If $m z=0$, the composition of $m$ times any
+correspondence with $z$ vanishes by bilinearity.
+\end{proof}
+
+The uniformity is over the other factor and the classes.
+Once $X,m,x_0$ are fixed we do not choose a further alteration
+for each $Y$ or each torsion class. With a varying source,
+this observation gives an exact criterion.
+
+\begin{theorem}[Equality after an alteration]\label{ch:criterion}
+Let $f_i:X\to Y$ be any finite list of morphisms. The following
+conditions are equivalent.
+\begin{enumerate}
+\item After a single alteration $a:X'\to X$ all graphs of
+$f_i a$ agree in $\mathrm{CH}^{\dim Y}(X'\times Y)$.
+\item All original graphs agree in the Chow group with
+rational coefficients and the points $f_i(x_0)$ have one
+common image in $\operatorname{Alb}(Y)$ for one $x_0\in X$.
+\item All original graphs agree with rational coefficients
+and the maps $X\to Y\to\operatorname{Alb}(Y)$ coincide.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1) push forward by $a\times1$ to get equality after
+multiplication by $\deg a$. Evaluate at each point of $X'$
+and use surjectivity to obtain (3), which implies (2).
+For (2) choose $m$ annihilating every graph difference.
+Each restricts at $x_0$ to a torsion zero-cycle with zero
+Albanese class. It vanishes integrally by the torsion theorem
+of Roitman \cite[Theorem~4.2]{ch:bloch}. Use
+Theorem~\ref{ch:universal} with this $m$ to conclude.
+\end{proof}
+
+\begin{corollary}\label{ch:limit}
+Fix a smooth projective $Y$ and, in one codimension, form the
+direct limit of $\mathrm{CH}^*(V\times Y)$ under pullbacks in
+the first variable on the marked smooth models of
+Section~\ref{cor:field}. The subgroup of constant classes is a
+copy of the corresponding Chow group of $Y$. The quotient is
+uniquely divisible. In particular the torsion in the limit
+consists exactly of the constant torsion classes.
+\end{corollary}
+\begin{proof}
+Restriction at any point splits the inclusion of constants
+on each model. Divisibility modulo constants follows from
+Theorem~\ref{ch:universal}, with a marking extending that of
+the original model. If $m z$ becomes constant, work on a model
+where it already is and subtract from $z$ its value at a point.
+The resulting $m$-torsion class vanishes after the alteration
+in the theorem. Thus the quotient has no torsion.
+\end{proof}
+
+\subsection{An exact degree on products of curves}
+
+The preceding construction gives no small general bound on
+the degree. We next calculate it for one class of sources
+where finite maps suffice.
+
+\begin{proposition}\label{ch:degree}
+Let $X=C_1\times\cdots\times C_k\times\mathbb P^s$ with the
+$C_i$ smooth projective curves of positive genera $g_i$.
+The least degree in Theorem~\ref{ch:universal} is
+\[
+                           m^{\,2\sum_i g_i+s}.
+\]
+It is attained by a finite map between smooth projective
+varieties, \'etale if $s=0$.
+\end{proposition}
+\begin{proof}
+Write $P=\prod C_i$. For each $C_i$ use the connected
+\'etale cover $C_i'\to C_i$ obtained by pulling $[m]$ back
+along a based Abel map to its Jacobian. Connectedness and
+degree $m^{2g_i}$ follow because the Abel map induces an
+isomorphism on integral first homology. The graph of this
+cover differs from a constant graph by a multiple of $m$ in
+$\operatorname{Pic}(C_i'\times C_i)$. Indeed the two
+coordinate degrees of the difference are divisible by $m$.
+After removing the associated coordinate bundles the remaining
+class is given by the based map $C_i'\to J(C_i)$ obtained by
+evaluating the graph minus the constant at a point of $C_i'$.
+This map factors through $[m]$ by construction, so its
+normalized Poincar\'e bundle is an $m$th power. More explicitly,
+a normalized line bundle is determined by that map and its
+trivialization along the zero section. The leftover degree-zero
+coordinate bundles are divisible by $m$ in the Picard varieties.
+
+On $\mathbb P^s$ take the coordinate power map of degree $m^s$.
+The Chow ring of the product of two projective spaces shows
+that all terms of its graph except the constant term have a
+factor $m$, by testing the pullback of powers of a hyperplane.
+The product of the chosen graphs proves the upper bound.
+
+Conversely graph congruence implies that the pullback of
+positive-degree integral cohomology is divisible by $m$.
+In particular the map on first homology to $H_1(P,\mathbb Z)$
+lands in $mH_1(P,\mathbb Z)$. By the lifting criterion for
+coverings, the projection of $a$ to $P$ lifts to
+$P'=\prod_i C_i'$. The lift is algebraic by projectivity.
+Thus $a$ factors through $P'\times\mathbb P^s$ with a
+generically finite map of degree $d'$. Pull back a point class
+of $P'$ and $s$ copies of the hyperplane class of $\mathbb P^s$.
+Their integral is $d'$. Each hyperplane class is divisible by
+$m$ after pullback, so $m^s\mid d'$. Multiplication by the
+degree of $P'\to P$ gives the lower bound.
+\end{proof}
+
+\section{A uniform bound for integral graphs}\label{ch:uniform}
+\roadmap{How can a test that may need a change of source give
+the exact best bound on the original integral fibres?}
+{We are free to vary the source in a uniform bound. Every
+finite list of pairs that agree after some alteration can be
+made to agree together. This turns equality in a direct limit
+of Chow groups into a count of field embeddings.}
+
+Return to a fixed smooth projective $Y$ of dimension $n>0$,
+with $K=\mathbb C(Y)$, $\Omega$ and $H$ as in
+Section~\ref{cor:field}. Use the marked system there to form
+\[
+        \mathcal C=\varinjlim_{(V,\iota)}
+                 \mathrm{CH}^n(V\times Y),\qquad
+        \delta=[\Delta_Y]\in\mathcal C .
+\]
+The diagonal is placed at the original marking of $Y$.
+The group $\operatorname{Aut}_{\mathbb C}(\Omega)$ acts by
+changing the marking of the first factor alone. Denote the
+stabilizer of $\delta$ by $J_{\mathbb Z}$ and that of
+$\delta\otimes1$ in $\mathcal C\otimes\mathbb Q$ by
+$J_{\mathbb Q}$. Write $K_{\rm Alb}\subset K$ for the field
+of the Albanese image of $Y$. Then
+\[
+  H\ \subseteq\ J_{\mathbb Z}
+     =J_{\mathbb Q}\cap\operatorname{Aut}(\Omega/K_{\rm Alb})
+                      \ \subseteq\ J_{\mathbb Q}\ \subseteq\ G .
+\]
+Indeed on a common smooth model a pair of markings gives two
+surjections to $Y$. Pullback of the diagonal in the first
+variable gives their graphs. Equality in the integral limit is
+exactly equality after a further alteration. Apply
+Theorem~\ref{ch:criterion}, and use the graph action on
+cohomology for the last inclusion. Rational equality can
+already be checked on any common smooth model by the
+projection formula.
+
+\begin{theorem}[Uniform counts with two coefficient rings]\label{ch:index}
+For $\Lambda=\mathbb Z$ or $\mathbb Q$ the supremum of the sizes
+of $R_\Lambda(f)$ over all smooth projective sources and surjections
+$f:X\to Y$ is $[J_\Lambda:H]$. Both sides take values in
+the extended nonnegative integers. An infinite index means
+there is no finite uniform bound. It need not be the size of
+any one fibre. Sources of dimension $n$ suffice. More precisely, fix a surjection and
+write $L$ for its marked Stein field. The maps represented by
+\[
+                 \{\sigma H\in J_\Lambda/H:\sigma K\subset L\}
+\]
+are exactly the maps with the same graph class with coefficients in $\Lambda$ after
+some alteration of $X$. For $\Lambda=\mathbb Q$ the alteration is
+unnecessary.
+
+If the index is finite there is a finite surjection $q_\Lambda:Y\to Q_\Lambda$
+to a normal projective variety, of degree $[J_\Lambda:H]$, such that
+this last equivalence after alteration is exactly
+$q_\Lambda f=q_\Lambda g$. For $\Lambda=\mathbb Z$, equality on the original
+sources is equivalent to this quotient test for \emph{all}
+smooth projective sources if and only if the two projections
+from a resolution of each dominant component of
+$Y\times_{Q_\Lambda}Y$ have equal integral Chow graphs.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{cor:main} already gives regular maps on the common
+Stein space for all the indicated embeddings and shows that
+no others need be considered. To compare a smooth resolution
+of that space to $X$, resolve the induced rational map from
+$X$ to the resolution. Pullback along any surjection of smooth
+projective varieties is injective on rational Chow groups, also
+after taking the product with $Y$. Indeed cut by a relative
+power of an ample class and push down. By the projection formula
+the composite is multiplication by a positive integer. Thus
+rational equality of the two graphs can be checked on either
+model. Equality of the maps to the Albanese variety descends
+through a surjection as well. Theorem~\ref{ch:criterion} gives
+the assertion for the integral test.
+
+Every finite list of cosets can be realized on one model by
+taking a compositum, resolving the simultaneous graphs and
+passing to a further common alteration for the integral
+equalities. The maps remain distinct by dominance. This gives
+the index as an optimal bound on the original fibres.
+
+For finite index apply Lemma~\ref{cor:intermediate} to $J_\Lambda$.
+Equality of the embeddings on $\Omega^{J_\Lambda}$ gives the
+quotient assertion. For the final test, necessity follows by
+taking the indicated resolutions themselves. Conversely a
+pair with equal composite maps into one of the dominant
+components and dominates it. Resolve its rational lift to the
+chosen resolution by a birational modification of the source.
+Pull back the integral equality there and push back down.
+The degree is one in this last step, so no denominator is
+introduced.
+\end{proof}
+
+\begin{corollary}\label{ch:alb}
+If the Albanese map of $Y$ is generically finite of degree
+$d$ onto its image, every integral graph fibre of surjections
+from a smooth projective source has size at most $d$.
+If $[G:H]$ is finite and $Y$ has finite-dimensional Chow
+motive, then $J_{\mathbb Q}=G$ and
+$J_{\mathbb Z}=G\cap\operatorname{Aut}(\Omega/K_{\rm Alb})$.
+\end{corollary}
+\begin{proof}
+Count the field embeddings over $K_{\rm Alb}$ for the first
+assertion. For the second, apply Theorem~\ref{ch:kim} to the
+finite quotient from Theorem~\ref{cor:finite}.
+\end{proof}
+
+\subsection{An unbounded case in every dimension at least two}
+
+Theorem~\ref{ch:fibres} is a finiteness theorem for fixed
+endpoints and a fixed graph. We next keep the target fixed,
+let the source vary and still require finite maps. The example
+also gives a negative answer to a possible geometric explanation
+of a large fibre by automorphisms of its endpoints.
+
+\begin{theorem}\label{ch:unbounded}
+For every $n\ge2$ there is a fixed smooth projective complex
+$n$-fold $Y$ with ample canonical bundle such that, for every
+positive integer $l$, there is a smooth projective $n$-fold
+$X$ with ample canonical bundle and trivial automorphism group
+admitting $l$ finite surjections to $Y$ with equal integral Chow
+graphs. No two in the list are related by changes of coordinates
+on the source and target, even birationally. One can take $X$
+to be a product of curves. In dimension two the fixed target
+can be a fake quadric with $K_Y^2=8$ and $p_g=q=0$.
+\end{theorem}
+
+We first carry out the graph calculation on the surface.
+The auxiliary covers used to remove automorphisms will not
+change any equality already proved.
+
+\begin{proof}[The surface and the maps]
+Use the construction of Bauer and Catanese
+\cite[Section~3.1]{gt:bc} used also in
+Theorem~\ref{gt:bothfail}. Let $G_0=(\mathbb Z/2)^3$ have
+basis $a,b,c$. Take connected $G_0$-covers $C,D$ of the line
+with monodromies
+\[
+          (c,c,a,b,a+b),\qquad
+          (c+a,c+a,c+b,c+b,c+a+b,c+a+b)
+\]
+respectively. Each list generates and sums to zero.
+The genera are three and five by Riemann--Hurwitz. The lists
+are disjoint, so the diagonal action on $C\times D$ is free.
+The quotient $Y$ has ample canonical bundle,
+$K_Y^2=8(3-1)(5-1)/8=8$ and $\chi(\mathcal O_Y)=1$.
+Both quotient curves are rational, so $q(Y)=p_g(Y)=0$.
+The topological Euler number is four by the free action.
+Thus $b_2(Y)=2$, and the finite map
+\[
+                q:Y\longrightarrow\mathbb P^1\times\mathbb P^1
+\]
+induces an isomorphism on rational cohomology by the degree
+formula and comparison of dimensions. The Chow motive of $Y$
+is finite-dimensional in Kimura's sense. The motive of a
+curve is finite-dimensional, and this property passes to
+products and direct summands \cite{ch:kimura}. The quotient
+map splits after dividing the transfer by eight.
+
+Take a large integer $N$ and a morphism $v:\mathbb P^1\to
+\mathbb P^1$ of degree $N$. The Galois closure of
+$C\to\mathbb P^1\xrightarrow{v}\mathbb P^1$ gives a smooth
+curve $C'$ with $8N$ distinct projections $b_i:C'\to C$ over
+the last line. Compose $b_i\times1_D$ with the free quotient
+to obtain finite maps $u_i:C'\times D\to Y$. They are distinct.
+Equality of two of them would require a single diagonal group
+element relating their lifts by irreducibility, and this
+element would fix the second factor pointwise.
+
+The map $(v\times1)q$ is finite and still induces an
+isomorphism on rational cohomology. Its composites with the
+$u_i$ coincide. Theorem~\ref{ch:kim} gives equal rational Chow
+graphs. Take $m$ killing their finitely many integral
+differences. At a base point the differences are torsion
+zero-cycles on $Y$, hence zero by $q(Y)=0$ and Roitman's
+theorem. Proposition~\ref{ch:degree} and
+Theorem~\ref{ch:universal} give a single \emph{finite \'etale}
+product cover of $C'\times D$ on which all $8N$ integral graph
+classes agree. The source still has ample canonical bundle.
+\end{proof}
+
+\begin{lemma}\label{ch:asym}
+Every smooth projective complex curve $B$ of genus $b\ge2$
+has smooth connected triple covers of arbitrarily large genus
+with trivial automorphism group.
+\end{lemma}
+\begin{proof}
+In $B\times\mathbb P^1$ take a general member $C'$ of
+$L\boxtimes\mathcal O(3)$ with $\deg L$ sufficiently large.
+It is smooth and irreducible by Bertini and contains no
+vertical fibre, since a zero binary cubic imposes four
+conditions at a fixed point of $B$. The degree-three map is
+simply branched. A triple root is a condition of codimension
+two on a binary cubic, and tangency to the smooth part of
+the discriminant imposes two conditions on a first jet.
+These counts apply because $L$ separates first jets.
+
+The branch set has no nontrivial symmetry on $B$. For each
+nonidentity $s\in\operatorname{Aut}(B)$ the general branch
+set avoids its finitely many fixed points. At $z\ne s z$,
+branching at both $z$ and $s z$ imposes two independent
+conditions, since $L$ separates their values. Allowing $z$
+to vary adds only one dimension. The group is finite, and
+the branch set is nonempty by Riemann--Hurwitz or adjunction.
+
+The genus $3b+2\deg L-2$ can be made greater than $6b+4$.
+If an automorphism of $C'$ gives a second map of degree three
+to $B$, the joint map to $B\times B$ has degree one or three
+onto its image. In the first case the image $Z$ has bidegree
+$(3,3)$. The Hodge index theorem with the sum of the two fibre
+classes gives $Z^2\le18$ and adjunction gives
+$p_a(Z)\le6b+4$, impossible. In the second case the two maps
+differ by an automorphism of $B$, necessarily the identity by
+the branch calculation. A connected simply branched triple
+cover has no nonidentity deck transformation. Its transitive
+monodromy contains a transposition, hence is the full symmetric
+group of degree three with trivial centralizer.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ch:unbounded}]
+For higher dimension take the product of the surface target
+and the maps already obtained with a fixed product of $n-2$
+curves of genus at least two, using the identity on the new
+factors. Exterior products preserve the graph equality.
+This target is fixed independently of $N$.
+
+Apply Lemma~\ref{ch:asym} to every source factor, choosing
+the genera of the new curves pairwise distinct. Precomposition
+preserves integral graph equality and distinctness. Every
+automorphism of the resulting product permutes its factors
+up to isomorphism. Indeed a nonconstant morphism to a curve
+of genus at least two depends on just one factor. If it is
+nonconstant along a factor, the corresponding family of curve
+maps is constant by rigidity of nonconstant maps to a curve
+of genus at least two. Apply this to each projection and to
+the inverse. The genera and trivial individual groups now
+force the identity.
+
+Finally both endpoints have ample canonical bundle, so any
+birational self-map is regular by the canonical ring. Their
+automorphism groups are finite \cite{gt:hmx}. Take $N$ with
+$8N\ge l|\operatorname{Aut}(Y)|$, using $Y$ for the final
+target. Select $l$ different target orbits. All maps from
+the final source have the same degree within the constructed
+list. Neither that degree nor the source is held fixed when
+$l$ tends to infinity.
+\end{proof}
+
+\subsection{Keeping all but one source curve fixed}
+
+The construction above lets the degree of the cover used to remove
+torsion vary with the list of maps. We can make that choice once,
+before specifying the length of the list. The key is to divide a
+correspondence on the original curve and then control its residual
+line bundle.
+
+\begin{corollary}\label{ch:growth}
+For the targets in Theorem~\ref{ch:unbounded} one can fix a product
+$D_*$ of $n-1$ curves and a real number $A>1$ with the following
+property. For every $l\ge1$ the source can be taken to be
+$B_l\times D_*$, with
+\[
+              g(B_l)\le A^l,\qquad \deg f_i\le A^l
+                          \quad(1\le i\le l).
+\]
+All the conclusions of that theorem, including the triviality of the
+automorphism group of the source, still hold.
+\end{corollary}
+
+\begin{proof}
+Use the surface $Y_0$, the quotient $p:C\times D\to Y_0$ and the map
+$q:Y_0\to\mathbb P^1\times\mathbb P^1$ above. Write
+$qp=\pi_C\times\pi_D$ and $H=\pi_C^*\mathcal O(1)$. In the Chow
+groups below a line bundle denotes its divisor class.
+There are a fixed integer $m\ge1$ and integral classes
+$z_i\in\mathrm{CH}^{2-i}(D\times Y_0)$ such that
+\[
+      m[\Gamma_p]=[C]\times z_0+H\times z_1.
+\]
+Indeed Theorem~\ref{ch:kim} identifies $[\Delta_{Y_0}]$ rationally
+with $(q\times q)^*[\Delta_{\mathbb P^1\times\mathbb P^1}]/\deg q$.
+The pullback on the right has precisely the dominant components
+with multiplicity one, by finiteness and generic separability.
+Pull back by $p\times1$ and use the projective bundle formula on
+the first copy of $\mathbb P^1$. Clearing denominators and then
+killing the single residual torsion class gives the displayed
+\emph{integral} equality.
+
+Fix $c_0\in C$ and put $\rho_m([x:y])=[x^m:y^m]$. We claim that
+there are a smooth connected projective curve
+$\widetilde C$ and finite maps $a:\widetilde C\to C$,
+$h:\widetilde C\to\mathbb P^1$ such that
+\[
+\begin{aligned}
+     \pi_C a&=\rho_m h,\\
+     {}[\Gamma_{p(a\times1_D)}]
+        &=[\widetilde C]\times z_{c_0}
+                         +h^*\mathcal O(1)\times z_1 ,
+\end{aligned}
+\]
+where $z_{c_0}$ is the restriction of $[\Gamma_p]$ at $c_0$.
+To see this, first take the cover of $C$ in
+Proposition~\ref{ch:degree} for $m$ and $c_0$. Take the normalization
+of a dominating component after adjoining an $m$th root of the
+coordinate of $\pi_C$. We have the first identity and
+\[
+     [\Gamma_a]-[\widetilde C\times\{c_0\}]=mW
+             \quad\text{in }\operatorname{Pic}(\widetilde C\times C).
+\]
+Regard $W$ as acting from $C$ to $\widetilde C$ by intersection
+and pushforward. Then $W^*[C]=0$ since $\mathrm{CH}^0(\widetilde C)$
+has no torsion. Also
+\[
+                m W^*H=a^*H=m h^*\mathcal O(1).
+\]
+The difference $W^*H-h^*\mathcal O(1)$ is an $m$-torsion line bundle.
+Pull back once more by a fixed connected finite \'etale cover
+trivializing it, for instance a connected component of its
+$\mu_m$-torsor of trivializations compatible with a chosen
+trivialization of its $m$th power. Keep the same letters for the
+composites and the pulled-back class. Now $W^*H=h^*\mathcal O(1)$
+integrally. Applying $W$ in the first variable to $m[\Gamma_p]$
+gives the second identity. This last step uses bilinearity, without
+cancelling $m$ in a Chow group.
+
+Put $d=\deg h$ and let $s$ be the number of branch values of $h$.
+Choose $N$ nonzero constants $\zeta_i$ with distinct $m$th powers.
+Over a line with coordinate $x$ take the fibre product of the $N$
+covers defined by $h(b_i)=\zeta_i x$. The normalization $B$ of a
+dominating component has maps $b_i:B\to\widetilde C$ and
+$x:B\to\mathbb P^1$ of degrees $\deg(x)/d$ and $\deg(x)\le d^N$,
+respectively. The last cover is unramified outside at most $Ns$
+values, so Riemann--Hurwitz gives
+\[
+                         2g(B)-2\le Ns\,d^N .
+\]
+The maps $p(a b_i\times1_D)$ are distinct, as seen on the first
+quotient coordinate $(\zeta_i x)^m$. Their integral graphs agree
+because every $b_i^*h^*\mathcal O(1)$ is $x^*\mathcal O(1)$.
+Their common degree is $(\deg p)(\deg a)\deg(x)/d$.
+
+Adjoin the fixed factors of the higher-dimensional target as in
+Theorem~\ref{ch:unbounded}. Apply Lemma~\ref{ch:asym} once to each
+fixed source factor, with pairwise distinct resulting genera. Their
+product gives $D_*$. For $B$ of genus $b\ge2$, the proof of the
+lemma works with $\deg L=4b+M$ for a fixed sufficiently large $M$.
+Indeed this separates first jets and pairs of points, and
+$11b+2M-2$ exceeds both $6b+4$ and all the fixed genera. The new
+first factor therefore has genus bounded by a constant times
+$1+Nd^N$, and the change of source multiplies all degrees by $3^n$.
+Take $N=l|\operatorname{Aut}(Y)|$ for the final fixed target $Y$.
+The same orbit selection proves the assertion after increasing $A$.
+\end{proof}

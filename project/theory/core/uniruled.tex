@@ -1,0 +1,81 @@
+\section{Uniruled targets in arbitrary dimension}
+\label{cor:uniruled}
+
+The next construction preserves the entire image on a fixed
+affine source. It also produces an algebraic family of maps, in
+which equality on cohomology follows from connectedness. The
+target need not be smooth.
+
+\begin{theorem}\label{cor:uniruledfixed}
+For every integral projective uniruled $n$-fold $Y$ over $\mathbb C$
+there exist a smooth integral affine $n$-fold $U$ and a morphism
+\[
+                       \mathbb A^1\times U\longrightarrow Y
+\]
+whose slices are pairwise distinct surjections. In particular all
+these maps have the same action on cohomology with arbitrary
+constant coefficients.
+\end{theorem}
+\begin{proof}
+For $n=1$ take a smooth affine curve surjecting onto the projective
+line by Theorem~\ref{cor:kill}, apply translations of the projective
+line fixing infinity and compose to $Y$ by normalization. Now
+assume $n>1$. Choose a generically finite dominant rational
+parametrization $B\times\mathbb P^1\dashrightarrow Y$ with $B$
+smooth projective of dimension $n-1$. This is the definition of
+uniruledness after taking a suitable parameter subvariety and
+resolution. The map is regular over $B^0\times\mathbb P^1$ for
+some nonempty open $B^0$, by properness of the target over the
+generic curve. Resolve it by $h$ successive blowups of smooth
+centres over $B\setminus B^0$, starting with $B\times\mathbb P^1$
+and ending with $M\to Y$. Here one can principalize the base ideal
+with centres over the indeterminacy locus \cite{gen:hironaka},
+after removing any fixed divisorial factor on the smooth source.
+The morphism $M\to Y$ is surjective by projectivity.
+
+Take a smooth integral affine \'etale surjection $T\to B$ as in
+Theorem~\ref{cor:kill}. All the blowups commute with this flat
+base change. On $T$ take a nonzero regular function $s$ vanishing
+on the preimage of $B\setminus B^0$. On $T\times\mathbb P^1$
+use the additive group action
+\[
+              \lambda\cdot(t,z)=(t,z+\lambda s(t)^{h+2})
+\]
+in the usual affine coordinate. It fixes infinity. We claim it
+lifts through all the blowups over $T$.
+
+Initially the action is the identity modulo $s^{h+2}$ along
+$s=0$. At a stage where the congruence is modulo $s^k$, $k\ge2$,
+the next centre is fixed pointwise because it is reduced and lies
+over $s=0$. The action lifts by the universal property of the
+blowup, with its dependence on $\lambda$. In a blowup chart
+with exceptional generator $x$, the function $s$ is divisible
+by $x$, since it lies in the ideal of the centre. For every
+generator $y$ of that ideal, the difference between the transformed
+ratio $y/x$ and $y/x$ itself is divisible by $s^{k-1}$ near the
+exceptional divisor. Indeed the changes of numerator and
+denominator are divisible by $s^k$, and $x$ is changed by a
+factor congruent to one modulo $s^{k-1}$. Thus the new congruence
+is at least modulo $s^{k-1}$. It holds away from the exceptional
+divisor by the previous step. This proves the claim inductively.
+
+The resulting smooth quasi-projective variety $M_T$ is integral
+by the blowup description and it maps onto $M$. There is a
+smooth integral affine $n$-fold mapping onto $M_T$: take a smooth
+projective compactification with boundary a divisor, apply
+Theorem~\ref{cor:kill}, and restrict over $M_T$. The complement
+of an effective Cartier divisor in an affine variety is affine,
+since its open immersion is affine locally on the target.
+Compose this fixed cover with each translate on $M_T$ and the
+surjection to $Y$. If two slices agree, a nonzero translation on
+$M_T$ fixes its generically finite map to $Y$. Such an element
+would have finite order by the field extension, contradicting
+its action on the generic projective line. Homotopy along the
+parameter line proves the last assertion.
+\end{proof}
+
+The proof also works when $Y$ is a subvariety of a larger projective
+target. In that case the image is precisely $Y$ at every parameter.
+It is the use of an affine cover of the \emph{base} that permits a
+nonzero translation vanishing to high order at all bad fibres.
+This is independent of any classification of uniruled varieties.

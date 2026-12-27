@@ -1,0 +1,816 @@
+% Continues handover-mixed-regular.tex and handover-mixed-five.tex
+\subsection{Four branch points and the odd-order obstruction}
+\label{st:mixed-four-section}
+
+\begin{proposition}\label{st:mixed-four-reduction}
+In the regular mixed case with four branch points every
+prime-order automorphism acting trivially on integral cohomology
+is an involution represented by $(1,c)$, where $c\in Z(H)$
+is fixed by $\varphi$.
+\end{proposition}
+
+We use the setup of Theorem~\ref{st:regular-mixed-bound}.
+A hypothetical prime-order element $f$ satisfies $|H|\mu^2\ge16$
+by the geometric-genus-zero result. We will use the following
+form of the holomorphic Lefschetz formula on $X$, where $f'$
+acts trivially on rational cohomology. Write the two tangent
+eigenvalues at a fixed point as $\zeta^a,\zeta^b$ with $\zeta$
+a primitive $p$-th root. For $p=3$ let $N_{++},N_{--},N_{\pm}$
+be the numbers with labels $(1,1),(-1,-1)$ and opposite signs,
+respectively. Then
+\[
+            N_{++}=N_{--}=\tfrac12 N_{\pm}>0.
+\]
+Indeed the holomorphic Lefschetz sum on $\mathcal O_X$ equals
+$\chi(\mathcal O_X)=e(X)/4$. The contributions
+$((1-\zeta^a)(1-\zeta^b))^{-1}$ for equal signs are conjugate
+with real part $1/6$, and for opposite signs they equal $1/3$.
+There are $e(X)$ fixed points.
+
+\begin{lemma}\label{st:mixed-four-moving}
+The induced map $A$ on the base is the identity.
+\end{lemma}
+\begin{proof}
+If $p$ is odd and $A\ne1$, Lemma~\ref{st:regular-moving}
+leaves a moving triple for $p=3$. The two fixed base points
+are unbranched and of some order $m\ge2$, respectively.
+Within each of these fibres an order-three lift of $A$ fixing
+a point has uniquely determined tangent multiplier, since its
+$m$-th power as a scalar is the multiplier on the base. If
+$3\mid m$ there is no such lift over the branch point.
+The three required sign types therefore force both fibres
+active, with opposite multipliers. All four ordered pairs of
+fibres must contribute fixed points, using the symmetry
+under $\tau$. As in the moving order-three argument for five
+points, all corresponding elements form one conjugacy class
+in $aH$ of some size $k$. But the two diagonal counts are
+$|H|/k$ and $|H|/(k m^2)$, contradicting equality.
+
+For $p=2$ there is a single moving pair of order $m$ and
+two fixed points of orders $n,l$. Indeed two moving pairs
+would give four orders two. Put
+$\widetilde H=\langle H,a\rangle$. The character
+$\lambda_{12}$ of the moving pair has order $m$, and
+conjugation by $a$ inverts it. Thus every $H$-class in $aH$
+has size at least $m/\gcd(m,2)$, since the conjugates by $H$
+differ by all doubled values of this character. As only fixed
+fibres of odd order can contribute, the count gives
+\[
+  2-2/m-1/n-1/l=\mu\le
+       \sqrt{\gcd(m,2)/m}
+       \left(\frac{\mathbf1_{2\nmid n}}{n}
+                    +\frac{\mathbf1_{2\nmid l}}{l}\right).
+\]
+If both fixed orders are odd, this excludes $m\ge3$ and gives
+$(n,l)=(3,3)$ or $(3,5)$ up to order. If exactly one is odd,
+the only possibility is $(m,n,l)=(2,2,3)$.
+In this last case $\mu=1/6$ and the only active involution
+class in $aH$ has size four. Its normal closure has order at
+most sixteen by the four-conjugate argument in the proof
+of Theorem~\ref{st:regular-mixed-bound}. The group
+$\widetilde H$ has generating signature $(2,4,6)$.
+Killing that class leaves a quotient of the rotation triangle
+group $(2,4,3)$ of order twenty-four, since the involution
+is the cube of the order-six generator. This gives
+$|H|\le192$ while $|H|\ge576$.
+
+For two odd fixed orders the involution classes are distinct.
+Indeed the order-two character of the moving pair extends
+to $\widetilde H$ since it is invariant and the extension by
+$H$ splits over either of the involutions. The generating
+signature is $(2,2n,2l)$, and the first generator has character
+value one in $\mathbb F_2$. The two other generators therefore
+have distinct values, as do their odd powers giving the two
+involutions. The case $(3,5)$ is impossible since
+$\mu^2=49/225$ exceeds both $1/9+1/25$ and $2/15$.
+
+For $(3,3)$ the count gives either two matching classes of
+size two, or one diagonal match of size one. In the first case,
+kill the two classes. Each has normal closure of order at
+most four, and the remaining group has signature dividing
+$(2,3,3)$, hence order at most twelve. Thus $|H|\le96$,
+contrary to $|H|\ge144$. In the second case an active
+involution is central in $\widetilde H$ and lies outside
+$H$. Quotienting by it identifies $H$ with a quotient of the
+triangle group $(2,3,6)$, with generators $x,r$ satisfying
+$x^2=r^6=(xr)^3=1$, where $x$ is a generator of the moving
+inertia.
+
+We show that the class of $x$ is preserved by every automorphism
+of $H$. Write $v=x r^{-3}$ and $R=\operatorname{Inn}(r)$.
+The relations give $R^3v=v^{-1}$ and
+$R^2v=(Rv)v^{-1}$. Applying $R$ to the second equality shows
+that $v$ and $Rv$ commute. Thus $T=\langle v,Rv\rangle$
+is normal abelian with $R^2-R+1=0$ on $T$. Since
+$R-1=R^2$ is invertible, $T=H'$.
+The order of $r$ modulo $T$ is six. Otherwise $R^2=1$
+or $R^3=1$ and $T$ is killed by three or two, respectively,
+too small since it has at most two generators.
+All lifts of either generator of $H/T$ are conjugate to
+$r$ or $r^{-1}$ by invertibility of $R-1$. Consequently the
+class of $r^3$ is characteristic among the classes in $T r^3$.
+The latter classes correspond to $R$-orbits on $T/2T$,
+since $R^3=-1$ on $T$. This space has dimension at most two
+and $R^2+R+1=0$ on it, so there is at most one nonzero orbit.
+In particular every class in $T r^3$ is characteristic,
+including the class of $x$, contrary to freeness.
+\end{proof}
+
+\begin{lemma}\label{st:mixed-odd-loop}
+For odd $p$ a match $(a,b)\in R_{ii}$ never has $a+b=0$.
+\end{lemma}
+\begin{proof}
+If $c\varphi(u_i^a)$ is conjugate to $u_i^{-a}$, applying
+$\varphi$ and inverting gives $c u_i^{-a}$ conjugate to
+$\varphi(u_i^a)$. Thus $u_i^{-a}$ is conjugate to
+$c^2 u_i^{-a}$. This gives a nontrivial transvection in
+the normalizer of $\langle c,u_i\rangle$, which was excluded
+in the proof of Lemma~\ref{st:regular-weights}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:mixed-four-reduction}]
+Only $A=1$ and $p$ odd remain to be excluded.
+Use $I,n,M,\beta_i$ as in the proof of
+Theorem~\ref{st:regular-mixed-bound}, so $n=|I|$ is the
+number of orders divisible by $p$. We have
+\[
+ n^2(p-2)^2/4\le p^2\mu^2\le
+      \min\{n^2(p-1),\,n(p-1)+2p\}
+\]
+by Lemma~\ref{st:regular-weights} and its affine-line bound.
+In particular $p\le5$. Let $v\in B$ be the common value
+$a\beta_i+b\beta_j$ of all matches.
+
+For $p=5$ and $n=1$ the upper bound forces the orders
+$5,2,2,2$. We would have $25\mu^2=9/4=|R_{11}|/k_1$
+with $|R_{11}|\le4$, impossible.
+For $n=2$ the two divisible orders must both be five,
+since otherwise $\mu\ge7/10$ whereas
+$\mu^2\le4(1/5+1/10)^2$. With two orders five,
+$\beta_1=-\beta_2\ne0$. When $v=0$ there is no equal-index
+match by Lemma~\ref{st:mixed-odd-loop}. All the other matches
+have $a=b$, making each summand of the holomorphic Lefschetz
+sum have real part strictly less than $1/4$, impossible.
+When $v\ne0$ there are at most three exponent pairs per
+ordered pair of indices by the linear relation with nonzero
+right hand side. Since $25\mu^2\ge9$ an off-diagonal match
+must occur. Hence $k_1=k_2$, and this common value is one
+since $25\mu^2\le12/k_1$. Both order-five inertia generators
+are then central. Each ordered pair can give at most one
+exponent pair by independence of the two lines in the
+matching argument, again impossible.
+
+For $p=5$, $n=3$, the inequalities force orders $(5,5,5,2)$.
+The three-coordinate affine line has nonzero direction in
+all three coordinates, so at most three vectors on it have
+support of size at most two. A vector with just one nonzero
+coordinate can account for at most three matches, and a
+two-coordinate vector for at most two. A zero vector gives
+no match by Lemma~\ref{st:mixed-odd-loop}. Thus
+$25\mu^2\le9$, too small. For $p=5$, $n=4$ the initial
+inequalities are inconsistent.
+
+Let $p=3$. Each equal-index match has two equal labels by
+Lemma~\ref{st:mixed-odd-loop}, and the order-three sign counts
+are required. This rules out $n=1$. A nonzero $v$ allows at
+most six ordered matches, since each of the three vectors on
+the affine line gives at most two. If $v=0$ and $|M|\ge3$
+no vector is possible. If $v=0$ and $|M|=1$ only the maximal
+index alone can contribute, also impossible. For $v=0$
+and $|M|=2$ only a single pair of different indices is possible.
+If $n\ge3$ their orders are at least nine and the count gives
+$\mu^2\le4/81$, too small. Henceforth $v\ne0$ for $n\ge3$.
+
+For $n=4$ this forces all orders three, since
+$\mu^2\le6/9$. The affine line has direction $(1,1,1,1)$.
+A vector on this line with at most two nonzero entries
+requires a repeated value among the four coordinates before
+shifting. Multiplicities $3,1$ give only a singleton support,
+$2,2$ give only two equal signs at a time, and $2,1,1$ give
+only an opposite pair. All contradict the sign counts.
+
+For $n=3$ at most one divisible order exceeds three by the
+same bound. Write the divisible orders as $3,3,m$.
+When $m=3$ the direction is $(1,1,1)$. If two coordinate
+values coincide before shifting, only equal signs can occur.
+If all differ, only opposite pairs occur. For $m>3$ we have
+$\mu\ge5/6-1/m$. If $9\mid m$, the direction is supported
+at the last index. Prescribing two nonzero coordinates at the
+first two indices gives at most $2/9$ for $\mu^2$.
+Prescribing only one gives at most $1/9+4/(3m)$.
+Both bounds are too small. Otherwise the direction is
+$(1,1,\epsilon)$ with $\epsilon=\pm1$. Multiply the third
+coordinate by $\epsilon$ to obtain the constant direction.
+If exactly two coordinate values now coincide before shifting,
+we get a singleton support and one unordered pair, with at
+most $1/9+2/9$ for $\mu^2$, again too small.
+If all differ we have at most the three unordered pairs with
+a unique exponent choice per ordered pair, giving
+$\mu^2\le 2/9+4/(3m)$. Equality is necessary and $m=6$.
+All three class sizes must then be one. In particular the
+two order-three generators are central, making $H$ abelian
+by the product relation.
+
+Finally consider $n=2$. Both divisible orders cannot be at
+least six since then $\mu\ge2/3$ but $\mu^2\le2/9$.
+Write these orders as $3,m$. If $m\ge9$, the first
+$\beta_1$ is nonzero and the first equal-index pair has at
+most one choice of exponents by
+Lemma~\ref{st:mixed-odd-loop}. Hence
+\[
+           (2/3-1/m)^2\le \mu^2
+                         \le1/9+4/(3m)+2/m^2 ,
+\]
+impossible. For $m=6$ one has $\beta_1=\beta_2\ne0$,
+so all label sums are equal modulo three, contrary to the
+sign counts. For $m=3$ we have $\beta_1=-\beta_2\ne0$.
+If $v=0$ all labels in a match are equal, impossible.
+Otherwise there is exactly one possible exponent pair
+per ordered pair of indices. Opposite signs require different
+indices, and the two equal-sign types require both diagonal
+matches. Thus all four matches occur. Comparing the diagonal
+and off-diagonal matches with the same first label shows
+$u_2$ conjugate to $u_1^{-1}$. With their common class size $k$,
+\[
+                 \mu^2=4/(9k),\qquad \mu\ge1/3 .
+\]
+Rationality gives $k=1$ or four. In the first case the two
+central generators again imply commutativity.
+In the second case let $J$ be the normal closure of $u_1$.
+The quotient $H/J$ is generated by two involutions of product
+one, since equality $\mu=1/3$ forces the other two orders two.
+The four conjugates of $u_1$ cannot all commute, since otherwise
+the orbit would have size at most $[H:J]\le2$. They therefore
+act on their four labels as three-cycles fixing their own
+labels. The argument with the central extension of $A_4$
+in the proof of Theorem~\ref{st:regular-mixed-bound} gives
+$|J|\le24$. It follows that $|H|\le48$, contradicting
+$|H|\mu^2\ge16$. This proves the proposition.
+\end{proof}
+
+\subsubsection{At most two even branch orders}
+
+\begin{lemma}\label{st:mixed-four-two}
+In Proposition~\ref{st:mixed-four-reduction} a nontrivial element
+of prime order requires at least three even branch orders.
+\end{lemma}
+\begin{proof}
+When the even orders are precisely $2,2$, the class of $c$ in
+$H_{\rm ab}$ vanishes. Indeed the $2$-part of this abelianization
+has order at most two by the sphere relation. Thus $\varphi$ is
+trivial on this part and $c\in G'$ implies $c\in H'$.
+Here $c\in G'$ follows by conjugating $t$ by $(1,c)$ and using
+triviality on the characters of $G$.
+
+With only one even order we have $\mu\ge1/2$ and
+$\mu^2\le1/4$, so the orders are $2,3,3,3$ with a central
+inertia involution. Modulo this involution $H$ is a quotient
+of the Euclidean $(3,3,3)$ group and has no central involution
+there, as in Lemma~\ref{st:mixed-five-signatures}. Thus the
+original central involution must be preserved, impossible.
+With two even orders, one at least four, we have
+$\mu\ge7/12$. If both are at least four then $\mu\ge5/6$
+and $\mu^2\le1/4$. Otherwise write the orders as $2,m,a,b$
+with $a,b$ odd. If the $2$-adic valuation of $m$ is at least
+two, different-index matches cannot coexist with equal-index
+matches by the vector constraint. Thus
+$\mu^2\le\max(1/4+1/16,1/4)<(7/12)^2$.
+If $m\ge6$ has valuation one, $\mu\ge2/3$ whereas
+$\mu^2\le(1/2+1/6)^2$. Equality requires $m=6$, $a=b=3$
+and all four matches, making both involutions central and
+equal. But then the involution of the order-six generator
+equals the first generator. Factoring it out leaves a quotient
+of $(3,3,3)$ again, impossible.
+
+We are left with $(2,2,a,b)$ and $a,b$ odd, $a\le b$.
+Here $c\in H'$ as explained above. Write $x,y$ for the two
+inertia involutions. If conjugate, all four matches must occur
+and $\mu^2=1/k$ for the common class size $k$. As
+$\mu=1-1/a-1/b$ has odd denominator and $1/3\le\mu<1$,
+we get $k=9$ and $a=b=3$.
+If the two classes differ, matches between distinct indices
+alone or just one equal-index match give $1/(2k)$ or
+$1/(4k)$ for $\mu^2$, impossible by the odd denominator.
+Two equal-index matches in different classes give
+\[
+          4(1-1/a-1/b)^2=1/k+1/l,\qquad k\le l .
+\]
+In this case $(a,b,k,l)=(3,3,3,9)$ is the only solution.
+Indeed $l\le2$ cannot give a rational square for the right
+side. If $a\ge5$ then the left side is at least $36/25>1+1/3$.
+Thus $a=3$ and $b\le11$ since $4(2/3-1/13)^2>1+1/3$.
+For $b=7,9,11$ one needs $k=1$, and
+$l=9b^2/(7b^2-48b+36)$ is not integral. For $b=5$ one needs
+$k=2$ and $l=450/167$. For $b=3$ substitution gives the claim.
+A size-three class of involutions generates a normal subgroup
+of order at most eight. Either the three involutions commute
+or each conjugates the other two to one another, yielding
+$S_3$. Killing this subgroup leaves a quotient of the rotation
+triangle group $(2,3,3)$ of order twelve. This contradicts
+$|H|\ge144$.
+
+Assume then that the two involutions are conjugate with class
+$\mathcal C$ of size nine. Let $J=\langle\mathcal C\rangle$.
+The quotient $H/J$ is cyclic of order dividing three.
+We give the small permutation argument excluding this case.
+
+If no two distinct elements of $\mathcal C$ commute, Glauberman's
+$Z^*$ theorem puts the image of $x$ in the centre modulo the
+largest normal subgroup of odd order in $H$. Indeed any
+conjugate of $x$ in a Sylow $2$-subgroup containing $x$ must
+equal $x$. Otherwise the dihedral group generated by the two
+involutions is a $2$-group and contains a distinct conjugate
+of $x$ commuting with $x$. Thus the quotient modulo the odd
+core is generated by a central element and one further generator,
+so is abelian. This is impossible since $c\in H'$.
+
+Let $P$ be the image of $H$ acting on $\mathcal C$. The image
+of $\mathcal C$ under this representation is a class of size
+one, three or nine by equivariance. If the size is one all
+elements of the class commute, impossible since $H/J$ has
+order at most three. If the size is three, the image of $J$
+has order dividing eight or is $S_3$ by the preceding argument.
+Transitivity on nine letters forces the second case.
+Then $J$ is a central extension of $S_3$ since the kernel on
+$\mathcal C$ centralizes $J$. Its derived group has order
+three. Indeed take two involution lifts $u,v$ of generating
+transpositions from $\mathcal C$. They generate modulo the
+centre, and $(uv)^3$ is central and inverted by $u$, so
+$(uv)^2$ has order three and generates the derived group.
+The abelianization of $J$ has order at most eight since
+$\mathcal C$ has at most three $J$-orbits.
+This gives $|H|\le72$, impossible.
+
+Thus the nine involutions act by distinct permutations.
+Form the graph on $\mathcal C$ joining noncommuting pairs.
+It is vertex transitive, and each vertex acts as an involution
+moving precisely its neighbours. Its valency is two, four
+or six, since the commuting and the fixed-point-only cases
+have been excluded.
+
+For valency two the action at a vertex swaps its neighbours
+and fixes all others. The graph is a union of cycles of equal
+length dividing nine, necessarily triangles. Elements of
+different triangles commute, and each triangle generates
+$S_3$. Hence $J$ is a product of three centreless commuting
+factors and has trivial centre, excluding $c\in H'\subseteq J$.
+
+For valency six the complementary graph is either a nine-cycle
+or three triangles. An automorphism fixing three vertices of a
+cycle of length nine is the identity. For three triangles
+each vertex involution fixes its own triangle pointwise and
+swaps the other two. The three involutions in one triangle
+commute. As bijections between the two other triangles their
+pairwise relative permutations must be nonidentity involutions
+on three letters, which is impossible by parity.
+
+For valency four take an edge $u,v$. If $uv$ has order $m$,
+its dihedral subgroup contains $m$ distinct reflections in
+$\mathcal C$, all conjugate to $u$ or $v$ in that subgroup.
+Among them each reflection fails to commute with $m-1$ others
+for odd $m$ and $m-2$ for even $m$. Thus $m=3,4,5,6$.
+The last two values give a connected component of size five
+or six, impossible. Each edge with $m=4$ belongs to a
+distinguished square of four such edges given by that
+dihedral subgroup, and every edge in the square determines
+the same subgroup. The number of neighbours with $m=4$
+at each vertex is even by conjugation by that vertex.
+If it is $2j$, then $4\mid9j$ with $0\le j\le2$, so it is zero.
+
+The edges therefore partition into six distinguished triangles
+of type $S_3$. Each vertex lies on two, and any two triangles
+meet in at most one vertex. The incidence graph with triangles
+as vertices and their intersections as edges is a simple
+cubic graph on six vertices. At an original vertex, viewed as
+an edge $ab$ of this cubic graph, the involution fixes $a,b$
+individually, swapping the other two edges at each. It fixes
+each of the four edges on the other four vertices as an
+unordered pair. Every one of those vertices is incident to
+such an edge since its degree is three, and none lies in an
+isolated edge component since there are four edges among four
+vertices. An automorphism fixing each edge therefore fixes
+all their endpoints, a contradiction.
+\end{proof}
+
+\subsubsection{Reduction to three involution generators}
+
+\begin{proposition}\label{st:mixed-four-rank}
+In Proposition~\ref{st:mixed-four-reduction} assume the kernel
+is nontrivial. The signature must have the form $(2,2,2,m)$
+with $m\ge3$.
+\end{proposition}
+
+\begin{proof}[Initial restrictions]
+Consider the involution in the kernel and use the matching
+notation of the five-point proof. All $e_i+e_j$ of matches
+in $\mathbb F_2^I$ lie on one affine line with direction the
+indicator of the indices of maximal $2$-adic valuation.
+A class size $k$ at an index of order $m$ contributes $1/(m^2 k)$
+for an equal-index match. A pair of distinct indices of orders
+$m,n$ contributes $2/(mnk)$ for the two orientations.
+If the line misses zero we have at most two unordered pairs.
+If it contains zero we have only equal-index matches except
+possibly one pair between the two maximal indices when
+precisely two indices are maximal.
+
+At least three orders are even by Lemma~\ref{st:mixed-four-two}.
+At least two orders must be two. Indeed if none is two,
+$\mu\ge11/12$ and the count is at most $6/16$.
+If just one is two and the others are even, $\mu\ge3/4$
+and the count is at most
+$\max(2/4,1/4+3/16+2/16)=9/16$. Equality would require the
+other orders all four, in which case three indices are maximal
+and the extra pair of distinct indices is unavailable.
+If just one order is two and there is an odd order, the
+remaining two even orders are at least four. Now $\mu\ge2/3$
+and the count is at most $1/2$. This forces $(2,4,4,3)$,
+since replacing the odd order by five or either four by six
+already gives $\mu>1/\sqrt2$. For these orders the count
+$4/9$ cannot be obtained. On a line missing zero two pairs
+with the order-two index contribute at most $1/2$, and give
+$1/2$ or at most $1/4$ since all three indices have the same
+class size in that case. A line containing zero would require
+all the terms contributing to $1/4+4/16$ except for a loss
+of $1/18$. The high indices either contribute at most $2/16$
+or contribute $4/16$ together, and the low index contributes
+$1/4$ or at most $1/8$.
+
+It remains to exclude $(2,2,m,n)$ with $m\ge4$ even and
+either $n\ge m$ even or $n\ge3$ odd. Write
+$x,y,w,z$ for the generators, in that order.
+If the affine line misses zero, a single matching pair of
+orders $2,2$ requires $\mu^2=1/(2k)$, so
+$\mu=1/(2d)$ for a positive integer $d$.
+Since $\mu=1-1/m-1/n\ge5/12$, we have $\mu=1/2$,
+$k=2$, and $(m,n)=(4,4)$ or $(6,3)$.
+For both of these signatures, whenever $x,y$ each have size
+two, quotienting by the two central subgroups $[x,H]$,
+$[y,H]$ makes $H$ abelian. In the case $(6,3)$ this gives
+$|H|\le4\cdot 12<64$, since the abelianization is generated
+by two involutions and an element of order dividing three.
+For $(4,4)$ this gives $|H|\le4\cdot16=64$, so equality
+is necessary. The two commutator involutions $d_x,d_y$ are
+independent. Hence $x,y$ commute and
+$[x,w]=d_x$, $[y,w]=d_y$. The two high inertia involutions
+are $w^2$ and $z^2=w^2 d_xd_y$, both central. Their images
+under $\varphi$ lie in the same coset $w^2 H'$ since $H'$ is
+elementary abelian and in $H_{\rm ab}\cong C_2^2\times C_4$
+all order-four elements have the same square. For the present single pair the match is
+between $x$ and $y$. Then $\varphi$ interchanges $d_x,d_y$,
+so disjointness forces $\varphi(w^2)=w^2d_x$ or $w^2d_y$.
+Either way $\varphi^2$ would move $w^2$, impossible.
+
+A single matching pair of orders $2,m$ would require
+$\mu^2=1/(mk)$, forcing $m=n=4$ and $k=1$ by the bounds on
+$\mu$ and the equation when $m=4$. The central low involution
+and the central square of an order-four generator can then be
+killed, leaving a quotient of $(2,2,4)$, so $|H|\le32$.
+A pair of two high orders alone is too small.
+Two disjoint pairs require all orders congruent to two modulo
+four, hence $m,n\ge6$. Since $\mu\ge2/3$ the orders two must
+match one another and their generators must be central,
+impossible since $H$ would be abelian.
+Two overlapping pairs require that the two maximal indices
+are the high ones. In particular $m,n$ are even, and the
+common index has order two. Then
+$\mu^2=(1/m+1/n)/k=(1-\mu)/k$ with $\mu\ge1/2$.
+This forces $k=2$, $m=n=4$. The high involutions $w^2,z^2$
+are conjugate with class size two. Modulo the central
+commutators of this class and of the common low generator $x$,
+we have $x$ central and $w^2=z^2$. Since $z=(xyw)^{-1}$
+this forces $(yw)^2=w^2$ and hence $yw=wy$ in the quotient.
+Thus $H'$ is central of exponent two, forcing $w^2$ central
+in $H$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{st:four-table}
+If the matching line contains zero, only the following rows
+need to be considered. Put $i,j$ equal to the class sizes
+at the two order-two points when active, using zero for an
+inactive point and listing the active sizes first in increasing
+order. In the table, a central high involution means the
+involution in an even inertia subgroup of order greater than two.
+\[
+\begin{array}{c|l}
+ (m,n)&\text{necessary conditions}\\\hline
+ (4,3)&i=2\text{ or }3\\
+ (4,4)&\text{treated separately}\\
+ (4,5)&(i,j)=(1,5)\\
+ (4,6)&(i,j)=(2,2)\text{ or }i=1\text{ with }2\le j\le5
+                 \text{ or a central high involution}\\
+ (4,8)& i=1,\quad 2\le j\le5\\
+ (4,12)&i=1,\quad\text{both high involutions central}\\
+ (6,3)&(i,j)=(1,0)\text{ or }(2,2)\\
+ (8,3)&i=1,\quad j=6\text{ or a central high involution}\\
+ (12,3)&(i,j)=(1,3)
+\end{array}
+\]
+In the row $(4,6)$ the alternative with a central high
+involution also requires $i=1$.
+\end{lemma}
+\begin{proof}
+The two low terms sum to at most $3/8$ since two central
+low generators make $H$ abelian. For even $n$ the count gives
+$\mu^2\le3/8+(1-\mu)^2$, so $1/m+1/n\ge5/16$.
+For $4\le m\le n$ even this leaves $(4,n)$ with $n\le16$
+or $(6,6)$. For odd $n$ we have
+\[
+       (2/3-1/m)^2\le\mu^2\le 3/8+1/m^2 .
+\]
+Hence $m\le18$, and $(3/4-1/n)^2\le7/16$ gives $n\le11$.
+
+Here is the full recurrence for the small arithmetic check
+of the table. For equal-index matches take the list of weights
+$1/4,1/4,1/m^2$, adjoining $1/n^2$ for even $n$. If
+$v_2(m)=v_2(n)>1$ also take the two alternative lists
+\[
+       (1/4,1/4,2/(mn)),\qquad
+       (1/4,1/4,(1/m+1/n)^2).
+\]
+These account for high involutions in two different matched
+classes, and in one matched class, respectively. In each
+alternative list the third term is required. Starting at
+$R=\mu^2$, $B=1$, retain all choices of an unused entry $a$
+and an integer $k$ with $B\le k\le\lfloor\sum a'/R\rfloor$,
+where the sum is over unused entries. Recurse with $a$
+removed, $R$ replaced by $R-a/k$ and $B$ replaced by $k$.
+Stop for $R\le0$, recording equality only and treating all
+unused entries as inactive. This tests all assignments in
+nondecreasing order of their positive denominators. Discard
+the case of two central low generators. In the displayed row
+order the numbers of resulting tuples, retaining the match
+type and the order of high indices, are
+\[
+                 4,\ 32,\ 1,\ 22,\ 6,\ 2,\ 2,\ 2,\ 1 .
+\]
+The companion script implements this rational recurrence and
+checks the stated predicates.
+\end{proof}
+
+\begin{lemma}\label{st:four-table-small}
+All rows of Lemma~\ref{st:four-table} except $(4,4)$ are
+impossible.
+\end{lemma}
+\begin{proof}
+A class of involutions of size $2,3,4,5$ has normal closure
+of order at most $4,8,16,32$, respectively. Only the last
+bound needs further explanation. On five class elements
+each involution acts trivially, by a transposition or by a
+double transposition. In the commuting case the bound follows.
+A transposition would give a transitive graph of edges on
+five letters and hence a connected one, so the image of the
+normal closure contains $S_5$, impossible for a class of size
+five. For double transpositions every pair of distinct
+involutions fails to commute. The action of the normal closure
+is transitive since its orbits have equal size dividing five.
+It is a subgroup of $A_5$, with a class of five involutions.
+The only possibility is the dihedral group of order ten,
+as seen by considering a Sylow subgroup of order five.
+The kernel on the class is central. Two generating reflection
+lifts $u,v$ generate modulo this kernel. Thus all five
+conjugates are already in $\langle u,v\rangle$ and
+$(uv)^5$ is central and inverted by $u$, so this group has
+order at most twenty.
+
+Recall that $|H|\mu^2/8$ is an integer at least two.
+If the class sizes of both low generators are at most five,
+the order of $H$ is at most
+$2^{i+j}\gcd(m,n)$, since killing both normal closures leaves
+a cyclic quotient generated by $w=z^{-1}$.
+For $(4,3)$ the order is a multiple of $1152$ whereas
+killing the low class of size two or three leaves a quotient
+of $(2,4,3)$ of order at most twenty-four.
+For $(4,5),(4,6),(4,8),(12,3)$ the orders are multiples of
+$3200,1152,512,1152$, respectively. The preceding bound
+excludes every indicated small pair. For $(4,6)$ with
+$i=1$ and a central high involution, kill these two
+involutions. The remaining group is a quotient of $(2,2,6)$
+or $(2,4,3)$, too small. In $(4,12)$ killing the three
+central involutions leaves a quotient of $(2,2,6)$.
+Thus $|H|$ divides $96$, contrary to divisibility by $18$.
+
+For $(6,3)$ with two low classes of size two the argument
+in the initial restrictions already gave $|H|\le48$.
+If the active low involution is central, quotient by it.
+This leaves a quotient of $(2,3,6)$ of order at least
+$32$. By the translation calculation in the proof of
+Lemma~\ref{st:mixed-four-moving}, this group is centreless.
+Indeed the rotation acts faithfully with order six, since
+order dividing two or three would force translation order
+at most nine or four, respectively, and rotation minus one
+is invertible. Thus the original central involution is
+unique, impossible. More explicitly if the rotation action
+had order two the translations are generated by one vector
+since $R^2-R+1=0$ gives $R=2$, so their order is at most
+three. Order three gives at most four. In both cases the
+full group would have order less than $32$.
+
+For $(8,3)$ the order of $H$ is a multiple of $4608$.
+Killing a central low involution and a central high involution
+would leave a quotient of $(2,4,3)$. Thus $j=6$. The group
+is generated by the central low involution $x$ and the six
+conjugates of the other low involution $y$ since $\gcd(8,3)=1$.
+The latter act transitively on their six labels and the kernel
+of the action of $H$ is central. The noncommuting graph on
+these six labels has degree two or four, with a vertex acting
+by interchanging pairs of its neighbours and fixing all other
+vertices. Degree two forces disjoint triangles, violating
+transitivity under the vertices themselves. In degree four
+the complementary graph is a matching and its automorphism
+group has order $48$. Hence the image of a Sylow $3$-subgroup
+is cyclic, so the subgroup itself is abelian by centrality
+of the kernel. Any central element of order three in $H$
+would survive in $H_{\rm ab}$, by transfer to that Sylow
+subgroup, which on a central element raises it to the index.
+But $H$ is generated by involutions. Thus the central kernel
+has order prime to three and $9\nmid |H|$, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{st:mixed-four-rank}]
+It remains to exclude $(2,2,4,4)$ with the matching line
+containing zero. We have $32\mid |H|$ and $|H|\ge64$.
+The two low involutions are $x,y$, the high involutions
+$w^2,z^2$, and $xywz=1$.
+In the count multiplied by four we must have
+\[
+                    1=L+P,\qquad
+       L=\sum_{\text{active low indices}}1/k_i .
+\]
+If the high involutions are conjugate and active, then
+$P=1/k$ for their common class size. If they are in different
+classes, $P\le1/2$, being the sum of their individual
+$1/(4k_i)$ terms or the single $1/(2k)$ for an exchanged
+pair.
+
+We first give a group observation for any active low generator
+$x$ of class size one or two. Put
+$D_x=[x,H]$ and $Q=H/D_x$. Then $D_x$ is trivial or central
+of order two, and $\varphi$ preserves it since $x$ matches
+itself. In $Q$ the image of $x$ is central and moved by the
+induced $\varphi$, since otherwise $\varphi(x)$ would be
+conjugate to $x$ in $H$. Use the same letters for elements
+of $Q$. The group is generated by the central $x$ and the
+pair $y,w$ satisfying $y^2=w^4=(yw)^4=1$.
+Putting $v=yw^{-2}$, $R=\operatorname{Inn}(w)$ gives
+$R^2v=v^{-1}$ and $[v,Rv]=1$ by the fourth power relation.
+Thus $T=\langle v,Rv\rangle$ is abelian normal with $R^2=-1$.
+In fact
+\[
+                   Q=\langle x\rangle\times
+                                (T\rtimes\langle w\rangle),
+                    \qquad |w|=4 .
+\]
+To see this, if $w$ has order at most two modulo $T$, then
+$2T=0$ and $|Q|\le16$. If $x\in\langle T,w\rangle$,
+then $|T|\ge8$ since $|Q|\ge32$. The rotation $R$ has order
+four, and the centre is contained in $T^R$, which has order
+at most two. Indeed $T/(R-1)T$ is cyclic killed by two and
+has the same order as $T^R$. This would prevent $x$ from
+moving. These facts prove the decomposition.
+Moreover $T$ has even order, since otherwise the centre would
+be generated by $x$ alone. Consequently
+\[
+     Q_{\rm ab}\cong C_2^2\times C_4,\qquad
+     \dim_{\mathbb F_2}H/(H'H^2)=3 .
+\]
+Here $H^2$ denotes the subgroup generated by squares.
+The conjugacy classes in $Tw^2$ correspond to $R$-orbits
+in $T/2T$, and all meet the inertia list. Indeed the three
+classes represented by $w^2,y,z^2$ correspond to $0,v$ and
+$v+Rv$ modulo $2T$, up to the action of $R$.
+If $x$ is central already in $H$, then $Q=H$ and
+$\varphi(w^2)\in Tw^2$ because any element of order four
+in $Q_{\rm ab}$ has odd $w$-coordinate. This contradicts
+freeness and excludes all active central low generators.
+
+If no low generator is active then $P=1$, so
+$w^2=z^2=q$ is central. Put $v=yx$, $a=wx$.
+Then $x$ inverts $v$ and sends $a$ to $a^{-1}q$ by conjugation.
+The relation $(xyw)^2=q$ gives $[v,a]=1$.
+The normal abelian subgroup $T=\langle v,a,q\rangle$ has index
+two since $H$ is nonabelian. Its elements have class size at
+most two, while each element outside has class size $|H'|\ge4$
+since $|H_{\rm ab}|\le16$. Thus $T$ is characteristic.
+But the only nonidentity square of an element outside $T$
+is $q$. Hence $\varphi(q)=q$, impossible.
+
+When some high and some low indices are active, put
+$U=H/(H'H^2)$ and $N=1+\varphi$ on $U$. All active low
+generators have image in $NU$, by their equality with the
+image of a high square in $G_{\rm ab}$. As $\dim U\le3$ and
+$N^2=0$, we have $\dim NU\le1$. In particular if both low
+generators are active and $P>0$, then $\dim U\le2$ since
+$x,y,w$ generate $H$. By the group observation neither low
+generator can then have class size two. Nor can either have
+class size three. In its permutation action on three letters
+the sign is $\varphi$-invariant, so must be one on both low
+generators since the high involution is a square. The two
+low involutions must act trivially on those letters, leaving
+a cyclic action generated by $w$. This cannot be transitive
+since $w^4=1$.
+
+Hence in the case of two active low generators and $P>0$ we
+have $L\le1/2$. The count forces $P=1/2$ and both low class
+sizes four. Each normal closure is a $2$-group of order at
+most sixteen. Their product has cyclic quotient of order at
+most four, so $H$ is a $2$-group. Since $\dim U\le2$, one
+of the two low generators, say $x$, together with $w$ generates
+$H$ by the Frattini argument. Thus $|H|\le64$ with equality
+required. The normal closure of $x$ must be elementary abelian
+of rank four with its four conjugates as basis. The element
+$w$ cyclically permutes this basis and gives a complementary
+cyclic group of order four. The centre is the fixed line in
+the normal closure, so $c$ belongs to it. Consequently
+$\varphi$ preserves this normal closure. In the coset of
+$w^2$ all involutions are conjugate, since on the four-letter
+permutation module the fixed subspace for $w^2$ equals the
+image of $1+w^2$. This contradicts freeness for $w^2$.
+
+Two cases remain. If $P=0$, both low classes have size two
+and match individually. If just one low index is active,
+then $P=1/2$ and its class size is two. We reduce both to
+one final obstruction calculation.
+
+In the first case the order bound in the initial restrictions
+gives $|H|=64$, $H'=\langle d_x,d_y\rangle$ elementary abelian
+of order four, $x,y$ commuting and $[x,w]=d_x$, $[y,w]=d_y$.
+Both $d_x,d_y$ are fixed by $\varphi$ since the corresponding
+indices match themselves. Also $z^2=w^2 d_x d_y$.
+As before $\varphi(w^2)$ must be $w^2 d_x$ or $w^2 d_y$.
+The centre is $\langle d_x,d_y,w^2\rangle$, so
+$\varphi(c)=c$ forces $c\in H'$. Since neither $\varphi(x)$
+nor $\varphi(y)$ can be conjugate to the original element,
+we have $c=d_xd_y$. After permuting the two low indices
+we may take $\varphi(w^2)=w^2 d_x$, hence
+$\varphi(w)=wx$ modulo the centre.
+
+In the second case let $x$ be the active low generator and
+$d_x$ the nonidentity element of $D_x$. Use the group
+observation above. Both $w^2,z^2$ have class sizes at most
+two since $P=1/2$. In $Q$ the class of $w^2$ contains
+$(2T)w^2$, so $|2T|\le2$. In particular $T$ has order a
+power of two. The module $T/2T$ cannot have dimension one.
+If it did, $T$ would be cyclic of order at least four since
+$|Q|\ge32$, and $R^2=-1$ is impossible on a cyclic group
+of order divisible by four. Thus $v,Rv$ form a basis modulo
+$2T$. The high squares lie in distinct classes already in
+$Q$. Equality $P=1/2$ then forces both central in $H$.
+It follows that $2T=0$ and $|T|=4$, $|H|=64$.
+The image of $c$ in $Q$ is nontrivial and lies in $T$.
+Indeed both $\varphi(w^2)$ and its matching high involution
+belong modulo $D_x$ to $Tw^2$. The unique nonzero element
+of $T^R$ is the image of $w^2z^2$. By disjointness we must
+therefore have $c=w^2 z^2 d_x$.
+
+Write $[x,y]=d_x^A$, $[x,w]=d_x^B$ with $(A,B)\ne(0,0)$.
+The group $H'$ has order four by $|Q'|=2$ and is generated
+by $d_x$ and the central element $w^2z^2$. Thus
+$e=[y,w]=w^2 z^2 d_x^{A+B}$ is central and independent of
+$d_x$. Both $d_x$ and $e$ are fixed by $\varphi$ since the
+two matched high involutions give an invariant product.
+Modulo the central elementary abelian subgroup
+$H'H^2=\langle d_x,e,w^2\rangle$ we have
+\[
+           \varphi(y)=y x^b,\qquad \varphi(w)=w x^a,
+           \qquad (a,b)\ne(0,0),
+\]
+since $NU$ is the line generated by $x$.
+Squaring $\varphi(y)$ and preserving $[y,w]$ give
+$A b=0$ and $A a+B b=0$ in $\mathbb F_2$.
+Thus $A=0$, $B=1$, $b=0$, $a=1$.
+In particular $c=e$, $x,y$ commute, and $\varphi(w)=wx$
+modulo the centre.
+
+For both remaining cases we now have, with $e=d_y$ in the
+first,
+\[
+ H=\langle x,y,d_x,e\rangle\rtimes\langle w\rangle,\qquad
+ \langle x,y,d_x,e\rangle\cong C_2^4,\qquad |w|=4 .
+\]
+Here $w$ sends $x$ to $x d_x$, $y$ to $y e$ and fixes
+$d_x,e$. The claimed orders and independence follow from
+$|H|=64$ and the displayed relations. On the elementary
+abelian factor with coordinates $(X,Y,D,E)$ in this order
+take the bilinear cocycle
+\[
+       (-1)^{X E'+D Y'} .
+\]
+It is invariant under simultaneous conjugation by $w$ since
+the two extra $X Y'$ terms cancel. It extends to a cocycle
+$\beta$ on $H$ by the semidirect product rule, evaluating
+the form on the first vector and the translate of the second
+by the first cyclic component. Both possibilities $c=e,d_xe$
+have $[c,x]_\beta=-1$. Pairing $c$ with any central element
+is trivial since $c\in H'$ and the commutator against a
+central element defines a character of $H$.
+As $\varphi(w)=wx$ modulo the centre, we obtain
+\[
+                [c,w]_{\beta-\varphi^*\beta}=-1 .
+\]
+By the norm argument in the five-point proof the difference
+class yields an invariant line bundle whose external square
+descends to $S$. The nontrivial commutator changes its
+linearization on $X$ under $(1,c)$, impossible for integral
+triviality by the argument of
+Lemma~\ref{st:regular-obstruction}. This proves the proposition.
+\end{proof}

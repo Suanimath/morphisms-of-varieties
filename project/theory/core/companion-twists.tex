@@ -1,0 +1,715 @@
+\section{A common cover for all rational realizations}
+\label{cor:companiontwists}
+\roadmap{Can the target alone select one character that works for every rational \'{e}tale and rigid realization over an arbitrary algebraically closed field?}
+{We replace the singular target by a finite list of smooth projective inputs and compare their pure perverse pieces over finite fields. Cup product with one polarization transports the choice of character to all good closed fibres. Ranks of two maps on smooth diagrams then transport each implication back to the geometric generic point.}
+
+Keep $a:Y\to A$, $W$, $b$ and $g$ from
+Section~\ref{cor:onetwist}. Fix embeddings of
+$\overline{\mathbb Q}$ in the algebraically closed
+coefficient fields. Thus a single finite-order character
+of the geometric deck group specifies an eigenspace in
+each theory, using the same convention for pullback by
+deck transformations. For rigid cohomology $P_R^d(V_m)_\chi$
+uses the actual finite cover and the whole rational
+realization, with no slope restriction.
+
+\begin{theorem}[Simultaneous recovery on the general fibre]
+\label{cor:simtwist}
+There is a constant $C_a$ with the following property.
+For every $m$ prime to $p$, one can discard at most
+$C_a m^{2g-2}$ characters of $A[m](k)$ so that every remaining
+character works for \emph{all} the following choices.
+\begin{enumerate}
+\item The realization $R$ is rational rigid or rational
+\'etale for any prime $\ell\ne p$.
+\item The source $X$ is integral projective. The finite list
+$f_i:X\to Y$ satisfies $af_i=v$ independent of $i$, with
+$v(X)=W$.
+\item The degree $j$ is any nonnegative integer. The scalars
+$c_i$ lie in the algebraic closure of the coefficient field.
+\end{enumerate}
+For these data one has
+\begin{equation}\label{cor:simtest}
+ \begin{split}
+ &\sum_i c_i f_{i,m}^*=0\quad
+ P_R^{b+j}(Y_m)_\chi\longrightarrow P_R^{b+j}(X_m)_\chi\\
+ &\hspace{16mm}\Longrightarrow\
+ \sum_i c_i f_{i,\bar\eta}^*=0\quad
+ P_R^j(Y_{\bar\eta})\longrightarrow P_R^j(X_{\bar\eta}).
+ \end{split}
+\end{equation}
+Here $\bar\eta$ is a geometric generic point of $W$.
+If $X$ is smooth, the conclusion holds on ordinary cohomology
+of these fibres as well.
+Independence of the test from the realization is an assertion
+about which characters suffice. A relation being tested in
+one realization is concluded on the fibre in that same
+realization.
+\end{theorem}
+
+In particular we need no comparison theorem for the ranks
+of arbitrary algebraic correspondences. The only dimensions
+compared \emph{between} theories are those of certain pure
+objects over finite fields. When the source and its maps
+subsequently vary, we compare \emph{within} a single theory
+the ranks at two points of one parameter space.
+
+\subsection{Arithmetic coefficients over a finite field}
+
+We first identify the finite-field inputs for the argument.
+There are two distinct uses of purity. It separates the
+perverse degrees in a compatible pair of direct images and
+allows a projection onto the strict support of a perverse
+image. We will also need strict positivity of the Euler
+characteristic on that support.
+
+In this subsection work over a finite field, extending it
+when needed. Use geometric cohomology with Frobenius. In the
+$p$-adic case we use the six operations for overholonomic
+arithmetic $\mathcal D$-modules, with the normalization in
+which $\mathbf 1$ is the unshifted constant coefficient and
+a smooth coefficient on a smooth $s$-fold shifted by $s$
+lies in the holonomic heart. We write $Rf_*$ for the proper
+direct image, $f^*$ for the ordinary inverse image and
+$\,{}^pH$ for cohomology in this heart, in parallel with
+the \'{e}tale notation. All spaces used over a finite field
+are quasi-projective. They admit immersions into smooth
+proper formal schemes by embedding in projective space.
+We use proper base change, localization, invariance under
+universal homeomorphisms and the description of simple
+objects by intermediate extension in this realizable
+setting \cite[\S\S1.3--1.4]{pw:AC}, \cite[\S1.1]{pw:Abe}.
+For clarity, a smooth coefficient $E_{\rm ord}$ is normalized
+by \emph{ordinary} stalks. On an $s$-dimensional smooth stratum
+the heart object written $E_{\rm ord}[s]$ is
+$\operatorname{sp}^{\rm AC}_+(E_{\rm ord}(-s))$ in the
+unshifted specialization notation of Abe--Caro. Indeed
+$i_x^+\operatorname{sp}^{\rm AC}_+(E)$ has ordinary fibre
+$E_x(s)[s]$ by \cite[(1.2.14.1) and Remark~2.1.4]{pw:AC}.
+Thus a heart object pure of weight $d$ has ordinary smooth
+coefficient of weight $d-s$. We use the latter normalization
+when taking companions.
+
+Splittings of pure objects below are taken after forgetting
+Frobenius. When we extend the local coefficient field by a
+finite extension, a retraction can be made linear over that
+extension by averaging with the separability idempotent.
+All finite character projectors can be defined after a
+finite extension. We may also enlarge the finite ground
+field to make all deck transformations rational and to
+put the required prime-to-$p$ roots of unity in its Witt
+field. Geometric dimensions are unchanged.
+
+For clarity, the comparison with ordinary rigid cohomology
+must respect pullback. If $u:V\to\operatorname{Spec}\mathbb F_q$
+is the structure morphism, take the constant locally free
+isocrystal of Frobenius type in
+\cite[Theorem~10.0.2]{pw:Laz}. This identifies the underlying
+cohomology of $Ru_*\mathbf 1_V$ with ordinary rigid
+cohomology. We explain the naturality used here. In the
+proof of that theorem the group in degree $i$ is computed
+as the degree-$i$ endomorphisms of the constant connection
+on the tube. On the arithmetic side these are the degree-$i$
+endomorphisms of the dual $\mathbb D\mathbf 1_V=u^!\mathbf 1$.
+Pullback of connections corresponds to extraordinary
+inverse image by \cite[Corollary~9.2.6]{pw:Laz}, with the
+identification of the dual constant object in
+\cite[Lemma~10.0.1]{pw:Laz}. Conjugating by duality gives
+ordinary inverse image on graded endomorphisms of $\mathbf 1_V$,
+which under adjunction gives the asserted pullback. Concretely
+a finite list of maps to one projective scheme lifts to
+projections after embedding the source by its simultaneous
+graph into a product of projective spaces. On tubes, the
+description of the graded endomorphisms by the de Rham
+complex via the Spencer resolution takes these projections
+to pullback of forms. Thus the underlying comparison
+suffices, including for the deck action.
+Base change and the projection formula identify the
+summands of the finite \'{e}tale cover with twists by the
+corresponding finite-monodromy coefficients. These
+coefficients are compatible for Frobenius independently
+of the preceding underlying comparison. At a closed point
+of degree $r$, compute the linear $q^r$-Frobenius on
+functions on the finite set of lifts, after passing to
+the residue field of the point. The permutation matrix
+and the character idempotent agree in both realizations.
+This is the closed-point convention for the local factors
+in \cite[\S4.3.9]{pw:AC}. We do not identify semilinear
+operators over arbitrary extensions of the ground field.
+
+\begin{lemma}[Smooth proper input]\label{cor:smoothcomp}
+Let $h:T\to A$ be projective with $T$ smooth projective over
+a finite field. Put $K_T=Rh_*\mathbf 1_T$. The numbers
+\[
+         \dim H^i(A,{}^pH^d K_T\otimes L_\chi)
+\]
+are common to all the realizations for each $i,d$ and each
+fixed finite-order character as above.
+\end{lemma}
+
+\begin{proof}
+Choose the complex absolute values for the two coefficient
+fields to agree on the specified copy of
+$\overline{\mathbb Q}$. The complexes $K_T$ are pure of
+weight zero and their perverse cohomology objects in
+degree $d$ are pure of weight $d$. Each such object is semisimple
+after forgetting Frobenius. Use
+\cite[\S\S5.3--5.4]{srf:BBD} and
+\cite[Theorems~4.1.3, 4.2.3, 4.3.1 and 4.3.6]{pw:AC}.
+We compare each \'etale realization with the arithmetic
+$\mathcal D$-module one. The alternating local Frobenius
+factors of $K_T$ agree, since the constants are compatible
+and proper direct image preserves compatibility
+\cite[Theorem~4.3.11]{pw:AC}.
+
+Here is why alternating factors suffice to recover the
+separate perverse degrees. In each complex decompose every
+pure perverse cohomology object according to strict support,
+grouping simple summands with the same support. This
+decomposition is canonical and Frobenius permutes the
+finitely many supports. Enlarge the finite ground field
+to fix them. Choose a maximal support $Z$ among the
+remaining supports in either theory. On a smooth dense
+open of $Z$ of dimension $s$ avoid every other remaining
+support and make the restrictions smooth. In perverse
+degree $d$ the restriction is a smooth coefficient of
+weight $d-s$ shifted by $s$. At every closed point of this
+open the alternating local factor therefore separates
+the different $d$ by
+weight, with known sign $(-1)^{d-s}$. In particular the
+same maximal supports occur and the restrictions are
+compatible degree by degree. Their pure intermediate
+extensions remain compatible by the last assertion of
+\cite[Theorem~4.3.11]{pw:AC}. Remove their alternating
+contributions and proceed by descending support dimension.
+This argument may be made after a common finite extension
+splitting the finite list of supports, since only geometric
+dimensions are sought.
+
+Twist by the compatible finite-monodromy pair and push
+properly to a point. Compatibility gives the alternating
+factor. Purity gives weight $d+i$ in degree $i$, so there
+is no cancellation between degrees. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Positivity for full support]\label{cor:companionpositive}
+Let $Q$ be a nonzero pure perverse object with Frobenius,
+supported on $W$, with no constituents of smaller support.
+If $W$ is geometrically integral with finite translation
+stabilizer, then
+\[
+                  \chi(A,Q\otimes L_\chi)>0
+\]
+for every character above, in either coefficient theory.
+\end{lemma}
+
+\begin{proof}
+We may tensor by the finite-order coefficient at the
+outset, since it preserves support, purity and simplicity.
+By additivity take an arithmetic simple factor. In the
+\'{e}tale case work on the smooth dense stratum. A constant
+twist gives finite determinant and hence a genuine lisse
+\'{e}tale sheaf in place of a simple Weil sheaf
+\cite[Lemma~2.4 and the discussion of Definition~3.2]{pw:KedI}.
+This does not change the geometric Euler characteristic.
+Each geometric simple summand descends after finite
+extension by the multiplicity-space argument of
+Lemma~\ref{srf:adicpositive}. Its intermediate extension
+has support $W$. The Main Theorem of \cite{srf:Weiss}
+gives nonnegative Euler characteristic, and equality would
+make the support invariant by a positive-dimensional
+abelian subvariety. Thus every summand contributes positively.
+
+In the arithmetic $\mathcal D$-module case restrict the
+simple object to a smooth geometrically connected dense
+open of $W$. With the normalization above, this gives
+an irreducible overconvergent $F$-isocrystal up to shift.
+A constant twist gives finite determinant
+\cite[Lemma~2.4]{pw:KedI}. For the twisted coefficient use
+the existence of a lisse \'{e}tale companion
+\cite[Theorem~4.2]{pw:AE}. Purity and compatibility pass
+to the intermediate extensions by
+\cite[Theorem~4.3.11]{pw:AC}. Proper pushforward to a
+point identifies their Euler characteristics by the degree
+difference of the alternating factors, which is unchanged
+by the constant twist. The \'{e}tale case proves positivity.
+\end{proof}
+
+\subsection{A test which survives specialization}
+
+The character must be chosen before any source or relation
+is given. We first bound the constituents of the target by
+a fixed finite list of smooth inputs. Then we express
+concentration for each input by the vanishing of a cup
+operator in a smooth proper family.
+
+\begin{lemma}\label{cor:finiteinput}
+One can choose a finite list of smooth projective varieties
+$T$ mapping to $Y$ with the following property. After spreading
+this list and $a$ over a sufficiently small base of finite
+type over $\mathbb F_p$, at every closed fibre, in either
+theory, every geometric simple factor of a perverse cohomology
+object of $K_Y=Ra_*\mathbf 1_Y$ occurs in one of the
+$\,{}^pH^d K_T$. Here $T$ maps to $A$ through $Y$, and $d$
+can depend on the factor.
+\end{lemma}
+\begin{proof}
+We arrange the geometric data by induction on dimension
+before specializing. Choose a smooth projective alteration
+$h:T\to Y$ and a dense open $U$ on which $h$ factors as
+a finite universal homeomorphism followed by a finite
+\'{e}tale surjection. Indeed, on a normal open where the
+alteration is finite, normalize in the maximal separable
+subextension and shrink until that finite map is
+\'{e}tale. The remaining finite map is radicial by
+normality and pure inseparability. The constant
+coefficient on $U$ is a summand of the direct image
+there by invariance under the universal homeomorphism
+and the normalized trace for the \'{e}tale map. We
+are using rational coefficients even if $p$ divides
+the \'{e}tale degree.
+By compatibility of extension by zero with proper direct
+image, extension by zero of $\mathbf 1_U$ to $Y$ is
+therefore a summand of the direct image under $h$ of
+extension by zero from $h^{-1}U$. Apply the localization
+triangles for $Y,T$ and push forward to $A$. In a triangle
+the perverse cohomology of any one term has only factors
+coming from the other two, allowing degree shifts. This
+reduces the claim to the smooth input $T$ and to two
+closed complements of dimension smaller than $\dim Y$.
+We may take their reductions. For a reducible complement
+begin the next step on the disjoint union of dense opens
+in its irreducible components. This induction gives a
+finite list. The geometric data spread out, including
+the open factorizations, finite \'etale degrees and the
+proper maps. Universal homeomorphisms can be spread using
+the finite equations expressing an appropriate $p$-power
+in the smaller algebra. Thus the same induction applies on
+every closed fibre after shrinking the base.
+\end{proof}
+
+\begin{lemma}[Choosing the characters before the source]
+\label{cor:prespecial}
+For each $m$ we may discard at most $C_a m^{2g-2}$
+characters so that on every good closed fibre of the
+data of Lemma~\ref{cor:finiteinput}, in every realization,
+the functor
+\[
+                       H^0(A,-\otimes L_\chi)
+\]
+is exact and all other degrees vanish on the full category
+of objects with simple factors among those of the perverse
+cohomology of $K_Y$, for every remaining $\chi$. Here the
+good fibres are obtained after spreading the fixed smooth
+inputs and an ample line bundle on $A$ as smooth projective
+families with their maps, and after the shrinking in
+Lemma~\ref{cor:finiteinput}. To transport the character
+we trivialize $A[m]$ on a connected finite \'{e}tale cover
+of that base through the chosen geometric generic point.
+\end{lemma}
+\begin{proof}
+Fix one prime $\ell_0\ne p$. Use
+Lemma~\ref{cor:badcharacters} over $k$ on the perverse
+cohomology objects $\,{}^pH^d K_T$ for the finite list
+at $\ell_0$. This determines the constant $C_a$. We now
+transport concentration for the remaining characters
+without spreading the perverse sheaves themselves.
+
+Let $u$ be the first Chern class of the chosen ample
+line bundle on $A$. By the decomposition theorem the
+action of cup product by $u$ on
+\[
+                    H^*(A,K_T\otimes L_\chi)
+\]
+is the direct sum, with shifts, of its actions on the twisted
+perverse cohomology objects. Any splitting commutes with
+cup product from the base by naturality. Consequently
+concentration implies that this operator is zero. Conversely
+vanishing of the operator implies concentration by hard
+Lefschetz on each twisted pure perverse summand. Indeed the
+map between opposite nonzero degrees is a positive power
+of the same operator.
+Now the displayed space is the character summand of the
+cohomology of $T_m$, which is smooth projective over the
+parameter base since the cover is finite \'{e}tale.
+The cup operator, including its Tate twist, is a morphism
+of lisse sheaves there for $\ell_0$. Its vanishing at the
+geometric generic point forces vanishing everywhere on
+that connected base. Apply the converse at each closed
+point in \'{e}tale cohomology and use
+Lemma~\ref{cor:smoothcomp} to transport concentration to
+every realization for the same character. Semisimplicity
+after forgetting Frobenius gives this for all individual
+factors of the smooth inputs. Apply
+Lemma~\ref{cor:finiteinput} and use induction on length
+to conclude.
+\end{proof}
+
+This argument uses hard Lefschetz only for \'etale
+coefficients. The choice of character survives any further
+dominant spread of a finite diagram. We need no common
+closed point for the infinitely many possible diagrams.
+
+\subsection{The geometric generic fibre of a smooth total space}
+
+We will eventually pass from a relative statement about
+perverse cohomology to the ordinary cohomology of a
+geometric generic fibre. Even for a smooth total space that
+fibre may be singular or nonreduced. The next argument
+shows why the quotient $P_R$ loses no information there.
+
+\begin{lemma}\label{cor:generalpure}
+Let $v:X\to W$ be a projective dominant morphism of integral
+varieties over $k$, with $X$ smooth. Assume $W$ is
+quasi-projective. Then
+\[
+               H_R^j(X_{\bar\eta})=P_R^j(X_{\bar\eta})
+\]
+for both theories and all $j$, even if the geometric generic
+fibre fails to be smooth.
+\end{lemma}
+\begin{proof}
+Choose smooth projective alterations of all components of
+the reduced geometric generic fibre. Descend to a finite
+extension of $k(W)$, spread over a smooth open $U'$ of the
+normalization of $W$ in that extension and shrink a smooth
+open $U$ of $W$ so $U'$ is finite over $U$. We obtain a
+smooth projective family $T\to U'$ with a projective
+surjection
+\[
+                   h:T\longrightarrow X_U
+\]
+which is generically finite. In this notation disjoint unions
+are permitted. All components of $T$ dominating $U'$ have
+dimension $\dim X$, since the original generic fibre has
+pure dimension. Discard any extraneous components.
+The total spaces on the two sides are smooth over $k$.
+
+Spread this diagram to a model over a finitely generated
+$\mathbb F_p$-algebra, keeping the total spaces smooth
+over the parameter base, and work at a good closed point.
+Over the resulting finite field the unit
+$\mathbf 1\to Rh_*\mathbf 1$ on $X_U$ is split after
+forgetting Frobenius. Indeed shift by $\dim X$ and take
+the map in perverse degree zero. Its source is simple
+on each geometric connected component. On a dense
+finite locus of each component it is injective by
+factoring off universal homeomorphisms and using the
+trace on a finite \'{e}tale cover, as in
+Lemma~\ref{cor:finiteinput}. Semisimplicity gives a
+retraction in the heart and decomposition for the
+projective map $h$ gives a left inverse in the derived
+category. Proper base change
+to a closed fibre over $U$ preserves the splitting.
+Consequently the ordinary cohomology of this fibre of $X$
+injects into that of the disjoint union of the smooth fibres
+of $T$ over the lifts to $U'$. Here reductions suffice, and
+we take geometric points. Thus the quotient by classes
+killed on a projective surjection is the entire cohomology.
+
+For the conclusion over $k$, fix $j$. Over the geometric
+generic point choose a smooth proper hypercover as in
+Lemma~\ref{gen:posmulti}, truncated through level $j+1$.
+This part suffices for $E_2$ in total degree $j$ as well
+as for the edge image. It spreads over a dominant generically
+finite parameter cover of the family of points of $U$,
+after a possible enlargement of the common field of definition.
+At each point it can be continued by alterations. On a
+smooth connected open the dimensions of all these $E_2$
+terms are constant by smooth proper base change or the
+isocrystal argument of Lemma~\ref{gen:posspread} applied
+to the finite diagram of face maps. Choose a closed point
+there so that the preceding finite field argument applies.
+All terms of total degree $j$ and strictly positive
+simplicial degree vanish there by degeneration and the
+edge description \eqref{gen:posimage}. Hence they vanish
+at the geometric generic point as well.
+\end{proof}
+
+\subsection{Transporting a relation}
+
+The finite-field proof will hold for every linear
+combination over one dense open of the image. This lets
+us specialize a space of relations, even if the scalar
+coefficients themselves do not descend to any finite
+field model.
+
+\begin{proof}[Proof of Theorem~\ref{cor:simtwist}]
+By Lemma~\ref{cor:generalpure} the two conclusions
+agree when $X$ is smooth, since in that case every ordinary
+fibre operator factors through $P_R^j(Y_{\bar\eta})$.
+The alteration argument in Theorem~\ref{cor:elltwist} allows
+us to take $X$ smooth. We first establish the required
+implication in a finite field model of the data, with the
+conclusion on all closed fibres over a suitable dense open
+of the model of $W$. Extend the finite field as needed to
+define the chosen character and the arrows. Suppose the
+concentration in Lemma~\ref{cor:prespecial} holds on this
+model. The total relation on $P_R$ implies the ordinary
+relation because $X_m$ is smooth.
+
+For $d=b+j$ consider the map
+\[
+       {}^pH^d K_Y\longrightarrow {}^pH^d K_X
+\]
+induced by the linear combination of pullbacks, with
+$K_X=Rv_*\mathbf 1_X$. We may first use coefficients in a
+finite extension of the local coefficient field. These are
+morphisms with Frobenius, using the linear Frobenius of
+the finite field and extending scalars. Its image is a
+subobject of a pure object and is pure of that weight.
+The sum $I$ of its summands with strict support $W$ is
+Frobenius-stable. If $I\ne0$, then twisted $H^0$ of $I$
+is nonzero by Lemmas~\ref{cor:prespecial}
+and~\ref{cor:companionpositive}. Project $K_X$ to $I[-d]$
+after forgetting Frobenius using the decomposition and
+semisimplicity theorems. As in Theorem~\ref{cor:elltwist},
+twisted hypercohomology in degree $d$ then surjects onto
+this nonzero space, a contradiction.
+
+It follows that on a dense smooth open of $W$ the indicated
+perverse map is zero. Choose the open where the ordinary
+cohomology objects are smooth and avoid all proper supports
+in the target. This choice works for every linear combination,
+as the strict supports of the target are fixed. By proper
+base change and the shift by $b$, the corresponding operator
+on ordinary $H^j$ of the fibres is zero at all closed points
+of this open. Hence it is zero on $P_R^j$ there. This is an
+inclusion of kernels of two linear maps out of the coordinate
+space of the coefficients $c_i$. It persists after any scalar
+extension.
+
+\emph{Transport by ranks.}
+For two lists of
+linear operators $(B_i)$ and $(D_i)$, the implication
+$\sum c_i B_i=0\Rightarrow\sum c_i D_i=0$ holds exactly when
+the maps
+\begin{equation}\label{cor:opcolumn}
+              c\longmapsto\sum c_iB_i,\qquad
+              c\longmapsto\left(\sum c_iB_i,\sum c_iD_i\right)
+\end{equation}
+into the corresponding Hom spaces have equal ranks. We
+will compare these ranks within one realization, with $B_i$
+the total operators on the chosen character and $D_i$ the
+geometric generic fibre operators. In the rigid case the
+coefficient field for the total space is extended along
+$W(k)[1/p]\to W(\overline{k(W)})[1/p]$ and then to an
+algebraic closure, with $W(-)$ here denoting Witt vectors.
+This allows the same column of scalars in both maps.
+
+Spread the total diagram, including the choice of the
+character, over a smooth connected parameter space $S$
+of finite type over a finite field, refining the base in
+Lemma~\ref{cor:prespecial}. Shrink so $W_S\to S$ has
+geometrically integral fibres of dimension $b$, both maps
+onto it are surjective, $X_S$ is smooth projective over
+$S$ and translation stabilizers of the images are finite.
+The last assertion follows by flatness of the family of
+images after shrinking and the stabilizer of its Hilbert
+point. The relevant degrees for the total spaces are
+realized as kernels of two face pullbacks between smooth
+proper schemes by \eqref{gen:posimage}, compatibly with
+all arrows. One can take these diagrams before pulling
+back by $[m]$ and then make that finite \'etale base change
+in each term. This gives the deck action on the kernels.
+A smooth projective surjection at the zeroth level suffices,
+as the edge image is precisely the quotient by classes
+killed on a projective surjection.
+
+Do the same for the geometric generic fibres of $X,Y$ over
+$W$. Their diagrams of smooth projective schemes exist over
+a finite extension of the relevant field of functions after
+enlarging the field of definition of the total data. Indeed
+only finitely many equations are involved, and a finite
+extension suffices over $k(W)$ before spreading out.
+After adjoining the finitely many constants needed for
+these equations to the field of definition, we can take
+a smooth connected variety $S'$ dominant and generically
+finite over $W_S$, shrinking and allowing inseparable
+extensions. It suffices to spread levels zero and one,
+with the proper surjections to the matching schemes.
+At any point the diagrams can be continued
+to hypercovers as in Lemma~\ref{gen:posmulti}. For nonreduced
+fibres one uses reductions and covers all components. If
+necessary use smooth alterations of the reduced components
+at level zero, and impose the finitely many outgoing arrows
+by forming fibre products as in that lemma.
+
+On a suitable dense open of $S'$ the ranks in
+\eqref{cor:opcolumn} are constant. For \'etale cohomology
+the smooth proper terms are lisse. For rigid cohomology
+they are the relative crystalline isocrystals of
+Lemma~\ref{gen:posspread} applied over $S'$. Kernels of
+the face differences, character projectors, duals and tensor
+products give the required families of Hom spaces. The
+operators are sections given by morphisms of these local
+systems or isocrystals. The two ranks are therefore constant
+and formation of the operators commutes with evaluation at
+geometric points. This avoids any constancy assumption on
+the original singular families.
+
+The image of this open contains a dense open of $W_S$.
+Choose a closed point of $S$ for which that open meets
+the fibre. It meets the dense open supplied by the finite
+field argument on that geometrically integral fibre.
+Choose a closed point in their intersection and a closed
+lift to $S'$, extending finite fields if needed. The ranks
+agree there by the finite field argument. Hence they agree
+at the geometric generic point and after the indicated
+scalar extensions. This proves \eqref{cor:simtest}.
+\end{proof}
+
+\begin{corollary}[Ranks of matrices of pullbacks]\label{ps:twistrank}
+Use the characters of Theorem~\ref{cor:simtwist}. Fix
+one realization, one degree $j$ and one list of arrows
+as there. Put $q_j=\dim P_R^j(Y_{\bar\eta})$. Form a
+rectangular block matrix $B$ whose entries are arbitrary
+linear combinations of the operators on the left of
+\eqref{cor:simtest}. In the same positions, with the
+same scalar coefficients, form $D$ from the fibre operators
+on the right. Then
+\[
+                        \operatorname{rk}D
+                 \le q_j\,\operatorname{rk}B .
+\]
+The ranks are those of the maps on the direct sums.
+No further characters need to be discarded, regardless
+of the matrix sizes. For $q_j=1$ this compares the ranks
+directly. If $X$ is smooth the fibre rank can also be
+computed on ordinary cohomology.
+\end{corollary}
+\begin{proof}
+Precomposing with a smooth projective alteration of $X$
+does not change either rank, since the two induced
+pullbacks on $P_R$ are injective. We may thus assume
+$X$ smooth. Work first on a finite field model as in
+the proof of Theorem~\ref{cor:simtwist}. Apply the
+perverse image argument there to the matrix between
+the corresponding direct sums of $K_Y$ and $K_X$.
+Let $I$ denote the image in perverse degree $b+j$
+with strict support $W$, meaning the sum of the summands
+with that support. Denote by $s$ the number of arithmetic
+simple factors of $I$ with multiplicity, after making a
+finite coefficient extension to define the given matrix.
+Concentration and positivity give
+\[
+          \operatorname{rk}B\ \ge\
+           \dim H^0(A,I\otimes L_\chi)\ \ge\ s .
+\]
+Indeed the ordinary map on total cohomology factors
+through the indicated quotient of its source because
+$X_m$ is smooth.
+
+On a common smooth dense open of $W$ the perverse image
+is a smooth coefficient shifted by $b$. Its rank is
+the fibre rank of the matrix there. Shrink the open
+as in the finite field part of Lemma~\ref{cor:generalpure}
+so the ordinary cohomology of each geometric fibre of
+$X$ agrees with $P_R$. All columns then factor through
+$P_R^j$ of the fibre of $Y$. Each simple factor of $I$
+is a subquotient of the image of a single column, since
+the full image is the sum of the column images. Thus
+on a geometric closed fibre $y$ of this open its rank
+is at most $\dim P_R^j(Y_y)$. To obtain one open for
+all coefficients, remove the proper supports of the fixed
+target and make the source and target coefficients smooth
+there. Images and subquotients of
+smooth coefficients are smooth on this open. Summing
+the ranks proves the claim there, with the dimension
+at $y$ in place of $q_j$.
+
+We explain why the rank inequality, which is nonlinear
+in the coefficients, specializes in the required direction.
+Work on the same smooth connected base $S'$ of the two
+operator diagrams as above, shrinking so all the indicated
+objects exist. The dimension $q_j$ is constant there.
+Choose a closed point as in the proof of
+Theorem~\ref{cor:simtwist}, also meeting the preceding
+open. Regard all entries of the matrix of coefficients
+as independent variables in a fixed affine space.
+For each possible integer $l\ge0$, let $I_l$ be the
+homogeneous ideal generated by the $(l+1)$-minors of $B$,
+and $J_l$ the ideal generated by the $(q_jl+1)$-minors
+of $D$. Use the zero ideal for an impossible minor size.
+At the chosen point the assertion for all scalars says
+$V(I_l)\subseteq V(J_l)$ for every $l$. Over an algebraic
+closure the Nullstellensatz gives
+\[
+                           J_l^M\subseteq I_l
+\]
+for some finite $M$ for that $l$. Increase $M$ if needed
+so that $t=M(q_jl+1)\ge l+1$.
+
+This inclusion is a rank test in degree $t$. The space
+of generators of $I_l$ is the image obtained by pairing
+$\bigwedge^{l+1} B$ with all linear functionals on its
+operator space. Multiply these homogeneous polynomials
+by all monomials of degree $t-l-1$. The span must not
+increase on adjoining the products of $M$ generators of
+$J_l$, obtained in the same way from $D$. Both spans
+are images of morphisms of lisse sheaves or isocrystals
+by functoriality of exterior powers, tensor products
+and multiplication of polynomials in a fixed vector space.
+Their ranks are constant over $S'$ by the same argument
+as for \eqref{cor:opcolumn}. Thus each ideal containment
+holds also at the geometric generic point. Taking the
+finitely many relevant $l$ proves the claim without any
+uniform bound on the exponent $M$. The last assertion
+follows from Lemma~\ref{cor:generalpure}.
+\end{proof}
+
+\begin{corollary}[One cover fixed by the target alone]
+\label{cor:commonchar}
+Let $a:Y\to A$ be generically finite onto its image $W$
+with finite translation stabilizer and let $n=\dim Y>0$.
+No smoothness or normality of $Y$ is required. Put
+$B=A/\operatorname{Stab}(W)_{\rm red}$ and use $Y\to B$
+to form the covers. For all sufficiently large $m$ prime
+to $p$, one can choose a single character of $B[m](k)$
+such that the following holds.
+
+Any finite list of distinct surjections $f_i:X\to Y$ from
+an integral projective source with equal $P_R^1$-action
+in \emph{one} realization has a common composite to $B$.
+In \emph{each} realization the maps
+\[
+                  f_{i,m}^*:P_R^n(Y_m)_\chi
+                            \longrightarrow P_R^n(X_m)_\chi
+\]
+are linearly independent. The assertion also holds on the
+ordinary cohomology of the covers.
+\end{corollary}
+
+\begin{proof}
+Pass to a smooth projective alteration of $X$ and use
+Theorem~\ref{cor:posvisible} for maps to $A$. Before taking
+the quotient the composites differ by translations, which
+must preserve $W$. Thus the composites to $B$ agree, also
+on $X$ by surjectivity. The image in $B$ still has finite
+stabilizer since its inverse image in $A$ is $W$ setwise.
+Apply Theorem~\ref{cor:simtwist} with $j=0$. A function on
+the geometric generic finite fibre of $Y$ can distinguish
+one point from all the others. Evaluate at a common point
+of the geometric generic fibre of $X$ avoiding all the
+pairwise coincidence loci. Such a point exists since the
+open of pairwise distinct values dominates the image. This
+kills each coefficient in turn. The argument uses only
+functions on the reduced finite fibre, so also works for
+inseparable maps. Any ordinary relation induces a relation
+on $P_R$, proving the final assertion.
+\end{proof}
+
+In particular, for a normal projective $Y$ with $N_R(Y)$
+finite, Theorem~\ref{cor:poscount} supplies such an $a$.
+It is finite and its image contains no sum of two curves,
+hence has finite translation stabilizer. This corollary
+applies to surjections. Images of lower dimension can lie
+in proper closed subsets where the chosen coefficient
+systems have different behaviour.
+
+There are two different assertions about comparison here.
+The proof of Theorem~\ref{cor:simtwist} compares dimensions
+of pure objects, then specializes two ranks separately
+inside a fixed theory. It proves no general comparison of
+ranks of correspondences. The reduction of that problem
+in Chapter~\ref{chap:realizations} remains in force.

@@ -1,0 +1,219 @@
+\section{Numerical bounds by norm coordinates}
+\label{cor:normspace}
+
+Here the field is algebraically closed of arbitrary
+characteristic. We use $S,L,a,P,k,b$ as in
+Theorem~\ref{cor:exactpower} and allow $S$ to be
+nonnormal. Let $Y\subset\mathbb P^N$ have defining
+equations of degrees at most $r\ge2$. Write
+\[
+        \mathcal M_e=\{v:S\to Y\mid L^{k-1}v^*H=e\}
+\]
+for the indicated union of components of the scheme of
+maps. In particular $Y$ need not be the image. The
+following estimates apply also to any open and closed
+subscheme. We give estimates for all multiplicities
+at generic points, and separately for cohomology.
+
+\begin{theorem}\label{cor:normall}
+For $e\ge1$, put $n_0=(k+1)(N+1)(be^k+k)-1$ and
+$d_0=\max(r,b+1)$. Then
+\[
+                   \mu(\mathcal M_e)\le d_0^{n_0}.
+\]
+For fixed $k,N,r$ one also has
+\[
+       b_c(\mathcal M_e)
+          \le \exp\!\big(O_{k,N,r}(be^k\log(b+e+2))\big).
+\]
+These estimates are uniform in the field, the prime
+$\ell$ invertible in it, and the equations of the
+target. For $e=0$ the scheme is $Y$.
+\end{theorem}
+
+The last assertion follows by positivity for a
+nonconstant map and by the direct image of the structure
+sheaf for a constant one. Over a local Artin base every
+deformation of a constant map lands in one affine open
+and hence comes from the base.
+
+\subsection{A finite collection of affine descriptions}
+
+Fix $y_*\in P$. For a tuple of $k+1$ linear forms
+$\lambda_0,\ldots,\lambda_k$ in the target coordinates,
+consider the open of maps $v$ such that
+\begin{enumerate}
+\item every pulled-back $\lambda_\alpha$ generates
+$v^*H$ over the entire fibre of $y_*$,
+\item at each $y\in P$, some pulled-back
+$\lambda_\alpha$ generates over the entire fibre of $y$.
+\end{enumerate}
+These are open conditions, by finiteness and properness.
+Every given map satisfies them for a general tuple.
+For fixed $y$ failure in (2) has codimension at least
+$k+1$ in the space of tuples, since each linear form
+must vanish at one of a finite set of points.
+Allowing $y$ to vary adds only $k$ parameters.
+
+Use an array $Z=(Z_{\alpha i})$ of $k+1$ rows of
+$N+1$ sections of $L^e$, up to one common scalar.
+Its ambient projective dimension $n$ is at most $n_0$
+by the degree estimate for the complete linear system.
+In addition to the vanishing minors and the equations of
+$Y$ on each row impose the linear conditions
+\[
+           \lambda_\alpha(Z_\alpha)=a^*R_\alpha,
+                    \qquad R_\alpha\in H^0(P,\mathcal O_P(e)).
+\]
+The $R_\alpha$ are uniquely determined on this linear
+subspace and can be extended as linear functions on the
+ambient vector space. Require $R_\alpha(y_*)\ne0$ for
+every $\alpha$ and require that the $R_\alpha$ have no
+common zero on $P$. The latter is nonvanishing of the
+homogeneous resultant. In particular the array generates
+everywhere. Impose also, for all $\alpha,\beta,\gamma$,
+\begin{equation}\label{cor:normeq}
+  R_\alpha\,\operatorname{Nm}(\lambda_\beta(Z_\gamma))
+      =R_\beta\,\operatorname{Nm}(\lambda_\alpha(Z_\gamma)).
+\end{equation}
+The norm of a section of $L^e$ has values in
+$H^0(P,\mathcal O_P(be))$ and is a homogeneous
+polynomial of degree $b$ in its coefficients. Indeed
+one can evaluate on the flat open and interpolate a
+section from a finite set of points there. Equations
+\eqref{cor:normeq} thus have degree $b+1$.
+
+\begin{lemma}\label{cor:normchart}
+This locally closed array scheme is isomorphic to the
+specified open of $\mathcal M_e$.
+\end{lemma}
+\begin{proof}
+From a map with coordinates $s_i$ take row $\alpha$
+to be
+\[
+             Z_{\alpha i}=B_{\lambda_\alpha(s)}s_i
+\]
+as in \eqref{cor:normrow}, with the same identification
+of the norm bundle for all rows. The resulting $R_\alpha$
+are the norms of $\lambda_\alpha(s)$. Multiplicativity
+gives \eqref{cor:normeq}.
+
+Conversely the generating rows with vanishing minors
+give a map to $Y$. Check a closed point or a local
+Artin deformation. Write the rows as $B_\gamma s$,
+where $\mathcal M$ is the actual pulled-back line bundle
+and $B_\gamma$ are sections of
+$L^e\otimes\mathcal M^{-1}$. This map satisfies the two
+open conditions, because $a^*R_\gamma$ is the product
+$B_\gamma\lambda_\gamma(s)$. Write $Q_\alpha$ for the
+norms of $\lambda_\alpha(s)$, initially of unknown
+degree. On the open where $R_\gamma$ is nonvanishing,
+$\operatorname{Nm}(B_\gamma)$ is a unit in local frames.
+Cancelling it in \eqref{cor:normeq} gives
+$R_\alpha Q_\beta=R_\beta Q_\alpha$. These opens cover
+$P$. Both lists generate, so they give the same map to
+$\mathbb P^k$ and identify the norm bundle with
+$\mathcal O_P(e)$, also on Artin thickenings. Thus the
+mixed degree is $e$. Choose the identification carrying
+the $Q_\alpha$ to the $R_\alpha$. Now division by
+$\lambda_\alpha(s)$ recovers precisely the rows of
+\eqref{cor:normrow}. Each divisor equation is a
+nonzerodivisor since its reduction is nonzero above
+$y_*$. Only a common scalar is involved, and is
+irrelevant in projective space.
+
+The array scheme maps to the scheme of maps by gluing
+the rows. The argument proves bijectivity on geometric
+points and isomorphisms of completed local rings. Hence
+it is an \'etale map injective on geometric points and
+is an isomorphism onto the stated open.
+\end{proof}
+
+The Hilbert scheme construction gives local finite type
+without assuming a common Hilbert polynomial here.
+These charts also prove finite type directly. Every
+finite type open of $\mathcal M_e$ has dimension at most
+$n$, and can be covered by $n+1$ general choices of the
+tuple. Indeed for a fixed map failure of one tuple has
+codimension at least one. Use $n+1$ independent tuples
+and the incidence dimension estimate. To see that
+finitely many charts suffice for the entire scheme
+without a quasi-compactness assumption, one can work
+in the other order. The array construction with a
+\emph{variable} tuple has finite type and maps onto
+$\mathcal M_e$ on geometric points by the same argument.
+Thus $\mathcal M_e$ is quasi-compact.
+
+A single general choice meets every irreducible component.
+The bound for $\mu$ in Theorem~\ref{cor:normall} follows
+by applying Lemma~\ref{cor:bezlength} to that chart.
+
+\subsection{Controlling the complements}
+
+We prove the assertion on $b_c$. On a current chart one
+can express membership in any earlier chart by a single
+nonvanishing test of degree polynomial in $b+e+2$ for
+fixed $k,N,r$. First set $R_0(y_*)=1$ using a fixed
+frame. This gives affine coordinates. For any further
+linear form $\lambda$ on the target we have
+\begin{equation}\label{cor:normother}
+         \operatorname{Nm}(\lambda(Z_0))
+             =R_0^{\,b-1} \operatorname{Nm}(\lambda(s)).
+\end{equation}
+Indeed the norm of $B_0$ is $R_0^{b-1}$ by applying
+the norm to $B_0\lambda_0(s)=a^*R_0$ and cancelling
+$R_0$. We only need the identity on geometric points
+for the cohomology estimate.
+
+The degree-$e$ form on the right after removing
+$R_0^{b-1}$ can be read off by dehomogenizing at $y_*$
+and taking its Taylor polynomial through degree $e$.
+In coordinates centered at $y_*$ expand
+\[
+            R_0^{1-b}=\sum_{j=0}^e
+                   \binom{1-b}{j}(R_0-1)^j
+                  \quad\text{modulo terms of order }e+1.
+\]
+The coefficients here are integers, so this also works
+in small characteristic. The recovered coordinates are
+polynomials of degree at most $b+e$ in the array.
+For a tuple, test their evaluations at $y_*$ and
+their resultant. The resultant of $k+1$ forms of
+degree $e$ in $k+1$ variables has total degree
+$(k+1)e^k$. This proves the asserted polynomial bound.
+
+Order a cover by $n+1$ charts. The part of the current
+chart missed by all preceding ones is obtained by the
+vanishing of one such product per preceding chart.
+The current open conditions can be imposed by inverting
+one product, using one more affine coordinate. Thus each
+part, up to reduction, is a closed affine scheme in
+at most $n_0+2$ coordinates cut out in polynomial degree.
+By \cite[Corollary~1.1.4]{cor:wz} its $b_c$ is at most
+a polynomial in $b+e+2$ to the power $O_{k,N,r}(be^k)$.
+Sum over the successive opens using the compactly
+supported exact sequence. This proves
+Theorem~\ref{cor:normall}.
+
+\begin{corollary}\label{cor:allfieldsbetti}
+Fix a projective target $Y$ in any characteristic.
+For maps from integral projective sources with a common
+numerical hyperplane pullback, let $k>0$ be the dimension
+of the Stein space and $b$ the top power of that
+hyperplane pullback on the Stein space. Both $\mu$ and
+$b_c$ of the numerical fibre, or any open and closed
+part of it, are at most
+\[
+                       \exp\!\big(O_Y(b^{k+1}\log(b+2))\big).
+\]
+\end{corollary}
+\begin{proof}
+Use the common contraction as in
+Theorem~\ref{cor:uniformexp}. For integral sources the
+connected contraction and the equality of direct images
+still hold, and numerical descent uses multisections.
+On the Stein space take $e=b$ in
+Theorem~\ref{cor:normall}. Numerical equivalence selects
+an open and closed union of components. Both estimates
+pass to that union.
+\end{proof}

@@ -1,0 +1,300 @@
+\section{Uniform component bounds with a varying source}
+\label{gen:abq-all}
+\roadmap{For a fixed abelian quotient, can one bound the number of components in a pullback fibre independently of both the source and the degree?}{We first distinguish the group fixing the invariant exterior
+algebra from the smaller group governing self-maps. Under either
+of two conditions on forms, the maximal quasi-\'etale cover
+reduces the calculation for a normal source to finitely many
+possible ratios and translation equations. Descent along the
+normalization then bounds the number of irreducible components
+for integral sources.}
+
+Fix $B=A/H$ as in Section~\ref{gen:abelian-quotients}, with
+no nontrivial translation in $H$. Even the single source $A$
+gives infinitely many maps in one cohomological fibre. Indeed
+the composites of translations with $\pi:A\to B$ all have
+the same pullback and form a positive-dimensional family.
+We therefore count connected components. Let $c_{\rm nor}(B)$
+be the supremum of these counts over surjections from all
+normal proper sources, with no restriction on dimension or
+degree. We may use the ordinary or the pure pullback, since
+$B$ has pure cohomology.
+
+Keep $E,\mathcal I,\Gamma$ from
+Theorem~\ref{gen:abq-uniform} and set
+\[
+ \begin{aligned}
+   \mathcal P&=\{R\in E^\times:
+             (\bigwedge\nolimits^\bullet R^*)|_{\mathcal I}=1\},\\
+   \mathfrak p&=\{X\in E:\partial_X|_{\mathcal I}=0\},\qquad
+                a_{\max}=\max_{L\leq H}a_L .
+ \end{aligned}
+\]
+Here $\mathcal P$ fixes the invariant algebra pointwise,
+and $\mathfrak p$ is its space of infinitesimal symmetries.
+In the self-map problem we required a ratio to normalize the
+whole linear deck group. For a varying source the monodromy
+of the induced cover may be a proper subgroup of $H$, even the
+trivial group. We therefore impose no normalizer condition in
+the definition of $\mathcal P$.
+
+\begin{theorem}\label{gen:abq-variable}
+If $\mathfrak p\ne0$, the component counts are unbounded even
+for the single smooth source $A$. Suppose now that either $B$
+satisfies the density hypothesis of Theorem~\ref{gen:quasi-unram}
+or the $H$-invariant holomorphic forms of positive degrees on
+$A$ have zero common contraction kernel. Both hold when $H$
+fixes the top holomorphic form of $A$. Then the following
+conditions are equivalent.
+\begin{enumerate}
+\item $\mathfrak p=0$.
+\item $\mathcal P$ is finite.
+\item $c_{\rm nor}(B)$ is finite.
+\item The numbers of irreducible components are bounded over
+all proper integral sources, including nonnormal ones.
+\end{enumerate}
+In the finite case one has
+\[
+ \frac{|\mathcal P|}{|H|}\leq c_{\rm nor}(B)
+       \leq \frac{a_{\max}|\mathcal P|}{|H|}.
+\]
+For arbitrary proper integral sources a bound for the number
+of irreducible components is
+\[
+     c_{\rm nor}(B)\big(m^m\,2^m a_{\max}\big)^n,
+                  \qquad m=|H|,\quad n=\dim B .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{A lower bound from the source $A$.}
+The proof of Theorem~\ref{gen:abq-uniform} applies to the
+algebraic group of invariant tensors without requiring
+normalization of $\Gamma$. In detail, a nonzero infinitesimal
+solution still preserves the polarization, and the same
+exponential closure and splitting field argument gives
+infinitely many rational points. Conversely zero tangent
+space implies finiteness. Choose any finite list of $R_i$
+representing distinct left $\Gamma$-orbits in $\mathcal P$
+and clear denominators by a common positive integer $d$.
+The maps $\pi\circ dR_i:A\to B$ have equal action on rational
+cohomology. They are in distinct components by
+Theorem~\ref{gen:abq-lattice}, using trivial monodromy.
+This proves the lower bound and the unboundedness assertion
+without either assumption on forms.
+
+\emph{Reduction of the normal-source problem.}
+For the upper bound suppose $\mathcal P$ is finite.
+Under the density hypothesis Theorem~\ref{gen:quasi-reduction}
+reduces a fibre from a normal proper source to the fibre of a
+finite quasi-\'etale map $p:Z\to B$. Under the contraction
+hypothesis the same reduction follows from
+Corollary~\ref{gen:ramification-factor}. To verify the hypotheses of
+that corollary, first descend a suitable power of a constant
+volume form from $A$ to the free locus. Its reflexive extension
+trivializes a multiple of $K_B$, since the quotient is
+quasi-\'etale. For this torsion canonical class the adapted
+measure pulls back to a smooth density on $A$ and is therefore
+locally integrable. Thus $B$ is klt by \cite[Lemma~6.4]{gen:egz}.
+
+The
+invariant holomorphic forms are visible on $B$. To see this,
+use the invariant cohomology formula and pull back to a resolution
+of $B$. The resulting classes have type $(p,0)$ and give the
+required forms, as can be checked after pulling up to a common
+smooth model dominating $A$ and this resolution. The reduction
+in the corollary is stated on points. Here it also preserves
+the components since precomposition is a closed immersion by
+Proposition~\ref{gen:closed-descent} and the morphism fibres
+are smooth by Theorem~\ref{gen:abq-lattice} once the source
+cover below is identified.
+
+The variety $Z$ is $\mathbb Q$-abelian. Indeed
+a normal component of the pullback to $A$ is \'etale over $A$
+by purity and covers $Z$ quasi-\'etale. Choose a presentation
+$\alpha:A'\to Z=A'/H'$ with faithful linear parts as before.
+For every $v$ in the fibre, the map $v\alpha$ lifts to an
+isogeny followed by a translation
+\[
+                          T_v+b_v:A'\longrightarrow A .
+\]
+Indeed the connected
+monodromy cover of $A'$ is an isogeny. Its deck transformations
+are translations, so equivariance of the induced lift forces
+the linear parts of the monodromy in $H$ to be trivial. As
+in Lemma~\ref{gen:abq-self}, faithfulness then gives a lift
+already on $A'$. This gives an injection
+$\iota_v:H'\hookrightarrow H$ for which the lift is equivariant.
+Injectivity follows by conjugating the faithful linear action
+on $A'$ by $T_v$. Each $v$ has exactly $|H|$ lifts.
+
+\emph{Counting linear parts and translations.}
+Fix a lift of $p$ with linear part $T_0$. Then
+\[
+                            R=T_vT_0^{-1}\in\mathcal P
+\]
+because $T_v^*,T_0^*$ agree on $\mathcal I$ and $T_0$ is an
+isogeny. For a given $T_v$ the injection $\iota_v$ is unique
+by faithfulness of the linear deck action on $A$.
+Conversely for a fixed admissible $T_v$, the solutions
+for the translation form a coset of $A_{\iota_v(H')}$ and
+the action is independent of the translation. These give
+exactly $a_{\iota_v(H')}$ connected components before dividing
+by $H$. To justify this count, pull back the scheme of lifts
+along the family $v\alpha$. It is finite \'etale by
+Proposition~\ref{gen:finite-post}. The homomorphism $\iota_v$
+is locally constant on the lift scheme by the equalities
+expressing equivariance, which are open and closed there.
+For each such homomorphism the equivariant maps descend after
+composition with $\pi$. The translation equations have the
+full smooth group scheme structure as in
+Theorem~\ref{gen:abq-lattice}. The action of $H$ is free on
+these linear parts, since they are isogenies and $\Gamma$ is
+faithful. Thus each connected component downstairs is smooth
+and the upper bound follows.
+
+\emph{A bound after descent.}
+Finally take any proper integral source and normalize its Stein
+space. Work in a single component of its normalized fibre as
+in Corollary~\ref{gen:abq-nonnormal}. At a point $s$ in that
+proof there can be at most $m$ distinct values among the $x_i$
+if descent is possible, since $x_i+b$ belong to one orbit.
+For repeated values one may use the same $h_i$ for alignment,
+keeping the full tuple of completed branch maps. There are
+therefore at most $m^m$ choices of alignment and at most $2^m$
+choices of the stabilizer. For each choice the equations have
+linear parts $1-R_h$. A nonempty solution set in the given
+component is a union of at most $a_{\max}$ translates of the
+identity component of the fixed group of the subgroup generated
+by the old and new constraints. To see this after
+earlier cuts, translate a common solution to zero. The current
+translate becomes $A_J^0$ for some subgroup $J$, and every new
+equation imposes the kernel of $1-R_h$. The intersection is a
+union of components of $A_{\langle J,h,\ldots\rangle}$, hence
+has at most $a_{\max}$ components. Its identity component is
+again of the required form.
+
+If a surviving translate fails to satisfy the full descent test,
+choose a point $s$ whose condition cuts it properly. Each of
+at most $m^m 2^m a_{\max}$ resulting translates then has strictly
+smaller dimension. Continuing on the branches ends after at most
+$n$ strict dimension drops, with single points simply kept or
+discarded. This proves the bound on irreducible components.
+The converse implication to the normal count is immediate.
+\end{proof}
+
+\subsection{The optimal bound over normal sources}
+
+The upper bound counts ratios separately. To find the maximum
+we must determine which of them can occur together on one
+source. For each candidate collection we construct the largest
+lattice on which all its ratios are integral. It remains to
+lift the affine action to this lattice, a finite torsion test.
+
+Assume for the remainder of this section
+that $\mathcal P$ is finite and one of the hypotheses on forms in
+Theorem~\ref{gen:abq-variable} holds.
+Write $A=V_0/\Lambda$ with $V_0=\operatorname{Lie}A$ and use
+the origin with $m\tau_h=0$ fixed above.
+
+Take a subgroup $L\leq H$ and a left $\Gamma$-stable subset
+$\mathcal F\subseteq\mathcal P$ containing $1$. Require
+\[
+                 R R_h R^{-1}\in\Gamma
+                     \qquad(h\in L,\ R\in\mathcal F).
+\]
+Write $\phi_R:L\hookrightarrow H$ for the resulting injection,
+so $R R_h R^{-1}=R_{\phi_R(h)}$. Define
+\[
+  \Lambda_{\mathcal F}=\bigcap_{R\in\mathcal F} R^{-1}\Lambda,
+        \qquad A_{\mathcal F}=V_0/\Lambda_{\mathcal F}.
+\]
+The intersection is a full lattice, since the rational
+endomorphisms carry $\Lambda$ to commensurable lattices. It
+lies in $\Lambda$ because $1\in\mathcal F$ and is $L$-stable
+by the displayed conjugation condition.
+Each $R\in\mathcal F$ induces an isogeny
+$R_{\mathcal F}:A_{\mathcal F}\to A$, and $1_{\mathcal F}$
+denotes the one for $R=1$.
+
+Call the pair $(L,\mathcal F)$ admissible if there exist a
+cocycle $\sigma:L\to A_{\mathcal F}$ for the linear $L$-action
+and points $b_R\in A$ such that
+\[
+ \begin{aligned}
+    1_{\mathcal F}\sigma_h&=\tau_h,\\
+    (1-R_{\phi_R(h)})b_R
+              &=\tau_{\phi_R(h)}-R_{\mathcal F}\sigma_h
+                      \qquad(h\in L,\ R\in\mathcal F).
+ \end{aligned}
+\]
+This is a finite test. The first equations give finitely many
+torsion choices for each $\sigma_h$. For a common multiple $e$
+of the orders on the right of the second equations, one may
+restrict to $b_R\in A[em]$. Indeed $eb_R$ is fixed by the
+linear subgroup $\phi_R(L)$, so $em b_R$ lies in its connected
+fixed group by the same norm argument as in
+Lemma~\ref{gen:abq-self}. Subtracting an $em$-division point
+there leaves the equations unchanged and yields a torsion
+solution.
+
+\begin{theorem}\label{gen:abq-all-optimal}
+With the preceding assumptions one has the exact formula
+\[
+              c_{\rm nor}(B)=
+           \max_{(L,\mathcal F)\ {\rm admissible}}
+                 \frac{1}{|H|}\sum_{R\in\mathcal F} a_{\phi_R(L)} .
+\]
+The maximum is attained on a $\mathbb Q$-abelian source of the
+same dimension as $B$. If the deck group has a common fixed
+point, it suffices for each $L$ to use the entire set
+\[
+             \mathcal F_L=
+        \{R\in\mathcal P:R R_h R^{-1}\in\Gamma\ (h\in L)\}.
+\]
+\end{theorem}
+\begin{proof}
+Take the reduced problem $p:Z\to B$ and the lifts in the proof
+of Theorem~\ref{gen:abq-variable}. Choose an origin on $A'$
+so the reference lift has zero translation part, and use
+its differential to identify the universal covering space of
+$A'$ with $V_0$. Write $\Lambda'\subseteq\Lambda$ for its
+lattice. The reference injection identifies $H'$ with a
+subgroup $L$ of $H$, acting by linear parts $R_h$ on $V_0$
+and a cocycle of translations on $A'$. Denote by $\mathcal F$
+the set of all ratios of linear parts for all lifts. This is
+a left $\Gamma$-stable subset containing $1$. Equivariance on
+linear parts is exactly the displayed conjugation condition,
+and each $R$ carries $\Lambda'$ into $\Lambda$. Hence
+$\Lambda'\subseteq\Lambda_{\mathcal F}$. Project the translation
+cocycle along $A'\to A_{\mathcal F}$. The full equivariance
+identities now give exactly the two admissibility equations.
+The count in Theorem~\ref{gen:abq-variable} is the indicated
+sum divided by $|H|$.
+
+Conversely take an admissible pair. Let $L$ act on
+$A_{\mathcal F}$ by $x\mapsto R_hx+\sigma_h$. This action is
+faithful because its linear part is faithful. It is free in
+codimension one since the reference isogeny $1_{\mathcal F}$
+sends the fixed locus of each $h$ into its fixed locus on $A$
+and preserves dimensions of closed sets.
+The quotient $Z=A_{\mathcal F}/L$ is therefore $\mathbb Q$-abelian.
+Each isogeny followed by translation $R_{\mathcal F}+b_R$
+gives a map from $Z$ to $B$ by the stated equations. Their
+pullbacks coincide on the invariant exterior algebra after
+pullback to $A_{\mathcal F}$ and hence coincide on $Z$.
+All solutions for each translation are allowed. They contribute
+the asserted number of components because the deck action on
+linear parts is free and $\mathcal F$ is left $\Gamma$-stable.
+This supplies the matching lower bound. If all $\tau_h$ vanish,
+take $\sigma_h=0$ and $b_R=0$. Every permitted conjugation then
+occurs simultaneously, giving the last formula.
+\end{proof}
+
+The distinctions between the two uniformity tests are intrinsic.
+For self-maps the admissible ratios normalize the entire deck
+group. For varying sources they only have to transport the
+monodromy subgroup of the particular cover. The hypothesis on forms
+enters exactly when reducing an arbitrary source to a quasi-\'etale
+intermediate cover. Without that reduction the lattice calculation
+of Theorem~\ref{gen:abq-lattice} still applies to a fixed source,
+and the lower bound from the smooth source $A$ remains valid.

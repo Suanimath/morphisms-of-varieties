@@ -1,0 +1,331 @@
+\section{A connected algebraic group as the space of all choices}
+\label{srf:groupsrealization}
+\roadmap{Can a prescribed smooth connected algebraic group account for the
+entire connected component of every surjection to one smooth
+projective target?}{Decompose the group into its affine part and an abelian quotient.
+Use polynomials on a matrix space to recognize the affine orbits
+and blow up graphs to record these polynomials by negative
+divisors. The extra matrix column rules out poles of the group
+parameter, even for deformations over the dual numbers.}
+
+There are two requirements on a group used in the preceding
+estimates. It must act on a projective variety, and its
+elements must exhaust the possibilities for pairs of
+surjections, including those from auxiliary covers. The second
+requirement concerns maps from every source. For the realization
+of prescribed connected automorphism groups see Brion and
+Schr\"oer \cite[Theorem~2.1]{srf:branchbs}, and for full
+linear automorphism groups see Florence \cite{cor:florence}.
+We give a construction using the negative divisors of
+Section~\ref{cor:affineaction} and matrix invariants. The
+geometric statement works over any algebraically closed field.
+
+\begin{theorem}\label{srf:groupstarget}
+Let $B$ be a smooth connected algebraic group over an
+algebraically closed field $k$. Write
+\[
+                 1\longrightarrow L\longrightarrow B
+                   \longrightarrow A\longrightarrow 1
+\]
+with $L$ smooth connected affine and $A$ an abelian variety
+\cite[Theorem~2]{pw:brionstruct}. There is a smooth projective
+variety $Z$ with a generically free $B$-action and an
+equivariant smooth map $a:Z\to A$ with the following properties.
+\begin{enumerate}
+\item For any surjection $f:X\to Z$ from an integral projective
+variety, the morphisms $g:X\to Z$ satisfying
+\[
+      g^*=f^*\text{ on numerical Cartier classes},\qquad
+                  ag-af\text{ constant}
+\]
+are precisely the maps $bf$, $b\in B(k)$, each with unique $b$.
+\item The orbit morphism identifies $B$ with the connected
+component of $f$ in the scheme of morphisms, including its
+scheme structure. In particular $\operatorname{Aut}^0(Z)=B$
+as group schemes.
+\item Over $\mathbb C$, equality of pure pullbacks, already on
+degrees one and two, gives this same orbit. Every member
+induces the same ordinary rational pullback in all degrees.
+\end{enumerate}
+One can add any finite number of independent $B$-invariant
+rational coordinates, in the sense that the new model has
+function field $k(Z)(z_1,\ldots,z_s)$ with the given action
+on $k(Z)$ and each $z_i$ fixed.
+\end{theorem}
+
+\subsection{A vector stabilizer and the marked functions}
+The affine part $L$ should be detectable from a finite list of
+invariant functions. We construct a representation in which fixing
+one vector cuts out $L$ by equations over every test algebra. The
+same equations will then identify the group element that relates
+two matrices, including infinitesimally close ones.
+
+We first record the embedding of $L$ we will use. Place
+$L$ as a closed subgroup of $\mathrm{SL}_r$, enlarging a
+faithful linear representation by the inverse determinant
+if necessary. One may take $r\ge2$. In polynomials of degree
+at most $m$ on the $r$ by $r$ matrices, take the subspace
+of polynomials vanishing on $L$. Choose $m$ large enough
+that this subspace generates the ideal of $L$ in the space
+of matrices. The stabilizer in $\mathrm{SL}_r$ of this
+subspace under left translation is $L$ scheme-theoretically.
+Indeed the subspace is stable under $L$ and its formation
+commutes with scalar extension. Conversely, over any
+$k$-algebra, applying a translated polynomial at the identity
+shows that the inverse of the translating matrix belongs to
+$L$. Passing to the top exterior power of the subspace
+expresses it as a line stabilizer by the Pl\"ucker embedding.
+Write $v$ for a generator of the line and $\chi$ for the
+character on $v$.
+
+Set $l=r+2$. Embed $L$ in $\mathrm{SL}_l$ by
+\[
+               g\longmapsto
+               \operatorname{diag}(g,\chi(g)^{-1},\chi(g)).
+\]
+This is a vector stabilizer. To see it, first fix the three
+block projectors under conjugation and the volume vector
+of the first block. These equations impose the block form
+$\operatorname{diag}(g,t,t^{-1})$, $g\in\mathrm{SL}_r$.
+The polynomials used above embed in the space of polynomials
+of degree at most $m$ on $l$ by $r$ matrices by ignoring
+the last two rows. This larger space is an
+$\mathrm{SL}_l$-representation. In its corresponding
+exterior power tensored with the standard representation
+fix $v\otimes e_{r+1}$. The resulting equation is $t\,g v=v$. Since
+$t$ is a unit, $g$ preserves the line, so $g\in L$ and
+$t\chi(g)=1$. This argument works over a ring with nilpotents, in
+particular over $k[\epsilon]/(\epsilon^2)$. Taking the tuple of
+these vectors gives a representation $\rho$ of $\mathrm{SL}_l$ and
+a vector $v_0$ whose scheme-theoretic stabilizer is $L$.
+
+On affine space with coordinates an $l$ by $(l+1)$
+matrix $X$ and $s$ additional variables $z_i$, let $L$
+act by left multiplication on $X$, fixing the additional
+variables. Denote the first $l$ columns by $X_0$ and put
+$\Delta=\det X_0$. On $\Delta\ne0$ set
+\[
+            g(X)=X_0\operatorname{diag}(1,\ldots,1,\Delta^{-1})
+                   \ \in\mathrm{SL}_l .
+\]
+This is equivariant for left multiplication by
+$\mathrm{SL}_l$. Form the vector space of invariant
+polynomials spanned by
+\begin{itemize}
+\item $1$, the $z_i$ and all maximal minors of $X$,
+\item the coordinates of
+$\Delta^j\rho(g(X)^{-1})v_0$, with $j$ sufficiently large
+to clear denominators.
+\end{itemize}
+Call this space $W$ and let $d$ be its maximum degree.
+It contains a polynomial of degree $d\ge l$.
+For two matrices with invertible first blocks, equality of
+the maximal minors gives the unique $\beta\in\mathrm{SL}_l$
+with $X'=\beta X$. Indeed use the first blocks and Cramer's
+rule for the last column. Equality of the remaining vector
+coordinates gives $\rho(\beta^{-1})v_0=v_0$, hence
+$\beta\in L$. These assertions hold over any ring on this
+open set. The extra column will allow this computation to
+control poles in codimension one.
+
+\subsection{The relative construction}
+The invariant functions separate general orbits, whereas our
+hypothesis compares numerical classes of divisors. To pass between
+them we realize the functions as the positions of sections of a
+projective line bundle. The blowups create negative divisors and
+are compatible with descent to the abelian base.
+
+Write $N=l(l+1)+s$. Compactify the affine space by
+$\mathbb P^N$ with homogenizing coordinate $u$ and hyperplane
+$H=(u=0)$. Apply exactly the projective line bundle and
+blowups of Lemma~\ref{cor:affinecentres} to the degree
+$d$ homogenizations of $w+2$ polynomials $P_i\in W$, with
+$w=\dim W$. Choose them to span $W$ affinely, to have a
+unique affine relation up to scalar with all coefficients
+nonzero, and to have pairwise distinct restrictions to $H$.
+These simultaneous open conditions are nonempty by the
+affine basis argument there and the nonzero leading term map.
+The proof of that lemma uses just these data. Write
+$Z_L$ for the resulting smooth projective $L$-variety.
+The rational coordinate $t$ on the affine part of the line
+bundle is fixed by $L$. Each graph of a polynomial is
+invariant, as are all its blowup centres.
+
+In addition to the strict section and exceptional divisors
+of that lemma, the strict transform $V$ of the inverse image
+of $H$ satisfies
+\[
+                         V^2h^{N-1}=-(w+2)<0 ,
+\]
+where $h$ comes from the hyperplane class of the base.
+Indeed over a general line in the base the fibre at infinity
+starts with square zero and loses one for the first blowup
+of each chain. All subsequent centres miss its strict
+transform. The projection of $Z_L$ to $\mathbb P^N$ has
+fibres of dimension one. At every blowup the centre maps
+isomorphically to $H$, so the new part over each point of
+$H$ is a projective line.
+
+Now set
+\[
+                  Z=B\times^L Z_L,\qquad
+                  \mathcal P=B\times^L\mathbb P^N .
+\]
+Here $[b l,x]=[b,l x]$. These associated bundles over $A$
+exist as projective schemes. Indeed the construction starts
+with a projective bundle of a representation, then uses an
+equivariant projective line bundle and invariant smooth
+centres, all of which descend along the $L$-torsor $B\to A$.
+They become the preceding construction in an \'etale local
+trivialization of this smooth torsor. The map $a$ is smooth
+and $Z$ is projective since $A$ is projective. The group $B$
+acts freely on the dense open with $u\ne0$ and invertible
+first block in the affine chart, as is seen first on $A$
+and then by left multiplication on a full-rank matrix.
+
+All the invariant divisors just used give prime divisors
+on $Z$. Their negative intersections persist. Take
+$\dim A$ ample classes from $A$ and $N-1$ classes from
+$\mathcal P$ given by its relative hyperplane bundle
+twisted by a sufficiently ample pullback from $A$.
+This gives nef test classes and computes each fibre
+intersection multiplied by the positive intersection number
+on $A$. Thus Theorem~\ref{cor:negative} applies to all
+these divisors. The formulas of
+Lemma~\ref{cor:affinecentres} hold in each trivialization.
+In particular these divisors determine the total transforms
+of $H$ and of every chosen section with all multiplicities.
+
+\subsection{Removing poles of the translation parameter}
+Once two maps have the same projection to $A$, the marked sections
+will express their difference by a rational $L$-valued function on
+a common finite cover of the target. We show that it has no
+divisorial poles, hence is constant. Keeping the argument valid
+over the dual numbers will also determine the scheme structure of
+the component.
+
+\begin{proof}[Proof of Theorem~\ref{srf:groupstarget}]
+First consider two maps as in (1). A map passing the
+numerical test is surjective by intersecting the pullback
+of a sufficiently ample class in the dimension of the
+target. Normalize the source and pass to the common Stein
+space $S$ of the two maps. Indeed the numerical test gives
+the same contracted curves and hence the same connected
+contraction, and the descended maps are finite. Numerical
+equality descends by testing on curves with multisections.
+After a constant translation by $B$, the maps agree over
+$A$. This translation preserves numerical classes since the
+group is connected.
+
+Write $l_i=t-P_i(X,z)$ in the affine chart. The ratios
+$l_i/l_1$ descend as rational functions since they are
+$L$-invariant. Their divisors are the differences of the
+total section transforms. Equality of the pullbacks of all
+these divisors follows from Theorem~\ref{cor:negative}.
+The pulled back ratios thus differ by constants. The unique
+relation among the ratios has all coefficients nonzero. Indeed the
+set of $P_i$ is an affine spanning set with just one affine
+dependence, and the choice of the $P_i$ makes every coefficient in
+it nonzero. Surjectivity preserves this one-dimensional relation
+space under pullback. If $c_i$ scales the $i$th ratio, multiplying
+the coefficients of the relation by $c_i$ must give a proportional
+relation. Thus all $c_i$ are equal, and $l_1/l_1=1$ forces them to
+be one. The span of the $l_i$ contains $t$ and $W$, in particular
+$1$. Taking the corresponding linear combination of the ratios
+recovers $1/l_1$, then the individual $l_i$, hence $t$ and the
+invariant polynomials.
+
+In any local frame for $B\to A$ the matrix argument gives,
+at the generic point, a unique element $\beta\in L$ carrying
+the first value to the second. Changing the frame conjugates
+$\beta$ by the transition element. Since $L$ is normal in
+$B$, the adjoint bundle is trivial via
+\[
+            [b,\beta]\longmapsto (bL,b\beta b^{-1})
+                         \quad\text{in }A\times L.
+\]
+We obtain a single rational map $S\dashrightarrow L$ whose
+action carries one map to the other.
+
+We check regularity at every prime of $S$. In $\mathcal P$
+the locus of matrices of rank less than $l$ has codimension
+two, by the size $l$ by $(l+1)$. Its inverse image in $Z$
+has codimension at least two by the fibre dimension just
+verified. The same holds in $S$ by finiteness. Thus, in a
+local frame at a prime, some $l$ columns $X_J$ of the
+first homogeneous matrix give an invertible minor.
+Use homogeneous representatives $(u,X,z)$ and $(u',X',z')$
+that are unimodular over the local ring. The total transforms
+of $H$ have identical pullbacks, so $u/u'$ is a unit.
+In the chosen frame the parameter is
+\[
+                          \beta=(u/u')X'_J X_J^{-1}.
+\]
+This expression is regular. Its values belong to $L$ since
+$L$ is closed in the matrix space and the equations hold
+generically. The computation may be made \'etale locally
+and regularity descends. Since $L$ is affine, normality and
+projectivity of $S$ imply that the parameter is constant.
+Uniqueness holds by generic freeness. The equality descends
+to the original integral source. The converse follows by
+connectedness and equivariance over $A$.
+
+We next verify the scheme assertion. A first order deformation
+of $f$ induces an infinitesimal translation on the base $A$,
+because $T_A$ is trivial and $H^0(X,\mathcal O_X)=k$.
+Lift this translation to $B$ by smoothness. After undoing
+the lift the deformation lies over the fixed base map.
+For a tangent calculation we may normalize $X$ by
+injectivity on functions, and descend to the Stein space
+$S$ by the projection formula for $f^*T_Z$. All the marked
+divisors remain fixed over the dual numbers by
+Lemma~\ref{cor:negformal}. The ratios thus differ from the
+original ones by global units over the dual numbers. The
+same linear relation argument applies, since independent
+rational functions remain independent after tensoring
+with $k[\epsilon]/(\epsilon^2)$. The scheme-theoretic
+vector stabilizer gives the same parameter in the local
+frames over $k(S)[\epsilon]/(\epsilon^2)$. At each prime
+the chosen minor stays invertible and the equality of
+Cartier ideals still makes $u/u'$ a unit. The displayed
+formula therefore proves regularity of both coefficients.
+Normality again makes both constant. This gives all tangent
+vectors from $\operatorname{Lie} B$.
+
+Dominance and the free open make the scheme stabilizer trivial. The
+orbit thus has dimension $\dim B$. We have just bounded the tangent
+dimension of the morphism scheme along this orbit by $\dim B$, so
+the morphism scheme is smooth there. The orbit morphism induces
+tangent isomorphisms, hence is an \'etale monomorphism and
+therefore an open immersion.
+
+It remains to see that the orbit exhausts the connected component.
+Degrees on each curve are constant in a connected family. For maps
+to $A$, subtract the value at a fixed point of $X$. The rigidity
+lemma makes the resulting map constant in the parameters on each
+irreducible component of the reduced parameter space. On overlaps
+the normalized maps agree, so the original maps differ only by
+translations. Part (1) now accounts for every closed point. The
+complement of our open orbit in the component is closed and has no
+closed points, hence is empty. This proves (2).
+
+Over $\mathbb C$ the degree-two test implies numerical
+equality by restriction to curves. Equality on $H^1$ of
+the abelian quotient gives the translation condition,
+and connectedness gives trivial action on all cohomology.
+Finally on the dense affine chart adding the $z_i$ simply
+adjoins algebraically independent fixed coordinates.
+All the modifications are birational and preserve that
+description of the action.
+\end{proof}
+
+\begin{remark}
+If a smooth projective $B$-variety $Z'$ has a $B$-equivariant
+birational morphism to $Z$, the classification of pairs of
+surjections with equal pullbacks persists on $Z'$. Compose
+the maps with the birational morphism, apply the theorem
+and use uniqueness on the open where the modification
+is an isomorphism. This observation also applies to tangent
+vectors, by restriction to a dense open of an integral
+source.
+\end{remark}

@@ -1,0 +1,294 @@
+\section{One jet for every member of a family}
+\label{sj:varying-section}
+\roadmap{If both the target and the ambient semiabelian group
+vary, can the source point be chosen before either of them?}
+{Separate two finiteness problems. A chain of polynomial ideals
+over a differential field bounds the order independently of
+the source. All connected subgroups of the quasi-Albanese of
+one source are defined over one finitely generated field. This
+permits an algebraic choice of a point even over a countable
+algebraic closure.}
+
+In this section $k$ is algebraically closed of characteristic
+zero. Throughout, a jet of order $q$ includes the value and
+all terms of degrees at most $q$.
+
+\begin{theorem}[Simultaneous jets in varying groups]\label{pt:analytic-varying}
+Let $S$ be of finite type over $k$, let $G\to S$ be a separated
+group scheme of finite type with semiabelian geometric fibres,
+and let $Y\to G$ be separated and quasi-finite of finite type.
+There is an integer $q$ depending only on this presentation
+with the following property. For every integral $k$-variety $X$
+there is a Zariski dense set of smooth $k$-points $x$ such that
+for every $s\in S(k)$ and all morphisms $f,g:X\to Y_s$,
+\[
+                   j_x^q f=j_x^q g\quad\Longrightarrow\quad f=g .
+\]
+The same points and order work over algebraically closed
+extensions. Once the source is fixed, the points can be chosen
+of bounded degree over a finitely generated field of definition,
+in particular of bounded degree over $\mathbb Q$ if
+$k=\overline{\mathbb Q}$.
+
+An upper bound for $q$ is computable from the numbers of
+variables and degrees in finitely many affine presentations
+specified below. If the integer may depend also on $X$, one
+order works at \emph{every} point of $X$, including its singular
+points, still simultaneously for all fibres.
+\end{theorem}
+
+\subsection{A degree bound for the chain of contact ideals}
+
+The method of bounding increasing chains by leading monomials
+is classical. For antecedents and the stronger bounds available
+for certain polynomial vector fields see \cite{sj:ideals}.
+Our coefficient field will carry a derivation of its own.
+
+Let $B(r,d,e)$ be the maximum length of a list of monomials
+$v_1,\ldots,v_l$ in $r$ variables such that
+\[
+          \deg v_i\le d+ie,\qquad v_i\nmid v_j\quad(i<j).
+\]
+The empty list is allowed. This is a finite computable integer.
+Indeed each list admits only finitely many immediate extensions.
+If the lengths were unbounded, choosing each time an extension
+with unbounded possible continuation would give an infinite
+list. Every infinite sequence of nonnegative integers admits
+an infinite nondecreasing subsequence. Apply this successively
+to the $r$ exponents to contradict the nondivisibility condition.
+Thus even exhaustive enumeration terminates. This is Dickson's
+lemma in its elementary tree form. The bound can be large.
+
+\begin{lemma}\label{sj:ideal-chain}
+Let $K$ be a differential field and $\mathcal D$ a derivation
+of $K[z_1,\ldots,z_r]$ extending its derivation and increasing
+total degree by at most $e\ge0$. Let $J$ be an ideal stable under
+$\mathcal D$, and let $\mathcal F$ be a finite set of polynomials
+of degree at most $d$. Then
+\[
+   I_l=J+(\mathcal D^i F:F\in\mathcal F,\ 0\le i\le l)
+\]
+is independent of $l$ for $l\ge B(r,d,e)$.
+\end{lemma}
+\begin{proof}
+One equality $I_l=I_{l+1}$ makes $I_l$ stable under
+$\mathcal D$. At each strict step $i\ge1$ choose a new
+generator outside $I_{i-1}$ and divide by a Gr\"obner basis
+of $I_{i-1}$ for a degree-compatible order. Its nonzero
+remainder has degree at most $d+ie$. The leading monomial
+belongs to the initial ideal of $I_i$ and lies outside the
+previous one. No earlier such monomial divides it.
+\end{proof}
+
+Stratify $S_{\rm red}$ into finitely many smooth locally closed
+pieces on which $G$ is smooth, by generic flatness and smoothness
+of its geometric fibres. Over each piece the group is commutative
+since this holds fibrewise and the source of the two product maps
+is reduced. On affine base charts choose a basis
+$\xi_1,\ldots,\xi_g$ of relative invariant vector fields and let
+$\omega_i$ be the dual basis. Take closed subschemes $Z\subset G$
+from the finite list of Lemma~\ref{sj:contact} on the total
+spaces and include the identity section. We work on each of
+finitely many affine group charts over the base charts. Present
+one such chart by $N$ coordinates $y$ over $k$, including base
+coordinates, with ideal of relations $J$. Choose polynomial
+representatives for $\xi_i y_j$ of degrees at most $e$ and for
+generators $F$ of the ideal of $Z$ of degrees at most $d$.
+
+\begin{lemma}[A prescribed span of one-forms]\label{sj:span}
+Fix $g$ regular one-forms $\theta_1,\ldots,\theta_g$ on a
+smooth affine chart of $X$ with \'etale coordinates $x_j$.
+Allow all constant matrices $C=(c_{il})$ of size $g$ and
+all maps $u$ to a fibre satisfying
+\[
+                 u^*\omega_i=\sum_l c_{il}\theta_l.
+\]
+At a general point of this source chart, uniformly for all
+these maps taking the point into the chosen group chart,
+contact with $Z$ through order $B(N+g^2,d,e)$ implies
+containment in $Z$.
+\end{lemma}
+\begin{proof}
+Use independent indeterminates $T_j$ and the derivation
+$\partial=\sum_j T_j\partial_{x_j}$ on $K=k(X)(T)$, keeping
+all $T_j$ constant. On $K[y,C]$ put
+\[
+    \mathcal D=\partial+\sum_{i,l}
+                            c_{il}\theta_l(\partial)\xi_i ,
+                 \qquad \mathcal D C=0 .
+\]
+Use the chosen representatives for the vector fields,
+differentiating the coefficients by $\partial$ only.
+The chart ideal is stable. The extra factor $c_{il}$ adds
+one to the degree of a coefficient of a vector field, but
+differentiation in $y$ subtracts one. Thus the degree increase
+in $y,C$ is at most $e$. Lemma~\ref{sj:ideal-chain} applies
+with $r=N+g^2$, independently of the number of $T_j$.
+
+At $y=u(x)$ the chain rule identifies $(\mathcal D^a F)(x,y,C)$
+with $\partial^a(F\circ u)$ at $x$. Vanishing of all coefficients
+in $T$ for $0\le a\le q$ tests the full jet, since the
+multinomial coefficients are nonzero. For an arbitrary initial
+value $y$ in the chart, the condition that these coefficients
+vanish for \emph{all} $a$ is closed on the product with
+coordinates $(x,y,C)$ and uses finitely many equations by
+Noetherianity. Thus the set of $x$ admitting $y,C$ with
+vanishing through the stated bound but failure later is
+constructible. It does not contain the geometric generic
+point by the ideal equality over $K$. Indeed an identity of
+ideal membership remains valid on substituting arbitrary
+$y,C$ over $\overline{k(X)}$ in the field
+$\overline{k(X)}(T)$. No differential equations on these
+substituted values are required. Hence the constructible set
+is not dense. For an actual map vanishing of every derivative
+gives vanishing of the germ by the injection into the completion.
+Integrality gives containment on the whole domain.
+\end{proof}
+
+\subsection{Specializing a point without specializing the parameters}
+
+\begin{lemma}\label{sj:subgroups}
+Let $A$ be a semiabelian variety over $k$. It has a model over
+a finitely generated subfield $K_0$ such that every connected
+closed subgroup of $A$ over any algebraically closed extension
+of $k$ is defined over $K_0$.
+\end{lemma}
+\begin{proof}
+Write $T$ for the torus and $B=A/T$. Choose $K_0$ so that the
+sequence is defined, $T$ is split and all endomorphisms of $B$
+are defined. This last condition costs only finitely many
+coefficients by rigidity and the finite generation of the
+endomorphism group \cite[Chapter~I, Theorem~10.15]{cor:av}.
+An abelian subvariety of $B$ is the image of an endomorphism by
+complete reducibility. A subtorus of $T$ is defined by characters.
+
+For a connected subgroup $H$, put $T'=(H\cap T)^0$. In $A/T'$
+the image of $H$ is an abelian subvariety finite over its image
+$B'$ in $B$. There is at most one abelian subvariety with this
+property. Indeed the sum of any two is complete, meets $T/T'$
+in a finite group and maps onto $B'$. It has dimension $\dim B'$
+and so equals both. Consequently $H$ is fixed by every
+automorphism of the algebraically closed ground field over
+$K_0$. It descends to $K_0$, as one sees also by taking reduced
+row echelon bases for the spaces of equations of each bounded
+degree on affine charts. The fixed field is $K_0$ in
+characteristic zero.
+\end{proof}
+
+\begin{lemma}[Preserving generic truth]\label{sj:preserve}
+Let $K_0$ be an infinite finitely generated field of
+characteristic zero and $U$ a geometrically integral variety
+over $K_0$. Let $W_j\subset U\times\mathbb A^{m_j}$ be a
+finite list of constructible sets defined over $K_0$.
+There is a dense set of geometric points $x$ of bounded degree
+over $K_0$ such that, for every $j$ and every
+$b\in K_0^{m_j}$,
+\[
+                     (x,b)\in W_j
+                  \quad\Longleftrightarrow\quad
+                     (\eta_U,b)\in W_j .
+\]
+\end{lemma}
+\begin{proof}
+Shrink to an affine open. Write membership as Boolean
+combinations of polynomial equations. Upon substituting $b$,
+all functions occurring in these equations belong to a fixed
+finite-dimensional $K_0$-space $V$ of regular functions on $U$.
+We want evaluation on $V$ to be injective.
+
+By Noether normalization, further restricting the base if
+necessary, use a finite free map $U\to U'\subset\mathbb A^a$
+of degree $\delta$ with $U'$ open. In a basis of the algebra,
+clear a common denominator in the multiplication matrices of
+a basis of $V$. The determinants for nonzero $v\in V$ are
+nonzero polynomials of bounded degree $D$ in the base variables.
+Enlarge $D$ to include an equation cutting out the excluded
+hypersurface of the base. For $a=0$ the assertion is immediate.
+Otherwise take $\alpha$ of degree $(D+1)^a$ over $K_0$ by
+Eisenstein at a discrete valuation of $K_0$. Such a valuation
+comes from a prime divisor of a normal model of finite type
+over $\mathbb Z$. Use points
+\[
+       t_i=u_i+\alpha^{(D+1)^{i-1}}\quad (1\le i\le a),
+                     \qquad u\in K_0^a .
+\]
+No nonzero polynomial over $K_0$ of degree at most $D$ vanishes
+there. Translation preserves the degree bound and distinct
+monomials give distinct powers of $\alpha$ of exponent less
+than $(D+1)^a$. These points are dense, and any lift has degree
+at most $\delta(D+1)^a$ and satisfies the requirement. The
+lifts are dense since the map is finite and the source
+geometrically integral.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:analytic-varying}]
+Choose a pointed smooth affine open $U$ of $X$ with \'etale
+coordinates. Write $a:U\to A$ for its generalized Albanese map.
+Every map from $U$ to a semiabelian variety is a translate of
+a composite $\rho a$ with $\rho$ a homomorphism. This remains
+true after extension of algebraically closed fields
+\cite{sj:base-alb}. Choose a field $K_0$ as in
+Lemma~\ref{sj:subgroups}, enlarged to include the finitely many
+data of the problem and of our charts. Fix a $K_0$-basis
+$\lambda_j$ of invariant forms on $A$.
+
+For $u:U\to G_s$ the image of $\rho^*$ on invariant forms
+is the annihilator of $\operatorname{Lie}((\ker\rho)^0)$.
+It therefore has a basis over $K_0$, even for $s$ over a larger
+field. Pad this basis by zeros to length $g$ and pull back.
+The resulting forms have the shape
+\[
+        \theta_l=\sum_j m_{lj}a^*\lambda_j,\qquad
+                       M=(m_{lj})\in K_0^{g\times\dim A}.
+\]
+The matrix $C$ of Lemma~\ref{sj:span} may have arbitrary
+coefficients in the extension field.
+
+Let $q$ be the maximum of the finitely many bounds in that
+lemma. In its proof allow $M$ to vary as constant indeterminates
+for the derivation. The exceptional condition on $(x,M)$ is
+constructible over $K_0$, by the same Noetherian argument on
+the product with the matrix space, followed by projection
+eliminating $y,C$. For \emph{each} $M$ defined over $K_0$ it
+fails at the geometric generic point of $U$. Apply
+Lemma~\ref{sj:preserve} to these constructible sets. At any of
+the resulting points, apply the contact test to $pf-pg$ with
+the zero section, then to $pf=pg$ with the list of
+Lemma~\ref{sj:contact}. The first test forces equality of the
+projections and the second equality of the lifts.
+
+For the assertion at every point one can omit specialization.
+On each source chart the closed condition of vanishing to all
+orders in $(x,M,y,C)$ already uses finitely many derivatives.
+Use a finite covering by such charts if $X$ is smooth. Otherwise
+use a proper surjective resolution and pull the given jet back
+at any point above its centre, as in Theorem~\ref{sj:main}.
+\end{proof}
+
+\begin{corollary}\label{sj:varying-cover}
+The conclusion is unchanged if the targets are allowed to be
+arbitrary quotients $Y_s\to V$ by finite \'etale surjections
+of bounded degree. The order for a dense set is the same.
+\end{corollary}
+\begin{proof}
+On the smooth open $U$ there are only finitely many connected
+finite \'etale covers of degree at most the square of the given
+bound, also after extension of the algebraically closed ground
+field. This follows by invariance in characteristic zero and
+the Riemann existence theorem \cite{cor:ret}. On each cover
+use the construction in the proof, restricting downstairs to
+an open such that all points above it are in the chosen charts.
+The images of the exceptional constructible sets under the
+finite maps, with $M$ retained, are constructible and still
+miss the generic point for each $K_0$-matrix, after a common
+enlargement of $K_0$. Apply Lemma~\ref{sj:preserve} downstairs.
+Lift a pair as in Corollary~\ref{sj:etale}. For the assertion
+at every point apply the same lifting argument on a resolution,
+using all points of each of the finitely many covers.
+\end{proof}
+
+The two bounds in Theorems~\ref{sj:main} and
+\ref{pt:analytic-varying} serve different purposes. The
+Wronskian gives a short list of numerical conditions, including
+conditions on several jets. The ideal calculation allows the
+group itself to vary while the point stays fixed.

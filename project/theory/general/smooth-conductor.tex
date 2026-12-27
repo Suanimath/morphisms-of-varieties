@@ -1,0 +1,283 @@
+\section{The normalized image of a family dominated by a product}
+\label{pt:trace-isotrivial}
+\roadmap{Which evaluation images could obstruct the bound of
+$n-1$ values on a smooth projective $n$-fold?}
+{Lift base vector fields by taking the trace of their action on
+the dominating product. This trivializes the normalization of
+each evaluation image after a finite cover. Adjunction then
+identifies a necessary contribution from the conductor of a
+nonnormal divisor in the product of the target and source.}
+
+\subsection{Reduction to two divisors}
+
+Let $Y$ be smooth projective of dimension $n\ge4$ over
+$\mathbb C$, with no rational curves. Write $r=n-1$ and
+use a smooth projective model $X$ of the integral source.
+Suppose an irreducible incidence of $r$ coincidences of
+generically distinct maps dominates $X^r$. As in
+Theorem~\ref{pt:normal-values}, take the closures of the
+two parameter images and normalize, lifting to an incidence
+component dominating the previous one. Write $S,T$ for the
+parameters and $P\subset S\times T$ for the reduced image of
+the pairs.
+
+\begin{lemma}\label{pt:two-divisors}
+The three varieties $S,T,P$ have dimension $r$. Retaining
+the parameter pair and any one input gives an incidence of
+codimension one in $P\times X$.
+\end{lemma}
+\begin{proof}
+Corollary~\ref{pt:finite-pair} gives one common dimension $b$.
+Since evaluations are finite, $b\le n$. Counting input
+dimensions as in Theorem~\ref{pt:picard-values} gives $b\ge r$,
+with equality only if each input contributes $\dim X-1$
+dimensions over $P$.
+
+If $b=n$, use the two full-dimensional families in the proof
+of Theorem~\ref{pt:normal-values}. In that notation $V\to Y$
+is now finite \'etale by Lemma~\ref{pt:age-three} and purity
+\cite{cor:purity}, since $Y$ is smooth. After the finite
+covers the two families lift to $a(z)u(s)$ and $b_0(z)v(t)$.
+The lifted incidence still dominates the product of the
+source covers. At each input these values differ by a fixed
+deck transformation $\sigma_i$. Specialize all the inputs to
+one point. Freeness shows that all labels are the same, say
+$\sigma$. The function $c=\rho_\sigma b_0-a$ then has
+$c(z_i)-c(z_j)$ in the fixed finite kernel of the translation
+homomorphism to the Albanese. Independence of two inputs
+forces $c$ constant. The equality at one input therefore holds
+at every input, contradicting generic distinctness.
+\end{proof}
+
+\subsection{A product after base change}
+
+The following statement will be used when the two divisors
+swept out by the maps, retaining the input, coincide.
+
+\begin{theorem}\label{pt:trace-product}
+Let $B$ be smooth and connected over an algebraically closed
+field of characteristic zero. Let $Z$ be normal and integral
+and $Z\to B$ projective. Suppose some projective integral variety
+$T$ admits a surjective morphism
+\[
+                              T\times B\longrightarrow Z
+\]
+over $B$. Then $Z$ is \'etale locally a product over $B$.
+In particular all fibres are isomorphic normal varieties.
+If the fibres have no rational curves, one connected finite
+\'etale cover of $B$ makes the family a product.
+\end{theorem}
+\begin{proof}
+Replacing $T$ by a general complete intersection if necessary,
+we can assume that the given morphism $f$ is generically finite.
+Indeed a complete intersection of dimension the relative
+dimension of $Z/B$ meets the generic fibre of $f$ in a nonempty
+finite set for general choices. These choices can be made over
+the constant field by density, and the resulting map is still
+surjective by properness. For relative dimension zero one may
+take a closed point of $T$. Write $d$ for the generic degree.
+
+Let $\partial$ be a local vector field on $B$. Lift it to
+$T\times B$ by keeping $T$ fixed. There is a regular derivation
+on $Z$ over the chosen base open given by
+\[
+        D(g)=d^{-1}\operatorname{Tr}_{k(T\times B)/k(Z)}
+                                             \bigl(\partial(f^*g)\bigr).
+\]
+For an affine open of $Z$ the differentiated function is regular
+on its inverse image. Its ring of regular functions is a finite
+module over the coordinate ring by properness. The trace is
+therefore regular by normality. The product rule follows from
+linearity over $k(Z)$, and $D$ lifts $\partial$.
+
+At a closed point $b$ choose \'etale parameters $z_1,\ldots,z_m$
+vanishing at $b$ and lift their coordinate derivatives to
+$D_1,\ldots,D_m$. On the formal completion along $Z_b$ use
+\[
+        g\longmapsto\sum_{\alpha\in\mathbb N^m}
+           \left.(D_1^{\alpha_1}\cdots D_m^{\alpha_m}g)\right|_{Z_b}
+                                       \frac{z^\alpha}{\alpha!}.
+\]
+The lifts need not commute. Their fixed order and the iterated
+Leibniz rule suffice for multiplicativity. The formula is
+continuous since each derivation lowers the ideal filtration by
+at most one. It is the identity on the base and on the special
+fibre. It is an isomorphism on associated graded rings since the
+graded ring of the source is a quotient of the polynomial ring
+over $\mathcal O_{Z_b}$ on the $z_i$, and the composite from
+that polynomial ring is the identity. Completeness gives
+formal triviality and flatness along each fibre, by the local
+flatness criterion after completion.
+
+By representability of the relative isomorphism functor of
+flat projective families, the scheme of isomorphisms from $Z_b\times B$
+to $Z$ is locally of finite presentation. The compatible formal
+isomorphisms give a point over the completed local base, by
+using an affine neighbourhood of the identity in this scheme.
+After this base change the isomorphism scheme is the constant
+automorphism scheme of $Z_b$, which is smooth in characteristic
+zero. Smoothness descends at the points over $b$ by faithful
+flatness of completion. Thus an \'etale neighbourhood of $b$
+trivializes the family. The fibre isomorphism types give a
+partition into opens, so there is a single type $V$. Normality
+and integrality of $V$ follow from the local product, normality
+of $Z$ and irreducibility of the fibres as images of $T$.
+
+For the last assertion choose a relatively ample line bundle
+on $Z$. In local trivializations its restriction to $V$ has
+locally constant class modulo algebraic equivalence. The orbit
+of the class under $\operatorname{Aut}(V)$ is therefore constant
+on $B$. The isomorphisms respecting a chosen such class form a
+torsor for the subgroup preserving it. This subgroup is of
+finite type, since its graphs have one Hilbert polynomial with
+respect to the product polarization defined by a representative
+of the class. After a finite \'etale cover given by the
+component group we have a torsor under
+$A=\operatorname{Aut}^0(V)$, an abelian variety by the absence
+of rational curves.
+
+A fixed point of $T$ gives a section of $Z/B$. Evaluating each
+inverse trivialization at it gives a map from this torsor to
+$V$. Compose with the Albanese map of $V$ and a homomorphism
+$\operatorname{Alb}(V)\to A$ which on the orbit homomorphism
+$A\to\operatorname{Alb}(V)$ gives multiplication by a positive
+integer $m$. Such a homomorphism exists by the finite kernel
+argument in Section~\ref{pt:normal-section} and Poincar\'e
+reducibility. The resulting map changes by $-ma$ under $a\in A$.
+The inverse image of zero is thus an $A[m]$-torsor over the
+base, finite \'etale, on which the family is trivialized.
+Take a connected component.
+\end{proof}
+
+\subsection{A necessary conductor contribution}
+
+Return to the notation and the incidence of
+Lemma~\ref{pt:two-divisors}. Put $m=\dim X$. The two families
+\[
+          F:S\times X\to Y,\qquad G:T\times X\to Y
+\]
+have finite evaluations at every input. Write $\widehat F$ and
+$\widehat G$ for the maps to $Y\times X$ retaining the input.
+They are finite onto their images, respectively the prime
+divisors $Z_F,Z_G$. Denote the closed incidence by $I$.
+Write $a_F,a_G$ for the degrees of $P\to S,P\to T$ and
+$d_F,d_G$ for the generic degrees of $\widehat F,\widehat G$
+onto their images. Fix a very ample divisor $H$ on $X$.
+
+For the normalization $\nu_F:V_F\to Z_F$, denote the conductor
+divisor on $V_F$ by $C_F$. Let $\widetilde F:S\times X\to V_F$
+be the induced finite map and $R_F$ its ramification divisor.
+A finite pullback of a Weil divisor, with the valuation
+multiplicities in codimension one, will be denoted by
+$\widetilde F^\#$. Use the subscript $G$ in the other case.
+
+\begin{proposition}\label{pt:conductor-necessary}
+Under these incidence assumptions the following hold.
+\begin{enumerate}
+\item For every line bundle on $Y\times X$ its two pullbacks
+to $P\times X$ are numerically equivalent. In particular
+\[
+                    a_Fd_F Z_F\equiv a_Gd_G Z_G.
+\]
+\item If $Z_F\ne Z_G$, both are nonnormal. For general $s\in S$
+and $t\in T$ one has
+\[
+\begin{aligned}
+ &\bigl((\widetilde F^\# C_F-R_F)|_{\{s\}\times X}\cdot H^{m-1}\bigr)\\
+ &\qquad =
+ \bigl((G_t^*K_Y+\widehat G_t^* Z_F)\cdot H^{m-1}\bigr)>0 .
+\end{aligned}
+\]
+Here $G_t=G(t,-)$, and the analogous strict inequality holds
+after interchanging the families. In particular a conductor
+supported only over a proper closed subset of the parameter
+space cannot account for such an incidence.
+\item If $Z_F=Z_G$, this common divisor is nonnormal. At most
+one of the $r$ generic coincidences is an equality of the lifted
+values in the normalization. Thus at least $r-1$ generic
+coincidences occur between distinct branches of the common
+evaluation image.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Apply Corollary~\ref{pt:finite-pair} to the families retaining
+the input, with target $Y\times X$. The projection formula
+gives equality
+of the intersections of $a_Fd_F Z_F$ and $a_Gd_G Z_G$ with
+every product of $n+m-1$ divisors on $Y\times X$. Numerical
+equivalence follows by the Hodge index theorem for divisors,
+using $n+m-2$ copies of one ample class.
+
+For a prime divisor $Z$ in the smooth product, adjunction gives
+$\omega_{Z/X}=(p_Y^*K_Y+Z)|_Z$ in additive notation.
+In codimension one on its normalization $V$ one has
+$\nu^*\omega_{Z/X}=\omega_{V/X}(C)$, where $C$ is the conductor
+divisor. Indeed finite duality identifies the canonical module
+of the normalization with the homomorphisms from its structure
+sheaf into the canonical module of the hypersurface. The latter
+module is invertible, and the homomorphisms into the structure
+sheaf are exactly the conductor, by evaluating at the generic
+point. The ordinary ramification formula on the normal varieties
+therefore gives
+\[
+ \widehat F^*(p_Y^*K_Y+Z_F)
+              =p_S^*K_S+\widetilde F^\# C_F-R_F
+\]
+as a Weil divisor class. Intersections on the stated general
+slice can be read on a general complete intersection curve
+there. It avoids the discarded subsets of codimension at least
+two, by varying the parameter and the ample sections.
+If $Z_G$ is distinct, the pullback of $Z_F$ by $\widehat G_t$
+is effective, nonzero and proper for general $t$, by dominance
+of the incidence over $T$ and distinctness of the divisors.
+Use nefness of $K_Y$ and the equality of pullbacks from the
+first part to get the formula. Since $R_F$ is effective, the
+conductor must meet the general slice. This forces nonnormality
+of $Z_F$, and the same applies to $Z_G$.
+
+Suppose now that the images are equal. The normalization is
+projective over $X$ and dominated finitely by $S\times X$.
+Each fibre has no rational curves since it is finite over
+its image in $Y$. By Theorem~\ref{pt:trace-product} after a
+connected finite \'etale cover of $X$ this normalization is
+$V\times X'$ for a fixed normal projective $r$-fold $V$ without
+rational curves. The two lifted families into $V$ have finite
+surjective evaluations for all inputs, since the original
+maps to the normalization were finite surjections. The
+incidence lifts to a component dominating the former incidence
+and $(X')^r$, preserving the individual dimensions.
+
+For clarity we explain why two equalities in the normalization
+already suffice here even though the other inputs could identify
+different branches. Apply the argument for two full-dimensional
+parameters in Theorem~\ref{pt:normal-values}, with target $V$.
+After its finite covers we have a common quotient $W\to V$
+with group $J$ acting faithfully on a translation abelian
+variety $A_0$ by conjugation $\rho$. The two families lift to
+$a(z)u(s)$ and $b(z)v(t)$ with $u,v$ finite surjective, on a
+common connected finite \'etale source cover $D\to X'$.
+The translation maps may be based at the same $z_0$.
+If the lifted values in $V$ agree at two indices $i,j$, then
+on a lifted incidence
+\[
+        u(s)=c_i(z_i)\sigma_i v(t)=c_j(z_j)\sigma_j v(t),
+        \qquad c_l=\rho_{\sigma_l} b-a,
+                \quad \sigma_l\in J.
+\]
+Neither $c_l$ is constant, since this would give equality of
+the original maps. Both have one-dimensional image because
+each input has relative dimension $m-1$ over $P$ and the
+stabilizers of the translation action are finite. Equal labels
+are impossible by independence of the inputs and the common
+finite bound on stabilizers from the Albanese homomorphism.
+If the labels differ, $\delta=\sigma_j\sigma_i^{-1}$ fixes
+a point by specialization to $z_i=z_j=z_0$. At general
+$w=\sigma_i v(t)$ one has
+$\delta w\in(c_i(D)-c_j(D))w$. Varying $w$ along a general
+translation orbit forces $\dim(1-\rho_\delta)A_0\le2$ by
+finiteness of stabilizers. This contradicts
+Lemma~\ref{pt:age-three}. Hence at most one equality can hold
+in the normalization. It follows in particular that the common
+divisor is nonnormal.
+\end{proof}

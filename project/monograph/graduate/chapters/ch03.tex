@@ -1,0 +1,283 @@
+\lead{The graph of a map $f:X\to Y$ is a subvariety of $X\times Y$. Its class and the operator $f^*$ determine one another over the rationals. The advantage of the class is that we can intersect it with other graphs.}
+
+\topic{1}
+\roadmap{How is a homomorphism of graded vector spaces written as a class on a product?}
+{Poincaré duality on the second factor turns the matrix of the homomorphism into a tensor.}
+
+Let $X,Y$ be smooth projective complex varieties of dimensions
+$n,m$. Use rational coefficients. Write $p_X,p_Y$ for the
+projections and
+\[
+              a\boxtimes b=p_X^*a\,p_Y^*b.
+\]
+Recall that
+$(a\boxtimes b)(a'\boxtimes b')=(-1)^{\deg b\deg a'}
+aa'\boxtimes bb'$. We shall use left duals. For a homogeneous
+basis $(e_i)$ of $H^*(Y)$ choose $e_i^\vee$ of complementary
+degree so that
+\[
+                       \int_Y e_i^\vee e_j=\delta_{ij}.
+\]
+Here and below integration is taken to be zero in degrees other
+than the top degree.
+
+A cohomological correspondence\ix{correspondence} acting from
+$Y$ to $X$ in degree zero is a class in $H^{2m}(X\times Y)$.
+To a degree-preserving linear map $u:H^*(Y)\to H^*(X)$ associate
+\[
+                      C_u=\sum_i u(e_i)\boxtimes e_i^\vee .
+\]
+The order of the factors in the definition of the dual has
+been chosen to simplify the following formula.
+
+\begin{proposition}\label{txt:kernel}
+The assignment $u\mapsto C_u$ is an isomorphism onto
+$H^{2m}(X\times Y)$. Its inverse sends $C$ to
+\[
+                     b\longmapsto(p_X)_*(C\,p_Y^*b).
+\]
+For a morphism $f:X\to Y$ one has $C_{f^*}=[\Gamma_f]$.
+\end{proposition}
+\begin{proof}
+By Künneth, $C$ has a unique expansion
+$\sum_i a_i\boxtimes e_i^\vee$ with $\deg a_i=\deg e_i$.
+Multiply by $p_Y^*e_j$ and integrate along $Y$. The result is
+$a_j$. For $C=[\Gamma_f]$ the same operation first restricts
+$p_Y^*e_j$ to the graph and then carries it to $X$ by the
+isomorphism $\Gamma_f\to X$. It therefore gives $f^*e_j$.
+\end{proof}
+
+The class $C_u$ is thus independent of the basis. If $u$ is a
+map of Hodge structures in each degree, $C_u$ has type $(m,m)$.
+To decide whether it is the class of a graph requires additional
+information. Even an algebraic representative can have many
+components. We return to the distinction in
+Chapters~\ref{ch:19} and~\ref{ch:22}.
+
+\begin{example}[A pencil]
+For $Y=\PP^1$ take $1,h$ as basis, where $h$ is the class of
+a point. The dual basis is $h,1$, so
+\[
+                  [\Gamma_f]=1\boxtimes h+f^*h\boxtimes1.
+\]
+The only variable term is a divisor class of square zero.
+Compare the pencil of lines through a point of $\PP^2$. The
+class of a moving line has square one. After blowing up the
+base point, the strict transform has class $H-E$ and square
+zero, as required by the resulting morphism to $\PP^1$.
+\end{example}
+
+\topic{2}
+\roadmap{What operation on classes gives composition of maps?}
+{On the triple product the middle factor occurs twice. Pair the two occurrences by integration.}
+
+For a proper map $p:X\to Y$ between smooth varieties as above
+the pushforward in cohomology is characterized by
+\[
+             \int_Y (p_*a)b=\int_X a\,p^*b.
+\]
+It changes degrees by $2(m-n)$. Pairing both sides with an
+arbitrary class gives the projection formula\ix{projection formula}
+\[
+                         p_*(a\,p^*b)=(p_*a)b.
+\]
+In particular, if $p$ is surjective and $A$ ample on $X$,
+then
+\[
+       p_*(A^{n-m})=d_A\,1,\qquad
+       p_*(A^{n-m}p^*b)=d_A b .
+\]
+Here $d_A=\int_X A^{n-m}p^*[\mathrm{pt}]$ is the positive
+degree of a general fiber for $A$. Thus $p^*$ is injective.
+When $n=m$, $d_A$ is just the degree of $p$.
+
+Let $C\in H^{2m}(X\times Y)$ and
+$D\in H^{2\dim Z}(Y\times Z)$. Their composite, acting from
+$Z$ to $X$, is
+\[
+                   (p_{13})_*(p_{12}^*C\,p_{23}^*D),
+\]
+where the projections are from $X\times Y\times Z$. To verify
+this, take $C=a\boxtimes b$ and $D=c\boxtimes d$. The formula
+gives $(\int_Y bc)a\boxtimes d$, which acts by the composite
+of the two operators in Proposition~\ref{txt:kernel}. These
+classes span. In particular graphs compose in the expected
+order, and $[\Delta_X]$ acts as the identity.
+
+\begin{example}[The transposed graph]
+Let $p:X\to Y$ be a finite étale cover of degree $d$. The
+transposed graph acts by $p_*$, and $p_*p^*=d$. In the
+opposite order, the middle coordinates must have the same
+image in $Y$. Their equality cuts out $X\times_Y X$ with
+multiplicity one by étaleness. If the cover is Galois with
+group $G$, this fiber product is the disjoint union of the
+graphs of the elements of $G$. Consequently
+\[
+                     p^*p_*=\sum_{\sigma\in G}\sigma^* .
+\]
+The operator $p^*p_*/d$ is the projector onto the invariant
+subspace. For a non-Galois cover the fiber product can have
+components of degree greater than one over $X$, and the sum
+over deck transformations need not give the operator.
+\end{example}
+
+\topic{3}
+\roadmap{Can the traces of a self-map force the existence of a fixed point?}
+{Restrict the cohomology class of the diagonal to the graph. The sign in odd degree comes from the dual basis.}
+
+The \emph{Lefschetz number}\ix{Lefschetz number} of an
+endomorphism $v$ of $X$ is
+\[
+              L(v)=\sum_j(-1)^j\operatorname{Tr}
+                                         (v^*|H^j(X)).
+\]
+
+\begin{theorem}[Lefschetz formula]\label{txt:trace}
+One has $\int_{X\times X}[\Gamma_v][\Delta_X]=L(v)$. In
+particular $L(v)\ne0$ implies that $v$ has a fixed point.
+\end{theorem}
+\begin{proof}
+With our convention for the dual basis, the left side is
+$\sum_i\int_X e_i\,v^*e_i^\vee$. Moving $e_i$ to the right
+introduces $(-1)^{\deg e_i}$. The remaining integral is the
+$i$th diagonal entry of the matrix of $v^*$ in the basis
+$(e_i^\vee)$. The degrees of $e_i$ and $e_i^\vee$ have the
+same parity. This proves the formula. Disjoint cycles have
+zero intersection.
+\end{proof}
+
+If the fixed scheme is finite, its length equals $L(v)$.
+Indeed locally one has $n$ equations in the regular local
+ring of dimension $n$. At an isolated intersection these form
+a regular sequence, so the local intersection multiplicity is
+the length of their quotient. At a fixed point $x$ the
+linear parts form the matrix $1-dv_x$. Invertibility of this
+matrix gives length one.
+
+\begin{example}[Translation on the affine line]\label{txt:translation-line}
+Extend $z\mapsto z+1$ to $\PP^1$. Only infinity is fixed.
+In the parameter $w=1/z$ the difference between the two maps is
+\[
+                  \frac{w}{1+w}-w=-\frac{w^2}{1+w}.
+\]
+Thus the fixed scheme has length two. This agrees with the
+trace, for the action on $H^0$ and $H^2$ is the identity.
+For translation by an integer $r\ne0$ the numerator becomes
+$-rw^2$ and the length is unchanged.
+\end{example}
+
+\begin{example}[Projective space]
+For $v^*h=dh$ on $\PP^n$ we obtain $L(v)=1+d+\cdots+d^n$.
+If $d>1$ a fixed curve $C$ would give
+$(h\cdot C)=d(h\cdot C)$. Since every projective scheme of
+positive dimension contains a curve, the formula counts the
+fixed points with their lengths. Replacing $d$ by $d^r$
+counts those of $v^r$.
+\end{example}
+
+Chapter~\ref{ch:9} treats positive-dimensional fixed loci for
+finite group actions.
+
+\topic{4}
+\roadmap{What replaces a fixed point when $X$ and $Y$ differ?}
+{The diagonal of $Y$ can be pulled back by a pair of maps with source $X$.}
+
+For $f,g:X\to Y$ put
+\[
+              Z(f,g)=(f,g)^{-1}(\Delta_Y)
+\]
+with its inverse image scheme structure. This is the
+\emph{coincidence scheme}.\ix{coincidence scheme} Assume
+$n\ge m$, let $A$ be ample on $X$, and set
+\[
+                 I_A(f,g)=\int_X A^{n-m}(f,g)^*[\Delta_Y].
+\]
+For $f=g$ this is a self-intersection calculation. The normal
+bundle of $\Delta_Y$ in $Y\times Y$ is $T_Y$. Thus
+$\Delta_Y^*[\Delta_Y]=c_m(T_Y)$, of degree the topological
+Euler characteristic $e(Y)$.
+
+\begin{theorem}\label{txt:coincide}
+Suppose $f,g:X\to Y$ are surjective and $f^*=g^*$ in all
+degrees. Then $I_A(f,g)=d_Ae(Y)$, with $d_A$ computed for $g$.
+If $e(Y)\ne0$, the coincidence scheme is nonempty. If
+$e(Y)<0$, it has a component of dimension greater than $n-m$.
+\end{theorem}
+\begin{proof}
+On every external product $(f,g)^*$ equals $(g,g)^*$ by
+hypothesis. Hence the pullback of the diagonal class is
+$g^*c_m(T_Y)$. Apply the projection formula of
+Section~\ref{sec:3.2}. If the maps never coincide, the class
+restricts to zero. If the inverse image has the expected
+codimension $m$, the local equations of the diagonal pull
+back to a regular sequence and give an effective cycle. Its
+degree against $A^{n-m}$ cannot be negative. Finally no
+component can have codimension greater than $m$, by the
+number of equations.
+\end{proof}
+
+\begin{corollary}\label{txt:curve-sign}
+Two nonconstant maps to a smooth projective curve $B$ of
+genus at least two are equal if their maps on $H^1(B)$ agree.
+Here the source is smooth, projective and connected.
+\end{corollary}
+\begin{proof}
+The cup product of two classes of degree one generates
+$H^2(B)$ for a suitable choice of the two classes. Thus the
+pullbacks agree in all degrees. Since $e(B)=2-2g(B)<0$,
+Theorem~\ref{txt:coincide} gives a component of dimension
+greater than $n-1$. The coincidence scheme therefore contains
+the generic point of the integral source.
+\end{proof}
+
+Translations of an elliptic curve give the boundary case.
+A nonzero translation has no coincidence with the identity
+although it acts trivially on cohomology.
+
+\subsection*{The excess term}
+Suppose $Z=Z(f,g)$ is smooth of codimension $c$ and
+$\ker(df-dg)|_Z=T_Z$. Then
+\[
+    0\longrightarrow N_{Z/X}\longrightarrow f^*T_Y|_Z
+                   \longrightarrow E\longrightarrow0
+\]
+defines a bundle of rank $m-c$. The excess intersection
+formula\ix{excess intersection} gives
+$(f,g)^*[\Delta_Y]=i_*c_{m-c}(E)$ for $i:Z\hookrightarrow X$
+\cite[Section 6.3]{gen:fulton}. For $f=g$ this gives the
+self-intersection formula used above. It also explains why
+a positive-dimensional coincidence locus can have a negative
+contribution.
+
+\begin{problems}
+\item\label{problem:3.1} Write $C_u$ in a symplectic basis for
+the first cohomology of an elliptic curve, completed in
+degrees zero and two. Find its diagonal class.
+\item\label{problem:3.2} Compute $L([m])$ on an abelian variety
+of dimension $b$. For $m\ne1$ compare your answer with the
+scheme of fixed points.
+\item\label{problem:3.3} Count coincidences of two distinct maps
+of degrees $d,e$ from a smooth projective curve to $\PP^1$.
+Give a formula for an elliptic target in terms of the difference
+of the maps.
+\item\label{problem:3.4} For $M\in\operatorname{GL}_2(\CC)$
+nonscalar, write a binary quadratic for the fixed scheme
+on $\PP^1$. When is the scheme reduced? Compare the Euler
+characteristic of its support with Example~\ref{txt:translation-line}.
+\item\worked{3.5} For a smooth projective curve $C$ of genus $g$,
+find the traces of the interchange of the two factors of
+$C\times C$. Compute its Lefschetz number independently by
+excess intersection.
+\end{problems}
+\hint{1}{If $\int a b=1$, the left duals of $a,b$ are $-b,a$.}
+\hint{2}{Use the exterior algebra on $H^1$ and identify the
+fixed scheme with a kernel of multiplication.}
+\hint{3}{On the product of two projective lines the diagonal
+has bidegree $(1,1)$. On an elliptic curve pull back the origin.}
+\hint{4}{Use the determinant with columns $v,Mv$. A multiple
+root corresponds to a single eigenline.}
+\reading{For the intersection formula see \cite[Chapters 6 and 8]{gen:fulton}.
+For singular sources and the Albanese application see
+\supp{cor:commonalb}. Negative intersections with specified
+divisors, including their multiplicities, occur in
+\supp{cor:negative}.}

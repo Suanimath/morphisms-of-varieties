@@ -1,0 +1,27 @@
+\begin{corollary}[An intrinsic choice of the integers]
+\label{st:intrinsic}
+Fix the dimension $n\ge2$. In constructing the flag on $X$,
+use the rule
+\[
+                    m_i=4d_{i-1}(X)^2+1
+\]
+at each step, where the degrees on $X$ are computed with its
+very ample class. For a single variety the final principally
+polarized Jacobian then recovers the variety and its flag.
+For a finite arrow as above apply the rule on the source and
+use the same integers on the target. The data
+$(JD,\lambda_D,V_h)$ recover the whole diagram. For $n\ge3$
+the polarization classes are recovered in either assertion.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{st:forget} the final curve determines its
+ambient surface and hence its self-intersection there. This
+number equals $d(4d^2+1)^2$ for the surface degree $d$.
+The function is strictly increasing, so the degree and the
+last multiplicity are known. Each preceding degree is determined
+in turn by inverting $d\mapsto d(4d^2+1)$. Thus the entire list
+is known. Apply Theorems~\ref{st:onecurve} and~\ref{st:arrow},
+observing that consecutive multiplicities are coprime since
+$m_i$ divides $d_i(X)$.
+\end{proof}
+

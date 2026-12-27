@@ -1,0 +1,266 @@
+
+\section{Limits of effective correspondences}\label{cor:currents}
+
+The metric argument has a limiting version. It applies even when
+the individual correspondences in a sequence have no reason to
+induce the identity on cohomology. We first give a sufficient
+condition in arbitrary dimension. A separate argument on the
+blowup will pass from convergence of currents to convergence of
+the coefficient of the diagonal.
+
+Let $Y$ be a smooth projective $n$-fold with globally generated
+canonical bundle. Use the smooth K\"ahler metric $\omega$ of
+Section~\ref{cor:vol} with $V=H^0(K_Y)$. Take a real basis of
+harmonic forms in all degrees. At a point $x$ consider the
+following finite list $\mathcal T_x$ of tensors:
+\begin{enumerate}
+\item the values of these forms, and
+\item the differentials of the functions
+$x\mapsto\langle\alpha(x),\beta(x)\rangle_\omega$ for pairs of
+basis forms of the same degree.
+\end{enumerate}
+A linear isometry preserving the list is required to preserve
+each entry. We say that the list determines a unitary frame
+up to unique isometry at $x$ if its stabilizer in $U(T_xY)$
+is trivial. The condition concerns the stabilizer. It does
+not assume in advance that the list separates points of $Y$.
+
+\begin{theorem}[A criterion for limits of graphs and cycles]
+\label{cor:currentlimit}
+Suppose the following hypotheses hold.
+\begin{enumerate}
+\item $Y$ is simply connected, $\omega$ is real analytic, and
+$A_Y=1$.
+\item The list $\mathcal T_x$ has trivial unitary stabilizer on
+an open set of full volume.
+\end{enumerate}
+If the real cohomology classes of effective real $n$-cycles on
+$Y\times Y$ tend to the class of the diagonal, their integration
+currents tend weakly to the integration current of the diagonal.
+\end{theorem}
+
+\subsection{The tangent planes of a limiting current}
+
+Write $p,q$ for the projections. An effective real cycle gives
+a positive measure on the compact bundle of complex $n$-planes
+in $T(Y\times Y)$, by placing its Riemannian volume on its
+tangent planes at smooth points with the given coefficients.
+Use the product metric. Integration of any smooth $2n$-form on
+the oriented unit tangent multivectors gives the cycle current.
+The measures have bounded mass since their masses are
+integrals of $(p^*\omega+q^*\omega)^n/n!$. Pass to a weak limit
+$m$. It gives a closed current $T$ of class $[\Delta_Y]$.
+This construction avoids assuming that the limit is itself
+integration over a subvariety.
+
+For each holomorphic top form $\theta$ the restriction of
+$p^*\theta-q^*\theta$ to almost every plane is zero. Indeed
+its squared norm times the plane volume is the restriction
+of the corresponding nonnegative top product with its conjugate.
+The latter is closed with zero integral on the diagonal.
+Consequently $(p^*\omega)^n=(q^*\omega)^n$ on almost every
+plane by the prescription of the volume form. If the common
+density is positive, the two projections are isomorphisms on
+that plane and the mixed product inequality gives
+\[
+           (p^*\omega+q^*\omega)^n\ \ge\ 2^n(p^*\omega)^n .
+\]
+For instance, if the eigenvalues are $\lambda_i$ with product one,
+use $1+\lambda_i\ge2\sqrt{\lambda_i}$. If the common density
+is zero, the inequality is strict. The integrals on both sides
+coincide because they coincide on the diagonal. Hence the planes
+are almost everywhere graphs of unitary isometries
+$A:T_xY\to T_yY$. In fact the support of $m$ lies in this closed
+set. Reweight $m$ by $2^{-n}$ to obtain the measure $\nu$
+for integration in first-projection volume on these planes.
+Both marginals of $\nu$ are the volume measure on $Y$.
+Indeed both pushforward currents are the integration current of
+$Y$, by closedness and their degree one.
+
+\begin{lemma}\label{cor:tensors}
+On the support of $\nu$ one has $A^*\mathcal T_y=\mathcal T_x$.
+\end{lemma}
+\begin{proof}
+Let $\alpha$ be a real harmonic $k$-form. The two marginals and
+the isometry property give
+\[
+ \begin{split}
+ \int |\alpha(x)-A^*\alpha(y)|^2\,d\nu
+ &=2\|\alpha\|_{L^2}^2
+       -2T\big(q^*\alpha\wedge p^*(*\alpha)\big)=0 .
+ \end{split}
+\]
+The last equality uses closedness of both $\alpha$ and $*\alpha$
+and the cohomology of $T$. Continuity gives the assertion on
+the support. In particular if $u=\langle\alpha,\beta\rangle$
+for two such forms, then $p^*u=q^*u$ on the support of $T$.
+As $T$ is of order zero and closed,
+\[
+             (q^*du-p^*du)\wedge T
+                 =d\big((q^*u-p^*u)T\big)=0 .
+\]
+Repeating the norm calculation for $du$, the mixed term can
+therefore be replaced by $T(p^*(du\wedge *du))$, again giving
+equality. Here $*du$ need not be closed.
+\end{proof}
+
+\subsection{From a plane to a local isometry}
+
+\begin{proof}[Proof of Theorem~\ref{cor:currentlimit}]
+Take a support point $(x,y,A)$ over two points in the open set of
+the hypothesis. Almost every point has this property by the
+marginals. Near $(x,y)$ there is a smooth unitary matrix field
+$L(x',y')$ whose graph is the unique possible plane on the support.
+Indeed use unitary frames on the two small coordinate charts.
+In the equations $L^*\mathcal T_{y'}=\mathcal T_{x'}$ the
+derivative in the group direction is injective by triviality
+of the stabilizer Lie algebra. Solve a square independent
+subsystem by the implicit function theorem. Compactness of the
+unitary group and uniqueness at the initial point exclude a
+second solution escaping that chart along the support. Away
+from the support the resulting field need only solve the chosen
+subsystem.
+
+Here is why the smooth field gives an actual local isometry
+germ. In the product chart consider the real $2n$-plane
+distribution $\mathcal D$ of graphs of $L$. The current is
+a positive measure times the oriented simple multivector of
+this distribution. Every smooth local vector field $V$ in
+$\mathcal D$ satisfies $\iota_V T=0$ as a distributional form.
+Cartan's formula gives $\mathcal L_V T=0$. Thus its local flow
+preserves the current, hence both its support and its tangent
+planes there. For the assertion about planes, push the simple
+multivector measure forward by the flow. Equality of the currents
+identifies the oriented directions almost everywhere, and
+continuity on the support identifies them everywhere. These
+local flow statements can be made with cutoffs equal to one
+on a smaller chart.
+
+Compose the flows of a local basis of $\mathcal D$ for small
+independent times starting at $(x,y)$. The resulting map has
+rank $2n$ there and lies in the support. Its tangent planes
+are $\mathcal D$, since each flow preserves these planes on
+the support. Projection to the first factor gives local
+coordinates. The resulting graph is a local holomorphic isometry
+and preserves every harmonic form in the list.
+
+On a compact simply connected real analytic Riemannian manifold
+such a germ extends to a global isometry. To recall the argument,
+use exponential coordinates of radius smaller than the
+injectivity radius on the two copies. A germ at $x$ agrees with
+$\exp_y\circ L(x,y)\circ\exp_x^{-1}$ near $x$. The isometry
+equation continues over the whole ball by analyticity.
+The uniform radius thus gives continuation along every path.
+Uniqueness on overlaps and simple connectedness remove monodromy.
+A global local isometry is a covering by compactness, hence a
+bijection here. It preserves the complex structure by parallel
+transport, and it preserves all harmonic forms by unique
+continuation, since this holds on the initial open set. Equivalently
+one can use analyticity of harmonic forms for an analytic metric.
+It is therefore in $A_Y$ and is the identity.
+
+It follows that $\nu$ is concentrated on the diagonal with the
+identity graph planes. Its marginal fixes its mass there and
+$T=[\Delta_Y]$ as a current. Every subsequential limit gives
+the same current, proving the assertion.
+\end{proof}
+
+\subsection{The exceptional divisor of the blowup}
+
+The limit of currents alone need not determine a component
+coefficient. The following argument isolates the additional
+obstruction on a surface.
+
+\begin{lemma}\label{cor:noconcentration}
+Let $Y$ be a smooth projective surface with numerically trivial
+canonical bundle and $\Omega^1_Y$ not pseudoeffective. No sequence of effective real two-cycles on
+$Y\times Y$ having no diagonal component can converge as
+currents to $[\Delta_Y]$.
+\end{lemma}
+\begin{proof}
+Blow up the diagonal, with map $b:\widetilde P\to Y\times Y$
+and exceptional divisor $j:E\hookrightarrow\widetilde P$.
+Let $\rho:E\to Y$ be the projection and
+$\xi=c_1(\mathcal O_E(1))$ for the projective bundle of lines
+in $T_Y$, equivalently of one-dimensional quotients of
+$\Omega^1_Y$. Thus $j^*E=-\xi$.
+
+The strict transforms of the cycles have bounded volume. Indeed
+take a very ample divisor $H$ on the product and $k$ sufficiently
+large that $A=kb^*H-E$ is ample. On each strict transform the
+difference $(kb^*H)^2-A^2$ has nonnegative degree since $E$
+meets it properly and $kb^*H+A$ is nef. Thus a subsequence has a
+positive closed current limit $\widetilde T$. Its pushforward
+is $[\Delta_Y]$, so it is supported on $E$, by positivity and
+the isomorphism off $E$. Hence $\widetilde T=j_*S$ for a
+positive closed current of bidegree $(1,1)$ on $E$. Locally,
+multiplication by a defining coordinate and its conjugate
+annihilates the order-zero current, and closedness gives the
+same for wedging with their differentials. This is precisely
+the pushforward description. One has $\rho_*S=[Y]$, so by
+the projective bundle formula
+\[
+                 [S]=\xi+\rho^*\ell,\qquad
+                      \ell\in H^{1,1}(Y,\mathbb R).
+\]
+The intersections of the strict transforms with $E$ are effective.
+Push them to $Y$ by $p b$. Their limiting cohomology class is
+\[
+                -\rho_*\big(\xi(\xi+\rho^*\ell)\big)
+                         =-c_1(\Omega^1_Y)-\ell .
+\]
+Since $c_1(\Omega^1_Y)=0$, this is $-\ell$ and is
+pseudoeffective. Hence
+$\xi=[S]+\rho^*(-\ell)$ is pseudoeffective, contrary to the
+assumption.
+\end{proof}
+
+\begin{theorem}[Strong numerical rigidity on K3 surfaces]
+\label{cor:strongK}
+For every smooth complex projective K3 surface $Y$ the diagonal
+is strongly numerically rigid in the sense of
+\cite[Definition 5.1]{cor:lo}. Explicitly, if $Z_i$ are effective
+real two-cycles on $Y\times Y$ and $[Z_i]\to[\Delta_Y]$
+numerically, the coefficient of $\Delta_Y$ in $Z_i$ tends to one.
+\end{theorem}
+\begin{proof}
+For two-cycles on a smooth projective fourfold, numerical
+convergence implies cohomological convergence. Indeed a numerically
+trivial real algebraic middle class is primitive for an ample
+class $H$. In its Lefschetz decomposition, the lower-degree
+terms are scalar and real linear combinations of rational
+$(1,1)$-classes, hence algebraic by the Lefschetz $(1,1)$
+theorem. Testing against $H^2$ and $H$ times divisors kills
+these terms by the index theorem. The remaining primitive
+$(2,2)$-class has square zero, so is zero by Hodge--Riemann.
+Apply finite dimensionality.
+
+Use a Ricci-flat K\"ahler metric as in Section~\ref{cor:vol}.
+It is real analytic in harmonic coordinates by
+\cite[Theorem 5.2]{cor:dk}. The surface is simply connected and
+$A_Y=1$ by the argument in Corollary~\ref{cor:k3}. Some pointwise
+inner product $u$ of harmonic two-forms is nonconstant. Otherwise
+the Gram matrix at each point would equal its average, of rank
+$22$, while the real two-forms at a point have dimension six.
+By analyticity $du$ is nonzero on an open set of full measure.
+Preservation of the unitary structure and the holomorphic
+two-form puts the stabilizer inside $SU(2)$. A member of this
+group fixing a nonzero real covector is the identity. Thus
+Theorem~\ref{cor:currentlimit} applies.
+
+The cotangent bundle of a K3 surface is not pseudoeffective
+\cite[Theorem 1.6]{cor:hp}. If the diagonal coefficients did
+not tend to one, pass to a subsequence on which they tend to
+$a\ne1$. They are bounded and $0\le a\le1$ by the degrees
+against a product polarization. Subtract the diagonal components
+and divide by $1-a$. The resulting effective cycles, with no
+diagonal component, would tend as currents to $[\Delta_Y]$,
+contradicting Lemma~\ref{cor:noconcentration}.
+\end{proof}
+
+For comparison, \cite[Proposition 6.8 and Theorem 6.9]{cor:lo}
+gives strong numerical rigidity for certain Picard-rank-one
+surfaces and for very general polarized K3 surfaces. The argument
+above uses no restriction on the Picard number or polarization
+degree. Its limiting-current step is logically independent of
+the finite-cover reduction for a single pair of maps.

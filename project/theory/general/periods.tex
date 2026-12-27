@@ -1,0 +1,600 @@
+\section{Periods, infinitesimal lifting and relations between maps}
+\label{gen:periods}
+\roadmap{When do the Hodge equations on graph classes suffice to lift a given map, or a whole diagram of maps, through a deformation?}{For smooth projective complex families, the graph identifies the
+obstruction for one map with an embedded obstruction. We compute
+the part detected by selected periods using Bloch's semiregularity
+map and the comparison for small extensions of Artin algebras.
+For a diagram we then test whether the individual lifts can be
+chosen to respect composition, and for iterates we differentiate
+the power map.}
+
+Suppose a cohomology action is realized by a particular map $f$
+at one point of a family. Parallel transport gives a candidate
+action on nearby fibres. Three requirements arise in order.
+The transported action must preserve the Hodge filtration. It
+must come from a deformation of $f$. If $f$ belongs to a
+diagram, the deformed maps must also satisfy its relations.
+
+The distinction is visible even over the dual numbers. We will
+compute the difference between the two tangent spaces in the
+first two requirements, and then use small extensions to treat
+higher orders. In the last step, composition gives a second
+obstruction which does not occur for an isolated arrow.
+
+\subsection{The deformation complex}
+
+We first identify the complex controlling deformations of the
+arrow when its source and target are prescribed. In the smooth
+case its first two cohomology groups have a concrete description
+by local lifts. This description will give a chain rule valid at
+every order.
+
+Let $f:X\to Y$ be a map over a field $k$, and let $L_{Y/k}$
+denote the cotangent complex. With cohomological indexing, the
+derived tangent complex of the space of maps at $f$ is
+\[
+ \mathcal T_f=\mathbf R\mathrm{Hom}_X
+       (\mathbf Lf^*L_{Y/k},\mathcal O_X).
+\]
+For an ordinary $k$-vector space $I$, a lift over the split
+square-zero extension $k\oplus I$ differs from the constant lift
+by a derivation of $\mathcal O_Y$ along $f$ with coefficients
+in $\mathcal O_X\otimes_k I$. Allowing derived square-zero
+extensions gives the corresponding mapping space from
+$\mathbf Lf^*L_{Y/k}$ to the coefficient complex. This yields
+the displayed formula on taking coefficients in $k$.
+
+The same complex occurs in the graph description. The graph
+$\Gamma_f:X\to X\times Y$ is a section of the first projection.
+Transitivity for this section followed by the projection gives
+a triangle with middle term $L_{X/X}=0$, hence
+\[
+ L_{X/(X\times Y)}\simeq \mathbf L f^* L_{Y/k}[1].
+\]
+For a proper source over a field one can also use the mapping
+stack construction of Halpern-Leistner and Preygel
+\cite[Theorem 5.1.1 and Proposition 5.1.10]{gen:hp}.
+The classical truncation parametrizes ordinary morphisms.
+The higher cohomology of $\mathcal T_f$ concerns the derived
+deformation problem. There is no general two-term amplitude
+bound here. Even for a smooth target, higher cohomology on $X$
+can occur. A singular target can contribute further terms from
+$L_{Y/k}$, and a nonproper source can yield infinite-dimensional
+groups.
+
+If $Y$ is smooth, put
+\[
+ D_f^i=H^i(X,f^*T_Y).
+\]
+These are the cohomology groups of $\mathcal T_f$. From now on
+take $k=\mathbb C$. For a small extension
+$A\twoheadrightarrow B$ of local Artin $\mathbb C$-algebras with
+kernel $I$ annihilated by the maximal ideal, fix deformations of the
+two ends over $A$, flat on the source and smooth on the target, and a
+map over $B$ specializing to $f$. Flatness identifies the ideal of the source over $B$
+inside the source over $A$ with $\mathcal O_X\otimes I$.
+The obstruction to lifting the map and the differences of two
+lifts therefore lie respectively in
+\[
+ D_f^1\otimes I,\qquad D_f^0\otimes I .
+\]
+Indeed local lifts exist by smoothness. Differences on double overlaps
+are derivations with coefficients in $I$, forming a \v Cech cocycle.
+Its class vanishes exactly when the local lifts can be corrected to
+glue. Global lifts, when they exist, form a torsor under $D_f^0\otimes I$.
+
+For composable maps $a:X\to Y$ and $b:Y\to Z$ of smooth varieties,
+precomposition $a^*:D_b^i\to D_{ba}^i$ and postcomposition
+$b_*:D_a^i\to D_{ba}^i$ use pullback and $db$, respectively.
+The same calculation on a common refinement gives the chain rule
+\begin{equation}\label{gen:chain}
+ o_{ba}=b_*o_a+a^*o_b .
+\end{equation}
+It suffices to compose local lifts on opens mapping into the chosen
+target charts. The quadratic term in their differences vanishes
+since $I^2=0$. The identical formula holds for differences of global
+lifts in degree zero.
+
+\subsection{What part of the obstruction is seen by periods?}
+
+We will express the variation of a graph class directly in
+terms of the map $f$. A first-order change of a pulled-back
+$p$-form changes one covector at a time. The remaining $p-1$
+covectors are pulled back by the original differential. The
+resulting contraction also detects part of the obstruction in
+every small extension.
+
+Let $X,Y$ be smooth projective complex varieties of dimensions
+$n,m$. For $p\geq1$ define
+\[
+ f^\#_1:\ f^*\Omega_Y^p\longrightarrow
+                  f^*\Omega_Y^1\otimes\Omega_X^{p-1}
+\]
+by the alternating sum which retains one factor and applies $df$
+to the rest. More precisely the term retaining the $i$th covector
+has sign $(-1)^{i-1}$ and preserves the order of the other factors.
+For a set $J$ of nonnegative integers define
+\begin{equation}\label{gen:mu}
+ \mu_{f,J}:D_f^1\longrightarrow
+ \bigoplus_{\substack{p\geq1,\ q\geq0\\ p+q\in J}}
+ \mathrm{Hom}\big(H^q(Y,\Omega_Y^p),
+                    H^{q+1}(X,\Omega_X^{p-1})\big).
+\end{equation}
+To evaluate $\mu_{f,J}(\theta)$ at $\beta$, first pull $\beta$
+back to $H^q(X,f^*\Omega_Y^p)$ and apply $f^\#_1$. Then cup with
+$\theta\in H^1(X,f^*T_Y)$, contracting the $f^*\Omega_Y^1$
+factor. In particular, one retains a covector on the target
+until this last step. Write $K_{f,J}=\ker\mu_{f,J}$. With no $J$
+specified we use all degrees. For $f=\mathrm{id}$ this is the usual
+infinitesimal period map in the selected degrees.
+
+\begin{lemma}\label{gen:bloch}
+Let $\gamma_f=[\Gamma_f]\in H^{2m}(X\times Y)$. The kernel of the
+Bloch semiregularity map of the graph, projected to the K\"unneth
+summands with $X$-degree in $J$, is $K_{f,J}$.
+\end{lemma}
+\begin{proof}
+The normal bundle of the graph is $f^*T_Y$, via
+$(u,v)\mapsto v-df(u)$. Its semiregularity map has target
+$H^{m+1}(X\times Y,\Omega^{m-1}_{X\times Y})$.
+By the dual description of Bloch's map
+\cite[Section 8.1 and Proposition 8.2]{gen:bf} the transpose is
+\[
+ H^{n-1}(X\times Y,\Omega^{n+1}_{X\times Y})
+ \longrightarrow H^{n-1}(X,K_X\otimes f^*\Omega_Y^1),
+\]
+where $K_X$ here denotes the canonical bundle. This map restricts a form to the graph and keeps exactly
+one conormal factor. Indeed $\bigwedge^{n+1}\Omega_X^1=0$, so
+every restricted $(n+1)$-form has at least one such factor.
+Quotienting out forms with two or more gives the indicated
+target bundle. In the splitting supplied by
+the first projection, a covector from $Y$ has tangential part given
+by $df$ and conormal part given by itself. On a K\"unneth tensor
+$\alpha\times\beta$ with $\beta\in H^q(Y,\Omega_Y^p)$ the result
+is therefore, up to the order sign,
+$\alpha\smile f^\#_1(\beta)$ with pullback implicit. The complementary
+class $\alpha$ ranges over
+$H^{n-q-1}(X,\Omega_X^{n-p+1})$. Serre duality on $X$ now gives
+exactly the kernel in \eqref{gen:mu}. The paired target summand has
+$X$-degree $(p-1)+(q+1)=p+q$. If $n=0$ or $m=0$ the obstruction
+group is zero and the assertion is immediate.
+\end{proof}
+
+We next specify the local space cut out by periods. The
+equations themselves will matter, since lifting a map across
+a thickening probes more than the zero set of the equations.
+Let $\mathcal X,\mathcal Y$ be smooth projective families over a smooth
+complex algebraic base $S$, with $f:X_s\to Y_s$ as above. Write
+$\pi:\mathcal M\to S$ for the relative scheme of maps. On a simply
+connected analytic neighbourhood of $s$ transport the graph class
+horizontally. Project to
+\[
+ \bigoplus_{d\in J} H^d(X_t)\otimes H^{2m-d}(Y_t)
+ \ \subset\ H^{2m}(X_t\times Y_t).
+\]
+Define $\mathcal H_{f,J}$ as the analytic zero subspace of the
+resulting section modulo $F^m$, with its zero-scheme structure.
+Filtered Poincar\'e duality on $Y_t$ identifies the $d$th
+summand, after twisting by $m$, with
+$\mathrm{Hom}(H^d(Y_t),H^d(X_t))$. The filtration step $F^m$
+before twisting thus corresponds to $F^0$ in this Hom space,
+which says that the transported map preserves the Hodge
+filtration. This identifies the defining equations, including
+any nonreduced structure.
+
+\begin{theorem}\label{gen:hodge}
+The analytic germ of $\pi$ at $f$ factors through $\mathcal H_{f,J}$.
+For every small extension as above over this Hodge germ the obstruction
+to lifting the specified map lies in $K_{f,J}\otimes I$. In particular
+if $\mu_{f,J}$ is injective the germ is smooth over $\mathcal H_{f,J}$
+of relative dimension $\dim D_f^0$, with noncanonical completion
+\[
+ \widehat{\mathcal O}_{\mathcal M,f}\simeq
+ \widehat{\mathcal O}_{\mathcal H_{f,J},s}
+              [[z_1,\ldots,z_{\dim D_f^0}]] .
+\]
+In general let $\xi_X,\xi_Y$ denote the two Kodaira--Spencer maps at
+$s$. Put
+\[
+ o_f(v)=df_*\xi_X(v)-f^*\xi_Y(v)\in D_f^1
+ \qquad (v\in T_sS).
+\]
+Then
+\begin{equation}\label{gen:tangent-gap}
+ T_s\mathcal H_{f,J}=\ker(\mu_{f,J}o_f),\qquad
+ T_s\mathcal H_{f,J}/d\pi(T_f\mathcal M)
+      \simeq\operatorname{im}(o_f)\cap K_{f,J}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{From a map to a perfect complex.}
+The case $m=0$ is immediate, so take $m>0$.
+For a small extension $A\twoheadrightarrow B$ over $S$, put
+$P_A=\mathcal X_A\times_A\mathcal Y_A$, with $P_B$ its base
+change to $B$ and $P_0=X_s\times Y_s$. Let $\Gamma_B$ be the
+graph of the specified map over $B$. As a section of a smooth
+projection, it is a regular embedding of codimension $m$.
+Its structure sheaf $\mathcal F=\mathcal O_{\Gamma_B}$ is
+therefore perfect. By Riemann--Roch the codimension-$m$ part
+of its Chern character on the closed fibre is the graph class
+$\gamma_f$.
+
+The graph locus is open among flat embedded deformations, and
+the normal projection $(u,v)\mapsto v-df(u)$ takes the
+differences of local graph lifts to the differences of local
+map lifts. Thus the embedded obstruction $o_\Gamma$ is the map
+obstruction in $D_f^1\otimes I$. Sending an embedded deformation
+to its structure sheaf induces the obstruction map
+\[
+ \psi:\ H^1(\Gamma_f,N_{\Gamma_f/P_0})\otimes I
+ \longrightarrow
+ \operatorname{Ext}^2_{P_B}(\mathcal F,\mathcal F\otimes_B I).
+\]
+Here $\mathcal F$ is flat over $B$, and $I$ is annihilated by
+the maximal ideal. Perfect base change therefore identifies the
+target with the corresponding Ext group on $P_0$ tensored with
+$I$. Under $\psi$, $o_\Gamma$ goes to the obstruction to
+lifting $\mathcal F$ as a perfect complex.
+
+\emph{The filtration step in the comparison.}
+We use the obstruction comparison of Pridham
+\cite[Corollaries 2.24--2.25, their proofs and
+Remarks 2.27--2.29]{gen:pridham}.
+In our smooth projective family, the Hodge-to-de Rham spectral
+sequence degenerates and all filtration pieces are locally free
+and commute with base change. In the notation
+$E_A=H^{2m}_{\mathrm{dR}}(P_A/A)$ we thus have an injection
+\[
+ \iota_I:\ H^{m+1}(P_0,\Omega^{m-1}_{P_0})\otimes I
+       \ \lhook\joinrel\longrightarrow\ E_A/F^m E_A .
+\]
+Indeed the source is
+$(F^{m-1}E_A/F^m E_A)\otimes_A I$. Use the inclusion
+$I\hookrightarrow A$ and freeness of the graded piece, then
+include $F^{m-1}E_A/F^m E_A$ into $E_A/F^m E_A$. No choice
+of a splitting of the filtration is involved.
+
+The horizontal lift of the topological graph class to $E_A$
+is the pullback of the local system on the chosen analytic
+neighbourhood. To see the compatibility also over a nonreduced
+base, use relative analytic coordinates on $P_A$. The relative
+de Rham complex resolves the constant sheaf with coefficients in
+$A$ on the closed topological fibre, by the Poincar\'e lemma
+with finite-dimensional coefficients. This construction is
+compatible with restriction from the original smooth family.
+Proper comparison and base change for its Hodge bundles now
+identify reduction modulo $F^m$ with evaluation of the analytic
+equations on the Artin point.
+
+\emph{Equality before projecting to selected degrees.}
+The composite in the
+proof of Corollary~2.25 computes the class of the horizontal
+lift modulo $F^m$ via the obstruction of the Goodwillie--Jones
+Chern character. The diagram of Corollary~2.24 identifies this
+obstruction with the image of the perfect-complex obstruction.
+By Remarks~2.28--2.29 and
+\cite[Proposition 8.2]{gen:bf}, the Lefschetz map on
+perfect-complex obstructions composed with $\psi$ is Bloch's
+semiregularity map. Combining these comparisons gives, with compatible
+signs and the usual de Rham comparison normalization,
+\[
+     [\gamma_f^{\rm hor}] \bmod F^m
+                   =\iota_I\big(\operatorname{sr}_{\Gamma_f}
+                                             (o_{\Gamma})\big).
+\]
+Here $\operatorname{sr}_{\Gamma_f}$ is Bloch's map. An equivalence
+between the vanishing of the two \emph{full} classes alone
+would not give the assertion for a subset of degrees. The relative
+K\"unneth decomposition respects the filtration, parallel transport
+and the displayed inclusion. We may therefore project that identity
+onto the degrees in $J$. By Lemma~\ref{gen:bloch} the projected
+Hodge obstruction vanishes exactly when the map obstruction lies
+in $K_{f,J}\otimes I$. In particular every actual lift satisfies
+the Hodge equations. Induction over small extensions shows this on
+all Artin points of the germ of $\mathcal M$. Faithfulness of
+completion gives the factorization of analytic germs.
+
+\emph{Smoothness and tangent spaces.}
+If $K_{f,J}=0$ every lifting problem over the Hodge germ is soluble.
+Formal smoothness gives the indicated power series presentation with
+relative tangent space $D_f^0$. This implies analytic smoothness here.
+Choose analytic lifts of the relative parameters to obtain a map to the
+product of the Hodge germ and a polydisk inducing an isomorphism on
+completions. Such a map is an isomorphism of analytic germs, by the
+inverse function theorem in minimal local embeddings and faithful
+flatness of completion applied to the defining ideals.
+
+For a first-order base vector the \v Cech differences of trivializations
+of the two smooth families give $df_*\xi_X-f^*\xi_Y$, up to an overall
+choice of sign. Thus $\operatorname{im}(d\pi)=\ker o_f$. By the
+projected comparison a vector $v$ is tangent to the Hodge
+subspace if and only if $o_f(v)\in K_{f,J}$. On this subspace
+$o_f$ has image $\operatorname{im}(o_f)\cap K_{f,J}$ and
+kernel $\operatorname{im}(d\pi)$, proving both identities in
+\eqref{gen:tangent-gap}.
+\end{proof}
+
+For a single automorphism and one degree, an important prior result
+is the lifting theorem of Lyu and Pan
+\cite[Theorem 1.2 and Corollary 1.3]{gen:lyupan}. With injective
+infinitesimal Torelli in that degree and preservation of the horizontal
+Hodge filtration on the formal base, they obtain an automorphism over
+the complete base and an extension after an \'etale neighbourhood
+in the algebraic setting. The calculation above works on the actual
+Hodge germ, allows different ends, and exhibits the possible difference
+of tangent spaces even when injectivity fails. For deformations of a
+holomorphic map with variable source and fixed target, compare the
+semiregularity construction of Iacono \cite[Corollary 4.14]{gen:iacono}.
+
+\subsection{From one realization to all fibres}
+
+Suppose the Hodge equations hold throughout the base. To
+propagate one realization we need two ingredients. Injectivity
+of $\mu_{f,J}$ makes its image in the base contain an analytic
+neighbourhood, and properness makes the image closed. We first
+give three situations in which the injectivity is easy to check
+from \eqref{gen:mu}.
+\begin{enumerate}
+\item If $Y$ is an abelian variety and $1\in J$, invariant one-forms
+trivialize $\Omega_Y^1$. The component $(p,q)=(1,0)$ already detects
+all of $H^1(X,f^*T_Y)$.
+\item If $f$ is \'etale and $Y$ has a nowhere vanishing holomorphic
+top form with $m\in J$, evaluation at that form is induced by the
+isomorphism $f^*T_Y\simeq\Omega_X^{m-1}$.
+\item Suppose $f_*\mathcal O_X=\mathcal O_Y$,
+$R^1f_*\mathcal O_X=0$, and the infinitesimal period map of $Y$ is
+injective in the selected degrees. The projection formula and Leray
+identify $H^1(X,f^*T_Y)$ with $H^1(Y,T_Y)$. To deduce injectivity
+of $\mu_{f,J}$ we also need the pullbacks of the resulting Hodge
+classes to be injective. This holds because $f$ is surjective
+between smooth projective varieties, by Proposition~\ref{gen:pure}.
+The chain rule for contractions now gives the assertion.
+\end{enumerate}
+
+\begin{corollary}\label{gen:propagate}
+Use the hypotheses of Corollary~\ref{gen:proper} ensuring projectivity
+of $\mathcal R_\phi\to S$. Suppose the flat action $\phi$ is Hodge
+compatible everywhere in the degrees in $J$. If $\mu_{f,J}$ is
+injective at one realization $f$, then every fibre has a realization.
+If, in addition, at every realization $\mu_{f,J}$ is injective and
+$D_f^0=0$, the space $\mathcal R_\phi$ is a finite \'etale cover of $S$.
+\end{corollary}
+\begin{proof}
+Since $S$ is smooth the Hodge equations in the specified degrees
+vanish identically near the given point. By Theorem~\ref{gen:hodge}
+the image contains an analytic open set. It is Zariski closed by
+properness and $S$ is irreducible, hence the image is all of $S$.
+In the second case the completed local rings give \'etaleness at
+every closed point. Properness and quasi-finiteness give finiteness.
+\end{proof}
+
+In particular if the prescribed action at each fibre describes a
+surjection onto a non-uniruled target and the transported ample class
+is nef, only one suitably unobstructed realization is needed to start
+the argument. When a finite \'etale cover results, its sections are
+the choices of a realization invariant under the monodromy of the
+cover. A choice over a point need not define a global section over
+the original base.
+
+\subsection{Lifting an entire diagram}
+
+Even when each arrow lifts, independently chosen lifts can
+fail to respect composition. We encode the defects by cochains
+on strings of composable arrows. The first obstruction occurs
+before any lifts have been chosen, whereas the second measures
+whether the choices can be corrected.
+
+Let $\mathcal A$ be a finite category and attach a smooth projective
+family over the same $S$ to each object. Suppose maps $f_a$ on the
+fibre at $s$ form a functor from $\mathcal A$, with the given
+varieties at the objects. The relative scheme of such diagrams is
+cut out in the finite product of relative schemes of maps by the
+identity and composition equations. We keep the families at all
+objects fixed over the base. Set
+\[
+ D^i_a=D^i_{f_a},\qquad K_a=K_{f_a,J},
+\]
+using the same set $J$ at every arrow. Pre- and postcomposition
+give commuting operations on each $D^i$ and preserve $K\subset D^1$.
+Indeed for a class in $D_a^1$, contraction after postcomposition by
+$b$ is contraction against $b^*\beta$ on the middle variety. For
+a class in $D_b^1$ precomposition by $a$ pulls the resulting
+contraction back to the source. Both identities follow from the
+exterior differential formula defining $f^\#_1$.
+
+The two operations make $D^i$ and $K$ natural systems on
+$\mathcal A$. For any such coefficient system $D$ use the normalized cochains of
+Baues and Wirsching \cite{gen:bw}. An $l$-cochain assigns to each
+composable string $(a_1,\ldots,a_l)$ an element of
+$D_{a_l\cdots a_1}$ and vanishes on strings containing an identity.
+In degree zero use one element of $D_{\mathrm{id}_x}$ per object $x$.
+The differential is
+\[
+\begin{split}
+ (\partial c)(a_1,\ldots,a_{l+1})
+   ={}&a_1^*c(a_2,\ldots,a_{l+1})\\
+     &+\sum_{j=1}^{l}(-1)^j
+            c(a_1,\ldots,a_{j+1}a_j,\ldots,a_{l+1})\\
+     &+(-1)^{l+1}(a_{l+1})_*c(a_1,\ldots,a_l).
+\end{split}
+\]
+Associativity and commutation of the two operations give
+$\partial^2=0$ by pairwise cancellation. Write $Z^i(\mathcal A,D)$
+for cocycles and $H^i(\mathcal A,D)$ for cohomology.
+
+\begin{theorem}\label{gen:diagram}
+Let $\mathcal H$ be the intersection of the analytic Hodge germs of all
+the arrows in degrees $J$, with the sum of their defining ideals.
+For a small extension over $\mathcal H$ and a diagram on its quotient,
+there are successive tests for lifting the diagram.
+\begin{enumerate}
+\item The individual obstruction classes give a cocycle
+$o\in Z^1(\mathcal A,K)\otimes I$ which must vanish as a cochain.
+\item If $o=0$, there is a well-defined class in
+$H^2(\mathcal A,D^0)\otimes I$. Its vanishing is necessary and
+sufficient to lift the diagram. The set of lifts then forms a torsor
+under $Z^1(\mathcal A,D^0)\otimes I$.
+\end{enumerate}
+In particular if $Z^1(\mathcal A,K)=0$ and
+$H^2(\mathcal A,D^0)=0$, the germ of the diagram scheme is smooth
+over $\mathcal H$ of relative dimension $\dim Z^1(\mathcal A,D^0)$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{gen:hodge} places each obstruction in $K_a\otimes I$.
+Equation \eqref{gen:chain} says exactly that $\partial o=0$.
+The ends have been fixed, so no variation of an object is available
+to remove a nonzero coboundary.
+
+If the individual obstructions vanish, choose lifts $\tilde f_a$,
+using the actual identities for identity arrows. For a composable
+pair put
+\[
+ c(a,b)=\tilde f_b\tilde f_a-\tilde f_{ba}
+             \in D^0_{ba}\otimes I .
+\]
+The minus sign denotes a difference of lifts of the same
+map over $B$, hence a derivation with coefficients in $I$.
+Evaluating a triple composite in
+the two orders gives
+$a^*c(b,d)-c(ba,d)+c(a,db)-d_*c(a,b)=0$. Replacing the lifts by a
+cochain $u$ of differences changes $c$ by $\partial u$, by the
+degree-zero chain rule. Thus the second test is independent of all
+choices and is sufficient. Two compatible choices differ exactly by
+a cocycle. The final assertion follows by the same infinitesimal
+criterion as in Theorem~\ref{gen:hodge}.
+\end{proof}
+
+\subsection{A criterion for finite groups}
+
+For a finite group the relations have no second obstruction
+over $\mathbb C$, by averaging. The remaining question is
+whether the period kernel contains any direction on which
+the group acts nontrivially. We compare this kernel with the
+directions supplied by the actual family.
+
+Let $G$ be a finite group acting on $X=X_s$ in a smooth projective
+family. Write $\xi:T_sS\to V=H^1(X,T_X)$ for its Kodaira--Spencer
+map and put
+\[
+ K=\ker\mu_{\mathrm{id}_X,J},\qquad
+ e_G=|G|^{-1}\sum_{g\in G}g_*,\qquad U=H^0(X,T_X).
+\]
+Here $g_*$ is transport of vector fields by the automorphism.
+Let $\mathcal H_G$ be the intersection of the graph Hodge germs in
+degrees $J$. Let $\pi_G$ be the projection of the scheme of
+$G$-actions to $S$ at the given action $\rho$.
+
+\begin{theorem}\label{gen:group}
+The precise tangent difference is
+\[
+ T_s\mathcal H_G\,/\,d\pi_G(T_\rho)
+       \ \simeq\ \operatorname{im}\big((1-e_G)\xi\big)\cap K,
+\]
+where $T_\rho$ is the tangent space of the scheme of actions.
+If $K\subset V^G$, the action scheme is smooth over the joint Hodge
+germ with relative dimension $\dim U-\dim U^G$. When $\xi$ is
+surjective the condition $K\subset V^G$ is necessary as well for
+this smoothness.
+\end{theorem}
+\begin{proof}
+Identify $H^i(X,g^*T_X)$ with $H^i(X,T_X)$ by pulling along $g^{-1}$.
+Under this identification postcomposition by $h$ is $h_*$ and
+precomposition is the identity. Each obstruction kernel identifies
+with $K$ by functoriality and invertibility of $g$, and $K$ is
+$G$-stable. The cochains above become ordinary group cochains with
+the order of arrows written in composition order. In positive
+degrees their cohomology vanishes by averaging over the finite group
+in characteristic zero. In particular there is no second obstruction.
+The one-cocycles with values in $U$ are coboundaries, of dimension
+$\dim U-\dim U^G$. If the action on $K$ is trivial, the one-cocycles
+with values in $K$ are additive homomorphisms $G\to K$, hence zero.
+Theorem~\ref{gen:diagram} proves the smoothness assertion.
+
+For a base vector $v$, the individual obstructions are
+$(g_*-1)\xi(v)$. The diagram lifts to first order exactly when all
+these vanish. The joint Hodge equations require them all to be in
+$K$ by \eqref{gen:tangent-gap}. Averaging gives the
+necessary condition $(1-e_G)\xi(v)\in K$. Conversely, this
+condition suffices since $(g_*-1)e_G=0$ and $K$ is $G$-stable. Taking the quotient gives
+the displayed formula. For surjective $\xi$ the right side is
+$(1-e_G)K$, which vanishes exactly when $K\subset V^G$.
+\end{proof}
+
+For a surface with $p_g=q=0$, the Hodge types in every degree are
+concentrated on the diagonal and $\mu_{\mathrm{id}}=0$. Thus
+$\mathcal H_G$ is the full base germ while the missed directions are
+exactly $\operatorname{im}((1-e_G)\xi)$. When $\xi$ is surjective
+their number is the dimension of the nontrivial part of
+$H^1(T_X)$. On a smaller family one must use the image of its
+Kodaira--Spencer map. This distinction matters when estimating
+deformations from equivariant Euler characteristics.
+
+\subsection{Roots of endomorphisms without a finite order assumption}
+
+To lift a specified root of an endomorphism we must first
+lift the root as a map and then correct the difference between
+its iterate and the prescribed lift. The chain rule gives one
+linear operator for each step. No averaging or periodicity of
+the root is needed.
+
+In the same smooth projective setting let $\mathcal E$ denote the
+relative scheme of endomorphisms and fix $f:X_s\to X_s$. For $l\geq2$
+let $P_l:\mathcal E\to\mathcal E$ send a map to its $l$th iterate.
+Define
+\[
+ \Pi_l^i:D_f^i\longrightarrow D_{f^l}^i,\qquad
+ \Pi_l^i(u)=\sum_{j=0}^{l-1}
+           (f^{l-1-j})_*(f^j)^*u .
+\]
+The order in each summand means first precompose by $f^j$ and
+then postcompose by $f^{l-1-j}$.
+
+\begin{theorem}\label{gen:iterate}
+If $\Pi_l^1$ is injective and $\Pi_l^0$ is surjective, $P_l$ is
+smooth at $f$ of relative dimension $\dim\ker\Pi_l^0$. It is
+\'etale there if $\Pi_l^0$ is an isomorphism. For the map of
+analytic germs after base change of source and target to
+$\mathcal H_{f,J}$, it is enough to replace injectivity of $\Pi_l^1$
+by
+\[
+ K_{f,J}\cap\ker\Pi_l^1=0 .
+\]
+\end{theorem}
+\begin{proof}
+Consider a small extension and a root over its quotient, together
+with a prescribed lift of its $l$th iterate. By repeated application
+of \eqref{gen:chain} the obstruction to lifting the iterate is
+$\Pi_l^1(o_f)$, so this element vanishes. The stated hypothesis
+forces $o_f=0$, using Theorem~\ref{gen:hodge} for the assertion
+over the Hodge germ. Choose a lift of the root. Its iterate differs
+from the prescribed lift by an element of $D_{f^l}^0\otimes I$.
+Changing the root by $u$ changes its iterate by $\Pi_l^0(u)$.
+Surjectivity thus corrects the difference, and the remaining freedom
+is precisely the kernel. Apply the infinitesimal smoothness criterion.
+\end{proof}
+
+\begin{corollary}
+For an automorphism of arbitrary order it suffices for \'etaleness
+that no eigenvalue of $f_*$ on either $H^0(T_X)$ or $H^1(T_X)$ be
+a nontrivial $l$th root of unity. At multiplication by an integer
+$d\geq2$ on an abelian variety the iteration map is \'etale for
+every $l\geq2$.
+\end{corollary}
+\begin{proof}
+For an automorphism use the identifications in
+Theorem~\ref{gen:group}. Both operators are given by
+$1+f_*+\cdots+f_*^{l-1}$, invertible under the stated condition
+even with nontrivial Jordan blocks. For an abelian variety use
+translation to trivialize its tangent bundle. Postcomposition by
+$[d]$ acts on tangent coefficients by $d$, and precomposition acts
+on $H^0(\mathcal O_X)$ by $1$ and on $H^1(\mathcal O_X)$ by $d$.
+The two operators are multiplication by
+$1+d+\cdots+d^{l-1}$ and $l d^{l-1}$, respectively.
+\end{proof}
+
+This concerns lifting a specified root and uniqueness near it.
+The global number of roots and the global size of a cohomology fibre
+remain separate questions. In particular the existence of arbitrarily
+many iterates supplies no extra cohomological labels for maps already
+in one fibre.
+

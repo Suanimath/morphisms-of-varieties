@@ -1,0 +1,149 @@
+
+\section{What the two maps must have in common}
+\label{cor:coincidence}
+
+In this section $Y$ is smooth projective of dimension $n>0$.
+Write $e(Y)$ for its topological Euler characteristic. A general
+surjection can have positive-dimensional fibres or a singular
+source. To obtain a numerical intersection we use its finite
+Stein part, or a projective resolution and a suitable complete
+intersection. No order of a self-map will enter the argument.
+
+\begin{theorem}[Coincidences and the Albanese map]\label{cor:commonalb}
+Let $f,g:X\to Y$ be surjective morphisms from an integral
+projective variety of dimension $m$ with the same rational
+pullback. For an ample divisor $H$ on $X$ put
+\[
+              f_*(H^{m-n}\cap[X])=d_H[Y],\qquad d_H>0 .
+\]
+Then
+\[
+       \int_X (f,g)^*[\Delta_Y]\,H^{m-n}=d_H e(Y).
+\]
+If $e(Y)\ne0$, the coincidence scheme is nonempty and
+$\operatorname{alb}_Y f=\operatorname{alb}_Y g$. More precisely,
+some component of the coincidence scheme has dimension at least
+$m-n$. If $e(Y)<0$, a component has dimension strictly larger.
+\end{theorem}
+\begin{proof}
+The K\"unneth expansion of $[\Delta_Y]$ and the equality of
+pullbacks allow us to replace $(f,g)$ by $(f,f)$ in the intersection.
+The self-intersection of the diagonal is $c_n(T_Y)$.
+Projection and Gauss--Bonnet give the formula, and positivity
+of $d_H$ follows by cutting the general fibre. The pullback
+of the cycle of the diagonal has a refined intersection class
+supported on the coincidences. If every component has the
+expected dimension this is an effective cycle. Indeed the
+diagonal is locally a complete intersection and the proper
+intersection multiplicities are the positive multiplicities
+of the corresponding parameter ideals at the generic points.
+Equivalently one may use the graph in $X\times Y\times Y$
+and the regular embedding $X\times\Delta_Y$. This proves the
+dimension assertions.
+
+On a smooth projective resolution the difference of the two
+maps to the Albanese pulls every invariant one-form back to
+zero, by Hodge theory. Its differential vanishes, so it is a
+constant translation. The resolution is surjective and one
+coincidence kills the constant.
+\end{proof}
+
+\begin{remark}
+If $m=n$ and the coincidences are isolated on a smooth source,
+each local contribution is the length of the quotient by the
+$n$ differences of local coordinates. With smooth clean excess
+locus $D$, the derivative difference identifies $N_{D/X}$ with
+a subbundle of $f^*T_Y|_D$. The contribution is the degree of
+the top Chern class of the quotient by that subbundle, by
+the excess intersection formula \cite[Sections 6.3, 8.2]{gen:fulton}.
+In particular disjointness is impossible when $e(Y)\ne0$.
+The same computation for a pair with different actions is the
+usual graded trace pairing. For the graph of an endomorphism
+and the identity it gives the alternating Lefschetz trace,
+in any dimension. Iterates are allowed, with no condition of
+periodicity.
+\end{remark}
+
+An equality in the numerical divisor space can also determine
+an actual divisor with all multiplicities. This is useful when
+$Y$ carries exceptional divisors, reducible fibres or fixed
+components of a linear system.
+
+\begin{theorem}[Divisors of negative intersection]\label{cor:negative}
+Let $Y$ be normal projective, $n\ge2$, and let $D$ be an effective
+prime Cartier divisor. Suppose
+\[
+                  D^2 H_1\cdots H_{n-2}<0
+\]
+for nef Cartier divisors $H_i$. Then $p^*D$ is the unique effective
+$\mathbb R$-Cartier divisor numerically equivalent to it for any
+finite surjection $p:S\to Y$ from a normal variety. In particular two surjections
+$f,g:X\to Y$ with the same pullback on numerical Cartier classes
+satisfy
+\[
+                              f^*D=g^*D
+\]
+as effective Cartier divisors, for $X$ normal projective.
+\end{theorem}
+\begin{proof}
+For precision, take first an effective $\mathbb Q$-Cartier divisor
+$F\equiv p^*D$. Write $p^*D=\sum a_i E_i$ as a Weil divisor and
+let $c$ be the smallest $\operatorname{mult}_{E_i}(F)/a_i$.
+The effective difference $F-cp^*D$ misses some $E_j$ as a
+component. If $c<1$, then
+\[
+ \begin{split}
+ 0&\le (F-cp^*D)\,E_j\,p^*H_1\cdots p^*H_{n-2}\\
+  &=(1-c)\deg(E_j/D)\,D^2 H_1\cdots H_{n-2}<0 .
+ \end{split}
+\]
+Here every $E_j$ dominates $D$ by finiteness. Thus $c\ge1$ and
+the difference $F-p^*D$ is effective and numerically zero, hence
+zero. For an effective real Cartier divisor the required
+nonnegativity follows by approximation with effective rational
+Cartier divisors missing the same component. Indeed in the finite
+real span of finitely many integral Cartier divisors representing
+the difference, support and coefficient restrictions are rational
+linear equalities and inequalities on finitely many primes.
+
+By the common Stein contraction the two surjections factor
+through finite maps $p,q$ with the same numerical pullbacks,
+so the first assertion gives $p^*D=q^*D$. Pull back this equality.
+\end{proof}
+
+\begin{corollary}[Removing the minimality assumption]\label{cor:blow}
+Let $Y'$ be the blowup of a smooth projective $Y$ in a connected
+smooth centre $Z$ of codimension at least two. Write $b:Y'\to Y$
+and $E$ for the exceptional divisor. For a surjection $f:X\to Y'$
+from a normal projective variety, postcomposition embeds $R_f$
+in $R_{bf}$. If the restriction $H^*(Y)\to H^*(Z)$ is onto,
+its image consists exactly of those $u$ satisfying
+\[
+                \mathcal I_Z\mathcal O_X=\mathcal O_X(-f^*E)
+                \quad\text{as ideals, using }u.
+\]
+In general one also compares the pullbacks of $j_*r^*\alpha$
+for a basis of the cokernel of this restriction. Here
+$r:E\to Z$ and $j:E\to Y'$ are the two structure maps. This
+criterion can be iterated for successive blowups. On surfaces
+only point blowups and the successive ideal equalities are needed. The
+cohomologically trivial automorphism group is then obtained from
+that of the original surface by stabilizing the centres in order.
+\end{corollary}
+\begin{proof}
+If the centre has codimension $c$, intersect $E^2$ with
+$\dim Z$ pullbacks of an ample class and $c-2$ ample classes
+upstairs. Restricting to the exceptional fibres uses
+$\mathcal O_E(E)=\mathcal O_E(-1)$ and gives a strictly negative
+number. Thus Theorem~\ref{cor:negative} proves necessity.
+The equality of ideals gives the unique lift by the universal
+property. The blowup formula adds the classes
+$j_*(c_1(\mathcal O_E(1))^i r^*\alpha)$ for $0\le i\le c-2$.
+The powers follow by multiplication with $-[E]$, and a class
+restricted from $Y$ is handled by the projection formula.
+This proves sufficiency with the indicated extra tests. In the
+surface case a cohomologically trivial automorphism fixes $E$
+and descends by the connected-fibre criterion. Conversely an
+automorphism fixing the centre lifts and fixes the exceptional
+class. Induct along the sequence of blowups.
+\end{proof}

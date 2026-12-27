@@ -1,0 +1,342 @@
+\section{Marked curves and successive point blowups}
+\label{srf:marked}
+\roadmap{How many finite maps to a curve can have identical inverse divisors
+at specified points?}{We first bound coincidences using the diagonal and then use traces
+of differentials to detect a prescribed leading coefficient at a
+single point. When the count is finite, a totally ramified quotient
+realizes the optimum. Pulling back the centres of a blown-up
+elliptic quotient reduces its projective bound to this curve
+problem.}
+
+We work over $\mathbb C$ and vary the source curve. The
+applications arise by lifting point blowups of a surface to a
+product of curves. Ordinary centres record inverse divisors.
+Infinitely near centres can also record local coefficients.
+
+\subsection{The marked curve problem}
+We separate two types of data at a point of the target curve. The
+inverse divisor specifies where the maps reach the point and with
+what multiplicity. The next condition compares the first nonzero
+terms of the maps in local coordinates.
+
+Let $C$ be a smooth projective curve of genus $h\ge1$, let
+$S\subset C$ be a nonempty finite set and choose integers
+$k_p\ge0$ for $p\in S$. Consider distinct finite maps
+$f_i:D\to C$ from one smooth connected projective curve,
+subject to the following conditions.
+\begin{enumerate}
+\item For every $p\in S$ the divisors $f_i^*p$ coincide,
+including multiplicities.
+\item If $k_p>0$, then at every point of this common divisor
+and for every $i,j$,
+\begin{equation}\label{srf:leading}
+           \left(\frac{f_i^*z}{f_j^*z}\right)^{k_p}=1
+                         \quad\text{in the residue field},
+\end{equation}
+where $z$ is any local parameter at $p$.
+\end{enumerate}
+The quotient is a unit there and its value is independent
+of the parameter. Write $N(C,S,\mathbf k)$ for the supremum
+of the sizes of such lists, allowing $D$ to vary. Write
+$N(C,S)$ if all $k_p$ vanish. A positive integer $k$ is a
+\emph{gap} at $p$ if there is no meromorphic function on $C$
+with pole divisor exactly $k p$.
+
+\begin{theorem}[Finiteness for marked curves]\label{srf:markedbound}
+Put $s=\#S$.
+\begin{enumerate}
+\item If $s\ge3$ then
+\[
+                N(C,S,\mathbf k)\le
+                  \left\lfloor 1+\frac{2h}{s-2}\right\rfloor .
+\]
+\item If $S=\{p,q\}$, the supremum is infinite precisely
+when $k_p=k_q=0$ and $[p-q]$ is torsion in $\operatorname{Pic}^0(C)$.
+\item If $S=\{p\}$, the supremum is finite precisely when
+$k_p$ is positive and is a gap at $p$. In that case the
+supremum is at most $k_p$.
+\end{enumerate}
+In particular one point with equal leading coefficients
+forces equality of the maps.
+\end{theorem}
+
+\begin{proof}
+\emph{Three or more points.}
+Let $d$ be the common degree, and endow the spaces of
+holomorphic differentials with the usual Hermitian form
+$\frac{i}{2}\int\omega\wedge\overline\eta$. Denote the
+pullback operators between these spaces by $T_i$ and use the
+Hilbert--Schmidt pairing on operators. For $i\ne j$ the
+degree of the coincidence divisor gives
+\[
+       sd\ \le\ \deg (f_i,f_j)^*\Delta_C
+                  =2d-2\operatorname{Re}\langle T_i,T_j\rangle .
+\]
+Indeed at every marked preimage the difference of the two
+local parameters vanishes at least to the common multiplicity.
+The equality is the K\"unneth formula for the diagonal, using
+dual bases of $H^{1,0}(C)$ and $H^{0,1}(C)$. Equivalently
+the middle term subtracted from $2d$ is the trace of
+$f_{j*} f_i^*$ on $H^1(C)$. Since $\|T_i\|^2=hd$, summing
+over the ordered distinct pairs of a list of length $l$
+gives
+\[
+    (s-2)d\,l(l-1)
+       \le 2hd\,l-2\left\|\sum_i T_i\right\|^2
+       \le 2hd\,l .
+\]
+
+\emph{Two points.}
+If $[p-q]$ is nontorsion, let $J$ be the identity component
+of the Zariski closure of the cyclic group it generates in
+$\operatorname{Pic}^0(C)$. This is a positive-dimensional
+abelian subvariety. The pullbacks to $\operatorname{Pic}^0(D)$
+coincide on $J$, since they agree on the given generator.
+Dually, the maps $D\to C\to J^\vee$ differ by translations,
+where the second arrow uses the Abel--Jacobi map and the
+quotient dual to the inclusion of $J$. A point over $p$
+eliminates the translations. The fixed map $C\to J^\vee$
+is nonconstant because the Abel--Jacobi curve generates its
+Jacobian. Its degree onto its image bounds the length of
+every list.
+
+If the class has order $a$, take a function $u$ with
+$\operatorname{div}(u)=a(p-q)$. Then the functions $u f_i$
+are scalar multiples of $u f_1$. If $k_p>0$, the scalars
+are $a$th powers of $k_p$th roots of unity by
+\eqref{srf:leading}. The same argument with $u^{-1}$ works
+at $q$. Thus finitely many scalars are possible when either
+integer is positive, and for each scalar there are at most
+$a$ maps. With both integers zero, take instead any finite
+list of distinct scalar multiples of $u:C\to\mathbb P^1$.
+On the normalization of a component of their fibre product
+dominating $\mathbb P^1$ the projections are distinct and
+have equal pullback divisors of $p$ and $q$.
+
+\emph{One point.}
+Write $k=k_p$. If $k=0$, choose a function $u$ whose only
+pole is $p$, by Riemann--Roch. If $k>0$ is a nongap, choose
+one with pole divisor $k p$. Use distinct additive translates
+of $u$ in the same fibre product construction. All pullback
+divisors of $p$ agree. For $k>0$ the leading terms of $u f_i$
+at their common poles agree, so \eqref{srf:leading} holds.
+This gives arbitrarily long lists.
+
+Suppose $k$ is a gap. Put $V_j=H^0(C,K_C(-(j-1)p))$.
+Riemann--Roch gives $\dim(V_k/V_{k+1})=1$.
+Choose a nonzero $\omega\in V_k$ orthogonal to $V_{k+1}$.
+We claim $f_i^*\omega=f_1^*\omega$ for all $i$.
+The trace operator $T_1^*T_i=f_{1*} f_i^*$ on holomorphic
+differentials has norm at most $d$ since $T_j^*T_j=d$.
+It preserves $V_k$ and $V_{k+1}$ and induces multiplication
+by $d$ on their quotient. To verify the last statements,
+at a point of the marked divisor choose a local coordinate
+$t$ in which $f_1^*z=t^e$. We have
+$f_i^*z=\zeta t^e+O(t^{e+1})$, $\zeta^k=1$. A differential
+with leading term $c z^{k-1}dz$ pulls back with leading
+term $c e t^{ek-1}dt$. The local trace for $z=t^e$ keeps
+only powers $t^{ej-1}dt$, sending each to $z^{j-1}dz$.
+Thus this point contributes $ce$ to the coefficient of
+$z^{k-1}dz$, with no lower powers. Summing gives $cd$.
+If the original coefficient is zero, the resulting one
+also vanishes.
+
+It follows that $T_1^*T_i\omega-d\omega\in V_{k+1}$. Since $\omega$
+is orthogonal to $V_{k+1}$, any nonzero difference would give
+$\|T_1^*T_i\omega\|^2>d^2\|\omega\|^2$. Thus
+$T_1^*T_i\omega=d\omega$. Now
+$\|T_i\omega\|^2=\|T_1\omega\|^2=d\|\omega\|^2$ and their inner
+product equals the same number. This proves $T_i\omega=T_1\omega$.
+above $p$, a local primitive of $\omega$ based at $p$
+therefore has the same composite with all $f_i$. In a
+suitable local coordinate this primitive is the $k$th power.
+There are at most $k$ possible germs, hence at most $k$ maps.
+Finally $1$ is always a gap for a curve of positive genus.
+\end{proof}
+
+\subsection{The quotient when the bound is finite}
+A numerical bound does not yet identify the maps that can occur
+together. To find them, regard a map as an embedding of function
+fields and pass to one algebraic closure. The marked conditions
+define an equivalence relation there, and a finite class will give
+the required quotient by Galois theory.
+
+\begin{theorem}[A common totally ramified quotient]
+\label{srf:markedquot}
+If $N=N(C,S,\mathbf k)$ is finite, there is a finite map of
+smooth connected projective curves
+$\tau:C\to C_0$ of degree $N$ such that
+\begin{enumerate}
+\item $\tau^{-1}(\tau(p))=\{p\}$ for each $p\in S$,
+and $N$ divides every positive $k_p$,
+\item for any two finite maps $f,g:D\to C$ the marked
+conditions are equivalent to $\tau f=\tau g$.
+\end{enumerate}
+Every other finite map out of $C$ satisfying the first
+condition with its own degree is followed by a unique
+further map giving $\tau$. In particular this determines the
+optimum by a problem involving $C$ alone. For $\mathbf k=0$
+the supremum $N(C,S)$, finite or infinite, is the supremum
+of the degrees of maps out of $C$ totally ramified at every
+marked point.
+\end{theorem}
+
+\begin{proof}
+Use the notation $K=\mathbb C(C)$,
+$\Omega=\overline K$, $H=\operatorname{Gal}(\Omega/K)$.
+For two embeddings $K\hookrightarrow\Omega$ take the smooth
+curve of a common finite field over $K$ containing their
+images and compare the induced maps by the marked conditions.
+Equality of divisors and equality of the leading ratios to
+the required powers are both preserved and reflected under
+further finite pullback. Thus the relation is well defined.
+It is transitive by multiplication of the local ratios.
+Changing all markings simultaneously by an automorphism of
+$\Omega$ preserves it.
+
+Let $G_S$ be the subgroup of
+$\operatorname{Aut}_{\mathbb C}(\Omega)$ preserving the
+equivalence class of the initial embedding. The embeddings
+in this class form $G_S/H$ since every embedding extends
+to an automorphism. Every finite sublist occurs on one
+common curve. Conversely any list on a curve can be marked
+by taking its first map as the initial embedding. Hence
+$[G_S:H]=N$. For finite $N$ the core of $H$ in $G_S$ is
+open and normal of finite index. Applying finite Galois
+theory above the core as in Lemma~\ref{cor:intermediate}
+gives
+\[
+       G_S=\operatorname{Aut}(\Omega/\Omega^{G_S}),
+                     \qquad [K:\Omega^{G_S}]=N .
+\]
+The fixed field defines $\tau$ and proves the equivalence
+in the second assertion.
+
+Take a Galois closure of $\tau$ and all the resulting maps
+to $C$. Over $\tau(p)$ their values on the points of the
+Galois cover run through the fibre of $\tau$, by transitivity
+of the Galois action. Equality of the pulled-back marked
+divisors therefore forces this fibre to consist solely of $p$.
+Locally at $p$ choose a parameter in which $\tau$ has the form
+$z\mapsto z^N$. Fix one of the $N$ maps on the Galois closure. Near
+one point above $\tau(p)$ the pullback of $z$ by any other map
+differs from the fixed pullback by an $N$th root of unity, since
+their $N$th powers agree as functions. The $N$ ratios are distinct,
+for equal ratios would give equal germs and hence equal maps. All
+$N$th roots therefore occur. The condition \eqref{srf:leading}
+gives the divisibility assertion.
+
+Conversely two maps with a common composite under a finite
+map satisfying the first condition have the required
+pullback divisors by total ramification. The same local
+description gives the required leading ratios. Its field
+stabilizer is thus contained in $G_S$, proving the
+factorization. In the unbounded cases for $\mathbf k=0$,
+the functions used in the proof of
+Theorem~\ref{srf:markedbound} are totally ramified over the
+marked values and their powers have unbounded degree.
+\end{proof}
+
+The bound with $s\ge3$ can be sharp. For $s=3$ the smooth
+model of $y^{2h+1}=x(x-1)$ has genus $h$ and a map of
+degree $2h+1$ totally ramified over $0,1,\infty$. Marking
+these three points upstairs realizes the bound for every
+$h\ge1$ by Riemann--Hurwitz and Theorem~\ref{srf:markedquot}.
+
+\subsection{The projective bound after blowing up an elliptic quotient}
+We return to the case where the base $C/G$ is rational. It
+contributes no degree-one cohomology, so the argument using its
+Abel--Jacobi map no longer determines the second projection. Each
+exceptional divisor instead specifies the full inverse divisor of a
+point on $C$.
+
+Let $E$ be an elliptic curve and let $G\subset E$ be a finite
+subgroup acting on a smooth connected projective curve $C$
+of genus $h\ge1$, with $C/G=\mathbb P^1$. Use the diagonal
+action by translations on the first factor and put
+\[
+       Q=(E\times C)/G,\qquad A=E/G,\qquad
+                    \rho:E\times C\to Q .
+\]
+This includes the rational-base case of
+Lemma~\ref{srf:ellproduct}, and also allows $h=1$.
+Choose a nonempty finite set of points on $Q$ and blow
+them up. Denote by $S\subset C$ the projections to $C$ of
+\emph{all} lifts of these points in $E\times C$. Thus whole
+$G$-orbits are retained.
+
+\begin{theorem}[Distinct proper centres]\label{srf:markedproduct}
+For the resulting surface $Y$,
+\[
+                             M_Y=N(C,S).
+\]
+The bound is the same if one restricts to surjections from
+smooth projective surfaces. Every further point blowup can
+only decrease it.
+\end{theorem}
+\begin{proof}
+The projection to $A$ trivializes the covering in the sense
+that $Q\times_A E=E\times C$. Also $e(Q)=0$ by the finite
+\'etale cover and $e(Y)>0$. Take a finite list of surjections
+to $Y$ from a common integral projective source with equal
+rational pullback. After normalization, their projections to
+$A$ agree by Theorem~\ref{cor:commonalb}. Choose a connected
+component $X'$ of the common finite \'etale pullback by
+$E\to A$. Their lifts to the product are
+\[
+                       (a,h_i):X'\longrightarrow E\times C
+\]
+with a single $a$. They are surjective and pairwise distinct.
+In particular the $h_i$ are distinct. The classes
+$h_i^*[\mathrm{pt}]$ coincide, by testing the map to
+$C/G=\mathbb P^1$ downstairs. Thus the $h_i$ all factor
+through the same connected Stein map $d:X'\to D$ to a smooth
+curve, by the criterion on contracted curves. Write
+$h_i=f_i d$. The map $(a,d):X'\to E\times D$ is surjective.
+
+Fix a lifted centre $(e,p)$. The pullbacks of the associated
+exceptional divisor agree by Theorem~\ref{cor:negative}.
+Equivalently the inverse ideals of its centre downstairs
+coincide. Over the fibre $a=e$ only this one lift of that
+centre occurs, since $G$ acts freely on $E$. Choose an
+integral projective curve in $X'$ above $\{e\}\times D$
+which dominates $D$, by taking a multisection, and normalize
+it. On this curve the extended centre ideals are exactly the
+ideals of the pullbacks of $f_i^*p$. They are equal.
+A finite surjection of smooth curves reflects equality of
+divisors, so the $f_i^*p$ agree. Doing this for every lifted
+centre proves the upper bound.
+
+Conversely, for any list $f_i:D\to C$ satisfying the marked
+conditions consider the surjections
+\[
+          F_i:E\times D\longrightarrow Q,\qquad
+                     F_i=\rho(\operatorname{id}_E,f_i).
+\]
+They are distinct since the first coordinate is fixed and
+the translation action is free. Their rational pullbacks
+agree. Indeed
+\[
+      H^*(Q)=H^*(E)\otimes H^*(C)^G,\qquad
+      H^1(C)^G=H^1(\mathbb P^1)=0 ,
+\]
+and all $f_i$ have the same degree. The inverse ideals of
+each centre agree on $E\times D$. Near a lifted centre
+$(e,p)$ they are generated by a parameter at $e$ and a
+local equation of $f_i^*p$. Resolve the induced rational
+maps to $Y$ simultaneously. The resulting morphisms are
+surjective by properness and dominance. The exceptional
+classes have identical pullbacks by equality of the ideals,
+and Corollary~\ref{cor:blow} proves the assertion on all
+cohomology. Its injectivity assertion gives the final
+monotonicity statement.
+\end{proof}
+
+In particular when $h\ge2$, a single marked orbit can leave
+$M_Y$ infinite even though no one fixed affine source
+supports infinitely many surjections in the same fibre.
+For example the involution of a hyperelliptic curve together
+with translation by a nonzero point of order two on $E$
+allows any fixed point of the involution as the single mark.
+The difference between varying and fixed sources occurs
+in every such genus.

@@ -1,0 +1,678 @@
+\lead{How many degree $d$ maps of the projective line are there?
+An answer needs an equivalence relation. It may matter where
+the branch values lie, which sheets are labeled, or whether
+the points of the source are also points of the target. Each
+choice changes the parameter space.}
+
+\topic{1}
+\roadmap{How do we parametrize maps when both endpoints vary?}
+{Take relative graphs and fix their Hilbert polynomial.
+An elliptic curve will show why preserving a numerical class,
+preserving a line bundle and choosing a lift to that line bundle
+give three different parameter spaces.}
+
+
+Let $\mathcal X,\mathcal Y$ be projective over a base $S$,
+with $\mathcal X$ flat, and take relatively very ample bundles
+$A,H$. In this chapter the base schemes can be taken locally
+of finite type over $\CC$. A relative morphism over $T\to S$
+is a map $\mathcal X_T\to\mathcal Y_T$ over $T$. Its graph
+is a flat family over $T$. The relative Hom scheme\ix{relative
+Hom scheme} is the open of the relative Hilbert scheme on
+which the first projection is an isomorphism, by the argument
+of Lemma~\ref{txt:graphopen}. The condition is compatible
+with arbitrary base change.
+
+For a map $f_s$ of the fibres over $s$ the Hilbert polynomial of the graph is
+\[
+                 P(m)=\chi(X_s,A_s^m\otimes f_s^*H_s^m).
+\]
+It is locally constant in a family of maps. For fixed $P$
+we have a quasi-projective parameter space of finite type
+over $S$. A polarization\ix{polarized family} enters in two
+distinct ways. First it supplies these bounded pieces of the
+space of all maps. Second we can impose a compatibility
+condition on an arrow. Numerical equivalence of $f_s^*H_s$
+and $A_s^d$, isomorphism of the bundles, and the choice of
+an actual isomorphism are three different conditions. The
+last choice is part of the object being parametrized. It
+introduces additional parameters even when the underlying
+map is fixed.
+
+\begin{example}
+On a complex elliptic curve $E$ fix $H=\cO_E(0)$.
+Every translation $t_x$ preserves the numerical class of
+$H$. Its pullback is $\cO_E(-x)$, where $-x$ denotes the
+point inverse to $x$. This is isomorphic to $H$ precisely
+for $x=0$. For $H^{\otimes m}$ the allowed translations
+are the $m$-torsion points. Each actual isomorphism can be
+rescaled by any nonzero scalar. All the translations in this
+example have identical cohomological actions.
+\end{example}
+
+When the endpoints are themselves parameters, one can start
+with two Hilbert schemes of embedded varieties and use their
+universal families on the product of the bases. This gives a
+space of embedded arrows. Changing the projective frames then
+introduces a group action. If the embeddings are by complete
+linear systems, an isomorphism preserving the indicated
+line bundle classes induces a change of projective frame.
+For a subsystem the choice of that subsystem is additional
+data. For example, a map $C\to\PP^1$ of degree $d$ gives a line
+bundle $M$ of degree $d$ and a two-dimensional subspace of
+$H^0(C,M)$ without a base point. A choice of coordinates on
+that subspace, up to simultaneous scaling, specifies the map
+to the \emph{fixed} projective line. We assume $d>0$ here.
+
+\topic{2}
+\roadmap{Which changes of coordinates should we divide out?}
+{Write the commuting square for two arrows. For rational functions
+we will count parameters twice, first with a single change of
+coordinate and then with independent changes at the two ends.}
+
+
+An isomorphism from $f:X\to Y$ to $f':X'\to Y'$ consists of
+isomorphisms $a:X\to X'$, $b:Y\to Y'$ with $bf=f'a$. For
+fixed endpoints the pair acts by
+\[
+                      f\longmapsto b f a^{-1}.
+\]
+For an endomorphism the moduli problem with one underlying
+variety uses $a=b$, so the equivalence is conjugacy.
+\ix{conjugacy of endomorphisms}
+A marked action $u$ on cohomology transforms by
+\[
+                 u\longmapsto (a^{-1})^*u\,b^* .
+\]
+Consequently to divide a \emph{single} realization space by
+changes of frame we must use only the subgroup preserving
+$u$. A quotient by a larger group requires including the
+other actions in its orbit.
+
+\begin{example}[Two spaces of self-maps]
+Degree $d\ge2$ endomorphisms of $\PP^1$ form an open
+$\mathcal R_d\subset\PP^{2d+1}$. All have the same pullback.
+In fact the coordinates are two binary forms of degree $d$,
+up to one common scalar, and their resultant must be nonzero.
+The stabilizer of a general map for conjugation is finite.
+Indeed on the open where there are $d+1$ distinct fixed
+points every stabilizer permutes this set faithfully.
+The open is nonempty as $z\mapsto z^d$ has distinct fixed
+points, including infinity. Subtracting the orbit dimension
+gives $2d-2$ parameters modulo conjugacy there.
+
+For independent source and target changes the group has
+dimension six. If there are at least three distinct branch
+values its target stabilizer is finite, and the kernel on the
+target is the finite group of automorphisms over that target.
+The latter injects into the permutation group of one unbranched
+fiber by path lifting. Hence on this open there are $2d-5$
+parameters modulo independent changes. For $d=2$ Riemann--Hurwitz gives two distinct
+branch values. They can be moved to zero and infinity. Moving their
+ramification points as well reduces the map to $z^2$.
+There is one isomorphism class of such arrows, with a
+positive-dimensional automorphism group. The subtraction of
+six would give a wrong answer in this case.
+\end{example}
+
+\subsection*{An invariant that is not constructible}
+
+For a finite type family of maps the locus of parameters
+admitting a map is constructible by Chevalley's theorem. Can
+one also stratify the base into finitely many locally closed
+pieces on which an \emph{asymptotic} count is constant?
+Consider the smooth projective families of complex surfaces
+in \supp{srf:ratefamily}. Their canonical bundles are ample,
+and both irregularity and geometric genus are constant in
+each family. The base is an open of an elliptic curve $E$.
+For every fiber $Y_z$ the joint degrees of
+Chapter~\ref{ch:7} are $J_s=2^s$ for $s\ge2$. Nevertheless
+\[
+            M_{Y_z}(D)=\gamma_z\log_2 D+O_z(1)
+\]
+with a varying leading coefficient. Here $M_{Y_z}(D)$
+is the largest size of a list of surjections on a common
+normal projective source with identical pullbacks and finite
+Stein degree at most $D$. See Chapter~\ref{ch:13}. For a fixed
+$\tau\in E[2]\setminus\{0\}$ let $n$ be the order of
+the image of $2z$ in $E/\langle\tau\rangle$. The base
+excludes $n=1$. Then
+\[
+     \gamma_z=\begin{cases}
+                 4& n=\infty,\\
+                 4n/(n-1)&2\le n<\infty .
+               \end{cases}
+\]
+A constructible subset of an integral algebraic curve
+is finite or cofinite. Both the locus $\gamma_z=4$
+and its complement are infinite. Thus this locus is
+not constructible.\ix{constructible locus}
+The computation uses translates of the branch points
+of a double cover. For finite $n$ the translates close
+up into a cycle, giving a linear dependence among the
+branch vectors. A single bounded degree can involve
+only a bounded number of independent vectors. The
+limit can detect a dependence of arbitrarily large
+period.
+
+\topic{3}
+\roadmap{How do we retain automorphisms in a moduli problem?}
+{Allow the choice of a frame to vary locally. The transition
+functions of the frames give a torsor. The equations for a
+group action on an object then become simultaneous equations
+on its stabilizer.}
+
+
+Let an algebraic group $G$ act on a parameter scheme $M$.
+The quotient stack\ix{quotient stack} $[M/G]$ assigns to $T$
+the groupoid of $G$-torsors $P\to T$ with an equivariant
+map $P\to M$. Local choices of frames give local sections
+of $P$. Their changes on overlaps give the cocycle of the
+torsor. Thus a family in the quotient need not have a
+single global presentation as a map to $M$. A point of a
+coarse space retains its geometric isomorphism class but
+does not specify these transition functions.
+
+For a point $x$ let $G_x$ be its stabilizer. The inertia
+stack\ix{inertia stack} records each object and a chosen
+automorphism. For the quotient it is
+\[
+           \big[\{(x,g)\in M\times G:gx=x\}/G\big],
+\]
+where the action on the second coordinate is conjugation.
+In the presentation with independent automorphisms of two
+given endpoints the stabilizer of an arrow is the group
+of pairs making the square commute. If the endpoints are
+framed and we insist that an isomorphism induce the identity
+on each of them, that stabilizer becomes trivial. Its infinitesimal
+version is the kernel of the first map in the exact
+sequence of Chapter~\ref{ch:17}.
+
+\begin{proposition}
+Let $F$ be a finite group. A marked $F$-action on an object
+presented by $x$ consists of a homomorphism $F\to G_x$.
+Before imposing faithfulness, these objects with their
+arrows of isomorphism are parametrized by
+\[
+ \left[\{(x,(g_s)_{s\in F}):
+        g_s x=x,\quad g_1=1,\quad g_sg_t=g_{st}\}/G\right],
+\]
+with simultaneous conjugation. The stabilizer at such a point
+is the centralizer of the image in $G_x$.
+\end{proposition}
+\begin{proof}
+After choosing a local frame every automorphism is represented
+by an element fixing $x$. Compatibility with multiplication
+gives the displayed equations. A change of frame conjugates
+every element by the same group element. These descriptions
+are compatible with descent of the torsor. The remaining
+stabilizer fixes every element under conjugation, which gives
+the last assertion.
+\end{proof}
+
+For a faithful action one removes the loci $g_s=1$ for
+$s\ne1$. Forgetting the marking of the abstract group allows
+precomposition by $\operatorname{Aut}(F)$.\ix{marked group action}
+At a fixed subgroup this changes the centralizer condition
+into a normalizer condition for the ambient changes of frame.
+If a commutation relation among generators is forgotten,
+even a product of correct individual inertia spaces can be
+too large. The averaging proof of Theorem~\ref{txt:actionlift}
+concerns the entire multiplication table.
+
+\topic{4}
+\roadmap{How much freedom remains when the branch points of a cover are fixed?}
+{Label one unramified fibre. The monodromy of the punctured
+target gives a finite list of permutation data. Fill in
+the punctures and divide out the change of labels.}
+
+
+Fix a smooth projective curve $D$, distinct ordered points
+$b_1,\ldots,b_s$, and a positive integer $d$. A Hurwitz
+space\ix{Hurwitz space} records finite maps of curves with
+specified covering data. For the moment keep the target
+fixed and identify two covers by an isomorphism over $D$.
+Put $U=D\setminus\{b_i\}$, and choose $x\in U$. Labeling the
+fiber above $x$ turns a connected cover into a transitive
+homomorphism
+\[
+                       \rho:\pi_1(U,x)\to S_d.
+\]
+The local cycle lengths around $b_i$ give the ramification
+indices there. A small punctured disk for an $e$-cycle
+fills in uniquely by $z\mapsto z^e$. Conversely a transitive
+representation gives an analytic covering of $U$. Filling
+all punctures and using algebraicity of compact Riemann
+surfaces produces the algebraic cover. Changing the labeling
+conjugates $\rho$. Its centralizer in $S_d$ is exactly the
+automorphism group of the cover.
+
+\begin{theorem}\label{txt:hurwitz}
+With local conjugacy classes fixed, there are finitely many
+isomorphism classes for a fixed branch configuration. With
+branch points varying without collisions, their isomorphism
+classes form locally a finite covering in the complex topology
+of the configuration space, allowing an empty fiber.
+\end{theorem}
+\begin{proof}
+For $g=g(D)$ take generators $a_j,c_j$ of the handles and
+small loops $\gamma_i$ around the punctures, with the
+relation
+\[
+        \prod_{j=1}^g[a_j,c_j]\ \prod_{i=1}^s\gamma_i=1 .
+\]
+There are finitely many choices of permutations on the
+generators. Over a product of disjoint small disks for the
+branch values, the punctured targets can be identified
+topologically by moving each point inside its disk, fixing
+the base point outside. The permutation data are constant
+in a continuous family. Conversely over this contractible
+parameter neighborhood a given topological covering of the
+complement of the moving sections carries the unique complex
+structure making it locally biholomorphic there. At a moving
+branch value the equation $z^e=w-b_i$ fills it over the
+parameter space. These constructions give the claimed local
+description. They apply to isomorphism classes even when
+deck transformations prevent a universal family on the
+coarse space.
+\end{proof}
+
+For example, take $D=\PP^1$, $d=3$ and four specified
+simple branch values. The representation consists of four
+transpositions in $S_3$ with product one. Any first three
+determine the fourth, because every odd permutation of
+three letters is a transposition. Discard the three
+constant choices. Two distinct transpositions already
+generate $S_3$, whose centralizer in $S_3$ is trivial.
+There are therefore $(3^3-3)/6=4$ isomorphism classes.
+Riemann--Hurwitz gives genus zero for every source.
+
+In general a simple branch value has a transposition as
+its monodromy.
+For a simply branched cover $C\to\PP^1$, Riemann--Hurwitz
+gives $s=2g(C)+2d-2$. The branch morphism\ix{branch morphism}
+has a finite fiber on the open of distinct values, whereas
+the pullback on rational cohomology of the target remembers
+only the degree for fixed $C$. This is a direct comparison
+between a cohomological observation and an observation made
+on the target of a cover.
+
+\topic{5}
+\roadmap{How large can a space of maps with a fixed pullback be as its source varies?}
+{First test whether a finite list of schemes suffices, using
+first jets to detect finite group actions. For a numerical
+bound restrict to a curve. We use two different sets of
+equations on the curve to control multiplicities and topology.}
+
+
+\subsection*{A finite list of possible fiber schemes}
+
+The following arguments are independent of the construction
+of Hurwitz spaces. On a first reading it suffices to see why
+first jets occur in the proof of Theorem~\ref{txt:jetstable}.
+The two estimates that follow it can be read after
+Chapter~\ref{ch:20}.
+
+Can one recognize a finite list of possible schemes using
+only bounds on dimensions and numbers of components? This
+would fail for arbitrary schemes. For example the schemes
+$\operatorname{Spec}\CC[t]/(t^a)$, $a\ge2$, all have one point
+and one tangent direction. Our advantage will be that
+pullback fibres compare by fixed loci of finite groups. Fix a smooth projective target $Y$ and
+allow every surjection $f:X\to Y$ from a normal projective
+variety. Give $R_f$ its structure as a union of connected
+components of the scheme of maps with fixed endpoints.
+Consider the first jet scheme\ix{first jet scheme}
+\[
+              J_1 Z=\Mor(\operatorname{Spec}
+                              \CC[\epsilon]/(\epsilon^2),Z)
+\]
+of a finite type scheme $Z$. Its closed points record a
+point of $Z$ together with a tangent vector there. An
+embedding of closed subschemes induces a closed embedding
+of first jet schemes by equating both coefficients in
+each defining equation. For a hypersurface $P(x)=0$ the
+equations are $P(x)=0$ and $\sum_i P_{x_i}(x)v_i=0$.
+
+\begin{theorem}\label{txt:jetstable}
+The schemes $R_f$ have only finitely many isomorphism
+types if and only if the dimensions and the numbers of
+irreducible components of $J_1 R_f$ are uniformly bounded.
+In checking these bounds it suffices to take finite
+Galois covers of $Y$, allowing ramification.
+\end{theorem}
+\begin{proof}
+\emph{Compare the schemes.}
+For any finite extension $L$ of $\CC(Y)$ in a fixed algebraic
+closure write $Y_L$ for the normalization of $Y$ in $L$.
+Write $R_L$ for the pullback fibre of the finite map
+$Y_L\to Y$. Suppose for now that $L/\CC(Y)$ is Galois. If $E\subset L$ is an
+intermediate field, the fixed scheme for the action of
+$\operatorname{Gal}(L/E)$ on $R_L$ is $R_E$. Indeed
+invariant morphisms descend through the finite quotient,
+also after base change by any parameter scheme over
+$\CC$. On affine charts this follows from the invariants
+of the coordinate ring, and in general from the quotient
+topology and gluing. Equality of pullbacks can be checked
+upstairs by injectivity for a finite group quotient. Thus
+the transition maps between the $R_L$ are closed immersions.
+
+\emph{Find a stationary support.}
+Assume the bounds on the first jet schemes. Record the
+numbers of their irreducible components by dimension,
+starting with the largest possible dimension and working
+downwards. A strict inclusion of closed supports increases
+this vector in lexicographic order. To check it, first
+match all the top-dimensional components. Whenever the
+numbers agree in a dimension, the components in it must
+coincide, since the larger ones already matched cannot
+contain any remaining component of the smaller support.
+There are only finitely many vectors by hypothesis.
+Choose a field $E$ realizing a maximum among Galois
+extensions. For every Galois $L$ containing $E$, all
+closed points of $J_1 R_L$ come from $J_1 R_E$.
+
+\emph{Recover the local rings.}
+The group $\operatorname{Gal}(L/E)$ now fixes each
+closed point of $R_L$ and acts trivially on its tangent
+space. At that point it acts trivially on the associated
+graded algebra of the local ring, which is generated
+in degree one. Hence on every quotient by a power of
+the maximal ideal each element is unipotent. It also
+has finite order, so in characteristic zero it is the
+identity. The intersection of all the powers is zero.
+It follows that the fixed scheme is the entire scheme,
+giving $R_E=R_L$ even in the presence of nilpotents.
+
+\emph{Return to all sources.}
+Take any finite extension $F$ of $\CC(Y)$ and choose a
+Galois $L$ containing $E$ and $F$. Then $R_F$ is the fixed
+scheme of a subgroup of $\operatorname{Gal}(E/\CC(Y))$
+acting on $R_E$, by restricting the action of
+$\operatorname{Gal}(L/F)$. There are only finitely many
+such subgroups. For a general surjection reduce to its
+finite Stein factor. The reduction holds for schemes of
+maps in this fiber. Indeed each map contracts the same
+curves by the ample class test, so is constant on the
+connected fibers of the Stein contraction. Descent in
+families follows from the quotient topology of the proper
+surjection and the equality of the direct image of the
+structure sheaf with the structure sheaf of the Stein
+space. This equality persists on taking a product with
+a parameter scheme by flat base change over $\CC$.
+Equality of pullbacks descends by the weight argument
+of Chapter~\ref{ch:16}. This proves sufficiency.
+Necessity follows by taking first jets of the finite
+list.
+\end{proof}
+
+If only reductions are required, use the same argument
+on $R_L$ itself up to stabilization of closed points.
+The resulting condition is equivalent to the bound on
+$J_\infty(Y)$ of Chapter~\ref{ch:7}, since a finite list
+of maps is defined on a common normal cover and its joint
+degree measures the field it generates. See
+\supp{cor:redcriterion} and \supp{cor:wholecriterion}
+for the precise statements on normal targets and the
+least field needed for the whole scheme.
+
+\subsection*{Cutting the source down to a curve}
+
+How can one bound the number of components, counting
+their generic multiplicities, when the schemes vary? We
+will restrict maps to one curve without changing the
+local rings of the space of maps. The degree of a
+restriction is computable. The genus of the curve can
+be arbitrarily large and must disappear from the estimate.
+
+\begin{theorem}\label{txt:slicemaps}
+Let $X$ be normal projective over $\CC$ and
+$Y\subset\PP^N$ projective with defining equations
+of degrees at most $r$, where $r\ge2$. Given a
+nonconstant $f:X\to Y$ let $X\to S\xrightarrow{u}Y$
+be its Stein factorization. Put
+\[
+    k=\dim S,\qquad L=u^*\cO_Y(1),\qquad b=L^k,\qquad
+                 m=\max(4,r+1).
+\]
+The maps with the same numerical hyperplane pullback
+as $f$ form a scheme isomorphic to an open subscheme of
+$\Mor_{\delta}(C,Y)$ for a smooth projective curve $C$,
+where $\delta=m^{k-1}b$ denotes the hyperplane degree on
+$C$. The number of irreducible
+components, counting each with the length at its generic
+point, in the original scheme of maps is at most
+\[
+                    r^{\,2(N+1)(\delta+2)-1}.
+\]
+This also holds on a pullback fiber specified by rational
+cohomology.\ix{restriction of maps to a curve}
+\end{theorem}
+
+\begin{proof}
+Work on $S$ by the contraction argument above. We need
+two steps, one for restrictions and one for curves.
+
+\emph{Restriction.} When $\dim S\ge2$ take a general
+$D\in|L^m|$. It is normal and integral by Bertini and
+connectedness. On the normal variety $S$ one has
+$H^1(S,P^{-1})=0$ for any ample $P$. Indeed the group
+injects into the corresponding group on a resolution,
+where vanishing follows from Kawamata--Viehweg and
+duality \cite{cor:kv}. Applied with $P=L^m$ this
+gives the required connectedness.
+
+For a map $v$ in our scheme put $M=v^*\cO_Y(1)$.
+With $T$ the tangent bundle of $\PP^N$, the Euler
+sequence and exterior powers give
+\[
+   0\to T\to\cO(2)^{\binom{N+1}{2}}
+                 \to\bigwedge^2 T\to0,\qquad
+   \bigwedge^2 T\hookrightarrow\cO(3)^{\binom{N+1}{3}} .
+\]
+Pull back and twist by $L^{-m}$. The terms from
+$\cO(2)$ and $\cO(3)$ are anti-ample line bundles
+in each summand, since $M\equiv L$. The resulting
+vanishings give
+\[
+              H^i(S,v^*T(-D))=0\quad(i=0,1).
+\]
+Prescribing a lift on $D$ in a small extension changes
+the difference sheaf in Theorem~\ref{txt:small} to
+$v^*T(-D)$ tensored with the extension kernel. Thus an
+infinitesimal lift on $D$ extends uniquely to $S$ as a
+map to projective space. For an equation of $Y$ of
+degree $i\le r$, the error of this lift lies in
+$H^0(S,M^i(-D))$ tensored with the same kernel. It
+vanishes because $m>r$. Restriction is therefore
+\'etale, even for singular $Y$. Two maps agreeing on
+$D$ agree everywhere by taking cross-products of their
+coordinates, since $M_1\otimes M_2(-D)$ is anti-ample.
+An étale map between schemes locally of finite type over
+$\CC$ that is injective on closed points is an open immersion.
+Indeed the complement of its diagonal in the fibre product is
+open and would have a closed point if nonempty. The map is
+therefore an étale monomorphism. Repeat until reaching
+a smooth curve, increasing the degree by a factor of
+$m$ at each cut.
+
+\emph{Curves.} Write $g$ for the genus of $C$.
+The degree fixes the Hilbert polynomial of a graph,
+so there are finitely many components before any
+estimate. Choose one map from the open part of each
+component off the others. Take a general bundle $A$ of
+degree $g+1+\delta$. Then $h^0(A)=\delta+2$ and for
+each chosen map $v$ the line bundle
+$B=A\otimes(v^*\cO_Y(1))^{-1}$ has two sections forming
+a basis without a common zero. Indeed $B$ is general
+of degree $g+1$. Failure of $H^1(B(-x))=0$ at some $x$
+would present $K_C\otimes B^{-1}(x)$ by an effective
+divisor of degree $g-2$, giving at most $g-1$
+parameters. The same properties hold near each chosen
+map by base change.
+
+Multiply the coordinates of $v$ by the two basis
+sections of $B$. This gives a matrix of two rows and
+$N+1$ columns of sections of $A$. Impose vanishing of
+all minors of size two and the equations of $Y$ on
+each row. Require no common zero of all entries.
+These conditions recover $v$ by gluing the rows where
+they are defined, including over Artin rings. Up to
+one common scalar the matrices lie in a projective
+space of dimension $2(N+1)(\delta+2)-1$. Near the
+chosen maps their space is open in a projective
+bundle, since the two multipliers vary in a locally
+free space of sections. Thus each generic length is
+preserved. The equations have degrees at most $r$,
+so the claimed bound follows by B\'ezout with
+multiplicities. For a proof allowing components of
+different dimensions see \supp{cor:bezlength}.
+\end{proof}
+
+Take $S=Y=\PP^2$ and $L=\cO(1)$.
+A family of invertible matrices can limit to a matrix
+of rank two whose kernel point lies off the chosen
+smooth quartic. Its restriction to the quartic is still
+a map of degree four. It cannot extend as a map in the
+numerical class of the identity, since such maps are
+automorphisms and the new image lies on a line. The
+open immersion in the theorem can miss points in the
+same connected component.
+
+\subsection*{Equations that retain the topology}
+
+An open immersion suffices to bound generic lengths, but
+taking an open set can increase a Betti number. Deleting
+many points from a projective line is the simplest warning.
+Here is a way of keeping the open condition under control
+in the curve calculation. Write $b_c$ for the sum of the
+dimensions of compactly supported rational cohomology.
+We still work over $\CC$.
+
+\begin{proposition}\label{txt:curveaffine}
+Let $C$ be a smooth projective connected curve and let
+$Y\subseteq\PP^N$ have equations of degrees at most
+$r\ge2$. For the scheme $V$ of all maps $C\to Y$ of
+degree at most $\delta$ put
+\[
+             d=2\big((N+1)^2-1\big)(3\delta+2).
+\]
+There is a torsor under a vector bundle on $V$ which is
+an open and closed part of a closed subscheme of
+$\mathbb A^d$ defined by equations of degrees at most $r$.
+In particular
+\[
+                    b_c(V)\le 3(24r+12)^d .
+\]
+\end{proposition}
+\begin{proof}
+Write $g$ for the genus and put $l=3\delta+2$. Choose a
+general $A$ of degree $g-1+l$. For every effective $M$
+of degree $e\le\delta$ we have simultaneously
+\[
+               H^1(C,A\otimes M^{-j})=0\quad(j=1,2).
+\]
+Indeed failure would express $A$ as
+$K_C\otimes M^j(-D)$ with $D$ effective of degree
+$g-1-l+je$. Such bundles vary in dimension at most
+$e+g-1-l+je<g$. There are finitely many choices of
+$e,j$. The same count with $H^1(A(-x))$ shows that $A$
+is generated, and $h^0(A)=l$.
+
+Fix two generating sections $t_1,t_2$ of $A$.
+For $a=1,2$ take a square matrix
+$X_a=(X_{aji})_{0\le j,i\le N}$ of sections of $A$.
+Prescribe its trace\ix{trace equations} by
+$\sum_i X_{aii}=t_a$. This leaves the indicated
+$d$ scalar variables. Impose all two-row minors with
+rows taken from either matrix, including pairs from
+different matrices. Impose the equations of $Y$ on
+each row. These are affine equations of degrees at
+most $r$ after choosing bases in the powers of $A$.
+At every point one of the two traces is a unit in a
+local frame. Hence some entry is a unit and the rows
+define a map, also in families. Restrict to the open
+and closed union of degrees at most $\delta$.
+
+For a resulting map $v$ put $M=v^*\cO_Y(1)$ and let
+$s_0,\ldots,s_N$ be its coordinate sections. The rows
+have the unique form $X_{aji}=h_{aj}s_i$, where
+$h_{aj}\in H^0(A\otimes M^{-1})$. For each $a$ we have
+to solve the linear equation
+\[
+                        \sum_j h_{aj}s_j=t_a.
+\]
+The coefficient map is onto. Choose two linear
+combinations generating $M$ and use the exact sequence
+\[
+ 0\to A\otimes M^{-2}\to(A\otimes M^{-1})^{\oplus 2}
+                                       \to A\to0 .
+\]
+The vanishings give surjectivity, local freeness and
+base change for this calculation on $V$. Thus the
+choices form a torsor under two copies of the kernel
+bundle. Compactly supported cohomology of an affine
+space bundle of rank $b$ differs by a shift of $2b$
+and a Tate twist, seen on trivializing opens using
+the complex orientation. The rank can vary by connected
+component. The bound now follows from the affine
+estimate of Wan and Zhang \cite[Corollary 1.1.4]{cor:wz}.
+\end{proof}
+
+There are two reasons for using a matrix with prescribed
+trace. The minors force the rows to give a common projective
+point. The trace conditions force at least one row to be
+defined at every point of $C$. Thus deleting a locus of base
+points is unnecessary. This proof uses the degree of the line
+bundle $A$ to absorb the genus. Its number of sections, the quantity
+entering the estimate, is independent of the genus.
+For singular integral curves one needs a replacement
+for the count by effective divisors when the dualizing
+sheaf is not invertible. See \supp{gen:traceaux} and
+\supp{gen:tracebetti}.
+
+In higher dimension there are two issues. A curve may
+see all maps yet have deformations that do not extend.
+And one must still specify the open where the recovered
+coordinates generate. Retaining a finite neighborhood of
+the curve makes each additional lifting step linear in
+the new unknowns. For an integral projective $k$-fold
+with ample generated $L$ of volume $b=L^k$, the resulting
+bounds for both total Betti numbers and generic lengths
+are $\exp(O(b\log(b+2)))$ on the locus
+$L^{k-1}v^*\cO_Y(1)\le c b$ for fixed $k,N,r,c$.
+The two arguments are given separately in
+\supp{cor:jetbetti} and \supp{gen:normjetmu}.
+
+\begin{problems}
+\item\worked{18.1} Describe the stabilizer of $z\mapsto z^d$ for independent
+projective changes on its two ends. Compute its dimension and
+its number of connected components when $d\ge2$.
+\item\label{problem:18.2} For conjugation, prove that the fixed points of each
+iterate are preserved as schemes. Explain why this gives
+information even when the first fixed points coalesce.
+\item\label{problem:18.3} Classify double covers of $\PP^1$ with a fixed ordered
+set of $s>0$ simple branch points. Calculate the stabilizer
+and the genus whenever such a cover exists.
+\item\label{problem:18.4} Let $F$ act faithfully and let $C$ and $N$ be the
+centralizer and normalizer of its image. Relate $N/C$ to
+$\operatorname{Aut}(F)$ and give a condition for the map to
+be surjective.
+\item\label{problem:18.5} For the constant maps in Proposition~\ref{txt:curveaffine}
+identify the base of the torsor and compute its rank.
+How many degrees does the compactly supported cohomology
+of this part shift?
+
+\end{problems}
+\hint{1}{Each of the two changes of frame preserves
+$\{0,\infty\}$ as a set. Write the source change as
+$z\mapsto a z$ or $z\mapsto a/z$. The commuting square
+determines the target change.}
+\reading{For quotients and marked actions see
+\cite{gen:moduli,Li}. For Hurwitz spaces and the passage
+from monodromy to algebraic families see \cite{t:romagny}.
+For the estimates in the last section it is useful to compare
+the two presentations by matrices in \supp{cor:bezlength}
+and \supp{gen:tracebetti}.
+The distinction between a moduli question and an equation
+on a prescribed finite diagram is developed in \supp{gen:group}.}

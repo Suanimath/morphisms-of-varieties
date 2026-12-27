@@ -1,0 +1,335 @@
+\section{The elliptic quotients of the source and jets into surfaces}
+\label{pt:surface-jet-section}
+\roadmap{For which fixed sources is there a single order that works
+for every smooth projective surface without rational curves?}
+{On a surface of general type the maps in families sweeping out the
+surface have bounded degree. Differentiating an equality of jets
+compares these families even with isolated maps of unbounded degree.
+The only other moving maps have elliptic image. Their comparison
+reduces to maps from finitely many individual elliptic curves.}
+
+Work over $\mathbb C$. For an integral variety $X$ of positive
+dimension and a projective target $Y$ without rational curves, let
+$j(X,Y)\in\mathbb Z_{\ge0}\cup\{\infty\}$ be the least order at which
+a jet at a very general point distinguishes all rational maps
+$X\dashrightarrow Y$, or infinity if no order works.
+We may replace $X$ by a smooth projective model and test morphisms
+there, by extension and restriction to a common open. For an elliptic
+curve $E$ any order that works at one point works at every point
+by translations. Let $\mathcal E(X)$ consist of one representative
+of each isogeny class of elliptic quotients of the Albanese variety
+of a smooth projective model. This is a finite list by complete
+reducibility.
+
+\begin{theorem}[Reduction to elliptic sources]\label{pt:elliptic-reduction}
+For any projective surface $Y$ without rational curves, including
+singular and nonnormal surfaces,
+\[
+       j(X,Y)<\infty
+       \quad\Longleftrightarrow\quad
+       j(E,Y)<\infty\quad\text{for every }E\in\mathcal E(X).
+\]
+If the smooth model of $Y$ has Kodaira dimension less than two, the
+left side always holds. It also holds for a general type model of
+irregularity at least two.
+\end{theorem}
+
+\begin{theorem}[A bound independent of the smooth surface]
+\label{pt:uniform-surface-order}
+There is a finite integer $Q(X)$ such that $j(X,Y)\le Q(X)$ for
+every smooth projective surface $Y$ without rational curves if
+and only if $\mathcal E(X)$ is empty. The exceptional set of
+source points may depend on $Y$. For a smooth projective curve of
+genus $g\ge2$ without an elliptic quotient one may take
+$20(g-1)+1$.
+\end{theorem}
+
+\subsection{A bounded family against arbitrary isolated maps}
+
+On a smooth projective $X$ of dimension $a$ choose a very ample
+bundle $B$. Embed $Y$ in $\mathbb P^M$ by a very ample bundle $H$
+and put $\deg f=(f^*H\cdot B^{a-1})$. A nonzero section of a line
+bundle of $B$-degree $d$ has order at most $d$ at any point.
+Intersect its divisor with $a-1$ general hyperplanes through the
+point, obtaining a curve smooth there and meeting the divisor
+properly. In particular, for distinct maps of degrees $d,e$,
+some coordinate minor on the product of their projective spaces
+pulls back to a nonzero section of degree $d+e$. Order $d+e$
+distinguishes these maps at every point.
+
+\begin{lemma}\label{pt:moving-against-fixed}
+For any fixed map $h:X\to\mathbb P^M$, all distinct maps $f$ with
+$\deg f\le D$ have jets different from $h$ through order $2D+1$
+at a very general point. The order is independent of $\deg h$.
+One tuple of exceptional closed sets works for countably many $h$.
+\end{lemma}
+\begin{proof}
+Work on one reduced irreducible parameter in the scheme of
+morphisms, with universal map $F(s,x)=f_s(x)$. The degree is
+constant on this parameter. Suppose an irreducible incidence
+of $q$-jet equality with $h$, for $f_s\ne h$, dominates $X$.
+Its parameter image has positive dimension, since a fixed
+distinct map cannot agree on a dense set. At a general point
+of the incidence pick a tangent vector $(v,w)$ with $v\ne0$,
+by generic smoothness for the projection to its parameter image.
+
+In local coordinates at the input and in an affine target chart
+the equations are
+$\partial_x^\alpha(F-h)=0$ for $|\alpha|\le q$.
+Differentiate the equations for $|\alpha|<q$ in direction $(v,w)$.
+All terms in the $w$ direction already vanish by the original
+equations. Thus the parameter derivative in direction $v$
+vanishes to order at least $q$ at that input. It is a nonzero
+section of $f_s^*T_{\mathbb P^M}$ by the tangent description of
+the scheme of morphisms. The Euler sequence gives an injection
+\[
+               T_{\mathbb P^M}\longrightarrow
+                    \mathcal O_{\mathbb P^M}(2)^{\binom{M+1}{2}}
+\]
+by wedging a tangent lift with the homogeneous coordinate vector.
+Hence a nonzero section of degree $2\deg f_s$ vanishes to order
+at least $q$. This is impossible if $q=2D+1$. There are countably
+many components of the scheme of morphisms and finitely many
+incidence components on each. Exclude their image closures.
+\end{proof}
+
+\subsection{Which maps can move with unbounded degree?}
+
+Assume the smooth projective model $\pi:\widehat Y\to Y$ is of
+general type. Choose $\ell>0$ such that
+$\ell K_{\widehat Y}-\pi^*H$ is effective. Choose a globally
+generated line bundle $L$ on $X$ such that both
+$T_X\otimes L$ and $\bigwedge^2T_X\otimes L$ are globally
+generated, with $\mu=(L\cdot B^{a-1})>0$. Put $D=\ell\mu$.
+
+\begin{lemma}\label{pt:surface-movers}
+Every map in an irreducible family $S\times X\to Y$ whose joint
+image is dense has degree at most $D$. Apart from a countable
+set of maps, all nonconstant maps are either of degree at most
+$D$ with image a curve of geometric genus at least two, or have
+image a curve of geometric genus one. The elliptic images occurring
+for this $X$ form a countable set of curves.
+\end{lemma}
+\begin{proof}
+On $S_{\rm reg}\times X$ the rational lift of the joint map $F$
+to $\widehat Y$ is defined outside codimension at least two.
+Pull back the inclusion $\pi^*H\hookrightarrow\ell K_{\widehat Y}$
+and use the top differential of this dominant lift. The resulting
+nonzero homomorphism
+\[
+          F^*H\longrightarrow
+                 (\Omega^2_{S_{\rm reg}\times X})^{\otimes\ell}
+\]
+extends across the omitted set. Restriction to a general $s$
+remains nonzero, and the target on the slice embeds into a sum
+of copies of $L^\ell$ by the choice of $L$. This proves the
+degree bound on a general slice and hence on the whole family.
+
+Dominant maps to $Y$ are finite in number by Kobayashi--Ochiai
+\cite{cor:ko} on a smooth model. A family with joint image in a
+fixed curve of geometric genus at least two has only finitely
+many nonconstant members, by normalization and the same theorem
+for the curve. Apply these observations to the countably many
+irreducible components of the scheme of morphisms. No rational
+image is possible.
+
+Every elliptic image occurring here is also the image of some
+$E\in\mathcal E(X)$, by normalization and an isogeny. No family
+from a fixed $E$ can sweep out $Y$ by nonconstant maps. Indeed
+the first argument would work with $L=\mathcal O_E$ and give
+degree zero. Thus each component for that source gives at most
+one such curve.
+\end{proof}
+
+\subsection{Comparing a moving curve with an elliptic image}
+
+Write $M_E=\max_{E\in\mathcal E(X)}j(E,Y)$, taking zero for the
+empty list. The lower bound $j(X,Y)\ge M_E$ follows by composing
+with a nonconstant map $X\to E$ and pulling back the jets.
+Assume $M_E<\infty$.
+
+We first compare a map $f$ of degree at most $D$ onto a curve
+of geometric genus at least two with an arbitrary map
+$\alpha(u+t)$ onto an elliptic image. Here $\alpha:E'\to Y$
+normalizes this image, $u:X\to E'$ is a based nonconstant map,
+and $t\in E'$ varies. We allow $\alpha$ to be ramified. The
+choices of $\alpha,u$ up to translation are countable, by
+Lemma~\ref{pt:surface-movers} and the Albanese property.
+The degree of $f(X)$ in $\mathbb P^M$ is at most $D$, by taking
+a general complete intersection curve on $X$.
+
+For any integral curve of degree at most $D$ and any point
+outside it, a hypersurface of degree $D$ contains the curve and
+misses the point. One may project to a plane from a general
+centre, ensuring that the fibre of the given point misses the
+curve, and pull back the plane equation, increasing the degree
+if necessary. Restrict the degree-$D$ equations to $E'$ via
+$\alpha$. Their span has dimension at most
+$R=\binom{M+D}{D}$. By Lemma~\ref{sj:wronskian}, after a rational
+trivialization, off a finite subset of $E'$ no nonzero restriction
+can vanish to order $R$. Exclude from $X$ the critical loci of
+the countably many $u$.
+
+Suppose the two maps agree through order
+$q\ge\max\{R-1,D^2\}$. Apply a degree-$D$ equation containing
+$f(X)$ and missing a point of $\alpha(E')$. Since $u$ is smooth
+at the input, this forces $p=u(x)+t$ to lie in the finite
+exceptional set. Fix $\alpha,u,p$. Two such coincidences at
+possibly different inputs $x_1,x_2$, with maps $f_1,f_2$, must
+have $f_1(X)=f_2(X)$. Otherwise take a degree-$D$ equation
+containing $f_1(X)$ but missing a point of $f_2(X)$. The first
+coincidence gives order at least $q+1$ for its restriction to
+$E'$ at $p$, and the second gives order at least $q+1$ for its
+nonzero pullback by $f_2$ at $x_2$. The latter has degree at
+most $D^2$. For the one possible image, there are only finitely
+many nonconstant $f$ by normalization and \cite{cor:ko}. Their
+inverse images of $\alpha(p)$ are proper closed subsets. This
+excludes all the coincidences at a very general input.
+
+A fixed nonconstant map from the countable exceptional set of
+Lemma~\ref{pt:surface-movers} with nonelliptic image misses the
+generic point test against every elliptic image already by values.
+Indeed the inverse image of each such curve is proper. Constants
+are separated from nonconstant elliptic maps by order $M_E$,
+since $u$ is smooth at the input and an isogeny from a representative
+of the isogeny class is \'etale.
+
+\subsection{Two elliptic images}
+
+Consider $\alpha(u+t)$ and $\beta(v+s)$ with the same conventions.
+At a common smooth point of the same image curve the normalization
+is an isomorphism. Use the same normalization for the two maps.
+Equality of first jets forces the based maps $u,v$ to be equal
+at the level of differentials everywhere, since at a very general
+input every nonconstant based difference has nonzero differential.
+A single value now gives equality.
+
+For distinct image curves, or above a singular point of one
+common curve, there are only finitely many pairs of points $p,p'$
+on the chosen normalizations with the given kind of coincidence.
+Use local additive coordinates on the elliptic curves and an
+affine chart of $\mathbb P^M$. The first nonconstant terms of
+the two normalizations have orders at most $M_E$, by comparison
+with constants after \'etale isogenies. At a common jet through
+order at least $M_E$, those orders must be equal, say $e$, and
+the leading terms satisfy
+\[
+              c\otimes\omega_x^{\,e}=d\otimes\eta_x^{\,e}.
+\]
+Here $c,d$ are nonzero constant vectors determined by the two
+branches, and $\omega,\eta$ are pullbacks by $u,v$ of the
+chosen invariant differentials. These forms do not vanish at
+the test point. Since the possible data are countable, equality
+at a very general point implies equality as global sections.
+Thus $\omega$ and $\eta$ are proportional over $\mathbb C$.
+
+The image of the homomorphism from $\operatorname{Alb}(X)$
+induced by $(u,v)$ is therefore an elliptic curve $E''$, since
+the pullback of invariant one-forms by the Albanese map is an
+isomorphism. Both maps to $Y$ factor through $X\to E''$,
+which is smooth at the test point. Equal jets descend to $E''$
+by a local section, and then pull back along an \'etale isogeny
+from the chosen representative. Order $M_E$ implies equality.
+
+Combining these comparisons, the coordinate minors for maps of
+bounded degree, and Lemma~\ref{pt:moving-against-fixed}, gives
+\[
+     M_E\le j(X,Y)\le
+       \max\{M_E,\,2D+1,\,D^2,\,\tbinom{M+D}{D}-1\}.
+\]
+If $\mathcal E(X)$ is empty, the last two terms on the right
+are unnecessary. This proves the reduction for general type
+models.
+
+\subsection{Other surface models and uniformity}
+
+\begin{lemma}\label{pt:covered-strata}
+Suppose a projective target $Y$ admits a finite list of maps
+$B_i\to Y$ with $B_i$ closed subvarieties of abelian varieties
+$A_i$. Assume every map from a smooth projective $X$ lifts
+through some $B_i$ after a connected finite \'etale cover of $X$
+of degree at most a fixed integer. Then an order depending on
+this data and $X$ distinguishes all maps at every point of $X$.
+\end{lemma}
+\begin{proof}
+For a pair pass to a connected component of the product of
+the two covers over $X$. There are only finitely many possible
+covers up to isomorphism by the degree bound, finite generation
+of the topological fundamental group and \cite{cor:ret}. Apply
+Lemma~\ref{sj:allcontact} to each such cover and to the closed
+subscheme $B_i\times_Y B_j\subset A_i\times A_j$. Equality of
+jets in $Y$ implies precisely the needed contact for the paired
+lift at a point above the input. Take the maximum of these
+finitely many orders and descend equality by surjectivity.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:elliptic-reduction}]
+First suppose the smooth model has Kodaira dimension below two.
+The normalization of $Y$ still contains no rational curve.
+Its resolution factors through a morphism from a smooth minimal
+surface $S$, since rational exceptional curves are contracted.
+A ruled model is impossible. If $\kappa=0$, the K3 and Enriques
+cases are impossible too. By Chen, Gounelas and Liedtke
+\cite[Theorem~A]{pt:k3-curves}, a projective K3 surface contains
+infinitely many rational curves. The same holds for an Enriques
+surface by its finite K3 cover. Only finitely many curves can
+be contracted by a birational morphism of surfaces. Abelian and
+bielliptic surfaces have finite \'etale covers by abelian surfaces.
+
+If $\kappa=1$, all fibres of the minimal elliptic fibration are
+multiples of smooth elliptic curves. Otherwise Kodaira's fibre
+classification gives a fibre supported on rational curves.
+It would be entirely contracted, impossible since all fibres
+have the same positive degree against the pullback of a polarization
+of $Y$. Thus $e(S)=0$ and $\chi(\mathcal O_S)=0$ by Noether's
+formula, so $S$ has a finite \'etale cover by a product of an
+elliptic curve and a curve of genus at least two
+\cite[Lemma~1.1]{srf:CFGLS}.
+
+These covers have no curves of negative self-intersection.
+On a product with an elliptic curve a curve moves by translation
+or is a fibre, and on an abelian surface every curve moves.
+Pulling back a negative curve by a finite \'etale cover would
+give a negative effective divisor. Hence $S$ is the normalization
+of $Y$ by negativity of exceptional curves. Maps not contained
+in the nonnormal locus lift to this normalization. For the
+remaining maps use the normalizations of the finitely many
+curves in that locus, all of positive genus, and a finite number
+of points if needed. The curves embed in their Jacobians and
+the product cover above embeds in an abelian variety as well.
+Lemma~\ref{pt:covered-strata} applies.
+
+Finally, for a general type model of irregularity at least two
+there are only finitely many elliptic image curves on a smooth
+minimal model by Lu \cite{pt:lu}. The same holds on $Y$.
+Away from the nonnormal locus these curves have elliptic strict
+transforms, and the nonnormal locus adds at most finitely many.
+Every nonconstant map from an elliptic curve factors through
+one of the elliptic normalizations, by Riemann--Hurwitz.
+Lemma~\ref{pt:covered-strata} on this finite union, with the
+constant maps into its complement separated already by values,
+gives $j(E,Y)<\infty$ for every elliptic curve $E$. The general
+type case proved above completes the argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pt:uniform-surface-order}]
+When $Y$ is smooth of Kodaira dimension less than two, it has
+a finite \'etale cover embedded in an abelian variety as just
+proved. Order one at a very general point suffices by
+Corollary~\ref{sj:etale} and the unramified case of
+Theorem~\ref{sj:main}.
+
+For a smooth general type target the absence of rational curves
+ensures minimality and excludes all curves contracted by the
+canonical map to the canonical model. Thus $K_Y$ is ample and
+$H=5K_Y$ is very ample by Bombieri's main theorem
+\cite{cor:bomb}. We may take $\ell=5$. If $\mathcal E(X)$
+is empty, the preceding bound reduces to $10\mu+1$, with $\mu$
+depending only on $X$. On a curve of genus $g\ge2$ use
+$L=K_X$, so that $\mu=2g-2$.
+
+Conversely, given a nonconstant map to an elliptic curve $E$
+on a smooth model, Theorem~\ref{sj:surface} supplies smooth
+targets with $j(E,Y)$ arbitrarily large. The lower bound
+$j(X,Y)\ge j(E,Y)$ proves necessity.
+\end{proof}

@@ -1,0 +1,249 @@
+\section{The scheme of additive factorizations}
+\label{cor:lrscheme}
+\roadmap{Which normalized additive factorizations are isolated in the full composition fibre, and what is their scheme length?}
+{We compute the differential in coefficient coordinates and identify the full fibre with a Grassmannian open defined by Frobenius stability. Over Artinian rings the bijective part of a stable plane stays fixed. A finite free graph equation reduces the remaining multiplicity to the nilpotent block, where deformation to a bijective operator gives a Gaussian coefficient.}
+
+The preceding component counts refer to geometric points
+or reduced varieties. We now retain the equations defining
+the scheme fibre of the composition map
+\begin{equation}\label{cor:lrcompositionmap}
+  \mathcal A_u\times\mathcal A_v\longrightarrow
+      \mathcal A_{u+v},\qquad (P,Q)\longmapsto Q(P).
+\end{equation}
+Both spaces have dimension $nC$. We keep the notation of
+Lemma~\ref{cor:lrframe}, so $A=nu$, $B=nv$, $C=A+B$.
+This section concerns the normalized additive coefficient
+spaces throughout, even where their geometric points account
+for all the projective factorizations of a specified type.
+
+\subsection{The first-order calculation}
+
+At a first-order deformation, every higher Frobenius term
+annihilates the variation of the inner map. This asymmetry
+makes a separable outer factor much more rigid than a
+separable inner one.
+
+Write $Q_0$ for the matrix of ordinary linear terms of $Q$.
+A first-order variation of the coefficient arrays gives
+\[
+                    \dot Q(P)+Q_0\dot P .
+\]
+Indeed all higher Frobenius powers kill the variation of $P$.
+If $\dot Q$ is nonzero then $\dot Q(P)$ has degree at least
+$p^u$ by the leading terms of $P$. The other summand has
+degree less than $p^u$ or is zero. Hence the kernel is given
+by $\dot Q=0$ and by asking that every coefficient vector of
+$\dot P$ belong to $\ker Q_0$. The dimension of $\ker Q_0$
+is $b'_1$ by the differential rank of the second map.
+There are $nu=A$ independent coefficient vectors in
+$\dot P$. Thus the tangent dimension of the full fibre is
+\begin{equation}\label{cor:lrtangent}
+                            A b'_1 .
+\end{equation}
+In fact the Jacobian determinant of the composition map is
+$\pm(\det Q_0)^A$. Order the output coefficients by iterate
+order. In orders at least $u$ the contributions of $\dot Q$
+form a triangular system with identity diagonal blocks, while
+the lower orders give $A$ copies of $Q_0$ on the inner
+variations. For $u>0$ the composition map is \'etale at this pair
+exactly when $Q$ is separable, by the Jacobian criterion on
+the two affine spaces. If $P$ is separable and $Q$ is
+inseparable, the point is isolated in the fibre because
+separability of $P$ is open and the count in
+Theorem~\ref{cor:lrfactors} is finite. Its tangent space
+already proves nonreducedness for $u>0$.
+
+\subsection{Stable subspaces as a scheme}
+
+Tangent dimension cannot distinguish a positive-dimensional
+component from an isolated multiple point. To compute local
+lengths we first check the frame correspondence over arbitrary
+coefficient rings.
+
+Let $T$ be the companion operator for $R$ and $z$ its
+distinguished frame. Let $\mathcal S$ be the tautological
+bundle on $\operatorname{Gr}(B,V)$ and $\mathcal Q$ its
+quotient bundle. Use a basis of $V$ and let $F$ denote
+absolute Frobenius on the Grassmannian. The matrix of $T$
+gives a linear map from the Frobenius pullback of the
+constant bundle to the constant bundle. Put
+\[
+      \mathcal Z_T=Z\bigl(F^*\mathcal S
+                        \longrightarrow V\otimes\mathcal O
+                        \longrightarrow \mathcal Q\bigr).
+\]
+This is the scheme of stable subbundles, given by $AB$
+equations locally on a smooth variety of dimension $AB$.
+For a test algebra the matrix acts on column vectors after
+entrywise $p$-th powers.
+
+\begin{lemma}\label{cor:lrschopen}
+The scheme fibre of \eqref{cor:lrcompositionmap} over $R$
+is the open of $\mathcal Z_T$ where $z$ induces a frame of
+length $u$ on the quotient.
+\end{lemma}
+\begin{proof}
+Work over an arbitrary test algebra. If $R=Q(P)$, form
+$w_j=P_j(z)$ and the columns $T^s w_j$ for $0\le s<v$.
+The triangular basis calculation in Lemma~\ref{cor:lrframe}
+is valid over this ring, so these columns span a direct
+summand. The equations of $Q$ make it stable. Conversely
+the quotient frame determines $P$, and the resulting columns
+of the given subbundle are a basis, together with the
+complementary frame columns, by the same triangular change of
+basis. Reading $Q$ on those columns gives a composite with
+the required leading terms and vanishing on $z$. The
+difference from $R$ has iterate orders strictly below $u+v$,
+so is zero by the full frame. Both constructions commute
+with extension of scalars.
+\end{proof}
+
+\begin{theorem}[Local lengths]\label{cor:lrlength}
+At a point $R=Q(P)$ let $a,b,c$ be the profiles, and put
+$d=|c|$, $h=|b|$ and $a_0=A-|a|$.
+\begin{enumerate}
+\item If the inner map $P$ is separable, the local ring of
+the full fibre is isomorphic, noncanonically, to
+\[
+ k[t_{ij}:1\le i\le A,\ b_j>0]\big/
+                       (t_{ij}^{p^{b_j}}:1\le i\le A,\ b_j>0).
+\]
+In particular its length is $p^{A|b|}$.
+\item Suppose $c$ has at most one positive entry. Every
+point of the full fibre is isolated, with length
+\[
+                       p^{a_0h}\begin{bmatrix}d\\ h\end{bmatrix}_p .
+\]
+For general $R$ of such a type the length of the entire
+fibre is $\left[\begin{smallmatrix}C\\ B\end{smallmatrix}\right]_p$.
+For an arbitrary $R$ of this type the same expression is an
+upper bound.
+\item If $c$ has at least two positive entries, a point is
+isolated in the full fibre exactly when $h=0$ or $h=d$.
+The respective lengths are $1$ and $p^{Ad}$. In particular
+the sum of the lengths at all isolated points is at most
+\[
+     \begin{bmatrix} C-d\\ B\end{bmatrix}_p+
+ p^{Ad}\begin{bmatrix} C-d\\ B-d\end{bmatrix}_p ,
+\]
+with an out-of-range coefficient read as zero. This upper
+bound is attained for a general $R$ of type $c$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+It suffices to work at the corresponding point of
+$\mathcal Z_T$. Split $V=V_{\rm nil}\oplus V_{\rm bij}$ and
+the given plane as $W=W_{\rm nil}\oplus W_{\rm bij}$.
+Every deformation over a local Artin $k$-algebra with
+residue field $k$ contains the constant subbundle
+$W_{\rm bij}$. Indeed take lifts of a fixed basis of this
+subspace, meaning a basis of $T$-fixed vectors. Applying
+sufficiently high powers of $T$ kills all nilpotent
+coefficients of the perturbation and gives the original
+basis in the deformed plane. The plane is stable, hence
+contains those vectors.
+
+Divide out by $W_{\rm bij}$ and put
+$E=V_{\rm bij}/W_{\rm bij}$ of dimension $a_0$, with a
+basis of fixed vectors. Projection to $V_{\rm nil}$ now
+identifies the deformation with the graph of a linear
+map $\phi:U\to E$ over a stable rank-$h$ subbundle $U$
+deforming $W_{\rm nil}$. An invertible minor of the
+projection at the closed point gives this description
+over the whole Artinian base. Conversely a stable graph
+lifts by inverse image to the original Grassmannian.
+In a basis of $U$ let $M$ be the matrix of the semilinear
+operator on $U$. The graph condition is
+\begin{equation}\label{cor:lrphiequations}
+                             \phi^{[p]}=\phi M .
+\end{equation}
+These equations define a free algebra of rank $p^{a_0h}$
+over the base of the deformation of $U$. In a total degree
+order the leading monomials are the separate $p$-th powers
+of the variables, each with coefficient one. Monic division
+gives the basis of exponents below $p$, since the distinct
+leading monomials are relatively prime. Over the closed
+point iteration of the graph condition factors a high
+Frobenius power of $\phi$ through a zero iterate of the
+nilpotent operator on $U$, forcing $\phi=0$. Thus the
+entire finite algebra is local when the base is local
+Artinian. The same description computes the completed
+local ring by passing through the Artinian quotients. At
+an isolated point the local ring is already complete.
+
+If $a=0$, the subbundle $U$ is the entire nilpotent block
+and has no deformation there. Equation \eqref{cor:lrphiequations}
+on each chain expresses successive columns as $p$-th powers
+of the first column, ending at zero after $b_j$ steps.
+Here $a_0=A$. This proves (1), including the asserted ring
+because the point is isolated.
+
+For (2) the nilpotent block is a single chain of length
+$d$, or zero. It has a unique stable $h$-plane on geometric
+points, the terminal segment. Indeed a vector starting
+farthest up the chain in a stable subspace and its iterates
+span that segment. The local ring of its stable-plane
+scheme has length
+$\left[\begin{smallmatrix}d\\h\end{smallmatrix}\right]_p$,
+as follows. Deform the nilpotent matrix along a line with
+bijective generic matrix. On $\operatorname{Gr}(h,d)$
+the stable planes give a proper family, cut out locally
+by $h(d-h)$ equations. The special fibre has one geometric
+point and the generic fibre is finite. Over the local
+discrete valuation ring at the special parameter this
+family is finite by properness and quasi-finiteness.
+The equations followed by the uniformizer form a system
+of parameters at the special point of the ambient relative
+Grassmannian, a regular local ring. They form a regular
+sequence, so the uniformizer is a nonzerodivisor on the
+family, proving flatness. Over the geometric generic point
+the stable planes of a bijective operator are precisely the
+planes over the fixed field in a fixed basis. Each is reduced,
+since the local graph equation in complementary fixed bases
+is $\psi^{[p]}=\psi$. This gives the claimed Gaussian length.
+The same argument covers $h=0,d$ with the evident constant
+Grassmannian.
+
+Multiplying by the rank in \eqref{cor:lrphiequations} proves
+the local formula. To sum the lengths, for each $h$ the
+number of possible bijective planes is
+$\left[\begin{smallmatrix}C-d\\B-h\end{smallmatrix}\right]_p$.
+All satisfy the open frame condition for general $R$ by
+Theorem~\ref{cor:lrfactors}. The identity
+\[
+ \sum_h p^{h(C-d-B+h)}
+    \begin{bmatrix}d\\h\end{bmatrix}_p
+    \begin{bmatrix}C-d\\B-h\end{bmatrix}_p
+              =\begin{bmatrix}C\\B\end{bmatrix}_p
+\]
+follows by counting $B$-planes in
+$\mathbb F_p^d\oplus\mathbb F_p^{C-d}$ according to the
+rank $h$ of their first projection. After choosing the
+projected plane and the kernel, a linear map from the
+projection to the second space modulo that kernel remains
+free. This proves the summation and the upper bound.
+
+For (3) let $V_{\rm nil}$ have at least two chains. If
+$0<h<d$, vary $W_{\rm nil}$ along the projective line of
+Lemma~\ref{ps:lrline} and keep $W_{\rm bij}$ fixed. The
+quotient-frame condition holds on an open of the line
+through the given point. Hence that point is not isolated
+in the full fibre, even if its prescribed profile stratum
+has dimension zero. At $h=0$ the outer map has profile
+zero and \eqref{cor:lrtangent} gives a reduced isolated
+point. At $h=d$ the inner map is separable since
+$|a|+|b|=d$, so (1) applies. In the two cases the nilpotent
+subspace is respectively zero or the whole block. The
+bijective part is a subspace of dimension $B$ or $B-d$ in
+the fixed-vector space of dimension $C-d$. This gives the
+two terms of the bound. All eligible subspaces pass the
+frame test for general $R$ by Theorem~\ref{cor:lrfactors}.
+\end{proof}
+
+For example take $n=u=v=1$. A general bijective companion
+has $p+1$ distinct factorizations of length one. When both
+dimensions of the companion belong to one nilpotent chain,
+there is a single factorization of length $p+1$. Thus
+the reduced count drops while the full length stays the
+same, inside a family of endomorphisms with fixed action
+on cohomology in every degree.

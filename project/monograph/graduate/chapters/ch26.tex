@@ -1,0 +1,398 @@
+\lead{The point $(0,0)$ of $xy=0$ moves to
+$(a\epsilon,b\epsilon)$ over the dual numbers for any
+$a,b$. A second-order lift exists precisely when $ab=0$.
+We shall find the space containing this product, compare
+the analogous spaces for a map and its graph sheaf, and
+ask how much a period condition can detect.}
+
+\topic{1}
+\roadmap{Where do the equations of a singular target enter
+the infinitesimal study of a map?}
+{Resolve its coordinate algebra before taking differentials.
+A generator introduced to kill a relation gives a place
+for the obstruction to satisfying that relation.}
+
+Work over $\CC$ with cohomological indexing. In characteristic
+zero one model for affine derived schemes uses connective
+commutative differential graded algebras in nonpositive
+degrees, with quasi-isomorphisms inverted. For such an
+algebra $A$ the ordinary truncation of $\operatorname{Spec}A$
+is $\operatorname{Spec}H^0(A)$. Compare
+\[
+       \CC\oplus\CC\epsilon,\quad|\epsilon|=0,\qquad
+       \CC\oplus\CC\eta,\quad|\eta|=-1
+\]
+with zero differentials and products zero in the second
+summands. The former gives the dual numbers. The latter
+has a reduced point as truncation and a nonzero $H^{-1}$.
+
+For an ordinary algebra $A$ and an $A$-module $M$, a
+section of the split square-zero extension
+\ix{square-zero extension} $A\oplus M\to A$ has the form
+$a\mapsto(a,\delta(a))$ with $\delta$ a derivation. The
+cotangent complex\ix{cotangent complex} $L_{A/\CC}$ represents
+the derived version of this operation. Take a free resolution
+$P\to A$ obtained by adjoining graded generators successively,
+with the differential of each in the algebra already built.
+Then
+\[
+              L_{A/\CC}\simeq\Omega^1_{P/\CC}\otimes_P A .
+\]
+Indeed derivations on the free resolution are represented
+by its module of differentials. The ordering gives this
+module a filtration with free graded pieces, so the tensor
+product computes derived extension of scalars. Mapping from
+the resulting complex to an $A$-module complex computes
+derived derivations. The construction localizes to give
+$L_Y$ on a scheme $Y$.
+
+\begin{example}
+For a hypersurface $Y=(F=0)$ in affine $m$-space take
+a nonzero nonconstant polynomial $F$ and adjoin to
+$\CC[x_1,\ldots,x_m]$ a generator $e$ of degree $-1$
+with differential $F$. Graded commutativity gives $e^2=0$
+and injectivity of multiplication by $F$ proves that
+this is a resolution. Differentiating the relation gives
+\[
+            L_Y\simeq[\,\cO_Y\xrightarrow{(\partial_i F)}
+                              \cO_Y^m\,]
+                      \quad\text{in degrees }-1,0 .
+\]
+At a smooth point the fiber is quasi-isomorphic to the
+cotangent space. At a singular point its differential is
+zero, so the dual has an extra line in degree one.
+
+For $F=xy$ take $x=at+ct^2$, $y=bt+dt^2$ modulo $t^3$.
+Then $F=ab t^2$, independently of $c,d$. The coefficient
+$ab$ in the extra line is the obstruction to the lift.
+The dimension of the obstruction space alone does not
+determine the lifting directions.
+\end{example}
+
+The derived mapping stack\ix{derived mapping stack} is the
+functor on derived test schemes given by
+\[
+            \operatorname{Map}(X,Y)(T)
+                     =\operatorname{Map}(X\times T,Y).
+\]
+Here the product is derived and the right side is a space,
+including homotopies. For ordinary $X,Y,T$ over the field
+we recover the ordinary morphism functor. We shall use
+its infinitesimal description. Representability by a
+derived algebraic stack involves additional finiteness
+conditions on the endpoints \cite{gen:hp}.
+
+\topic{2}
+\roadmap{Does replacing a map by the structure sheaf of its
+graph preserve the derived deformation problem?}
+{Compute the mapping tangent complex by derivations and
+that of a point sheaf by a Koszul resolution. Then put
+back the algebra structure of the graph.}
+
+\begin{proposition}\label{txt:map-tangent}
+For a map $f:X\to Y$ of ordinary schemes over $\CC$ with
+both endpoints fixed the tangent complex\ix{tangent complex}
+of the derived mapping problem at $f$ is
+\[
+            \mathbb T_f=\mathbf R\operatorname{Hom}_X
+                                  (\mathbf L f^*L_Y,\cO_X).
+\]
+For $Y$ smooth it is $\mathbf R\Gamma(X,f^*T_Y)$.
+\end{proposition}
+\begin{proof}
+Over a split square-zero test with coefficient complex $I$,
+a variation is a derivation along $f$ with values in
+$\cO_X\otimes_\CC I$. On affines this is computed by
+mapping from $\mathbf L f^*L_Y$ to that module. These
+descriptions agree under restriction. Taking derived
+global Hom imposes compatibility on intersections with
+all gluing homotopies. With scalar coefficients this gives
+the displayed tangent complex. For smooth $Y$ one has
+$L_Y=\Omega_Y^1$ in degree zero, so vector bundle duality
+gives the second formula.
+\end{proof}
+
+In degree zero we recover the usual tangent space. For
+a smooth target the obstruction in Chapter~\ref{ch:17}
+lies in $H^1(\mathbb T_f)$ tensored with the small ideal.
+With split coefficients $\CC[1]$, the components of the
+space of lifts are $H^0(\mathbb T_f[1])=H^1(\mathbb T_f)$.
+Thus changing the degree of a square-zero parameter
+makes an ordinary obstruction group accessible as a
+space of variations.
+
+\begin{example}
+For a smooth connected projective surface $X$ and a
+constant map with value $b$ on a smooth projective curve
+$B$, we have
+\[
+                 H^i(\mathbb T_f)=H^i(X,\cO_X)\otimes T_bB .
+\]
+On an abelian surface the dimensions are $1,2,1$.
+The classical scheme of constant maps is just $B$.
+Indeed the numerical pullback of an ample class separates
+the constant maps from the nonconstant ones. A family
+constant on each geometric fiber of $X\times T\to T$
+descends uniquely to $T$. Near any fiber choose an affine
+chart around its value and shrink $T$ using properness.
+The coordinates come from $T$ since
+$(\operatorname{pr}_T)_*\cO_{X\times T}=\cO_T$.
+This proves descent also on ordinary nonreduced parameters.
+Thus the classical component is smooth although its
+derived tangent complex has nonzero degree two cohomology.
+\end{example}
+
+\subsection*{Three descriptions of the graph}
+
+For the graph followed by projection to $X$, the composite
+is the identity. The transitivity triangle relative to
+$X$ therefore gives
+\[
+                  L_{X/(X\times Y)}\simeq
+                                    (\mathbf L f^*L_Y)[1].
+\]
+This identifies the normal complex of the embedded graph.
+If we retain only its structure sheaf as a complex as in
+Chapter~\ref{ch:24}, additional terms appear.
+
+\begin{proposition}\label{txt:extra-tangents}
+For a closed point $y$ of smooth projective $Y$ consider
+the derived moduli of perfect complexes near $\cO_y$ with
+a chosen identification of their derived global sections
+with $\CC$. The tangent cohomology in degree $i\ge0$ is
+$\bigwedge^{i+1}T_yY$. For $y$ as a map from a point the
+tangent complex has just $T_yY$ in degree zero.
+\end{proposition}
+\begin{proof}
+For a perfect complex $P$ the tangent to its derived moduli
+is $\mathbf R\operatorname{Hom}(P,P)[1]$
+\cite[Corollary 3.17]{cor:tv}. Fixing derived global
+sections with the chosen identification takes the homotopy
+fiber of the map to $\CC[1]$. At $\cO_y$ this map is
+the identity on scalars. A Koszul resolution on a regular
+system of parameters gives
+$\operatorname{Ext}^j(\cO_y,\cO_y)=\bigwedge^j T_yY$,
+since every differential becomes zero after applying
+$\operatorname{Hom}(-,\cO_y)$ locally and the Ext sheaves
+are supported at $y$. Shifting and removing the scalar
+term gives the asserted groups. For the point as a map
+apply Proposition~\ref{txt:map-tangent}.
+\end{proof}
+
+For a point on a surface both tangent spaces are $T_yY$,
+but the sheaf problem has the additional degree one line
+$\bigwedge^2T_yY$. Requiring that the even twists in
+Corollary~\ref{txt:kernelrecover} give lines is open on the
+space of perfect complexes. It leaves this calculation
+unchanged.
+
+Now retain the unital commutative algebra structure. Let
+$Y$ be projective with very ample $L$, $\dim Y=n>0$,
+and let $T$ be a derived scheme with locally noetherian
+truncation $T_0$. Take a connective commutative algebra
+$\mathcal A$ in quasi-coherent complexes on $T\times Y$
+whose derived restriction to $T_0\times Y$ is bounded
+coherent. Suppose the transforms of $L^{2i}$ for
+$0\le i\le n$ are line bundles on $T$, locally free of
+rank one without shift. Put
+\[
+                       Z=\operatorname{Spec}_{T\times Y}\mathcal A .
+\]
+These transforms commute with restriction to $T_0$ by
+a finite affine Čech calculation on $Y$. The relative
+graph test of \supp{cor:ktest} puts the restricted algebra
+on a graph as a line bundle. Its unit trivializes this
+line, since every one-dimensional unital algebra over
+a field is spanned by its unit. Thus $Z_0\to T_0$ is
+an isomorphism.
+
+The projection $Z\to T$ is affine. Indeed choose an
+affine chart of $Y$ about the image of a classical point
+of $T$ and shrink an affine neighborhood in $T$ so its
+whole classical image is in that chart. Then $Z$ lies
+over this product open and is affine over it by construction.
+Its direct image algebra on $T$ is the untwisted transform,
+a line. The unit is invertible on the truncation, hence an
+equivalence of line bundles, locally by invertibility on
+$H^0$. It follows that $Z\simeq T$. The second projection
+recovers the map with its derived parameters. For the
+natural equivalence on spaces see \supp{cor:dergraph}.
+
+\topic{3}
+\roadmap{How can periods retain the differentials of a
+complex as well as its cohomology?}
+{Filter the de Rham complex before taking cohomology.
+Calculate the tangent complex of one filtration step and
+then impose the conditions for a polarized flag.}
+
+For a smooth projective $m$-fold $Y$ put
+\[
+            V=\mathbf R\Gamma(Y,\Omega_Y^\bullet),\qquad
+            F^pV=\mathbf R\Gamma(Y,\Omega_Y^{\ge p}).
+\]
+In the second complex each sheaf retains its original
+degree. Degeneration of the Hodge to de Rham spectral
+sequence identifies $H^k(F^pV)$ with $F^pH^k(Y,\CC)$.
+Wedge product and integration give
+$V\otimes V\to\CC[-2m]$, with the target in degree $2m$.
+
+For a single filtration step $U\to V$, let $Q$ be its
+cofiber. The tangent space to an ordinary Grassmannian
+is $\operatorname{Hom}(U,V/U)$. For complexes the
+corresponding calculation is
+\[
+ \operatorname{cofib}\big(
+   \mathbf R\operatorname{Hom}(U,U)\to
+   \mathbf R\operatorname{Hom}(U,V)\big)
+                 \simeq\mathbf R\operatorname{Hom}(U,Q).
+\]
+The second term on the left varies the arrow into fixed
+$V$, and the first changes coordinates on $U$ by
+precomposition. Taking the cofiber allows $U$ to vary up
+to equivalence. The formula follows by applying derived
+Hom to the defining triangle of $Q$.
+
+For a direct calculation take a degreewise inclusion
+with quotient complex $Q$ and split $V=U\oplus Q$ as
+graded vector spaces. Write
+\[
+               d_V=\begin{pmatrix}d_U&c\\0&d_Q\end{pmatrix}.
+\]
+A first-order graded subspace is the graph of
+$\epsilon b:U\to Q$. For it to be a subcomplex we need
+$\epsilon d_Q b=\epsilon b(d_U+\epsilon cb)$, or
+$d_Q b=b d_U$. This is the cocycle equation in the Hom
+complex, with homotopies giving coboundaries. The
+off-diagonal term $c$ does not enter at this order.
+
+For a flag the variations of different steps must respect
+their inclusions. In degree zero for vector spaces one
+quotients endomorphisms by filtration-preserving
+endomorphisms. For complexes the same compatibility is
+imposed in every degree with its coherent homotopies.
+Bilinear relations impose further equations. Positivity of
+a polarization is an open condition in the analytic topology.
+
+Di Natale and Holstein \cite[Theorems 3.22, 4.18 and
+4.19]{txt:dh} construct a derived period domain
+\ix{derived period domain} and a global derived period map
+\ix{derived period map} for a polarized smooth projective
+morphism of derived geometric stacks over $\CC$ with
+connected base of finite presentation. The map goes from
+the analytified base to a quotient of the domain accounting
+for monodromy. For derived schemes the comparison on
+classical points recovers the usual period maps. Locally
+one may think of the filtered complex moving in a flat
+marking. The single-step calculation shows what taking
+only the resulting graded subspaces would discard.
+
+\topic{4}
+\roadmap{How much of the obstruction to lifting a map can
+reach the ordinary period equations?}
+{Follow the tangent class through contraction with forms.
+For a hyperelliptic pencil compare the missing dimensions
+with the number of moving branch values.}
+
+Let the smooth projective endpoints of $f:X\to Y$ move
+over a common smooth base, with tangent space $V_0$ at
+the chosen point. The two relevant maps are
+\[
+\begin{aligned}
+   V_0&\xrightarrow{o_f} H^1(\mathbb T_f),\\
+   H^1(\mathbb T_f)&\xrightarrow{\mu_f}
+   \bigoplus_{p\ge1,\ q\ge0}\operatorname{Hom}
+       \big(H^q(Y,\Omega_Y^p),H^{q+1}(X,\Omega_X^{p-1})\big).
+\end{aligned}
+\]
+Here $o_f(v)=df_*\xi_X(v)-f^*\xi_Y(v)$. In a trivialization
+over the dual numbers the first term changes source
+coordinates before applying $f$, and the second changes
+target coordinates afterwards. Local corrections to the
+map cancel their difference precisely when this class
+is zero.
+
+For the second arrow, retain one covector of each
+decomposable form for contraction with the obstruction,
+pull the other covectors back by $df$, and sum with
+alternating signs. Cup product raises sheaf cohomology
+degree by one. As in Chapter~\ref{ch:23}, the composite
+$\mu_f o_f$ compares differentiation of the pulled-back
+filtration on $X$ with pullback of the differentiated
+filtration on $Y$. Thus
+\[
+ \frac{\{\text{directions preserving the filtrations}\}}
+      {\{\text{directions lifting the map}\}}
+                 \simeq\operatorname{im}(o_f)\cap\ker\mu_f
+\]
+by restricting $o_f$ to $\ker(\mu_f o_f)$. This comparison
+uses just the indicated degree of the tangent complex.
+At higher orders one must specify the extension and the
+preceding lift, as the examples with parameter $t^a$
+in Chapter~\ref{ch:23} show.
+
+\begin{example}[A hyperelliptic pencil]
+Let $f:C\to\PP^1$ be the double cover of a smooth
+hyperelliptic curve of genus $g\ge3$. Keep the line fixed
+and allow arbitrary infinitesimal deformations of $C$.
+The pullback on cohomology is determined by the unit and
+the degree since $H^1(\PP^1)=0$. All $3g-3$ directions
+preserve the Hodge condition on this arrow.
+
+The differential gives
+\[
+           0\to T_C\to f^*T_{\PP^1}\to R\to0
+\]
+with $R$ supported at the ramification points. Thus $o_f$
+is onto $H^1(C,f^*T_{\PP^1})$. The trace splits
+$f_*\cO_C$ as $\cO\oplus\cO(-g-1)$, since the complement
+is a line bundle of degree determined by
+$\chi(\cO_C)=1-g$. The projection formula gives
+\[
+          h^1(C,f^*T_{\PP^1})=
+               h^1(\PP^1,\cO(2)\oplus\cO(1-g))=g-2 .
+\]
+Consequently the filtration test misses exactly $g-2$
+directions in the quotient above, already one for genus
+three. The $2g-1$ remaining directions agree with the
+count from $2g+2$ branch values modulo the group of
+projectivities of the line.
+\end{example}
+
+\begin{problems}
+\item\worked{26.1} Find the fiber of the cotangent complex
+of $y^2=x^3$ at the origin. Which first-order directions
+extend modulo $t^3$ and which extend modulo $t^4$?
+\item\label{problem:26.2} For a constant map from a smooth
+connected projective curve of genus $g$ to $\PP^m$, compute
+the tangent cohomology of the derived mapping space and
+compare it with the classical component.
+\item\label{problem:26.3} Take $V=U\oplus Q$ with zero
+differential, $U$ concentrated in degree zero and $Q$ in
+degree one. Compute the tangent cohomology of the step
+$U\to V$ and compare with the ordinary space of graded
+subspaces of this dimension vector.
+\item\label{problem:26.4} For the double cover above
+calculate $h^0(f^*T_{\PP^1})$ and $h^0(R)$. Recover the
+dimension of the first-order changes of $C$ admitting a
+lift by counting branch points modulo projectivities.
+\item\worked{26.5} Let $C$ be a smooth connected projective
+curve of genus $g$ and $Y$ a smooth projective surface.
+Compare the derived tangent cohomology of a constant map
+$f:C\to Y$ with that of its graph sheaf $K$ as a perfect
+complex on $C\times Y$ with a specified identification
+$\mathbf R p_{C*}K\simeq\cO_C$.
+\end{problems}
+\hint{2}{Use $f^*T_{\PP^m}=\cO_C\otimes T_{f(C)}\PP^m$.
+A family of constant maps descends along the projection
+of the product.}
+\hint{3}{In which degree can a homogeneous linear map from
+$U$ to $Q$ be nonzero? The given graded subspace already
+fills degree zero.}
+\hint{4}{At each simple ramification point the cokernel
+has length one. The kernel on first cohomology is the
+quotient of $H^0(R)$ by the image of $H^0(f^*T_{\PP^1})$.}
+\reading{For derived schemes see Toën \cite{Toen}. Compare
+the global period construction in \cite{txt:dh} with the
+small-extension calculation of \supp{gen:hodge} using
+\cite{gen:bf,gen:pridham}. For the filtration of the extra
+terms arising from graph sheaves see \supp{cor:extras}.}

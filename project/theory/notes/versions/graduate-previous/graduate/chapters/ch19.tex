@@ -1,0 +1,344 @@
+\lead{The graphs of a family of maps may converge in the
+Hilbert scheme even when the maps have no limit. A lost
+degree has to go somewhere. We locate it on the extra
+components, and then compare three ways to keep track of
+those components.}
+
+\topic{1}
+\roadmap{Which part of a map survives specialization of its graph?}
+{Transport the pullback on cohomology across a small disc.
+Intersect the special cycle with hyperplanes from each
+factor. The first projection has degree one, while the
+mixed degrees record what happens to the image.}
+
+
+Let $S$ be a smooth connected complex curve with a specified
+point $0$. Let $\mathcal X,\mathcal Y$ be smooth projective
+families over $S$ with connected fibers, of dimensions $n,m$
+on the fibers. A map over $S\setminus\{0\}$ gives an integral
+graph there. Take its scheme closure $\mathcal G$ in the
+relative product. It is integral and flat over $S$. At $0$
+its functions are torsion-free over a discrete valuation
+ring, which gives flatness. Write $X=X_0$, $Y=Y_0$, and
+$C=[\mathcal G_0]$ for the fundamental cycle of the special
+fiber, with lengths at the generic points as coefficients.
+Every component has dimension $n$ by the principal ideal
+theorem.\ix{specialization of cycles}
+
+Let $A,H$ be the restrictions of relative very ample classes.
+A small disk around $0$ trivializes the cohomology local
+systems. On the punctured disk the family of maps supplies
+a constant pullback in these trivializations. It defines
+$\phi:H^*(Y)\to H^*(X)$. Put $D=\phi(H)$.
+Compatibility of cycle classes with taking a Cartier fiber
+gives
+\begin{equation}\label{txt:limitdegrees}
+               \int_C p^*A^{n-j}q^*H^j
+                        =\int_X A^{n-j}D^j .
+\end{equation}
+Here $p,q$ are the two projections. To see why this measures
+specialization, restrict the class of $\mathcal G$ in the
+smooth total product to each fiber of the disk. The resulting
+classes form a locally constant section. On a general fiber
+one integrates on the ordinary graph, which gives the
+right side. On the special fiber the restriction is the
+class of the scheme fiber with the stated multiplicities.
+See \cite[Chapter 19]{gen:fulton} for the intersection
+construction.
+
+\begin{proposition}\label{txt:mainlimit}
+Exactly one component $W$ of $C$ dominates $X$. It occurs
+once and is birational over $X$. If the general map has
+image dimension $r$, every additional component $V$ satisfies
+\[
+                     1\le\dim q(V)\le r .
+\]
+Its contribution to \eqref{txt:limitdegrees} for
+$j=\dim q(V)$ is positive.
+\end{proposition}
+\begin{proof}
+For $j=0$ the sum of the degrees of dominating components,
+with multiplicities, must be one. For a component with image
+of dimension $s$ on the right, cut its image by $s$ general
+hyperplanes. This leaves finitely many nonempty fibers, on
+each of which $p^*A$ is ample since the component lies in
+$X\times Y$. This proves positivity for $j=s$. Every mixed
+number is nonnegative by global generation and the number on
+the general graph vanishes for $j>r$. A component with $s=0$
+would be $X$ times a point and would dominate $X$.
+\end{proof}
+
+\topic{2}
+\roadmap{How can one tell whether the original family of maps extends?}
+{Separate the component dominating the source from the other
+components. Compare its degree with the degree of the whole
+cycle. On a curve the degree from the target alone suffices.}
+
+
+Write points on two projective lines as $[u:v]$ and $[a:b]$.
+Consider $[u:v]\mapsto[tu:v]$ for $t\ne0$. The equation of
+the total graph and the special cycle are
+\[
+        va=tub,\qquad
+        C=(\PP^1\times\{[0:1]\})+
+                       (\{[1:0]\}\times\PP^1).
+\]
+The dominant component gives a constant map. The other
+component contributes the full original degree. The
+limiting action on $H^2$ is the identity. The identity map
+of the line realizes that action, but it does not extend
+this family.\ix{limit of graphs}
+
+For smooth source curves the preceding calculation has a
+simple converse.
+
+\begin{theorem}\label{txt:curvelimit}
+Suppose $n=1$. The map on the punctured family extends if
+and only if the degree of $q^*H$ on $W$ equals $\int_X D$.
+In particular it extends if $Y$ contains no rational curve.
+\end{theorem}
+\begin{proof}
+Necessity follows by taking the graph of the extension.
+Conversely equality of the degrees excludes every additional
+component by Proposition~\ref{txt:mainlimit}. The normalization
+of $W$ maps isomorphically to the smooth curve $X$ by degree
+one. Hence $W$ is the graph of a morphism. The support of
+$\mathcal G_0$ is this single graph. Now
+$\mathcal G\to\mathcal X$ is proper and quasi-finite,
+therefore finite. It is birational to a normal scheme and
+so is an isomorphism. This last step rules out any hidden
+scheme structure that the cycle computation alone could
+have missed.
+
+For the last assertion resolve the rational map from the
+smooth total surface $\mathcal X$ by point blowups above $0$.
+Every additional graph component is dominated by an exceptional
+curve of this resolution, hence has rational image on $Y$
+when the image is positive-dimensional. The hypothesis
+excludes such a component.
+\end{proof}
+
+In higher dimension a component birational over $X$ may
+still encode a rational map with a base locus. The argument
+with the normalization of a curve no longer works. Here is a
+degree test that works in all dimensions. Its proof uses the
+projection criterion in Chapter~\ref{ch:22}.
+
+\begin{proposition}[Degree in the product]\label{txt:limitproduct}
+With the notation of Proposition~\ref{txt:mainlimit}, the family
+extends precisely when
+\[
+ \int_W(p^*A+q^*H)^n=\int_X(A+D)^n.
+\]
+\end{proposition}
+\begin{proof}
+The right hand side is the degree of $C$ by
+\eqref{txt:limitdegrees}. Every extra component has strictly
+positive degree against the ample class of the product.
+Thus equality says exactly that $C=W$ as cycles. In that
+case $W$ represents the correspondence of the transported
+ring homomorphism $\phi$, since the whole graph class
+specializes. Theorem~\ref{txt:integral} makes $W$ a graph.
+As in Theorem~\ref{txt:curvelimit}, the projection of the total
+graph is then finite and birational over a normal scheme.
+Conversely an extension has a graph with this degree.
+\end{proof}
+
+\subsection*{Using only the last nonzero mixed degree}
+
+Suppose $r$ is much smaller than $n$. Can we use the
+degree over the image in place of the larger product
+calculation? The family extends exactly when $D$
+is nef and
+\[
+             \int_W p^*A^{n-r}q^*H^r
+                       =\int_X A^{n-r}D^r.
+\]
+Here $D$ is algebraic by formula \eqref{txt:limitdegrees}
+with all test classes, or by pushing forward the hyperplane
+section of $C$. The extra nef condition controls lower mixed
+degrees on the dominant component. On a resolution of $W$,
+the difference $p^*D-q^*H$ is represented by an effective
+divisor. Cutting to dimension $r$ with $p^*A$ gives two
+nef classes of the same positive volume when $r>0$.
+Call the two classes on the cut $M,N$ in that order.
+The identity
+\[
+ 0=M^r-N^r=\sum_{i=0}^{r-1}(M-N)M^{r-1-i}N^i
+\]
+has only nonnegative summands. The intermediate mixed
+degrees are therefore all equal. For $r\ge2$ the equality
+case of Khovanskii--Teissier gives $M\equiv N$
+\cite{gen:bfj}. For $r=1$ equality of degrees suffices.
+Intersecting also with powers of $p^*A$ on the cut now
+recovers \emph{every} mixed degree on $W$ in
+\eqref{txt:limitdegrees}. Proposition~\ref{txt:limitproduct}
+applies. The
+complete argument, including $r=0$, is in \supp{gen:limit}.
+
+\topic{3}
+\roadmap{What should replace a cover after branch points collide?}
+{Resolve a base point and count special points on the new
+components. Then allow the target to acquire a node and
+write the local equations on both branches of its preimage.}
+
+
+There is another way to take a limit of maps of curves.
+Allow a connected nodal source with distinct labeled
+smooth points. A stable map\ix{stable map} to a projective
+variety is such a map with finite automorphism group,
+preserving the labels. On each contracted rational component
+one needs at least three special points, meaning markings or
+branches of nodes. On a contracted smooth elliptic component
+one needs at least one. These criteria are imposed on the
+normalizations of the components. A nonconstant component
+has only finitely many automorphisms over its image, as is
+seen over a general fiber.
+
+For fixed genus, number of markings and curve class the
+stack of stable maps to a complex projective variety is
+proper and has projective coarse moduli space. We use the
+stable-map compactness theorem here \cite{t:FP}. In a
+one-parameter extension a finite base change may be needed.
+The stabilized domain of a limiting map can have more
+components than the original domain.
+
+\begin{example}
+Near the base point of $[tu:v]$ put $z=v/u$. Blowing up
+$(t,z)=(0,0)$ resolves the pair $[t:z]$. On the chart
+$z=tw$ the exceptional component maps by $[1:w]$. The
+strict transform of the old central fiber maps constantly.
+With two distinct markings away from the base point it has
+three special points, so it remains in the stable limit.
+With no markings it contracts and the exceptional line
+alone is the stable map. Both limits have degree one.
+\end{example}
+
+We have allowed degree zero on some components. To retain
+finiteness in the presence of colliding branch points it
+can be necessary to change the target as well. An admissible
+cover\ix{admissible cover} is finite over a nodal marked
+target, with branching confined to the marks and nodes, with nodes
+precisely over nodes and matching local indices over a node.
+We take a stable pointed target and fix the ramification
+profiles at the marks. In local
+coordinates a smoothing of a node and its inverse image
+takes the form
+\[
+           xy=t,\qquad uv=s,\qquad
+                 x=u^e,\quad y=v^e,\quad t=s^e.
+\]
+Both branches have the same index $e$. The equation for
+the base parameter explains one source of finite base
+change. If there are several nodes over the same target
+node, all the equations for $t$ must hold at once.
+For example, two nodes of index two impose
+$s_1^2=t=s_2^2$. In the two smoothing parameters the
+equation is
+\[
+                     (s_1-s_2)(s_1+s_2)=0.
+\]
+This is the reduced union of two smooth branches. Its
+normalization separates them. The fibre at $t=0$ in these
+coordinates has ring $\CC[s_1,s_2]/(s_1^2,s_2^2)$ and length
+four. It is irreducible and nonreduced. Thus a reducible
+total space can have a special fibre with a single point. The theory
+of twisted covers gives a moduli description of its
+normalization \cite{t:ACV}. This is a compactification of
+cover data with varying marked target.
+
+\topic{4}
+\roadmap{When can one keep both endpoint families unchanged?}
+{Resolve the map on the total space. A target with no rational
+curves forces constancy on the exceptional fibres and allows
+successive descent. A double cover exhibits the obstruction
+when there is a rational curve.}
+
+
+Return to the valuative criterion. An extension problem must
+specify what is allowed to extend. With a fixed smooth source
+and target, the functor of morphisms is separated. The example
+of the two lines shows that a piece with fixed pullback need
+not be proper. For fixed graph Hilbert polynomial the Hilbert
+scheme supplies a proper ambient space, with a boundary of
+subschemes. Recording just the fundamental cycle loses embedded
+structure. Stable maps instead remember a nodal source and its
+map after contracting unstable components. Admissible covers
+retain a finite morphism by changing a pointed target.
+
+\begin{proposition}\label{txt:norational}
+Suppose a smooth projective family of targets over a smooth
+curve has special fiber containing no rational curves. Let the source also be a smooth projective family over the
+whole curve. Any morphism of the two families over the
+punctured curve extends uniquely.
+\end{proposition}
+\begin{proof}
+Resolve the rational map by successive blowups of smooth
+centers in the special fiber, using resolution of the base
+ideal in characteristic zero. At the last blowup each
+fiber over its center is a projective space. All lines in
+that space must map to points of the special target, so
+the resolved map is constant on every fiber of the blowup.
+The blowup is proper with direct image of its structure
+sheaf equal to the structure sheaf of the smooth base of
+the blowup. Descent gives a map one stage earlier. Repeating
+gives the asserted extension. Uniqueness follows from
+separatedness.
+\end{proof}
+
+This proof distinguishes absence of rational curves from
+absence of a covering family of rational curves. For a
+surjective general map, a non-uniruled special target
+already rules out an extra component dominating that
+target. The nef condition in the higher-dimensional test
+then decides extension.
+
+\begin{example}[The double projection in a family]
+Let $E$ be the smooth projective curve $y^2=x^3-x$ and let
+$o$ be its point at infinity. The function $x$ has a double
+pole there, so $1,x$ form a basis of $H^0(E,\cO_E(2o))$.
+Write $s_0,s_1$ for the corresponding sections. The zero
+divisor of $s_0$ is $2o$ and $s_1(o)\ne0$. For $t\ne0$ put
+\[
+                    f_t(P)=[t s_1(P):s_0(P)].
+\]
+Every $f_t$ has degree two. With coordinates $[a:b]$ on
+$\PP^1$, the graph closure has equation
+$a s_0=t b s_1$. Indeed at $o$ the section $s_1$ is a
+unit in a local frame and away from $o$ the section $s_0$
+is a unit. These two charts show that the equation has
+no component supported over $t=0$. The limit cycle is
+\[
+         [E\times\{[0:1]\}]+2[\{o\}\times\PP^1].
+\]
+An extension on the original product would have to be
+constant off $o$ on its special fiber, hence constant on
+that fiber. This contradicts constancy of degree. The
+rational curve that absorbs both sheets is in the target.
+The genus of the source has offered no protection.
+The class of the limit is also the class of the graph of
+$f_1$. In particular, knowing that the limiting action
+is realizable would give the wrong extension test.
+\end{example}
+
+\begin{problems}
+\item\label{problem:19.1} Replace $[tu:v]$ by $[t^m u:v]$. Compute the special
+cycle and explain why it does not record $m$.
+\item\worked{19.2} Compute the special cycle of $[t u^d:v^d]$. Determine
+the multiplicity of the vertical component.
+\item\label{problem:19.3} Consider three nodes above a target node with indices
+$2,3,4$. What is the smallest ramification index of a base
+change allowing all the displayed smoothing equations?
+\item\label{problem:19.4} Prove that a constant family of smooth projective
+curves of genus at least one contains no nonconstant map
+from the projective line into any fiber. Deduce extension
+for maps into such a target from Proposition~\ref{txt:norational}.
+\end{problems}
+\hint{2}{The family equation is $v^d a=t u^d b$.
+Compute the length at the generic point of $v=0$,
+where $u$ and $a$ are units.}
+\reading{The use of exceptional divisors in specialization
+is related to Matsusaka and Mumford \cite{gen:mm}. For
+limits of maps and admissible covers see \cite{t:FP,t:ACV}.
+A relative properness statement for a prescribed action is
+given in \supp{gen:proper}.}

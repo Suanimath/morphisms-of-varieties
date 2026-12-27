@@ -1,0 +1,515 @@
+\section{Bounded joint degrees and simultaneous covers}
+\label{cor:posjoints}
+\roadmap{When do bounded degrees for pairs give a finite diagram for all pairs, and when does a single cover suffice for every list?}
+{We separate the orbit size of the field marking from the purely inseparable part of its joint field. A least purely inseparable cover removes the latter, and a normal subgroup of bounded index inside a compact open group then produces a separable Galois cover. For targets admitting a simultaneous image projector we transfer the resulting tests between rational realizations.}
+
+Let $Y$ be normal projective of positive dimension $n$ over
+an algebraically closed field of characteristic $p>0$.
+Fix any one of the rational realizations $R$ of
+Section~\ref{gen:positive}. For the moment keep $R$
+implicit. As in Theorem~\ref{cor:perfectquot} use
+\[
+ K=k(Y),\quad \Omega=\overline K,\quad
+ H=\operatorname{Aut}(\Omega/K),\quad
+ G=G_R\subseteq\operatorname{Aut}_k(\Omega).
+\]
+Here $H$ fixes $K$ pointwise. The group $G$ fixes the marked
+copy of $P_R(Y)$ pointwise in the direct limit on smooth
+projective alterations. We always take $P_R$ on projective
+varieties, including singular ones.
+
+Consider lists of $s$ surjections from one integral projective
+source to $Y$ with the same $P_R$-pullback. Write $J_s$ for
+the supremum of the degrees of the first projection of their
+joint image, and $J_\infty=\sup_s J_s$ as in
+Section~\ref{cor:jointdegrees}. A superscript $\mathrm{sep}$
+specifies the separable degree, still for the \emph{first}
+projection. All projections are finite. Indeed on a normalization
+of the joint image the pullbacks of one ample divisor are
+numerically equivalent, and no curve can be contracted by every
+projection. Their top intersection numbers give equality of the
+total degrees. We do not need equality of the separable degrees.
+
+Every finite list of marked embeddings is realized on a smooth
+projective source by alteration of its joint image. Conversely
+one reads the markings of any such list on the normalization of
+its joint image. In both directions we use the field description
+of Theorem~\ref{cor:perfectquot}, with Lemma~\ref{gen:rigalter}
+for the rigid realization. Taking $\sigma_1=1$ gives two formulas
+for the joint field
+$D=K\,\sigma_2K\cdots\sigma_sK$,
+\[
+ d=[D:K],\qquad
+ d_{\rm sep}=\left[H:\bigcap_i\sigma_iH\sigma_i^{-1}\right].
+\]
+The second formula counts embeddings by extending them
+to $\Omega$. In either version $J_s\le J_2^{s-1}$ for $s\ge2$.
+The index of the normal core in $H$ now computes
+$J_\infty^{\rm sep}$.
+
+We will also use the parameter space. For a surjection $f$
+from a normal projective source, let $\mathcal R_f$ be the union
+of components of the morphism scheme with the same $P_R$-pullback,
+with their full scheme structure. It is open, closed and of finite
+type. To see constancy of the pullback in a family, first pass
+to a smooth projective alteration of the source. Over a smooth
+connected parameter variety the restrictions at closed points
+then agree by K\"unneth, as in
+Corollary~\ref{gen:posself}. For an irreducible parameter
+use the smooth locus, then specialize along normalizations
+of integral curves meeting it and passing through the
+prescribed closed points. Components which meet give the
+same action. Fixing the numerical pullback of an ample divisor
+fixes the graph Hilbert polynomial for a product polarization,
+by numerical invariance of Euler characteristics. It forces
+surjectivity by numerical dimension. Thus only finitely many
+components occur.
+
+Passing to the normal Stein space of $f$ preserves
+$\mathcal R_f$ as a scheme. Numerically equivalent pullbacks
+contract the same curves. In a family, each member is therefore
+constant on the fibres of the Stein contraction. This gives a
+factorization of the whole family by descent of functions,
+including on nonreduced parameter schemes, since the pushforward
+of the structure sheaf stays the structure sheaf after base
+change over $k$. The descended maps have the required action
+by injectivity on $P_R$. This is the argument of
+Theorem~\ref{gen:stein}.
+
+\subsection{The least purely inseparable change of target}
+
+A bound on the inseparable exponents alone has a geometric
+meaning, even if the separable degrees are unbounded. To find
+the least cover removing all inseparability, form the compositum
+of the translated fields \emph{before} taking invariants. Set
+\[
+     D_*=\prod_{\sigma\in G}\sigma K,\qquad
+     V=\operatorname{core}_G H,\qquad
+     K^\sharp=D_*^H=D_*\cap K^{\rm perf} ,
+\]
+where the product denotes compositum inside $\Omega$.
+The kernel of the action of $G$ on $D_*$ is $V$. Since $H$
+is compact, the orbit of every element of $D_*$ under $H$
+is finite. The extension $D_*/K^\sharp$ is Galois with
+group $H/V$. Indeed the orbit polynomial with distinct
+roots is separable with invariant coefficients. Every
+finite set is contained in the field over $K^\sharp$
+generated by its finite orbits. Apply the finite group
+fixed field theorem there, and use compactness to pass to
+the inverse limit.
+
+Call the exponent of the inseparable part of an algebraic
+extension $E/K$ the least $a$ with $E^{p^a}\subset K^{\rm sep}$,
+allowing infinity. For a finite extension it is at most
+the logarithm to base $p$ of the inseparable degree.
+
+\begin{theorem}\label{cor:sharptarget}
+The inseparable exponents of the first projections of all
+pairs with equal pullback are uniformly bounded if and
+only if there is a finite universal homeomorphism
+$Y'\to Y$ of normal projective varieties such that for
+$Y'$ all these projections are generically separable.
+In that case there is a least such cover, dominated over
+$Y$ by every other one. It is the normalization $Y^\sharp$
+of $Y$ in $K^\sharp$, and for all $s$, including infinity,
+\[
+                 J_s(Y^\sharp)=J_s^{\rm sep}(Y^\sharp)
+                               =J_s^{\rm sep}(Y).
+\]
+
+Write $a$ for the least uniform exponent, $P=p^a$ and
+$\delta=[K^\sharp:K]=p^u$. Use the decreasing convention of
+Section~\ref{cor:lrfields} for the profile
+$\lambda^\sharp=\lambda(K^\sharp/K)$ and let $t$ be its number
+of positive entries. Then
+\[
+ \begin{gathered}
+ t\le\min\{u,n-1\},\qquad P\le\delta\le P^t,\qquad
+ J_\infty(Y)=\delta J_\infty^{\rm sep}(Y),\\
+ J_s(Y)\le\delta J_s^{\rm sep}(Y)\le J_{s+t}(Y)
+                                     \qquad (s<\infty).
+ \end{gathered}
+\]
+Every joint profile over the first projection is bounded
+entrywise by $\lambda^\sharp$. The least length attaining
+$\lambda^\sharp$, or equivalently attaining inseparable degree
+$\delta$, lies between $\lceil n/(n-t)\rceil$ and $1+t$.
+In dimension one bounded exponents must be zero. In dimension
+two $\delta=P$.
+\end{theorem}
+
+\begin{proof}
+A uniform bound $a$ is precisely $D_*^{P}\subset K^{\rm sep}$,
+by forming composita. Hence $(K^\sharp)^P\subset K$ and
+$K^\sharp/K$ is finite purely inseparable. By
+Theorem~\ref{cor:perfectquot} the subgroups $G,H$ are
+unchanged on the normalization in $K^\sharp$. The compositum
+of the $\sigma K^\sharp$ is still $D_*$, now Galois over the
+marked field. This proves the assertion on separability
+and the joint degree identities for $Y^\sharp$.
+
+Conversely let $K'=k(Y')$ with the stated property.
+All translates of $K'$ generate a separable algebraic
+extension of $K'$. It contains $D_*$. In particular it
+contains $K^\sharp$, which is purely inseparable over $K$
+and hence contained in $K'$. This gives dominance over
+$Y$ by normalization. If $(K')^{p^b}\subset K$, taking
+$p^b$-th powers gives $D_*^{p^b}\subset K^{\rm sep}$ as
+well. Since $D_*/K^\sharp$ is separable, the least possible
+$a$ equals the exponent of $K^\sharp/K$. In particular
+$\delta\ge P$.
+
+We next compare entire profiles. Put $U=D_*\cap K^{\rm sep}$.
+Then $D_*/K^\sharp U$ is purely inseparable by the power
+bound and separable by the Galois assertion. Consequently
+$D_*=K^\sharp U$ and $[D_*:U]=\delta$ by linear disjointness.
+For any finite joint field $E$ containing $K$, the field
+$E_0=E\cap U$ is its maximal separable part. Since $U/E_0$
+is separable and $E/E_0$ purely inseparable,
+\[
+                   [E:E_0]=[EU:U]\le\delta .
+\]
+Choose a finite separable extension $S/K$ inside $U$ large
+enough that $E\subset K^\sharp S$. Then
+$\lambda(K^\sharp S/K)=\lambda^\sharp$, by the tower with
+separable top step. In the tower through $E$, the inclusion
+of either input diagram in the output diagram in
+Theorem~\ref{cor:lrcomposition} gives
+$\lambda(E/K)\le\lambda^\sharp$ entrywise. Here one may
+interchange the two input diagrams by the symmetry of the
+Littlewood--Richardson coefficient. Since the sums of the
+entries are the logarithms of the inseparable degrees, equality
+of profiles is equivalent to $EU=D_*$. Also,
+$\max\lambda^\sharp=a$ for $a>0$ by \eqref{cor:lrht}.
+This gives $t\le u$ and $\delta\le P^t$.
+
+To bound the length, set
+\[
+                 r(E)=\log_p[D_*:E D_*^p].
+\]
+The field $D_*$ has $p$-rank $n$ by separability over $K^\sharp$.
+Since $U=K U^p$, we have $K D_*^p=U(K^\sharp)^p$ and hence
+\[
+ r(K)=\log_p[K^\sharp:K(K^\sharp)^p]=t
+\]
+by linear disjointness and \eqref{cor:lrht}. Moreover
+$r(E)=0$ if and only if $EU=D_*$. Indeed $E D_*^p=D_*$
+implies $E D_*^{p^j}=D_*$ for all $j$ by iteration, and
+$D_*^P\subset U$. The converse uses $U\subset E D_*^p$.
+
+As long as $r(E)>0$, some translate $\sigma K$ lies outside
+$E D_*^p$ because all translates together generate $D_*$.
+Adjoining it drops $r(E)$ by at least one. Starting with
+$K$ we attain $\lambda^\sharp$ with at most $1+t$ entries.
+Starting with any list, we reach this same profile without
+decreasing the separable degree. We may pad by repetitions,
+so taking suprema proves both finite-length inequalities
+and the equality at infinity.
+
+Finally each translate generates over $D_*^p$ a field of
+degree $p^{n-t}$ because it is conjugate to $K$ inside $D_*$.
+If $s$ entries attain the full profile, their compositum
+with $D_*^p$ is $D_*$. Thus $n\le s(n-t)$, proving both
+$t<n$ and the lower bound on length.
+\end{proof}
+
+\subsection{Descending from the perfection}
+
+For pairs we now bound the separable degrees as well. We
+will descend to a quotient of $Y$ and lift from that quotient
+to one fixed separable cover. The automorphisms used on the
+cover must preserve just the classes coming from the quotient.
+For a finite surjection $\pi:T\to Q$ of normal projective
+varieties put
+\[
+ B_\pi=\{b\in\operatorname{Aut}(T):
+              b^*\pi^*x=\pi^*x\ \text{for every } x\in P_R(Q)\}.
+\]
+Whenever we count components we use the reduced group.
+To see that $B_\pi$ is of finite type, fix an ample divisor
+on $Q$. The maps under consideration preserve the numerical
+class of its ample pullback. This fixes the graph Hilbert
+polynomial. The preceding constancy argument applied to
+the composites with $\pi$ shows that the condition on
+$P_R(Q)$ holds on whole components. Each self-map in those
+components is finite by ampleness and has degree one by
+top intersection. It is an automorphism by normality.
+
+\begin{theorem}[A finite diagram for pairs]\label{cor:pospair}
+The condition $J_2<\infty$ is equivalent to existence of
+a diagram
+\[
+                         Y\xrightarrow q Q\xleftarrow\pi T
+\]
+of finite surjections of normal projective varieties such
+that $P_R(q)$ is an isomorphism, $\pi$ is Galois and separable,
+and, for all projective surjections $f,g:X\to Y$,
+\[
+ \begin{split}
+ P_R(f)=P_R(g)\quad\Longleftrightarrow\quad&
+ \text{there exist }a:X'\twoheadrightarrow X,\ h:X'\to T,\
+                              b\in B_\pi\\
+ &\text{with }qfa=\pi h,\qquad qga=\pi b h .
+ \end{split}
+\]
+One may allow any projective surjection as a witness $a$,
+or require a finite one of degree at most $\deg\pi$ with $X'$ integral.
+Such a diagram gives $J_2\le(\deg q)(\deg\pi)$.
+
+If $r=J_2<\infty$, write $r_s=J_2^{\rm sep}$ and use
+$P,\delta$ of
+Theorem~\ref{cor:sharptarget}. Then $P\le r$. In the forward
+construction we can take
+\[
+   \deg_{\rm sep}q\le r_s,\qquad
+   \deg q=(\deg_{\rm sep}q)P^n/\delta\le r_sP^{n-1},
+   \qquad \deg\pi\le c(r_s)
+\]
+for a function $c$ depending only on the separable bound.
+Moreover, $K$ and $k(T)$ are linearly disjoint over $k(Q)$
+and restriction identifies $G/N$ with $B_\pi^{\rm op}$
+for a compact open normal subgroup $N$ of $G$.
+\end{theorem}
+
+\begin{proof}
+First isolate a finite group acting on the cover. The
+separable bound is exactly the bound on
+$[H:H\cap\sigma H\sigma^{-1}]$ for $\sigma\in G$. Apply
+Schlichting's theorem in the quantitative form of
+\cite[Theorem~4 of the manuscript]{cor:berglen}. Taking the
+closure as in Theorem~\ref{cor:paircriterion} gives a compact
+open normal subgroup $N$ of $G$ with
+\[
+ J=NH,\qquad e_0=[J:H]\le r_s,\qquad F=J/N,\quad |F|\le c(r_s).
+\]
+We may assume $V\subseteq N$, since multiplying $N$ by
+the compact normal subgroup $V\subseteq H$ does not change
+$J$ and can only decrease $|F|$. Use these choices from
+now on.
+Apply the finite subgroup construction following
+Corollary~\ref{cor:etactual}, using Lemma~\ref{gen:rigalter}
+in the rigid case. The field $M=K\cap\Omega^J$ gives a finite
+map $q_0:Y\to Q_0$ inducing an isomorphism on $P_R$, with
+$k(Q_0)=M$, $J=\operatorname{Aut}(\Omega/M)$ and
+$[K:M]_{\rm sep}=e_0$.
+
+Use the Galois extension of
+Theorem~\ref{cor:sharptarget}. The same compactness
+argument with $J$ in place of $H$ gives
+\[
+  M^\sharp=D_*^J,\qquad L^\sharp=D_*^N,\qquad
+  [K^\sharp:M^\sharp]=e_0,\qquad
+  \operatorname{Gal}(L^\sharp/M^\sharp)=F .
+\]
+Here $D_*/M^\sharp$ is Galois with group $J/V$.
+Normality makes $L^\sharp$ stable under $G$. Since
+$M\subseteq M^\sharp\subseteq K^\sharp$, the field
+$L=(L^\sharp)^P$ is finitely generated and $G$-stable,
+with
+\[
+             M^P\subseteq L^F=(M^\sharp)^P\subseteq M .
+\]
+For the last inclusion use $(K^\sharp)^P\subseteq K$
+and $J$-invariance. Moreover
+\[
+        [K:L^F]=\frac{[K^\sharp:(M^\sharp)^P]}{\delta}
+                    =e_0P^n/\delta .
+\]
+The kernel of the action of $G$ on $L$ is exactly $N$.
+Indeed an element fixing $L$ fixes $M^P$, hence $M$ by
+uniqueness of purely inseparable roots. It thus lies in
+$J$. There, fixing $L$ is equivalent to fixing $L^\sharp$,
+and the Galois correspondence for $J/V$ identifies the
+pointwise stabilizer as $N$.
+
+We realize these fields by normal projective models. The
+relative Frobenius $Q_0\to Q_0^{(P)}$ has image field $M^P$.
+Normalize the twist in $L^F$ and $L$ to obtain $Q$ and $T$.
+Then $Q_0\to Q$ is finite and purely inseparable, hence a
+universal homeomorphism by normality. Thus $q:Y\to Q$,
+its composite with $q_0$, induces an isomorphism on $P_R$
+and has the asserted degrees. The cover $\pi:T\to Q$ has
+group $F$, up to opposite multiplication. Since $H$ maps onto $F$, its
+restriction realizes all $[L:L^F]$ embeddings over $K$ in
+the compositum $KL$. This proves linear disjointness.
+
+It remains to interpret the action on $L$. For $\sigma\in G$
+take a normal graph of the induced birational self-map of
+$T$. Its two maps to $Q$ have the same $P_R$-pullback because
+$q$ identifies the marked spaces. Thus the projections to
+$T$ have numerically equal pullbacks of $\pi^*$ of any ample
+class on $Q$. Each projection contracts every curve in
+a fibre of the other. By connectedness and normality the
+two projections induce inverse isomorphisms of $T$, as in
+Theorem~\ref{cor:perfectquot}. These lie in $B_\pi$.
+Conversely an element of $B_\pi$ acts on $L$ and extends to
+an automorphism of its algebraic closure $\Omega$. This
+extension belongs to $G$ by the same identification of the
+marked spaces. Taking pullback reverses multiplication, so
+the kernel calculation gives $G/N=B_\pi^{\rm op}$.
+
+For a pair with equal pullbacks, mark the field of its joint
+image so the first embedding is the inclusion of $K$ and
+the second is the restriction of $\sigma\in G$. Extend the
+chosen inclusion of the joint field in $k(X)$ to an embedding
+of $\Omega$ in an algebraic closure of $k(X)$. Take $X'$ to
+be the normalization of $X$ in $k(X)L$. Its finite map $a$
+has degree at most $[L:L^F]$. Since $T$ is the normalization
+of $Q$ in $L$, the map $qfa$ lifts to $h:X'\to T$. On fields
+the second composite is obtained by the automorphism $b$
+corresponding to $\sigma$, giving $qga=\pi b h$ everywhere
+by separatedness. The converse follows from injectivity on
+$P_R$ along $a$ and surjectivity of $P_R(q)$.
+
+For any such diagram, on function fields one first adjoins
+a lift to $T$ of the $Q$-value, of degree at most $\deg\pi$.
+The second $Q$-value lies in this field. Adjoining the second
+$Y$-value has degree at most $\deg q$, also for an inseparable
+map. The joint field embeds in this tower. This gives the
+total degree bound even for unrestricted $a$.
+\end{proof}
+
+\subsection{A least simultaneous cover}
+
+For a single cover over $Y$ itself we need simultaneous
+control of lists of unbounded length. The field $D_*$ already
+contains all possible markings. We determine exactly when it
+can be used as the function field of a finite cover.
+
+\begin{theorem}\label{cor:poslist}
+The following are equivalent.
+\begin{enumerate}
+\item $J_\infty$ is finite.
+\item Both $J_2$ and $J_\infty^{\rm sep}$ are finite.
+\item There is a finite surjection $\pi:T\to Y$ of normal
+projective varieties on which every finite list with the
+same $P_R$-action acquires the form
+\[
+                  f_i a=\pi b_i h,\qquad b_i\in B_\pi,
+                    \quad b_1=1,\quad h:X'\to T ,
+\]
+on one common projective surjection $a:X'\to X$.
+\end{enumerate}
+In this case the least cover has total degree $J_\infty$,
+separable degree $J_\infty^{\rm sep}$ and field
+$L_*=\prod_{\sigma\in G}\sigma K$, where the product denotes
+compositum. It is dominated over $Y$ by every cover in (3).
+One may take $a$ finite of degree at most $J_\infty$ for
+this least cover. Its quotient by the image of $H$ maps
+to $Y$ by a finite universal homeomorphism.
+\end{theorem}
+
+\begin{proof}
+Every finite sublist generates a finite extension of $K$
+of the indicated joint degree. If $J_2$ is bounded, Theorem~\ref{cor:sharptarget} gives
+\[
+                  J_\infty=\delta J_\infty^{\rm sep}.
+\]
+This proves the equivalence of (1) and (2). Under (1) take
+a list attaining the finite maximum. Every additional marking
+leaves its joint field unchanged, so it already generates
+$L_*$. Its normalization over $Y$ carries a regular action
+of $G$ by the same ample class argument. The fixed field of
+the image of $H$ is $K^\sharp$, proving the assertion on
+the quotient. Lift the first map once as in the preceding
+proof, using $L_*$ in place of $L$. All remaining markings
+act on this field and therefore on the same cover, giving
+(3) and the bound on $\deg a$.
+
+Conversely in any presentation as in (3) the inclusion
+$h^*:k(T)\hookrightarrow k(X')$ contains the joint field
+over the first copy of $K$. Its degree therefore divides
+$\deg\pi$ for every list. This proves (1). For the maximizing
+list the inclusion gives a map from $T$ to the proposed least
+cover, finite over $Y$ by normalization.
+\end{proof}
+
+Thus a least simultaneous cover need not be assumed
+separable in the construction. The field containment in
+Theorem~\ref{cor:perfectquot} is still essential after
+bounding the number of sheets.
+
+\subsection{A transfer theorem with no bound on the number of maps}
+
+The pair diagram involves only one finite deck group and
+regular automorphisms, even when the set of markings is
+infinite. We exploit this to compare realizations. The
+automorphisms need not generate a finite group. On the
+images of cohomology it suffices to average over finitely
+many connected components.
+
+\begin{proposition}\label{cor:pospairtransfer}
+Suppose $Y$ admits a simultaneous image projector in the
+sense of Proposition~\ref{gen:posprojector}. This includes
+smooth projective $Y$. For a subgroup
+$H\subseteq G'\subseteq\operatorname{Aut}_k(\Omega)$ assume
+\[
+                    \sup_{\sigma\in G'}[K\,\sigma K:K]<\infty.
+\]
+Then $G'\subseteq G_R$ is independent of the realization $R$.
+In particular, if $J_{2,R}<\infty$, then $G_R$ is contained
+in every $G_{R'}$. If two realizations both have bounded
+pair degrees, they give the same equality test for
+surjections on $P$, and all their joint degree invariants
+coincide. The number $M_R$ may be infinite.
+\end{proposition}
+
+\begin{proof}
+If $G'\subseteq G_R$ for one realization, the construction
+in Theorem~\ref{cor:pospair} can be made using $G'$ in place
+of $G$. It is closed since it contains the open subgroup $H$.
+We only need the resulting action of $G'$ on $T$, which
+fixes $\pi^*P_R(Q)$ pointwise. By
+Proposition~\ref{gen:posprojector}, $Q$ has a simultaneous
+image projector and $P_{R'}(q)$ is invertible for all $R'$.
+
+Fix one of the resulting automorphisms $b$ of $T$, and
+generate a group with the deck group $F$ of $\pi$. All
+preserve a common numerical ample class, so the image
+$\Delta$ in the component group of its algebraic stabilizer
+is finite. The action on $P_{R'}(T)$ factors through
+$\Delta$ for every realization. Indeed precompose the action
+by the product of the reduced identity component with a smooth
+projective alteration of $T$. K\"unneth now applies on a smooth
+product and pullback to the alteration is injective on $P_{R'}$.
+The invariant spaces satisfy
+\[
+ P_{R'}(T)^\Delta\subseteq P_{R'}(T)^F=\pi^*P_{R'}(Q).
+\]
+We show that the dimension on the left is independent of
+$R'$ without requiring a projector for $T$.
+
+Choose an alteration $a:A\to Q$ with simultaneous image
+projector $e$. For each $\delta\in\Delta$ choose a representative
+$b_\delta$ from the generated group, with $b_1=1$. Choose
+one smooth projective alteration $h:U\to T$ admitting lifts
+$u_\delta:U\to A$ of $\pi b_\delta h$ for all $\delta$.
+On $H_{R'}(A)$ consider the rational correspondence
+\[
+          \frac{1}{|\Delta|\deg u_1}\,
+                 (u_1)_*\Big(\sum_{\delta\in\Delta}u_\delta^*\Big)e.
+\]
+For $ex=a^*y$ the average before the pushforward equals
+\[
+     h^*\left(\frac{1}{|\Delta|}\sum_{\delta\in\Delta}
+                      b_\delta^*\pi^*y\right).
+\]
+The class in parentheses equals $\pi^*z$ for a unique
+$z\in P_{R'}(Q)$ by the invariant-space inclusion above.
+Pushing $u_1^*a^*z$ forward and dividing by $\deg u_1$
+returns $a^*z$. Thus the correspondence acts as the
+transported averaging projector and kills $\ker e$. Its
+trace is the required dimension in each degree, independently
+of realization by Lemma~\ref{gen:posspread}. The right side
+in the inclusion also has common
+dimension. Equality for $R$ gives equality for every $R'$.
+Thus $b$ fixes $\pi^*P_{R'}(Q)$ pointwise. Since this works
+for every $b$ in the action from $G'$, we get
+$G'\subseteq G_{R'}$.
+\end{proof}
+
+The same proof transfers a single pair whenever one can
+choose its marking $\sigma$ so that $\langle H,\sigma\rangle$
+has bounded pair degrees. Boundedness of the one extension
+$K\,\sigma K/K$ alone would carry no information. The
+hypothesis is on all words in this subgroup.

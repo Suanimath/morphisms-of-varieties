@@ -1,0 +1,286 @@
+\section{Two-sheeted quotients and growing fibres}
+\label{srf:double}
+\roadmap{Can distinct double covers induce the same pullback, and how many
+maps can do so in degree $2^N$?}{The invariant subspace and the Poincar\'e pairing determine the
+cohomological action of a deck involution. We count the actual
+involutions in one product quotient and separate postcomposition by
+target automorphisms from changes of source coordinates. With the
+same target, simultaneous quadratic extensions then give growing fibres in every degree $2^N$ with $N$ sufficiently
+large.}
+
+For a smooth connected projective complex variety $V$, write $A_V$
+for the kernel of $\operatorname{Aut}(V)$ acting on $H^*(V,\mathbb
+Q)$. For two such varieties $X,Y$ of dimension $n$, write
+\[
+ R_d(X,Y;\phi)=
+ \{f:X\to Y\text{ finite surjective of degree }d\mid f^*=\phi\}.
+\]
+Write $B_{n,d}$ for the supremum of their cardinalities as both
+varieties range over smooth minimal projective varieties of general
+type in dimension $n$ and $\phi$ varies. Here minimal means $K$ nef.
+No automorphism quotient is taken in this definition. For a finite
+double cover $f$ denote the deck involution by $\sigma_f$. The
+argument for degree two allows branching and does not need
+minimality.
+
+\begin{proposition}\label{srf:two}
+If $R_2(X,Y;\phi)\ne\varnothing$ and $f$ is one of its members, all
+deck involutions arising in this fibre lie in $\sigma_f A_X$.
+For a fixed involution the maps form one free $A_Y$-orbit under
+postcomposition. In particular
+\[
+   \#R_2(X,Y;\phi)\leq |A_X|\,|A_Y|,\qquad
+   B_{n,2}\leq B_{n,1}^2.
+\]
+\end{proposition}
+
+\begin{proof}
+The nontrivial symmetry of the quadratic function field extension
+extends to $X$ by normalization, and its quotient is $Y$ by normality.
+The image of $f^*$ is the invariant subspace of $\sigma_f$ by
+finite group invariants, also in the presence of branching. The
+involution preserves the Poincar\'e pairing of total cohomology.
+Its two eigenspaces are orthogonal, since applying the involution
+changes the sign of the pairing between them. Nondegeneracy makes
+the negative eigenspace the full orthogonal complement of the
+positive one. Thus two maps with the same image on cohomology have
+deck involutions with the same action there, proving the coset
+assertion.
+With the deck involution fixed, two maps differ by a unique target
+automorphism, which acts trivially on cohomology precisely when the
+two pullbacks coincide, by injectivity. A finite surjection of degree
+one onto a normal variety is an isomorphism. Thus
+$B_{n,1}=\sup_V|A_V|$ over the same class of varieties.
+\end{proof}
+
+\subsection{A fibre with two distinct deck involutions}
+The target is the unmixed product quotient appearing in
+\cite[Theorem~15]{srf:CF}. To count maps rather than target
+automorphisms, we take an intermediate double cover and change one
+factor of its product presentation. We compute both cohomological
+kernels to check that this gives the entire fibre.
+
+\begin{theorem}\label{srf:384}
+There are smooth projective surfaces $X,Y$ of general type with ample
+canonical bundles and an \'{e}tale double cover $f\colon X\to Y$ with
+\[
+  |A_X|=4,\qquad |A_Y|=192,\qquad
+  \#R_2(X,Y;f^*)=384.
+\]
+The fibre has two orbits under $A_Y$ even after allowing $A_X$ on the
+source. The two orbits are interchanged by a source automorphism.
+\end{theorem}
+
+\begin{proof}
+Use additive notation for $J=\mathbb F_2^3$ with basis $a,b,c$.
+Put $p=a+b$, $e=p+c$, $H=\langle p,c\rangle$. Choose connected
+$J$-covers $C,D\to\mathbb P^1$ with the following monodromies, where
+$\omega=\exp(\pi i/3)$.
+\[
+\begin{array}{c|ccccc}
+ C&\infty&0&1&\omega&\bar\omega\\ \hline
+ &p&a+c&b+c&e&e\\[2pt]
+ D&\{1,-1\}&\{i,-i\}&\{0,\infty\}&&\\ \hline
+ &a&b&c&&
+\end{array}
+\]
+Each tuple generates $J$ and sums to zero, so the covers exist by
+Riemann existence. The genera are three and five by Riemann--Hurwitz.
+The inertia sets are disjoint. Define
+\[
+ X=(C\times D)/\Delta H,\qquad
+ Y=(C\times D)/\Delta J,\qquad f:X\to Y.
+\]
+Both actions are free, hence $K_X,K_Y$ are ample. Multiplicativity
+under \'{e}tale covers gives $\chi(\mathcal O_Y)=1$, $K_Y^2=8$,
+$\chi(\mathcal O_X)=2$ and $K_X^2=16$. Since $C/J,D/J$ are rational,
+$q(Y)=p_g(Y)=0$. The double covers $C/H,D/H$ have two and four
+branch points, respectively, so $q(X)=1$, $p_g(X)=2$.
+
+On $D$ the base transformation $z\mapsto iz$ lifts to $u$ inducing
+the exchange of $a,b$ and fixing $c$. Indeed, on the adjoining
+square roots of $z^2-1,z^2+1,z$ it acts by
+$(w_1,w_2,w_3)\mapsto(iw_2,iw_1,\sqrt i\,w_3)$.
+It centralizes $H$, so $(1,u)$ induces $U\in\operatorname{Aut}(X)$.
+Let $g=fU$. Using brackets to indicate transformations on $X$ gives
+\[
+        \sigma_f=[(a,a)],\qquad \sigma_g=[(a,b)].
+\]
+They are distinct since $(0,p)\notin\Delta H$.
+The two fibre classes of $Y\to C/J,D/J$ are independent because
+their squares vanish and their intersection is positive. They span
+$H^2(Y)$, which has dimension two. Their pullbacks to $C\times D$
+are fixed by $(1,u)$. The pullback from $X$ to the product is injective.
+The odd cohomology of $Y$ vanishes and both maps have degree two, so
+$f^*=g^*$.
+
+We next compute $A_X$. For $P=\langle p\rangle$, the genera of
+$C/P,D/P$ are one and three. Let $V_C,V_D$ be the negative
+eigenspaces in $H^1(C/P),H^1(D/P)$ for $H/P$. They have dimensions
+two and four, so $V_C\otimes V_D$ together with the two factor
+classes exhaust $H^2(X)$ by dimension, since $e(X)=8$, $b_1(X)=2$
+and $b_2(X)=10$. The involution induced by $a$ on $C/P$ has no fixed
+point, as neither $a$ nor $a+p=b$ fixes a point on $C$. Thus it is
+a translation on an elliptic curve. Both $a$ and $b$ act trivially
+on $V_C$. The four distinct elements $[(x,0)]$, $x\in\langle a,b\rangle$,
+act trivially on $H^2(X)$ and on $H^1(X)$, the latter coming from
+$D/H$. Duality handles degree three. The bound of Cai and Liu for
+$q=1$ \cite[Theorem~0.1]{srf:CL} gives equality. All four centralize
+$\sigma_f$, so source precomposition by $A_X$ cannot exchange the
+two involutions.
+
+For clarity we justify the full target count. The product presentation
+is minimal in the sense that $J$ acts faithfully on each factor.
+The normalizer description in \cite[Remark~6 and Section~1.2]{srf:CF}
+applies. One can also see the lifting directly on the universal
+bidisk. Its group of covering transformations intersects each
+single-factor automorphism group in the fundamental group of the
+corresponding curve, by faithfulness of the action on the other
+curve. Each automorphism of $Y$ lifts to a bidisk automorphism
+normalizing the covering group. Such an automorphism preserves or
+interchanges the factors, hence normalizes the product of those two
+fundamental groups. The interchange is excluded by their different
+genera. Thus all automorphisms descend from pairs normalizing
+$\Delta J$, preserve the two fibre classes and belong to $A_Y$.
+
+On the base of $C$, the three singly occurring monodromies and their
+points must be permuted. All six permutations occur, since
+$z\mapsto 1-z,1/z$ preserve the pair $\{\omega,\bar\omega\}$. The
+induced permutations on $a,b,c$ form the full symmetric group on
+three letters, as the three labels are $e+a,e+b,e+c$. On the base
+of $D$ the three pairs of points must be permuted. The maps
+$z\mapsto iz,(z+1)/(z-1)$ generate all six permutations on the pairs.
+The kernel consists of $z,-z,1/z,-1/z$, as is seen by first preserving
+$\{0,\infty\}$. Thus exactly $24$ pairs of base transformations
+induce the same automorphism of $J$. Each of the two transformations
+has eight lifts by compatibility of the monodromies. Dividing by
+$\Delta J$ gives $|A_Y|=24\cdot8^2/8=192$.
+
+Finally, every finite morphism $v:X\to Y$ of degree two is
+\'{e}tale. For its ramification divisor $R_v$ one has
+\[
+ R_v\cdot(K_X+v^*K_Y)=K_X^2-2K_Y^2=0.
+\]
+The divisor in parentheses is ample, so $R_v=0$.
+For the prescribed pullback, Proposition~\ref{srf:two} gives four
+possible deck involutions, represented by
+\[
+             (a,a),\qquad (b,a),\qquad (0,a),\qquad (p,a).
+\]
+The last two have fixed points already on $C\times D$. Both of the
+first two occur, since $(b,a)-(a,b)\in\Delta H$. Each contributes
+$192$ maps, giving the asserted count.
+\end{proof}
+
+\begin{remark}
+The two maps have no common finite initial factor of degree greater
+than one with normal intermediate variety. Such a factor would have
+degree two, forcing both remaining maps to be isomorphisms and the
+deck involutions to agree. They are nevertheless isomorphic as
+covers of $Y$ by the source transformation $U$. Moreover
+$e(X)=8$, so Proposition~\ref{srf:coset} implies that the finite
+group generated by $U$ and $\sigma_f$ cannot act freely.
+\end{remark}
+
+\subsection{A fixed target and every sufficiently large power of two}
+We now vary the branch sets in the two factor covers. The goal is
+to fit many affine images of those sets inside two finite sets of
+points, so that all the corresponding quadratic extensions embed in
+the same pair of function fields. Distinct images will distinguish
+maps even modulo automorphisms of the target.
+
+\begin{theorem}\label{srf:growth}
+Fix the same $Y$ as in Theorem~\ref{srf:384}. Put
+\[
+ E(n)=3n(n+1)+1,\qquad I(n)=(2n+1)^2,\qquad
+ N(n)=28n^2+14n-1 .
+\]
+For each $n\geq1$ and integer $N\geq N(n)$, there exists a smooth
+projective product of curves $X_N$ with ample canonical bundle and
+a pullback $\phi_N$ such that
+\[
+ \#R_{2^N}(X_N,Y;\phi_N)
+ \ \geq\ 24\, E(n)(E(n)-1)\, I(n)(I(n)-1).
+\]
+In particular, for every fixed dimension $b\geq2$,
+\[
+ \liminf_{N\to\infty}\frac{B_{b,2^N}}{N^4}
+       \ \geq\ \frac{3456}{28^4}.
+\]
+The sources and the pullbacks may vary with $N$. The target can be
+fixed in each dimension.
+\end{theorem}
+
+\begin{proof}
+The finite branch points of the two factor covers are
+$F_C=\{0,1,\omega,\bar\omega\}$ and
+$F_D=\{0,1,-1,i,-i\}$. Apart from zero they are units in
+$\mathbb Z[\omega]$ and $\mathbb Z[i]$. Take the two sets
+\[
+ \begin{aligned}
+ E_n&=\{u+v\omega:\ u,v\in\mathbb Z,\
+         \max(|u|,|v|,|u+v|)\leq n\},\\
+ I_n&=\{u+vi:\ u,v\in\mathbb Z,\ \max(|u|,|v|)\leq n\}.
+ \end{aligned}
+\]
+These have cardinalities $E(n)$ and $I(n)$, respectively.
+For $E_n$, sum $2n+1-|u|$ over $-n\leq u\leq n$.
+Multiplication by $\omega$ sends $(u,v)$ to $(-v,u+v)$,
+and multiplication by $i$ sends it to $(-v,u)$. Thus multiplication
+by the corresponding units preserves each set.
+
+For $a,b\in E_n$, $b\ne0$, the map $A(z)=a+bz$ sends $F_C$ into
+$E_{2n}$. These maps yield at least $E(n)(E(n)-1)/2$ distinct images
+of $F_C$. Indeed the affine stabilizer of $F_C$ fixes its centroid
+$1/2$, and its multiplier has absolute value one. The two points at
+distance $1/2$ from the centroid must be preserved as a pair, leaving
+at most two choices. For $a,b\in I_n$, $b\ne0$, the analogous maps
+$B$ give at least $I(n)(I(n)-1)/4$ distinct images of $F_D$ in
+$I_{2n}$, since the centroid is zero and the multiplier is a fourth
+root of unity. Choose one transformation for each distinct image.
+
+For a finite set $P\subset\mathbb C$ let $Z_P$ be the smooth projective
+curve with field
+\[
+ \mathbb C(z)\big(\sqrt{z-v}\ :\ v\in P\big).
+\]
+Independence of the classes modulo squares follows from valuation at
+each $v$, so $Z_P\to\mathbb P^1$ has degree $2^{|P|}$. Every
+elementary abelian two-cover of the line with branch set contained in
+$P\cup\{\infty\}$ is dominated by $Z_P$. In fact each quadratic
+subextension is given by the square root of a product of $z-v$,
+up to a square, and the quadratic subextensions generate its field.
+In particular for every chosen $A$ we have a map
+$p_A:Z_{E_{2n}}\to C$ with $A\circ c\circ p_A=z$, where
+$c:C\to\mathbb P^1$ is the original cover. Likewise, for $D$ with
+base map $d_D$ we get $q_B:Z_{I_{2n}}\to D$ with
+$B\circ d_D\circ q_B=z$ on the second factor.
+
+Take $P=E_{2n}$, $Q=I_{2n}$. The maps
+\[
+ Z_P\times Z_Q \xrightarrow{\ p_A\times q_B\ } C\times D
+                      \longrightarrow Y
+\]
+all have degree $2^{|P|+|Q|-3}=2^{N(n)}$. If $N>N(n)$, adjoin
+$N-N(n)$ new distinct complex numbers to $P$ and use the induced
+maps instead. Both source curves dominate curves of genus at least
+two. The two fibre classes on $Y$ pull back to multiples of the
+factor classes determined solely by the respective degrees, and
+$Y$ has no odd cohomology. This proves equality of the full pullbacks.
+
+No two chosen pairs lie in the same $A_Y$-orbit. By the normalizer
+calculation in Theorem~\ref{srf:384}, any target automorphism induces
+base maps $M_C,M_D$ preserving the original branch sets. Equality
+after postcomposition implies $A'^{-1}=M_C A^{-1}$ and
+$B'^{-1}=M_D B^{-1}$ by surjectivity of the two source base maps.
+Hence the branch images coincide, including infinity, which all
+chosen affine maps fix. This gives the same chosen pair. Each pair
+therefore contributes $192$ maps, proving the explicit bound.
+
+For $N\to\infty$ choose the largest $n$ with $N(n)\leq N$.
+Then $N/n^2\to28$ and the displayed lower bound divided by $n^8$
+tends to $24\cdot3^2\cdot4^2=3456$. In dimension $b>2$, take the
+product of each map with the identity on a fixed product of $b-2$
+curves of genus at least two. K\"unneth preserves equality of the
+pullbacks, and distinct maps remain distinct.
+\end{proof}

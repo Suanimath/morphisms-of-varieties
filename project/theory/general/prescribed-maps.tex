@@ -1,0 +1,126 @@
+\section{Keeping a scheme of morphisms unchanged}
+\label{pl:mapsection}
+\roadmap{When we embed a projective scheme in a smooth complete
+intersection, which maps survive with their entire deformation
+theory over Artin rings?}
+{A first failure to factor through the closed subscheme is a
+functional on its conormal sheaf. Positivity rules this out. The
+bound for curves in the complement then disposes of all other
+nonconstant maps from sources of bounded complexity.}
+
+Keep the notation of Theorem~\ref{pl:main}. For an integral
+projective $T$ write $\mathcal H^+(T,Y)$ for the scheme of
+nonconstant morphisms to a projective scheme $Y$. This is an
+open and closed subscheme of the scheme of morphisms. Indeed
+the degree of a pulled-back polarization against a fixed ample
+complete intersection curve on $T$ is locally constant and
+vanishes exactly for constant maps. We always keep the full
+scheme structure.
+
+\begin{theorem}\label{pl:maps}
+Let $T$ be an integral projective variety of positive dimension.
+\begin{enumerate}
+\item The natural map
+\[
+                 \mathcal H^+(T,Z)\longrightarrow
+                 \mathcal H^+(T,V)
+\]
+is both an open and a closed immersion. Every closed point of
+the complement is isolated and reduced.
+\item If any two general points of $T$ can be joined by an
+integral curve of geometric genus at most $h$, and $b>2h-2$,
+the displayed map is an isomorphism. In particular it is an
+isomorphism for all smooth projective connected curves of genus at most
+$h$ at once.
+\item Given any finite list of integral projective sources
+one may choose $b$ so that the map is an isomorphism for all
+of them. For sources admitting projective embeddings with
+bounded degree and dimension one choice suffices.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The condition that a map factor through $Z$ is closed on the
+scheme of morphisms. For example twist the ideal of $Z$ by
+a large power of $H$ and use generators. On a family over a
+finite type base multiply the pulled-back sections by sections
+of a sufficiently high power of a very ample bundle on $T$.
+The pushforward of the resulting line bundle is locally free
+and commutes with base change by relative Serre vanishing.
+Vanishing of the resulting finite list of sections gives
+the required equations.
+
+We will use the following consequence of the two inequalities.
+For a nonconstant $f:T\to Z$ one has
+\begin{equation}\label{pl:defect}
+          \operatorname{Hom}_T(f^*(\mathcal J/\mathcal J^2),
+                                          \mathcal O_T)=0 .
+\end{equation}
+For $f:T\to V$ nonconstant with image not contained in $Z$,
+the analogous assertion holds for $f^*\Omega^1_V$. Otherwise
+choose a general integral complete intersection curve in $T$
+on which the homomorphism is nonzero and the map is nonconstant.
+Take its reduced structure and normalize. In the second case
+also require the curve to meet
+$V\setminus Z$ under $f$. Such cuts exist by Bertini irreducibility
+and positivity of the pulled-back polarization against an ample
+curve class. The image of the homomorphism on the normalization
+is a line bundle of degree at most zero. Each of the two bounds
+in Theorem~\ref{pl:main} contradicts this. The second vanishing
+is vanishing of the tangent space to the scheme of morphisms,
+so gives the assertion about the complement.
+
+For the first vanishing consider a small extension $R\to R'$
+of local Artin $k$-algebras with residue field $k$ and kernel
+$J$ killed by the maximal ideal of $R$. Suppose a deformation
+$T_R\to V$ of $f$ factors through $Z$ over $R'$. The images of
+local sections of $\mathcal J$ belong to $J\otimes_k\mathcal O_T$.
+They induce a homomorphism
+\[
+          f^*(\mathcal J/\mathcal J^2)\longrightarrow
+                                   J\otimes_k\mathcal O_T .
+\]
+By \eqref{pl:defect} this map vanishes. The deformation thus
+factors through $Z$ over $R$ as well. Induction proves equality
+of the completed local rings at every closed point of the
+smaller scheme. Faithful flatness of completion and local
+finite type prove that the closed immersion is open.
+
+For the second assertion choose two general points whose
+images under a proposed map outside $Z$ are distinct and
+outside $Z$. The curve through them maps to a curve outside
+$Z$ of geometric genus at most $h$. Indeed a finite map of
+smooth projective curves factors into relative Frobenius
+followed by a separable map, to which Riemann--Hurwitz applies.
+This contradicts the genus bound.
+
+Finally we only need a curve of bounded genus on which a given
+nonconstant map remains nonconstant and meets the complement.
+For each projective embedding use successive general hyperplane
+sections, stopping in dimension one, or use the source itself
+in dimension one. By Bertini irreducibility
+\cite{gen:bertini}, the resulting curve is integral after reduction,
+and is generically reduced by transversality on the smooth locus.
+Its degree is equal
+to the degree $d$ of the source. Its normalization has genus at
+most $(d-1)(d-2)/2$, by general birational plane projection
+(with lines treated separately). This proves the last assertion.
+\end{proof}
+
+In the degree argument one may equally take the arithmetic
+genus of a general complete intersection curve for the fixed
+embedding. The choice of the curve may depend on the map.
+The bound does not.
+
+\begin{corollary}\label{pl:curves}
+Fix $h$ and choose $b>2h-2$. For every reduced integral
+projective curve of geometric genus at most $h$, all
+nonconstant maps to $V$ factor through $Z$, in families over
+arbitrary schemes. In particular $V$ has no rational curves
+if and only if $Z$ has none.
+\end{corollary}
+\begin{proof}
+Apply the first two assertions of Theorem~\ref{pl:maps} to
+the curve itself. The statement about families follows from
+representability.
+\end{proof}

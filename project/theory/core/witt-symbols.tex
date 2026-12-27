@@ -1,0 +1,452 @@
+\section{The order of a logarithmic symbol}\label{cor:wittsec}
+\roadmap{At what Witt length does a logarithmic symbol first survive pullback along a dominant map?}
+{Successive Frobenius powers measure the multiplicity of the geometric generic fibre. A triangular expansion of Milnor symbols gives the lower bound for divisibility at each step. Transfer from a purely inseparable extension gives the matching upper bound in top degree.}
+
+The number of geometric sheets and the length at one generic
+point of a fibre answer different questions. To measure the
+second we now take the coefficient prime equal to the
+characteristic. We work at the generic point, where one can
+test rational functions with zeros and poles on a model.
+The resulting tests need not be visible in global crystalline
+cohomology of the proper model.
+
+Let $k$ be perfect of characteristic $p>0$ and let
+\[
+              k\subset K\subset L,\qquad
+        n=\operatorname{trdeg}_k K,\qquad h=\operatorname{trdeg}_K L
+\]
+be finitely generated field extensions. Write $K^M_j$ for Milnor
+$K$-theory, in additive notation. For a field $D$ over $k$ put
+\[
+  v_D(\xi)=\sup\{b\ge0:\xi\in p^bK^M_j(D)\},
+             \qquad \xi\in K^M_j(D).
+\]
+We allow $+\infty$. This is an order in a filtration, with no
+assertion of multiplicativity on the entire graded ring.
+Bloch--Gabber--Kato identifies reduction modulo $p^a$ with the
+logarithmic differential symbol
+\begin{equation}\label{cor:dlogwitt}
+  K^M_j(D)/p^a \ \xrightarrow{\ \sim\ }\
+     W_a\Omega^j_{D,\log},\qquad
+   \{u_1,\ldots,u_j\}\longmapsto
+    d\log [u_1]\wedge\cdots\wedge d\log [u_j].
+\end{equation}
+Brackets denote Teichm\"uller representatives. The right side
+is the group of logarithmic forms in the $p$-typical de
+Rham--Witt complex of the field \cite{pw:BK}. The first
+nonzero length is $v_D(\xi)+1$, with no such length when
+$v_D(\xi)=+\infty$. We also use two integral facts.
+The group $K^M_j(D)$ has no $p$-torsion
+\cite{pw:GL}, so powers of $p$ can be cancelled. For a finite
+field extension, transfer after restriction is multiplication
+by the full degree, including inseparability. This follows from
+the projection formula for a simple extension and iteration
+in a tower \cite[p.~5]{pw:Milnor}.
+
+The polynomial case has an important precedent. The Witt--Jacobian
+criterion of Mittmann, Saxena and Scheiblechner \cite{pw:MSS}
+uses wedges of $d[u_i]$, equivalent at the generic point for
+nonzero entries to the logarithmic wedges up to a unit. See
+\cite[Definition 4.1.16 and Theorem 4.1.18]{pw:Mitt} for the
+minimum inseparable degree and a sufficient length for testing
+algebraic independence. Here we need both vanishing below
+the threshold and nonvanishing at it for finitely generated
+function fields that need not be rational. We derive the
+shift for arbitrary sums of symbols in top degree and then
+use lower degrees to recover all the intermediate stages.
+
+\subsection{Which multiplicity occurs?}
+In positive relative dimension the algebraic elements of $L$
+over $K$ need not detect a nonreduced geometric generic fibre.
+To measure its length, keep track of the rank lost by the
+differentials of $K$ in a descending sequence of fields.
+Set $F_i=K L^{p^i}$ for $i\ge0$ and define $d_i$ by
+\begin{equation}\label{cor:insepd}
+ [F_i:F_{i+1}]=p^{h+d_i},\qquad
+ d_i=n-\dim_{F_i}\langle du:u\in K\rangle_{\Omega^1_{F_i/k}} .
+\end{equation}
+The two definitions agree. Indeed $F_{i+1}=K F_i^p$ and
+$[F_i:F_i^p]=p^{n+h}$. The base $p$ logarithm of
+$[K F_i^p:F_i^p]$ is precisely the rank of the displayed
+differentials. This follows by extending a maximal $p$-independent
+list to a $p$-basis. Independence in $F_i$ of differentials
+of elements of $K$ implies independence in $F_{i+1}$ by applying
+the map of differentials to $F_i$. Thus
+\[
+                  n\ge d_0\ge d_1\ge\cdots\ge0.
+\]
+For every transcendence basis $t$ of $L/K$,
+$K(t^{p^i})\subseteq F_i$, so
+\[
+       p^{ih+\sum_{b<i}d_b}=[L:F_i]
+          \le [L:K(t)]p^{ih}.
+\]
+In particular only finitely many terms are nonzero.
+
+\begin{proposition}\label{cor:insepnum}
+Put $e=\sum_{i\ge0}d_i$. For every $i$ the local Artin ring
+$L\otimes_K K^{1/p^i}$ has length $p^{\sum_{b<i}d_b}$.
+Every generic point after extension to $\overline K$ has
+length $p^e$. There is a field $S$ between $K$ and $L$,
+separably generated over $K$, such that $L/S$ is purely
+inseparable of degree $p^e$. In fact
+\[
+               p^e=\min_t [L:K(t)]_{\rm insep}
+\]
+over the transcendence bases of $L/K$.
+\end{proposition}
+\begin{proof}
+Since $K^{1/p^i}/K$ is purely inseparable, the finite
+$L$-algebra $L\otimes_K K^{1/p^i}$ is local with residue
+field $L K^{1/p^i}$.
+Its dimension as an $L$-space is $p^{in}$, while the degree
+of the residue field over $L$ is
+\[
+     [F_i:L^{p^i}]=p^{i(n+h)}/[L:F_i]
+\]
+by Frobenius. Taking the ratio gives the length. For large $i$,
+$d_i=0$, so $F_i/K$ is separably generated by the differential
+criterion. Consequently $L K^{1/p^i}$ is separably generated
+over $K^{1/p^i}$, again by Frobenius. Tensor a composition
+series over $K^{1/p^i}$ with $\overline K$. Exactness is
+preserved and each quotient is the same reduced ring
+$(LK^{1/p^i})\otimes_{K^{1/p^i}}\overline K$. Its spectrum
+has the same underlying space as the resulting extension
+of the tensor product, since the residue map had nilpotent
+kernel. At each generic point every quotient therefore
+contributes length one. The rings here are localizations of
+finitely generated algebras, so these lengths are defined.
+
+Choose $i$ past all the positive terms. Since $F_i$ is generated
+over $K$ by $L^{p^i}$, we can choose a separating transcendence
+basis $z_1^{p^i},\ldots,z_h^{p^i}$ there, by choosing a basis
+of relative differentials. Then $S=F_i(z_1,\ldots,z_h)$ is
+finite separable over $K(z)$, and $[S:F_i]=p^{ih}$ by
+linear disjointness of separable and purely inseparable
+extensions. The extension $L/S$ is purely inseparable and
+the degree formula gives $[L:S]=p^e$.
+
+Finally, for any $t$ let $T$ be the maximal separable
+subextension of $L/K(t)$. It is separably generated over $K$.
+After extending to $\overline K$, the generic localizations
+of $T\otimes_K\overline K$ are fields. Over each such field
+the algebra obtained from $L$ has dimension $[L:T]$ and is
+local by pure inseparability. Its length is at most that
+dimension. This proves the opposite inequality for the minimum.
+\end{proof}
+
+For a dominant morphism $X\to Y$ take $K=k(Y)$, $L=k(X)$.
+The length computed here is the generic multiplicity of each
+component of the geometric generic fibre. Indeed the generic
+points survive localization from the fibre to its function
+ring, by flatness of the field extension. For $h=0$ this is the
+usual inseparable degree. For $h>0$ the relative algebraic
+closure of $K$ in $L$ alone can miss this multiplicity.
+
+\subsection{A divisibility estimate for one step}
+To accumulate powers of $p$ over the tower, we need an
+\emph{integral} bound for one extension of exponent one.
+The first Witt length gives a useful expansion modulo $p$.
+Repeating that expansion gives successively higher
+divisibility without choosing a canonical lift of a form.
+
+\begin{lemma}\label{cor:expone}
+Suppose $E^p\subset D\subset E$,
+$[E:D]=p^c$ and $[D:D^p]=p^m$. For $1\le j\le m$ one has
+\[
+        \operatorname{res}_{E/D}K^M_j(D)
+              \subset p^{\max(0,j+c-m)} K^M_j(E).
+\]
+\end{lemma}
+\begin{proof}
+Put $b=j+c-m$ and assume $b>0$. Choose an ordered $p$-basis
+$u_1,\ldots,u_m$ of $D$ with $E^p=D^p(u_1,\ldots,u_c)$.
+To use the triangular form of Kato's lemma, first extend $D$
+to $D'$ by successively adjoining all $(p-1)$st roots, until
+$(D')^\times=((D')^\times)^{p-1}$. For $p=2$ this changes
+nothing. Every finite list in $D'$ lies in a finite separable
+extension of degree prime to $p$, since the roots of unity of
+order $p-1$ are already present. Separable algebraic extension
+preserves a $p$-basis. Set $E'=ED'$. In particular the initial
+$c$ basis elements are still $p$-th powers in $E'$.
+
+Here is the reduction modulo $p$ in detail. Expand a logarithmic
+$j$-form in the basis $d\log u_I$ indexed by increasing lists,
+in lexicographic order. If the highest term is $a\,d\log u_I$,
+then
+\[
+ (a^p-a)d\log u_I\in
+ \langle d\log u_J:J<I\rangle_{D'}+d\Omega^{j-1}_{D'}.
+\]
+Indeed inverse Cartier minus the identity kills logarithmic forms
+modulo exact forms, and acts on these coefficients by
+$a\mapsto a^p-a$. Kato's lemma in the form
+\cite[Lemma 1.2]{pw:AJR} allows subtraction of a single
+$d\log x_1\wedge\cdots\wedge d\log x_j$ with
+\[
+      x_a\in (D')^p(u_1,\ldots,u_{I(a)})^\times
+\]
+leaving a logarithmic form with smaller leading index. Repeating
+and using injectivity in \eqref{cor:dlogwitt} at length one
+expresses any element of $K^M_j(D')$ modulo $p$ as a sum of
+symbols of this shape. At least $b$ indices of any $I$ lie
+among $1,\ldots,c$. The corresponding entries become $p$-th
+powers in $E'$. By multilinearity each such symbol restricts
+to a multiple of $p^b$ \emph{integrally}.
+
+For clarity, let $\eta_0\in K^M_j(D')$. Repeating the
+modulo-$p$ expansion gives
+\[
+ \eta_0=\gamma_0+p\gamma_1+\cdots+p^{b-1}\gamma_{b-1}
+             +p^b\eta_b ,
+\]
+where each $\gamma_a$ is a sum of the lifted symbols just
+constructed. Every summand restricts into $p^b K^M_j(E')$.
+For an element originally defined over $D$, the resulting
+divisibility in $E'$ is witnessed by finitely many symbols
+and relations. These descend to a finite subextension of
+$E'/E$ of degree $q$ prime to $p$. Transfer proves that $q$
+times the restriction to $E$ is divisible by $p^b$, and
+B\'ezout's identity removes $q$.
+\end{proof}
+
+\subsection{An exact shift for the top degree}
+We now add the one-step bounds. In the top degree of the
+base they account for the full geometric multiplicity.
+A transfer in the opposite direction prevents cancellation
+from increasing the shift, even for a sum of symbols.
+
+\begin{theorem}\label{cor:wittshift}
+For $1\le j\le n$ put
+\[
+             \mu_j=\sum_{i\ge0}\max(0,j-n+d_i),\qquad \mu_0=0 .
+\]
+Every $\xi\in K^M_j(K)$ satisfies
+\begin{equation}\label{cor:shiftineq}
+  v_K(\xi)+\mu_j\ \le\ v_L(\xi_L)\ \le\ v_K(\xi)+e.
+\end{equation}
+In particular, when $n>0$, for every $\xi\in K^M_n(K)$,
+\[
+                     \boxed{v_L(\xi_L)=v_K(\xi)+e.}
+\]
+For a fixed separating transcendence basis $u_1,\ldots,u_n$
+of $K/k$, the symbol $\{u_1,\ldots,u_n\}$ first gives a
+nonzero form on $L$ at Witt length $e+1$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{cor:expone} to $F_{i+1}\subset F_i$ with
+$m=n+h$ and $c=h+d_i$. Starting in any $F_i$ past the
+positive terms and restricting down the indices gives the
+lower bound. This also treats infinite order.
+
+For the upper bound use $S$ of Proposition~\ref{cor:insepnum}.
+Separable generation makes $\Omega^j_{K/k}\to\Omega^j_{S/k}$
+injective. Thus a class primitive modulo $p$ stays primitive
+over $S$ by \eqref{cor:dlogwitt}. Suppose $v_K(\xi)=b$ is
+finite and write $\xi=p^b\eta$ with $\eta$ primitive.
+If $\xi_L$ were divisible by $p^{b+e+1}$, transfer to $S$
+would give $p^{b+e}\eta_S$ divisible by $p^{b+e+1}$.
+Cancellation contradicts primitivity over $S$.
+In top degree $\mu_n=e$, and the wedge of logarithmic
+differentials of a separating basis is nonzero at length one
+on $K$.
+\end{proof}
+
+\begin{corollary}\label{cor:wittker}
+In degree $n>0$ the kernel of restriction from $K$ to $L$
+on logarithmic forms at length $a$ is exactly
+\[
+ p^{\max(0,a-e)}\bigl(K^M_n(K)/p^a\bigr)
+\]
+under \eqref{cor:dlogwitt}. In particular equality of pulled-back
+forms at length $a+e$ descends to equality at length $a$.
+The loss $e$ is best possible.
+\end{corollary}
+\begin{proof}
+Apply the theorem to a lift of a difference. For sharpness take
+$p^{a-1}$ times the symbol of a separating basis.
+\end{proof}
+
+\section{Recovering the stages of inseparability}\label{cor:wittstages}
+\roadmap{Can a fixed list of rational functions recover every individual Frobenius defect?}
+{We extend a basis of differentials at each stage and order the coordinates by the stage at which they are selected. The resulting nested lists attain the minimum orders simultaneously. Consecutive differences count the defects above each threshold.}
+
+Take a finite list $u_1,\ldots,u_s\in K^\times$ generating
+$K$ over $k$. For a subset $I$ write $\xi_I$ for its ordered
+symbol. The sign from reordering does not affect its order.
+
+\begin{theorem}\label{cor:wittflag}
+For $1\le j\le n$,
+\[
+       \min_{|I|=j}v_L((\xi_I)_L)=\mu_j.
+\]
+A single permutation of the generators realizes all the minima
+on its successive initial lists. Moreover
+\begin{equation}\label{cor:wittpartition}
+          \mu_j-\mu_{j-1}
+              =\#\{i\ge0:d_i\ge n-j+1\}.
+\end{equation}
+The finite sequence of nonzero $d_i$ is therefore determined by
+the orders of these coordinate symbols on $L$.
+\end{theorem}
+\begin{proof}
+Write $r_i=n-d_i$. At stage zero select from the $du_a$ a
+basis of their span in $\Omega^1_{F_0/k}$. At stage one this
+list is still independent. Extend it to a basis of the span
+in $\Omega^1_{F_1/k}$, and continue until $r_i=n$. Reorder
+the generators in order of selection, followed by all others.
+At each stage $i$ the first $j$ differentials have rank
+$\min(j,r_i)$ in $F_i$. For $j\le n$ these $j$ entries are
+algebraically independent over $k$, since in some $F_i$ their
+differentials are independent and $k$ is perfect.
+
+Fix $j$ and put $K'=k(u_1,\ldots,u_j)$ with this ordering.
+The fields $K'L^{p^i}$ lie in $F_i$, so the ranks of the same
+differentials computed there are at least $\min(j,r_i)$.
+For $L/K'$ the corresponding defects are consequently at
+most $\max(0,j-n+d_i)$. The initial list is a separating
+basis of $K'/k$, so Theorem~\ref{cor:wittshift} for $K'$
+identifies its order over $L$ with the sum of these new
+defects. This is at most $\mu_j$, while
+\eqref{cor:shiftineq} gives the lower bound $\mu_j$ for
+\emph{all} $j$-symbols over $K$. Thus equality holds at
+every step of the estimate. Taking differences gives
+\eqref{cor:wittpartition}. Since the $d_i$ are nonincreasing,
+these counts recover their ordered list, with trailing zeros
+understood.
+\end{proof}
+
+\begin{remark}
+In fact the proof computes a minimum among all elements
+of $K^M_j(K)$ primitive modulo $p$. The result for arbitrary
+generating lists is useful in geometry. No change to generic
+linear combinations, and no choice of a separating coordinate
+system on the source, is required in order to read the minima.
+\end{remark}
+
+\subsection{Arbitrary images and bounded length}
+A map with smaller image does not induce an inclusion of
+the function field of the whole target. We first recover the
+image dimension from affine coordinates and then quantify
+how many Witt lengths this requires.
+
+Let $f:X\dashrightarrow Y$ be a rational map of integral
+$k$-varieties. Choose an affine open meeting its generic image
+and a closed embedding of that open into affine space. Evaluate its coordinate
+functions on $X$, discarding zero entries. Put $L=k(X)$.
+The entries generate $K=k(\overline{f(X)})$ inside $L$.
+Define the order of a list by the first nonvanishing length
+of its logarithmic wedge minus one, taking infinity if there
+is no such length.
+
+\begin{corollary}\label{cor:wittany}
+The maximum size of a list of finite order equals the image
+dimension $n$, with the empty list allowed. For $n>0$ the
+minimum orders in the successive sizes recover the geometric
+generic multiplicity and every length after adjoining the
+$p^i$th roots of the base field $K$. If the multiplicity is
+at most $B$, a single length $a$ with $p^a>B$, together with
+its truncations, suffices.
+\end{corollary}
+\begin{proof}
+A list of $j$ entries contained in a field of transcendence
+degree less than $j$ over $k$ has zero logarithmic differential
+at length one in that field. The entire $K^M_j$ of the field
+is then $p$-divisible by \eqref{cor:dlogwitt}, hence divisible
+by every power of $p$. Conversely an algebraically independent
+list is a separating basis of the rational field it generates.
+Theorem~\ref{cor:wittshift} for that field gives finite order.
+The remaining statements follow from Theorem~\ref{cor:wittflag}
+and $\mu_j\le\mu_n=e$. At rank zero the geometric generic
+multiplicity is one since the base is perfect.
+\end{proof}
+
+\begin{remark}[Exact length for the list of minimum orders]
+Suppose $B\ge1$ and put $E=\lfloor\log_p B\rfloor$.
+If $n$ is known, length $E$ and its truncations suffice
+to recover the defects, with no test needed for $E=0$.
+Indeed the tests at length $a$ and below give
+$\min(\mu_j,a)$ for each $j\le n$, and $\mu_j\le e\le E$.
+For $E\ge1$ length $E-1$ cannot do this in general.
+On the affine line, $t\mapsto t^{p^E}$ and
+$t\mapsto t^{p^{E-1}}$ have the same vanishing through
+length $E-1$ for the single coordinate but different
+multiplicities. When even the dimension is unknown, the
+first map and the constant $1$ have the same vanishing
+through length $E$. Thus the extra length in
+Corollary~\ref{cor:wittany} is necessary for these
+logarithmic coordinate tests. Length zero here means
+the empty record.
+\end{remark}
+
+Over an algebraically closed field the bound can be imposed
+before the image dimension is known. Suppose $f$ is a morphism
+of projective varieties, $A$ very ample on $X$ of dimension $m$,
+$H$ a hyperplane class on $Y$. Then
+\begin{equation}\label{cor:degwin}
+          p^e\ \mid\ A^{m-n}(f^*H)^n
+                   \quad (n>0).
+\end{equation}
+Indeed the intersection is the degree of the image times the
+degree of $A$ on the generic fibre, by the projection formula.
+After extending that fibre to $\overline K$ each component has
+multiplicity $p^e$ in its fundamental cycle. Thus an upper
+bound for the largest mixed degree works for every rank.
+For smooth projective varieties of equal dimension and a
+dominant map, the scalar on top $\ell$-adic cohomology relative
+to trace generators gives the total degree $D$. The logarithmic
+test then recovers the separable degree $D/p^e$, even when
+$p$ divides that separable degree.
+
+\subsection{Valued bases}
+The common minimum also explains the normalization in a
+valuation already attached to a list of field generators.
+Here we keep the excess order of each basis above that minimum.
+
+For each $n$-element algebraically independent sublist $u_I$ of
+the given generators the formula reads
+\[
+          v_L((\xi_I)_L)
+             =e+\log_p[K:k(u_I)]_{\rm insep}.
+\]
+Apply the top degree theorem first to the rational subfield
+inside $K$ and then to $K\subset L$. Thus subtraction of the
+minimum gives exactly the Lindstr\"om valuation on the bases
+of the algebraic matroid, in the inseparable-degree convention
+of \cite{pw:Cartwright}. This identifies the normalized
+valuation with an existing invariant. The common additive
+constant retains geometric information about $X$ over its
+image.
+
+\begin{example}\label{cor:wittexamples}
+On $\mathbb P^1$ in characteristic $p$ the maps $t\mapsto t^p$
+and $t\mapsto t^p-t$ both act by degree $p$ on top cohomology,
+including integral crystalline cohomology, and by the identity
+in degree zero. The first nonzero lengths for the pullback of
+$d\log[t]$ are two and one. A common power of Frobenius
+increases both orders equally.
+
+On $\mathbb P^1\times\mathbb P^1$ the maps given in affine
+coordinates by $(s^{p^2},t)$ and $(s^p,t^p)$ have inseparable
+degree $p^2$. Their sequences of positive defects are $(1,1)$
+and $(2)$. Both top symbols first survive at length three.
+The minimum order in degree one is zero in the first case and
+one in the second.
+
+In positive relative dimension take $(u,v,t)\mapsto
+(x,t)=(u^p+t v^p,t)$ on affine space. The geometric generic
+fibre is the $p$-fold thickening of a line. Over $k(x,t)$
+the generic fibre is integral. Here $d_0=1$ and $d_i=0$
+for $i\ge1$, as can also be seen by adjoining the relative
+parameter $v$. Every finite separable subextension of $L/K$
+is trivial by geometric irreducibility. Nor can there be
+$w\in L\setminus K$ with $w^p\in K$. Indeed
+$d(w^p)=0$ in $L$, and an element $a\in K$ with zero
+differential there satisfies $a_t+v^p a_x=0$. Since $v$
+is transcendental over $K$, both derivatives vanish, so
+$a\in K^p$. This proves that $K$ is algebraically closed in
+$L$. Replacing $p$ by $p^b$ in the map changes the generic
+multiplicity to $p^b$. The derivative calculation now uses
+$a_t+v^{p^b}a_x=0$ and still gives $a\in K^p$, so the
+relative algebraic closure remains trivial.
+\end{example}

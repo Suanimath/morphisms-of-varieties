@@ -1,0 +1,139 @@
+\section{The exact optimum in every image dimension}
+\label{cor:sharp}
+
+The ceiling in Theorem~\ref{cor:diffbound} is sharp in all
+dimensions $n\ge2$ and for every irregularity $q>n$. There is
+also a sharp formula when one prescribes the image dimension.
+The upper bound depends on all tuples of distinct translations,
+including special tuples. General-position transversality alone
+would leave a gap.
+
+Let $A$ be an abelian variety of dimension $q$, let $L$ be very
+ample on $A$, fix $1\le c<q$ and put $n=q-c$. For $b>0$, take
+$Y$ to be a general complete intersection of $c$ members of
+$|L^b|$. Write
+\[
+       \ell_0=\left\lceil q/c\right\rceil,\qquad
+       b_0=\ell_0\big((\ell_0-1)q+1\big)-1 .
+\]
+We give a convenient sufficient degree, with no claim of
+optimality for $b_0$.
+
+\begin{lemma}[Simultaneous intersections]\label{cor:alltranslates}
+If $b\ge b_0$, there is a nonempty Zariski open of tuples of
+defining sections such that for every list of $l$ distinct points
+$t_1,\ldots,t_l$ of $A$,
+\[
+              \dim\bigcap_{i=1}^l(Y-t_i)
+                       \le \max(0,q-lc).
+\]
+An empty intersection is allowed.
+\end{lemma}
+\begin{proof}
+Translate to take $t_1=0$. It suffices to treat
+$2\le l\le\ell_0$, since any longer list contains a sublist
+giving dimension at most zero. Put $k=(l-1)q+1$.
+Let $\mathcal P$ be the product of the $c$ projective spaces of
+sections, of dimension $p$. Consider tuples of sections, the
+$l-1$ translations and $k$ points $x_j$ of $A$ such that all
+$kl$ points $x_j+t_i$ are distinct and belong to $Y$.
+Vanishing at these points imposes $kl$ independent linear
+conditions on each section. Indeed for each point a product of
+$kl-1$ hyperplanes through the others separates it, and any
+remaining factors can be chosen nonvanishing there. We have
+$b\ge kl-1$. The incidence therefore has dimension at most
+\[
+                p+(l-1)q+k(q-lc).
+\]
+
+If the assertion fails for a tuple of sections, there is a
+component of a corresponding intersection of dimension
+$u\ge\max(0,q-lc)+1$. For those translations a general $k$-tuple
+on the component gives $kl$ distinct points as required. The
+excluded pair equalities impose proper closed conditions on the
+product since the component has positive dimension. Thus the
+fibre of the incidence over the tuple of sections has dimension
+at least $ku$. The dimension of the bad locus is at most
+\[
+                p+(l-1)q+k(q-lc-u)\le p-1.
+\]
+Here one can take the constructible locus of fibres of dimension
+at least $k(\max(0,q-lc)+1)$ and its closure. There are only
+finitely many values of $l$ to consider.
+\end{proof}
+
+\begin{theorem}[Sharp bound in each rank]\label{cor:rankopt}
+For the general complete intersection above with $b\ge b_0$, the
+optimal uniform bound on distinct maps of image dimension $r$
+in one pullback fibre, for each $1\le r\le n$, is
+\[
+          \boxed{\displaystyle
+          N_r(Y)=\left\lfloor\frac{q-r}{c}\right\rfloor
+                 =1+\left\lfloor\frac{n-r}{c}\right\rfloor .}
+\]
+The same number is optimal if only $H^1$ is tested, even with
+arbitrary integral sources. It is attained for full rational
+cohomology on a smooth projective source of dimension $r$ by
+closed immersions. For $n\ge2$ the irregularity of $Y$ is $q$.
+In particular $N(Y)=\lceil n/(q-n)\rceil$.
+\end{theorem}
+\begin{proof}
+The general complete intersection is smooth and connected by
+Bertini and weak Lefschetz. The latter also identifies $H^1(Y)$
+with $H^1(A)$ when $n\ge2$. Equality of the pullbacks on $H^1(Y)$
+implies equality of the pullbacks from $A$ in every dimension.
+The maps to $A$ therefore differ by translations as in the proof
+of Theorem~\ref{cor:curvecriterion}. Distinct maps to $Y$ give
+distinct translations because $Y\subset A$. If there are $l$
+maps of rank $r$, the closure of the first image lies in the
+intersection of the corresponding $l$ translates. The lemma
+gives $r\le q-lc$ and proves the bound.
+
+Conversely take $l=\lfloor(q-r)/c\rfloor$. For $l=1$ take a
+smooth $r$-dimensional ample complete intersection in $Y$, with
+$Y$ itself allowed. For $l\ge2$, intersect $l$ general translates
+of $Y$, with the first one equal to $Y$, and then take $q-lc-r$
+further general hyperplane sections in $A$. This gives a smooth
+connected $r$-fold $F$. To justify the smoothness at every stage,
+choose the defining tuple with all its partial intersections
+smooth. General translations make the corresponding finite lists
+of partial intersections transverse by Kleiman's theorem
+\cite{cor:kleiman}. Positive products of the ample classes give
+nonemptiness. The equations may be ordered starting with any
+one translated copy, and weak Lefschetz gives connectedness at
+each successive smooth ample cut of positive dimension.
+
+Translation by $t_i$ followed by inclusion in $Y$ gives the $l$
+distinct maps $F\to Y$. The pullbacks of classes from $A$ agree.
+It remains to check the middle cohomology rather than just the
+polarizations. Put $h=c_1(L)|_Y$. In degrees $j<n$ all classes
+are induced from $A$ by weak Lefschetz, and the same holds for
+$j>n$ by hard Lefschetz on $Y$. In degree $n$ it suffices to
+consider $\alpha$ with $h\alpha=0$, by primitive decomposition.
+For each embedding the class of its image is a positive multiple
+of $h^{n-r}$. When $2r<n$ the restriction vanishes by dimension.
+Otherwise every class in $H^{2r-n}(F)$ comes from $Y$ by weak
+Lefschetz, since $2r-n<r$. Pairing the restriction of $\alpha$
+with such classes gives zero by the projection formula and
+$n-r>0$. This proves vanishing by duality on $F$, and completes
+the verification in all degrees.
+\end{proof}
+
+\begin{corollary}\label{cor:minimumq}
+For $n\ge2$ and $q>n$, among all smooth projective $n$-folds of
+irregularity $q$ the minimum of $N(Y)$ is $\lceil n/(q-n)\rceil$.
+For $q\le n$ every such variety has $N(Y)=\infty$. In particular
+$2n$ is the smallest possible irregularity for uniqueness for all
+nonconstant source maps. In dimension one the corresponding
+minimum irregularity is two, by the Abel--Jacobi embedding and
+the fact that a curve of genus at least two in its Jacobian has
+no nonzero translation stabilizer acting trivially on $H^1$.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{cor:diffbound} and~\ref{cor:rankopt}. For the
+curve assertion, a translation stabilizing the embedded curve
+acts trivially on all its differentials. The automorphism group
+is finite, and invariance would give a quotient of the same
+genus by descent of differentials, impossible by Riemann--Hurwitz
+for a nontrivial cyclic group.
+\end{proof}

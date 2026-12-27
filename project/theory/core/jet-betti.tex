@@ -1,0 +1,575 @@
+\section{Restriction to a thickened curve}
+\label{cor:jetbettisection}
+
+A direct parametrization by sections of $L^e$ uses on
+the order of $be^k$ coefficients. We will use only
+$O(b)$ parameters when $e\le b$. The price is that the
+equations now have degrees polynomial in $b$. The
+argument works over algebraically closed fields of
+arbitrary characteristic. The local calculation is also
+given over a nonclosed field, to be used for the
+multiplicity estimate.
+
+\begin{theorem}\label{cor:jetbetti}
+Let $S$ be any integral projective variety of dimension
+$k>0$, and $L$ ample and globally generated. Write
+$b=L^k$. Let $Y\subset\mathbb P^N$ be a projective
+scheme defined by equations of degrees at most $r\ge2$.
+For each fixed $a_0\ge1$, in the notation of
+Theorem~\ref{cor:normall}, one has
+\[
+   \boxed{\displaystyle
+       b_c\left(\coprod_{0\le e\le a_0 b}\mathcal M_e\right)
+           \ \le\ \exp\!\big(O_{k,N,r,a_0}(b\log(b+2))\big).}
+\]
+The same estimate holds for every open and closed
+subscheme. In particular the estimate on $b_c$ in
+Corollary~\ref{cor:allfieldsbetti} can be replaced by
+$\exp(O_Y(b\log(b+2)))$. No properness of the scheme of
+maps, separability of a map, or normality of the source
+is needed.
+\end{theorem}
+
+We first show how to test extension through successively
+thicker curves. Then we construct the global maps from
+their restrictions. Finally we arrange that the curve
+used for the cohomological estimate is geometrically
+integral. For this last step we are free to discard
+nilpotents. The order of the steps in the proof matters
+when one wants multiplicities instead.
+
+\subsection{Two elementary size estimates}
+
+In the next arguments a polynomial bound means at most
+$c(B+2)^c$ for an absolute constant relative to the fixed
+data, with $B\ge1$ a size parameter. A rational expression
+of polynomial degree is a quotient of polynomials of
+polynomially bounded degrees with a nonvanishing
+denominator on the specified chart. We will keep common
+denominators for whole arrays. The number of coordinates
+of the arrays can be polynomial in $B$. The number of
+\emph{independent parameters} will be much smaller.
+
+First, a projective integral curve $C$ over an infinite
+field $F$ with a very ample line bundle of degree $d$
+satisfies
+\[
+                    d(2-d)\le\chi(\mathcal O_C)\le d .
+\]
+Use the projection to $\mathbb P^1$ and the monomial
+argument in Theorem~\ref{cor:curvebetti} for the lower
+bound. Constants inject into the generic algebra over
+$F(\mathbb P^1)$ after scalar extension to this rational
+function field, giving the upper bound. Equivalently the
+field of constants has degree dividing $d$. This argument
+requires no geometric integrality. Degrees and Euler
+characteristics are computed over $F$.
+
+Second, suppose a matrix of polynomial size has entries
+of polynomial degree in parameters belonging to a locally
+closed locus of dimension at most $h$. On the stratum
+of rank $q$, choose constant matrices on the left and
+right compressing it to a square matrix of size $q$.
+The compressed determinant is nonzero for a general
+choice at any one point. Thus $h+1$ general independent
+choices cover the stratum by their nonvanishing opens.
+Indeed failure at a fixed point has codimension at least
+one per choice, and the incidence of simultaneous failure
+has dimension smaller than that of the choice space.
+For finitely many matrices of specified ranks one can
+choose the compressions simultaneously, using the product
+of the determinants. This reasoning also applies to
+constructible loci. It is valid over an infinite field
+for the choices after passing to an algebraic closure.
+
+Such compressions suffice to solve consistent linear
+systems by Cramer's rule or to obtain frames of kernels.
+For the latter assertion, let $D$ be the given matrix and
+$U D V$ invertible of size $q$. The image of $V$ is a
+complement to $\ker D$. Apply
+\[
+                        I-V(U D V)^{-1}U D
+\]
+to a fixed complement of the image of $V$. This gives a
+kernel frame with polynomially bounded degrees. Rank and
+consistency tests may use all required minors. The
+number of equations will not enter the cohomological
+bound.
+
+\subsection{Polynomial equations for extension}
+
+Let $C$ be a projective integral curve over an infinite
+field $F$, regularly embedded in a projective scheme $T$
+with ideal $I$. Let $L$ be a line bundle on $T$ with
+$L_C=L|_C$ ample and generated. Assume
+\[
+     I^i/I^{i+1}\simeq
+         (L_C^{-mi})^{\oplus\binom{i+k-2}{k-2}}
+        \qquad(i\ge0)
+\]
+for some $k\ge2$ and $m\ge1$. This holds when $C$ is cut
+out by a regular sequence of $k-1$ sections of $L^m$.
+Write $C_j=V(I^j)$ and fix $J\ge1$. Suppose
+\[
+             J,\ m,\ \deg L_C,\ |\chi(\mathcal O_C)|
+                   \quad\text{are polynomially bounded in }B,
+\]
+with $k,N$ fixed. Let $A$ be a line bundle on $C$ of
+polynomially bounded degree in absolute value.
+
+Consider a family $w:C\to\mathbb P^N$ specified by a
+polynomial number of rows of sections
+$(x_{\alpha i})_{0\le i\le N}$ of $A$, with polynomial
+coordinates of polynomial degree in the parameters.
+They generate everywhere and all their two by two
+minors vanish. These hypotheses describe the inputs to
+the following calculation. One may clear a common unit
+denominator. We use a list of entries $x_{\alpha j}$
+which together have no common zero, and which are each
+nonzerodivisors on the fibre curve, still after field
+extension. The list can depend on the input chart.
+
+\begin{lemma}\label{cor:liftchart}
+Suppose at the points under consideration that
+\[
+             H^0(C,w^*T_{\mathbb P^N}\otimes L_C^{-mi})=0
+                                   \qquad(1\le i<J)
+\]
+on their residue fields. An extension to $C_J$ is unique
+if it exists. On determinant opens, its existence is
+equivalent to equations of polynomial degree in the
+original parameters. On these opens, the extension has
+generating proportional rows in a fixed line bundle on
+$C_J$, with a common denominator and polynomially bounded
+degrees. The assertion holds on local Artin tests based
+at the specified points. A locus of dimension at most $h$
+as above can be covered by $h+1$ such opens.
+\end{lemma}
+\begin{proof}
+Put $Q=L^u|_{C_J}$ for an integer $u$ sufficiently large
+but polynomially bounded. Choose it so that
+$Q|_C\otimes A^{-1}$ is generated and
+\[
+ H^1(C,L_C^{su-mi})=0\qquad
+                   (1\le s\le rJ+2J,\ 0\le i<J).
+\]
+Indeed a line bundle of degree greater than
+$-2\chi(\mathcal O_C)$ has vanishing first cohomology
+by duality, since $\omega_C$ is torsion free of rank one
+and of this degree. For generation impose the same
+vanishing after tensoring $Q|_C\otimes A^{-1}$ by
+$L_C^{-1}$ and push forward by a finite pencil of $L_C$
+to $\mathbb P^1$. The direct image is then generated,
+and pulling its evaluation back surjects. By the
+successive layers of $I$, all spaces of sections of
+$Q^s$ used below have polynomial dimension and restriction
+to earlier layers is surjective. Fix linear splittings
+over $F$ of the required restriction maps. These splittings
+commute with extension of the coefficient ring.
+
+For every designated entry $x_{\alpha j}$ multiply the
+entire row by each element $\sigma$ of a basis of
+$H^0(C,Q|_C\otimes A^{-1})$. Write $a=(\alpha,j,\sigma)$
+and $j(a)=j$. Lift $\sigma x_{\alpha j}$ linearly to a
+section $D_a$ of $Q$ on $C_J$. The $D_a$ generate, and
+are nonzerodivisors on the curve, on its thickenings
+and on the Artin deformations in the assertion. For the
+basis sections this follows from integrality over $F$
+and flat scalar extension. For the thickenings and Artin
+bases it follows by their respective filtrations.
+
+At stage $s$ use rows $N_{a,i,s}$ in $H^0(C_s,Q^s)$.
+Start with $N_{a,i,1}=\sigma x_{\alpha i}$. Require the
+following for $2\le s\le J$:
+\begin{align*}
+    N_{a,j(a),s}&=D_a^s,\\
+    N_{a,i,s}|_{C_{s-1}}&=D_a N_{a,i,s-1},\\
+    N_{a,i,s}N_{b,l,s}-N_{a,l,s}N_{b,i,s}&=0
+                            \qquad\text{for all }a,b,i,l .
+\end{align*}
+A solution defines a map, since the specified entries
+generate, and it extends the preceding map on the opens
+where $D_a$ is invertible. Conversely, for any extension
+with coordinates $v_i$ on $C_s$, the rows necessarily
+have the form
+\[
+                      N_{a,i,s}=D_a^s v_i/v_{j(a)}.
+\]
+These are regular. Modulo $I$ the section $D_a$ is
+divisible locally by $v_{j(a)}$, and raising to the
+$s$-th power kills the only term without this factor
+on $C_s$. The coordinate $v_{j(a)}$ is a nonzerodivisor
+by the designated entry condition, so division and
+gluing are unique. The same calculation proves the
+restriction identities.
+
+For $s=i+1$ lift $D_a N_{a,l,s-1}$ by the fixed linear
+splitting, and add unknown terms $Z_i$ of order $i$,
+in the kernel of restriction to $C_i$. The equations
+are linear in $Z_i$, since the product of two such
+increments is zero. Their matrix depends only on the
+order-zero rows $D_a^{s-1}N_{a,l,1}|_C$ and the
+normalizations. This matrix has full column rank.
+Indeed a homogeneous solution perturbs the order-zero
+rows over the square-zero extension with ideal $I^i/I^{i+1}$.
+The minors give a tangent section of
+$w^*T_{\mathbb P^N}\otimes I^i/I^{i+1}$, which vanishes.
+Each perturbed row therefore varies only by a multiple
+of the coordinate vector of $w$, locally in a frame.
+The designated entry of the perturbation vanishes.
+As its corresponding coordinate of $w$ is a
+nonzerodivisor, the perturbation vanishes. This argument
+works even before consistency of the inhomogeneous
+system is known.
+
+Compress these full-column matrices on the left
+simultaneously. On the nonvanishing open of the product
+$P$ of their determinants, use Cramer's rule successively
+and check all remaining equations. An invertible minor
+after compression remains invertible on every indicated
+Artin test. Thus this tests existence scheme-theoretically
+there, and gives uniqueness.
+
+We check the degrees, since a naive iteration of
+quadratic equations could lead to exponential degrees.
+Write $Z_0=N_1$. Before substitution each row at any
+stage is a sum of linear images of the $Z_i$, obtained
+by at most $J$ multiplications by the $D_a$ and fixed
+linear splittings. A term from $Z_i$ has order at least
+$i$ along $C$, because lifting across a higher layer
+preserves every lower order of vanishing. At the step
+solving for $Z_i$, only products $Z_j Z_l$ with
+$j,l<i$ and $j+l\le i$ can occur. Coefficients, including
+the linear terms, the compressed adjugates and $P$, have
+polynomial degree. Absorb the polynomial $Z_0$ into the
+coefficients. Each step then uses a single division by
+$P$, with any complementary determinants in the numerator.
+
+For $i>0$ use the common denominator $P^{2i-1}$ for
+$Z_i$. After substitution two positive indices contribute
+at most $2i-2$ to the denominator exponent, and a single
+earlier positive index contributes at most $2i-3$.
+This proves the assertion about denominators by induction.
+If $d_*$ bounds the degrees of $P$ and of all step
+coefficients just specified, the numerator degrees are
+at most $(2i-1)d_*$. Indeed each step uses one unit
+of the available exponent for its coefficients and
+the remaining unused units to clear powers of $P$.
+Since $J$ is polynomially bounded, all final rows and
+all consistency equations have polynomial degree, as
+claimed.
+\end{proof}
+
+If the target is $Y$, impose its homogeneous equations
+on each of the last rows. They are necessary and
+sufficient since the rows generate. Products take
+values in known spaces of sections and this does not
+change the polynomial degree bound.
+
+For a finite list of prescribed points all compressions
+can be made on a single common open containing the list.
+This is the dimension-zero case of the argument preceding
+Lemma~\ref{cor:liftchart}. If the points and pairs of
+nonzero multiplier sections are defined over a field
+where the curve is integral, a general change of target
+coordinates makes every entry of every such row nonzero
+at the generic point of the curve. These sections remain
+nonzerodivisors after scalar extension. For other points
+in a family the construction of candidate rows and its
+equations still makes sense on the determinant opens.
+The Artin assertion of the lemma is used only at points
+satisfying its hypotheses.
+
+\subsection{From the thickening to the whole variety}
+
+We next work over an algebraically closed field. Suppose
+$T$ is integral projective of dimension $k\ge2$, $L$ is
+ample and generated, $L^B$ is very ample, $L^k\le B$,
+and $C$ is an integral complete intersection of $k-1$
+members of $|L^m|$, regularly embedded. Fix
+\[
+        1\le e\le B,\qquad
+        \delta=m^{k-1}e,\qquad J=1+rB .
+\]
+Here $m$ is bounded. We use
+\begin{equation}\label{cor:jetzero}
+        H^0(T,I^J\otimes L^{vB})=0\qquad(0\le v\le r).
+\end{equation}
+Indeed for $i\ge J$ the layers of $I$ after the twist
+are sums of line bundles of degree
+$(vB-mi)\deg L_C<0$. Thus a section as in
+\eqref{cor:jetzero} vanishes to all orders. Apply Krull
+intersection at one point of $C$ and integrality of $T$.
+
+\begin{lemma}\label{cor:liftrecover}
+Let $w_J:C_J\to Y$ have degree $\delta$ on $C$. Define
+$U(w_J)$ to be the space of rows in $H^0(T,L^B)^{N+1}$
+which are proportional to $w_J$ upon restriction to
+$C_J$. Then $w_J$ extends to $T$ if and only if the
+entries of these rows generate $L^B$ on $T$. The
+extension is unique and has mixed degree $e$. In a
+family given by the rows of Lemma~\ref{cor:liftchart}
+this test requires only ranks, equations and open
+conditions of polynomial degree on the input charts.
+On reduced constant-rank pieces where the test passes,
+the extension is a morphism in the parameters.
+\end{lemma}
+\begin{proof}
+Proportionality means vanishing of all minors against
+the given generating rows of $w_J$. These are linear
+conditions in the unknown row. An extension $v$ has
+mixed degree $e$ by restriction. Its rows with multipliers
+from $L^B\otimes(v^*H)^{-1}$ supply generators everywhere
+by \eqref{cor:normrow} and $B\ge e$.
+
+Conversely, if the entries of the kernel rows generate,
+any two such rows have zero minors on $C_J$, and each
+row satisfies the equations of $Y$ there. All those
+identities hold on $T$ by \eqref{cor:jetzero}, with
+$v=2$ or the degree of the target equation. They give
+a map extending $w_J$. Any other extension would supply
+generating rows in this same kernel, giving the same
+map.
+
+The number of columns is at most $(N+1)(B^k L^k+k)$.
+The dimensions of the spaces used on $C_J$ are polynomial
+by the layer computation, also after tensoring with
+$L^B$. Use rank strata and the compressed determinants
+above to obtain local frames of $U(w_J)$ in polynomial
+degrees. To test generation, take $k+1$ formal linear
+combinations of all entries of the frame. They have
+no common zero for a general choice exactly when the
+original entries generate. Necessity follows by the
+point incidence estimate and sufficiency is immediate.
+
+For clarity, the common-zero condition for $k+1$
+hyperplanes on $T$ in the embedding by $L^B$ is the
+vanishing of a multihomogeneous polynomial of degree at
+most $B^k L^k$ in each block. This is the Chow form.
+Indeed the incidence of tuples through a point of $T$
+is irreducible of dimension one less than that of the
+tuple space. Projection is generically finite onto its
+image, since the first $k$ hyperplanes can cut a
+nonempty finite set. If $D$ is the hyperplane class
+on $T$ and $H_i$ the hyperplane classes on the dual
+factors, pushing forward the incidence class
+$\prod_{i=0}^k(D+H_i)$ gives
+$(\deg T)\sum_i H_i$. This bounds the multidegrees of
+the image divisor. Zero sections cause no problem
+in its affine cone, as $k$ or fewer hyperplanes always
+meet $T$. Substitute the formal combinations and test
+that some coefficient is nonzero. On the chart the
+degree in the original parameters is polynomial.
+On reduced constant-rank parts the chosen frames vary
+regularly, and the identities proved on points hold
+on the product with $T$, which is reduced. Their
+generating rows give the required family.
+\end{proof}
+
+\subsection{A separable projection for the reduced question}
+
+We return to the $S,L,b$ of Theorem~\ref{cor:jetbetti}.
+The system $|L|$ may have inseparable degree. We show
+that, for the reduced question, a change of polarization
+of controlled degree suffices.
+
+\begin{lemma}\label{cor:sepreduced}
+There exist an integral projective $k$-fold $T$, a
+finite surjection $u:S\to T$, and an ample generated
+bundle $P$ on $T$ with the following properties. Put
+\[
+         A_0=\left\lceil(1+(k+1)a_0)^k\right\rceil,
+                        \qquad B=A_0 b.
+\]
+Then $1\le P^k\le B$, $P^B$ is very ample, and $|P|$
+is generically separable onto its image. After reduction
+the scheme in Theorem~\ref{cor:jetbetti} identifies by
+precomposition with an open and closed part of
+\[
+             \{w:T\to Y\mid P^{k-1}w^*H\le A_0 P^k,\
+                                         P^{k-1}w^*H\le B\}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a finite projection $a:S\to\mathbb P^k$ by $L$.
+For each finite list of maps from the given scheme,
+take the reduced joint image of $a$ and those maps.
+The image is finite over $\mathbb P^k$ by properness
+and finiteness of the fibres. Its algebra is a coherent
+subalgebra of $a_*\mathcal O_S$. These subalgebras
+are directed by inclusion. Noetherianity gives a
+maximum, realized by a finite list. Take $T$ to be its
+joint image. Appending any other closed point map does
+not change that image over $\mathbb P^k$, so the map
+descends to $T$.
+
+Let $P_0$ be the pullback of $\mathcal O(1)$ from
+$\mathbb P^k$ to $T$. Thus $u^*P_0=L$. Write
+$b_0=P_0^k=b/\deg u$. The projection formula and
+Proposition~\ref{gen:closed-descent} identify
+\[
+        \{w:T\to Y\mid P_0^{k-1}w^*H\le a_0 b_0\}
+\]
+with a closed subscheme containing all closed points
+of the scheme in Theorem~\ref{cor:jetbetti}. Both have
+finite type by Theorem~\ref{cor:normall}. This gives
+the isomorphism on reductions. The argument applies to
+a scheme target by the same coordinate test, or by
+first descending into projective space and imposing
+the target equations.
+
+The bundle $P_0^B$ is very ample. Indeed every coordinate
+map of the joint image, including the projection, descends
+through the image of $|P_0^B|$ by
+Theorem~\ref{cor:exactpower}. The resulting product
+map lands in $T$ by schematic dominance. It gives a
+left inverse to the image morphism, hence an inverse
+by the same dominance.
+
+The ratios of coordinates of all these maps generate
+the function field of $T$. Their differentials span
+a space of dimension $k$ since the ground field is
+perfect. Choose $k$ independent ones. They use, besides
+the projection, at most $k$ maps $w_i$ to $Y$. Set
+\[
+                         P=P_0\otimes\bigotimes_i w_i^*H .
+\]
+This is ample generated and $P^B$ is very ample, as it
+is the tensor product of a very ample bundle with a
+generated one. The chosen ratios are among ratios of
+sections of $P$, so the system is generically separable
+onto its image. For any $w$ in the displayed locus,
+write additively and put $D=P+w^*H$. Then
+\[
+      P_0^{k-1}D\le(1+(k+1)a_0)b_0,\qquad
+      D^k\le\frac{(P_0^{k-1}D)^k}{b_0^{\,k-1}}
+                       \le A_0 b_0 .
+\]
+The middle inequality is Khovanskii--Teissier
+\cite[Corollary~6.3]{cor:ktcut}. All the summands are
+nef, so $b_0\le P^k\le D^k$ and $P^{k-1}w^*H\le D^k$.
+The condition using $P_0$ is locally constant in families
+and selects the required open and closed part.
+\end{proof}
+
+\subsection{Counting on the original curve parameters}
+
+\begin{proof}[Proof of Theorem~\ref{cor:jetbetti}]
+For $e=0$ use the target itself, and for $k=1$ use
+Theorem~\ref{cor:curvebetti}, summing over the degrees.
+The target has bounded $b_c$ by the same affine cell
+argument and \cite[Corollary~1.1.4]{cor:wz}. Hence
+assume $k\ge2$. Apply Lemma~\ref{cor:sepreduced}. We
+may work on $T$ with $L=P$ and a single mixed degree
+$1\le e\le\min(B,A_0 L^k)$ for this new polarization.
+There are at most $B$ such degrees.
+
+Choose a fixed integer $m>2A_0$ and take a general
+intersection $C$ of $k-1$ sections of $L^m$.
+It is an integral curve regularly embedded in $T$.
+Here are the details in the possibly nonnormal case.
+The linear system is basepoint free and finite onto
+its image. Its ratios still include the ratios for $L$,
+so it has injective differential on a dense smooth open.
+Successive Bertini irreducibility on the reduced supports
+applies down to dimension one \cite[Tag 0G4F]{gen:stacks}.
+For the codimension-two hypothesis on each support,
+two general hyperplanes cut in codimension two and a
+third can avoid the generic point of a component.
+On the dense smooth open successive sections are smooth
+by the hyperplane tangency dimension count, and the
+curve meets that open. The non-Cohen--Macaulay locus
+is closed of codimension at least two, since $T$ is
+integral. The complete intersection misses it by the
+point incidence dimension estimate. Hence along $C$ its
+equations form a regular sequence, and $C$ has no
+embedded points. Generic reducedness now suffices.
+
+Put $d=m^{k-1} L^k$ and $\delta=m^{k-1} e$. Both are
+$O(B)$. The bundle $L_C^B$ embeds $C$ in degree $Bd$,
+so $g=1-\chi(\mathcal O_C)$ is polynomially bounded.
+Set $J=1+rB$. For any $w:C\to Y$ of degree $\delta$,
+\[
+ H^0(C,w^*T_{\mathbb P^N}\otimes L_C^{-mi})=0
+                                           \qquad(i\ge1)
+\]
+by the Euler injection into copies of $w^*\mathcal O(2)$
+and $2\delta-md<0$.
+
+Use the first construction in Theorem~\ref{cor:curvebetti}
+on $C$ itself, keeping the tests at all its singular
+points. Write $Z=\mathbb P(E)$ for its rank locus with
+these open conditions, over $\operatorname{Hom}_\delta(C,Y)$.
+It is given by equations and open conditions of polynomial
+degree in $h=O(B)$ homogeneous coordinates. The auxiliary
+line bundle $A$ on $C$ has polynomial degree. Let $V$
+denote the scheme of maps of the current mixed degree
+on $T$. Restriction gives the diagram
+\[
+  \begin{array}{ccc}
+    Z_V=V\times_{\operatorname{Hom}_\delta(C,Y)} Z
+             &\longrightarrow& Z\\
+    \downarrow &&\downarrow\\
+    V        &\longrightarrow&\operatorname{Hom}_\delta(C,Y).
+  \end{array}
+\]
+The left vertical arrow is a projective bundle. We
+describe $Z_V$ up to reduction in the coordinates of $Z$.
+
+Use the standard affine cells and compressed determinant
+charts for the kernel $J(x)=\ker D_x$ of the rank
+description. In a kernel frame the rows are the generating
+multipliers times the coordinates of $w$. Partition by
+which target coordinates of $w$ vanish identically,
+testing this on $x$. For each remaining coordinate,
+the entry in every frame row is a nonzero section, by
+integrality and because each frame vector is nonzero.
+These entries together generate. Clearing the common
+denominator gives exactly the input to
+Lemma~\ref{cor:liftchart}. The spaces in the initial
+linear algebra have polynomial size, since $A$ has
+polynomial degree and a line bundle of nonnegative
+degree $j$ on an integral curve has at most $j+1$
+sections.
+
+Apply Lemma~\ref{cor:liftchart} using simultaneous
+compressions. Impose the consistency equations and
+the equations of $Y$ on the final rows. Finally apply
+Lemma~\ref{cor:liftrecover}, stratifying by the rank
+there, choosing frames and imposing the generation
+test. Every point of $Z$ that passes these tests gives
+a unique extension of the required degree. On reduced
+pieces the recovered family is regular. It is inverse
+to the map from the corresponding reduced part of $Z_V$,
+since the constructions are inverse on closed points
+and both schemes are reduced and separated. All tests
+can therefore be made on $Z$.
+
+We spell out the cohomological cost of this description.
+At each rank step there are polynomially many ranks,
+and at most $h+1$ compression charts per rank. At the
+lifting step all orders are handled on the same chart.
+There are only a fixed number of these successive
+partitions. For a cover by opens, use the part of each
+open missed by its predecessors. Use successive closed
+rank loci for a rank partition. The same partitions
+pulled back to $Z_V$ permit repeated use of the compactly
+supported exact sequence for a closed subset and its
+open complement. Thus there are polynomially many
+contributions, each represented up to reduction by a
+difference of closed sets in an affine space of dimension
+$O(B)$ with equations of polynomial degree. In forming
+the difference, a union of polynomially many excluded
+closed sets is described by all products with one
+equation from each set. No bound on the number of
+equations is needed.
+
+By \cite[Corollary~1.1.4]{cor:wz} each closed set has
+$b_c$ at most $3(24s+12)^h$ for a polynomial bound $s$
+on its equation degrees. The exact sequence, the
+polynomial number of pieces, and
+$b_c(Z_V)=\operatorname{rank}(E)b_c(V)$ yield the
+asserted estimate. Finally $B=A_0b$ for the original
+$b$. Summing over the possible degrees and retaining
+an open and closed part preserves the estimate.
+\end{proof}

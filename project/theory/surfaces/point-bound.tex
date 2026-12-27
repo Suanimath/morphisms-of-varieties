@@ -1,0 +1,1171 @@
+\section{Testing whether fewer values suffice}\label{pb:points}
+\roadmap{Can the target itself tell us whether a proposed number of
+marked points will suffice for every source?}
+{Each independent coincidence in Lemma~\ref{pt:rank} contributes
+an abelian subvariety of the translation group. Counting its simple
+factors improves the dimension estimate. For three or more points
+we reconstruct all possible joint images from a finite list of
+subgroups and fixed loci on the cover of the target.}
+
+Keep the hypotheses of Section~\ref{pt:values}. Thus $Y$ is a
+normal projective complex variety of dimension $n>0$ which is not
+uniruled. The sources are proper integral complex varieties and
+the maps are surjective. We use the cover $\pi:W\to Y$ with deck
+group $J$, the abelian variety $T=\operatorname{Aut}^0(W)$, its
+Lie algebra $M$ and the integers $k,b$ of that section.
+
+Say that $r$ values \emph{suffice for $Y$} if, for every source
+$X$, a very general ordered $r$-tuple of points of $X$ separates
+all the maps $X\to Y$. The tuple may depend on $X$. When we fix
+a cohomological pullback, we ask for separation within each fibre
+of that pullback, with the same tuple for all the fibres. We
+always count positive numbers of values.
+
+\subsection{Counting simple factors}
+
+An abelian variety of high dimension can have very few abelian
+subvarieties. This matters because the proof of the rank estimate
+produces independent subvarieties inside one and the same abelian
+variety. Write $\ell(C)$ for the number of simple factors of $C$
+up to isogeny, counted with multiplicity, and $\ell(0)=0$.
+For $H\le J$ set
+\[
+ E_H=\sum_{h\in H}(1-\rho_h)T,\qquad
+ L=\max_{H:\,T\cdot W^H=W}\ell(E_H).
+\]
+The tangent space to $E_H$ is the orthogonal complement of $M^H$
+for a $J$-invariant Hermitian inner product. Thus $L\le b$.
+
+\begin{proposition}\label{pb:length}
+If $b>0$, then $\max\{3,L+1\}$ values suffice for $Y$. Three
+values are necessary when the sources may vary. In particular
+the minimum is three if $b>0$ and $L\le2$, as happens when $b>0$
+and $T$ is simple. If $b=0$, the minimum is two for $k>0$ and
+one for $k=0$. The lower bounds here allow different pullbacks
+and hold already for finite maps from normal projective sources.
+\end{proposition}
+\begin{proof}
+A failure at $r\ge3$ very general points gives the subvarieties
+$V_i$ of Lemma~\ref{pt:rank}. Addition induces an isogeny
+\[
+           \prod_i V_i\longrightarrow \rho_{\sigma_1} E_H .
+\]
+Each factor has positive dimension, so $r\le\ell(E_H)$. The
+upper bounds for $b=0$ follow from Theorem~\ref{pt:main}.
+
+For the lower bounds, use the product cover in the proof of
+Corollary~\ref{gen:product-splitting}. It gives a normal
+projective $F\subset W$ and a finite surjection
+$T\times F\to W$ by $(x,z)\mapsto xz$. When $k>0$, replacing
+$x$ by $2x$ and translating lets us match any one prescribed
+value of the first map. The two maps have different degrees
+even after composition with $\pi$.
+
+If $b>0$, take $1\ne h\in J$ with $T\cdot W^h=W$. Write
+$R=\rho_h$ and $V=(1-R)T$. Every $w\in W$ satisfies $hw=cw$
+for some $c\in V$, by writing $w$ as the translate of a fixed
+point. Consider
+\[
+ F_1(x,z)=xz,\qquad F_2(x,z)=\big((2R-1)x\big)z .
+\]
+The endomorphism $2R-1$ is an isogeny of degree greater than
+one. On the tangent space every eigenvalue has modulus at least
+one, and some have modulus greater than one by faithfulness.
+Hence $\pi\,tF_1$ and $\pi\,uF_2$ are distinct for all $t,u$.
+At two prescribed points $(x_i,z_i)$ put $v_i=2(R-1)x_i$.
+Take $t=u+v_1$ to match the first values upstairs. For the
+second put $w=F_1(x_2,z_2)$ and write $hw=cw$ as above. To
+match the values using $h$ it suffices to solve
+\[
+                   (1-R)u=c+R v_2-v_1 .
+\]
+The right side belongs to $V$, which proves solvability.
+\end{proof}
+
+The upper bounds have the same closed immersion consequence on
+finite unions of components as Theorem~\ref{pt:main}, since the
+test for tangent vectors there already works with two points.
+
+\subsection{Very general tuples and exceptional tuples}
+
+A failure of separation at general parameters need not specialize
+to a failure. Two distinct maps could approach the same map. We
+show that the independent subvarieties arising from three or more
+values prevent this collapse.
+
+\begin{proposition}\label{pb:every}
+Fix $X$ and any collection of connected components of surjections
+$X\to Y$. Let $r\ge3$. Either a very general $r$-tuple separates
+all maps in the collection, or there are two fixed components,
+possibly the same, such that every $r$-tuple admits distinct maps
+in these components with matching values. The alternative holds
+also when we compare only pairs having the same pullback on a
+specified list of cohomology groups.
+\end{proposition}
+\begin{proof}
+Use the covers of Lemma~\ref{pt:lift}. For each pair of components
+the admissible parameters of $\pi\,tF,\pi\,uG$ form a closed
+subset of $T^2$. Indeed the precomposition map from the given
+components is a closed immersion by
+Proposition~\ref{gen:closed-descent}, and we can take its inverse
+image in the translation families. Cohomological pullback is
+constant on a connected component.
+
+If very general separation fails, countability gives a fixed
+pair and a fixed list of labels $\sigma_i$ for which the incidence
+\[
+                tF(z_i)=\sigma_i uG(z_i),\quad 1\le i\le r,
+\]
+with the two descended maps distinct, has dense image in $D^r$.
+Here we use that $D^r\to X^r$ is finite, so a proper closed
+subset has proper closed image. Take the closure of an irreducible
+piece of this incidence dominating $D^r$. We may first restrict
+the $z_i$ to the common open where the $c_i$ in
+Section~\ref{pt:values} are defined.
+
+On the closure each $t-\rho_i u$ lies in a fixed translate of
+$V_i$, since on the dense open it equals $-c_i(z_i)$.
+Suppose that at some parameter on it the maps become
+equal everywhere. The irreducibility of $D$ and finiteness of
+$J$ give a single $\sigma$ with
+$F=c\,\sigma G$ for a constant $c\in T$. The difference
+calculation in Lemma~\ref{pt:rank}, applied to $c_i$ and this
+constant, gives $(\rho_i-\rho_\sigma)T\subset V_i$ for every
+$i$. Thus $t-\rho_\sigma u$ lies in an intersection of fixed
+translates of the $V_i$. This intersection is finite since the
+tangent spaces have direct sum. On the irreducible closure
+$t-\rho_\sigma u$ is therefore constant, and its value $-c$
+would give identical maps throughout. This contradicts the
+choice of the piece. The closure is proper over $D^r$ and
+dominates it, so it supplies distinct maps for every tuple.
+\end{proof}
+
+\subsection{A finite list of tests when the source varies}
+
+We now build a source from each possible list of labels.
+The construction retains the finite intersections of abelian
+subvarieties, which are lost if one works only with their
+tangent spaces. These intersections may separate different
+components of a parameter group.
+
+Fix $r\ge3$. Choose distinct $h_1=1,h_2,\ldots,h_r\in J$ and
+let $H$ be the subgroup they generate. Choose an irreducible
+component $Z$ of $W^H$ such that $T\cdot Z=W$. Put $R_i=\rho_{h_i}$
+and form the abelian subvarieties
+\[
+ \begin{aligned}
+ V_i&=\left(\bigcap_{j\ne i}(R_i-R_j)T\right)^0,\\
+ P&=\operatorname{im}\bigl(T^2\longrightarrow T^r,\quad
+                   (a,b')\longmapsto(a-R_i b')_i\bigr).
+ \end{aligned}
+\]
+Here $b'$ is a translation parameter. Retain a list only if
+the $V_i$ have positive dimension and their tangent spaces have
+direct sum, and if
+\[
+             V_i+V_j=(R_i-R_j)T\quad(i\ne j),\qquad
+                        \prod_i V_i\subset P .
+\]
+Finally take any connected component $C$ of the group
+\[
+ B=\{(a,b')\in T^2:\ a-R_i b'\in V_i\text{ for every }i\}.
+\]
+On $C\times Z$ we have a pair of maps to $W$,
+\begin{equation}\label{pb:modelpair}
+        ((a,b'),z)\longmapsto a z,\qquad
+        ((a,b'),z)\longmapsto b'z .
+\end{equation}
+The choices so far constitute a finite list. A first reason
+for using $B$ is that neither projection of its identity
+component loses a direction of $T$.
+
+\begin{lemma}\label{pb:unitary}
+Both projections $B^0\to T$ are isogenies. Identifying
+$\operatorname{Lie} B$ with $M$ by the second projection,
+the first is unitary for every $J$-invariant Hermitian inner
+product. The differences $(a-R_i b')_i$ map $B^0$ onto
+$\prod_i V_i$.
+\end{lemma}
+\begin{proof}
+Write $U_i=\operatorname{Lie}V_i$ and
+$q=\dim\sum_i U_i=k-\dim M^H$, using the pairwise sum
+conditions and the orthogonal complement calculation of
+Lemma~\ref{pt:rank}. The group $P$ has dimension $k+q$ and
+contains both the diagonal and $\prod V_i$, with finite
+intersection. Hence $P=\Delta T+\prod V_i$. The difference
+map takes $B$ onto $\prod V_i$ by construction, and $B^0$
+still maps onto it since the target is connected. Its kernel
+has dimension $\dim M^H$, so $\dim B^0=k$. The kernel of the
+second projection is contained in $\bigcap_i V_i$ in the
+first coordinate and is finite.
+
+Write the tangent space as the graph $(\lambda x,x)$.
+Then $(\lambda-R_i)M\subset U_i$ for all $i$. Choose a basis
+adapted to the direct sum of the $U_i$ and complete it to a
+basis of $M$. The summands need not be orthogonal.
+For any two members $\alpha,\beta$ of the dual
+basis there is an $i$ such that both vanish on $U_i$, since
+$r\ge3$. For the dual Hermitian form,
+\[
+  \langle\alpha\lambda,\beta\lambda\rangle
+        =\langle\alpha R_i,\beta R_i\rangle
+        =\langle\alpha,\beta\rangle .
+\]
+These equalities on a basis show that $\lambda$ is unitary.
+In particular the first projection also has finite kernel.
+\end{proof}
+
+To make both maps finite we cut down $Z$ by the directions
+on which $H$ acts trivially. Put $A=(T^H)^0$. As in
+Corollary~\ref{gen:product-splitting}, use the translation
+homomorphism to $\operatorname{Alb}(W)$ and Poincar\'e
+reducibility to choose $\phi:W\to A$ such that
+$\phi(a w)=m a+\phi(w)$ for $a\in A$ and some $m>0$.
+The connected group $A$ preserves $Z$. Each of its orbits
+on $Z$ meets $\phi^{-1}(0)$, so we can choose an irreducible
+component $Z'$ of $Z\cap\phi^{-1}(0)$ with $A\cdot Z'=Z$.
+If $A=0$ take $Z'=Z$. Make one such choice for each list.
+
+\begin{lemma}\label{pb:slice}
+The morphism $T\times Z'\to W$ by translation is finite
+surjective. Both maps in \eqref{pb:modelpair} restrict to
+finite surjections on $C\times Z'$. Their joint image in
+$W\times W$ is unchanged.
+\end{lemma}
+\begin{proof}
+Surjectivity follows from $A\cdot Z'=Z$. If $z,s z\in Z'$,
+then $(1-\rho_h)s$ stabilizes $z$ for every $h\in H$.
+All these stabilizers lie in one finite subgroup of $T$
+by Section~\ref{pt:values}. The possible $s$ thus lie in
+finitely many translates of $A$, since the common kernel of
+the $1-\rho_h$ has identity component $A$. Within each translate
+the equation $\phi(s z)=0$ leaves only finitely many choices.
+The stabilizer of $z$ is finite as well. This proves finiteness
+of the fibres and hence of the proper morphism. Now apply
+Lemma~\ref{pb:unitary} to each projection of $C$. The diagonal
+copy of $A$ lies in $B^0$, so replacing a point of $Z$ by a
+point of $Z'$ on its $A$-orbit can be compensated in both
+translation parameters at once.
+\end{proof}
+
+\begin{theorem}[Finite tests for the number of values]\label{pb:models}
+For $r\ge3$ the following statements are equivalent.
+\begin{enumerate}
+\item There is a source on which $r$ very general values fail to
+separate surjections to $Y$.
+\item For at least one of the lists above the two maps in
+\eqref{pb:modelpair}, composed with $\pi$, are distinct.
+\end{enumerate}
+When these conditions hold, some normal projective source
+admits distinct finite surjections matching at any prescribed
+$r$ points, with the maps allowed to depend on the tuple.
+
+One can instead compare pairs with equal rational pullback in
+any specified set of degrees. In that case impose the same
+condition on the two maps of (2) after restricting to
+$C\times Z'$ and pulling back along
+$C\times\widetilde Z'\to C\times Z'$, where $\widetilde Z'$
+is a projective resolution. The equivalence still holds and
+one can use this smooth projective source, allowing maps which
+are only generically finite.
+\end{theorem}
+\begin{proof}
+Suppose the maps of a list are distinct after composition
+with $\pi$. They remain distinct on $C\times Z'$ by
+Lemma~\ref{pb:slice}. At $r$ points $((a_i,b'_i),z_i)$ of
+this product solve the equations
+\[
+                    t-R_i u=-(a_i-R_i b'_i)
+\]
+simultaneously for $(t,u)\in B^0$, using
+Lemma~\ref{pb:unitary}. Translate $C$ by $(t,u)$ before
+applying both maps. They remain distinct because this is an
+automorphism of $C$. Their values now agree on $Y$ at the
+specified points, since $h_i z_i=z_i$. The argument works
+unchanged after normalizing $Z'$ or replacing it by a projective
+resolution. Translation on $C$ preserves the cohomological
+pullbacks, since $B^0$ is connected. This proves sufficiency
+in both versions, including the assertion about finiteness in
+the first version.
+
+Conversely take the data of Lemma~\ref{pt:rank} for distinct
+maps matching at a very general tuple. Replace the lifts
+$F,G$ by $tF,\sigma_1 uG$ respectively and the labels by
+$h_i=\sigma_i\sigma_1^{-1}$. Thus $h_1=1$ and the new subgroup
+is conjugate to the previous one. The rational translations
+$c_i$ change by constants. Each now vanishes at the corresponding
+marked point, so it takes values in its $V_i$. The groups $V_i$
+of that lemma agree with the ones constructed here. Indeed
+their tangent spaces have direct sum and
+\[
+                \bigcap_{j\ne i}(U_i+U_j)=U_i
+\]
+for $r\ge3$. The equalities of pairwise sums and the inclusion
+in $P$ hold by the same lemma. Right multiplication of all the
+labels by $\sigma_1^{-1}$ only reparametrizes the second copy
+of $T$ defining $P$.
+
+Denote the new lifts by $F',G'$. On a dense open of $D$ write
+$G'(z)=b'w$ with $w\in Z\subset W^H$ on a sweeping component.
+Since $h_1=1$, write $F'(z)=a w$. The equations
+$F'=c_i h_i G'$ give $a-R_i b'=c_i(z)$ by freeness of the
+$T$-action at these points. Thus the joint image of $F',G'$
+lies in the finite union of the joint images in
+\eqref{pb:modelpair}. They are closed by properness. The
+image lies in a single one by irreducibility, and equals it
+by dimension. Indeed each model image has dimension $n$ by
+Lemma~\ref{pb:slice}, and the original image projects onto
+$W$. The two maps of this model must be distinct on $Y$.
+
+In the version with specified cohomological pullback, let
+$\Gamma$ be this common joint image in $W\times W$. Take a
+component of
+\[
+                  D\times_\Gamma(C\times\widetilde Z')
+\]
+dominating both factors, by choosing a component over the
+two generic points. Pass to a smooth projective modification
+of its reduction. The pullbacks from $Y$ agree there by the
+maps from $D$. Pullback from the smooth projective
+$C\times\widetilde Z'$ to the modification is injective.
+For example, cut down to a generically finite multisection
+and use the degree formula. This proves equality on the
+smooth model. The resolution avoids any need for injectivity
+of ordinary cohomology under a modification of a singular
+variety.
+\end{proof}
+
+The use of finitely many tests concerns the target and the
+integer $r$. It allows us to detect the existence of a source
+carrying a pair with equal pullbacks. It does not specify
+in advance a particular linear map to the cohomology of a
+given source.
+
+\section{The exact jet order for tangent vectors}\label{pb:tangents}
+\roadmap{How much of a single jet detects every infinitesimal
+change of a surjection?}
+{At a point of the covering variety, take a slice in the fixed
+locus of its stabilizer. In the resulting coordinates translations
+are constant vector fields. The first invariant polynomials whose
+directional derivatives detect every translation give both an
+upper bound and an example attaining it.}
+
+We keep the assumptions and notation of
+Section~\ref{pt:jets}. There are three questions one can ask of
+invariant polynomials on a vector space. They can separate the
+orbits of vectors, determine a linear transformation up to the
+group, or detect all directions by differentiation. For the
+first question see \cite{pb:kohls}. The second uses $d(H,V)$
+of Section~\ref{pt:jets}. For the third put
+\[
+ e(H,V)=\min\left\{q\ge1:
+  \bigcap_{\substack{P\in\mathbb C[V]^H\ \mathrm{homogeneous}\\
+                      1\le\deg P\le q}}
+       \{v\in V:\partial_vP\equiv0\}=\{0\}\right\}.
+\]
+Here $\partial_vP$ is a polynomial on $V$, so the test allows
+its value to vary over the whole space. Lemma~\ref{pt:lin}
+gives $1\le e(H,V)\le d(H,V)$. Write
+\[
+                   e_Y=\max_{w\in W^\circ}e(J_w,M).
+\]
+We use the invariant open $W^\circ$ of
+Section~\ref{pt:values}, where every component of a fixed locus
+meeting the open sweeps out $W$ under $T$.
+
+\begin{theorem}\label{pb:tangent}
+For $d\ge0$, the following are equivalent.
+\begin{enumerate}
+\item For every proper integral source, restriction to the
+$d$-th infinitesimal neighbourhood of a very general point has
+injective differential at every surjection to $Y$.
+\item The same assertion holds for the translation family of
+$\pi:W\to Y$ alone.
+\item $d\ge e_Y-1$.
+\end{enumerate}
+In particular evaluation at one very general point has injective
+differential for every source precisely when $b=0$.
+\end{theorem}
+\begin{proof}
+For sufficiency use the tangent calculation in
+Theorem~\ref{pt:jet}. A nonzero tangent vector to a map lifts
+to a nonzero infinitesimal translation $v$. At the value $w$
+of the lifted map choose a $J_w$-invariant polynomial on $M$
+of degree $l\le e_Y$ with $\partial_vP\ne0$. Extend it by
+an equivariant projection $T_w W\to M$. The derivative of
+the corresponding quotient function pulled back to the source
+has a nonzero term of degree $l-1$. This is visible at order
+$d\ge e_Y-1$. The implication from (1) to (2) follows also
+from the finite kernel of the translation parametrization.
+
+Suppose $d+1<e_Y$. Choose $H=J_w$ realizing this maximum.
+A component of $W^H$ through $w$ sweeps out $W$. On a dense
+open of it the stabilizer is exactly $H$, since there are
+only finitely many larger subgroups to exclude. The translates
+of this open cover a dense open of $W$. Thus for a general
+source point of $W$ we can choose a translate taking it to
+such a $w$.
+
+A choice of local coordinates matters here. A vector field
+can have nonconstant coefficients in arbitrary coordinates
+linearizing the finite group. Take instead a smooth analytic
+slice $S$ through $w$ in $W^H$ whose tangent space complements
+$M^H$ in $T_w(W^H)$. The codimension equality of
+Section~\ref{pt:values} gives a local analytic isomorphism
+\[
+       (M,0)\times(S,w)\longrightarrow(W,w),\qquad
+           (m,z)\longmapsto \exp_T(m)z .
+\]
+In these coordinates $H$ acts linearly on $M$ and trivially
+on $S$. The translations act by addition in the first factor.
+Choose $0\ne v\in M$ killing all invariant homogeneous polynomials
+of degrees at most $d+1$ by differentiation. In the Taylor
+expansion of any function pulled back from the quotient,
+each coefficient in the slice variables is invariant on $M$.
+After differentiation along $v$, all terms of total degree at
+most $d$ vanish. This gives a nonzero tangent vector in the
+kernel for the chosen translate of $\pi$. The vector is
+nonzero as a variation of the map since $\pi$ is generically
+\'etale and $T$ acts freely on $W^\circ$.
+
+Finally $e(H,M)=1$ precisely when the linear invariants span
+$M^\vee$, or equivalently when $H$ acts trivially on $M$.
+The definition of $b$ and the choice of $W^\circ$ give the
+last assertion.
+\end{proof}
+
+For instance, the group in Theorem~\ref{pt:highjet} preserves
+$\sum_i x_i^6$, whose directional derivatives detect every
+nonzero vector. At the origin it has no nonconstant invariant
+of degree less than six, by the monomial calculation there.
+The tangent threshold for that family is therefore five in
+every dimension $n\ge3$, although separation of points needs
+order $n+6$.
+
+\section{Sharp bounds for surface targets}\label{pb:surfaces}
+\roadmap{What is the smallest jet order that works for all normal
+non-uniruled projective surfaces, and how does a mark on second
+cohomology change it?}
+{A surface requiring higher jets has an abelian surface as its
+maximal translation cover. We compute the orders for its possible
+point stabilizers. When a noncyclic stabilizer occurs, the
+holomorphic two-form descends in cohomology and a marked pullback
+fixes the determinant of the comparison of the two lifts.}
+
+The dimension restriction in this section concerns the target.
+We continue to allow arbitrary proper integral complex sources,
+of any dimension. The order of a jet refers to the convention
+in Theorem~\ref{pt:jet}, so order zero means the value alone.
+
+\begin{theorem}\label{pb:surface}
+Among all normal non-uniruled projective surface targets the
+least uniform number of very general values separating all
+surjections is three. The least uniform order for a jet at
+one very general point is twelve.
+
+Within each fibre of the rational $H^2$ pullback the corresponding
+numbers are three and six. They stay the same upon fixing the
+pullback on all rational cohomology. In each assertion restriction
+at the stated bound is a closed immersion on any finite union
+of the components under consideration. All lower bounds are
+attained by finite surjections from smooth projective sources.
+\end{theorem}
+
+The assertion about values follows from
+Theorems~\ref{pt:main} and~\ref{pt:signs}. We prove the assertions
+about jets below, keeping track of the particular targets that
+require more than one derivative.
+
+\subsection{The possible local groups}
+
+If $b=0$, Theorem~\ref{pt:jet} already gives order one.
+Otherwise $b=k=2$. The orbit of a general point of $W$ under
+$T$ is closed of dimension two, hence is the whole of $W$.
+An element of the commutative group fixing one point would
+then fix all points. Thus $W$ is an abelian surface, which we
+denote by $B$ after choosing an origin. Every element of $J$
+is an affine transformation of $B$ and the representation by
+its linear part is faithful.
+
+\begin{lemma}\label{pb:localgroups}
+Each nontrivial point stabilizer $H$ is a subgroup of
+$\mathrm{SL}_2(\mathbb C)$ on the tangent space. Up to linear
+conjugacy it is cyclic of order $2,3,4$ or $6$, the quaternion
+group $Q_8$, the binary dihedral group $\mathrm{Dic}_3$ of
+order twelve, or the binary tetrahedral group $2T$ of order
+twenty-four. If a noncyclic point stabilizer occurs, then
+$\det\rho_j=1$ for every $j\in J$.
+\end{lemma}
+\begin{proof}
+If a nonidentity element has a fixed point, both its eigenvalues
+are different from one by quasi-\'etaleness. Its age and that
+of its inverse sum to two. Both are at least one by the
+Reid--Tai criterion of \cite[Theorem~2]{pt:kl}, applied to
+the abelian surface and its non-uniruled quotient. Thus the
+eigenvalues are $\lambda,\lambda^{-1}$. The trace on the
+underlying real lattice is $2(\lambda+\lambda^{-1})$. Hence
+$\lambda+\lambda^{-1}$ is a rational algebraic integer and
+lies between $-2$ and $2$. This gives the list of possible
+element orders.
+
+For clarity, the small part of the classification needed here
+can be seen from the action on the projective line. For the
+general classification of finite groups acting on complex tori
+of dimension two see \cite{pb:fujiki}. Conjugate $H$ into
+$\mathrm{SU}(2)$ by averaging. Its projective image $K$ acts
+by rotations on the sphere. If $K$ is cyclic, its preimage
+lies in a diagonal torus after a change of basis, so $H$ is
+cyclic. Otherwise the quotient of the projective line is a
+projective line, and its branch orders $m_i$ satisfy
+\[
+            \sum_i(1-1/m_i)=2-2/|K|
+\]
+by Riemann--Hurwitz. There are exactly three orders. Indeed
+at most two would give a cyclic group by monodromy, and four
+would make the left side at least two. The only possible
+nontrivial projective orders are two and three. The resulting
+triples are $(2,2,2),(2,2,3),(2,3,3)$, giving groups of
+orders $4,6,12$ respectively. Each contains a half-turn,
+whose lifts square to $-1$, so $H$ is the full inverse image
+of $K$ in $\mathrm{SU}(2)$.
+
+For order four the three half-turns have mutually perpendicular
+axes, giving the quaternion group upstairs. For order six the
+subgroup of order three is normal. The half-turn inverts its
+generator and exchanges the two ends of its axis, giving
+$\mathrm{Dic}_3$. For order twelve the two orbits with
+stabilizer of order three contain eight points, accounting
+for four rotation axes and eight elements of order three.
+The remaining three involutions form, with the identity, the
+unique subgroup of order four. The rotations of order three
+cycle its three orthogonal axes. Indeed the centralizer of
+the three half-turns consists of the same four diagonal
+rotations. Choosing oriented axes gives the tetrahedral
+rotation group and hence $2T$ upstairs.
+
+For the last assertion suppose $H$ is noncyclic and
+$R=\rho_j$ has determinant different from one. For every
+$h\in H$ the affine transformation $jh$ has no fixed point by
+the first paragraph. Thus $\det(1-R\rho_h)=0$, since otherwise
+$1-R\rho_h$ on the abelian surface is an isogeny and the fixed
+point equation has a solution. Apply this identity to $\rho_h$
+and $-\rho_h$ to obtain $\operatorname{tr}(R\rho_h)=0$.
+The matrices of $H$ span all two by two matrices. Indeed in
+the displayed classification each noncyclic group contains a
+diagonal element with distinct eigenvalues and an invertible
+antidiagonal element in suitable coordinates. The identity,
+the diagonal element and their products with the antidiagonal
+one already span. Nondegeneracy of the trace pairing would
+give $R=0$, a contradiction.
+\end{proof}
+
+\subsection{Invariant polynomials and the determinant}
+
+To apply the jet test we need to know which linear transformations
+fix the low-degree invariants individually. We also compute the
+smaller list obtained by restricting in advance to determinant
+one. For a finite $H\le\mathrm{SL}_2(\mathbb C)$ write $d_1(H)$
+for the least positive degree bound whose invariants have
+pointwise stabilizer $H$ inside $\mathrm{SL}_2(\mathbb C)$.
+
+\begin{lemma}\label{pb:binary}
+For the tangent representation $V=\mathbb C^2$ the orders are
+\[
+\begin{array}{c|ccc}
+ H & d(H,V) & d_1(H)& e(H,V)-1\\ \hline
+ 1&1&1&0\\
+ C_m\ (m=2,3,4,6)&m&m&1\\
+ Q_8&6&4&3\\
+ \mathrm{Dic}_3&8&6&3\\
+ 2T&12&6&5
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+These are small instances of the classical binary polyhedral
+invariants, for which a degree table is recalled in
+\cite[Theorem~2 and the following table]{pb:klein}. We verify
+the stabilizers and the differential bounds directly.
+
+A cyclic group has diagonal characters inverse to one another.
+The invariants $xy,x^m,y^m$ determine it. Below degree $m$
+the invariants are polynomials in $xy$, leaving all diagonal
+matrices of determinant one. The derivatives of $xy$ detect
+every direction.
+
+For the next two rows take the diagonal cyclic group of order
+$2s$ with $s=2,3$, together with $(x,y)\mapsto(y,-x)$.
+Consider the three polynomials
+\[
+      (xy)^2,\qquad x^{2s}+y^{2s},\qquad xy(x^{2s}-y^{2s}).
+\]
+The first forces a monomial matrix with product of its two
+nonzero entries equal to $\pm1$. The second forces the entries
+to be $2s$-th roots of unity. The third transforms under these
+matrices by the determinant, and its stabilizer gives exactly
+the group. Below degree $2s+2$, invariance under the diagonal
+group leaves only powers of $xy$ and the two monomials
+$x^{2s},y^{2s}$ in positive degree. The extra generator
+retains the even powers and the sum of those two monomials.
+Thus the reflection $(x,y)\mapsto(x,-y)$ is invisible below
+degree $2s+2$, and the diagonal torus of determinant one
+is invisible below $2s$. The quartic $(xy)^2$ detects every
+direction.
+
+For $2T$ use the matrices
+\[
+ I=\operatorname{diag}(i,-i),\qquad J_0(x,y)=(y,-x),\qquad
+ C=(1+I+J_0+I J_0)/2 .
+\]
+Here $1$ denotes the identity. The first two generate $Q_8$,
+and conjugation by $C$ cycles $I,J_0,I J_0$. Since $C^3=-1$,
+these generate the full binary tetrahedral group. Direct
+substitution and the Hessian transformation rule give invariants
+\[
+       f=xy(x^4-y^4),\qquad
+       g=x^8+14x^4y^4+y^8=-\det\operatorname{Hess}(f)/25 .
+\]
+They have no common nonzero zero. Hence $(f,g)$ is finite of
+degree at most $6\cdot8$, by homogeneity and B\'ezout.
+The linear group preserving the two polynomials embeds into
+the group of automorphisms of this extension of function fields.
+It has order at most 48. It contains $2T$ and the further matrix
+\[
+               D=\operatorname{diag}
+                    (e^{3\pi i/4},e^{\pi i/4}),\qquad \det D=-1 .
+\]
+It therefore has order 48, and its determinant-one part is
+exactly $2T$. The nonzero Jacobian determinant of $(f,g)$
+has degree twelve and transforms by the inverse determinant
+on this group. Its addition cuts out $2T$. If determinant one
+is imposed at the outset, $f$ alone suffices because of the
+formula for the Hessian.
+
+To check minimality, the generating series for the dimensions
+of the spaces of invariants is
+\[
+ \frac1{24}\left(
+  \frac1{(1-t)^2}+\frac1{(1+t)^2}+\frac6{1+t^2}
+       +\frac8{1-t+t^2}+\frac8{1+t+t^2}\right)
+           =1+t^6+t^8+O(t^{12}).
+\]
+Indeed averaging the traces on the symmetric powers gives
+one summand $1/\det(1-t h)$ per group element before division
+by the order. The six noncentral elements of $Q_8$ have trace
+zero, and the other sixteen elements outside $Q_8$ have traces
+$1,-1$ in equal numbers. Thus $D$ fixes everything below
+degree twelve. The sextic $f$ has no nonzero direction of
+identically vanishing derivative. This completes the table.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{pb:surface}]
+For unmarked maps the second column of the table and
+Theorem~\ref{pt:jet} give order twelve. For maps with equal
+$H^2$ pullbacks the cyclic rows already give order at most six.
+
+Suppose a noncyclic point stabilizer occurs. By
+Lemma~\ref{pb:localgroups} a nonzero translation-invariant
+holomorphic two-form $\Omega$ on $B$ is invariant under all of
+$J$. In particular $[\Omega]\in\pi^*H^2(Y,\mathbb C)$. Here
+we use that for a finite group quotient in characteristic
+zero, rational cohomology downstairs identifies with the
+invariants upstairs, even at fixed points. The finite map
+has no higher direct images of the constant rational sheaf,
+and the invariant summand of its direct image is the constant
+sheaf by transitivity on the fibres.
+
+Use the common lifts in Theorem~\ref{pt:jet} at a point where
+their values agree upstairs after a deck transformation. Pass
+to a smooth projective modification of the common source,
+chosen in advance for each pair of components and an isomorphism
+at the very general point. The lifts pull $\Omega$ back to
+the same form. Their cohomology classes agree by the $H^2$
+marking and the invariance under $J$, and holomorphic two-forms
+inject into cohomology on the smooth projective modification.
+
+Write $B_1,B_2$ for the two surjective differentials at the
+chosen point and $H$ for the stabilizer of their common value.
+Equality of jets of order six yields $P B_1=P B_2$ for the
+invariants of degrees through six. Since $e(H,V)\le6$,
+the kernel argument of Lemma~\ref{pt:lin} gives
+$B_1=A B_2$ for some invertible $A$. Equality of the two
+pullbacks of $\Omega$ forces $\det A=1$. Thus $A\in H$ by
+the third column and we can finish exactly as in
+Theorem~\ref{pt:jet}. In fact the same argument works with
+order equal to the maximum order of an element having a fixed
+point. In each row $d_1(H)$ is this maximum for $H$ and is
+at least $e(H,V)$.
+
+The last column together with Theorem~\ref{pb:tangent} gives
+injectivity on tangent vectors at the asserted orders. As
+in Theorem~\ref{pt:main}, properness gives the closed immersion
+on finite unions of components with the specified markings.
+\end{proof}
+
+\subsection{Realizing the missing determinant on a surface}
+
+A linear symmetry of low-degree invariants need not act on the
+abelian variety. To obtain the lower bound twelve we choose the
+complex structure so that the matrix $D$ in the last calculation
+is defined over the rational lattice. Clearing denominators
+will then give two genuine isogenies.
+
+\begin{proof}[Sharpness of the unmarked jet bound in
+Theorem~\ref{pb:surface}]
+Use the real quaternion algebra $\mathbb H$ with generators
+$\mathbf i,\mathbf j,\mathbf k$ and the Hurwitz lattice
+\[
+ \Lambda=\mathbb Z\left\langle
+    1,\mathbf i,\mathbf j,
+    (1+\mathbf i+\mathbf j+\mathbf k)/2\right\rangle .
+\]
+Endow it with the complex structure given by right multiplication
+by $q=(\mathbf j+\mathbf k)/\sqrt2$, which satisfies $q^2=-1$.
+The complex torus $B=\mathbb H/\Lambda$ is projective. Indeed
+$\Lambda\otimes\mathbb Q$ is a right vector space of dimension
+two over $\mathbb Q(\mathbf j+\mathbf k)\simeq\mathbb Q(\sqrt{-2})$.
+A basis over that field gives a full sublattice, after clearing
+denominators, defining the product of two elliptic curves with
+complex multiplication. Thus $B$ is isogenous to that product.
+
+Left multiplication by $\mathbf i,\mathbf j$ and
+$(1+\mathbf i+\mathbf j+\mathbf k)/2$ preserves the lattice and
+commutes with the complex structure. These are the matrices
+$I,J_0,C$ above. Indeed one may choose a vector with $I$-eigenvalue
+$i$ and its negative image under $J_0$ as a complex basis. The
+quotient $\pi:B\to B/(2T)$ is quasi-\'etale and non-uniruled
+since every nonidentity stabilizer element has age one.
+In these coordinates the operator
+\[
+       x\longmapsto (1+\mathbf i)x(\mathbf j+\mathbf k)/2
+\]
+is $i(1+I)/\sqrt2=D$. It is complex linear and preserves
+$\Lambda\otimes\mathbb Q$. Choose $N>0$ so that $ND$ is an
+endomorphism of $B$.
+
+The two finite maps $\pi\circ[N]$ and $\pi\circ(ND)$ are
+distinct. Otherwise their lifts would differ by a deck
+transformation, which would have to have linear part $D$.
+Their jets through order eleven at the origin agree, since
+every homogeneous term of the Taylor expansion of a pulled
+back quotient function is invariant under $2T$, and $D$
+preserves all such terms below degree twelve. Translating the
+source first moves this coincidence to any proposed point.
+\end{proof}
+
+\subsection{Realizing the marked bounds on a fixed surface}
+
+In the marked problem we can use a single element fixing a
+point. A rational change of coordinates preserving its two
+eigenspaces will act trivially on invariant cohomology but
+can vary independently of the finite deck group.
+
+\begin{proposition}\label{pb:marked}
+Assume $b=2$, and let $m$ be the maximum order of an element
+of $J$ having a fixed point. Unless $J$ consists of the identity
+and a single involution, the optimal jet order for this target
+with fixed rational $H^2$ pullback is $m$, and the minimum
+number of values is three. These numbers remain optimal with
+all rational pullbacks fixed. The two lower bounds hold on one
+fibre of the full pullback for finite maps from $B$.
+\end{proposition}
+\begin{proof}
+The upper bounds were proved above. Suppose first that $m\ge3$.
+Choose $h\in J$ of order $m$ fixing $w\in B$, and write
+$R=\rho_h$. In the rational endomorphism algebra put
+\[
+         S=R-R^{-1},\qquad D_t=(1+tS)(1-tS)^{-1}
+                   \quad(t\in\mathbb Q).
+\]
+On the two tangent eigenspaces of $R$ the operator $S$ has
+opposite nonzero purely imaginary eigenvalues. Thus $D_t$
+acts there by two reciprocal scalars of modulus one. It varies
+nontrivially, so we can choose $t$ with $D_t\notin\rho(J)$.
+Clear denominators by $N>0$ and compare the two families
+\[
+         \pi\big([N]z+a\big),\qquad
+         \pi\big((ND_t)z+b'\big),\qquad a,b'\in B .
+\]
+The linear parts ensure that no two maps from opposite families
+are equal. Both families have the same full pullback. To see
+this, let $\lambda,\lambda^{-1}$ be the eigenvalues of $R$.
+On complex $H^1(B)$ each occurs twice. On the corresponding two
+eigenspaces $D_t^*$ again acts by reciprocal scalars, since
+$D_t$ is a rational function of $R$ with rational coefficients.
+In the exterior algebra a monomial taking $p$ and $q$ vectors
+from these spaces is invariant under $R$ only if
+$p-q\equiv0\bmod m$. Since $0\le p,q\le2$ and $m\ge3$, this
+requires $p=q$. Hence $D_t^*$ acts trivially on all the
+$R$-invariants and in particular on $\pi^*H^*(Y,\mathbb Q)$.
+Here the action of a rational endomorphism in degree $j$ is
+the $j$-th exterior power of its action on first cohomology,
+so multiplying by $N$ contributes the same factor $N^j$ on
+both sides.
+
+At any proposed source point adjust the two translations so
+that both lifts take value $w$. In tangent coordinates centred
+at $w$, every invariant monomial under $h$ of degree less than
+$m$ is a power of $xy$. These powers are fixed by $D_t$, giving
+equality of jets through order $m-1$. For any two proposed
+source points, choose the labels $1,h$. The first equation
+fixes $a-b'$ and the second fixes $a-Rb'$. These can be
+solved simultaneously since $1-R$ is an isogeny.
+
+Now let $m=2$. Every nontrivial element having a fixed point
+has linear part $-1$, so there is just one such element $h$.
+Choose $w$ fixed by $h$ and $j\notin\{1,h\}$, with $R=\rho_j$.
+The maps
+\[
+                       \pi(w+z),\qquad \pi(w+Rz)
+\]
+give the same pullback as $\pi$, since $R$ differs from $j$
+by translation. They are distinct because a deck transformation
+identifying their lifts would have to be $j$ and fix $w$.
+Their first jets at zero coincide, as all invariant linear
+terms vanish there. Pretranslation gives the same failure
+at any chosen point.
+
+For two prescribed points use $\pi(z+a)$ and $\pi(z+b')$
+with labels $j,hj$. The coefficient difference is $2R$, an
+isogeny, so the two equations can always be solved. If $a=b'$
+then $j$ would have a fixed point. Thus the translations are
+distinct, and their projections are distinct because no
+nontrivial deck transformation is a translation.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{pb:surface}]
+Take $B=E^2$ where $E$ admits multiplication by a primitive
+sixth root of unity $\zeta_6$. The cyclic group generated by
+$\operatorname{diag}(\zeta_6,\zeta_6^{-1})$ acts with faithful
+linear part. Every nonidentity element has age one and isolated
+fixed points. Its quotient is non-uniruled by
+\cite[Theorem~2]{pt:kl}, and $B$ is the cover of
+Theorem~\ref{gen:degree-independent} since its translation
+dimension is maximal. Here $m=6$, so Proposition~\ref{pb:marked}
+supplies the marked lower bound.
+\end{proof}
+
+\subsection{The exceptional Kummer quotient in every dimension}
+
+When $J$ consists of the identity and the involution with linear
+part $-1$, changing the origin to a fixed point gives the quotient
+by $\{\pm1\}$. The reason for the improved bound is that all
+classes of degree two survive on this quotient. The argument
+works in any dimension at least two.
+
+\begin{proposition}\label{pb:kummer}
+Let $B$ be an abelian variety of dimension $n\ge2$ and
+$Y=B/\{\pm1\}$. Within fibres of rational $H^2$ pullback,
+the least sufficient number of very general values is two
+and the least order of a jet at one very general point is one.
+The conclusions hold with the full rational pullback fixed,
+including the closed immersion assertions on finite unions
+of components.
+\end{proposition}
+\begin{proof}
+The quotient $\pi:B\to Y$ is quasi-\'etale and the involution
+has age $n/2\ge1$ at a fixed point. Thus $Y$ is not uniruled by
+\cite[Theorem~2]{pt:kl}, and $B$ is the maximal cover with
+faithful linear action. Take any two components with equal
+$H^2$ pullback. Use Lemma~\ref{pt:lift} for fixed representatives
+and take a smooth projective modification $Z$ of their common
+cover. Write $F,G:Z\to B$ for the two lifts. Then
+$F^*=G^*$ on $H^2(B,\mathbb C)$, since the involution acts
+trivially on all of it.
+
+For a translation-invariant holomorphic one-form $\xi$ on $B$,
+put $\alpha=i\xi\wedge\bar\xi$. Let $s=\dim Z$ and choose a
+K\"ahler form $\eta$ on $Z$. Since $\alpha^2=0$, we have
+\[
+ \int_Z F^*\alpha\wedge G^*\alpha\wedge\eta^{s-2}
+        =\int_Z(F^*\alpha)^2\wedge\eta^{s-2}=0 .
+\]
+The left side is a positive constant times the squared norm
+of $F^*\xi\wedge G^*\xi$. Thus these two one-forms are
+pointwise proportional wherever both are nonzero. At a point
+where both maps are submersive apply this to a basis of
+one-forms and to the sum of each pair of basis elements.
+It follows that $dG=c\,dF$ for one scalar at that point.
+The pullbacks of every holomorphic two-form coincide as forms,
+so $c^2=1$. By irreducibility one of the two signs works
+everywhere. After applying the involution to a lift if needed,
+$G-F$ has zero differential and is constant.
+
+We can therefore compare all the maps in these components in
+the form $\pi(F+a)$ and $\pi(F+b')$. If $a\ne b'$, equal
+values can only come from the negative sign. At two points
+$z_1,z_2$ this requires $2(F(z_1)-F(z_2))=0$, excluded at
+two very general points independently of the translations.
+For the single jet, an image in the branch locus has only one
+preimage under $\pi$, which already forces $a=b'$. Elsewhere
+$\pi$ is \'etale, so equality of the first jets with negative
+sign would give $dF=-dF$ at a submersive point. As before
+there are only countably many pairs of components.
+
+The linear involution preserves all quadratics, so
+Theorem~\ref{pb:tangent} gives the tangent assertion for the
+first jet. Theorem~\ref{pt:main} gives it for two values.
+Properness on finite unions finishes the scheme assertion.
+Finally, on $B$ itself we may translate any marked point to
+two different opposite values. The two resulting maps to $Y$
+are distinct and have identical pullback on all cohomology.
+\end{proof}
+
+\section{A quadratic jet order with all pullbacks fixed}\label{pb:quadratic}
+\roadmap{Can the order of a single jet grow faster than the
+dimension even on a fixed cohomological fibre?}
+{We twist a group of monomial matrices by a two-torsion
+translation. At the origin an alternating polynomial produces
+a quadratic lower bound on the order. To obtain the matching
+upper bound we partition the coordinates of an arbitrary
+point into orbits and determine its full stabilizer.}
+
+The order in Theorem~\ref{pt:highjet} is exact for its family.
+There is a second family where the elementary distinction
+between symmetric and alternating polynomials produces a
+larger order in every dimension $n\ge3$.
+
+\begin{theorem}\label{pb:quadraticorder}
+For every $n\ge3$ there is a normal non-uniruled projective
+$n$-fold $Y$ with the following optimal bounds, allowing all
+proper integral sources.
+\begin{enumerate}
+\item The least number of very general values separating all
+surjections to $Y$ is $n+1$.
+\item The least order of a jet at a single very general point
+separating all surjections is
+\[
+                      D=n+4\binom n2=2n^2-n .
+\]
+\item The least order for injectivity of the differential
+of single-point restriction is three.
+\end{enumerate}
+The bounds hold on each fibre of the full rational cohomological
+pullback and are necessary even within one connected component
+of finite maps from an abelian $n$-fold. The bounds in (1) and
+(2) give closed
+immersions on finite unions of components.
+\end{theorem}
+
+\subsection{An affine group with a specified stabilizer}
+
+We arrange that a single coordinate reflection is invisible in
+cohomology, although it does not fix the quotient map. At the
+origin we want exactly the monomial matrices of determinant
+one. A translation keeps the other matrices out of this
+stabilizer and prevents ramification along divisors.
+
+Let $E=\mathbb C/\mathbb Z[i]$, let $\tau_0$ be the unique
+nonzero point fixed by multiplication by $i$, and set
+$A=E^n$, $\tau=(\tau_0,\ldots,\tau_0)$. The kernel of $1-i$
+has order two, so $\tau$ has order two. Put
+\[
+   G=\mu_4^n\rtimes S_n,\qquad
+   J=\{(g,p)\in G\times\mathbb Z/2:\ \det g=(-1)^p\}.
+\]
+Here $G$ acts by monomial matrices and $(g,p)$ acts by
+$z\mapsto gz+p\tau$. This is a group action because every
+element of $G$ fixes $\tau$. Projection of $J$ to $G$ is
+injective. Write $\pi:A\to Y=A/J$ for the quotient.
+
+\begin{lemma}\label{pb:affineage}
+The map $\pi$ is quasi-\'etale, $Y$ is not uniruled, and this
+is the cover of Theorem~\ref{gen:degree-independent}. Moreover
+$b=k=n$.
+\end{lemma}
+\begin{proof}
+For a cycle of length $l$ with product of the scalar entries
+equal to $\exp(2\pi i\theta)$, $0\le\theta<1$, the eigenvalues
+on the cycle are its $l$-th roots. Their contribution to age
+is $(l-1)/2+\theta$. A nonidentity matrix of determinant one
+has positive integral age. For determinant $-1$ the only
+possible age below one is $1/2$. There are just two cases.
+A single transposition can occur with all scalar products on
+cycles equal to one. Alternatively the permutation is trivial
+and at most two diagonal entries are different from one, since
+every positive angle is at least $1/4$. In either case, for
+$n\ge3$ at least one coordinate is fixed by the linear map
+and is translated by $\tau_0$. Consequently there is no fixed
+point on $A$.
+
+The global Reid--Tai criterion \cite[Theorem~2]{pt:kl} now
+gives non-uniruledness. No nontrivial element fixes a divisor,
+since that would give age below one. The translation dimension
+is maximal and the linear action is faithful. At the origin
+the stabilizer is $G\cap\mathrm{SL}_n$, containing the diagonal
+matrices of product one. These have no common invariant
+direction. The single translation orbit is all of $A$, so
+$b=n$.
+\end{proof}
+
+\subsection{The obstruction at the origin}
+
+A reflection of one coordinate has determinant $-1$. It
+occurs in the deck group only after translation. This gives
+two different maps with the same pullback. We compute the
+first possible degree of a quotient function that can tell
+them apart.
+
+Write $D_j$ for multiplication by $-1$ on coordinate $j$.
+As in Theorem~\ref{pt:signs} compare
+\[
+                  \pi(z+a),\qquad \pi(D_1(z+a)).
+\]
+These are distinct because $D_1$ alone is not a deck
+transformation. Since $(D_1,1)\in J$ and $D_1\tau=\tau$,
+the second map is also $z\mapsto\pi(z+a-\tau)$. Thus both
+maps lie in the same translation family and induce the same
+pullback as $\pi$. Given $n$ points $z_j$, set $a_j=-(z_j)_j$.
+Then $D_1D_j$ belongs to the stabilizer of the origin
+and agrees with $D_1$ on $z_j+a$. This proves the lower
+bound on the number of values for every tuple.
+
+For a single point take $a$ so that the point goes to zero
+upstairs. In linear local coordinates $x_i$ put
+\[
+             U=\prod_i x_i,\qquad y_i=x_i^4,\qquad
+            \Delta(y)=\prod_{i<j}(y_i-y_j).
+\]
+Every polynomial invariant under the product-one diagonal
+subgroup has a unique expression
+\[
+                           \sum_{\ell=0}^3 U^\ell P_\ell(y).
+\]
+Indeed the exponents of any invariant monomial are congruent
+to one another modulo four. For each permutation $\sigma$
+the stabilizer contains a lift whose product of scalar entries
+is $\operatorname{sgn}\sigma$. It permutes the $y_i$ and
+multiplies $U$ by this sign. Invariance therefore forces
+$P_\ell$ to be symmetric for even $\ell$ and alternating for
+odd $\ell$. Every alternating polynomial is divisible by
+$\Delta$, as it vanishes when any two variables coincide.
+The first possible term with odd $\ell$ is $U\Delta(y)$,
+of degree $D$ in the $x_i$. All lower terms are fixed by
+$D_1$. Applying this to the homogeneous Taylor terms of
+quotient functions gives equality of the two jets through
+order $D-1$.
+
+There is no nonconstant invariant at the origin below degree
+four, since $2n\ge6$. On the other hand every stabilizer
+preserves $\sum x_i^4$, whose partial derivatives are linearly
+independent. Thus $e_Y=4$. Theorem~\ref{pb:tangent} proves
+the differential assertion, with necessity already on the
+translation family of $\pi$.
+
+\subsection{The upper bound at every point}
+
+We must also treat points whose coordinates fall into several
+different $\mu_4$-orbits. The stabilizer may exchange two
+blocks while translating by $\tau$. First we recognize its
+larger monomial group using symmetric functions. Then a
+polynomial transforming by one character imposes the
+determinant condition. The products of differences below play
+the role of the factors on reflecting hyperplanes in the
+classical theory of reflection groups, for which see
+\cite{pb:jacobians}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{pb:quadraticorder}]
+Fix $w\in A$. Take its stabilizer in the larger affine group
+$G\times\mathbb Z/2$ and identify it with a subgroup $K$ of
+$G$ by projection. This is injective since translation by
+$\tau$ has no fixed point. Write $p:K\to\mathbb Z/2$ for
+its translation coordinate and $K_0=\ker p$. The required
+linear stabilizer is
+\[
+    J_w=\ker\chi\subset K,\qquad
+    \chi(g)=\det(g)(-1)^{p(g)} .
+\]
+
+\emph{Recovering the larger group.}
+Partition the indices into blocks $B$ according to the
+$\mu_4$-orbits of the $w_i$. Conjugating by a diagonal element
+of $G$, which fixes $\tau$ and preserves the determinant,
+makes these coordinates equal within each block. Let $w_B$
+be the common value, $n_B=|B|$, and $\mu_{e_B}$ its stabilizer
+in $\mu_4$. Then
+\[
+ K_0=\prod_B\bigl(\mu_{e_B}^{n_B}\rtimes S_{n_B}\bigr).
+\]
+On the tangent space with coordinates $x_i$ put
+\[
+       q_{B,j}(x)=\sum_{i\in B}x_i^{j e_B},
+                         \qquad 1\le j\le n_B .
+\]
+These polynomials distinguish the $K_0$-orbits of vectors.
+Newton's identities recover the multiset of $e_B$-th powers
+within each block. Equality of multisets amounts to permuting
+the entries and multiplying by the allowed roots of unity.
+
+If $K=K_0$, these polynomials have degree at most $4n$.
+Otherwise choose $g_*\in K\setminus K_0$. Its permutation
+carries each input block to the block obtained by adding
+$\tau_0$ to the corresponding orbit, since $\tau_0$ is fixed
+by $\mu_4$. The two block sizes and stabilizer orders agree.
+For each output block $B$, the scalar entries of $g_*$
+carrying the corresponding input block to $B$ lie in a
+single coset of $\mu_{e_B}$, because all send its common
+value to $w_B+\tau_0$. Thus $g_*$ acts on the $q_{B,j}$ by a
+permutation with scalar factors, preserving degrees. It acts
+as an involution on their span since $g_*^2\in K_0$.
+
+In this second case each $e_B n_B\le2n$. For $e_B\le2$ this
+is immediate. For $e_B=4$ the value is $0$ or $\tau_0$,
+and the two values must occur on exchanged blocks of equal
+size. Take a homogeneous eigenbasis for the involution on the
+span of the $q_{B,j}$. Keep the positive eigenvectors and all
+products of two negative eigenvectors, including squares.
+They are $K$-invariant and have degrees at most $4n$. Their
+values give all the negative coordinates up to simultaneous
+sign, since a vector is recovered up to sign from its
+symmetric square. The two choices differ by $g_*$. Thus these
+invariants separate the $K$-orbits.
+
+In either case every linear transformation fixing the indicated
+polynomials belongs to $K$. Indeed it maps each vector into its
+$K$-orbit, and a finite union of proper linear subspaces cannot
+cover the tangent space. We have used degrees at most
+$4n\le D$.
+
+\emph{Imposing the character.}
+Order the indices in each block and set
+\[
+        F(x)=\left(\prod_i x_i\right)
+                    \prod_B\prod_{\substack{i<j\\ i,j\in B}}
+                           (x_i^{e_B}-x_j^{e_B}) .
+\]
+This polynomial spans a $K$-stable line. For $K_0$ the
+factor on the line is precisely the determinant. The other
+coset, if present, permutes the block products up to scalars
+by the same calculation as for the $q_{B,j}$. Write
+$F(gx)=\psi(g)F(x)$. The ratio $\chi/\psi$ is trivial on
+$K_0$. If it is trivial on $K$ as well, $F$ already imposes
+the desired condition.
+
+Otherwise we need a polynomial with character $(-1)^{p(g)}$.
+For a suitable block $B$ take
+\[
+                         q_{B,1}(x)-q_{B,1}(g_*x).
+\]
+It is nonzero if the block is exchanged with another one.
+For a fixed block, the scalar carrying $w_B$ to $w_B+\tau_0$
+cannot belong to $\mu_{e_B}$, so its $e_B$-th power differs
+from one. This again makes the displayed difference nonzero.
+It has the required character because $g_*^2\in K_0$.
+
+The extra factor costs at most four degrees. When there is
+more than one block, the expression
+\[
+              \deg F=n+\sum_B e_B\binom{n_B}{2}
+\]
+is at most $D-4$, as there is at least one pair in different
+blocks. For a single block in the presence of $g_*$, we have
+$e_B\le2$, so the loss from $D$ is at least $2\binom n2\ge6$.
+In all cases we have a polynomial of degree at most $D$ with
+character $\chi$. It is invariant under $J_w$, and within $K$
+its pointwise stabilizer is exactly $J_w$.
+
+It follows that $d(J_w,T_w A)\le D$ at every point. Now apply
+Theorems~\ref{pt:main} and~\ref{pt:jet} for the two upper
+bounds and their scheme assertions. The preceding constructions
+prove optimality for this family.
+\end{proof}

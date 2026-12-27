@@ -1,0 +1,79 @@
+\section{Exact thresholds on simply connected targets}
+\label{sj:ci-section}
+\roadmap{Do the large orders just obtained require an abelian
+quotient of the smooth target?}
+{Place the singular model in a complete intersection. Off the
+model there are only isolated nonconstant maps. We can therefore
+separate the extra maps without increasing any nontrivial
+very general test.}
+
+We work over $\mathbb C$. By a nontrivial test we mean a
+nonempty tuple of jets including a jet of positive order or
+at least two values at distinct points.
+
+\begin{proposition}\label{sj:ci-transfer}
+Let $Z$ be a projective scheme without rational curves and
+$V$ a complete intersection containing it as in
+Theorem~\ref{pl:main}. Fix an integral source $X$. At very
+general tuples a nontrivial test separates all maps to $V$
+if it separates all maps to $Z$. This holds also for rational
+maps tested on the smooth locus.
+\end{proposition}
+\begin{proof}
+On a smooth projective model of $X$ the nonconstant maps whose
+image is not in $Z$ are isolated by Theorem~\ref{pl:maps}.
+There are at most countably many, since there are only countably
+many graph Hilbert polynomials. All rational maps extend on
+the model since $V$ contains no rational curves. Restricting
+to a common open therefore gives the same countability on $X$.
+
+Each of the extra maps takes a general point outside $Z$.
+For each distinct pair of extra maps the locus of equal values
+is proper. Finally, to distinguish an extra map from all
+constants, two general values are distinct, and at a general
+point its differential is nonzero in characteristic zero.
+Exclude the countably many resulting proper closed subsets.
+\end{proof}
+
+\begin{theorem}\label{sj:ci}
+For every product $A$ of $m\ge1$ elliptic curves and every
+$N\ge1$ there is a smooth simply connected projective complete
+intersection $V$ of dimension $2m$, with ample canonical bundle
+and no rational curves, with the following properties.
+\begin{enumerate}
+\item On every integral source the orders $q_1,\ldots,q_r$
+at very general points separate all morphisms to $V$ if
+\[
+                   \sum_i\left\lceil(q_i+1)/N\right\rceil>m.
+\]
+\item If the inequality fails, on $A$ every tuple of points
+fails to separate maps in one fixed integral cohomological
+pullback fibre.
+\item For $m=1$ the least order at any single point of the
+fixed elliptic curve is $N$, also within pullback fibres.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use $Z=W_N$ of Proposition~\ref{sj:pinch}. This hypersurface
+in a smooth variety of dimension $m+1$ is generically smooth.
+Its singular locus has dimension at most $m-1$, and hence
+$\tau(Z)=2m$. Apply Theorem~\ref{pl:main} with $n=2m$ and
+$b=1$. Simple connectivity follows from Lefschetz, also in
+dimension two. The upper assertion follows from
+Proposition~\ref{sj:ci-transfer}. The lower pairs for $W_N$
+still agree on the prescribed jets in $V$, and postcomposition
+preserves equality of pullbacks. Their common pullback was
+independent of the tuple and of the permitted orders.
+
+If $m=1$, every nonconstant map from the elliptic curve factors
+through $W_N$ by Corollary~\ref{pl:curves}. The upper bound at
+every point follows from the very general one by translation
+on the source.
+\end{proof}
+
+Here $H^1(V,\mathbb Z)=0$. A positive-dimensional projective
+variety with trivial Albanese variety admits no quasi-finite
+map to a semiabelian variety, since its projection to the
+abelian quotient is constant and a map to the remaining torus
+is constant as well. Thus this construction also supplies
+a class beyond the hypothesis of Theorem~\ref{sj:main}.

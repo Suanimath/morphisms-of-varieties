@@ -1,0 +1,101 @@
+\section{A different finite quotient for each pair}
+\label{cor:individual}
+
+Suppose $f,g:X\to Y$ are surjections from an integral
+projective variety to a normal complex projective variety
+with $P(f)=P(g)$. Does there exist a finite map \emph{out
+of $Y$} giving $f$ and $g$ the same composite? The quotient
+is allowed to depend on the pair. This is a weaker
+requirement on a single pair than being related by an
+automorphism of finite order.
+
+For a finite list with equal pullbacks put
+\[
+ m(f_1,\ldots,f_s)=\min\{\deg q :
+       q:Y\to Q\text{ finite surjective},\
+                         qf_1=\cdots=qf_s\},
+\]
+with value $\infty$ when there is no such map. Use normal
+projective $Q$. A finite surjection to a possibly nonnormal
+target factors through its normalization and the composites
+remain equal by dominance. Write $m_s(Y)$ for the supremum
+over all the indicated lists. We always have
+\[
+       J_2(Y)\le m_2(Y),\qquad J_s(Y)\le m_2(Y)^{s-1}
+                                                    \quad(s\ge2).
+\]
+Indeed after fixing the first field a second over a common
+quotient has degree at most the quotient degree.
+
+\begin{proposition}\label{cor:individualfield}
+Mark a list by $\sigma_1=1,\sigma_2,\ldots,\sigma_s$ in
+$G$ and set $J=\langle H,\sigma_2,\ldots,\sigma_s\rangle$.
+Then
+\[
+                         m(f_1,\ldots,f_s)=[J:H].
+\]
+If finite, the minimum is attained by a unique quotient
+up to isomorphism. It induces an isomorphism on $P$. Every
+finite quotient coequalizing the list factors through it.
+\end{proposition}
+\begin{proof}
+The field of any such quotient is fixed by $J$. Its degree
+in $K$ therefore bounds the number of embeddings in $J/H$.
+When the latter is finite, Lemma~\ref{cor:intermediate}
+supplies a finite quotient with field $\Omega^J$ and
+degree $[J:H]$. The field inclusions give the claimed finite
+factorizations, since a normal finite model is the
+normalization of the bottom model in its field. More
+explicitly, take the joint image of the two quotient
+maps from $Y$. It is finite over both targets and
+birational over the one with field $\Omega^J$. Normality
+gives the factorization and uniqueness.
+\end{proof}
+
+\begin{theorem}[Uniform pair quotients over the complex numbers]
+\label{cor:individualuniform}
+For a normal complex projective $Y$ of positive dimension
+the following conditions are equivalent.
+\begin{enumerate}
+\item $m_2(Y)<\infty$.
+\item $J_2(Y)<\infty$ and every equal-pullback pair has
+some finite coequalizing quotient, of unspecified degree.
+\item $M_Y<\infty$.
+\item A single finite quotient tests equality for all
+surjections.
+\end{enumerate}
+In particular if pair quotients of bounded degree exist,
+a single quotient works even though the minimizing
+quotients of the individual pairs may be different.
+\end{theorem}
+\begin{proof}
+The first implication follows from $J_2\le m_2$. Under
+(2) take the pair diagram constructed in
+Theorem~\ref{cor:paircriterion}. Its finite type group
+$B_p$ satisfies $G/N=B_p^{\rm op}$, with $N$ compact open
+and $H$ mapping onto the finite deck group $F$.
+Every $\sigma\in G$ occurs in a pair, so
+$\langle H,\sigma\rangle$ is finite over $H$ by
+Proposition~\ref{cor:individualfield}. Thus every element of
+$B_p(\mathbb C)$ has finite order.
+
+A positive-dimensional connected complex algebraic group
+cannot have this property. For every $m>0$ the closed
+locus $b^m=1$ is proper, since the differential of the
+power map at the identity is $m$ times the identity.
+A countable union of these loci cannot cover the component,
+for instance by the Baire theorem in the complex topology.
+Consequently $B_p$ is finite. Since $[N:N\cap H]<\infty$,
+the index $[G:H]$ is finite. Theorem~\ref{cor:finite}
+now gives the last two conditions and the converse.
+\end{proof}
+
+\begin{remark}
+This gives a dichotomy when $J_2<\infty$. In the infinite
+case there exist pairs of small joint degree for which
+even a pair-dependent finite quotient does not exist. For
+translations on an abelian variety the joint degree is one,
+and the quotient exists precisely for a torsion difference.
+The characteristic-$p$ analogue of the theorem will have a
+different conclusion.
+\end{remark}

@@ -1,0 +1,192 @@
+
+\section{When the correspondence is unramified}\label{cor:vol}
+
+Coincidence gives one point of agreement. A holomorphic volume
+form yields a different kind of information. Its pullback controls
+the determinant of a derivative, and one polarization controls a
+mixed intersection. Together these force a local isometry.
+
+\begin{theorem}[Reduction to a finite \'etale factor]\label{cor:unram}
+Let $Y$ be smooth connected projective of dimension $n>0$.
+Suppose $H^0(Y,K_Y)\ne0$ and the common zero set of these
+sections has codimension at least two, with the empty set allowed.
+Let $f:X\to Y$ be a surjection with $X$ normal projective.
+\begin{enumerate}
+\item For every $g\in R_f$, the two projections of the
+normalization of $(f,g)(X)$ are finite \'etale. In particular
+this normalization is smooth.
+\item Let $p:Y_f\to Y$ be the connected finite \'etale cover
+corresponding to $f_*\pi_1(X)$ and let $h:X\to Y_f$ be a
+chosen lift. Composition gives a bijection
+\[
+                R_p\longrightarrow R_f,\qquad v\longmapsto vh .
+\]
+This concerns all points of the fibre. The source of $f$ may
+have larger dimension, and $f$ itself may be branched.
+\item If $f_*$ is onto on fundamental groups then
+$R_f=A_Y f$, where $A_Y$ is the kernel on rational cohomology.
+In particular this holds for all $f$ if $Y$ has no nontrivial
+connected finite \'etale cover.
+\end{enumerate}
+\end{theorem}
+
+A useful distinction is that the first conclusion in this
+theorem concerns the two projections after the common finite
+factor has been removed. Ramification shared by the original
+maps is allowed.
+
+\subsection{A metric test with just one class}
+
+Write $V\subset H^0(K_Y)$ for a nonzero subspace and $B_V$
+for its base locus. For an ample class $l$, choose a basis
+$\theta_i$ of $V$ and a volume density
+\[
+            \mu=c\,(\sqrt{-1})^{n^2}
+                         \sum_i \theta_i\wedge\overline{\theta_i},
+              \qquad \int_Y\mu=\int_Y l^n,\quad c>0 .
+\]
+If $B_V$ is empty, Yau's solution of the Calabi conjecture
+\cite{cor:calabi} supplies a K\"ahler form $T$ in $l$ with
+$T^n=\mu$. In general one uses the solution with continuous
+potential in $l$, smooth and positive on $Y\setminus B_V$.
+This is the K\"ahler-class case of
+\cite[Theorems 1.2 and 6.1]{cor:dp}. The density is a sum of
+squared absolute values of sections times a smooth positive local
+density, so has precisely the allowed analytic zeros. On a curve
+one can simply take $T=\mu$.
+
+\begin{lemma}[Equality of pullback metrics]\label{cor:metric}
+Let $a,b:Z\to Y$ be two finite surjections from a normal
+$n$-fold. Assume that $a^*l\equiv b^*l$ and, on a smooth
+resolution, $a^*\theta=b^*\theta$ for all $\theta\in V$.
+Then on the smooth open where both maps are unramified and
+both values avoid $B_V$, one has $a^*T=b^*T$.
+\end{lemma}
+\begin{proof}
+On a smooth resolution put $P=a^*T$ and $Q=b^*T$, suppressing
+the resolution maps. These are positive closed currents with
+continuous local potentials. Their mixed products are positive
+and have the cohomological total masses, by the bounded-potential
+product rule \cite{cor:bt}. In particular
+\[
+                   \int P^{n-1}Q=\int P^n=(\deg a)\int_Y l^n.
+\]
+On the indicated open set $P^n=Q^n$ pointwise. It already carries
+all the mass of $P^n$, by ordinary change of variables since
+the complement downstairs has measure zero. At any such point
+the eigenvalues of $Q$ relative to $P$ are positive and their
+product is one. The arithmetic-geometric mean inequality gives
+\[
+             P^{n-1}Q=\frac{\operatorname{tr}_P Q}{n}P^n
+                        \ \ge\ P^n .
+\]
+Equality of the total masses and positivity on the complement
+force equality everywhere on this open set. Every eigenvalue is
+one. When $T$ is smooth this proof uses only ordinary differential
+forms and intersection numbers.
+\end{proof}
+
+\begin{lemma}[Removal of local sheets]\label{cor:remove}
+In Lemma~\ref{cor:metric} assume also that $(a,b)$ is generically
+one-to-one onto its image. Every ramification divisor of either
+map lies over $B_V$ by at least one of the two projections.
+\end{lemma}
+\begin{proof}
+Suppose $a$ ramifies along a divisor not in
+$a^{-1}B_V\cup b^{-1}B_V$. Near a general point the source is
+smooth, both target metrics are smooth and positive, and $a$
+has coordinates
+\[
+               a(t,z')=(t^r,z'),\qquad r>1.
+\]
+This description follows from generic smoothness on the divisors,
+taking a local root of a unit in the transverse equation.
+On the unramified open the holomorphic matrix
+$L=db\,(da)^{-1}:a^*T_Y\to b^*T_Y$ is an isometry by
+Lemma~\ref{cor:metric}. It is locally bounded, so extends across
+the divisor and is still an isometry. The identities
+\[
+                   db=L\,da,\qquad \nabla L=0
+\]
+hold everywhere on this neighbourhood. Indeed they hold on
+the dense open since local isometries preserve Levi-Civita
+connections, and all objects in the identities are smooth.
+
+Let $s$ be the substitution $t\mapsto\zeta_r t$ with $\zeta_r$
+primitive. The pairs $(b,L)$ and $(bs,s^*L)$ satisfy the same
+equations over $a$ and have the same initial data at the fixed
+point. Along a smooth path starting there these equations are
+an ordinary differential system. In coordinates the first
+specifies $\dot b=L\dot a$, and the second gives
+$\dot L=L\Gamma_a(\dot a)-\Gamma_b(\dot b)L$ in the two
+connection matrices. Local uniqueness gives $b=bs$. This
+contradicts generic injectivity of $(a,b)$. Interchange $a,b$
+for the other assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:unram}]
+Apply Theorem~\ref{cor:double} to the normalized joint image
+$Z$, with maps $a,b$. Its projections are finite, and their
+pullbacks agree on a smooth resolution. In particular they agree
+on the holomorphic top forms and on an ample class. Taking
+$V=H^0(K_Y)$ leaves no divisorial exceptional set in
+Lemma~\ref{cor:remove}, by finiteness. Purity of the branch locus
+\cite{cor:purity} gives the first assertion.
+
+The image $f_*\pi_1(X)$ has finite index. For example, take a
+smooth projective resolution, cut it to a generically finite
+multisection over $Y$, and restrict to a dense open where this
+map is finite \'etale. The fundamental group of the open maps
+onto that of $Y$. The same holds from the smooth locus of $X$
+to $X$ by normality. The lift $h$ exists by the covering
+criterion and is algebraic, as it gives a section of a finite
+\'etale pullback. It is surjective by dimension. Since $f$
+factors through $a$, the cover $Y_f$ maps to $Z$ over $Y$,
+compatibly with the two lifts from $X$ after choosing basepoints.
+Thus $g=vh$ for a morphism $v:Y_f\to Y$. The map $h^*$ is
+injective on $H^*(Y_f)$, so $v^*=p^*$. Conversely every such
+$v$ works, with uniqueness by surjectivity. When $p$ is the
+identity the assertion follows from the degree-one case.
+\end{proof}
+
+\begin{corollary}\label{cor:allcomm}
+Under the hypotheses on $Y$ in Theorem~\ref{cor:unram}, the
+supremum of the sizes of all pullback fibres equals the
+supremum over finite \'etale covers alone. The commensurator
+test in Theorem~\ref{cor:comm} therefore applies to all sources.
+If $d$ is the degree of the finite Stein part of a given map,
+only an \'etale factor of degree dividing $d$ is needed.
+\end{corollary}
+\begin{proof}
+The factorization through $p$ factors the finite extension
+inside $\mathbb C(X)$ algebraic over $\mathbb C(Y)$, proving
+the divisibility. Apply the bijection.
+\end{proof}
+
+\begin{corollary}\label{cor:k3}
+Every surjection from an integral projective variety to a smooth
+complex projective K3 surface is determined by its pullback on
+rational cohomology.
+\end{corollary}
+\begin{proof}
+Pass to the normalization of the source. A connected finite
+\'etale cover of a K3 surface has trivial canonical bundle,
+so $\chi(\mathcal O)\le2$ while multiplicativity gives twice
+its degree. Thus the cover has degree one. A cohomologically
+trivial automorphism fixes a polarization and has finite order,
+since the group fixing the polarization is of finite type
+and $H^0(T_Y)=0$. It fixes a symplectic form. If nonidentity,
+its fixed points are isolated with tangent eigenvalues
+$\lambda,\lambda^{-1}$ by linearization. Topological Lefschetz
+gives $24$ such points, whereas each contributes
+$1/|1-\lambda|^2\ge1/4$ to the holomorphic Lefschetz number
+$2$. This is impossible. Now use Theorem~\ref{cor:unram}.
+\end{proof}
+
+The argument for the K3 corollary requires equality of the
+pullbacks of a single ample class and a nonzero two-form to
+obtain an automorphism. The rest of the cohomology is used
+to force that automorphism to be the identity. More generally
+one may specify any $V$ without a fixed divisor in the metric
+test. When there is a fixed divisor the support statement of
+Lemma~\ref{cor:remove} still holds.

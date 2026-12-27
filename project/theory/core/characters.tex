@@ -1,0 +1,271 @@
+\section{Rank-one local systems and a test for unboundedness}
+\label{cor:jump}
+
+The cost of dropping smoothness can be seen with unramified maps
+of a fixed degree. We give a criterion that also relates three
+questions for smooth varieties. They concern cohomology with
+rank-one coefficients, translations of the Albanese variety, and
+uniformity of the number of maps. All results in this section
+use ordinary cohomology.
+
+\subsection{Characters and cyclic covers}
+
+Let $V$ be a connected complex projective variety. Write
+\[
+ L=H_1(V,\mathbb Z)/\mathrm{tors},\qquad
+ T=\operatorname{Hom}(L,\mathbb C^\times),\qquad
+ \mathcal V^j(V)=\{\chi\in T\mid H^j(V,\mathbb C_\chi)\ne0\}.
+\]
+We work in the identity component of the character group. The
+local system $\mathbb C_\chi$ is obtained by the character on
+$\pi_1(V)$. The total support
+$\mathcal V(V)=\bigcup_j\mathcal V^j(V)$ is Zariski closed.
+Indeed a finite triangulation and the cellular chains on the
+free abelian cover give a bounded complex of finite free modules
+over the Laurent polynomial ring $\mathbb C[L]$. Its dual
+specializes to the cochains with these coefficients, up to
+inversion of the character, and the rank conditions are closed.
+See \cite{cor:bd} for the broader theory of cohomology jump loci.
+We will need only determinantal equations.
+
+\begin{theorem}[An alternative on a single base]\label{cor:tower}
+The following conditions on $V$ are equivalent.
+\begin{enumerate}
+\item $\mathcal V(V)\ne T$.
+\item Some nontrivial connected finite cyclic cover coming from
+$L$ induces an isomorphism on rational cohomology.
+\item There exist a primitive homomorphism $\ell:L\to\mathbb Z$
+and an integer $N>0$ such that for every $m$ coprime to $N$
+the cyclic \'etale cover $V_m\to V$ given by $\ell\bmod m$
+induces an isomorphism on rational cohomology.
+\item Connected finite abelian \'etale covers of $V$ inducing
+isomorphisms on rational cohomology have unbounded degree.
+\end{enumerate}
+If these conditions fail, every such abelian cover has degree at
+most $|H_1(V,\mathbb Z)_{\rm tors}|$.
+\end{theorem}
+\begin{proof}
+For a connected finite abelian cover with group $A$, the direct
+image of its constant complex sheaf is the sum of the character
+local systems indexed by $\widehat A$. Pullback gives the trivial
+character summand. It is an isomorphism exactly when every
+nontrivial summand is acyclic. All the topological finite covers
+here have a unique algebraic \'etale structure by Riemann
+existence \cite{cor:ret}.
+
+If the closed set is proper, choose a nonzero Laurent polynomial
+vanishing on it. Pick a primitive integer functional separating
+the finitely many exponents of that polynomial by avoiding a
+finite union of rational hyperplanes. Its one-parameter subgroup
+$z\mapsto z^\ell$ then meets $\mathcal V(V)$ in a finite set.
+Take $N$ divisible by the orders of all the nonidentity roots
+of unity in that intersection. Character decomposition proves
+the third condition. This plainly implies the second and fourth.
+The second implies the first. Finally if $\mathcal V(V)=T$, the
+characters of a cover as in the fourth condition must inject
+under restriction to $H_1(V,\mathbb Z)_{\rm tors}$. The kernel
+otherwise supplies a forbidden nontrivial character in $T$.
+This proves the last bound and the remaining implication.
+\end{proof}
+
+If $V$ is normal, $V_m$ is normal and every deck transformation
+is cohomologically trivial in the third case. For any fixed $d$
+the connected \'etale map $V_{md}\to V_m$ of degree $d$ consequently
+has at least $m$ distinct maps in its pullback fibre, by target
+postcomposition. Here $md$ need not be coprime to $N$. If $V$ is
+smooth and $K_V$ is nef and big, the same is true of both endpoints.
+This construction keeps the degree of the maps being counted
+fixed, while it changes both endpoints.
+
+\subsection{A translation forces missing cohomology}
+
+Let $V$ be smooth connected projective and let $\sigma$ be an
+automorphism of finite order $a$ acting trivially on $H^1(V,\mathbb Q)$.
+It acts as the identity on $L$ and by a translation on the
+Albanese variety, since its linear part acts trivially on the
+space of one-forms. Let $r$ be the order of this translation.
+We allow $r=1$.
+
+\begin{theorem}[A character obstruction]\label{cor:translate}
+Put $b_j^{\rm gen}=\min_{\chi\in T}\dim H^j(V,\mathbb C_\chi)$.
+Then $r$ divides $b_j^{\rm gen}$. More precisely, the multiset
+of eigenvalues on $H^j(V,\mathbb C)$ contains a submultiset of
+size $b_j^{\rm gen}$ which is invariant with multiplicities under
+multiplication by all $r$-th roots of unity. In particular if
+$\sigma$ is cohomologically trivial and its Albanese translation
+is nonzero, then $\mathcal V(V)\ne T$.
+\end{theorem}
+
+\begin{proof}
+Use an equivariant triangulation for the finite cyclic action
+\cite{cor:illman}. The free abelian cover can be realized as the
+pullback of the universal covering vector space of
+$\operatorname{Alb}(V)$ along the Albanese map. Its deck lattice
+is $L$. Choose a lift of the translation, and hence a lift of
+$\sigma$ on this cover. It commutes with $L$, and its $a$-th
+power is translation by $w\in L$. In these coordinates the
+translation on the Albanese variety is $w/a\bmod L$, so $r$
+is the order of $w$ in $L/aL$.
+
+Write $R=\mathbb C[L]$ with monomials $x^v$, $K=\operatorname{Frac}(R)$,
+and $C^\bullet$ for the $R$-dual cellular complex. Precomposing
+with the lifted chain map gives an $R$-linear cochain map $S$
+with $S^a=x^w$. Specialization at the identity gives the ordinary
+action. The generic cohomology $H^j(C^\bullet\otimes_R K)$ has
+dimension $b_j^{\rm gen}$ by the rank conditions.
+
+Complete $R$ at the identity character. The completed ring
+$\widehat R$ is a power series ring, and $x^w$ has a unique
+$a$-th root $u$ of constant term one by the formal binomial
+series. Over $\widehat R$ the cochain operator $S/u$ has order
+dividing $a$. Its eigenprojectors split the complex into finite
+free subcomplexes, since direct summands over a local ring are
+free. In each degree and on each eigencomplex the cohomology
+dimension at the identity is at least the dimension over
+$\operatorname{Frac}(\widehat R)$, by the elementary rank
+inequalities. Reduction of $u$ at the identity is one.
+
+Over $K$ the element $u$ has degree exactly $r$. Indeed
+$u^r=x^{rw/a}$, since the two sides agree after taking $a$-th
+powers and have constant term one. Conversely if the minimal
+polynomial has degree $s$, all its roots are constant multiples
+of $u$, so its constant term gives $u^s\in K$. Comparing orders
+in each Laurent variable in $(u^s)^a=x^{sw}$ gives $sw\in aL$,
+hence $r\mid s$. Thus the conjugates of $u$ are precisely
+$u$ times the $r$-th roots of unity.
+
+The characteristic polynomial of $S$ on generic cohomology is
+defined over $K$. Its roots are $\zeta u$ with $\zeta^a=1$.
+Their multiplicities are constant in the just described conjugacy
+orbits. Dividing by $u$ and applying the eigencomplex inequality
+gives the required submultiset at the identity. In the
+cohomologically trivial case a nonzero generic dimension would
+force $r=1$. Since $T$ is irreducible and the support is a finite
+union of closed sets, vanishing of all the generic dimensions
+is precisely $\mathcal V(V)\ne T$.
+\end{proof}
+
+\begin{corollary}[An equivalence for classes of varieties]\label{cor:translationclass}
+Let $\mathfrak C$ be any class of connected smooth projective
+varieties closed under connected finite \'etale covers. Then the
+following are equivalent.
+\begin{enumerate}
+\item Every $V\in\mathfrak C$ has $\mathcal V(V)=T$.
+\item Every finite-order cohomologically trivial automorphism of
+every $V\in\mathfrak C$ acts as the identity on its Albanese variety.
+\end{enumerate}
+If either assertion fails, then for each fixed positive degree the
+sizes of pullback fibres for \'etale maps between members of the
+class are unbounded.
+\end{corollary}
+\begin{proof}
+Only the implication from the second statement to the first
+remains. Use the covers $V_m$ of Theorem~\ref{cor:tower}.
+The primitive functional $\ell$ identifies $V_m$ with the
+pullback of an isogeny $A_m\to\operatorname{Alb}(V)$ corresponding
+to the index-$m$ sublattice. A deck generator acts on the induced
+map $V_m\to A_m$ by a nonzero translation when $m>1$.
+It therefore acts nontrivially on $\operatorname{Alb}(V_m)$ by
+the universal property, while acting trivially on cohomology.
+The last assertion follows from the maps $V_{md}\to V_m$.
+\end{proof}
+
+For smooth minimal targets of general type in dimensions two and
+three the support condition follows at once from
+Theorem~\ref{cor:uniform}, or from $\chi(\omega_V)\ne0$ and
+multiplicativity of the holomorphic Euler characteristic on
+\'etale covers. For all smooth threefolds of general type, without
+minimality, one can instead apply
+\cite[Proposition 2.6]{cor:jlz} to the second assertion. A positive
+answer to either statement alone would not give a uniform bound
+on maps. It removes one particular source of unboundedness.
+
+\subsection{Terminal singularities change the answer in every degree}
+
+Zhao \cite[Example 6.3]{cor:zhao} constructs terminal threefolds
+with unbounded cohomological kernel. See also the discussion in
+\cite[Section 1]{cor:jlz}. We give a direct tower on a single
+terminal base, keeping the degree of the test maps arbitrary and
+fixed, and compute what happens after resolution. The starting
+quotient is of the type in the construction of Ein--Lazarsfeld \cite[Example 1.13]{cor:el}.
+
+\begin{theorem}[A tower and its resolutions]\label{cor:terminal}
+For every $n\ge3$ and $d\ge1$, allow both endpoints to be normal
+projective $n$-folds with terminal quotient singularities of index
+two and ample canonical divisor. Then the numbers of finite
+\'etale maps of degree $d$ with identical rational pullback have
+no uniform upper bound. This is already true using a single
+tower of connected \'etale covers of one fixed base in each
+dimension. In dimension three the singularities are isolated.
+The maps in the specified deck orbit acquire pairwise distinct
+pullbacks in degree two on the natural resolutions.
+\end{theorem}
+
+\begin{proof}
+Take smooth elliptic curves $E_i$ and connected double covers
+$C_i\to E_i$ branched at two distinct points, with involutions
+$\tau_i$, for $1\le i\le3$. Such covers exist by divisibility in
+$\operatorname{Pic}^0(E_i)$ after fixing a degree-one line
+bundle. Each $C_i$ has genus two. Put
+\[
+ Z=C_1\times C_2\times C_3,\qquad
+ V=Z/\langle\tau_1\times\tau_2\times\tau_3\rangle,\qquad
+ A=E_1\times E_2\times E_3 .
+\]
+The finite map $Z\to V$ is unramified off eight points.
+The local singularities are $\mathbb C^3/\{\pm1\}$, of index two
+by the determinant on top forms. The blowup at the vertex of
+this quadratic Veronese cone is the total space locally along the
+exceptional zero section of
+$\mathcal O_{\mathbb P^2}(-2)$. Adjunction gives discrepancy
+$1/2$ by intersecting the equality of canonical divisors with a
+line in the zero section. This is a log resolution with positive
+discrepancies, proving terminality. The canonical divisor is ample
+since it pulls back to $K_Z$.
+
+For each $E_i$ choose a surjection $\ell_i:H_1(E_i,\mathbb Z)\to
+\mathbb Z$. Let $\ell$ be their sum on $A$, pulled back to $V$
+by the natural map. It is primitive. Indeed each map
+$\pi_1(C_i)\to\pi_1(E_i)$ is onto, since a proper image would
+factor a degree-two branched map through a nontrivial unramified
+cover, which is impossible. One can see finite index first by
+surjectivity on rational first homology. The composite from $Z$
+therefore already has full image.
+
+For $z\in\mathbb C^\times$ with $z\ne1$, let $L_i$ be the
+nontrivial rank-one system with character $z^{\ell_i}$.
+It has zero cohomology on $E_i$ by the torus cellular complex.
+Consequently the cohomology of $C_i$ with coefficients in its
+pullback is entirely anti-invariant under $\tau_i$, by finite
+quotient invariants with local coefficients. The tensor product
+of the three cohomologies is anti-invariant under the simultaneous
+involution. By K\"unneth and another application of quotient
+invariants,
+\[
+                     H^*(V,\mathbb C_{z^\ell})=0 .
+\]
+Thus every cyclic cover $V_m\to V$ from $\ell$ is a rational
+cohomology isomorphism, for \emph{every} $m\ge1$. The connected
+\'etale maps $V_{md}\to V_m$ and their $m$ deck translates on
+the target prove unboundedness.
+
+Blow up all singular points and call the result $\widetilde V_m$.
+This commutes with \'etale base change. There are $8m$ disjoint
+exceptional planes and their classes in degree two are independent,
+as is seen by intersecting with lines in the individual planes.
+The deck group freely permutes the planes above each of the eight
+original points, so the exceptional span contains eight copies of
+its regular representation. The lifted maps have pairwise
+distinct pullbacks since the pullback of the lifted cover is
+injective. These smooth resolutions have negative canonical
+degree on the exceptional lines and are not minimal.
+Finally take products with a fixed product of $n-3$ curves of
+genus at least two. All the required properties and the
+distinction on resolutions persist.
+\end{proof}
+
+These varieties are rational homology manifolds. In particular
+changing from ordinary cohomology to the pure quotient or to
+intersection cohomology on the singular endpoints does not
+repair uniformity in this example. Resolving the singularities
+changes the information available to the pullback.

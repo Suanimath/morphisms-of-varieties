@@ -1,0 +1,361 @@
+\section{Joint degrees on connected components}
+\label{gen:jointcomponents}
+\roadmap{How does the maximum joint degree change when one adds a marking in a prescribed connected component of the block space?}{Assume $J_2(Y)<\infty$ and keep the first marking fixed. We choose lifts attaining the separable orbit bound and all Frobenius ranks on every subtuple at once. The degree gained by adjoining a field can only decrease as the base grows, which determines the first stable length and gives divisibility when the block space is connected.}
+
+We retain the hypotheses and notation of Section~\ref{cor:jointrank}.
+In particular $K=k(Y)$, $D$ is the compositum of all translated
+copies of $K$, and $a$ is the uniform exponent with
+$U=KD^{p^a}=D\cap K^{\rm sep}$. Write $[D:U]=\delta=p^u$.
+Each point of $Z$ represents a block of $m$ markings. The
+stabilizer of the first block acts on $Z$ through a finite group
+$P_0$ of order $\beta$. The question concerns two distinct
+choices. We may prescribe how many blocks lie in each component
+of $Z$, or we may maximize over those counts. Only the first
+choice gives a fixed product of irreducible parameter spaces.
+
+Write $\Gamma=\pi_0(Z)$ and $Z_\gamma$ for the corresponding
+components. For $\gamma\in\Gamma$ let
+\[
+ P_\gamma=\{v\in P_0:vz=z\ \text{for all }z\in Z_\gamma\}.
+\]
+Here $P_\gamma$ fixes every point of the component. An element
+preserving $Z_\gamma$ as a set may move its general point, and
+an element of $P_0$ can even permute the components. For $c\in\mathbb N^\Gamma$ put
+\[
+ |c|=\sum_\gamma c_\gamma,\qquad
+ P[c]=\bigcap_{c_\gamma>0}P_\gamma,\qquad
+ B(c)=[P_0:P[c]],
+\]
+where $\mathbb N$ includes zero and $P[0]=P_0$.
+
+The first marking is $H$. Prescribe the components of
+$t=|c|$ further blocks, using $Z_\gamma$ exactly $c_\gamma$
+times. For a lift $\mathbf x$ of this tuple including
+the first marking let $E=E_{\mathbf x}$ be the joint field.
+Thus $K\subseteq E\subseteq D$. Put $U_i=K D^{p^i}$ and set
+\[
+ \begin{split}
+ \nu_{i,j}(\mathbf x)&=\log_p[U_i E^{p^j}:U_i],\\
+ R_{i,j}(c)&=\max_{\mathbf x}\nu_{i,j}(\mathbf x)
+                         \qquad(0\le i,j\le a).
+ \end{split}
+\]
+The maximum ranges over the blocks in their prescribed components
+and over every lift. It depends only on the counts $c$, since
+permuting the additional entries preserves $E$. All the degrees
+inside $\nu_{i,j}$ are finite powers of $p$ because their fields
+lie between $D^{p^i}$ and $D$. When $j\ge i$ the exponent
+$\nu_{i,j}$ is zero. At the opposite extreme,
+$\rho(c)=R_{a,0}(c)$ is the largest possible logarithm to base $p$
+of the inseparable degree by \eqref{cor:jointrankidentity}.
+
+\subsection{Simultaneous maxima}
+
+The difficulty in deleting entries is that two rank maxima
+could a priori require different lifts of the same blocks. First
+we impose the maximal ranks as open conditions on blocks. Then
+we choose an orbit containing \emph{all} lifts of the chosen
+blocks, so every rank condition holds on the same tuple.
+
+\begin{theorem}\label{gen:jointsubmod}
+For any ordered list of components there exists a tuple of
+markings with blocks in the prescribed components such that
+the following equalities hold on \emph{every} subtuple
+retaining the first marking. Writing $c'$ for the component
+multiplicities of its additional entries and $E'$ for its
+joint field, we have
+\[
+ [E':K]_{\rm sep}=m^{|c'|} B(c'),\qquad
+       \log_p[U_i (E')^{p^j}:U_i]=R_{i,j}(c')
+                           \quad(0\le i,j\le a).
+\]
+One can impose any additional nonempty open condition on
+the full tuple of blocks in the given product of components.
+
+Each of the functions $f=\log B$ and $f=R_{i,j}$ is
+nondecreasing and satisfies
+\begin{equation}\label{gen:jointmarginal}
+  0\le \Delta_\gamma f(d)\le\Delta_\gamma f(c)
+   \quad(c\le d),\qquad
+ \Delta_\gamma f(c)= f(c+\epsilon_\gamma)-f(c),
+\end{equation}
+where $\epsilon_\gamma$ has a single $1$ in place $\gamma$.
+In particular the functions are submodular, with the
+same inequality for repeated choices in one component.
+The increments of the Frobenius ranks also satisfy
+\begin{equation}\label{gen:jointlayers}
+ \Delta_\gamma R_{i,j+1}(c)
+ \le\Delta_\gamma R_{i+1,j+1}(c)
+ \le\Delta_\gamma R_{i,j}(c)
+ \le\Delta_\gamma R_{i+1,j}(c)
+ \qquad (i,j<a).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The largest block orbit size in the product is $B(c)$.
+Indeed the generic pointwise stabilizer is $P[c]$. For
+each element outside it, some coordinate ranges in a
+component on which the fixed locus is a proper closed
+subset. Excluding these finitely many conditions gives a
+dense open.
+
+For fixed blocks the maximum of $\nu_{i,j}$ over their lifts
+is lower semicontinuous. We specify how the rank test of
+Lemma~\ref{cor:jointrankopen} applies here. In its finite
+\'etale construction keep all sheets of the first cover as
+well. From that cover use generators of $K$ unchanged, and
+from the additional covers use the $p^j$-th powers of the
+generators. Take monomials of exponents less than $p^i$ in
+these functions. Over $D^{p^i}$ their rank on the sheet
+represented by $\mathbf x$ is
+\[
+       [U_i:D^{p^i}]\,p^{\nu_{i,j}(\mathbf x)}.
+\]
+Here the first embedding is taken to be the given one.
+If a sheet starts with a different lift of the first block,
+apply one element of $N$ simultaneously to all the embeddings
+to bring that first lift back to $H$. This keeps the blocks
+unchanged. It also preserves the rank, since every automorphism
+of $D$ preserves the subfield $D^{p^i}$. For the generic field $L'$ of a component in
+that construction, $D^{p^i}/(L')^{p^i}$ is separable algebraic.
+It is linearly disjoint from $L'/(L')^{p^i}$, so the rank
+can be read on the $i$-th relative Frobenius as before.
+The nonvanishing minors project to an open under the smooth
+map to the parameter space, giving the assertion after the
+finite quotient. The case $i=0$ is constant.
+
+Each prescribed product of components is irreducible and
+open in the corresponding product of block spaces. For
+every subtuple take the open of maximal block orbit and
+the opens of maximal ranks over its lifts, separately for
+all $i,j$. Pull these back by the coordinate projections
+and intersect. This gives a dense open, since only finitely
+many conditions were imposed. Inside it, and inside any
+further prescribed nonempty open, apply
+Lemma~\ref{srf:degreegoodblocks} to the full tuple.
+
+Write $\mathbf z$ for these blocks. Its chosen lift has
+$H$-orbit of cardinality $m^t|P_0\mathbf z|$. This is also the
+number of all lifts of the points in $P_0\mathbf z$ with the
+first marking fixed, so the orbit contains them all.
+Projecting to any subtuple gives the same assertion there,
+since arbitrary partial lifts can be completed over any
+completion of their blocks. Each $\nu_{i,j}$ is constant
+on that orbit as $H$ preserves $U_i$. Thus the separate
+rank maxima are all attained on the selected tuple and
+on its subtuples. The orbit calculation gives the required
+separable degrees.
+
+For $\log B$ the exponential of the increment in
+\eqref{gen:jointmarginal} is the size of the image of $P[c]$
+in the coset set $P_0/P_\gamma$. This can only decrease
+on replacing $P[c]$ by $P[d]\subseteq P[c]$.
+For the other assertions, choose nested lists with counts
+$c\le d$ and one additional entry in $Z_\gamma$. Use the
+simultaneous statement, writing $E_c\subseteq E_d$ for
+the corresponding fields and $T$ for the translate of $K$
+at the additional entry. Then
+\[
+  p^{\Delta_\gamma R_{i,j}(c)}
+     =[U_i E_c^{p^j} T^{p^j}:U_i E_c^{p^j}].
+\]
+A spanning set for this extension remains a spanning set
+after enlarging the base by $E_d^{p^j}$. Indeed the image
+of the corresponding tensor product is a finite-dimensional
+domain over the larger base, hence a field. This proves
+\eqref{gen:jointmarginal} even in the purely inseparable case. This
+also gives the first and last inequalities of
+\eqref{gen:jointlayers}, since $U_{i+1}\subseteq U_i$.
+For the middle one apply Frobenius to both fields in the
+last display, then enlarge $U_i^p=K^pD^{p^{i+1}}$ to
+$U_{i+1}$.
+\end{proof}
+
+Theorem~\ref{cor:jointrankformula} now reads
+\begin{equation}\label{gen:jointalloc}
+ \begin{split}
+ J_{t+1}^{\rm sep}(Y)&=m^t\max_{|c|=t}B(c),\\
+ J_{t+1}(Y)&=m^t\max_{|c|=t} B(c)p^{\rho(c)}.
+ \end{split}
+\end{equation}
+The two maximizations are over allocations of $t$ markings
+to the finite set of components. The inequalities in
+\eqref{gen:jointmarginal} concern increments at nested
+allocations. Different lengths may have incomparable
+maximizers.
+
+\begin{corollary}[Profiles of the joint projections]
+\label{gen:jointprofile}
+For prescribed components, one can realize simultaneously
+the maximum separable degree and the maximum of the sum
+of the $h$ largest entries of the inseparability profile
+of $E/K$ for every $1\le h\le n$. The latter maximum equals
+\[
+       \min_{0\le j\le a}\{hj+R_{a,j}(c)\}.
+\]
+These assertions can again be imposed on all subtuples
+retaining the first marking. They concern partial sums,
+without asserting separate maximality of the individual
+entries.
+\end{corollary}
+\begin{proof}
+For $E$ as above put $L_j=K E^{p^j}$. The largest separable
+subextension of $E/K$ is $L_a$. Indeed $E^{p^a}\subseteq U$
+and each separable element is recovered over $K$ from its
+$p^a$-th power. Since $U/L_a$ is separable and $L_j/L_a$
+purely inseparable for $0\le j\le a$, we have
+\[
+ \nu_{a,j}(\mathbf x)=\log_p[L_j:L_a]
+              =\sum_{\ell=1}^n\max(0,\lambda_\ell-j),
+\]
+where $\lambda_1\le\cdots\le\lambda_n$ is the profile of
+$E/K$. The second equality follows by summing
+\eqref{cor:insepd} as in Section~\ref{cor:frobspecial},
+since these fields have equal transcendence degree and
+$L_j=L_a$ for $j\ge a$. In particular $\lambda_n\le a$.
+For any one tuple, $hj+\nu_{a,j}$ bounds the sum of the
+largest $h$ entries from above, with equality at
+$j=\lambda_{n-h+1}$. Replacing each $\nu_{a,j}$ by its own maximum therefore
+gives an upper bound after taking the minimum in $j$. The
+chosen tuple attains every one of those maxima. Substituting
+it in the identity for one tuple shows that the upper bound
+is attained.
+\end{proof}
+
+\subsection{The first stable length}
+
+The eventual formula for $J_{t+1}(Y)$ requires a trivial
+stabilizer and the entire inseparable degree. The first is a
+condition on components. For the second, it suffices to check
+the first Frobenius layer, even when $a$ is large.
+
+Put $\kappa(c)=R_{1,0}(c)$ when $a\ge1$, and set
+$\kappa=0$ when $a=0$. Define
+\[
+ \begin{split}
+ t_B&=\min\{|c|:P[c]=1\},\\
+ t_E&=\min\{|c|:\kappa(c)=n-r\},\\
+ t_*&=\min\{|c|:P[c]=1,\ \kappa(c)=n-r\}.
+ \end{split}
+\]
+Here $r$ is the differential rank of $K$ in $D$ used in
+Theorem~\ref{cor:jointrankformula}.
+
+\begin{proposition}\label{gen:jointthreshold}
+The equalities $J_{t+1}^{\rm sep}(Y)=\beta m^t$ and
+$J_{t+1}(Y)=\beta\delta m^t$ hold precisely for $t\ge t_B$
+and $t\ge t_*$, respectively. We have
+\[
+ \begin{gathered}
+ t_B\le\min\{|\Gamma|,\lfloor\log_2\beta\rfloor\},
+ \qquad t_E\le n-r\le u,\\
+ \max(t_B,t_E)\le t_*\le t_B+t_E.
+ \end{gathered}
+\]
+If $n>r$ one also has
+\[
+    t_E\le 1+n-r-\max_{\gamma\in\Gamma}\kappa(\epsilon_\gamma).
+\]
+At earlier lengths there are lower bounds
+\begin{align*}
+ \max_{|c|=t}\rho(c)&\ge \lceil tu/t_E\rceil
+                                &&(1\le t\le t_E),\\
+ J_{t+1}(Y)/m^t&\ge(\beta\delta)^{t/t_*}
+                                &&(1\le t\le t_*).
+\end{align*}
+A bound with zero denominator has empty range.
+Without a connectedness assumption, both sequences
+\[
+       J_{t+1}(Y)^{1/t},\qquad
+       \bigl(J_{t+1}^{\rm sep}(Y)\bigr)^{1/t}\qquad(t\ge1)
+\]
+are nonincreasing.
+\end{proposition}
+\begin{proof}
+Suppose $a\ge1$. The $p$-basis calculation in
+\eqref{cor:insepd} gives $[D:K D^p]=p^{n-r}$.
+It applies also to $D$ because $D/K^\sharp$ is separable
+algebraic and a $p$-basis of $K^\sharp$ remains one of $D$.
+Since $U\subseteq K D^p$, we obtain $n-r\le u$.
+For each joint field $E$,
+\[
+   UE=D\qquad\Longleftrightarrow\qquad E D^p=D.
+\]
+Indeed the forward implication follows from $D^{p^a}\subset D^p$.
+Conversely $D=E D^p$ gives $D^p=E^pD^{p^2}$ and hence
+$D=E D^{p^2}$. Iteration up to $j=a$ gives $D=E D^{p^a}=EU$.
+Thus $\rho(c)=u$ exactly when
+$\kappa(c)=n-r$. When $a=0$, $D/K$ is separable algebraic
+and $u=n-r=0$, so this equivalence still holds.
+Formula~\eqref{gen:jointalloc} gives the two precise
+thresholds since the functions are nondecreasing and
+$B\le\beta$, $\rho\le u$.
+
+Faithfulness of $P_0$ gives $\bigcap_\gamma P_\gamma=1$.
+Each strict reduction in the intersection divides its
+order by at least two. This proves the bound on $t_B$.
+The translates of $K$ generate $D$, so some finite tuple
+achieves $\kappa=n-r$. Indeed $D/KD^p$ is finite.
+While $\kappa(c)<n-r$ some single increment must be
+positive, since otherwise \eqref{gen:jointmarginal} makes
+every further increment zero. This gives $t_E\le n-r$,
+or the refined bound by choosing the best first entry.
+Concatenating allocations attaining $t_B,t_E$ gives the
+upper bound on $t_*$. The lower bound follows from the
+definitions.
+
+Finally take $f=\rho$, $\log B$ or $\log B+\rho\log p$.
+For any multiset of entries, order them by repeatedly
+choosing an entry with largest current increment among
+the unused entries of that multiset. The increments in
+this order are nonincreasing by \eqref{gen:jointmarginal}.
+Since $f(0)=0$, the value on a prefix of length $j$ in a
+list of length $t$ is at least $j/t$ times the final value.
+Indeed the average of the first $j$ increments is at least
+the average of the full sequence. Apply this to a
+multiset of length $t_E$ attaining $\rho=u$ and one of
+length $t_*$ attaining $B p^\rho=\beta\delta$.
+Integrality gives the indicated rounding.
+More generally, ordering a maximizing multiset of any
+positive length $t$ this way shows that
+$t^{-1}\max_{|c|=t}f(c)$ is nonincreasing. Applying
+\eqref{gen:jointalloc} proves both assertions about roots.
+\end{proof}
+
+\begin{remark}
+The assertion about roots alone works in any characteristic.
+Take any collection of tuples of finite extensions in a common
+overfield of a marked field $K$, closed under deleting entries.
+For a single tuple let $f(S)$ be the logarithm of the degree
+over $K$ of the compositum of the entries indexed by $S$.
+Enlarging the intermediate field can only decrease the degree
+of adjoining another entry. This also holds for separable degrees
+by restriction of embeddings. Thus the same ordering argument
+applies directly inside each tuple. Taking suprema of the
+degrees at each length gives the root inequalities whenever
+these suprema are finite and the lengths occur.
+\end{remark}
+
+\begin{corollary}[Connected block space]\label{gen:jointconnected}
+Suppose $Z$ is connected. For $s\ge1$ put
+$q_s=J_{s+1}(Y)/J_s(Y)$. Then $q_s$ is a positive integer,
+$q_{s+1}\mid q_s$ for every $s$, and
+\[
+                 J_s(Y)^2\ge J_{s-1}(Y)J_{s+1}(Y)
+                       \qquad(s\ge2).
+\]
+In this case $t_*=\max\{t_B,t_E\}$ with
+$t_B=\mathbf 1_{\{\beta>1\}}$. In particular
+$J_s(Y)=\beta\delta m^{s-1}$ for $s\ge\max(2,1+n-r)$.
+The same divisibility and log concavity hold for the
+separable degrees.
+\end{corollary}
+\begin{proof}
+There is a single component and $B(t)=\beta$ for every
+$t\ge1$. The increments $v_s=\rho(s)-\rho(s-1)$ are
+nonincreasing nonnegative integers. Hence
+$q_1=m\beta p^{v_1}$ and $q_s=mp^{v_s}$ for $s\ge2$.
+The threshold follows because there is only one allocation
+of each length. For separable degrees omit the powers of $p$.
+\end{proof}

@@ -1,0 +1,324 @@
+\section{The complete fibre on the MacLane complete intersection}
+\label{srf:macfull}
+\roadmap{How many maps from the MacLane complete intersection to its
+quotient induce the prescribed pullback, and which correspondences
+do they realize?}{We compute the projective symmetries of the eight lines and lift
+them to the complete intersection. Equality of canonical volumes
+forces every map of the required degree to be quasi-\'etale, while
+local monodromy and simple connectedness give a lift through the
+original quotient. Single cosets count the maps and double cosets
+count their joint images.}
+
+The cover $\pi:Z\to T$ has many more translates than the four
+maps from a fixed $S_k$. We now determine its entire fibre. Write
+$\mathcal A=\operatorname{Aut}(Z)$ and let $\Sigma$ be the group of
+sign changes on the eight coordinates modulo the common sign.
+
+\begin{theorem}\label{srf:fortyeight}
+The group $\mathcal A$ has order $3072$. Every morphism $f:Z\to T$
+with $f^*=\pi^*$ on ordinary rational cohomology is $\pi g$ for
+some $g\in\mathcal A$. These are also all dominant rational maps of
+degree $64$. Thus there are exactly $48$ such morphisms.
+The least degree of a finite postcomposition coequalizing all of
+them is $48$, attained by $T\to Z/\mathcal A$.
+
+Exactly thirteen members of $\mathcal C(T)$ admit a morphism
+$u:Z\to D^\nu$ with $a_Du=\pi$. Their numbers by common degree are
+\[
+ \begin{array}{c|rrrr}
+ r_D&1&2&4&8\\ \hline
+ \#D&2&3&6&2 .
+ \end{array}
+\]
+Each of them contributes exactly $r_D$ maps in the fibre.
+\end{theorem}
+
+\subsection{The projective symmetry group}
+We first compute the part of the automorphism group that acts on
+the plane of squared coordinates. The four double points of the
+line arrangement define four directions at infinity. Their
+cross-ratio bounds the permutation group, and explicit affine
+transformations realize the bound.
+
+By the proof of Theorem~\ref{srf:middle}, every automorphism of
+$Z$ is monomial and induces a projectivity preserving the eight
+lines on $Q$. Call this projective group $\mathcal B$. Conversely
+every such projectivity lifts. Its pullback permutes the eight
+linear forms up to nonzero scalars. Taking square roots of these
+scalars and permuting the coordinates gives a projectivity of $Z$,
+because their squares define exactly the given plane of linear
+forms. The kernel is $\Sigma$, of order $128$.
+
+The four double points lie on the line $t_0+t_2=0$, which is
+therefore preserved. On its affine complement set $t_0+t_2=1$ and put
+\[
+ X=t_0-t_2,\qquad Y=t_1-t_3,\qquad
+ V=cX+c^2Y,\qquad W=-c^2X+cY .
+\]
+The arrangement consists of the four pairs $X,Y,V,W=\pm1$, meaning
+that each of the four forms takes the two prescribed values.
+The double points are the directions of these parallel pairs.
+In the slope coordinate $Y/X$ they are $\infty,0,-1/c,c$.
+The cross-ratio $-1/c^2=c$ has just two distinct values under
+permutation, since $c^2-c+1=0$. Thus their projective stabilizer
+induces at most twelve permutations. An element fixing all four
+directions is an affine transformation whose linear part is scalar.
+Preservation of $X=\pm1$ and $Y=\pm1$ then forces translation zero
+and scalar $\pm1$. The kernel has order two, realized by the identity
+and $\rho^2$ on the plane.
+
+The shift and $P$ induce the double transpositions on the direction
+pairs given respectively by $(X\,Y)(V\,W)$ and $(X\,V)(Y\,W)$.
+The additional affine transformation
+\[
+                 B:(X,Y)\longmapsto(X,V)
+\]
+satisfies $B^*(X,Y,V,W)=(X,V,-W,-Y)$, giving a three-cycle.
+Hence the image on directions is $A_4$ and $|\mathcal B|=24$.
+We conclude that $|\mathcal A|=128\cdot24=3072$.
+
+\subsection{Two reductions valid in every dimension}
+Two separate issues arise before a symmetry count can give all
+maps. The first is to exclude indeterminacy and divisorial
+ramification. The second is to lift through a fixed finite cover
+even at singular points. We formulate each step for normal
+varieties of arbitrary dimension in characteristic zero.
+
+\begin{proposition}[Equality of canonical volumes]\label{srf:maxvol}
+Let $X,Y$ be normal projective $n$-folds with ample
+$\mathbb Q$-Cartier canonical divisors, and suppose $Y$ has
+canonical singularities. For a dominant rational map
+$f:X\dashrightarrow Y$ of degree $d$ one has
+\[
+                       K_X^n\geq d K_Y^n .
+\]
+Equality holds exactly for finite quasi-\'etale morphisms.
+\end{proposition}
+
+\begin{proof}
+Let $p:W\to X$, $q:W\to Y$ be the projections of the normalized
+graph. Set $N=p^*K_X$, $M=q^*K_Y$ and take $m$ sufficiently
+divisible that both multiples downstairs are very ample Cartier.
+The rational pullback of $m$-canonical forms gives a rational map of
+line bundles from $\mathcal O_W(mM)$ to
+$\mathcal O_W(mN)$ which is nonzero in characteristic zero.
+We claim that it is regular everywhere.
+
+Indeed, each global section of $\mathcal O_Y(mK_Y)$ pulls back
+to a regular pluricanonical form on a resolution of $Y$ by
+canonicity. The induced rational map from $X$ to this resolution
+is defined at every codimension-one point by properness. These
+points are smooth on $X$, so the pulled-back section has no
+divisorial poles. Normality extends it to a global section of
+$\mathcal O_X(mK_X)$. At any point of $W$ choose a global section
+downstairs on $Y$ nonzero at its image. Its pullback by $q$ is a
+local frame, and the rational homomorphism sends this frame to the
+regular section just obtained, pulled back by $p$. This proves
+the claim. In particular $N-M$ is represented by an effective
+$\mathbb Q$-divisor $E$.
+
+Both divisors are nef, and $N+M$ is ample by finiteness of the
+normalization over the graph in the product. Hence
+\[
+ K_X^n-dK_Y^n=E\sum_{j=0}^{n-1}N^{n-1-j}M^j\geq0.
+\]
+Equality makes every summand vanish, so $E(N+M)^{n-1}=0$.
+Ampleness gives $E=0$. Then $N$ and $M$ are both ample, so
+both projections are finite and $p$ is an isomorphism. The map
+has no divisorial ramification. Conversely the canonical formula
+for a finite quasi-\'etale map gives equality.
+\end{proof}
+
+\begin{proposition}[Lifting at isolated quotient singularities]
+\label{srf:liftmax}
+In the setting of Proposition~\ref{srf:maxvol} assume $n\geq2$
+and that the singularities of both spaces are isolated quotients
+by finite linear groups acting freely off the origin. Write $I_x$
+and $I_y$ for the respective local groups. Let $p:X\to Y$ be
+finite quasi-\'etale of degree $d$ and assume
+\[
+                 p^{-1}(Y_{\rm sing})=X_{\rm sing}.
+\]
+Put $U=Y_{\rm reg}$ and let $\mu:\pi_1(U)\to\mathfrak S_d$ be
+the monodromy of $p$. Suppose that
+\begin{enumerate}
+\item every homomorphism $\pi_1(X)\to\operatorname{im}\mu$
+is trivial,
+\item for every $x\in X_{\rm sing}$ and $y\in Y_{\rm sing}$,
+every embedding $I_x\hookrightarrow I_y$ has image in the
+kernel of the local monodromy of $p$ at $y$.
+\end{enumerate}
+Then all degree-$d$ dominant rational maps $X\dashrightarrow Y$
+are the maps $p g$ with $g\in\operatorname{Aut}(X)$. These maps
+are indexed by $\operatorname{Deck}(p)\backslash\operatorname{Aut}(X)$.
+The fibre of $p^*$ consists of the cosets for which $g^*$ fixes
+$p^*H^*(Y,\mathbb Q)$ pointwise.
+\end{proposition}
+
+\begin{proof}
+Any such map $f$ is finite quasi-\'etale by
+Proposition~\ref{srf:maxvol}. Purity implies it is \'etale over
+$U$, so every singular point of $X$ lies over a singular point of
+$Y$. Locally, connected covers of a punctured quotient ball are
+given by subgroups of the local group. Extending by normalization
+identifies $I_x$ with that subgroup at each preimage $x$ and
+the number of local sheets with $|I_y|/|I_x|$, taking $|I_x|=1$
+at a smooth point. Applied to $p$ and $f$ this gives
+\[
+ \sum_{x\in X_{\rm sing}}\frac1{|I_x|}
+    =d\sum_{y\in Y_{\rm sing}}\frac1{|I_y|}
+    =\sum_{x\in f^{-1}(Y_{\rm sing})}\frac1{|I_x|}.
+\]
+Every singular point of $X$ occurs on the right and each term is
+positive. The equality leaves no room for a smooth point above a
+singular point of $Y$, so $f^{-1}(U)=X_{\rm reg}$. The composite
+$\mu f_*$ on $\pi_1(X_{\rm reg})$ kills the link groups by the
+second hypothesis. Filling in a conical neighbourhood of each
+missing point kills exactly the normal subgroup generated by these
+link groups, by van Kampen. Thus $\mu f_*$ factors through
+$\pi_1(X)$ and is trivial by the first hypothesis. Consequently $f$
+lifts through $p$ over $U$. The lift is algebraic
+by the finite \'etale covering correspondence. Its graph closure
+over $X$ is finite since it lies in the finite pullback of $p$
+along $f$, and is birational, so normality extends the lift to a
+morphism $g:X\to X$. It is finite because $f$ is finite, and has
+degree one, hence is an automorphism. The description of cosets
+and pullbacks follows. In the other direction, any morphism with
+the same pullback has degree $d$ by top cohomology.
+\end{proof}
+
+In particular, the first condition holds for simply connected $X$.
+The second holds if all singular local groups on $X$ have one
+common order and each local group on $Y$ is cyclic. Indeed every
+local orbit of $p$ has the unique subgroup of that order as
+stabilizer, so this subgroup is the local kernel.
+
+\subsection{The lifting argument at full degree}
+We now apply both reductions to the fixed cover $\pi$. The numbers
+of local sheets above the three quotient singularities account for
+all nodes of $Z$. This is the numerical check needed before using
+simple connectedness of the whole surface.
+
+The surface $Z$ has ample $K_Z=\pi^*K_T$ and is simply connected.
+Its $128$ nodes are precisely the inverse image of $T_{\rm sing}$.
+A node above an $A_3$ point uses two sheets and a node above the
+$A_1$ point uses one. The three points account for
+$32+32+64=128$ nodes. Since all local groups on $T$ are cyclic,
+Proposition~\ref{srf:liftmax} applies. Thus every dominant rational
+map of degree $64$ is $\pi g$ for $g\in\mathcal A$.
+
+
+Conversely every $\pi g$ has the required pullback. Indeed $g$
+preserves $K_Z$, and $T$ has only its degree-zero, canonical and
+top classes over $\mathbb Q$. Two choices of $g$ give the same map
+precisely when they differ on the left by $G$. Thus the number is
+$3072/64=48$. A coequalizing morphism out of $T$ composed with
+$\pi$ must be $\mathcal A$-invariant, hence factors uniquely through
+$Z/\mathcal A$. The quotient out of $T$ has degree $48$. It also
+induces an isomorphism on rational cohomology, by taking invariants
+and using $\mathcal A$-invariance of $\pi^*H^*(T)$.
+
+\subsection{The thirteen correspondences}
+A map and the fixed first projection $\pi$ specify a joint image in
+$T\times T$. We first determine when two choices give the same
+image. We then count the double cosets by projecting to the plane
+symmetry group and recording the residual signs in each fibre.
+
+A lift through the specified first projection gives $b_Du$ in the
+fibre, and conversely a map in the fibre factors through the
+normalization of its joint image with $\pi$, as in
+Theorem~\ref{cor:double}. These joint images are indexed by
+$G\backslash\mathcal A/G$. Indeed $G$ on the left preserves the
+second map and $G$ on the right permutes the points of each general
+fibre of $\pi$. Equality of joint images forces equality of the
+two maps up to one of these right translations, since a finite
+union of proper closed subsets cannot cover $Z$. The degree of
+the joint image over its first factor is $|GgG|/|G|$, the number
+of maps from the same double coset. The two degrees agree by
+inverting the double coset.
+
+Here is an explicit calculation of these sizes. Put
+$C=\langle\rho\rangle\subset\mathcal B$, of order four, and
+$D_0=G\cap\Sigma$, of order sixteen. In $\mathcal B$, the kernel
+of the direction action belongs to $C$, and the image of $C$ is
+generated by a double transposition. It follows in $A_4$ that
+representatives of $C\backslash\mathcal B/C$ are
+\[
+                         1,\quad P,\quad B,\quad B^{-1}.
+\]
+Indeed the first two represent the Klein four group modulo the
+image of $C$. In each of the other two cosets of the Klein four
+group, the left and right translates by the image of $C$ give
+all four elements, since a three-cycle does not normalize that
+image.
+
+For a representative $h$, choose a lift $\widetilde h$ and put
+\[
+ C_h=C\cap hCh^{-1},\qquad V_h=\Sigma/(D_0+hD_0).
+\]
+Here $h$ acts on signs by permuting the eight lines. Above $h$
+every element is $t\widetilde h$ for $t\in\Sigma$. Left and right
+multiplication by $D_0$ reduce the choices of $t$ to $V_h$.
+The remaining left and right multipliers preserving $h$ project
+to pairs $(r,h^{-1}r^{-1}h)$ with $r\in C_h$. They act on $V_h$ by
+affine maps with linear part $r$. With $\widetilde h$ fixed,
+changing the lifts of the two multipliers alters the sign by an
+element of $D_0+hD_0$. Changing $\widetilde h$ itself simply
+translates the coordinates on $V_h$. Thus an orbit of length $l$
+contributes one double coset of degree
+\[
+           [C:C_h]\,\frac{|D_0+hD_0|}{|D_0|}\,l .
+\]
+This follows by counting the $|C|^2/|C_h|$ different projected
+elements and the $|D_0+hD_0|l$ choices of sign over each.
+
+For $h=1$ the quotient $V_h$ is represented by the four parity
+coordinates $\alpha_i+\beta_i$ modulo the constant vector. The
+action is
+ordinary cyclic shift. The zero class, alternating class, adjacent
+pairs and singletons have orbit lengths $1,1,2,4$ respectively.
+
+For the other three cases, label the eight lines by the four
+directions $X,Y,V,W$ and signs $\pm$ of their levels. The paired
+changes $d_i$ join $X$ to $V$ and $Y$ to $W$ at equal signs.
+The other generator $U_0$ of $D_0$ changes all four lines of
+directions $X,Y$. For $h=P$ the transformed matching joins the
+same directions with opposite signs. For $h=B^{-1}$ the transformed
+matching joins $X$ to $W$ and $V$ to $Y$ at opposite signs, by
+the displayed pullback of the four forms. In each case the two
+matchings together form two cycles of length four. The same is
+true for $h=B$ by applying $B$ to the calculation for $B^{-1}$.
+
+The sign changes along the edges of a connected cycle generate
+the even sign changes on it, by adding edges along paths. Both
+$U_0$ and $hU_0$ have even parity on each cycle. For $P$ the
+cycles are the two pairs of directions with both levels. For
+$B^{-1}$ each cycle has one level of every direction. These
+descriptions also show that the common sign has even parity on
+each cycle. Hence $V_h$ consists precisely of the two cycle parities,
+and $|D_0+hD_0|=32$ in $\Sigma$.
+
+For $P$, $C_h=C$ and $\rho$ interchanges the two cycles. Its
+affine action is the interchange followed by adding $(1,1)$,
+since $\bar E P\bar E P^{-1}=a_0+b_3$. For $B,B^{-1}$ the group
+$C_h$ is generated by $\rho^2$, interchanging the levels of all
+four directions, hence interchanging the two cycles. Its affine
+action squares to the identity, so the translation is either
+$(0,0)$ or $(1,1)$. In each case the orbit lengths are $1,1,2$.
+The resulting degrees are
+\[
+ \begin{array}{c|c|c|c}
+ h &[C:C_h]& |D_0+hD_0|/|D_0| &\text{degrees}\\ \hline
+ 1&1&1&1,1,2,4\\
+ P&1&2&2,2,4\\
+ B&2&2&4,4,8\\
+ B^{-1}&2&2&4,4,8 .
+ \end{array}
+\]
+This proves Theorem~\ref{srf:fortyeight}. The numbers add to
+$2+3\cdot2+6\cdot4+2\cdot8=48$. The two graphs and three
+degree-two correspondences are exactly those in
+Theorem~\ref{cor:eight}. The calculation keeps $\pi$ as the
+specified first map. A larger source covering $Z$ can admit
+additional lifts. No bound on all of $\mathcal C(T)$ follows.
+

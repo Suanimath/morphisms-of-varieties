@@ -1,0 +1,360 @@
+\lead{Fix a target $Y$ and vary the projective source. Can one
+number bound how many nonconstant maps have a given pullback?
+We will answer this using the position of the Albanese image.
+If we restrict to surjections, the answer changes. Top forms
+now give a second method.}
+
+\topic{1}
+\roadmap{What can be recovered about the image, and when will a curve source suffice?}
+{Pair classes on the target with powers of an ample class on
+the source. This determines the image class with a multiplicity.
+Choosing one curve that distinguishes a finite list of maps
+then transfers a uniform counting problem to curves.}
+
+
+Consider a nonconstant map $f:X\to Y$ of projective varieties
+over $\CC$ with $Y$ smooth. Suppose we are given $f^*$ on
+rational cohomology. From one ample class we recover two pieces
+of geometry. Proposition~\ref{txt:rank} gives the image dimension,
+and Proposition~\ref{txt:stein} gives the connected part of the
+Stein factorization. The image subvariety itself can vary. All
+lines in $\PP^m$ with a chosen degree-one parametrization give the
+same pullback on $\PP^1$, since it suffices to compare the degree
+of a hyperplane.
+
+What about the homology class of the image? Write $f=pc$ with
+$c:X\to S$ the connected part and put $k=\dim S$. Assume $X$ normal and set
+$e=[\CC(S):\CC(f(X))]$. For an ample class $A$ on $X$ let
+$\delta$ be the degree of $A$ on a general fiber of $c$, taking
+the power $\dim X-k$. Then
+\[
+          f_*(A^{\dim X-k}\cap[X])=\delta e[f(X)] .
+\]
+This follows by first integrating along $c$ and then applying
+the degree formula for $p$. The left side is known by pairing
+with $f^*H^{2k}(Y)$. Thus the cycle with its finite multiplicity
+is determined once the contraction has been identified. Separating
+the two factors $e$ and $[f(X)]$ can require extra data.
+
+\begin{example}
+A degree-two map to a line in $\PP^2$ and the embedding onto a
+smooth conic have identical rational pullback from $\PP^2$ to
+$\PP^1$. Their image cycles counted with multiplicity are both
+twice the class of a line. Both maps have finite fibers. In this
+example the connected contraction is just the identity.
+\end{example}
+
+For a single target of positive dimension put
+\[
+ N(Y)=\sup_{X,u}\#\{f:X\to Y\text{ nonconstant}\mid f^*=u\},
+\]
+where $X$ ranges over integral projective varieties and $u$ over
+graded rational pullbacks. An unbounded set of finite cardinalities
+also gives $N(Y)=\infty$. Constant maps would already make this
+quantity infinite for every target. We next reduce this question
+about all maps to the geometry of curves.\ix{curve test}
+
+\begin{lemma}\label{txt:cut}
+For a fixed smooth projective target $Y$ the supremum $N(Y)$
+over all integral projective sources is unchanged on restricting
+to smooth projective curve sources. It is also unchanged if
+the test for equality is restricted to $H^1,H^2$.
+\end{lemma}
+\begin{proof}
+Take any finite list counted with the weaker test. Resolve the
+source and cut by general members of a very ample system to a
+smooth connected curve. Each map stays nonconstant by the positive
+first mixed degree of Proposition~\ref{txt:rank}. Each pair stays
+distinct, since the curve lies in none of the finitely many
+proper closed equalizers. On a smooth projective curve the only
+positive cohomology degrees are one and two. We have realized
+the same list size with the full test. The other inequalities
+follow by inclusion.
+\end{proof}
+
+The lemma preserves the supremum over sources. It says nothing
+about extending a given map from a curve back to $X$. A smooth
+plane cubic maps to itself by the identity, whereas every map
+from $\PP^2$ to that cubic is constant, as we see by restricting
+to lines.
+
+\topic{2}
+\roadmap{Which targets admit a uniform finite bound on maps with the same pullback?}
+{Use the Albanese variety to turn equality on $H^1$ into a
+translation. Bound the allowed translations by intersection
+degrees. Construct many maps on a common cover if either
+the Albanese map or the translation argument fails.}
+
+
+Let $a:Y\to A=\operatorname{Alb}(Y)$ be the Albanese
+map\ix{Albanese map} of a smooth projective variety, with an
+origin chosen. Analytically one integrates the holomorphic one-forms
+from the origin and divides the dual of their space by the period
+lattice. This gives an abelian variety. The pullback on $H^1$ is
+an isomorphism. For a smooth curve the construction gives its
+Jacobian and the Abel map $y\mapsto\cO(y-y_0)$.
+
+\begin{lemma}[Translation]\label{txt:translation}
+Two maps $b,c$ from a smooth projective variety to an abelian
+variety have identical pullback on $H^1$ if and only if $b-c$
+is constant.
+\end{lemma}
+\begin{proof}
+Pulling an invariant one-form back under subtraction gives the
+difference of the pullbacks by the projections. By the embedding
+of holomorphic forms in cohomology the differential of $b-c$
+therefore pairs to zero with every invariant one-form. These
+span the cotangent bundle at each point. The difference is constant.
+Conversely translation is homotopic to the identity.
+\end{proof}
+
+\begin{corollary}[A second proof for curves]\label{txt:curve-albanese}
+Let $Y$ be a smooth projective curve. If two nonconstant
+morphisms from a smooth projective variety to $Y$ agree on
+$H^1(Y)$, they differ by a translation when $g(Y)=1$ and
+are equal when $g(Y)\ge2$.
+\end{corollary}
+\begin{proof}
+Choose a base point. For $g(Y)=1$ the Abel map identifies
+$Y$ with its Jacobian, so the lemma applies. When $g(Y)\ge2$
+the Abel map embeds $Y$ in its Jacobian. Indeed a degree-one
+linear system cannot move, and the canonical system has no
+base point, by Riemann--Roch. These two facts give injectivity
+on points and on tangent spaces respectively. Because both
+maps are onto, the translation from the lemma preserves $a(Y)$.
+
+Its stabilizer in the Jacobian is finite. Otherwise $a(Y)$
+would contain a translate of a positive-dimensional abelian
+subvariety and would itself be elliptic. A nonidentity
+translation in this stabilizer acts freely with some finite
+order $r$. It acts trivially on $H^1(Y)$ since all these classes
+come from the Jacobian. Consequently the quotient curve has
+the same genus by averaging over the group. Riemann--Hurwitz
+would give $2g(Y)-2=r(2g(Y)-2)$, a contradiction.
+\end{proof}
+
+This proof and Corollary~\ref{txt:curve-sign} agree on curves.
+The translation argument is more flexible for maps whose
+images have arbitrary codimension. Instead of preserving the
+whole image, a translation now has to carry one subvariety
+back into it.
+
+Write $W=a(Y)$. A \emph{sum of curves} in $W$ means a pair of
+integral curves $C,D$ in $A$ such that $C+D\subseteq W$, where
+addition is taken in $A$. They may coincide. A translate of an
+elliptic curve already contains such a sum.
+
+\begin{theorem}[Uniform recovery up to finitely many choices]
+\label{txt:sum}
+Let $Y$ be a smooth projective variety of positive dimension.
+Let $N(Y)$ count the largest possible size, allowing infinity,
+of a set of nonconstant maps from one integral projective
+variety to $Y$ with the same rational pullback. Put
+$W=a(Y)\subset A=\operatorname{Alb}(Y)$. The following are
+equivalent.
+\begin{enumerate}
+\item $N(Y)$ is finite.
+\item The same uniform finiteness holds testing just $H^1$.
+\item $a$ is finite onto $W$ and $W$ contains no sum of curves.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Bounding the translations.}
+Suppose first that the third condition holds. Resolve a common
+source for a finite list of maps agreeing on $H^1$. By
+Lemma~\ref{txt:translation} their projections to $A$ are
+translates of the first, whose image $U$ has positive dimension.
+All translation parameters are in
+\[
+                    T_U=\bigcap_{u\in U}(W-u).
+\]
+This closed set has no curve, for such a curve added to any
+curve in $U$ would lie in $W$.
+
+We explain uniformity. Fix a projective embedding of $A$ and
+let $b$ be the degree of $W$, $s=\dim W$. Each translate has
+degree $b$, since translation acts trivially on cohomology.
+Start with a single translate in the intersection. For any
+remaining positive-dimensional component choose another translate
+which does not contain it. There is a hypersurface of degree
+at most $b$ containing that translate and missing a specified
+point of the component outside it. To obtain one, project the
+translate generically to a hypersurface in $\PP^{s+1}$, choosing
+the fiber through the specified point disjoint from the translate.
+Such a fiber exists by the dimension inequality. Pull back the
+equation. We may enlarge the ambient projective space first.
+Cut this component separately, retaining all points of $T_U$
+on it. Bézout increases the sum of degrees by at most a factor
+$b$ at each stage. After at most $s$ cuts on each branch,
+$\#T_U\le b^{s+1}$. A fixed translation allows at most
+$\max_w\#a^{-1}(w)$ lifts, by evaluating a finite list at a
+point avoiding pairwise equalizers. This proves the second
+condition, which implies the first.
+
+\emph{A curve contracted by the Albanese map.}
+If $a$ contracts a curve, write $R$ for its normalization. Fix
+a nonconstant $u:R\to\PP^1$ and distinct projective transformations
+$\gamma_1,\ldots,\gamma_l$. Take a common smooth connected cover
+of all the maps $\gamma_i u$, by normalizing a component of their
+fiber product dominating the line. The resulting maps to $R$ are
+distinct and have equal degrees. Composed with $R\to Y$ they
+remain distinct, have zero $H^1$-action, and agree on $H^2$ by
+degree. The integer $l$ is arbitrary.
+
+\emph{A sum inside the Albanese image.}
+Finally suppose $a$ finite and $C+D\subseteq W$. Use the normalized
+curves $C',D'$ to map $C'\times D'$ to $W$ by addition. Pull
+back the finite map from $Y$ and normalize a component dominating
+the product. This yields a normal projective surface $S$ finite
+over $C'\times D'$. Factor $S\to D'$ through its Stein curve
+$B$. Over a connected open of $B$ the fibers $F_b$ are smooth
+connected curves, all finite of the same degree $e$ over $C'$.
+Here we use generic smoothness and the fact that a normal surface
+has at most isolated singularities. Their classes pushed to $Y$
+are constant, by transport in the smooth family.
+
+Choose any finite list of these fibers with distinct images in
+$D$. Take a common smooth connected cover $L$ over $C'$.
+The maps $L\to Y$ project to the same map to $C$ translated
+by distinct points. Hence they are distinct and agree on $H^1$.
+Each map $L\to F_b$ has degree $\deg(L/C')/e$, so their pushed
+curve classes on $Y$ coincide. This gives equality on $H^2$ and
+finishes the proof.
+\end{proof}
+
+For a smooth curve of genus at least two we have $N(Y)=1$
+by Corollary~\ref{txt:curve-albanese} after resolving a possibly
+singular source. For a product of two such curves
+the image in its Albanese contains a sum of curves, so
+$N(Y)=\infty$. Nevertheless every surjection to the product is
+determined by its $H^1$-action, by composing with each projection.
+Allowing a smaller image changes the answer.
+
+\topic{3}
+\roadmap{When do holomorphic top forms determine a surjection?}
+{At a general point of the source, take the kernel of evaluation
+of the pulled-back forms. It gives the image under the canonical
+map. The degree of that map bounds the remaining choices.}
+
+
+Write $V=H^0(Y,K_Y)$, and suppose $V\ne0$. Evaluation of top
+forms gives the canonical rational map\ix{canonical map}
+$\Phi:Y\dashrightarrow\PP(V)$ in the quotient convention.
+At a point outside the base locus its value is the quotient of
+$V$ by forms vanishing at that point.
+
+\begin{proposition}\label{txt:canon}
+Let $f,g:X\to Y$ be surjective with $X,Y$ smooth projective
+and $\dim Y=m$. If their maps on $H^{m,0}$ agree then
+$\Phi f=\Phi g$ as rational maps. If $\Phi$ is generically
+finite of degree $b$, there are at most $b$ surjections with a
+given pullback on $H^{m,0}$. For birational $\Phi$ the surjection
+is unique.
+\end{proposition}
+\begin{proof}
+At a general $x$ both differentials are surjective and both
+image points avoid the base locus. A top form vanishes at
+$f(x)$ exactly when its pullback vanishes at $x$, since the
+map on cotangent spaces is injective. The two evaluation kernels
+on $V$ therefore coincide. Evaluate a finite list at a general
+point where all its members have distinct values and where the
+canonical fiber has $b$ points.
+\end{proof}
+
+For example, suppose $Y\subset\PP^{m+1}$ is a smooth hypersurface
+of degree $m+3$, $m\ge1$. By adjunction $K_Y=\cO_Y(1)$, so the
+canonical system embeds $Y$. The pullback on $H^{m,0}$ already
+identifies every surjection to this fixed target. For a
+hyperelliptic curve the canonical degree is two. The involution
+acts by $-1$ on all one-forms, so it preserves the projective
+evaluation data but changes the linear pullback.
+
+The proof already works if the maps on forms are proportional.
+For a map of lower rank the pullback of every top form vanishes,
+so one must look in lower degrees. If evaluation of a space of
+$p$-forms gives a Grassmannian map by its kernel, surjectivity
+of the differential again suffices for recovery of that kernel.
+In contrast, for a map to a proper subvariety it is the restriction
+to the image tangent space that is tested. This explains why
+lower-rank reconstruction can require genuinely different data.
+
+\topic{4}
+\roadmap{When must two surjections with the same pullback differ by a target automorphism?}
+{Write both maps on their common Stein space. Use the
+canonical map to identify a common subfield and use divisibility
+in its normal closure to force equality of the two larger fields.}
+
+
+Let $f,g:X\to Y$ be surjections of smooth projective varieties
+with the same full rational pullback. The hypothesis on all
+degrees is important here. The equality on $H^2$ gives the
+same contracted curves, so we can write $f=pc$, $g=vc$ with
+$c:X\to S$ the common connected part. Both $p,v:S\to Y$ are
+finite and $S$ is normal. To compare their degrees, take
+the curve-class calculation of Section~\ref{sec:6.1} in
+image dimension $\dim Y$. Both images are $Y$ and the same
+factor $\delta$ occurs, so their degrees agree. Call the
+common degree $d$. If $p^*\CC(Y)=v^*\CC(Y)$ as
+subfields of $\CC(S)$, Chapter~\ref{ch:5} gives $g=\sigma f$
+for an automorphism $\sigma$ of $Y$. If the pullbacks agree,
+injectivity of $f^*$ forces $\sigma^*=\operatorname{id}$.
+The converse is immediate. This criterion uses the marked
+subfields, which may be hard to compute. There is also a degree
+test.
+
+\begin{corollary}\label{txt:coprime}
+Suppose that $X,Y$ are smooth projective, $f,g:X\to Y$
+are surjections with equal rational pullbacks, and $d$ is
+their common degree on the finite part of the Stein factorization.
+Suppose that the canonical map of $Y$ is generically finite
+onto its image. Let $F$ be the Galois group of the normal
+closure of the corresponding function field extension.
+Suppose either that the extension itself is Galois or that
+$\gcd(\#F,d)=1$. Then the two maps
+differ by a cohomologically trivial target automorphism.
+\end{corollary}
+\begin{proof}
+The two copies of $\CC(Y)$ inside $\CC(S)$ coincide on the
+canonical image field by the proposition. A normal extension
+has only one image inside an algebraic closure, which proves
+the first case. In the second case the index of the first field
+in the compositum divides $d$ by the tower law. It also divides
+$\#F$ since the compositum lies in the normal closure. Thus
+the index is one, and the same holds for the other field.
+Apply the marked subfield criterion above.
+\end{proof}
+
+The degree $b$ by itself is
+insufficient for this latter field argument. Two distinct
+conjugate cubic fields can have compositum of degree two over
+each of them. Inside an $S_3$-extension take the fixed fields
+of two different transpositions. They have degree three over
+the base. The two subgroups have trivial intersection, so
+the compositum has degree six. Thus coprimality with three
+alone would miss the possibility $d=2$. This is a warning
+about the proof. To produce a geometric counterexample one
+would still have to check equality of pullbacks.
+
+\begin{problems}
+\item\label{problem:6.1} Give a direct construction of arbitrarily large lists for
+a product $C\times D$ as in the text. Can one obtain infinitely
+many maps from a single source in this example?
+\item\worked{6.2} Show that if $a:Y\to A$ is a closed immersion and
+$e(Y)\ne0$, then any surjection to $Y$ is determined by its full
+pullback. Combine translation with Theorem~\ref{txt:coincide}.
+\item\label{problem:6.3} If $\Phi$ has degree two, deduce that every pair of
+surjections with equal pullback differs by a target automorphism.
+Where is normality of the target needed?
+\item\label{problem:6.4} For a product of curves of genus at least two, show that
+each surjection is uniquely determined by its action on $H^1$.
+Show directly why this proof fails for a constant projection.
+\end{problems}
+\hint{1}{Fix the identity on $C$ and vary the constant value on
+$D$. Compare with the proof using the common cover $L$, which
+applies to a finite map onto the sum as well.}
+\reading{For the extension of Theorem~\ref{txt:sum} to singular
+targets and to arbitrary open varieties see \supp{cor:curvecriterion}
+and \supp{cor:quasicriterion}. For the role of higher derivatives
+of differential forms see \supp{cor:jetfield}. The subdegrees in
+\supp{cor:div} give the exact degree obstruction in the projective
+surjective problem.}

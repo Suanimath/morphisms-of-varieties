@@ -1,0 +1,210 @@
+\begin{lemma}[A uniform cotangent vanishing]\label{st:eleven}
+Let $\pi:S\to W$ be the canonical contraction of a smooth minimal
+complex projective surface of general type. Write $B=K_W$,
+$k=B^2$, and $\mathcal F=\pi_*\Omega^1_S$. Then
+\[
+          H^i(W,\mathcal F(tB))=0
+          \qquad(i=1,2,\ t\ge12).
+\]
+\end{lemma}
+\begin{proof}
+Set $r=t-1$. We will use sections of different multiples of $B$
+in the same calculation. This lets three low degrees control
+the relations involving a section of higher degree.
+
+\emph{Evaluation and differentials.}
+Write $V_e=H^0(W,eB)$ and choose the set $J$ of degrees from
+the following table. The third column gives the degrees of
+three sections with no common zero. The final column gives the
+degrees of three columns of a matrix that are independent at
+the generic point.
+\[
+\begin{array}{c|c|c|c}
+ \text{case}&J&\text{no common zero}&\text{independent}\\ \hline
+ k\ge3&2,3&3,3,3&2,2,2\\
+ k=2,\ p_g=0&2,3,4&2,4,4&2,2,2\\
+ k=2,\ p_g>0&1,2,4&2,2,2&1,2,2\\
+ k=1,\ p_g\ge2&1,2,5&2,2,2&1,1,2\\
+ k=1,\ p_g=1&1,2,3,4&2,2,2&1,2,2\\
+ k=1,\ p_g=0&2,3,5&2,2,5&2,2,3
+\end{array}
+\]
+Use one column for each element of a basis of each $V_e$.
+A column $s$ of degree $e$ defines the map $es$ from
+$\mathcal O_W(-eB)$ to $\mathcal O_W$. Let $\mathcal P$ be the
+kernel of their sum,
+\[
+   0\longrightarrow\mathcal P\longrightarrow
+       \bigoplus_{e\in J} V_e\otimes\mathcal O_W(-eB)
+       \xrightarrow{(es)}\mathcal O_W\longrightarrow0 .
+\]
+The third column of the table ensures surjectivity. We use the
+base point freeness of $|2B|$ for $p_g>0$ and the generic
+finiteness of the bicanonical map unless $(k,p_g)=(1,0)$
+\cite[Theorems~2.4 and~3.1]{st:ml-xiao}. The systems $|aB|$
+for $a=a(k)$ are free and embed the smooth locus, as proved in
+Section~\ref{st:pluricanonical}. In the second row take a
+nonzero bicanonical section and two general sections of $4B$.
+We justify the last row below.
+
+On $U=W_{\mathrm{reg}}$ use the three entries in the column
+\[
+                         j(s)=(es,ds)
+\]
+in a local frame of $B$. For a change of coefficients
+$s\mapsto h^e s$, the column becomes
+$h^e(es,ds+es\,dh/h)$. Thus on the kernel of the top row,
+summing the differential entries gives a well-defined map
+$\mathcal P|_U\to\Omega^1_U$. The same construction on $S$
+using the pulled-back sections gives by adjunction a map
+\[
+                      \mathcal P\longrightarrow\mathcal F.
+\]
+Denote its kernel by $\mathcal I$. Its cokernel has finite
+support. Indeed at any point of $U$ the columns from a system
+embedding $U$ have rank three, by taking differentials of
+ratios with a section nonzero there.
+
+In the fifth row the embedding system $|5B|$ is absent. We
+check that its columns lie in the span of the chosen ones.
+Here $h^0(2B)=\chi(\mathcal O_S)+1=3$, since the bicanonical
+image is a surface and $p_g=1$. Thus $q=0$. Let $D$ be the
+unique canonical divisor on $W$. It is integral because $B$
+is ample Cartier, $BD=1$, and $D$ is Cartier on the
+Cohen--Macaulay surface $W$. For $e=1,2,3,5$, restriction
+$V_e\to H^0(D,eB)$ is surjective by $q=0$, duality and
+vanishing. The dimensions on $D$ are respectively $0,2,2,4$
+by Riemann--Roch on $S$. The two sections of $2B|_D$
+generate it. The pencil trick makes
+\[
+      H^0(D,2B)\otimes H^0(D,3B)\longrightarrow H^0(D,5B)
+\]
+an isomorphism, since the kernel is $H^0(D,B)=0$. Lifting
+and taking the kernel of restriction gives
+$V_5=V_2V_3+V_1V_4$. Now $j(su)=s j(u)+u j(s)$, as required.
+
+For the independence assertion use the generic rank three of
+the bicanonical columns in the first five rows. A nonzero
+canonical column can be completed to a basis with two such
+columns. Two independent canonical sections have independent
+columns at the generic point, since their ratio is nonconstant
+and the characteristic is zero. They can be completed with one
+bicanonical column.
+
+\emph{The bicanonical pencil when $k=1$ and $p_g=0$.}
+Here $\chi=1$ and $q=0$. No moving pencil on $S$ can have
+moving part $M$ of $K_S$-degree one. Indeed $M^2\ge0$, parity
+and the index theorem force $M^2=1$ and $M\equiv K_S$.
+Then $2M-K_S$ is nef and big, so vanishing and Riemann--Roch
+give $h^0(2M)=2$, whereas the three products of two independent
+sections are independent. Consequently the bicanonical pencil
+has no fixed divisor on $W$. Otherwise its moving part on $S$
+would have canonical degree one. This proves the third entry
+of the last row, since a section of $5B$ can avoid its finite
+base locus. The pencil also has connected general fibre after
+resolution. Indeed the intermediate curve in its Stein
+factorization has genus zero by $q=0$. If the degree of that
+curve over the pencil were greater than one, the moving fibre
+pushed down to $S$ would again have canonical degree one.
+
+Choose a basis $x,y$ of $V_2$ and put
+\[
+       D(u)=\det(j(x),j(y),j(u)),\qquad u\in V_3 .
+\]
+We claim that this linear map into $V_8$ has rank at least
+three. At the generic point, $D(u)=0$ for $u\ne0$ means
+\[
+                   d(y/x)\wedge d(u^2/x^3)=0.
+\]
+Thus $u^2/x^3$ is algebraic over $\mathbb C(y/x)$. This
+subfield is algebraically closed in $\mathbb C(W)$ by the
+connectedness just proved and characteristic zero. If the
+kernel contained independent $u,v$, then $u/v$ would also
+belong to $\mathbb C(y/x)$ and be nonconstant. At a zero on
+the base, its pullback has zero divisor containing the entire
+corresponding member of $|2B|$, with multiplicities. This can
+be checked at the generic point of each component since the
+pencil has no fixed divisor on $W$. As $v$ is regular as a
+section, the divisor of $u$ contains that member. Division
+gives a nonzero section of $B$ by normality, contrary to
+$p_g=0$. Hence the kernel has dimension at most one. We have
+$\dim V_3=4$, proving the claim.
+
+\emph{Relations and their degrees.}
+For three sections of degrees $e_1,e_2,e_3$, the determinant
+of their columns on $U$ is a section of
+$(1+e_1+e_2+e_3)B$, by the change of frame above and
+$K_U=B|_U$. It extends to $W$ by normality. For a fourth
+column, the signed maximal minors give a relation $R$ which
+is a global section of
+\[
+                   \mathcal I\bigl((1+\textstyle\sum_{i=1}^4 e_i)B\bigr).
+\]
+The equations hold first on $U$, and then everywhere by
+torsion freeness of $\mathcal F$ and $\mathcal O_W$.
+The relations formed from one independent triple and each
+of the remaining columns span $\mathcal I$ generically.
+
+To prove $H^2(W,\mathcal I(tB))=0$, Serre duality on the
+Gorenstein surface $W$ reduces us to an arbitrary map
+$\alpha:\mathcal I\to\mathcal O_W(-rB)$. It satisfies
+\[
+                    \alpha(R)\in V_{1+\sum e_i-r}
+\]
+with $V_j=0$ for $j<0$. The independent triples in the table
+give strictly negative indices in rows one, three, four and
+five. For example, in the fifth row the largest such index
+is $1+1+2+2+4-11=-1$. In row two, the triple of bicanonical columns suffices
+for $r\ge12$. For $r=11$, all relations with a fourth
+column of degree three still have zero image. A tricanonical
+column can replace one of the three bicanonical columns to
+form a new independent triple. With this new triple, the
+relations with a fourth column of degree four have image
+in $V_1=0$. Together these relations span the kernel at the
+generic point.
+
+In the final row first consider the relations on columns of
+degrees two and three. Those for $x,y,u,v$ with $u,v\in V_3$
+have image zero if $r>11$. For $r=11$ the images are
+constants $c(u,v)$, alternating and bilinear in $u,v$.
+The relations themselves satisfy the identity which gives
+\[
+           D(u)c(v,w)-D(v)c(u,w)+D(w)c(u,v)=0 .
+\]
+Indeed, after taking the quotient by the two independent
+columns $j(x),j(y)$, the last two coefficients of the relation
+for $u,v$ are $D(v),-D(u)$ up to a common sign. The three
+terms cancel on all columns other than $x,y$, so also on
+$x,y$ by independence. Since $D$ has rank at least three,
+$c=0$. For instance, applying linear functionals to $D$
+gives at least three independent linear forms $\ell$ with
+$\ell\wedge c=0$. A two-form divisible by each of three
+independent linear forms is zero.
+
+Thus $\alpha$ vanishes on all relations among the lower
+columns. Fix now a column $z$ of degree five. In a
+trivialization at the generic point, the images of the
+relations on $x,y,u,z$ are a single rational multiple of
+$D(u)$ independent of $u$. Indeed the coefficient of $z$ is
+$\pm D(u)$, and eliminating that coefficient between any
+two relations leaves a relation among the lower columns.
+But these images belong to $V_{13-r}$, of dimension at most
+two for $r\ge11$. A nonzero rational multiple would preserve
+the rank of the space of determinants, at least three. This
+is impossible. Hence $\alpha=0$ also in the last row.
+
+\emph{Cohomology.}
+Positive multiples $jB$ with $j\ge2$ have vanishing higher
+cohomology by pullback to $S$ and Kawamata--Viehweg vanishing.
+The three sections with no common zero in the table have total
+degree at most ten. Their Koszul complex twisted by $tB$
+therefore gives surjectivity of
+\[
+          \bigoplus_{e\in J}V_e\otimes V_{t-e}\longrightarrow V_t
+\]
+for $t\ge12$. The nonzero scalars $e$ do not affect the image.
+The evaluation sequence gives $H^i(W,\mathcal P(tB))=0$ for
+$i=1,2$. The just-proved vanishing of $H^2(W,\mathcal I(tB))$
+gives the two vanishings for the image of $\mathcal P(tB)$.
+The remaining cokernel has finite support, proving the lemma.
+\end{proof}

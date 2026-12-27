@@ -1,0 +1,208 @@
+\section{Generic pullbacks and the rank of an open map}
+\label{cor:generic}
+
+For arbitrary source opens the degree-one answer need not be the
+answer in a fixed higher rank. The exact full-action criterion
+uses a different direct limit from Section~\ref{cor:field}.
+
+\subsection{Cohomology after shrinking}
+
+For a finitely generated complex field $L$ let
+\[
+       H^*_{\rm gen}(L)=\varinjlim_{U\subset M} H^*(U,\mathbb Q)
+\]
+where $M$ is a smooth model of $L$ and $U$ runs through its
+nonempty open subvarieties. Common opens make this independent of
+the model. An inclusion of fields induces pullback in this direction.
+For a finite extension it is injective. Indeed, after a proposed
+vanishing, shrink the source of the generically finite map until
+the pullback vanishes, then shrink the lower model so that the map
+over it is finite \'etale and its inverse image lies in that open.
+The trace maps the pullback to the degree times the original class.
+The same injectivity holds for an arbitrary finitely generated
+extension, by restricting to a generically finite multisection.
+
+Fix an algebraically closed field $\Omega$ of transcendence degree
+$r$ over $\mathbb C$, algebraic over a finitely generated subfield
+of that dimension, and set
+\[
+ \mathcal H_{\rm gen}(\Omega)
+   =\varinjlim_{L\subset\Omega,\ \operatorname{trdeg} L=r}
+                  H^*_{\rm gen}(L),
+\]
+using finitely generated fields. For each integral closed $r$-fold
+$Z\subseteq Y$ a marking $\mathbb C(Z)\hookrightarrow\Omega$ gives
+a map $j_Z:H^*(Y)\to\mathcal H_{\rm gen}(\Omega)$ by restriction.
+It remembers the \emph{ambient} cohomology, even for a singular
+or open $Z$.
+
+For a possible value $\eta$ of such a map let $G_\eta$ be its
+pointwise stabilizer in $\operatorname{Aut}_{\mathbb C}(\Omega)$,
+and let $\mathcal B_\eta$ be the set of $Z$ admitting a marking
+with $j_Z=\eta$. Choose one such marking for each and write
+$H_Z$ for the subgroup fixing its field. These subgroups are
+compact open in $G_\eta$.
+
+\begin{theorem}[The full action on open sources]\label{cor:genericcount}
+For $1\le r\le\dim Y$, the optimal bound for rank-$r$ maps with
+equal ordinary rational pullback from arbitrary integral sources is
+\[
+       N_r^{\rm all}(Y)
+          =\sup_\eta\ \sum_{Z\in\mathcal B_\eta} [G_\eta:H_Z].
+\]
+The answer is unchanged on allowing maps of rank at least $r$ or
+on using only smooth affine $r$-fold sources. If the sum for one
+$\eta$ is finite, there is a simultaneous rational quotient of
+its possible images with function field $\Omega^{G_\eta}$.
+For two rank-$r$ rational maps from a common $r$-fold, with image
+closures in this class, equality of generic pullbacks is equivalent
+to equality after this quotient.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{cor:rankonecriterion}, first slice a finite list
+to a smooth affine source of dimension $r$. Choose a marking of
+its field. The maps give embeddings with one common $\eta$.
+For each $Z$ these are in the transitive set $G_\eta/H_Z$ since
+any change of embeddings extends to an automorphism of $\Omega$.
+Distinct morphisms from an integral source to a separated target
+are distinct as rational maps. This proves the upper bound.
+
+Conversely choose a finite subset of the disjoint union of these
+sets. The compositum of the corresponding marked fields has
+dimension $r$ and is finite over each. On a common smooth model
+there are rational maps to all the indicated images. Injectivity
+for extensions of fields shows that their actions agree in the
+generic cohomology of this very model. There are only finitely
+many maps and $H^*(Y)$ is finite-dimensional, so one smooth
+affine dense open suffices both for regularity and for equality
+of all the ordinary pullbacks. This proves optimality. The
+shrinking is essential. A statement about $H^*_{\rm gen}$ need
+not hold on an initially prescribed open.
+
+If the sum is finite, $G_\eta$ is compact, and a core of any
+$H_Z$ has finite index in $G_\eta$. Ordinary Galois theory on
+the resulting finite field extension gives
+$G_\eta=\operatorname{Aut}(\Omega/\Omega^{G_\eta})$ and the
+fixed field is finitely generated. Restricting the markings
+defines the simultaneous rational quotient. Two embeddings
+agree on this field precisely when their extensions to
+$\Omega$ differ on the right by an element of $G_\eta$, which
+is exactly equality of the two actions. This proves the last
+assertion.
+\end{proof}
+
+\begin{proposition}\label{cor:opentop}
+Let $Y$ be smooth projective and let $f,g:X\to Y$ be dominant
+morphisms with equal rational pullback, allowing $X$ to be open
+or singular. The pullbacks of all holomorphic forms on $Y$ agree
+on any common smooth resolving model of the two rational maps.
+In particular if the canonical map of $Y$ is birational onto its
+image, then $f=g$.
+\end{proposition}
+\begin{proof}
+Let $M$ be such a smooth projective model. The restrictions of
+the forms agree in cohomology on a common dense smooth open $U$.
+Restriction $H^j(M)\to H^j(U)$ is injective on the $(j,0)$
+summand. One way to see this is to make the boundary a divisor
+with simple normal crossings. By the logarithmic Hodge--de Rham
+description and degeneration in \cite{gen:deligne},
+$F^j H^j(U,\mathbb C)=H^0(M,\Omega_M^j(\log(M\setminus U)))$,
+and the inclusion of regular forms is injective. Equality as
+forms follows on a common resolution. Taking ratios of top forms
+recovers the common rational map to the canonical image.
+\end{proof}
+
+\subsection{A mechanism producing arbitrarily many maps}
+
+\begin{theorem}\label{cor:sweep}
+Let $Y$ be an integral projective $n$-fold. Suppose a smooth
+projective $n$-fold $M$ is dominant and generically finite over
+$Y$ by a rational map $u$, and over a dense open $B$ of another
+variety a dense open $M_B$ of $M$ is the total space of a smooth
+proper family. Suppose that after finite base changes and shrinking
+$B$ one can find finite groups of automorphisms of the family over
+the base of arbitrarily large order, each acting faithfully on the
+geometric generic fibre and trivially on the cohomology of every
+fibre. Assume the geometric generic fibre is integral. Then
+\[
+                         N_n^{\rm all}(Y)=\infty .
+\]
+This holds in particular for uniruled targets and for targets
+covered generically finitely by positive-dimensional abelian
+torsors over a base.
+\end{theorem}
+\begin{proof}
+Shrink to a smooth base where the required base change is finite
+\'etale, choose a connected component of the base, and use the
+corresponding smooth total space $P$. An element of the finite
+group acts trivially on all the direct-image local systems, hence
+on the associated graded of the Leray filtration of $H^*(P)$.
+It is therefore unipotent there, and has finite order. Thus it
+acts trivially on the total cohomology over $\mathbb Q$.
+
+The rational map $P\dashrightarrow Y$ has a pullback on a dense
+open which is the restriction of a map on cohomology to $H^*(P)$.
+Indeed resolve its graph by a proper birational map $b:P'\to P$
+and take $b_*$ of the pullback to $P'$, using ordinary cohomology
+and proper Gysin pushforward on the smooth spaces. Restriction
+where the graph is an isomorphism gives the required statement.
+Thus on a common smooth open all translates have identical
+pullback. At most $\deg u$ elements can give the same rational
+map: the intermediate maps to $M$ are distinct by faithfulness
+on the generic fibre, and at a general point there are at most
+$\deg u$ choices above a point of $Y$. The degree of the base
+change does not enter this estimate.
+
+For an uniruled variety take a dominant generically finite
+parametrization by a ruled variety, cutting down the parameter
+space of rational curves if needed. Use cyclic groups on the
+projective line. For a family of abelian torsors make the
+torsion of order $l$ rational over a finite cover of the base
+and translate by these points. They act trivially on cohomology
+of the geometric fibres and have unbounded order as a group.
+\end{proof}
+
+\begin{corollary}[A fixed open source for a K3 target]
+\label{cor:openk3}
+For every smooth projective complex K3 surface $Y$ there is
+\emph{one} smooth affine integral surface $U$ with infinitely
+many distinct dominant maps $U\to Y$ inducing exactly the same
+ordinary rational cohomology action. On projective sources the
+corresponding surjective bound is one, by
+Corollary~\ref{cor:k3}.
+\end{corollary}
+\begin{proof}
+By Chen and Gounelas \cite[Theorem A]{cor:cg} there is a moving
+one-parameter family of integral curves of geometric genus one
+on $Y$. Take a generically finite parameter curve if necessary,
+normalize the generic curve, and spread out its smooth model.
+After shrinking the base we have a smooth proper genus-one family
+$P\to B$ with evaluation $v:P\to Y$ birational on each general
+fibre onto its image. It is dominant since the curves move.
+After a finite base change and further shrinking take a nontorsion
+section of the relative Jacobian. Such a point exists over the
+algebraic closure of the function field because the field is
+uncountable and all torsion points form a countable set.
+Denote its translation on the torsor by $\tau$. The maps
+$v\tau^i$ are distinct by generic birationality on the curves.
+
+For a holomorphic two-form $\omega$ on $Y$, the form $v^*\omega$
+on $P$ is a section of
+$\pi^*K_B\otimes\Omega^1_{P/B}$, where $\pi:P\to B$ is the
+structure map. Relatively it is an invariant differential on
+each genus-one fibre. Consequently $\tau^*v^*\omega=v^*\omega$.
+The kernel in $H^2(Y)$ of the difference of two pullbacks to
+$P$ is a rational Hodge substructure containing $H^{2,0}(Y)$.
+It contains the orthogonal complement of
+$\operatorname{NS}(Y)_{\mathbb Q}$, since its orthogonal is
+of type $(1,1)$ and hence algebraic by Lefschetz's theorem.
+
+The subspace of $H^2(P)$ spanned by the images of
+$\operatorname{NS}(Y)_{\mathbb Q}$ under \emph{all} these maps
+is finite-dimensional. A basis can be chosen among finitely
+many pulled back divisor classes. Trivialize their line bundles
+on one common smooth affine dense open $U$. This kills every
+one of those images simultaneously. The odd cohomology of $Y$
+vanishes and $H^4(U)=0$ since $U$ is a noncompact smooth connected
+surface. Thus all the actions on $U$ agree.
+\end{proof}

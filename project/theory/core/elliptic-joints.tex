@@ -1,0 +1,260 @@
+\section{Exact profiles on fixed targets}
+\label{cor:jointprofiles}
+
+Here are two consequences of the distinction between pairs
+and longer lists. A smooth minimal surface can have a
+two-sheet bound for every pair, while the number of
+connected components on finite sources is unbounded. On
+a fixed terminal threefold with ample canonical class the
+same phenomenon occurs with a finite number of maps on
+every source. Both counts can be made exact.
+
+For an integer $r\ge1$ and $v\ge0$ put
+\[
+       L_r(v)=(b+1)^{r-u}(b+2)^u,\qquad
+                    v=br+u,\quad 0\le u<r.
+\]
+This is the maximum of $\prod_i t_i$ for $r$ positive
+integers subject to $\sum_i(t_i-1)\le v$, by transferring
+one unit between two entries differing by at least two.
+
+\subsection{A calculation with translated branch points}
+
+Let $\ell$ be prime. Choose elliptic curves $E_i$ and
+connected cyclic covers $C_i\to E_i$ of degree $\ell$
+with precisely two branch points $P_i,Q_i$, whose difference
+has infinite order, for $1\le i\le r$. They can be given by
+adjoining an $\ell$th root of a rational function $h_i$
+with divisor $[P_i]-[Q_i]$ modulo $\ell$. This follows
+by divisibility of $\operatorname{Pic}^0(E_i)$. Choose
+a second cyclic cover $F_i\to B_i$ of degree $\ell$ with
+normal projective endpoints. Assume its deck group acts
+trivially on rational cohomology. Write $\tau_i,\sigma_i$
+for generators of the two deck groups. Put
+\[
+  Y_i=(C_i\times F_i)/\langle(\tau_i,\sigma_i)\rangle,
+  \qquad Y=\prod_i Y_i,\qquad
+  Q=\prod_i(E_i\times B_i).
+\]
+The natural $q:Y\to Q$ is Galois of degree $\ell^r$ and
+induces an isomorphism on ordinary rational cohomology by
+finite quotient invariants and K\"unneth. It induces an
+isomorphism on $P$ as well. We use cases in which equality
+of pure pullbacks to $Q$ means translation in the $E_i$
+coordinates and, possibly, translations on abelian $B_i$
+which lift to $F_i$.
+
+\begin{lemma}\label{cor:translatedfields}
+For each $i$ let $S_i$ be a finite set of translations of
+$E_i$, containing zero. Over $\mathbb C(Q)$ the compositum
+of the fields of the translates of the covers $Y_i$, using
+the translations in $S_i$ and extending by the other factors,
+has degree
+\[
+                             \ell^{\sum_i |S_i|}.
+\]
+Over $\mathbb C(Y)$ its degree is $\ell^{\sum_i(|S_i|-1)}$.
+\end{lemma}
+\begin{proof}
+Choose the Kummer generator for the second cover with
+opposite character to that on $C_i$, and let $k_i$ be
+its $\ell$th power. The single radical for the quotient
+has $\ell$th power $h_i(x_i+s)k_i$, for $s\in S_i$.
+Take a relation modulo $\ell$th powers and test valuations
+along the pullbacks of points of $E_i$. Each variable $s$
+contributes the vector
+\[
+                            [P_i-s]-[Q_i-s]
+\]
+over $\mathbb F_\ell$. These are the oriented edges in a
+disjoint union of infinite paths for addition of
+$P_i-Q_i$. Distinct translates give distinct edges. Any
+finite set is independent by removing a leaf, including
+in characteristic two for the coefficient field.
+Valuations in one factor ignore the other factors and the
+$k_i$. This gives independence of all the classes.
+The degree formulas follow by Kummer theory.
+\end{proof}
+
+Suppose a finite map $f:S\to Y$ from a normal variety
+has degree $d$ and the fields in the lemma are contained
+in $\mathbb C(S)$ with the marking from $qf$. The sizes
+$t_i=|S_i|$ satisfy
+\[
+                         \sum_i(t_i-1)\le v_\ell(d).
+\]
+Conversely a maximizing tuple of sizes is realized by
+normalizing in the compositum and taking a further finite
+extension of degree $d/\ell^{v_\ell(d)}$. Such an extension
+exists by adjoining a root of a uniformizer at a prime
+divisor. No new translated radical can occur, by the
+same degree calculation. For every tuple of translations
+in the indicated sets, the corresponding map to $Q$ lifts
+to $Y$ by normality, and there are exactly $\ell^r$ choices
+of lift. The sets of translations occurring in different
+coordinates can therefore be chosen independently.
+
+\subsection{Smooth minimal examples}
+
+\begin{theorem}\label{cor:minimallog}
+Take $F_i$ elliptic and $\sigma_i$ translation by a point
+of order $\ell$. Then $Y$ is smooth of dimension $2r$
+with semiample canonical bundle and Kodaira dimension $r$.
+For all $s,d\ge1$ one has
+\[
+         J_s(Y)=\ell^{r(s-1)},\qquad
+                   c_Y(d)=L_r(v_\ell(d)).
+\]
+Every component is isomorphic to $\prod_i F_i$. The
+growth of $C_Y(d)$ is of order $(1+\log d)^r$. Already
+on the surface $Y_1$ the sharp component count is
+$1+v_\ell(d)$.
+\end{theorem}
+\begin{proof}
+The diagonal group acts freely. The product cover is finite
+\'etale and the canonical bundle on it is pulled back from
+the product of the curves $C_i$, of genera $\ell$ by
+Riemann--Hurwitz. Semiampleness descends by taking norms
+of sections nonzero at all points of a finite fibre.
+Kodaira dimension is unchanged by this finite \'etale cover.
+
+The quotient $Q$ is abelian. Two composites to $Q$ have
+the same action exactly when they are translates, by
+degree one. Translations on $B_i$ lift to translations on
+$F_i$. Thus for a fixed tuple in the $E_i$ coordinates
+all maps form one orbit of $\prod F_i$, including the
+different lifts by the deck group. The action is free
+on surjections since it is faithful on $Y$. Each orbit
+is closed by properness and isomorphic to the acting
+abelian variety. There are only finitely many tuples by
+Lemma~\ref{cor:translatedfields}, so these are exactly the
+components. They carry their smooth structure by
+Theorem~\ref{gen:component-norm}. The preceding calculation
+gives the stated maximum.
+
+Every list of $s$ maps uses at most $s$ translates in each
+factor, and the $B_i$ translations add no fields. Its joint
+degree is thus at most $\ell^{r(s-1)}$. Choose $s$ tuples
+with pairwise distinct entries separately in each coordinate
+and use their compositum. This gives equality. In
+Theorem~\ref{cor:loggrowth} the diagram with $T=Q$ has
+$t=r$, since one branch divisor in each coordinate is
+necessary and sufficient to fix the connected stabilizer.
+Powers of $\ell$ give the asserted growth, including the
+lower estimate for the maximum up to $d$.
+\end{proof}
+
+For exponent zero an abelian variety already has a single
+connected component in every fibre and $J_s=1$ for all $s$.
+
+\subsection{An ample canonical class and isolated choices}
+
+We give a second choice with $\ell=2$. For clarity the two
+auxiliary curves in its definition will be denoted by
+$D'_1,D'_2$ independently of the index $i$ above.
+
+\begin{lemma}\label{cor:rigidbase}
+There is a smooth surface $F$ with $K_F$ ample and a
+cohomologically trivial involution $\sigma$ with nonempty
+isolated fixed locus such that $B=F/\sigma$ satisfies
+$M_B=1$.
+\end{lemma}
+\begin{proof}
+Let $G=\langle a,b\rangle=C_2^2$. Over each of two elliptic
+curves $A_j$ take the fibre product $D'_j$ of a double cover
+branched at two points of nontorsion difference and a
+connected \'etale double cover. The covers are connected,
+with group $G$. Mark these groups so the inertia generator
+of $D'_1\to A_1$ is $a$ and that of $D'_2\to A_2$ is $b$.
+Put
+\[
+ F=(D'_1\times D'_2)/G_{\rm diag},\qquad
+ \sigma=\text{the action of }(ab,1).
+\]
+The diagonal action is free and each $D'_j$ has genus three,
+so $F$ is smooth with ample canonical class. The fixed points
+of $\sigma$ occur precisely over pairs of branch points,
+as is seen by using $(b,b)$ to compare a point with its
+translate. On the first curve any nontrivial character in
+cohomology must be nontrivial on $a$. Indeed the quotient by
+$a$ is elliptic and the residual involution acts by translation.
+On the second curve use $b$. The diagonal invariants therefore
+involve only equal characters trivial on $ab$, proving
+cohomological triviality.
+
+Write $D_j=D'_j/\langle ab\rangle$. This is a double cover
+of $A_j$ branched at the chosen two points. If $\iota_j$ is
+its deck involution, then
+\[
+                   B=(D_1\times D_2)/\langle(\iota_1,\iota_2)\rangle .
+\]
+We verify rigidity of this last double cover of $A_1\times A_2$.
+Choose a nowhere zero form on $A_j$ with pullback $\omega_j$
+and a nonzero anti-invariant one-form $\eta_j$ on the genus-two
+curve $D_j$. The products of the $\omega_j$ and of the $\eta_j$
+give invariant top forms. Their ratio is the rational function
+\[
+                 R=(\eta_1/\omega_1)(\eta_2/\omega_2)
+                 \quad\text{on }B .
+\]
+It generates the double extension since it changes sign
+under the residual involution. Its square on the base
+is a product of two functions, one on each elliptic curve.
+Each is nonconstant with a nonempty pole set contained in
+the corresponding two branch points.
+
+For any two surjections with equal pure pullback the
+composites to $A_1\times A_2$ differ by a translation, and
+the pullbacks of $R$ agree. To see the second assertion
+take a common smooth cover lifting both maps to the product
+of curves. The invariant cohomology classes come from $B$
+by finite quotient invariants, and equality of holomorphic
+forms follows on the common smooth source. Take their ratio
+on a dense open. A translation preserving $R^2$ preserves
+each pole set. No nontrivial translation does this by the
+nontorsion choice. Thus the two maps agree on the base and
+on the generating rational function, which proves $M_B=1$.
+\end{proof}
+
+\begin{theorem}[A fixed terminal target]\label{cor:terminallog}
+For every $r\ge1$ there is a fixed normal projective
+$3r$-fold $Y$ with terminal quotient singularities and
+ample $K_Y$ such that
+\[
+ J_s(Y)=2^{r(s-1)},\qquad
+ \max_{\deg_{\rm fin} f=d}|R_f|=2^r L_r(v_2(d)).
+\]
+Here $\deg_{\rm fin}$ denotes the degree in the Stein
+factorization on normal projective sources. Every point
+of a fibre is isolated and reduced. The same count holds
+for ordinary cohomology. For $r=1$ the maximum is
+$2(1+v_2(d))$, although no pair has joint degree above two.
+\end{theorem}
+\begin{proof}
+Use $F_i=F$ and $B_i=B$ from Lemma~\ref{cor:rigidbase}
+in the construction, with $\ell=2$. The involution on
+$C_i\times F$ has isolated fixed points with tangent
+action $-1$ in all three directions. Their quotients are
+terminal of index two, as calculated in
+Theorem~\ref{cor:terminal}. The canonical class pulls back
+to the ample canonical class of the product since there
+is no divisorial ramification. Products preserve terminality,
+as seen by taking the product of the indicated resolutions
+and adding the discrepancy divisors. Thus $Y$ is of general
+type and the connected components are reduced points by
+Theorem~\ref{gen:component-norm}. All the spaces $Y_i$ have
+pure cohomology by the finite quotient description.
+
+For two surjections to $Q$ with the same pure action, the
+maps to each $B_i$ coincide by the lemma and the maps to
+$E_i$ differ by translations. Conversely those choices give
+identical actions by K\"unneth. Apply the translated-field
+calculation. Each tuple now gives precisely $2^r$ maps and
+no continuous parameter. The same lists as in
+Theorem~\ref{cor:minimallog} realize the joint degrees.
+\end{proof}
+
+The terminal example keeps the target fixed and increases
+the degree of the maps. In Theorem~\ref{cor:terminal} it
+will instead be the endpoints that vary, even when the
+degree of the maps is one.

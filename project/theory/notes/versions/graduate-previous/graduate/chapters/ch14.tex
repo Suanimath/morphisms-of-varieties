@@ -1,0 +1,354 @@
+\lead{The pencil of lines through a point of the plane assigns a
+direction to every other point. At the center there is an entire
+line of possible directions. One blowup makes the assignment
+regular, but the exceptional class left by the blowup changes the
+square of the pulled-back hyperplane.}
+
+\topic{1}
+\roadmap{What prevents a rational map from extending over a missing point?}
+{Close its graph and resolve it. Test whether the second
+projection takes just one value over each point of the source.
+The base ideal of a pencil exhibits the obstruction on a
+single exceptional curve.}
+
+
+Revisit the sections in Section~\ref{sec:2.4}. If they all
+vanish at a point, the tuple does not assign a projective
+coordinate there. Sometimes one can cancel a local common
+factor and continue the map. A pencil of lines through a point
+of the plane behaves differently. To decide which behaviour
+occurs, we need to separate a presentation by sections from
+the rational map it defines.
+
+A rational map $f:X\dashrightarrow Y$ is given by a morphism on
+a nonempty open, two such representatives being identified on a
+common dense open. Since $Y$ is separated, representatives agree
+on their whole overlap. The union of their domains is the largest
+open of definition. Its complement is the indeterminacy
+locus\ix{indeterminacy locus} $I(f)$. If $X$ is normal and $Y$
+proper, it has codimension at least two. Indeed the local ring
+at each codimension-one point of $X$ is a discrete valuation ring.
+Properness extends the generic map over that ring, and finite
+presentation spreads the extension to a neighborhood.
+
+Take $X,Y$ projective. The reduced closure of the graph over the
+domain of definition is an integral projective subvariety
+$\Gamma_f\subset X\times Y$. Its projection to $X$ is birational.
+Resolve this graph in characteristic zero \cite{gen:hironaka} to
+obtain smooth projective $V$ with
+\[
+                 X\xleftarrow{\ p\ }V\xrightarrow{\ q\ }Y .
+\]
+We call the diagram a resolution of $f$.\ix{resolution of a map}
+If $X$ is normal, $f$ is regular exactly when $q$ is constant
+on the fibres of $p$, by Lemma~\ref{txt:descent} and
+$p_*\cO_V=\cO_X$. The image of such a fiber under $q$ is
+independent of the chosen resolution, since the whole graph
+closure is covered.
+
+\begin{example}[A pencil on the plane]\label{txt:pencil}
+Take $[x:y:z]\mapsto[x:y]$. The graph in
+$\PP^2\times\PP^1$ has equation $xv=yu$ for coordinates
+$[u:v]$ on the second factor. On $u\ne0$ the equation reads
+$y=x(v/u)$. Together with the other chart this is the blowup
+of $o=[0:0:1]$. Write $H$ for the pullback of a line and $E$
+for the exceptional curve. The moving member of the pencil has
+class $H-E$. We have
+\[
+                  H^2=1,\quad HE=0,\quad E^2=-1,\qquad
+                         (H-E)^2=0 .
+\]
+Over $o$ the equation $xv=yu$ imposes no restriction on
+$[u:v]$. Thus $E$ maps isomorphically to the line of
+directions. An extension would assign one point of $\PP^1$
+to $o$, contradicting this description. By contrast, the tuple
+$[x^2:xy]$ on the same plane has an apparent base line $x=0$.
+Cancelling $x$ everywhere it is nonzero gives the same rational
+map, with the same single point of indeterminacy.
+\end{example}
+
+More generally let sections of an invertible sheaf $L$ give
+a rational map to projective space. The image of their evaluation
+map has the form $\mathcal I L$ with a coherent ideal
+$\mathcal I$. The blowup of $\mathcal I$ is the graph closure,
+since its Rees algebra is generated in degree one by the chosen
+sections after a local trivialization. On a smooth model where
+$\mathcal I\cO_V=\cO_V(-F)$ the moving bundle is $p^*L(-F)$.
+Common divisorial factors must be subtracted together with any
+exceptional contributions.
+
+\topic{2}
+\roadmap{Which pullback should one use for a rational map?}
+{Compare three operations on a resolution. Push down to the
+original source, keep the class on the new model, or restrict
+to successively smaller open sets. Test each on divisors and
+on holomorphic forms.}
+
+
+Choose a resolution $X\xleftarrow{p}V\xrightarrow{q}Y$
+as in the preceding section. Assume $X,Y$ smooth projective.
+Define the graph pullback\ix{graph pullback}
+by
+\[
+                      f^*_{\rm gr}=p_*q^* .
+\]
+Here $p$ is birational, so $p_*$ has degree zero. A common
+resolution of two diagrams proves independence, by $r_*r^*=1$
+for a birational morphism of smooth projective varieties. Equivalently
+the cycle of the graph acts by Proposition~\ref{txt:kernel}.
+Indeed $(p,q)_*[V]=[\Gamma_f]$. If $f$ is a morphism this recovers
+its usual pullback.
+
+In Example~\ref{txt:pencil} the point class has graph pullback
+$p_*(H-E)$, the class of a line. Its square on the plane is one
+although the square of the point class on $\PP^1$ is zero.
+The graph construction gives a graded linear map which can
+fail to preserve products.
+
+In fact we can see the error term. On the blowup the loss
+of $-E$ changes the square from $0$ to $1$. The pushforward
+$p_*$ is linear, and $p_*E=0$ while $p_*(E^2)$ has degree $-1$.
+
+There are two other useful choices. Keeping $q^*$ on the entire
+resolution preserves multiplication but changes the receiving
+cohomology group. One may take a direct limit over all
+birational morphisms of smooth projective models, using pullback
+as transition. These transitions are injective. Equality of two
+classes can be tested on any common resolving model, and the
+exceptional terms remain visible. Alternatively restrict to
+arbitrary nonempty opens and form
+\[
+      H^*_{\rm gen}(\CC(X))=\varinjlim_{U\subset X} H^*(U).
+\]
+In this group every divisor class disappears on removing its
+support. In particular the image of $H-E$ from the pencil
+becomes zero in the second limit, while it remains nonzero in
+the first. We order the open sets by reverse inclusion, so
+a class vanishes in generic cohomology exactly when it vanishes
+after some further restriction.
+
+\begin{proposition}\label{txt:genericinj}
+A dominant rational map of integral complex varieties induces
+a functorial injection of graded algebras on generic cohomology
+with rational coefficients.
+\end{proposition}
+\begin{proof}
+Dominance makes the inverse image of a dense open dense on the
+domain of definition. This gives the map and functoriality.
+For a generically finite map suppose a class becomes zero after
+shrinking upstairs. Shrink downstairs so that a finite étale
+model of the field extension exists and its entire inverse image
+lies in the chosen open. To do this use the normalization in the
+extension. It agrees birationally with the original source.
+Choose an open of this finite model isomorphic to an open
+where the class is zero. Remove from the base the image of
+its complement under the finite map. Transfer of the zero pullback gives the degree
+times the original class on that smaller open. Rational coefficients
+allow division by the degree. For larger relative dimension take
+a closed point of the generic fiber in the open where the class
+vanishes. The closure of this point is a generically finite
+multisection to which the preceding argument applies.
+\end{proof}
+
+A line bundle trivializes generically, but a nonzero holomorphic
+$p$-form on a smooth projective model survives in the limit.
+For a simple normal crossings boundary this follows from the
+logarithmic Hodge--de Rham theorem \cite{gen:deligne}. The top
+filtration step in degree $p$ on the open identifies with
+global logarithmic $p$-forms, and the ordinary holomorphic forms
+inject. Resolve the boundary to use this argument for an arbitrary
+open. Thus equality of ordinary pullbacks on an open still detects
+the equality of pulled-back holomorphic forms on a smooth common
+projective model.
+
+\topic{3}
+\roadmap{When is the graph pullback compatible with composition?}
+{Iterate a quadratic involution and track the divisors sent
+to indeterminacy points. Then remove this obstruction in
+codimension one and extend line bundles across the
+remaining set.}
+
+
+For a dominant pair $X\dashrightarrow Y\dashrightarrow Z$ there
+is always a composite rational map. On the product $X\times Y\times Z$
+the two graph conditions can acquire extra components over the
+indeterminacy locus of the second map. These can contribute to
+the composition of correspondences from Chapter~\ref{ch:3}.
+
+\begin{example}[A quadratic involution]\label{txt:cremona}
+The map $c:[x:y:z]\mapsto[yz:xz:xy]$ is an involution on the
+open torus. Each coordinate line is contracted to the opposite
+coordinate point. Blowing up the three points resolves the map.
+Write $E_i$ for the exceptional curves. A target line pulls back
+to $2H-E_1-E_2-E_3$, of square one. The graph pullback on the
+plane sends $h$ to $2h$ and the point class to itself. We have
+\[
+                   (c^2)^*_{\rm gr}h=h,\qquad
+                   (c^*_{\rm gr})^2h=4h.
+\]
+In coordinates the second application gives
+\[
+           [x^2yz:xy^2z:xyz^2]=[x:y:z]\quad(xyz\ne0).
+\]
+The three discarded lines are exactly the divisors contracted
+into indeterminacy points of the second map. The common factor
+has degree three and accounts for the drop from four to one.
+\end{example}
+
+\begin{proposition}\label{txt:functorialdiv}
+Let $f:X\dashrightarrow Y$ and $g:Y\dashrightarrow Z$ be
+dominant rational maps of smooth projective varieties. Suppose
+no prime divisor of $X$ is mapped by $f$ into $I(g)$, using its
+generic image. Then
+\[
+       (gf)_{\rm gr}^* = f_{\rm gr}^* g_{\rm gr}^*
+\]
+on divisor classes.
+\end{proposition}
+\begin{proof}
+On the domain of definition the graph pullback of a line bundle
+class is its ordinary pullback. Since a smooth variety is locally
+factorial, a line bundle on an open with complement of codimension
+at least two has a unique extension up to isomorphism. One can
+see this by closing a representative divisor. On a resolution
+the missing exceptional divisors push forward to zero, so this
+extension computes the graph pullback. By hypothesis the open
+where both $f$ and $g f$ can be evaluated successively omits
+no divisor of $X$. On that open the two line bundles agree.
+The unique extension proves equality.
+\end{proof}
+
+The proof is specific to divisors. In the projective plane
+removing a point leaves the Picard group unchanged, whereas
+the class of that point in degree four vanishes on the open
+set. A set of codimension two can therefore carry precisely
+the cycle class one is trying to compare.
+
+\topic{4}
+\roadmap{Can changing the model of a target make its surjections easier to distinguish?}
+{First keep the exceptional directions of a birational
+involution in the cohomology lattice. Then use an exceptional
+divisor over one general point to distinguish all surjections
+to a blowup when there is a uniform finite bound downstairs.}
+
+
+For a dominant rational self-map $f:X\dashrightarrow X$ ask
+what survives birational conjugacy. If $\phi:X\dashrightarrow X'$
+is birational and
+$f'=\phi f\phi^{-1}$, the generic actions are conjugate through
+$\phi^*$ by Proposition~\ref{txt:genericinj}. The graph actions
+on the two models can have different dimensions. On the blowup
+of the three coordinate points the quadratic involution lifts
+to an automorphism. Indeed the graph of the involution is the
+same blowup on each side, with the two projections exchanged.
+In the marking by $H,E_1,E_2,E_3$ it acts by
+\[
+ \begin{split}
+        H&\longmapsto2H-E_1-E_2-E_3,\\
+        E_i&\longmapsto H-E_j-E_k\qquad(\{i,j,k\}=\{1,2,3\}).
+ \end{split}
+\]
+This transformation squares to the identity and preserves the
+intersection form. Projecting to the first coordinate before
+squaring produced the factor four above.
+
+\subsection*{The ideal required for a lift}
+Which data must be restored to produce a map to the blowup? Suppose $b:V\to Y$ is the
+blowup of a smooth center of codimension at least two in a smooth
+variety, with exceptional divisor $E$. A dominant map $f:X\to Y$
+lifts to $V$ precisely when the image ideal
+$\mathcal I_{\rm centre}\cO_X$ is invertible. The lift is then
+unique and this ideal is $\cO_X(-\widetilde f^*E)$. This is
+the universal property of the blowup. Equality of numerical
+classes of the resulting divisors is weaker than equality of
+their ideals. In Chapter~\ref{ch:16} we will see how negativity
+can force equality with full multiplicity.
+
+\subsection*{A single point that distinguishes all surjections}
+
+Can an exceptional class supply exactly the missing
+information? The following consequence of the common
+quotient theorem gives the same point for every source.
+
+\begin{theorem}\label{txt:onepoint}
+Let $Y$ be a smooth projective variety of dimension
+$n\ge2$ with a finite uniform bound $M_Y$ for surjections
+sharing a pullback, as in Theorem~\ref{txt:uniformquot}.
+For a general $y\in Y$ set
+$b:V=\operatorname{Bl}_yY\to Y$. Then $M_V=1$.
+More precisely, if $f_1,\ldots,f_s:X\to V$ are distinct
+surjections from an integral projective variety for
+which the $(bf_i)^*$ agree, the classes $f_i^*E$ are
+linearly independent in $N^1(X)_\RR$.
+\end{theorem}
+\begin{proof}
+Take the finite quotient $q:Y\to Q$ in
+Theorem~\ref{txt:uniformquot}. Choose $y$ over the open
+set $U$ on which $q$ is étale. All composites $qbf_i$
+equal a single map $a:X\to Q$. On $a^{-1}U$ the maps
+$bf_i$ are lifts through a finite étale cover. The
+agreement locus of two lifts is open and closed. Since
+$a^{-1}U$ is irreducible, one coincidence would give
+equality there and then everywhere. The lifts to $V$
+would agree off the exceptional locus and hence on $X$,
+contrary to distinctness.
+
+The divisors $f_i^*E$ therefore have disjoint supports.
+Indeed a point common to two supports would map to $y$ under
+both blowdowns, and $q(y)$ belongs to $U$.
+Choose a curve $\Gamma_i$ over a line in
+$E=\PP^{n-1}$ which maps onto it under $f_i$. One can
+take a multisection of the inverse image by intersecting
+with general hyperplanes on $X$. Now
+\[
+       (f_j^*E)\cdot\Gamma_i=
+         \begin{cases}
+             0 & i\ne j,\\
+             -\deg(\Gamma_i\to f_i(\Gamma_i)) & i=j ,
+         \end{cases}
+\]
+since the normal line bundle of $E$ is $\cO_E(-1)$.
+The matrix is invertible. Two surjections with the same
+full pullback would have identical numerical exceptional
+classes, which proves the claim.
+\end{proof}
+
+A different argument works without a bound on $M_Y$
+when $H^0(Y,K_Y)\ne0$. A \emph{very general} point then
+suffices (\supp{cor:verygeneralpoint}). The distinction
+between general and very general matters here. The proof
+has to exclude a countable collection of possible
+correspondences, with no bound on their degrees.
+For a criterion with several general points and only a
+bound for pairs, see \supp{cor:markedrecovery}.
+
+\begin{problems}
+\item\worked{14.1} Resolve the pencil $[x:y:z]\mapsto[x^2:yz]$ on the plane.
+Locate its points infinitely near the two proper base points and
+check that the moving class squares to zero.
+\item\label{problem:14.2} Compute the determinant and the two eigenspaces of the
+lifted involution in Example~\ref{txt:cremona}. Which component
+of $H$ is invisible upon returning to the plane?
+\item\label{problem:14.3} Prove that equality of pullbacks of a fixed finite-dimensional
+space of classes in generic cohomology implies equality on one
+common dense open. Explain the role of finite dimensionality.
+\item\label{problem:14.4} Show that a birational map between smooth projective
+varieties induces an isomorphism on holomorphic $p$-forms.
+Use extension across codimension at least two.
+\item\label{problem:14.5} For a finite quotient as in Theorem~\ref{txt:onepoint},
+explain why a point with a nontrivial stabilizer under a
+cohomologically trivial automorphism may fail. Lift the
+automorphism and compute its action on the exceptional
+classes.
+
+\end{problems}
+\hint{1}{Near each base point take parameters $u,v$ in which
+the ideal is $(u^2,v)$. On the chart $v=uw$ the remaining ideal
+after removing the exceptional factor is $(u,w)$.}
+\reading{For composition of graph actions see \cite{t:roeder}.
+Chapter~\ref{ch:28} studies iterates and degree growth. For a
+comparison of generic equality with equality on whole affine
+sources see \supp{cor:genericcount} and \supp{cor:kill}. In
+particular the latter constructs a smooth affine quasi-finite
+surjection of degree $n+1$ killing exactly the kernel of
+restriction to the generic point of a smooth projective $n$-fold.}

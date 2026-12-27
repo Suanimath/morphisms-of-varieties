@@ -1,0 +1,474 @@
+\lead{Two translations of an elliptic curve agree on every
+rational cohomology group. Their graphs may still differ by
+a nonzero divisor class on the product. How much of the
+translation can be recovered if the graph is remembered
+up to rational equivalence?}
+
+\topic{1}
+\roadmap{Which relations on cycles preserve intersection numbers, and which preserve more information?}
+{Compare rational, homological and numerical equivalence
+first on a curve. In higher dimensions test divisors by
+the Hodge index theorem and separate this case from the
+standard conjecture for arbitrary cycles.}
+
+
+Work over $\CC$ with smooth projective varieties.
+A cycle of codimension $j$ on $X$ is a finite formal sum
+of irreducible closed subvarieties of codimension $j$ with
+integer coefficients. Rational equivalence\ix{rational equivalence} is generated
+by the divisors of nonzero rational functions on integral
+subvarieties of codimension $j-1$, pushed forward to $X$.
+One may compute such a divisor on the normalization and push
+it down. The quotient is the Chow group $\mathrm{CH}^j(X)$.
+A subscript $\QQ$ means that coefficients have been tensored
+with $\QQ$. This coefficient choice is independent of which
+equivalence relation we use.
+
+The cycle class map gives
+\[
+              \mathrm{cl}:\mathrm{CH}^j(X)_{\QQ}
+                              \longrightarrow H^{2j}(X,\QQ).
+\]
+Two cycles are homologically equivalent when their classes
+agree in cohomology. They are numerically equivalent when their intersection
+numbers with all cycles of complementary codimension agree.
+Rational equivalence implies homological equivalence since
+the fibers over zero and infinity of a rational function on
+a proper graph have the same class. Homological equivalence
+implies numerical equivalence by compatibility with products
+and top integration.\ix{numerical equivalence of cycles}
+
+\begin{example}
+On a smooth connected projective curve $C$ the group of
+divisor classes is $\operatorname{Pic}(C)$. Both homological
+and numerical equivalence measure degree. Thus their common
+kernel on $\mathrm{CH}^1(C)$ is $J(C)$. Tensoring with $\QQ$
+kills the torsion points but still leaves all nontorsion
+degree-zero classes nonzero. This gives a large supply of
+algebraic cycles invisible to cohomology.
+\end{example}
+
+For divisors on a higher-dimensional smooth complex projective
+variety the two latter equivalences still agree with rational
+coefficients. If a divisor class $D$ is numerically zero then
+for an ample class $h$ and $n=\dim X\ge2$ one has
+$D h^{n-1}=D^2 h^{n-2}=0$ as numbers. The Hodge index
+theorem on primitive real $(1,1)$-classes forces $D=0$ in
+cohomology. In all codimensions the equality of numerical
+and homological equivalence is a standard conjecture.
+Keeping track of where a proof uses only numerical classes
+prevents the accidental use of this conjecture.
+
+\topic{2}
+\roadmap{How can we recognize a graph class by its action?}
+{Use the diagonal to compose two correspondences on a
+triple product. Adjoining one parameter variety then lets
+us apply a correspondence to a diagonal and recover the
+class we started with.}
+
+
+The intersection product on the Chow ring of a smooth variety
+can be defined by refined pullback along the diagonal.
+For maps between smooth varieties it supplies contravariant
+pullback, including when the map fails to be flat.
+Proper maps also have covariant pushforward with the
+appropriate change of codimension. We use the projection
+and base change formulas of intersection theory \cite{gen:fulton}.
+
+For $m=\dim Y$ take $C\in\mathrm{CH}^m(X\times Y)_{\QQ}$.
+It acts from $Y$ to $X$ by
+\[
+                 C^*(z)=(p_X)_*(C\cdot p_Y^*z).
+\]
+For a graph the projection formula for its inclusion gives
+$[\Gamma_f]^*(z)=f^*z$. If
+$D\in\mathrm{CH}^{\dim Z}(Y\times Z)_{\QQ}$ the composite
+acting from $Z$ to $X$ is represented by
+\[
+                C\star D=(p_{13})_*
+                           (p_{12}^*C\cdot p_{23}^*D).
+\]
+Indeed base change moves the inner pushforward to the triple
+product and the projection formula moves the exterior factor
+inside the integral over the middle variable. Repeating the
+calculation on four factors proves associativity. The
+diagonal is the unit.\ix{composition of correspondences}
+
+\begin{proposition}\label{txt:graphch}
+For $f:X\to Y$, $g:Y\to Z$ the identity
+\[
+                    [\Gamma_f]\star[\Gamma_g]=[\Gamma_{gf}]
+\]
+holds with integral Chow coefficients.
+\end{proposition}
+\begin{proof}
+On the triple product the first set of graph equations
+makes the middle point $f(x)$. Modulo these equations the
+second set is the regular sequence cutting out $z=g(f(x))$
+on $X\times Z$. Thus the intersection has the expected
+codimension and multiplicity one. Projection onto the outer
+factors is an isomorphism onto the composite graph.
+\end{proof}
+
+A correspondence can be tested after adjoining an auxiliary
+smooth projective parameter $T$. It then acts on
+$\mathrm{CH}^*(T\times Y)$ with the $T$ coordinate unchanged.
+Denote this action by $C_T^*$.
+
+\begin{theorem}[Identity principle]\label{txt:identityprinciple}
+Two correspondences as above agree in the Chow group of
+$X\times Y$ if their actions agree after every such
+base extension by a parameter. It suffices to test
+$T=Y$ on the single element $[\Delta_Y]$.
+\end{theorem}
+\begin{proof}
+Use the product $Y\times X\times Y$ in the order
+parameter, output, input. The pullback of the diagonal
+identifies the last coordinate with the first. The
+remaining pullback of $C$ and pushforward to the first
+two factors give $C$ with its factors reversed. Thus the
+test recovers the entire class. The converse follows
+from the definition.
+\end{proof}
+
+\topic{3}
+\roadmap{What kind of object has correspondences as its morphisms?}
+{Start with varieties and allow idempotents to have
+images. The three projectors of a pointed curve show how
+a cohomological decomposition can already exist at the
+level of algebraic cycles.}
+
+
+A way to organize these calculations is to introduce a
+formal object $h(X)$ for each smooth projective variety.
+Use the contravariant convention\ix{Chow motive}
+\[
+ \operatorname{Hom}(h(Y),h(X))
+                  =\mathrm{CH}^{\dim Y}(X\times Y)_{\QQ}.
+\]
+Composition is $\star$ and tensor product on the generating
+objects comes from products of varieties. Thus a map
+$f:X\to Y$ gives $h(f):h(Y)\to h(X)$ by its graph.
+One adds finite direct sums and images of idempotent
+correspondences. An idempotent $e$ defines a summand with
+identity $e$, and a map from a summand $e$ to a summand
+$d$ is a correspondence $C$ satisfying $d C e=C$.
+These are effective Chow motives. One inverts the Lefschetz
+motive under tensor product to obtain the full category of
+Chow motives \cite{t:mot}. The opposite order of the two
+factors in some references amounts to transposing the
+displayed correspondences.
+
+\begin{example}
+For $o\in C$ on a smooth connected projective curve
+consider the three classes
+\[
+       \pi_0=[C\times\{o\}],\qquad
+       \pi_2=[\{o\}\times C],\qquad
+       \pi_1=[\Delta_C]-\pi_0-\pi_2 .
+\]
+The first two square to themselves by the composition
+formula. One cross product asks for the square of the point
+class on the middle curve and is zero. The other pushes a
+curve onto a point with a dimension drop and is also zero.
+It follows that $\pi_1$ is an idempotent orthogonal to
+the other two. These project onto the three respective
+cohomological degrees. For $C=\PP^1$ the diagonal has
+bidegree $(1,1)$ and its Chow class is $\pi_0+\pi_2$.
+Thus $h(\PP^1)=\mathbf 1\oplus\mathbb L$, where
+$\mathbf 1=h(\operatorname{Spec}\CC)$ and the second
+summand is the Lefschetz motive.\ix{Lefschetz motive}
+\end{example}
+
+The diagonal map $X\to X\times X$ supplies multiplication
+$h(X)\otimes h(X)\to h(X)$ in this convention. The structure
+map supplies a unit. Naturality of the diagonal shows that
+$h(f)$ is a unital algebra map. Even retaining these
+identities leaves the equivalence relation on cycles in
+force. For instance all distinct point maps to $\PP^1$
+define the same class of graphs.
+
+\topic{4}
+\roadmap{How much of a translation of an elliptic curve does a graph class remember?}
+{Subtract one of the two maps in the elliptic coordinate
+of the product. The problem becomes the comparison of
+two points on the elliptic curve in its Picard group.}
+
+
+Here is an exact comparison for maps to an elliptic curve.
+Let $X$ be a smooth connected projective variety and $E$ a
+complex elliptic curve with its group law. Take maps
+$f,g:X\to E$, allowing constants.
+
+\begin{theorem}\label{txt:ellgraphs}
+The following conditions are equivalent to the indicated
+conditions on the difference map.
+\[
+\begin{array}{ll}
+ f^*=g^*\text{ on rational cohomology}
+             & g-f\text{ is constant},\\
+ {}[\Gamma_f]=[\Gamma_g]\text{ in }\mathrm{CH}^1(X\times E)_{\QQ}
+             & g-f\text{ is a torsion constant},\\
+ {}[\Gamma_f]=[\Gamma_g]\text{ in }\mathrm{CH}^1(X\times E)
+             & g=f .
+\end{array}
+\]
+All three statements concern the same fixed endpoints.
+\end{theorem}
+\begin{proof}
+In degree one, subtraction on $E$ gives the difference of
+pullbacks. A nonconstant map to $E$ is dominant and
+pulls a nonzero holomorphic one-form back to a nonzero
+form. Thus equality in degree one makes $g-f$ constant.
+Conversely translations act trivially on all cohomology.
+
+Equal rational Chow classes imply equal cohomology actions.
+Write $g=f+a$ with $a\in E$. Consider the smooth map
+$d_f:X\times E\to E$ given by $(x,y)\mapsto y-f(x)$.
+It becomes the projection after an automorphism of the
+product. Then
+\[
+                 [\Gamma_g]-[\Gamma_f]=d_f^*([a]-[0]).
+\]
+Choose a point $x_0\in X$. The map
+$z\mapsto(x_0,z+f(x_0))$ is a section of $d_f$, so $d_f^*$
+is injective on divisor classes, integrally and rationally.
+The class $[a]-[0]$ in $\operatorname{Pic}^0(E)$ corresponds
+to the point $a$ under the canonical identification with $E$.
+It vanishes integrally just for $a=0$, and rationally just
+for torsion $a$.
+\end{proof}
+
+In particular, even the entire rational Chow motive leaves
+an infinite family of indistinguishable translations. That
+family is countable and dense in the complex topology.
+The corresponding rational cohomological family contains
+every translation and has dimension one. The motives in
+this chapter retain the class of a graph up to rational
+equivalence. A graph as a closed subscheme, or the tensor
+pullback of Chapter~\ref{ch:25}, retains still more.
+
+\topic{5}
+\roadmap{Is the distinction between all translations, torsion translations and a finite set peculiar to elliptic curves?}
+{Test the graph against an ample line bundle to limit the
+possible differences. Push zero-cycles on the parameter
+variety through the universal family to show which
+differences actually occur.}
+
+
+We return to smooth connected complex projective varieties.
+Suppose $f:X\to Y$ is surjective and $Y$ is not uniruled.
+Write $n=\dim Y$. Consider the maps $g:X\to Y$ satisfying
+each of the following tests, from strongest to weakest.
+\begin{enumerate}
+\item Their graphs agree with $\Gamma_f$ in
+$\mathrm{CH}^n(X\times Y)$.
+\item The graphs agree in $\mathrm{CH}^n(X\times Y)_{\QQ}$.
+\item The pullbacks agree on rational cohomology.
+\end{enumerate}
+For all three tests $g$ is automatically surjective. Apply
+the cohomology test to the top power of an ample class on $Y$.
+
+\begin{theorem}\label{txt:threechow}
+There are only finitely many maps passing the first test.
+The second leaves at most countably many. The third gives
+a finite union of abelian varieties. On each component where
+the second test has a solution, its solutions are a translate
+of the torsion subgroup. On a component where the first test
+has a solution, its solutions are a translate of a finite
+subgroup.
+\end{theorem}
+\begin{proof}
+The geometric input is the description of components in
+Chapter~\ref{ch:7} and the Picard variety calculation in
+\supp{gen:component-norm}. The third test leaves finitely
+many components. Write $T$ for one of them and $u_t$ for
+the map at $t\in T$. With one map chosen as origin,
+\[
+ t\longmapsto u_t^*H\otimes(u_0^*H)^{-1}
+\]
+is a homomorphism $p_H:T\to\operatorname{Pic}^0(X)$ with
+finite kernel for any ample line bundle $H$ on $Y$.
+One can apply the calculation for finite maps after the
+common Stein contraction. Pullback along that contraction
+is injective on line bundles by the projection formula.
+
+By the action of a graph on $\mathrm{CH}^1$, integral graph
+equality for $u_t,u_{t'}$ implies $p_H(t'-t)=0$. With
+rational coefficients it implies that $p_H(t'-t)$ is torsion.
+The first condition leaves finitely many differences. The
+second forces $t'-t$ to be torsion because the kernel is
+finite.
+
+For the converse let $s$ be torsion. A theorem of Huibregtse
+\cite{ch:huib} gives
+\[
+             [t+s]-[t]=[s]-[0]\quad\text{in }\mathrm{CH}_0(T).
+\]
+In particular the right side is additive in $s$ and is
+torsion. Take the exterior product with $[X]$ and push
+forward by $(t,x)\mapsto(x,u_t(x))$. We find that the graph
+difference under a torsion shift is independent of the
+starting point, additive in the shift and zero with rational
+coefficients. Its integral kernel is a subgroup of
+$\ker p_H$. This proves the descriptions on each component.
+\end{proof}
+
+Why can the finite subgroup be nontrivial? Restriction at
+a point of $X$ tests the two values in $\mathrm{CH}_0(Y)$.
+On an abelian variety the Albanese map identifies the point
+itself. On a quotient the same map can forget a finite
+translation. For example let $E$ be elliptic, $h\in E$ of
+order $r$ and $C$ a curve of genus at least two with a
+cyclic action generated by $\gamma$ of order $r$ and
+rational quotient. On
+\[
+                 (E\times C)/\langle(t_h,\gamma)\rangle
+\]
+exactly the translations by $\langle h\rangle$ have the
+same integral graph class as the identity. The base
+$E/\langle h\rangle$ proves necessity. Sufficiency requires
+an integral calculation on the fibre product over this
+base, given in \supp{ch:order}. The example exists for
+every $r\ge2$ and has Kodaira dimension one.
+
+\topic{6}
+\roadmap{Can precomposition convert equality with rational coefficients into integral equality?}
+{A common alteration sends each torsion difference to the
+constant class obtained by restriction at one point.
+Roitman's theorem identifies the remaining obstruction.
+Products of curves then give finite maps with arbitrarily
+large ambiguity.}
+
+
+For maps to an elliptic curve no change of source can make
+two distinct constant translations equal under the integral
+test. Restrict to any point and use the Picard group of the
+curve. What remains of this obstruction on a general target?
+
+An \emph{alteration}\ix{alteration} here means a proper
+surjective generically finite morphism $a:X'\to X$ with
+$X'$ smooth, connected and projective. In the next theorem
+$X,Y$ are still smooth connected projective over $\CC$.
+The maps need not be dominant, and the target may have
+any Kodaira dimension.
+
+\begin{theorem}\label{txt:altergraph}
+A finite list $f_i:X\to Y$ has equal integral Chow graphs
+after precomposition with one alteration if and only if
+both of the following conditions hold.
+\begin{enumerate}
+\item The original graphs agree with rational coefficients.
+\item For some $x_0\in X$ the points $f_i(x_0)$ have the
+same Albanese image.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Push forward by $a\times1$ to see that the original
+differences are killed by $\deg a$. Restrict upstairs at
+a point over $x_0$ and use the Albanese map to get the
+second condition.
+
+Conversely, write $z_i=[\Gamma_{f_i}]-[\Gamma_{f_1}]$
+and choose $m$ annihilating all $z_i$. We use one result
+about the source, proved in \supp{ch:universal}. There
+exists an alteration with
+\[
+            [\Gamma_a]=[X'\times\{x_0\}]+m w
+                   \quad\text{in }\mathrm{CH}^{\dim X}(X'\times X).
+\]
+To see where the change of source enters, work first at
+the generic point of $X$. The difference between that
+point and $x_0$ is divisible by $m$ over an algebraic
+closure of the function field, using a curve through both
+points and its Jacobian. A finite extension suffices to
+define the division. On a smooth model the resulting relation
+can have an error over the boundary. Resolving the boundary
+and adjoining $m$th roots of local equations makes this
+error divisible as well.
+
+Compose the displayed equality with $z_i$ by the formula of
+Proposition~\ref{txt:graphch}. The term $m w\star z_i$
+vanishes by bilinearity. The other term comes from
+$[f_i(x_0)]-[f_1(x_0)]$ on $Y$. This is a torsion zero-cycle
+with zero Albanese image, so it vanishes by Roitman's
+torsion theorem \cite[Theorem~4.2]{ch:bloch}.
+\end{proof}
+
+The quantifiers in Theorem~\ref{txt:threechow} matter. Fix
+a smooth general type target of dimension at least two.
+Can an upper bound for the integral test depend on the
+target alone, allowing all smooth general type sources and
+all degrees? The following construction gives a negative
+answer in every such dimension.
+
+\begin{example}[An unbounded number of finite maps]\label{txt:manygraphs}
+There is a fixed surface $Y$ with ample canonical bundle,
+$K_Y^2=8$ and $p_g=q=0$, covered by a product $C\times D$
+of curves. It has a finite map
+$q:Y\to\PP^1\times\PP^1$ inducing an isomorphism on rational
+cohomology. These properties are verified in
+\supp{ch:unbounded} using a free diagonal group action.
+One more property is needed. Since $Y$ is dominated by a
+product of curves, its Chow motive is finite-dimensional
+in the sense of Kimura. The projector complementary to
+the one from $q$ is homologically trivial. It vanishes by
+nilpotence, since a nilpotent idempotent is zero. The same
+applies after composing $q$ with a power map on one ruling.
+See \supp{ch:kim} for the projector and its coefficients.
+
+Take the Galois closure of the composite
+$C\to\PP^1\to\PP^1$, where the second map has large degree. Its smooth model $C'$ has
+many projections to $C$ with the same composite to the
+last line. Keeping $D$ unchanged gives distinct maps
+$C'\times D\to Y$. Composing all of them with the enlarged
+$q$ gives one map. Cancelling its graph in rational Chow
+motives gives equal rational graphs for the maps to $Y$.
+
+The Albanese variety of $Y$ is zero. Theorem~\ref{txt:altergraph}
+now gives equal integral graphs after changing the source.
+In fact a finite étale cover suffices here. On each curve
+factor pull multiplication by $m$ on its Jacobian back
+along the Abel map and take the product of the resulting
+covers, as in \supp{ch:degree}. Thus the maps remain finite.
+Further triple covers can make the individual factors have
+distinct genera and trivial automorphism groups. The proof
+in \supp{ch:unbounded} gives arbitrarily many maps unrelated
+even by birational changes of coordinates at either end.
+The construction extends by products of curves to each
+dimension $n\ge2$. Both the source and the common degree
+are allowed to vary with the desired number of maps.
+\end{example}
+
+\begin{problems}
+\item\label{problem:30.1} Show that two morphisms $\PP^n\to\PP^m$ of the same
+algebraic degree have the same integral Chow graph class.
+Use the projective bundle formula for the product.
+\item\label{problem:30.2} In the identity principle prove the same assertion
+with integral coefficients. Which operations in the proof
+require rational coefficients?
+\item\label{problem:30.3} For a nonconstant map $C\to D$ of smooth curves with
+$g(D)\ge2$, show that equality of rational Chow graph
+classes already gives equality of maps.
+\item\worked{30.4} Replace $E$ in Theorem~\ref{txt:ellgraphs} by a
+product of elliptic curves. Determine whether each of
+the three equivalences remains valid.
+\item\label{problem:30.5} Let $X$ be a curve of genus $g\ge1$. Prove that an
+alteration with $[\Gamma_a]\equiv[X'\times\{x_0\}]$ modulo
+$m$ has degree divisible by $m^{2g}$. Prove that the
+Jacobian construction in Example~\ref{txt:manygraphs}
+attains this degree.
+\end{problems}
+\hint{5}{Use the graph congruence on integral $H^1$ to lift
+the map to the connected pullback of $[m]$ along the
+Abel map. For the converse use the normalized Poincaré
+bundle and check the remaining degree on the source.}
+\hint{4}{Push the graph forward along each projection
+$X\times\prod E_i\to X\times E_j$. In the other direction
+intersect the pulled-back coordinate graphs. Their equations
+are regular successively.}
+\reading{For the definition of Chow motives and for
+composition, see \cite{t:mot,gen:fulton}. For comparison
+with the generic action of a rational map see
+\supp{cor:generic}. The corresponding minimum degree in
+characteristic $p$ is studied in \supp{ch:mindeg}.}

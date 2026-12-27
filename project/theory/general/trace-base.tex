@@ -1,0 +1,408 @@
+\section{Changing the polarization on the base of a finite map}
+\label{gen:tracebase}
+\roadmap{How does the bound change when the degree is measured by a varying big and nef class pulled back along a finite map?}{We transfer the mixed intersection to the norm bundle on a
+bounded base and count the possible numerical classes by
+packing disjoint balls in its divisor space. Within each
+class, uniform vanishing supplies a fixed auxiliary bundle.
+Polynomial interpolation and trace equations recover the
+maps without identifying line bundles that are only
+numerically equivalent.}
+
+On $\mathbb P^1\times\mathbb P^1$ put
+$A=\mathcal O(1,1)$ and $D=\mathcal O(1,n)$. Measuring
+$D$ against a fixed $A$ gives $(A\cdot D)^2=(n+1)^2$,
+whereas $D^2=2n$. Thus a bound expressed in terms of the
+fixed class alone can have the wrong order of growth even
+on a fixed smooth surface.
+Here we allow the measuring class to vary in the big and
+nef cone. The finite map need not belong to any bounded
+family of maps.
+
+Use the conventions for $Y,H,N,r,\mu,b_c$ in
+Section~\ref{gen:tracecurve}. Let $(P,A)$ range over a
+bounded collection of integral projective $k$-folds with
+ample globally generated line bundle, $k\ge1$, in the sense
+of Section~\ref{gen:tracebounded}. Fix $B_0\ge1$ and let
+\[
+        a:S\longrightarrow P
+\]
+be finite surjective, with $S$ integral and
+$B=\deg a\le B_0$. Assume that $P$ is normal or that
+$a$ is flat. More generally it suffices that $a$ be
+flat above an open $j:U\hookrightarrow P$ containing
+all codimension-one points and that
+$\mathcal O_P=j_*\mathcal O_U$.
+
+\begin{theorem}\label{gen:tracebasebound}
+For any big and nef real divisor class $D$ on $P$, put
+$d=D^k$, $L=a^*D$ and $b=L^k=Bd$. For $e\ge0$ set
+\[
+   \mathcal V_e=\{v:S\to Y\mid L^{k-1}v^*H\le e\},
+   \qquad
+   T=\frac{(D^{k-1}A+e)^k}{d^{\,k-1}}.
+\]
+Then $\mathcal V_e$ is open and closed in the mapping
+scheme and is of finite type. Uniformly in the field and
+the invertible coefficient prime,
+\[
+               \mu(\mathcal V_e),\ b_c(\mathcal V_e)
+                             \le \exp(O(T)),
+\]
+with constants depending only on the bounded collection,
+$B_0,N,r$. In particular if
+\[
+                D^{k-1}A\le c\,d,\qquad e\le\Lambda b ,
+\]
+both quantities are at most $C^b$ with $C$ now depending
+also on $c,\Lambda$. These statements hold for any open
+and closed part and include constant maps.
+\end{theorem}
+
+Taking $a$ to be the identity works on every integral
+member of the bounded collection. The condition on $D$
+in the second assertion holds with $c=1$ whenever
+$D-A$ is pseudoeffective. The proof below will only
+use this comparison of intersection numbers.
+
+\subsection{Counting integral nef classes}
+
+First we need to count the possible numerical classes of
+the norm bundles. A choice of a lattice basis could make
+the bound depend on the particular base variety. We use a
+norm defined by the ample class itself and prove that
+distinct integral classes have distance at least one.
+
+\begin{lemma}\label{gen:tracenefpacking}
+On an integral projective $k$-fold $P$ with ample line
+bundle $A$ and Picard number $\rho$, the number of
+numerical classes of nef line bundles $R$ satisfying
+$A^{k-1}R\le m$ is at most $(1+2m)^\rho$ for $m\ge0$.
+\end{lemma}
+\begin{proof}
+In $N^1(P)_{\mathbb R}$ use
+\[
+   \|x\|=\inf\{A^{k-1}(u+v)\mid x=u-v,\quad
+                                           u,v\text{ nef}\}.
+\]
+This is finite since the ample cone is open. It is
+symmetric, homogeneous and subadditive, and equals
+$A^{k-1}x$ on the nef cone. For $1\le j\le k$,
+nonnegativity of mixed products and the
+Khovanskii--Teissier inequalities give
+\[
+  |A^{k-j}x^j|\le A^{k-j}(u+v)^j
+     \le \frac{(A^{k-1}(u+v))^j}{(A^k)^{j-1}} .
+\]
+Take the infimum over decompositions of $x$.
+If $\|x\|=0$ all intersections on the left vanish.
+The same holds for integral $x$ with $\|x\|<1$, since
+the intersections are then integers of absolute value
+strictly less than one.
+Take $\epsilon>0$ small enough that $A+\epsilon x$ is
+ample. All its mixed intersections with $A$ equal
+$A^k$, so the equality theorem for big nef classes
+gives $A+\epsilon x=A$ numerically
+\cite[Corollary~6.3 and Theorem~6.13]{cor:ktcut}.
+For $k=1$ the assertion is immediate from degree.
+This proves definiteness and shows that distinct integral
+classes have distance at least one. The open balls of
+radius $1/2$ about the indicated classes are disjoint
+and contained in the ball of radius $m+1/2$. Comparing
+volumes proves the bound.
+\end{proof}
+
+In our bounded collection $\rho$ is uniformly bounded.
+Indeed any finite list of numerically independent
+line bundles can be tested on finitely many integral
+curves with degree matrix of full rank. Restricting
+first Chern classes to the normalizations of these
+curves proves independence in
+$H^2(P,\mathbb Q_\ell(1))$. These Betti numbers are
+uniformly bounded. For example, after choosing projective
+embeddings on finitely many pieces of the parameter
+spaces, stratify the ambient projective spaces into
+their usual affine cells. There are uniform bounds on
+the number of variables and degrees of defining
+equations on each cell. Apply
+\cite[Corollary~1.1.4]{cor:wz} and the compact support
+sequence.
+
+\subsection{Multipliers for a variable norm bundle}
+
+We next pass from a line bundle upstairs to its norm on
+the base. Two properties are needed. The norm transfers
+mixed intersection numbers exactly, and its adjugate gives
+a polynomial family of multipliers even on a nonreduced
+test scheme. We check both for the stated flatness and
+extension hypotheses.
+
+Write $M=v^*H$, $s=(s_i)$ for its coordinate tuple and
+$R=\operatorname{Nm}_a(M)$ on $P$. The norm construction in
+Section~\ref{cor:exactpowersection} works in the present
+generality, including on the product with any test
+scheme over the field. Indeed for normal $P$ the finite
+torsion-free algebra is locally free in codimension one
+and the extension hypothesis holds. In the flat case
+use $U=P$. In the general case the equality
+$\mathcal O_P=j_*\mathcal O_U$ persists after flat base
+change from the field. This extends the coefficients of the characteristic
+polynomials, computed on $U$, over the corresponding
+opens of $P$ after any such parameter change.
+The inverse image of $U$ is schematically dense
+upstairs, also after such base change. Above the local ring of a
+point downstairs, the finite algebra is semilocal, so
+$M$ is free there. Thus we may choose its trivializations
+above open sets downstairs. Computing determinants on
+$U$ and extending therefore defines the norm compatibly
+with test schemes. For a fixed line bundle $C$ on $P$,
+the norm of a variable section of $a^*C$ is a polynomial
+of degree $B$ with values in $H^0(P,C^B)$. This follows
+by applying the construction over the affine space of
+sections and checking homogeneity over $U$.
+
+On geometric fibres the projection formula reads
+\begin{equation}\label{gen:tracebasenorm}
+             E^{k-1}R=(a^*E)^{k-1} M
+                \qquad(E\in N^1(P)_{\mathbb R}).
+\end{equation}
+Indeed for very ample $E$ take a general complete
+intersection curve contained in $U$. The degree of the
+norm there is the difference of the Euler characteristics
+of $M$ and of the structure sheaf on its inverse image,
+by the finite flat determinant formula. This is the
+intersection on the right, including the multiplicities.
+In dimension one take the entire base curve. Scaling
+and polynomial continuation give the identity for all
+$E$.
+
+Use $\lambda(z)=\sum_{i=0}^N z^i X_i$ and $q=NB+1$ as
+in Section~\ref{gen:traceprojection}, and fix $q$
+distinct scalars $z_\gamma$, $1\le\gamma\le q$.
+Put $\lambda_\gamma=\lambda(z_\gamma)$. The sections
+\[
+          Q(z)=\operatorname{Nm}_a(\lambda(z)(s)),\qquad
+          Q_\gamma=Q(z_\gamma)
+\]
+form a polynomial of degree at most $NB$ and its values.
+The $Q_\gamma$ generate $R$ by avoidance on each finite
+fibre. We also have a polynomial of sections
+\begin{equation}\label{gen:tracebaseadj}
+  J(z)\in H^0(S,a^*R\otimes M^{-1})[z],\qquad
+  J(z)\lambda(z)(s)=a^*Q(z),\quad \deg J\le N(B-1).
+\end{equation}
+Here and below the spaces are taken on the corresponding
+products when working over a test scheme. In a local
+frame the characteristic polynomial identity gives
+$J(z)$, homogeneous of degree $B-1$ in the input
+section. To check uniqueness, the coefficients of
+$\lambda(z)(s)$ generate the unit ideal. A polynomial
+with this property is a nonzerodivisor over any ring.
+Indeed if an annihilator of least degree were nonzero,
+multiplication by the leading coefficient of the given
+polynomial would yield an annihilator of smaller degree
+or zero. It must be zero. Descending through the
+coefficients then shows that all kill this annihilator,
+a contradiction. Thus the local polynomials glue and
+the identities hold even over nonreduced test schemes.
+
+It remains to bound the degree with respect to $A$,
+even though the original constraint involves $D$. The
+sections $Q_\gamma$ show that $R$ is nef. By
+\eqref{gen:tracebasenorm}, $D^{k-1}R\le e$ on
+$\mathcal V_e$. The mixed inequalities now give
+\[
+  A^{k-1}R\le(A+R)^k
+    \le\frac{(D^{k-1}(A+R))^k}{d^{\,k-1}}\le T .
+\]
+In particular $T\ge A^k\ge1$. The ample generated bundle
+$a^*A$ measures the degree $A^{k-1}R$. This gives
+finite type by Theorem~\ref{cor:normall}, since the
+numerical class of $M$ is locally constant in the
+mapping scheme. Likewise the numerical class of $R$
+cuts out open and closed parts. By
+Lemma~\ref{gen:tracenefpacking} there are at most
+$(1+2T)^\rho$ such parts.
+
+\subsection{One affine presentation for each numerical class}
+
+Once the numerical class of $R$ is fixed, a single auxiliary
+bundle gives the required vanishings. The actual norm bundle
+can still vary. To use one affine coordinate space we will
+retain products of the unknown sections in which that
+variation cancels.
+
+Fix a nonempty part $\mathcal F$ and let $R_0$ be one
+of its norm bundles. Choose a uniform $t\ge1$ by
+Theorem~\ref{gen:fibrefujita} for $\mathcal O_P$ and set
+\[
+               C=A^t\otimes R_0^{k+1}.
+\]
+For all $R$ on this part,
+$H^i(P,C\otimes R^{-j})=0$ for $i>0$ and
+$1\le j\le k+1$, since $R_0^{k+1}R^{-j}$ is nef.
+The ample bundle $C$ is generated. Choose $k+1$
+generators $t_l$ of $C$, $0\le l\le k$.
+Consider the choices
+\begin{equation}\label{gen:tracebasecert}
+  h_{l\beta}\in H^0(P,C\otimes R^{-1}),\qquad
+        \sum_{\beta=1}^q h_{l\beta} Q_\beta=t_l .
+\end{equation}
+They form a vector bundle torsor over $\mathcal F$.
+Indeed cohomology and base change apply to the indicated
+spaces of sections, and multiplication by the list
+$(Q_\beta)$ surjects by the Koszul argument of
+Corollary~\ref{gen:tracekoszul}. The kernel is a vector
+bundle. For each $l$ the inverse image of the fixed section
+$t_l$ is a torsor under that kernel.
+
+We present this torsor without choosing any identification
+between $R$ and $R_0$. Use affine coordinates
+\[
+ \begin{aligned}
+       U_{l\beta\gamma}&\in H^0(P,C),\\
+       Z_{l\beta}(z)&\in H^0(S,a^*C)^{N+1}[z],
+                   \qquad \deg Z_{l\beta}\le N(B-1).
+ \end{aligned}
+\]
+Their intended meanings are
+\begin{equation}\label{gen:tracebaseproducts}
+  U_{l\beta\gamma}=h_{l\beta}Q_\gamma,\qquad
+  Z_{l\beta}(z)=(a^*h_{l\beta})J(z)s .
+\end{equation}
+Call $Z_{l\beta}(z_\gamma)$ the evaluated rows.
+Impose the following equations.
+\begin{enumerate}
+\item Require $\sum_\beta U_{l\beta\beta}=t_l$
+and $\lambda_\gamma(Z_{l\beta}(z_\gamma))=a^*U_{l\beta\gamma}$.
+\item Require all cross minors of the evaluated rows
+to vanish and impose the equations of $Y$ on each row.
+\item For a linear combination $W$ of all evaluated
+rows with indeterminate scalar coefficients, impose
+\begin{equation}\label{gen:tracebasetest}
+ U_{l\beta\gamma}\operatorname{Nm}_a(\lambda_\delta(W))
+    = U_{l\beta\delta}\operatorname{Nm}_a(\lambda_\gamma(W))
+\end{equation}
+for all indices. Compare all coefficients in the
+indeterminates and in a basis of $H^0(P,C^{B+1})$.
+\end{enumerate}
+These equations define a closed affine scheme. The first
+two groups give a map to the mapping scheme. Indeed
+the entries of the evaluated rows generate $a^*C$ by
+the traces, so the rows glue to a map $v$ as in
+Theorem~\ref{gen:tracecriterion}.
+
+\begin{lemma}\label{gen:tracebasetorsor}
+Formula~\eqref{gen:tracebaseproducts} identifies the
+torsor \eqref{gen:tracebasecert} with the open and
+closed part of this affine scheme lying over $\mathcal F$.
+\end{lemma}
+\begin{proof}
+Products as indicated satisfy the equations since every
+$W$ is of the form $w s$ and the norm is multiplicative.
+Conversely, over any test scheme take the recovered map
+with its coordinate tuple $s$. All evaluated rows are
+multiples of $s$, uniquely by generation, hence so is
+$W$. In a neighbourhood of any point downstairs one
+can choose scalar coefficients for $W$ so that its
+multiplier $w$ generates $a^*C\otimes M^{-1}$ over
+that neighbourhood. Indeed the row multipliers generate
+this bundle, and avoiding zero at the finitely many
+geometric points over the given point excludes finitely
+many proper linear subspaces. One may use coefficients
+from the infinite ground field. Shrink by finiteness.
+
+For this $W$ the norm of $w$ is invertible locally,
+so \eqref{gen:tracebasetest} implies
+$U_{l\beta\gamma}Q_\delta=U_{l\beta\delta}Q_\gamma$.
+On an open where a particular $Q_\gamma$ generates, these
+relations determine $h_{l\beta}$ by division by $Q_\gamma$.
+The quotients agree on overlaps and give
+unique global $h_{l\beta}$ with
+$U_{l\beta\gamma}=h_{l\beta}Q_\gamma$. The traces
+give \eqref{gen:tracebasecert}.
+
+Interpolation at the $q$ scalars now gives
+\[
+      Z_{l\beta}(z)=w_{l\beta}(z)s,\qquad
+      \lambda(z)(Z_{l\beta}(z))=a^*(h_{l\beta}Q(z)).
+\]
+For the first assertion interpolate the unique
+multipliers, since $\deg Z_{l\beta}<q$. For the second,
+both sides have degree at most $NB=q-1$. The Vandermonde
+determinant is a unit on every test scheme, since the
+chosen scalars are distinct in the ground field. Cancelling
+$\lambda(z)(s)$ as in \eqref{gen:tracebaseadj}
+gives $w_{l\beta}(z)=(a^*h_{l\beta})J(z)$, which
+recovers the products. All constructions commute with
+base change and hence give the claimed isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gen:tracebasebound}]
+The mixed inequalities give
+\[
+          C^k\le\frac{(D^{k-1}C)^k}{d^{\,k-1}}
+                     \le\max(t,k+1)^k T .
+\]
+By the degree estimate for a nondegenerate projective
+image, $h^0(P,C)\le C^k+k$ and
+$h^0(S,a^*C)\le BC^k+k$. Thus the affine presentation
+uses at most
+\[
+  (k+1)q^2(C^k+k)
+  +(k+1)q(N+1)(N(B-1)+1)(BC^k+k)=O(T)
+\]
+variables. The equations have degree at most
+$\max(r,B+1)$. Apply Lemma~\ref{cor:bezlength} and
+\cite[Corollary~1.1.4]{cor:wz}, using the torsor
+isomorphism of Lemma~\ref{gen:tracebasetorsor}.
+As before the torsor preserves both quantities.
+The number $(1+2T)^\rho$ of possible numerical classes
+can be absorbed in $\exp(O(T))$. Under the final
+hypotheses $T\le(c+\Lambda B_0)^k d$, proving the
+second assertion.
+\end{proof}
+
+On a product of curves, finite pencils of bounded degree
+supply a common base even if the factor genera are
+unbounded. Rounding the measuring class up to the pullback
+of an integral class on that base changes the estimate by
+a controlled factor.
+
+\begin{corollary}\label{gen:traceproductpencils}
+Let $S=\prod_{i=1}^k C_i$ for integral projective
+curves admitting finite maps to $\mathbb P^1$ of
+degrees $\gamma_i\le\gamma$. Suppose $L$ is numerically
+an exterior product of line bundles of arbitrary
+positive degrees $d_i$. Set $b=L^k$. For the whole
+scheme of maps satisfying $L^{k-1}v^*H\le\Lambda b$,
+\[
+                 \mu,\ b_c\le C^b
+\]
+with $C$ depending only on $k,N,r,\gamma,\Lambda$.
+There is no condition on the numerical decomposition
+of $v^*H$ or on the genera of the curves.
+\end{corollary}
+\begin{proof}
+Take $P=(\mathbb P^1)^k$ with $A=\mathcal O(1,\ldots,1)$
+and use the product of the given maps for $a$. Its degree
+is at most $\gamma^k$. Let $D$ have multidegrees
+$\lceil d_i/\gamma_i\rceil$ and set $L'=a^*D$.
+Then $D-A$, $L'-L$ and $\gamma L-L'$ are nef, because
+$d_i\le\gamma_i\lceil d_i/\gamma_i\rceil\le\gamma d_i$
+in each coordinate. Intersecting the differences with
+products of nef classes gives
+\[
+    b\le (L')^k\le\gamma^k b,\qquad
+    (L')^{k-1}v^*H\le\gamma^{k-1}\Lambda (L')^k
+\]
+for all the maps in question. They form an open and
+closed part of the scheme bounded by
+Theorem~\ref{gen:tracebasebound} for $L'$.
+\end{proof}
+
+This result complements the product estimates of
+Section~\ref{gen:tracecover}. A bound on the degrees
+of the pencils handles all numerical classes at once.
+For curves with no such bound the exterior product
+hypothesis on the pullback in those estimates retains
+its use.

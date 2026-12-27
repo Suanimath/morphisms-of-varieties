@@ -1,0 +1,880 @@
+\section{Variation over the rational quotient}
+\label{gen:mrc}
+\roadmap{Which variations of a surjective map remain visible after
+projection to a base not covered by rational curves?}{We work with rational projections on normal complex projective
+varieties, so that the indeterminacy of a projection does not
+force a change of target. The normalized trace separates
+infinitesimal motion along the rationally connected fibres
+from motion coming from automorphisms. On reduced components
+we represent the latter by abelian varieties and determine how
+their parameters compose.}
+
+A projective variety $Y$ covered by rational curves can still
+carry a family of maps to a non-uniruled variety. For example,
+projection $Y=A\times\mathbb P^1\to A$ to an abelian variety
+detects translations of $A$ and forgets changes in the second
+coordinate. A general rational projection has an indeterminacy
+locus. We will resolve it only for calculations that require a
+smooth model. The maps we classify must still be everywhere
+defined on the original source.
+
+\subsection{Simultaneous projections}
+
+To handle several projections at once we begin with the
+rational quotient, through which every one of them factors.
+We then determine the subgroup of automorphisms whose motion
+is invisible under all the projections.
+
+For a normal projective $V$ write $m_V:V\dashrightarrow Q_V$
+for the maximal rationally connected fibration (MRC fibration)
+of a resolution, with a smooth projective model of its base.
+This convention for singular varieties is explained in
+\cite[Proposition~2.8 and Remark~2.9]{gen:kp}. The base is
+non-uniruled by Graber, Harris and Starr
+\cite[Corollary~1.4]{gen:ghs}. Every dominant rational map to
+a non-uniruled projective variety factors rationally through
+$m_V$. Indeed, a nonconstant restriction to the general rationally
+connected fibre would give rational curves through general points
+of the target. The geometric generic fibre is integral, so
+constancy gives factorization. In particular every dominant
+rational map of varieties induces a dominant rational map of
+their MRC bases, uniquely up to the choices of models.
+
+Fix finitely many dominant rational maps
+\[
+              \rho_i:Y\dashrightarrow B_i,\qquad 1\leq i\leq s,
+\]
+with $B_i$ smooth projective and non-uniruled. For a finite
+quasi-\'etale cover $\beta:Z\to Y$ write $r_i=\rho_i\beta$ and put
+\[
+ \begin{aligned}
+    K_Z(\mathbf r)
+       &=\{b\in G_Z\mid r_i b=r_i\ \text{for every }i\},\\
+    D_Z(\mathbf r)&=G_Z/K_Z(\mathbf r),
+       \qquad G_Z=\operatorname{Aut}^0(Z).
+ \end{aligned}
+\]
+The stabilizer is closed. Failure of equality is detected by
+evaluation at a point where the two values exist and differ,
+an open condition on $b$. The connected affine part of $G_Z$
+acts trivially on all the $r_i$, since its orbits are dominated
+by rational varieties and their images cannot sweep a
+non-uniruled target by rational curves. Thus $K_Z(\mathbf r)$
+is normal and $D_Z(\mathbf r)$ is an abelian variety by
+Chevalley's theorem. Indeed the stabilizer contains the connected affine part,
+so it is the inverse image of a subgroup of the abelian quotient.
+This argument also explains why a disconnected kernel causes no
+problem. When $\mathbf r=m_Z$, the Albanese map factors rationally
+through $m_Z$, so that
+\[
+     K_Z(m_Z)\subseteq\ker\ell_Z,\qquad
+                     D_Z(m_Z)\longrightarrow A_Z
+              \quad\text{is an isogeny}.
+\]
+Here we use the affineness of $\ker\ell_Z$ from
+\cite[Theorem~2]{gen:brion}. For a quasi-\'etale cover we do
+not need to identify $m_Y\beta$ with $m_Z$.
+
+Call a finite surjection $a:S\to Z$ \emph{primitive} when it has
+no nontrivial intermediate quasi-\'etale cover of $Z$. Source
+and target are normal projective. In the factorization
+$u=\beta a$ of Theorem~\ref{gen:etale-torsor}, the map $a$ and
+all the maps in its connected component are primitive.
+
+\begin{lemma}\label{gen:mrc-vertical}
+Let $h$ be primitive of degree $e$ and let $v$ be a tangent vector
+to its morphism scheme. Write $v_0=e^{-1}\operatorname{Tr}_h(v)$
+for the normalized trace vector field on $Z$. For any dominant
+rational map $r:Z\dashrightarrow B$ to a smooth non-uniruled
+projective variety, on the inverse image of the regular domain
+of $r$ one has
+\[
+                     dr(v)=h^*(dr(v_0)).
+\]
+In particular the rational maps $rh$ are constant as $h$ varies
+over any connected reduced subvariety of a fibre of $t_a$ in
+$\mathcal H_a$.
+\end{lemma}
+
+\begin{proof}
+We recall the infinitesimal argument of Kebekus and Peternell
+\cite[Corollary~4.2, Fact~2.15 and \S\S6.C--6.D]{gen:kp}.
+Over a smooth open set with complement of codimension at least
+two the map $h$ is finite flat. The trace-free part of $v$ is
+there a sheaf homomorphism
+\[
+       (h_*\mathcal O_S/\mathcal O_Z)^\vee\longrightarrow T_Z.
+\]
+Primitivity is used at precisely this point. The dual of the
+trace-free summand restricts to an ample bundle on a sufficiently
+general complete intersection curve. Such a curve misses the
+codimension-two exceptional sets where local freeness could fail. A nonzero image
+is ample there and is consequently vertical for $m_Z$ by the
+positivity criterion cited above. Thus $dr$ kills that image
+generically. Equality extends over the domain in the statement
+as both sides are regular sections of the same vector bundle.
+
+The derivative of $t_a$ at $h$ takes $v$ to
+$d(\ell_Z)_1(v_0)$, as in Theorem~\ref{gen:alb-affine}. If it
+vanishes, $v_0$ belongs to the Lie algebra of the connected
+affine part of $G_Z$ and hence $dr(v_0)=0$. On any irreducible
+piece of the reduced family, evaluate at a fixed point of $S$
+where this is defined on a nonempty open set of the parameter
+space. The resulting map has zero differential on the smooth
+locus of that open set and is constant in characteristic zero.
+For two members in that irreducible piece, take points of
+$S$ in their common dense domain. The open parameter set on which
+evaluation at any such point is defined contains both members. Equality there proves equality as rational maps, including
+for special members. Connectedness joins the irreducible pieces.
+\end{proof}
+
+\begin{theorem}\label{gen:mrc-variation}
+Let $u:S\to Y$ be a finite surjection of normal projective varieties
+and write $u=\beta a$ as above. There is a surjective morphism
+\[
+     \delta_{\rho,u}:
+       (\mathcal H_u)_{\rm red}\longrightarrow D_Z(\mathbf r)
+\]
+sending $u$ to the origin. Its value at $g$ is the unique class
+of $b\in G_Z$ such that
+\[
+                 \rho_i g=r_i b a\quad\text{for all }i.
+\]
+Consequently equality of the rational projections of two members
+is represented on the reduction by a closed equivalence relation.
+After pullback to $(\mathcal H_a)_{\rm red}$ the displayed
+morphism is $G_Z$-equivariant and becomes a product after base
+change by $G_Z\to D_Z(\mathbf r)$. All assertions apply to a
+surjective morphism from a normal proper source by using the
+finite part of its Stein factorization.
+\end{theorem}
+
+\begin{proof}
+Let $F$ be the reduced zero fibre of $t_a$ and $F_0$ its
+connected component containing $a$. By Theorem~\ref{gen:alb-affine}
+on reductions, the map
+\[
+          G_Z\times F\longrightarrow(\mathcal H_a)_{\rm red},
+                  \qquad (b,h)\longmapsto bh
+\]
+is the base change of the smooth surjection $\ell_Z:G_Z\to A_Z$.
+The kernel of $\ell_Z$ permutes the connected components of $F$
+transitively. Otherwise their orbits would give disjoint nonempty
+open pieces partitioning the connected base. Hence the restriction
+to $G_Z\times F_0$ is still smooth and surjective.
+
+Apply Lemma~\ref{gen:mrc-vertical} to each of the projections
+$r_i b$, for each fixed $b$. It gives $r_i b h=r_i b a$ for
+$h\in F_0$. The class of $b$ is unique by dominance of $a$ and
+the definition of the stabilizer. The morphism $(b,h)\mapsto[b]$
+therefore descends to $(\mathcal H_a)_{\rm red}$ by smooth descent.
+For clarity, the two maps agree on closed points of the overlap,
+which is reduced by smoothness over a reduced base. Equivariance
+is immediate. The same multiplication and inverse as in
+Theorem~\ref{gen:alb-affine} give the product description.
+
+Finally the value depends only on $\beta b h$, since it is
+characterized by the displayed rational equalities. The finite
+\'etale quotient of Theorem~\ref{gen:etale-torsor} gives the
+required descent. Surjectivity follows by taking $\beta b a$
+for all $b$. The relation is the inverse image of the diagonal
+of an abelian variety. The assertion for proper sources follows
+from Theorem~\ref{gen:stein}.
+\end{proof}
+
+Kebekus and Peternell study deformation modulo variation along the
+rational quotient in \cite[\S6]{gen:kp}. The construction here
+uses their infinitesimal calculation to represent equality of an
+arbitrary finite collection of rational projections by a map to an
+abelian quotient. It requires no splitting of the connected
+automorphism group. The conclusion concerns reduced families.
+An infinitesimal extension of equality of rational projections
+would require a separate argument.
+
+\subsection{A bound from the canonical class of the base}
+
+How large can the abelian variety of projected maps be?
+We will use the determinant of the differential of the universal
+family to find abelian directions in the base. On slices in
+those directions, the canonical line bundle will become trivial.
+
+Consider an arbitrary dominant rational map
+$r:Z\dashrightarrow B$ from a normal projective variety. In
+particular it applies to every cover in
+Theorem~\ref{gen:mrc-variation}. A tuple reduces to this case
+by taking a smooth projective model of the closure of the joint
+image. This model is non-uniruled, since a rational curve through
+a very general point would be contracted by every projection, and
+the joint map on the model is birational onto its image.
+
+\begin{theorem}\label{gen:mrc-bound}
+Let $B$ be smooth projective non-uniruled of dimension $m$, let
+$D=D_Z(r)$ and put $d=\dim D$. Then
+\[
+          d\leq m,\qquad
+          h^0(B,kK_B+H)=O_H(k^{m-d})
+            \quad(k\to\infty)
+\]
+for every fixed line bundle $H$ on $B$. In particular
+$d\leq m-\kappa(B)$ when $\kappa(B)\geq0$.
+There exists a smooth projective variety $P$ of dimension $m-d$
+with a dominant generically finite rational map
+$D\times P\dashrightarrow B$.
+\end{theorem}
+
+\begin{proof}
+Let $\widetilde Z\to Z$ be a projective resolution. The family
+$(b,z)\mapsto r(bz)$ descends rationally to
+\[
+                       R:D\times\widetilde Z\dashrightarrow B,
+\]
+since it is constant on the cosets of $K_Z(r)$. More explicitly,
+pullback of rational functions is invariant under this subgroup
+and therefore belongs to the function field of the geometric
+quotient. For any dominant rational map between smooth projective
+varieties write $R^\#L$ for pullback of a line bundle on the open
+domain followed by extension across codimension at least two.
+This is also pullback on a resolution of the graph followed by
+divisorial pushforward. In particular it preserves
+pseudo-effectivity. Set $L=R^\#K_B$, which is pseudo-effective
+by \cite[Theorem~2.6]{gen:bdpp}. The determinant of the differential
+extends to a nonzero bundle map
+\[
+              L\longrightarrow\Omega^m_{D\times\widetilde Z}.
+\]
+
+Restrict to $D\times\{z\}$ for very general $z$. The restriction
+of $L$ is pseudo-effective, as one sees by restricting a sequence
+of effective real divisors approximating its class. The ambient
+bundle of $m$-forms restricts to a trivial vector bundle, and the
+map is still nonzero. A nonzero component gives an effective
+divisor in the inverse of the restricted line bundle. Its degree
+against an ample class has to vanish, so the divisor is zero.
+Thus $L$ is trivial on the slice. In the translation-invariant
+frame for the forms on $D$ and a fixed frame at $z$ on
+$\widetilde Z$, each coefficient of the determinant form is
+a regular function on the complete variety $D$. The determinant
+is therefore a nonzero constant vector. The kernel of $dR$ in the $D$ directions is consequently a
+constant subspace $V_z\subseteq\operatorname{Lie}D$ on the
+dense domain of the slice. Indeed it is the annihilator there
+of the determinant form under contraction with vectors in
+$\operatorname{Lie}D$.
+
+The subspace $V_z$ is the Lie algebra of the translation
+stabilizer of the rational map $R(-,z)$. A vector in the kernel
+integrates locally to translations preserving the map on its
+domain, hence preserving it rationally by analytic continuation.
+The converse follows by differentiation. These stabilizers are
+closed by the evaluation argument above. The abelian subvarieties
+of $D$ are countable, being determined by rational subspaces of
+$H_1(D,\mathbb Q)$. If the general kernel were positive
+dimensional, a fixed positive dimensional abelian subvariety
+would stabilize the map on a dense set of slices. Indeed the
+very general points of an irreducible complex variety cannot be
+covered by countably many proper closed subsets. The subgroup
+would then stabilize $R$ rationally, contrary to the definition
+of $D$. To see the last implication, lift a stabilizing
+translation to $b\in G_Z$. For a general $c\in G_Z$ the equality
+$rbc=rc$ as rational maps gives $rb=r$. This proves generic
+injectivity of $dR$ in the $D$ directions and $d\leq m$.
+
+At a general point of maximal rank choose a transverse smooth
+complete intersection $P\subseteq\widetilde Z$ of dimension
+$m-d$ so that $R|_{D\times P}$ has maximal rank there. This
+is possible by the tangent separation of very ample systems
+and Bertini, with a point used for dimension zero. Denote the
+resulting generically finite rational map by $R_P$. The same
+determinant argument on $D\times P$ shows that $R_P^\# K_B$
+is trivial on very general $D$-slices. By the Picard variety
+and the see-saw principle it is pulled back from a line bundle
+$L_P$ on $P$. For $\pi:D\times P\to P$ pullback of sections
+therefore gives injections
+\[
+ H^0(B,kK_B+H)
+   \lhook\joinrel\longrightarrow
+ H^0\big(P,L_P^{\otimes k}\otimes\pi_*(R_P^\#H)\big).
+\]
+The sheaf multiplying $L_P^{\otimes k}$ is fixed and torsion
+free. Replacing $L_P$ by a sufficiently ample twist bounds the
+right side by a Hilbert polynomial of degree at most $m-d$.
+\end{proof}
+
+When $B$ is of general type, every connected component has
+constant projected rational map, even in the presence of
+indeterminacy. Consequently a fixed numerical pullback fibre
+of surjections to any normal projective $Y$ induces only finitely
+many maps to each such base. For a general non-uniruled base
+the same finiteness holds after allowing the explicitly
+parametrized abelian families in
+Theorem~\ref{gen:mrc-variation}.
+
+\subsection{One cover for all non-uniruled projections}
+
+We now seek one finite group that records all possible
+variations, without first choosing the source, the degree,
+or the projections. For a uniruled variety the connected
+automorphism group may be far from complete. We therefore
+maximize only its abelian quotient along finite covers.
+
+Write $C_V=G_V/(G_V)_{\rm aff}$ for the maximal abelian variety
+quotient of the connected automorphism group of a normal
+projective variety $V$. It maps isogenously to $A_V$. For a
+cover $V\to Y$ and fixed projections $\rho$ as above,
+write $D_V$ for the quotient defined using their composites
+with $V\to Y$.
+
+\begin{theorem}\label{gen:mrc-spectrum}
+For each normal projective $Y$ of positive dimension there is a
+unique connected quasi-\'etale Galois cover $p_*:W_*\to Y$ up
+to isomorphism over $Y$ maximizing $\dim C_W$ among connected
+quasi-\'etale covers and having faithful deck action on
+$\operatorname{Lie} C_{W_*}$. Write $J_*=\operatorname{Gal}(W_*/Y)$.
+This single cover works simultaneously for all finite collections
+$\rho$, all normal sources and all finite surjections
+$u:S\to Y$. With $Z$ the maximal intermediate cover of $u$ and
+$L_u$ the monodromy image of $\pi_1(u^{-1}Y_{\rm reg})$ in $J_*$,
+one has
+\[
+        D_Z\simeq (D_{W_*}^{L_u})^0,\qquad
+        D_Y\simeq (D_{W_*}^{J_*})^0 .
+\]
+These identifications place $D_Y$ inside $D_Z$ and
+\[
+        0\leq\dim D_Z-\dim D_Y\leq q(Z)-q(Y)\leq q(S)-q(Y).
+\]
+The subgroup $D_Y$ parametrizes exactly the variation obtained
+by postcomposing $u$ with $G_Y$. For fixed degree $e$, every
+subgroup $L\leq J_*$ with $[J_*:L]\mid e$ occurs up to conjugacy,
+and these are all possibilities. Thus the description gives
+simultaneous dimension spectra for arbitrarily many projections.
+\end{theorem}
+
+\begin{proof}
+Let $p:W\to V$ be a quasi-\'etale Galois cover over $Y$ with
+group $H$. The lifting argument of
+Theorem~\ref{gen:component-norm}, which only used normality and
+quasi-\'etaleness, gives a surjective homomorphism with finite
+kernel
+\[
+                     E=(G_W^H)^0\longrightarrow G_V .
+\]
+Here $H$ acts by conjugation. The map $E\to(C_W^H)^0$ is
+surjective by averaging on Lie algebras, since the tangent
+map $G_W\to C_W$ is surjective and $H$ is finite. Its kernel
+is affine as a subgroup of $(G_W)_{\rm aff}$. The connected
+affine part of $E$ is also the inverse image up to components
+of $(G_V)_{\rm aff}$, since the map to $G_V$ is finite.
+Thus
+\[
+                 \operatorname{Lie} C_V
+                  \simeq(\operatorname{Lie} C_W)^H .
+\]
+This identification is equivariant for deck transformations
+whenever $V\to Y$ and $W\to Y$ are both Galois.
+
+For the projected maps we can improve the tangent-space
+identity to an isomorphism of abelian varieties. The subgroup
+defining $D_W$ is invariant under $H$, since the projections
+factor rationally through $Y$. The map
+$E\to(D_W^H)^0$ is again surjective by averaging. If $b\in E$
+induces $c\in G_V$, then $b$ fixes all the projections on $W$
+if and only if $c$ fixes all those on $V$, by surjectivity of
+$p$. In particular the kernel of $E\to G_V$ is killed, and
+we obtain an actual isomorphism
+\[
+                              D_V\simeq (D_W^H)^0.
+\]
+It sends a target automorphism class to the class of any lift
+in $E$. These assertions also apply when $H$ is a subgroup of
+the deck group of $W\to Y$ and $V=W/H$.
+
+We have $\dim C_W=\dim A_W\leq\dim W$, since the Albanese
+image contains translates of $A_W$. The preceding Lie algebra
+identity permits the maximizing and common refinement argument
+of Theorem~\ref{gen:degree-independent} for $C_W$. Namely on
+any further Galois refinement the relative deck group fixes the
+whole Lie algebra, the representations agree after inflation,
+and dividing by the kernel gives the unique $W_*$. On a
+refinement dominating both $W_*$ and $Z$ the relative deck
+group over $W_*$ therefore acts trivially on the quotient
+abelian variety $D_W$. The preceding isomorphism identifies
+$D_{W_*}$ with $D_W$ equivariantly. Taking the connected
+fixed subgroup for the subgroup defining $Z$ gives exactly
+$D_Z$, since its image in $J_*$ is $L_u$ by the monodromy
+argument of Theorem~\ref{gen:degree-independent}. Taking the
+full group gives $D_Y$. In particular any target translation
+class lifts to the indicated subgroup and conversely.
+The divisibility and realization argument there uses only
+a quasi-\'etale cover and the totally ramified cyclic extension
+of an intermediate field, so it applies here without change.
+
+Finally compare the two fixed subspaces in the quotient
+$\operatorname{Lie} C_W\to\operatorname{Lie} D_W$ on this
+common refinement. Exactness of invariants in characteristic
+zero bounds their dimension difference by
+$\dim C_Z-\dim C_Y$. The induced homomorphism
+$\beta_*:\operatorname{Alb}(Z)\to\operatorname{Alb}(Y)$ is
+surjective and carries $A_Z$ onto $A_Y$. Indeed
+$t_\beta(\beta b)=\beta_*\ell_Z(b)$ belongs to $A_Y$ by
+Theorem~\ref{gen:alb-affine}, and all target automorphisms
+lift in a connected family on a Galois refinement and descend
+to $Z$. Thus $\dim C_Z-\dim C_Y\leq q(Z)-q(Y)$. The last
+inequality follows from injectivity up to finite kernel on
+$\operatorname{Pic}^0$.
+\end{proof}
+
+\begin{corollary}\label{gen:mrc-affine}
+Suppose the projections include $m_Y$. The map
+\[
+    (\bar p_u,\delta_{\rho,u}):
+       (\mathcal H_u)_{\rm red}\longrightarrow B_u\times D_Z
+\]
+is affine. If $q(Z)=q(Y)$, all variation of the projections
+is obtained by postcomposition on the target. If in addition
+$q(S)=q(Y)$, the map to $D_Y$ is an affine surjection.
+\end{corollary}
+\begin{proof}
+The composite $\beta_*\ell_Z:G_Z\to A_Y$ factors through $D_Z$
+because the Albanese map factors rationally through $m_Y$.
+The resulting map $D_Z\to A_Y$ takes
+$\delta_{\rho,u}(g)$ to $t_u(g)$ by evaluation on
+a common dense open set. Apply Theorem~\ref{gen:alb-affine}
+and the closed graph argument. Equal irregularities give
+$D_Y=D_Z$ by Theorem~\ref{gen:mrc-spectrum}, and $B_u=0$
+when $q(S)=q(Y)$.
+\end{proof}
+
+\subsection{Composition in every dimension}
+
+A composite can have more intermediate covers than either
+factor. Consequently its abelian parameters need not live in
+either of the original parameter spaces. We will construct two
+homomorphisms into the parameter space of the composite and
+show that their sum records the whole projected motion.
+
+For a surjection $f:X\to Y$ of normal projective varieties write
+$S_f$ for its Stein space and $\beta_f:Z_f\to Y$ for its
+maximal intermediate quasi-\'etale cover. Use the abbreviations
+\[
+      D_f=D_{Z_f}(m_Y\beta_f),\qquad
+      H_f=(\mathcal H_f)_{\rm red},\qquad
+      \delta_f=\delta_{m_Y,f}:H_f\to D_f .
+\]
+Here $\mathcal H_f$ denotes the component on the original source,
+identified with the component on $S_f$. For the identity of $Y$
+we write $D(Y)=D_Y(m_Y)$.
+
+\begin{theorem}\label{gen:mrc-composition}
+The morphism $\delta_f$ is faithfully flat with geometrically
+reduced fibres. For arbitrary surjections
+$W\xrightarrow{g}X\xrightarrow{f}Y$ there are unique homomorphisms
+of abelian varieties
+\[
+       i_{f,g}:D_f\longrightarrow D_{fg},\qquad
+       j_{f,g}:D_g\longrightarrow D_{fg}
+\]
+satisfying
+\[
+       \delta_{fg}(hk)
+          =i_{f,g}\delta_f(h)+j_{f,g}\delta_g(k)
+                  \quad(h\in H_f,\ k\in H_g).
+\]
+The first is a closed immersion. The image of the second is
+isomorphic to the quotient of $D_g$ for observation by $m_Y f$
+instead of $m_X$. These homomorphisms satisfy the associativity
+identities obtained by expanding either parenthesization of a
+triple composition. All statements remain valid if $m_Y$ is
+replaced by any fixed finite tuple of non-uniruled projections
+on $Y$, keeping $m_X$ on $X$.
+\end{theorem}
+
+\begin{proof}
+After the finite \'etale surjection supplied by
+Theorem~\ref{gen:etale-torsor} and the smooth base change by
+$G_{Z_f}\to D_f$ the map is a product projection by
+Theorem~\ref{gen:mrc-variation}. Write the product over $G_{Z_f}$ as $G_{Z_f}\times F$.
+It is reduced since the starting space is reduced and the
+changes are smooth. Faithfully flat projection to $F$ shows
+that $F$ is reduced. Over $\mathbb C$ it is then geometrically
+reduced, so the product projection has geometrically reduced
+fibres over every point. Flatness and geometric reducedness of
+fibres descend, proving the first assertion.
+
+The composite $H_f\times H_g\to H_{fg}\to D_{fg}$ is constant on
+the fibres of $\delta_f\times\delta_g$. In fact $m_Y h$ determines
+$m_Y hk$ for fixed $k$, and for fixed $h$ the rational map
+$m_Y h$ factors through $m_X$. Thus $m_X k$ suffices in the
+second variable. This reasoning on closed points gives equality
+of morphisms on the descent overlap. That overlap is reduced
+because it is flat with geometrically reduced fibres over a
+reduced scheme. Faithfully flat descent gives a morphism
+$D_f\times D_g\to D_{fg}$ sending the origin to the origin.
+By rigidity of abelian varieties it is a homomorphism, proving
+the formula and uniqueness.
+
+Equality after precomposition by $g$ detects equality of rational
+maps by dominance of $g$. This proves injectivity of the first
+homomorphism and hence the closed immersion assertion in
+characteristic zero. For the second, $m_Y f k$ is precisely the
+observation of $k$ by $m_Y f$. Its parameter quotient is
+$D_{Z_g}(m_Y f\beta_g)$, a quotient of $D_g$ by rational
+factorization. The fibres agree with those of $j_{f,g}$, which
+identifies the image. Associativity follows by surjectivity of
+the displacements and associativity of actual composition.
+The proof uses only dominance and non-uniruledness of the
+projected targets.
+\end{proof}
+
+Thus the abelian parameter may belong to an arrow, even when
+it cannot be recovered from the target alone. There are useful
+criteria for when the latter suffices.
+
+\begin{proposition}\label{gen:mrc-defect}
+Put
+\[
+   \epsilon(f)=q(S_f)-q(Y),\qquad \eta(f)=q(Z_f)-q(Y).
+\]
+For the composable arrows above,
+\[
+ \begin{aligned}
+      \epsilon(f)&\leq\epsilon(fg)\leq\epsilon(f)+\epsilon(g),\\
+      \eta(f)&\leq\eta(fg)\leq\eta(f)+\epsilon(g).
+ \end{aligned}
+\]
+If $f^{-1}(Y_{\rm sing})$ has codimension at least two, then
+$\eta(fg)\leq\eta(f)+\eta(g)$. Thus the arrows with
+$\epsilon=0$ form a subcategory containing all maps with
+connected fibres and all surjective endomorphisms. On smooth
+projective varieties the arrows with $\eta=0$ also form a
+subcategory.
+\end{proposition}
+\begin{proof}
+Use $M_f=S_f$ or $Z_f$, with the same choice for $M_{fg}$.
+There is a finite surjection $M_{fg}\to M_f$. We claim that
+$S_g$ maps to the component of $X\times_{M_f}M_{fg}$ dominating
+$X$, and that this component is unique and dominated by $S_g$.
+The maps from $W$ factor through $S_g$ because $M_{fg}$ is
+finite over $Y$. In the Stein case $\mathbb C(X)$ is a regular
+extension of $\mathbb C(S_f)$, giving the required linear
+disjointness from $\mathbb C(S_{fg})$. In the other case take
+a Galois closure of $\mathbb C(Z_{fg})$ over $\mathbb C(Y)$.
+It is quasi-\'etale after normalization since it is obtained
+by refining finite \'etale covers over $Y_{\rm reg}$. Its
+intersection with $\mathbb C(X)$ is exactly $\mathbb C(Z_f)$
+by maximality, using normality to extend the rational lift
+to a finite cover. The Galois property over this intersection
+gives linear disjointness as required.
+
+Let $T=S_g$. When $M_f=Z_f$ and $f^{-1}(Y_{\rm sing})$ has
+codimension at least two, we may instead take $T=Z_g$. Indeed
+the normalization of the dominating component is finite over
+$X$ and \'etale away from this inverse image and any singular
+points of $X$. The given map from $W$ to that component lifts
+to its normalization by normality and dominance. Maximality
+therefore gives the map from $Z_g$.
+
+In the rational space of morphisms from $T$ to an abelian
+variety $A$ modulo translations (tensor the group with
+$\mathbb Q$), the images from $X$ and $M_{fg}$ intersect
+exactly in the image from $M_f$. After clearing denominators
+two such maps agree on the dominating component. By the linear
+disjointness just proved, every pair of general points over
+the same general point of $M_f$ occurs there. Hence the map
+from $M_{fg}$ descends rationally to $M_f$. Its graph is the
+image of $M_{fg}$, finite birational over the normal $M_f$,
+so the descended map is regular. This proves the intersection
+assertion. Decompose the Albanese varieties up to isogeny into simple
+factors and apply the assertion separately with $A$ each simple
+factor. The dimensions over the division algebras
+$\operatorname{End}(A)\otimes\mathbb Q$ count multiplicities.
+We obtain
+\[
+               0\le q(M_{fg})-q(M_f)\le q(T)-q(X).
+\]
+These are the stated inequalities. A surjective endomorphism
+is finite, so its Stein space is its source.
+\end{proof}
+
+\begin{corollary}\label{gen:mrc-self}
+On either subcategory of Proposition~\ref{gen:mrc-defect}, the
+assignment $Y\mapsto D(Y)$ is covariantly functorial. For each
+arrow $f:X\to Y$ one has $D_f=D(Y)$ and a homomorphism
+$D(f):D(X)\to D(Y)$ characterized by
+\[
+   \bar f\, b=D(f)(b)\,\bar f,\qquad
+   \ell'_Y D(f)=f_{\rm Alb}\ell'_X .
+\]
+Here $\bar f:Q_X\dashrightarrow Q_Y$ is the induced rational map,
+$D(X)$ acts faithfully by birational maps on $Q_X$, and
+$\ell'_X:D(X)\to A_X$ is the Albanese isogeny. For composable
+arrows in the subcategory one has
+\[
+       \delta_{fg}(hk)=\delta_f(h)+D(f)\delta_g(k).
+\]
+For a surjective endomorphism $f$ of an arbitrary normal projective
+variety, $D(f)$ is an isogeny, determined by the rational
+$H^1$-action. The map $\delta_f$ is affine and
+\[
+        \delta_{f^l}(h^l)
+            =\big(1+D(f)+\cdots+D(f)^{l-1}\big)\delta_f(h).
+\]
+In particular, prescribing the rational projection of the $l$th
+power within its component imposes exactly one equation of
+abelian varieties. If the indicated sum is an isogeny there
+are only finitely many possible projections of a root in $H_f$.
+\end{corollary}
+
+\begin{proof}
+When $\eta(f)=0$, Theorem~\ref{gen:mrc-spectrum} identifies
+$D_f$ with its target subgroup $D(Y)$ by postcomposition. The
+action on $Q_Y$ follows by rational factorization of $m_Y b$
+for automorphisms $b$, and is faithful precisely because of
+the chosen stabilizer. Under these identifications $i_{f,g}$
+is the identity. Precomposition by $G_X$ gives
+$D(f)=j_{f,\mathrm{id}_X}$ and the rational equivariance
+identity by Theorem~\ref{gen:mrc-composition}. Surjectivity
+of $G_X\to D(X)$ and postcomposition on the second arrow then
+give $j_{f,g}=D(f)$. This proves the composition law, and
+dominance of the induced rational maps proves functoriality.
+Passing to Albanese translations gives the second identity,
+which determines $D(f)$ uniquely since the target isogeny
+has finite kernel. For a self-map the result follows from
+Theorem~\ref{gen:general-iteration}, Corollary~\ref{gen:mrc-affine}
+and induction. The root assertion uses surjectivity of $\delta_f$
+and concerns equality after projection.
+\end{proof}
+
+\subsection{Equations for diagrams}
+
+A relation between two paths asks for equality of their
+composites. We first impose equality after projection to the
+rational quotient. Then we add the requirement that the two
+paths pull back each line bundle to isomorphic line bundles.
+Both tests become equations in abelian varieties. We keep track
+of the remaining problem of equality as morphisms separately.
+
+For any surjection $f:X\to Y$ between normal projective
+varieties put
+\[
+ \begin{aligned}
+   \Lambda_Y&=\operatorname{NS}(Y)/\mathrm{torsion},\\
+   E_f&=\operatorname{Hom}_{\mathbb Z}
+                         (\Lambda_Y,\operatorname{Pic}^0(X)),\\
+   P_f(h)([L])&=h^*L\otimes(f^*L)^{-1}\qquad(h\in H_f).
+ \end{aligned}
+\]
+Here $E_f$ is an abelian variety, a finite product after choosing
+a basis. The map $P_f$ is well defined since the homomorphism on
+$\operatorname{Pic}^0$ is constant in a connected family, and a
+torsion class gives a morphism to a finite group, zero at $f$.
+Evaluation on a basis gives an algebraic morphism. Using additive
+notation for line bundle classes one has
+\[
+         P_{fg}(hk)=g^*P_f(h)+P_g(k)\circ f^*_{\Lambda}.
+\]
+Indeed $k^*$ and $g^*$ agree on $\operatorname{Pic}^0(X)$.
+Moreover $P_f$ is affine. Evaluation at an ample class gives
+the map of Theorem~\ref{gen:pic-affine} followed by pullback
+from $S_f$, a closed immersion on $\operatorname{Pic}^0$ by
+connected Stein descent. The assertion follows by the closed
+graph argument.
+
+\begin{theorem}\label{gen:mrc-diagrams}
+Assign normal projective varieties to a finite directed graph,
+a component $H_f$ of surjections to each edge, and finitely many
+relations between parallel paths. Assume the two composites of
+each relation belong to the same connected component of the
+appropriate morphism scheme, a necessary condition for actual
+solutions. Then the following assertions hold.
+\begin{enumerate}
+\item The edge displacements that satisfy the prescribed path
+equalities after projection to the MRC base of each endpoint
+form either the empty set or a translate of a closed subgroup
+of $\prod_f D_f$. Every such assignment is attained by actual
+edge morphisms satisfying these projected equalities.
+\item In $\prod_f(E_f\times D_f)$, adjoining equality of pullbacks
+of line bundles for the same paths imposes further affine linear
+equations of abelian varieties. The reduced scheme of diagrams
+commuting as morphisms is affine over the resulting translate,
+when it is nonempty. Every complete subvariety of this scheme
+maps finitely to that translate.
+\item If all edges have $\epsilon(f)=0$, the reduced scheme of
+commuting diagrams is already affine over the translate in the
+first assertion.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For a path, successive applications of
+Theorem~\ref{gen:mrc-composition} express its displacement as
+a homomorphism of the edge parameters, with repetition permitted.
+When comparing two paths, choose a common origin in their
+component. Changing the origin of a displacement is an isomorphism
+of abelian varieties followed by a translation. In fact two choices
+have the same fibres, so their maps factor through one another by
+the faithfully flat descent above, and an isomorphism of abelian
+varieties preserving the origin is a group isomorphism. Thus the
+relations become a system of homomorphisms with fixed constants.
+The edge displacements are jointly surjective, proving exact
+attainment for the projected equations.
+
+The same argument for $P_f$ uses the displayed composition law
+and ordinary translation on changing the origin. Actual path
+equalities cut out a closed subscheme by separatedness of the
+morphism schemes. The product of the maps $(P_f,\delta_f)$
+is affine since each $P_f$ is affine and each $D_f$ is separated.
+Restriction to that closed locus, with its reduction, remains
+affine over the indicated closed translate. A proper affine map
+is finite. Finally use Corollary~\ref{gen:mrc-affine} when every
+$\epsilon(f)$ vanishes.
+\end{proof}
+
+The first assertion solves the relations seen by the rational
+projections. The second leaves an affine realization problem.
+In general neither arbitrary line bundle parameters nor the
+remaining affine equations are forced to have a solution.
+
+\subsection{What descends from cohomology}
+
+So far we have varied maps in fixed components. To compare
+maps from different components using their cohomological
+actions, we need a pullback along a rational map. We obtain
+one by restricting classes to smaller and smaller open sets.
+This loses classes supported on a proper closed subset, so
+we also ask when a comparison on proper models is possible. For an integral projective
+$V$ and a smooth projective model $\widetilde V$ set
+\[
+ \mathcal G^i(V)=\operatorname{im}\!\left(
+       H^i(\widetilde V,\mathbb Q)
+       \longrightarrow\varinjlim_{U\subseteq\widetilde V}
+                    H^i(U,\mathbb Q)\right),
+\]
+where the limit runs over nonempty Zariski opens. The ambient
+limit is $H^i_{\rm gen}(\mathbb C(V))$ of
+Section~\ref{cor:generic}. Its weight-$i$ part, taken as the
+filtered limit of the subspaces $W_iH^i(U)$, equals
+$\mathcal G^i(V)$. Indeed the lowest weight piece for a smooth
+open is the image of any smooth projective compactification
+by Deligne's weight description \cite{gen:deligne}. For a
+dominant rational map write $f^\circ$ for generic pullback.
+This comparison needs no choice of a pullback on all classes
+of a fixed compactification.
+
+\begin{proposition}\label{gen:mrc-generic}
+$\mathcal G$ is a contravariant graded algebra on integral
+projective varieties and dominant rational maps. All its arrows
+are injective. There is a natural map $P(V)\to\mathcal G(V)$
+for regular dominant maps. For $m_Y:Y\dashrightarrow Q_Y$ set
+\[
+  \mathcal B_Y=\{\alpha\in\mathcal G(Q_Y):
+        m_Y^\circ\alpha\in\operatorname{im}(P(Y)\to\mathcal G(Y))\}.
+\]
+If $f,g:X\to Y$ are surjections of normal projective varieties
+with $P(f)=P(g)$, then $\bar f^\circ=\bar g^\circ$ on
+$\mathcal B_Y$. For smooth $Y$ this is all of $\mathcal G(Q_Y)$,
+and the pullbacks of holomorphic forms of every degree on
+$Q_Y$ by $\bar f,\bar g$ agree.
+The generic comparisons remain true for dominant maps from
+any integral source if ordinary pullbacks coincide there.
+In this version $Q_X$ denotes the MRC base of a smooth
+projective model of the source.
+
+Return now to surjections between normal projective varieties.
+Suppose $m_Y$ is a morphism to a normal projective model of the
+base. On any common smooth projective resolution of $\bar f,\bar g$ the two
+pullbacks from $H^*(Q_Y)$ agree. If $m_X$ is also a morphism
+and is equidimensional, both base maps are regular and have the
+same action on $P$. The last conclusion also holds for $m_X$
+regular if just one of $\bar f,\bar g$ is known to be regular.
+\end{proposition}
+\begin{proof}
+For smooth models, resolve a dominant rational map by
+$U\xleftarrow{\pi}T\xrightarrow{v}V$ with $\pi$ birational.
+The restriction of $\pi_*v^*\alpha$ to the generic open is the
+desired pullback. Thus rational maps take the prescribed images
+to one another. Composition follows by restricting to smaller
+open sets. Birational maps give inverse operations, proving
+independence of model. If a class vanishes after dominant pullback
+on some dense open in the source, take a multisection there by
+closing a closed point of the generic fibre. After shrinking
+the target this gives a finite \'etale cover, and transfer proves
+that the original class vanishes on that open. This proves
+injectivity. The map from $P(V)$ is defined by pullback to a
+resolution, using Proposition~\ref{gen:pure}. Naturality for
+dominant morphisms follows by restriction.
+
+The commutative rational squares with $m_X,m_Y$ now give the
+equality on $\mathcal B_Y$ by injectivity of $m_X^\circ$.
+For smooth $Y$ the map onto $\mathcal G(Y)$ is surjective by
+definition. A holomorphic form on $Q_Y$ pulls back by $m_Y$
+to a holomorphic form on $Y$, since the pullback extends across
+codimension at least two. After resolving $X$, equality of the
+two ordinary pullbacks follows from the pure comparison and
+gives equality of holomorphic forms by Hodge theory. Dominance
+of $m_X$ cancels its pullback on rational differential forms.
+For an arbitrary source, restriction of equal ordinary pullbacks
+to the generic open suffices for the same argument with
+$\mathcal B_Y$. The equality of holomorphic forms for smooth
+$Y$ follows from Proposition~\ref{cor:opentop} before cancellation.
+
+If $m_Y$ is regular, let $T\to Q_X$ be a common smooth projective
+resolution of the two base maps. Resolve the rational map
+$X\dashrightarrow T$ on a smooth projective modification $X'$.
+The two composites $X'\to Q_Y$ coincide respectively with the
+pullbacks of $m_Y f,m_Y g$. Their actions agree on ordinary
+cohomology by purity of $X'$. Since $X'\to T$ is surjective
+with smooth target, Proposition~\ref{gen:pure} gives equality
+on $T$.
+
+Finally, if $m_X$ is regular and equidimensional of relative
+dimension $r$, the image of $(m_X,m_Y f)$ is the closed graph
+of $\bar f$. Every fibre of $X$ over this graph has dimension
+at least $r$. Over a positive-dimensional fibre of the graph above $Q_X$,
+the inverse image in $X$ would have dimension at least $r+1$.
+It would lie in a single fibre of $m_X$, contradicting
+equidimensionality. The graph is
+finite birational over $Q_X$, hence isomorphic to it. The same
+applies to $g$. If instead only $\bar f$ is known to be regular,
+$m_Y f$ contracts every $m_X$-vertical curve. Equality of pure
+actions on an ample class then gives the same contraction
+property for $m_Y g$. The fibres of $m_X$ are connected, since
+the geometric generic fibre is integral and $Q_X$ is normal.
+Theorem~\ref{gen:stein} gives regular descent. In both cases
+cancel $P(m_X)$ by injectivity.
+\end{proof}
+
+In particular, for smooth $Y$ one can apply the evaluation maps
+of Lemma~\ref{cor:form} to $Q_Y$. Their values after the induced
+rational maps on MRC bases agree by the same generic differential
+argument. A birational product of those evaluation maps on $Q_Y$
+forces $\bar f=\bar g$ even if no product of evaluation maps
+on $Y$ is generically finite.
+
+\begin{corollary}\label{gen:mrc-base-polarization}
+Let $Y$ be normal projective and $m_Y:Y\to B$ a regular
+equidimensional MRC fibration with normal projective base. Every
+surjective endomorphism of $Y$ descends to a surjective
+endomorphism of $B$. A fixed pullback on $P(Y)$ determines the
+pullback on $P(B)$. If $f^*H\equiv dH$ for an ample Cartier
+divisor $H$, then
+\[
+          \deg\bar f=d^{\dim B},\qquad
+          \deg(f|_{Y_b}:Y_b\to Y_{\bar f(b)})=d^{\dim Y-\dim B}
+\]
+for general $b\in B$.
+\end{corollary}
+\begin{proof}
+Regularity and descent of the action were just proved. Both
+endomorphisms are finite. The fibres over general points are
+integral and have constant top intersection with $H$. Restrict
+$f^*H\equiv dH$ to such a fibre and use the projection formula
+to obtain the second degree. Multiplying it by the base degree
+gives $\deg f=d^{\dim Y}$, as seen over a general point where
+the maps are unramified.
+\end{proof}
+
+The degree formula is the elementary equidimensional case of
+a broader theory of polarized endomorphisms
+\cite[Lemma~4.1]{gen:nz}, \cite[Theorem~1.3]{gen:mz}.
+The point for the inverse problem is that different endomorphisms
+in one pullback fibre descend to the same cohomological fibre
+on a single base, even when the endomorphisms have infinite order.

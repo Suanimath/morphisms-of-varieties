@@ -1,0 +1,427 @@
+\lead{Suppose we can realize a prescribed pullback on each
+fiber of two families. Can we choose the maps algebraically
+over the base? The matrices may glue while the maps fail
+to glue. We shall see this both for a finite set of choices
+and for a whole elliptic curve of choices.}
+
+\topic{1}
+\roadmap{How can two pullbacks on different fibers be compared?}
+{Trivialize the cohomology along a path. A family of maps
+then gives a homotopy and its pullback is constant in the
+resulting coordinates.}
+
+Let $\pi:\mathcal X\to S$ and $\tau:\mathcal Y\to S$ be
+smooth projective families with connected fibers over a
+smooth connected complex quasi-projective variety. Put
+\[
+            L_X^i=R^i\pi_*\QQ,\qquad L_Y^i=R^i\tau_*\QQ .
+\]
+These are local systems\ix{local system} in the analytic
+topology, since the proper submersions are differentiable
+fiber bundles. Cup products are maps of local systems.
+A Chern class on the total space restricts to a flat
+section on the fibers.
+
+A \emph{marking}\ix{marking of cohomology} identifies a
+local system on a simply connected open set with a constant
+one on a reference vector space. One may require it to
+respect a lattice modulo torsion, a pairing, or a polarization
+class. For example the periods of elliptic curves vary in
+a marked family, although the underlying integral first
+cohomology has one chosen basis throughout.
+
+A morphism of the two families gives maps
+$u^i:L_Y^i\to L_X^i$. In flat markings their matrices
+are locally constant. Indeed trivializing over a path
+turns the family into a homotopy of maps of fixed spaces.
+The same argument works on any parameter space $T\to S$
+of maps, using the pulled-back local systems. Two points
+above the same $s\in S$ can be joined in $T$ by a path
+projecting to a nontrivial loop in $S$. Their matrices
+in a single marking at $s$ may then differ.
+
+\topic{2}
+\roadmap{Which matrices become single-valued after finite
+base change?}
+{Use a multisection to bound the monodromy orbit. For maps
+already defined on the total spaces, the middle column
+of Leray detects relations on the fibers.}
+
+Choose $s\in S$ and write $\rho_X,\rho_Y$ for the monodromy
+representations\ix{monodromy of a family}. A loop $\gamma$
+acts on a graded linear map by
+\[
+         u_s\longmapsto \rho_X(\gamma)u_s\rho_Y(\gamma)^{-1}.
+\]
+A fixed point gives a global map of the local systems
+by transport. More generally $u_s$ extends after a connected
+finite étale base change if and only if its orbit is finite.
+Indeed this means its stabilizer has finite index, and the
+associated finite topological covering is algebraic by
+Riemann existence \cite{cor:ret}.
+
+\begin{proposition}\label{txt:genericorbit}
+For an irreducible finite type family of maps $M$ dominating
+$S$, the pullback of each member has finite monodromy orbit
+after transport to the reference fiber.
+\end{proposition}
+\begin{proof}
+Take a closed point of the generic fiber over $\CC(S)$.
+Its closure is dominant and generically finite, hence
+contains a finite étale multisection over some dense open
+$U$ after shrinking. On the multisection the universal
+action is flat, so its orbit under $\pi_1(U)$ is finite.
+Every loop in $S$ based in $U$ can be perturbed away from
+the complement of $U$, of real codimension at least two.
+Thus $\pi_1(U)\to\pi_1(S)$ is surjective. Any member of
+$M$ can be joined to the multisection by a path in $M$,
+and transport identifies the corresponding orbits.
+\end{proof}
+
+Dominance matters. Take the universal elliptic curve over
+a connected modular curve with full level $N\ge3$ as both
+families. At a complex multiplication point an endomorphism
+outside $\ZZ$ gives a nonscalar matrix on $H^1$. Here the
+maps need not respect the level. Monodromy contains upper
+and lower triangular unipotents with nonzero off-diagonal
+entries by the description using the principal congruence
+subgroup \cite{txt:milnemod}. A finite orbit would force
+the matrix to commute with a positive power of each. The
+common centralizer consists of scalars, a contradiction.
+
+\subsection*{Relations on the total spaces}
+
+\begin{proposition}\label{txt:lerayrank}
+Let $p:Y\to B$ and $v:X\to B$ be smooth projective families
+over a smooth connected projective complex curve of genus
+$g$. For morphisms $f_j:X\to Y$ over $B$ and $c_j\in\QQ$
+write $D=\sum_j c_j f_j^*$ on the total spaces and on
+the fibers. For all $i\ge0$ and $b\in B$ one has
+\[
+\begin{split}
+  \operatorname{rank}\big(D:H^{i+1}(Y)\to H^{i+1}(X)\big)
+   \ \ge\ (2g-2)
+   \operatorname{rank}\big(D:H^i(Y_b)\to H^i(X_b)\big).
+\end{split}
+\]
+For $g\ge2$ every linear relation in total degree $i+1$
+therefore holds on every fiber in degree $i$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal D$ be the image of $D:R^i p_*\QQ\to R^i v_*\QQ$.
+Both its inclusion and the surjection onto it split. Indeed
+the local systems are semisimple by polarizability
+\cite{cor:dcm}. Equivalently the kernel and image are
+subvariations, with orthogonal complements for flat
+polarizations. The rank on the first cohomology of the
+local systems is therefore $h^1(B,\mathcal D)$.
+
+The Leray spectral sequences have just columns $0,1,2$.
+No differential from page two onward can enter or leave
+$(1,i)$. Thus the map on this term is the map on a graded
+piece of the Leray filtrations in total degree $i+1$.
+Its rank is at most the total rank. The cellular Euler
+characteristic gives
+\[
+       h^1(B,\mathcal D)=(2g-2)\operatorname{rank}\mathcal D
+                             +h^0(B,\mathcal D)+h^2(B,\mathcal D).
+\]
+This proves the inequality.
+\end{proof}
+
+\begin{example}[The role of the genus]
+Form the elliptic family
+$(E\times C)/\langle(-1,\sigma)\rangle\to B$ of
+Chapter~\ref{ch:7} from an étale double cover $C\to B$
+with involution $\sigma$. For $g(B)=1$ the deck involution
+is a translation on $C$. In the invariant cohomology of
+the product only the even degrees of $E$ remain. Fiberwise
+inversion acts trivially on the total cohomology and by
+$-1$ on $H^1$ of each fiber. For $g(B)\ge2$ the proposition
+detects this difference in total degree two.
+\end{example}
+
+Singular fibers introduce local monodromy terms
+(\supp{srf:curvebase}). A higher-dimensional version uses
+a projective map $a:Y\to A$ with $Y$ integral and $A$
+abelian of dimension $g>0$. Assume $W=a(Y)$ has finite
+translation stabilizer. Pull back along $[m]:A\to A$.
+Each character of $A[m]$ selects a summand in complex
+cohomology. By \supp{cor:complextwist}, all but
+$O_a(m^{2g-2})$ of the $m^{2g}$ characters detect the
+following relations simultaneously. For any integral
+projective $X$ mapping onto $W$ and maps $X\to Y$ over
+$W$, relations on the summand in degree $\dim W+i$ imply
+those in degree $i$ on a general fiber. For singular spaces
+take the pure quotients of Chapter~\ref{ch:16}.
+
+\topic{3}
+\roadmap{Does a prescribed global action cut out an algebraic
+scheme of maps over $S$?}
+{Select connected components of the relative Hom scheme.
+A single graph polynomial suffices, and a test on curves
+will detect properness.}
+
+Fix a flat graded map $u:L_Y^*\to L_X^*$. The relative
+realization space\ix{relative realization space}
+$\mathcal R_u$ consists of all components of the relative
+Hom scheme on which the universal pullback is $u$.
+Its projection to $S$ forgets the map. The fiber over
+$s$ is the full realization scheme $R_{u_s}$.
+
+\begin{theorem}\label{txt:relreal}
+The scheme $\mathcal R_u$ is open and closed in the
+relative Hom scheme and quasi-projective of finite type
+over $S$. Its image is constructible. If every fiber of
+$\mathcal Y$ contains no rational curves, then
+$\mathcal R_u$ is projective over $S$.
+\end{theorem}
+\begin{proof}
+Equality of the two maps of local systems is locally
+constant in the analytic topology. On each Hilbert piece
+of finite type, algebraic and analytic connected components
+agree. Thus we can take the indicated open and closed
+subschemes, leaving the nilpotent structure intact.
+
+For relative very ample bundles $A,H$ write
+$D_s=u_s(c_1(H_s))$. Riemann--Roch expresses the graph
+polynomial of any realization as
+\[
+         \int_{X_s}\exp\big(m(c_1(A_s)+D_s)\big)
+                              \operatorname{td}(T_{X_s}) .
+\]
+The integrand and orientations are preserved by transport,
+since the tangent bundles come from the relative tangent
+bundle. Thus whenever realizations exist they all lie in
+one Hilbert piece. This proves the finite type and
+quasi-projectivity assertions, and Chevalley's theorem
+gives constructibility.
+
+Take the scheme closure in the projective relative Hilbert
+scheme. If the boundary were nonempty, take a closed point
+there and a curve through it with general point in the
+open locus. Such a curve is obtained by cutting a reduced
+irreducible component of the closure through the point
+by general hyperplanes through it. Normalize the curve
+and shrink around a point over the boundary. We now have
+a family of maps over a punctured smooth curve, which
+extends by Proposition~\ref{txt:norational} under the last
+hypothesis. Its graph must give the chosen Hilbert point
+by separatedness. Transport gives the action $u$ there,
+contradicting membership in the boundary.
+\end{proof}
+
+\begin{corollary}\label{txt:propagation}
+Suppose $\mathcal R_u\to S$ is proper. If
+$H^1(X_s,f^*T_{Y_s})=0$ for one realization $f$, then every
+fiber admits a realization. If both $H^0$ and $H^1$ vanish
+at every realization and $\mathcal R_u$ is nonempty, it is
+a finite étale cover of $S$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{txt:small} the morphism is formally smooth
+at $f$, hence smooth there by finite presentation. Its
+closed image contains a nonempty open and $S$ is irreducible.
+Under the stronger condition all lifts are also unique,
+giving étaleness everywhere. Proper and quasi-finite implies
+finite.
+\end{proof}
+
+For a finite étale cover a section corresponds to a fixed
+point of monodromy on a geometric fiber. Fixing the
+cohomology matrix may still leave a transitive permutation
+of several realizations.
+
+\subsection*{How complicated can one fiber be?}
+
+Taking $S$ to be a point still leaves a moduli question.
+The following consequence of the prescribed locus theorem
+gives a reason for retaining whole components with their
+scheme structure.
+
+\begin{theorem}\label{txt:prescribedfibers}
+Fix a smooth connected projective curve $B$ of genus
+$g\ge3$ with trivial automorphism group, and an integer
+$d\ge 2g+1$. For every nonempty projective scheme $P$ over
+$\CC$ there exists a smooth connected complete intersection
+$V$ with ample canonical bundle such that
+\[
+                        \Mor_d(B,V)\simeq P .
+\]
+Here degree is for $\cO_V(1)$. This scheme is one entire
+fiber of integral cohomological pullback, and each map
+in it is a closed immersion.
+\end{theorem}
+\begin{proof}
+We use the following input from \supp{pl:main}. For any
+nonempty projective scheme $Z$ with a chosen embedding and
+any integer $b>2g-2$, one can embed $Z$ in a smooth
+connected complete intersection $V$ of sufficiently large
+dimension, at least three, with ample canonical bundle
+and the same hyperplane bundle on $Z$. Every integral
+curve in $V$ not contained in $Z$ has normalization of genus greater
+than $g$. Moreover, with $\mathcal J$ the ideal of $Z$
+in $V$, for each nonconstant $f:B\to Z$ every line bundle
+quotient of $f^*(\mathcal J/\mathcal J^2)$ has positive
+degree.
+
+A nonconstant map from $B$ to $V$ factors through $Z$,
+since otherwise its factorization through the normalization
+of its image contradicts Riemann--Hurwitz. The assertion
+persists on Artin parameters. Indeed suppose a lift to
+$V$ across a small extension with kernel $I$ factors
+through $Z$ after reduction. The images of the equations
+of $Z$ define a homomorphism
+\[
+           f^*(\mathcal J/\mathcal J^2)\to\cO_B\otimes I.
+\]
+Products vanish because $I^2=0$. A nonzero projection
+to a copy of $\cO_B$ would have image a line bundle of
+nonpositive degree, impossible by the input. Thus the
+lift still factors through $Z$. Induction gives equality
+on all local Artin points. The closed immersion of the
+degree $d$ map schemes is therefore an isomorphism by
+completion at each closed point. This is the curve case
+of \supp{pl:maps}.
+
+Now take $Z=B\times P$ embedded by $A\boxtimes M^a$,
+where $\deg A=d$, $M$ is very ample on $P$ and $a>d$.
+The bundle $A$ is very ample by the degree assumption.
+For a map of degree $d$ the second coordinate is constant,
+since a nonconstant one would contribute at least $a$.
+The first coordinate is then an endomorphism of degree
+one and hence the identity. This describes the scheme
+as well. The identity is an isolated reduced point of
+$\Mor(B,B)$ by $H^0(B,T_B)=0$. Families of constant maps
+$B\to P$ are represented by $P$, since locally on the
+parameter scheme $T$ one can choose an affine target
+chart by properness and
+$(\operatorname{pr}_T)_*\cO_{B\times T}=\cO_T$.
+The maps obtained are the sections $x\mapsto(x,p)$
+followed by the embedding.
+
+Finally weak Lefschetz gives $H^1(V,\ZZ)=0$ and
+$H^2(V,\ZZ)=\ZZ c_1(\cO_V(1))$. Cohomology of $B$
+vanishes above degree two, so the full action records
+exactly the degree.
+\end{proof}
+
+The target varies with $P$. The dimension and characteristic
+statements, and the existence of curves $B$ as above in
+each genus $g\ge3$, are discussed in \supp{pl:universal}.
+
+\topic{4}
+\roadmap{If every fiber has a realization, can we choose
+one over the base?}
+{Trivialize the families on a cyclic cover and compute
+the descent equation. Its solutions depend on how the
+individual maps transform around a loop.}
+
+On a simply connected analytic open we can ask for the
+realizability locus\ix{realizability locus} of a chosen
+matrix. If the matrix has finite orbit, we can instead
+fix it on the corresponding finite étale cover and project
+the image in Theorem~\ref{txt:relreal} to $S$. This gives
+a constructible locus where some member of the orbit
+occurs. A chosen continuation may still depend on a path.
+Even a global matrix realized on every fiber need not
+come from a section.
+
+\begin{example}[Connected choices]\label{txt:torsor}
+Take an elliptic curve $E$ and a point $a$ of order two.
+Over $S=\mathbb G_m$ use the cover $S'\to S$, $t\mapsto t^2$,
+and descend $E\times S'$ by the involution
+\[
+                       (x,t)\longmapsto (x+a,-t).
+\]
+This gives a smooth projective family $\mathcal X$.
+For projectivity one may tensor an ample bundle with its
+translate to obtain an invariant polarization with descent
+data. Take $\mathcal Y=E\times S$. The translation acts
+trivially on cohomology, so the identity matrix gives a
+global flat action between the two families.
+
+In each trivialization the realizations are precisely
+translations, since the homomorphism part of a map to $E$
+is detected on $H^1$. A section would therefore give a
+morphism $c:S'\to E$ satisfying
+\[
+                        c(-t)=c(t)-a .
+\]
+Properness extends $c$ to $\PP^1$, and Riemann--Hurwitz
+makes it constant. The equation is impossible. The
+realization fibers are connected and the cover $S'$ gives
+a section after base change.
+\end{example}
+
+\begin{example}[A finite set of choices]\label{txt:twistedidentity}
+Let $Z$ be smooth projective with finite automorphism group,
+and let $\sigma$ have order $m>1$ in the kernel $K$ of its
+action on rational cohomology. Twist the constant source
+$Z$ over $\mathbb G_m$ by the cover $t\mapsto t^m$ and
+the generator
+\[
+                         (z,t)\longmapsto(\sigma z,\zeta t),
+\]
+where $\zeta$ is a primitive $m$th root. Keep the target
+constant and again prescribe the identity.
+
+Any realizing map preserves the numerical class of an
+ample divisor and hence contracts no curve. It is finite,
+surjective by dimension, and of degree one by its action
+on top cohomology. Normality makes it an automorphism.
+Thus over the cover the scheme of choices is the constant
+finite set $K$, reduced by smoothness of group schemes
+of finite type in characteristic zero. The descent action
+is right multiplication by $\sigma^{-1}$. Its cycles
+all have length $m$. Each connected component of the
+realization space is therefore a cover of degree $m$,
+and no fixed element gives a section.
+\end{example}
+
+To prove existence near one fiber the vanishing hypothesis
+of Corollary~\ref{txt:propagation} can sometimes be replaced
+by a comparison of actual obstructions with variation
+of the Hodge filtration. The properness needed to pass
+to limits is a separate requirement.
+
+\begin{problems}
+\item\label{problem:20.1} In Example~\ref{txt:torsor}
+calculate the relative tangent space and the obstruction
+space at a realization. Explain the existence of étale
+local sections.
+\item\worked{20.2} Replace the cover in Example~\ref{txt:torsor}
+by $t\mapsto t^m$ and take $a$ of exact order $m$.
+Find the least positive $q$ for which the pullback of
+$[q]$ has a global realization.
+\item\label{problem:20.3} Let a connected finite étale
+realization space have degree $d>1$. Rule out a section
+and construct a section after base change by the realization
+space itself.
+\item\label{problem:20.4} Prove that two flat actions agreeing
+at one point of a connected covering agree everywhere on
+it. Apply this observation to a connected component of a
+relative scheme of maps.
+\item\worked{20.5} Suppose an entire pullback fiber for maps
+from a smooth connected projective curve $B$ to a smooth
+projective variety $V$ is $\operatorname{Spec}(\CC[\epsilon]/(\epsilon^2))$. Let $D$ be an effective divisor on $B$.
+If restriction to $D$ is constant on this scheme, prove
+$h^0(B,\cO_B(D))=1$. Interpret the restriction for
+$D=l x$.
+\end{problems}
+\hint{1}{Translations trivialize $f^*T_E$. On the double
+cover take a constant translating point and compare actual
+obstructions with their ambient space.}
+\hint{2}{On the cover write $f_t(x)=qx+c(t)$ and impose
+$c(\zeta t)=c(t)-qa$ for a primitive $m$th root $\zeta$.}
+\hint{3}{A section of a finite étale map is open and closed.
+Over the new base use the diagonal in the fiber product.}
+\hint{4}{Transport the equality along a path. For the
+application pull both systems to the component before
+comparing the universal map with the prescribed one.}
+\reading{For the graph construction and finite coverings see
+\cite{Stacks,cor:ret}. Compare \supp{gen:proper} for
+projectivity and \supp{cor:sptable} for transport of systems
+of correspondences. Exercise~20.5 gives the necessity
+argument for prescribing a chain of evaluation maps in
+\supp{pl:chain}.}

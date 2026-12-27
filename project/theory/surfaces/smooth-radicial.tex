@@ -1,0 +1,201 @@
+\section{A radicial map with both surfaces smooth}
+\label{srf:smoothradicial}
+\roadmap{Can the degree-three purely inseparable extension that separates
+the counting bound from the quotient degree be realized with both
+surfaces smooth?}{In characteristic three we resolve the marking conditions by
+compatible point blowups on the two sides of a radicial map. The
+local map remains the cube in one coordinate, so the construction
+can be repeated along invariant curves. Their negative strict
+transforms determine the fixed field of the involution.}
+
+We now work in characteristic three. We realize the field
+pair
+\[
+               L=k(x,y),\qquad K=k(x^3,y+x)
+\]
+by a finite radicial map between smooth projective rational
+surfaces, with the same involution and the same optimum on
+the source as in Theorem~\ref{srf:radicialexample}. Smoothness
+of the second surface requires a compatible choice of point
+blowups on both sides.
+
+\begin{lemma}[Compatible point blowups]\label{srf:cubeblock}
+Let a finite radicial map of smooth surfaces of degree three
+be given near a point in regular parameters by
+\[
+                           (u,v)\longmapsto (u^3,v).
+\]
+Suppose an automorphism fixing the point upstairs preserves
+the two local coordinate axes separately. There is a sequence
+of four point blowups on each surface such that the induced
+map is again finite radicial of degree three between smooth
+surfaces. The automorphism lifts upstairs and fixes each
+successive centre. On the chart at the strict transform of
+$u=0$ the map has the form
+\[
+                  (u/v,v)\longmapsto ((u/v)^3,v).
+\]
+The automorphism preserves both new axes at their intersection.
+\end{lemma}
+\begin{proof}
+Use the two coordinate curves to record the blowups. Label
+their strict transforms by $(1,0)$ and $(0,1)$, and label
+the exceptional curve of the blowup of an intersection by
+the sum of the two adjacent labels. The labels record the
+orders of the original coordinates. Upstairs insert, in
+order,
+\[
+                 (1,1),\quad (1,2),\quad (1,3),\quad (2,3).
+\]
+Downstairs insert, in order,
+\[
+                 (1,1),\quad (2,1),\quad (3,1),\quad (3,2).
+\]
+Each insertion is a sum of adjacent labels at that step.
+The final lists in order from the first axis are
+\[
+\begin{array}{c|cccccc}
+ &1&2&3&4&5&6\\ \hline
+ \text{source}&(1,0)&(1,1)&(2,3)&(1,2)&(1,3)&(0,1)\\
+ \text{target}&(1,0)&(3,1)&(2,1)&(3,2)&(1,1)&(0,1).
+\end{array}
+\]
+Read a column of this table as a pair of divisorial valuations. The source label $(a,b)$ gives orders $(3a,b)$ on the two target parameters. This is the lower label multiplied by $3,1,3,1,3,1$, respectively. Adjacent columns have complementary factors $3$ and $1$. Indeed the chart for adjacent labels $(a,b),(c,d)$ is
+\[
+                     u=z^a t^c,\qquad v=z^b t^d ,
+\]
+as follows by the blowup substitutions. Each adjacent pair has determinant one, so the analogous target monomials determine the target coordinates uniquely. Comparing exponents shows that one target coordinate is the cube of its source coordinate and the other is unchanged. This gives the displayed formula at the first pair and verifies compatibility on all charts.
+
+This verification in the coordinate planes applies to the
+given surfaces by \'etale base change. In detail, the target
+parameters $U,V$ define an \'etale chart after shrinking.
+The base change obtained by adjoining $u$ with $u^3=U$
+is smooth there, and it is the given source near the point.
+Indeed both have the same function field by degree, and
+the finite birational map to this normal base change is
+an isomorphism. The chart maps above are quasi-finite and
+the modification is proper, hence finite. The map is
+radicial also along the inserted curves, as is seen from
+the ordered lists and the cubing maps on the charts.
+Finally each inserted intersection is fixed upstairs by
+invariance of the coordinate curves. This also proves the
+last assertion.
+\end{proof}
+
+\begin{theorem}[A smooth realization in characteristic three]
+\label{srf:smoothcube}
+There exist smooth projective rational surfaces $T,U$ and a
+finite radicial map $T\to U$ of degree three, inducing
+$K\subset L$ as above, such that $\sigma(x,y)=(-x,y)$
+acts on $T$ and every fibre of surjections to $T$ in
+Theorem~\ref{srf:radicialexample} is exactly
+$\{f,\sigma f\}$. Moreover $U$ is the normalization of
+$T^{(3)}$ in $K$.
+\end{theorem}
+\begin{proof}
+\emph{The ruled surfaces.}
+Use $y$ as base coordinate on $\mathbb P^1$ and put $w=x+y$.
+Compactify the line bundle $\mathcal O_{\mathbb P^1}(3)$
+by its infinity section $S$, obtaining $\mathbb F_3$.
+The fibre coordinate over $z=1/y$ is $w'=z^3 w$.
+The automorphism
+\[
+                    (y,w)\longmapsto (y,2y-w)
+\]
+extends, since $w'$ transforms to $2z^2-w'$. The map
+$(y,w)\mapsto (y^3,w)$ extends to a finite radicial map
+$\mathbb F_3\to\mathbb F_1$ by the same transition formula.
+Its target field is $k(y^3,w)=K$. The section $S$ has
+square $-3$. Denote ruling fibres by $F_a$ for
+$a\in\mathbb P^1$.
+
+At $S\cap F_a$ for $a=0,1,\infty$, use $u=y-a,v=1/w$
+at the finite points and $u=z,v=1/w'$ at infinity.
+The map is $(u^3,v)$ in these coordinates, translating
+the downstairs base point by $a^3$ if necessary. Both
+axes are invariant upstairs. Apply
+Lemma~\ref{srf:cubeblock} once at each of these three
+points. In particular all three marked fibres acquire
+negative strict transforms.
+
+\emph{The two further curves.}
+For $c=1,-1$ let $D_c$ be the closure of
+\[
+                           y(w-y)^2=c .
+\]
+It is integral since $c/y$ is not a square in $k(y)$.
+The divisor of $yx^2-c$ on $\mathbb F_3$ is
+\[
+                         D_c-2S-7F_\infty .
+\]
+Indeed, in the second base chart the function is
+$z^{-7}(w'-z^2)^2-c$. Thus $D_c^2=(2S+7F_\infty)^2=16$.
+At $S\cap F_0$ the local equation is
+$y(1-yv)^2=cv^2$. Apply the lemma a second time in the
+first chart over this point, at $y/v=v=0$. In the new
+first chart we have
+\[
+             \tau=y/v^2,\qquad
+             (\tau,v)\longmapsto(\tau^3,v).
+\]
+Substitution into the equation of $D_c$ and cancellation of $v^2$
+give $\tau(1-\tau v^3)^2=c$. Thus the two strict transforms meet
+the exceptional curve at the distinct points $(c,0)$. Each curve
+has now passed through at least two blown-up smooth points, so its
+square is at most $14$.
+
+At the point belonging to $c$ take
+\[
+       \eta=yx^2-c=\tau(1-\tau v^3)^2-c,\qquad v .
+\]
+These are regular parameters. Downstairs so are
+$\eta^3=\tau^3(1-\tau^3v^9)^2-c^3$ and $v$, since the
+derivative with respect to $\tau^3$ at $v=0$ is one.
+The two axes upstairs are invariant. In fact $\eta$ is
+invariant as a function and $v$ goes to
+$v/(2yv-1)$. Apply Lemma~\ref{srf:cubeblock} fifteen more times
+along the strict transform of $\eta=0$, each time at its
+intersection with the second coordinate axis in the new first
+chart. The two procedures take place over disjoint points. Since
+each application lowers the square by at least one, both strict
+transforms have square at most $14-15=-1$ on the final surface $T$.
+Denote the corresponding smooth target by $U$.
+
+\emph{Recovering the field.}
+All blowup centres upstairs were fixed, so $\sigma$ acts
+trivially on cohomology by the same point blowup argument
+as before. Compare two surjections passing the test.
+Lemma~\ref{srf:negp} applies to the strict transforms of
+the three fibres, $S$, both $D_c$, and all exceptional
+prime curves. The total transforms of these divisors on
+$\mathbb F_3$ therefore have equal pullbacks. The functions
+$y$ and $y-1$ pull back equally up to constants, and their
+difference forces both constants to be one. The same is
+true of $yx^2-1$ and $yx^2+1$ since $2\ne0$. This gives
+equality on $k(y,x^2)=L^{\langle\sigma\rangle}$ and the
+assertion follows as in Theorem~\ref{srf:radicialexample}.
+
+Finally the relative Frobenius of $T$ factors through $U$.
+On an affine open of $U$ the cube of every regular
+function on its inverse image belongs to $L^3\subset K$
+and is integral over the coordinate ring, hence regular
+by normality. This defines the factor through $U$, since
+$T\to U$ is a universal homeomorphism. The map
+$U\to T^{(3)}$ is proper and quasi-finite, hence finite.
+Normality and the field description identify the
+normalization.
+\end{proof}
+
+\begin{corollary}\label{srf:smoothgap}
+In Theorem~\ref{cor:radgap} with $p=3$ and $e=1$ the target
+can be smooth. Thus the optimum is two, the smallest
+detecting quotient has degree six, and a second map requires
+a source degree divisible by three in the generically finite
+case, even for a smooth rational target.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{srf:smoothcube} in the proof of
+Theorem~\ref{cor:radgap}. Its field calculation and the
+two-element table on $T$ are unchanged, and the target
+normalization is the smooth surface $U$.
+\end{proof}

@@ -1,0 +1,427 @@
+\section{An upper bound for the full local rings}
+\label{cor:lengthuppersection}
+\roadmap{Which divisor conditions give a single exponential bound for the full local lengths at isolated maps and for the generic lengths of all components?}
+{We first prove that certain inverse Cartier divisors stay fixed over every local Artin ring. Translating the embedding bundle on the target then keeps its pullback fixed on the source. This gives equations of bounded degree in a number of coordinates linear in the degree of the finite Stein part.}
+
+The equations for $N_f$ control only a subscheme. To bound
+the whole local ring of an isolated point one must control
+deformations over Artin rings of arbitrary length. Here is
+a condition on the target that permits such a bound,
+simultaneously at all isolated points of a fibre. It also
+bounds the number and generic multiplicities of components
+when the fibre has positive dimension.
+
+\subsection{The pullback of a negative divisor over Artin rings}
+
+To control higher orders we need rigidity of a divisor
+as a point of a Hilbert scheme, including when an inseparable
+pullback makes it nonreduced. We work over an algebraically
+closed field of any characteristic.
+Let $Y$ be normal projective of dimension $n>0$. In
+dimension $n\ge2$ consider effective prime Cartier
+divisors $E$ satisfying
+\begin{equation}\label{cor:negtest}
+            E^2 H_1\cdots H_{n-2}<0
+\end{equation}
+for some nef Cartier divisors $H_j$ on $Y$, possibly
+depending on $E$. For surfaces the product of the $H_j$
+is empty. For curves we use no divisors $E$.
+
+\begin{lemma}\label{cor:negformal}
+Let $u:S\to Y$ be a finite surjection with $S$ normal
+integral and $E$ as in \eqref{cor:negtest}. Put $B=u^*E$.
+Then
+\[
+                    H^0(B,\mathcal O_B(B))=0 .
+\]
+For any surjection $f:X\to Y$ from a normal projective
+variety, any deformation $g:X_R\to Y$ of $f$ over a local
+Artin $k$-algebra $R$ with residue field $k$ satisfies
+\[
+                 g^*E=(f^*E)_R
+\]
+as closed subschemes. This includes all multiplicities.
+\end{lemma}
+\begin{proof}
+Write $B=\sum e_i B_i$. Represent a section of
+$\mathcal O_B(B)$ locally by rational functions with poles
+bounded by $B$, modulo regular functions. The order of
+the pole at $B_i$, taken to be zero when regular, is a
+well-defined integer $t_i\le e_i$. If the section is
+nonzero, some $t_i$ is positive by normality. Write
+\[
+                    \max_i(t_i/e_i)=a/b>0
+\]
+with positive integers $a,b$, and choose $B_j$ attaining
+the maximum. For a local representative $v$, the power
+$v^b$ is a section of $\mathcal O_S(aB)$, again by
+normality. Its restriction to $B_j$ is independent of
+the representative. Indeed adding a regular function
+does not change the leading term of order $-ae_j$ at
+the generic point of $B_j$, and $B_j$ is integral.
+The restrictions thus glue to a nonzero section on
+$B_j$. This is impossible since
+\[
+ (aB)\,B_j\,u^*H_1\cdots u^*H_{n-2}
+          =a\deg(B_j/E)\,E^2 H_1\cdots H_{n-2}<0 .
+\]
+The argument works even if the multiplicities $e_i$ are
+divisible by the characteristic and the $B_i$ fail to
+be Cartier on $S$.
+
+Now factor $f=u\pi$ by Stein factorization. Every such
+$g$ factors uniquely as $u_R'\pi_R$. On the underlying
+spaces $g$ has the same map as $f$, and
+$(\pi_R)_*\mathcal O_{X_R}=\mathcal O_{S_R}$ by flat
+base change over $k$. Thus the homomorphisms on structure
+sheaves descend and are local, as is seen on reduction.
+The pullback $(u_R')^*E$ is a relative effective Cartier
+divisor, since its special fibre is Cartier and its local
+equations are nonzerodivisors there. Its point in the
+Hilbert scheme specializes to $B$, whose tangent space
+is the space just proved zero. The local ring at $B$
+is therefore $k$ by Nakayama's lemma. This forces the
+divisor to be constant, and pulling back by $\pi_R$
+proves the assertion.
+\end{proof}
+
+The same argument works for reducible and nonreduced
+Cartier divisors. The condition is on the restrictions
+of the associated line bundle to the reduced components.
+
+\begin{proposition}\label{ps:negativecartier}
+Let $E$ be a nonzero effective Cartier divisor on $Y$.
+For each irreducible component of its support let $V$ be
+the normalization and put $N_V=\mathcal O_Y(E)|_V$.
+\begin{enumerate}
+\item If no positive power of any $N_V$ has a nonzero
+section, both conclusions of Lemma~\ref{cor:negformal}
+hold.
+\item Assume moreover that no positive power of any $N_V$
+is numerically equivalent to an effective Cartier divisor,
+including zero. Then on every normal finite cover
+$u:S\to Y$ the divisor $u^*E$ is the unique effective
+$\mathbb Q$-Cartier divisor in its numerical class.
+\end{enumerate}
+The hypothesis of the second part holds in particular
+when each $N_V$ is outside the closed pseudoeffective cone.
+\end{proposition}
+
+\begin{proof}
+For (1) use the pole-ratio construction of the lemma with
+$B=u^*E$. A nonzero section on $B_j$ of the restriction
+of $\mathcal O_S(aB)$ gives a nonzero section on
+$B_j^\nu$ of the pullback of $N_V^a$ by the induced finite
+surjection $B_j^\nu\to V$. Taking a norm gives a section
+of a positive power downstairs, a contradiction.
+
+For (2) we first justify the numerical use of the norm.
+Let $v:V'\to V$ be any finite surjection of normal
+projective varieties. If $v^*N_V^a$ is numerically
+equivalent to an effective Cartier divisor, the same
+holds after a further finite cover. We can therefore
+assume the field extension is normal, allowing a purely
+inseparable part. Let $\Gamma$ be its automorphism group
+and $d_i$ its inseparable degree. For an effective Cartier
+divisor $A$ upstairs, the field norm of its local equations
+defines an effective Cartier divisor $A_0$ on $V$. Indeed
+one equation can be chosen near the whole fibre of any
+point by triviality of line bundles over a semilocal ring.
+The norm preserves regular functions and units by integrality
+and normality \cite{ps:norm}. The identity for the field
+norm, with embeddings counted with multiplicity, gives
+\[
+                    v^* A_0=d_i\sum_{\gamma\in\Gamma}\gamma^* A .
+\]
+Hence $A\equiv v^*N_V^a$ would give
+$A_0\equiv N_V^{a\deg v}$ by numerical injectivity of
+finite pullback. This proves that the exclusion in (2)
+persists under every such cover.
+
+Now take an effective $\mathbb Q$-Cartier $B'\equiv B$.
+Let $c$ be the least ratio of its multiplicities to those
+of $B$ along the primes of $B$, attained at $B_j$. If
+$c<1$, a positive integer multiple of $B'-cB$ is effective
+Cartier and misses $B_j$ as a component. Restriction to
+$B_j^\nu$ would give an effective divisor numerically
+equivalent to the pullback of a positive power of $N_V$.
+This is impossible by the preceding paragraph. Hence
+$B'\ge B$ and equality follows since the difference is
+numerically trivial.
+\end{proof}
+
+We next identify blowups that preserve the entire scheme
+of choices at a given map. Start with a surjection to a
+blowup as in Corollary~\ref{cor:blow}. A deformation of
+its composite downstairs lifts if and only if the inverse
+ideal of the centre stays equal to its original extension
+to the Artin base. Indeed the exceptional divisor satisfies
+\eqref{cor:negtest}. Intersect its square with pullbacks
+of ample classes cutting the centre to points and then
+with ample classes upstairs, using $\mathcal O(-1)$ on
+the projective fibres. Necessity therefore follows from
+Lemma~\ref{cor:negformal} and sufficiency from the
+universal property of the blowup. When the centre itself
+is cut out by rigid divisors, constancy of the inverse
+ideal is automatic.
+
+\begin{proposition}\label{ps:unchanged}
+Let $Y$ be smooth projective in characteristic $p>0$.
+Let $\sigma:\widehat Y\to Y$ be the blowup of disjoint
+smooth connected centres $Z_i$ of codimension at least
+two. Fix a realization $R$ of Section~\ref{gen:positive}.
+Assume for each $i$ that
+\begin{enumerate}
+\item $Z_i$ is the scheme-theoretic intersection of finitely
+many effective Cartier divisors satisfying
+Proposition~\ref{ps:negativecartier}(2), and
+\item $H_R(Y)\to H_R(Z_i)$ is onto.
+\end{enumerate}
+Let $f:X\to Y$ be a surjection from a normal projective
+variety. Take a normal projective modification
+$\lambda:\widehat X\to X$ on which $f\lambda$ lifts to
+$\widehat f:\widehat X\to\widehat Y$, for example the
+normalization of the blowup of the inverse ideal. Then
+\[
+                 \mathcal R_f\simeq\mathcal R_{\widehat f}
+\]
+as schemes for the $P_R$ test, by lifting maps and descending
+their composites with $\sigma$. The separable and inseparable
+degrees of the finite Stein part and the degrees of joint
+images of all lists in the fibre are preserved. Conversely,
+for a surjection to $\widehat Y$ one may apply this assertion
+to its composite with $\sigma$ using $\lambda=1$.
+\end{proposition}
+\begin{proof}
+Every map in $\mathcal R_f$ pulls back each of the given
+divisors to the same Cartier divisor by passing to the
+common finite Stein part and using
+Proposition~\ref{ps:negativecartier}(2). Part (1) of
+that proposition keeps the equality on every Artin
+neighbourhood of a closed point of $\mathcal R_f$.
+Thus the inverse ideals for the universal family agree with
+the constant ones. Indeed equality of the two coherent
+ideals may be checked at closed points of $X\times\mathcal R_f$.
+There it holds modulo every power of the maximal ideal
+from the parameter space, hence in the local ring by
+Krull intersection. Taking the sum of the relevant ideals
+gives the same assertion for every centre.
+
+After precomposition with $\lambda$ each such ideal becomes
+the ideal of a constant Cartier divisor. Thus the family
+lifts uniquely through the blowup. The lifted maps have
+equal action on the pulled-back classes and the same
+exceptional divisors. These classes generate the cohomology
+ring of $\widehat Y$. Indeed on the exceptional projective
+bundle over $Z_i$ the restrictions of classes from $Y$
+and the exceptional class generate by (2) and the projective
+bundle formula. In the blowup formula the new summands are
+pushforwards of products of just these restrictions.
+The projection formula gives the generation assertion.
+Hence the lifted family lands in the open and closed
+scheme $\mathcal R_{\widehat f}$.
+
+In the other direction compose the universal family
+over $\mathcal R_{\widehat f}$ with $\sigma$. For every
+closed parameter its pullbacks of numerical classes are
+those of $f\lambda$. The map therefore contracts every
+curve in a fibre of $\lambda$, so is constant there by
+connectedness. The same constancy holds on underlying
+spaces for the family. Indeed a failure on a pair over
+the same point would give a closed point of the open
+disagreement locus on the relative fibre product.
+The product of $\lambda$ with the parameter space is
+proper surjective and has structure sheaf as its direct
+image, by flat base change over $k$. Thus the family
+descends uniquely, by descending functions over affine
+opens as in Section~\ref{cor:posjoints}. The result lies
+in $\mathcal R_f$ by injectivity of $\lambda^*$ on $P_R$.
+The two constructions are inverse by uniqueness. All
+function field embeddings are unchanged, giving the
+degree assertions.
+\end{proof}
+
+For example, on a smooth surface one may blow up the
+unique intersection point of two negative curves meeting
+transversely. Both conditions of the proposition then
+hold. We will use the converse operation in
+Theorem~\ref{ps:smallthreshold}.
+
+For a finite type scheme $T$ write $\mu(T)$ for the
+sum of the generic lengths of its irreducible components,
+as in Lemma~\ref{cor:bezlength}. This includes every
+isolated point with its full local length.
+
+\subsection{Moving the embedding with the translation}
+
+We next convert rigidity of the inverse divisors into a
+presentation of the scheme of maps. An abelian factor can
+supply the missing positivity, provided we compensate for
+its translations in the choice of embedding.
+
+Fix a morphism $a:Y\to A$ to an abelian variety, effective
+Cartier divisors $E_i$ satisfying
+Proposition~\ref{ps:negativecartier}(2), integers $c_i$
+of either sign, and a line bundle $M$ on $A$. This includes
+prime divisors satisfying \eqref{cor:negtest}, by restriction
+to their normalizations and the projection formula. Assume
+\begin{equation}\label{cor:relnegample}
+   L=L_0\otimes a^*M\ \text{ is ample},\qquad
+   L_0=\mathcal O_Y\Big(\sum_i c_i E_i\Big).
+\end{equation}
+Equivalently, allowing $M$ to be chosen, one can require
+$L_0$ to be relatively ample for $a$. The list may be
+empty. Alternatively $A$ may be a point.
+
+Given $f:X\to Y$ as in Lemma~\ref{cor:negformal}, write
+$D$ for its finite Stein degree. Let $\mathcal T_f$ be the
+union of components of $\operatorname{Hom}(X,Y)$ on which
+\begin{equation}\label{cor:numtrans}
+      g^*=f^*\ \text{ on numerical Cartier classes},
+         \qquad ag=af+b\quad\text{for some } b\in A(k)
+\end{equation}
+on geometric points, allowing extension of scalars.
+Indeed numerical classes are constant on connected
+components. So is the map $ag$ modulo translation,
+by the rigidity lemma applied to families of maps from
+the proper integral source to $A$ after fixing the value
+at one point. The numerical condition fixes the Hilbert
+polynomial of the graph, so $\mathcal T_f$ is of finite
+type. Each map in it is surjective and has the same
+Stein contraction and finite degree, by the numerical
+argument in the proof of Theorem~\ref{srf:possep}.
+
+\begin{theorem}\label{cor:upperfull}
+Under \eqref{cor:relnegample} there is a constant $C>1$
+depending only on the fixed target data such that
+\[
+                       \boxed{\ \mu(\mathcal T_f)\le C^D.\ }
+\]
+In particular the sum of the lengths at all isolated
+points is at most $C^D$. The same estimates hold on any
+union of connected components in $\mathcal T_f$, including
+the fibres of rational \'etale or rigid pullback in
+positive characteristic. There are no assumptions on
+separability, the dimension of $X$, or the volume of
+a polarization of $X$.
+\end{theorem}
+
+\begin{proof}
+For every $g$ satisfying \eqref{cor:numtrans}, passage
+to the common finite Stein part and
+Proposition~\ref{ps:negativecartier}(2) give $g^*E_i=f^*E_i$
+as divisors. By part (1) this equality persists for every
+local Artin deformation $g_R$ of $g$.
+The translation condition also persists with $b$ allowed
+to vary. The difference $ag_R-af_R$ has special fibre
+a single point, so lands in an affine open of $A$.
+It factors uniquely through $\operatorname{Spec}R$ since
+$H^0(X_R,\mathcal O_{X_R})=R$.
+
+Let $t_b$ denote translation by $b$. Vary the embedding
+line bundle on the target by putting
+\[
+                     L_b=L_0\otimes a^*t_{-b}^*M .
+\]
+These form a line bundle on $Y\times A$ with all fibres
+ample by numerical equivalence. Relative ampleness
+\cite{cor:ampleneighbour} gives a finite affine open
+cover of $A$ such that on each member $U$ a power
+$L_b^r$ defines a closed immersion
+$j_b:Y\hookrightarrow\mathbb P^N$ in families. The
+choices of $r,N$ may depend on $U$. Over this open form
+the closed immersion
+\[
+    Y\times U\longrightarrow\mathbb P^N\times A\times U,
+       \qquad (y,b)\longmapsto(j_b(y),a(y)-b,b).
+\]
+The reason for varying $j_b$ is the equality
+\[
+  g_R^*L_{b_R}^r\simeq (f^*L^r)_R,\qquad
+                  b_R=ag_R-af_R .
+\]
+Here the translated line bundle is evaluated at the
+section $b_R$ of the parameter space. A fixed embedding
+could leave a varying line bundle on the source.
+
+Put $V=H^0(X,f^*L^r)$. On
+$\mathbb P(V^{\oplus(N+1)})\times U$, using projective
+space of lines, take the open of tuples generating the
+line bundle everywhere on $X$. Denote the resulting map
+to $\mathbb P^N$ by $v$. Impose that
+\[
+                  (v,af,b):X\longrightarrow
+                         \mathbb P^N\times A\times U
+\]
+land in the closed image above. Use this condition also
+over nonreduced parameter schemes. Choose fixed projective
+coordinates on $A$ and an affine embedding of $U$.
+Finitely many bihomogeneous equations with regular
+coefficients on $U$ define the closed image, including
+its scheme structure. An equation of bidegree $(i,j)$
+becomes a section in
+\[
+          H^0(X,f^*L^{ri}\otimes (af)^*\mathcal O_A(j))
+\]
+with polynomial coefficients in the tuple and in the
+affine coordinates of $b$. Set all coefficients equal
+to zero. Formation of these spaces of sections commutes
+with extension from $k$. Thus on each standard affine
+chart the parameter scheme is an open in a closed scheme
+defined by equations of bounded degree, independently of
+$f,X,D$. Their number is immaterial.
+
+The parameter scheme maps to $\operatorname{Hom}(X,Y)$.
+It is a monomorphism. The map to $Y$ recovers $b$
+by evaluation at one point of $X$, and then recovers $v$.
+Two generating tuples representing the same $v$ differ locally
+on the parameter base by a single invertible scalar, since
+global functions on the product with $X$ come from the
+base. This argument works over arbitrary test schemes.
+Over $\mathcal T_f$ every closed point with $b\in U$
+occurs. All its deformations over local Artin rings lift
+uniquely, by the line bundle identity and the generating
+coordinates of $j_{b_R}g_R$. Thus the completed local
+rings agree. The monomorphism is locally of finite type
+and \'etale at these closed points by the criterion using
+completed local rings. Their residue fields are $k$. The
+\'etale locus contains every closed point of the inverse
+image of $\mathcal T_f$, hence contains that inverse image.
+An \'etale monomorphism is an open immersion. Thus the
+portion of $\mathcal T_f$ with $b\in U$ is identified with
+an open subscheme of the parameter scheme, including the
+full infinitesimal structure.
+
+Finally the degree estimate for the complete linear system
+on the finite Stein part, as in
+Proposition~\ref{cor:tangentupper}, gives
+\[
+                   \dim V\le D(rL)^n+n ,
+\]
+enlarging $r$ initially to ensure very ampleness also
+at $b=0$. The number of affine coordinates per chart is
+at most $c_1 D$ and the number of charts at most $c_2D$
+for fixed constants $c_1,c_2$. Apply
+Lemma~\ref{cor:bezlength} with the fixed degree bound
+and sum over the charts. Each generic point need be
+counted only once. The resulting bound is at most $C^D$
+after increasing $C$.
+
+For the cohomological assertion, equality implies the
+numerical condition by first Chern classes. Degree one
+on the abelian variety gives the translation by
+Theorem~\ref{cor:posvisible}, applied after a smooth
+projective alteration of $X$. The equality with a
+constant translation then holds on $X$ by dominance.
+\end{proof}
+
+\begin{remark}
+The proof also gives $C^D$ for the sum of the isolated
+local lengths if one assumes only that a fixed very ample
+bundle on $Y$ has the same pullback line bundle on the
+specified points and on every Artin deformation of any
+of them. In that case use the single embedding and omit
+the abelian parameter. If the line bundle is fixed only
+on deformations of each point separately, the argument
+bounds each individual isolated length by $C^D$.
+\end{remark}

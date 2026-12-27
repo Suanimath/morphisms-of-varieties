@@ -1,0 +1,468 @@
+\lead{In characteristic $p$ a nonconstant map can kill every
+differential. Even two separable maps can pull back exactly
+the same regular forms for a reason that disappears in
+characteristic zero. To recover a map globally we shall use
+a quotient of a Jacobian. To compare deformations we shall
+keep its $p$-divisible group instead.}
+
+\topic{1}
+\roadmap{Which degree-one invariant still detects common
+quotients in the presence of inseparability?}
+{Use either rational étale or rational crystalline cohomology.
+Inside the source Jacobian, add the connected kernels of two
+norm maps. The quotient by their sum computes the intersection
+of the two cohomological images.}
+
+Fix an algebraically closed field $k$ of characteristic
+$p>0$. All curves in this chapter are smooth, connected
+and projective. We use one of the following functors at a time,
+\[
+\begin{aligned}
+ H^1_R(C)&=H^1_{\mathrm{\acute{e}t}}(C,\QQ_\ell),
+                                && R=\QQ_\ell,\quad\ell\ne p,\\
+ H^1_R(C)&=H^1_{\mathrm{cris}}(C/W(k))
+                               \otimes_{W(k)} R,
+                                &&R=\operatorname{Frac}W(k).
+\end{aligned}
+\]
+Here $W(k)$ is the Witt ring of $k$. Both coefficient fields
+have characteristic zero. Neither is being identified with
+the other. We prove one statement separately valid in each
+theory.\ix{rational crystalline cohomology}\ix{étale cohomology}
+
+We recall the ingredients from Chapter~\ref{ch:31}. The
+dimension of $H_R^1(C)$ is $2g(C)$. A finite map $f$ of curves of
+degree $d$ has injective pullback since $f_*f^*$ is
+multiplication by $d$. This works even when
+$p\mid d$, as $d$ is invertible in $R$. The Abel map
+$C\to J(C)$ induces an isomorphism in degree one, and an
+isogeny of abelian varieties also induces an isomorphism in
+rational cohomology. For the latter, compose with an inverse
+up to multiplication by an integer. Multiplication by $m$
+acts on $H^1$ by $m$, by the Künneth formula applied to addition.
+For a verification of the Abel identification by symmetric
+products see \supp{tor:commonR}.
+
+\subsection*{How the curve enters a quotient of a Jacobian}
+Let $f_i:C\to Y_i$, $i=1,2$, be nonconstant maps. Set
+\[
+ V_i=f_i^*H_R^1(Y_i),\quad K_i=f_i^*k(Y_i)\subset k(C),
+       \qquad q_i=\operatorname{Nm}_{f_i}:J(C)\to J(Y_i).
+\]
+Choose compatible base points. Pushforward sends the divisor
+$x-x_0$ to $f_i(x)-f_i(x_0)$. Thus $V_i$ is the image in
+cohomology of the homomorphism $q_i$ viewed contravariantly.
+Put
+\[
+                  N_i=(\ker q_i)^0_{\mathrm{red}},
+                 \qquad A=J(C)/(N_1+N_2).
+\]
+Here we first take the component of the identity and then
+remove nilpotents from its structure sheaf. Over the perfect
+field $k$ this is an abelian subvariety. The remaining part
+of the kernel may be a finite group scheme with nilpotents.
+The use of the reduced component identifies precisely the
+positive-dimensional abelian part.
+
+\begin{lemma}\label{txt:joint-jac}
+The image of $H_R^1(A)$ in $H_R^1(C)$ is $V_1\cap V_2$.
+\end{lemma}
+\begin{proof}
+The norm is onto since its composite with the Jacobian
+pullback is multiplication by the degree. The map
+$J(C)/N_i\to J(Y_i)$ is therefore an isogeny. A class on
+$J(C)$ comes from $J(C)/N_i$ precisely when it restricts
+to zero on $N_i$. Indeed a complementary abelian subvariety
+gives a product decomposition up to isogeny, so the assertion
+reduces to Künneth for a product.
+
+A class vanishes on both $N_i$ precisely when it vanishes on
+their sum. Pull it back along $N_1\times N_2\to N_1+N_2$.
+This pullback is injective, again by a complementary abelian
+subvariety up to isogeny. Its two components are the restrictions
+in question. Applying the quotient argument once more gives
+the assertion.
+\end{proof}
+
+\begin{theorem}[Intersection and common quotient]\label{txt:joint-curve}
+If $K_1\cap K_2=k$ then $V_1\cap V_2=0$. Otherwise let
+$B$ be the smooth projective curve of $K_1\cap K_2$ and
+$u:C\to B$ the resulting map. Then
+\[
+                       V_1\cap V_2=u^*H_R^1(B).
+\]
+In particular the dimension of this intersection is even.
+\end{theorem}
+\begin{proof}
+If the common curve exists, both maps factor the map to $B$.
+Thus its $2g(B)$ cohomology dimensions lie in the intersection.
+The lemma shows that this gives $g(B)\le\dim A$.
+
+Conversely suppose $\dim A>0$. Compose the Abel map with
+the quotient to $A$. The image generates $A$ since the
+original Abel curve generates its Jacobian. Some positive
+integer multiple of this composite factors through both
+$Y_i$. Indeed the homomorphism $J(C)\to A$ factors through
+$J(C)/N_i$. To factor through $J(Y_i)$, compose with the
+inverse of the isogeny up to an integer. Take one common
+multiple of the two integers. The image of the resulting
+map still generates $A$, since multiplication is surjective.
+In particular it is a curve.
+
+Its field is a nonconstant subfield of $K_1\cap K_2$.
+This gives $B$ and a map from $B$ to $A$ with generating
+image. By the universal property $J(B)\to A$ is onto, so
+$g(B)\ge\dim A$. The two inequalities give equality and
+therefore equality of the subspaces. When $\dim A=0$ the
+initial inclusion already suffices.
+\end{proof}
+
+\topic{2}
+\roadmap{If we know a subspace of the pullback and the total
+degree, how do we recover a possible Frobenius factor?}
+{Enlarge each candidate field by all the purely inseparable
+roots available in the source. Compare the resulting separable
+maps by Riemann--Hurwitz. Once these agree, the total degree
+specifies the number of Frobenius steps.}
+
+Here and below the source datum is the principally polarized
+abelian variety $J(C)$, together with a subspace in its chosen
+rational realization. The algebraic Torelli theorem
+\cite[Theorem~12.1]{gen:milnejac} recovers $C$ up to
+isomorphism. The possible sign on the Jacobian preserves the
+subspace. A bare symplectic vector space over $\QQ_\ell$
+cannot take the place of the polarized abelian variety.
+Over an algebraically closed base, symplectic spaces of the
+same dimension over that coefficient field are isomorphic.
+
+For a curve field $K\subset L=k(C)$ of finite index, put
+\[
+             K^{s}=\{z\in L\mid z^{p^a}\in K
+                             \text{ for some }a\ge0\}.
+\]
+Then $K^s/K$ is purely inseparable and $L/K^s$ is separable.
+For the second assertion recall that a separating function
+on a smooth curve is one with nonzero differential. The
+kernel of $d:L\to\Omega^1_{L/k}$ is $L^p$. If every element
+of $K^s$ were a $p$th power in $L$, its root would also be
+in $K^s$, contradicting $[K^s:(K^s)^p]=p$.
+Thus some element of $K^s$ separates $L$ over $k$.
+
+If $[K^s:K]=p^a$, then $(K^s)^{p^a}\subseteq K$.
+These fields have the same index $p^a$ in $K^s$ by the
+one-variable calculation of Chapter~\ref{ch:31}.
+Consequently $K=(K^s)^{p^a}$. Geometrically the last map is
+an iterate of relative Frobenius. The curve of $K^s$ has the
+same genus and yields the same rational pullback subspace as
+the curve of $K$.
+
+\begin{theorem}[Global recovery in positive characteristic]\label{txt:pos-tor}
+Fix $g\ge2$ and a total degree $d\ge2$. Let $q$ be the
+smallest prime divisor of $d$, possibly equal to $p$.
+Suppose a nonconstant map $f:C\to Y$ with these data has
+$g(Y)=g$ and satisfies
+\[
+       U\subseteq f^*H_R^1(Y),\qquad
+       \dim_R U>2\left(1+\left\lfloor(g-1)/q\right\rfloor\right).
+\]
+The polarized source Jacobian, $U$, $g$ and $d$ determine the
+arrow up to isomorphism. No separability assumption is needed.
+\end{theorem}
+\begin{proof}
+After identifying the source, let $L_i=K_i^s$ be the enlarged
+fields of two candidates. If they differ, neither contains
+the other. A proper inclusion would give a nontrivial
+separable map between two curves of the same genus $g\ge2$,
+excluded by Riemann--Hurwitz. By
+Theorem~\ref{txt:joint-curve}, $L_1\cap L_2$ is the field of
+a curve of genus $b\ge(\dim_R U)/2$. This intersection is
+closed under taking $p$th roots in $k(C)$ because both
+fields have that property. The maps down to the common
+curve are therefore separable.
+
+As before, $[L_1L_2:L_1]>1$ divides $[k(C):L_1]$ and hence
+$d$. It is at most $[L_2:L_1\cap L_2]$. Riemann--Hurwitz on
+the second curve now gives $g-1\ge q(b-1)$. Since $b$ is an
+integer, this contradicts the dimension assumption.
+Thus $L_1=L_2$. The fixed degree determines the common
+remaining exponent by $p^a=d/[k(C):L_1]$. Both original
+fields equal $L_1^{p^a}$.
+\end{proof}
+
+The bound is sharp over every algebraically closed field of
+positive characteristic. Here is the geometric idea. Put
+$h=1+\lfloor(g-1)/q\rfloor$ and $t=g-1-q(h-1)$.
+On a curve of genus $h$ start with an étale cover of degree
+$q$. When $t>0$, identify two sheets over each of $t$ points.
+The arithmetic genus increases by $t$. In a local parameter
+$x$ the two sheets can be smoothed over the fixed base by
+\[
+                         z^2-xz+s=0 .
+\]
+On the special fibre $s=0$ the two branches are $z=0$ and
+$z=x$. A singular point of a fibre would satisfy $z=0$ and
+$2z-x=0$, hence $x=s=0$, also in characteristic two.
+The hard part is gluing the local models and obtaining two
+nonisomorphic smooth curves with a connected fibre product.
+For the construction, including the case $t=0$, see
+\supp{tor:pos-actual}.
+
+Here the genus restriction on a competitor has a purpose.
+Suppose $f:C\to Y$ is a separable map of degree $p$ to a
+curve of genus at least two. The relative Frobenius of $C$
+also has degree $p$ and its rational pullback space contains
+every subspace of $H_R^1(C)$. The target genus, however, is
+$g(C)>g(Y)$. In the other direction, omitting the degree allows
+arbitrary Frobenius iterates on the target.
+
+\topic{3}
+\roadmap{Can the entire spaces of ordinary pulled-back
+one-forms coincide even though the rational cohomological
+images are disjoint?}
+{Examine the order of a differential in a local parameter.
+In characteristic two, compute this order explicitly on
+two Artin--Schreier covers and take their compositum.}
+
+For a separable map of smooth curves let $t$ be a local
+parameter on the base and $z$ a parameter above it. Write
+$e=\operatorname{ord}_z(t)$ and
+$\delta=\operatorname{ord}_z(dt/dz)$. The second number is
+the different exponent.\ix{different exponent}
+A rational differential of order $a$ downstairs acquires
+order $ea+\delta$ upstairs. If $p\nmid e$, the leading
+coefficient of the derivative is nonzero and $\delta=e-1$.
+Thus a pole persists, just as in Chapter~\ref{ch:33}. If
+$p\mid e$, the initial term of the derivative vanishes.
+A pole may disappear.
+
+\begin{example}[Two covers in characteristic two]\label{txt:AScommon}
+Fix $g\ge2$ and choose $c\in k\setminus\mathbb F_2$.
+For $a=1,c$ take the smooth projective model $Y_a$ of
+\[
+                         y_a^2-y_a=a\,x^{2g+1}.
+\]
+Each is a connected separable double cover of the $x$-line.
+Indeed a rational function of the form $w^2-w$ can only
+have poles of even order. The same test for the sum of the
+right sides shows that these are distinct quadratic extensions.
+More explicitly, if $y_c$ belonged to $k(x,y_1)$, its image
+under the nontrivial automorphism would have to be $y_c+1$.
+Then $y_c+y_1$ would belong to $k(x)$, contradicting the pole
+test with $a=c+1$.
+
+Let $C$ be the smooth curve of the compositum. We have degree-two
+maps $f_a:C\to Y_a$. Their intersection field is $k(x)$.
+By Theorem~\ref{txt:joint-curve} the two rational pullback
+spaces in degree one have zero intersection.
+\end{example}
+
+We now compute all regular forms on these same curves. Above
+finite $x$ the maps $Y_a\to\PP^1$ are étale by the derivative
+of the defining polynomial in $y_a$. At infinity set
+\[
+                     u=1/x,\qquad z=y_a u^{g+1}.
+\]
+The equation becomes $z^2-z u^{g+1}=a u$. At $u=z=0$ the
+partial derivative with respect to $u$ is a unit. Thus $z$ is
+a parameter and $u$ has order two. This accounts for the
+whole degree above infinity. Differentiating gives
+\[
+               -u^{g+1}dz=(a+(g+1)zu^g)\,du.
+\]
+The coefficient of $du$ is a unit, so $du$ has order
+$2g+2$. Since $dx=-u^{-2}du$, it has order $2g-2$ there
+and no other zero or pole. Thus $\deg K_{Y_a}=2g-2$ and the
+genus is $g$ as intended. The differentials
+\[
+                   dx,\ x\,dx,\ \ldots,\ x^{g-1}dx
+\]
+are independent and regular, hence a basis on either curve.
+
+Pulling them to $C$ gives precisely the same list. They
+remain independent by separability. We have proved
+\[
+\begin{aligned}
+       f_1^*H^0(Y_1,K_{Y_1})&=f_c^*H^0(Y_c,K_{Y_c}),\\
+       f_1^*H_R^1(Y_1)\cap f_c^*H_R^1(Y_c)&=0 .
+\end{aligned}
+\]
+The first equality comes from rational differentials on the
+line allowed to have poles at infinity. They become regular
+on both intermediate curves. The second calculation uses
+actual abelian quotients of the Jacobian, for which the line
+contributes nothing. The example is separable at every step.
+
+In fact there is a converse for distinct target fields of the
+same genus $g\ge2$ and index $d\ge2$. If the maps are separable
+and the whole spaces of regular one-forms agree, then $p=2$
+and $d$ is even. The two targets are double covers of their
+common rational base and their different divisors are pullbacks
+of the same divisor of degree $g+1$ on that base. The proof in
+\supp{tor:wild-exact} counts the poles allowed by wild
+ramification and applies Riemann--Roch.
+
+\topic{4}
+\roadmap{Can the source still determine a deformation of the
+map when it is impossible to divide the trace by the degree?}
+{Replace the trace splitting by a vanishing for the quotient by
+constant functions. Prove it separately for separable maps and
+for Frobenius. Then compare lifts over successive small
+extensions and apply the Serre--Tate theorem.}
+
+Let $f:C\to Y$ be any finite map of curves with $g(Y)\ge2$.
+The exact sequence of Proposition~\ref{txt:arr-tan} was
+obtained by gluing. This part works in arbitrary characteristic.
+It was the injection
+\[
+                   H^1(Y,T_Y)\longrightarrow H^1(C,f^*T_Y)
+\]
+that required a normalized trace. Here is an argument that gives
+this injection for all degrees in the case at hand.
+
+\begin{lemma}\label{txt:neg-inj}
+Let $B$ be a smooth projective curve of genus at least two,
+$v:D\to B$ a finite map of smooth projective curves, and
+$L$ a line bundle on $B$. Pullback on $H^1(B,L^\vee)$
+is injective in either of the following cases.
+\begin{enumerate}
+\item The map is separable and $\deg L>0$.
+\item The map is relative Frobenius and $\deg L\ge 2g(B)-2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $Q=v_*\cO_D/\cO_B$. Tensor the defining sequence by
+$L^\vee$ and take cohomology. By the projection formula it
+suffices to prove $\operatorname{Hom}(L,Q)=0$.
+
+In the separable case every subbundle of $v_*\cO_D$ has
+nonpositive degree. Indeed over a Galois closure the pullback
+of $v_*\cO_D$ maps into a sum of copies of the structure
+sheaf by the different embeddings. This map is injective
+at the generic point by separability, hence everywhere as
+a map of sheaves by torsion freeness. Taking the top exterior
+power of a subbundle and projecting to a nonzero component
+shows that its pulled-back determinant has nonpositive degree.
+The same follows downstairs. The constants form a saturated
+subbundle by normality of $B$, so $Q$ is locally free. A
+positive-degree subbundle of $Q$ would have a positive-degree
+inverse image in $v_*\cO_D$. A nonzero map from $L$ would
+give such a subbundle after saturating its image.
+
+For $v=F:D\to D^{(p)}=B$ the derivative induces
+$Q\hookrightarrow F_*\Omega_D^1$. Its kernel before
+quotienting consists precisely of $p$th powers. This can be
+checked in a smooth parameter. By adjunction
+\[
+ \operatorname{Hom}(L,F_*\Omega_D^1)
+               =\operatorname{Hom}(F^*L,\Omega_D^1)=0,
+\]
+since $p\deg L>2g(D)-2$. This proves the other case.
+\end{proof}
+
+Apply the lemma to the factorization $C\to Y^{(-a)}\to Y$
+in which the first map is separable and the last is iterated
+relative Frobenius. The notation $Y^{(-a)}$ denotes the inverse
+twist over the perfect field $k$. Start with $L=K_Y$ and
+pull back along the Frobenius steps first. Its degree increases
+at every step while the genus stays fixed. At the last step
+only positive degree is needed. We have proved injectivity
+on $H^1(T_Y)$ without any restriction on the degree.
+
+\begin{theorem}[Formal uniqueness]\label{txt:formal-pos}
+Given an identified deformation of $C$ over a local Artin
+$k$-algebra with residue field $k$, there is at most one
+deformation of the arrow $f:C\to Y$ up to a unique isomorphism
+respecting the source and the markings on the special fibre.
+The same statement holds over local Artin $W(k)$-algebras
+with residue field $k$.
+\end{theorem}
+\begin{proof}
+Compare two existing lifts across a small extension of the
+base with kernel $I$, starting with their identified
+reductions. The difference between the two target lifts
+is a class in $H^1(Y,T_Y)\otimes_k I$. The two maps from
+the same lifted source give local corrections whose differences
+are the pullback of this class. Thus its pullback is zero.
+By the lemma the class itself is zero. We obtain an
+identification of the targets lifting the given one. It is
+unique because $H^0(Y,T_Y)=0$ by negative degree. After
+this identification the two maps can differ only by a section
+of $f^*T_Y\otimes_k I$, again zero by negative degree.
+Induct along a chain of small extensions. All the differences
+are computed on the special fibre, so the same argument applies
+in mixed characteristic.
+\end{proof}
+
+\subsection*{Replacing the lifted source by a group}
+Which local datum on the Jacobian can take the place of a
+source deformation? For an abelian variety $A$, its
+$p$-divisible group\ix{p-divisible group} consists of the
+finite flat group schemes $A[p^j]$ with their compatible
+inclusions. One must retain the schemes and their transition
+maps. Keeping only the groups of geometric points can lose the
+connected part of every layer.
+
+The Serre--Tate theorem \cite[Theorem~1.1]{tor:st} identifies
+the deformation problem of the abelian variety with that of
+its $p$-divisible group, with the special fibre fixed. An
+identification respecting the induced polarizations lifts to
+one respecting the polarizations of the abelian schemes,
+by uniqueness for homomorphisms to the dual.
+
+\begin{corollary}\label{txt:st-arrow}
+If $C$ has genus two or is nonhyperelliptic of genus at least
+three, a marked deformation of the arrow to a curve of genus
+at least two is determined by the marked deformation of
+$J(C)[p^\infty]$ with the induced principal polarization.
+\end{corollary}
+\begin{proof}
+Serre--Tate first identifies the polarized Jacobian deformations.
+In the stated range the polarized Torelli differential for
+curves is injective in every characteristic
+\cite[Theorem~1.1]{tor:land}. Across a small extension the
+difference between two curve lifts lies in
+$H^1(T_C)\otimes I$. Its image by this differential is the
+difference of the Jacobian lifts. Thus the curve lifts are
+isomorphic, and the identification is unique since
+$H^0(T_C)=0$. Inducting gives the identified source needed for
+Theorem~\ref{txt:formal-pos}.
+\end{proof}
+
+This is a uniqueness statement for lifts that exist. To test
+existence one returns to the obstruction class in
+Chapter~\ref{ch:17}. The distinction also gives a useful way
+to read the book backwards. First specify the data and the
+changes of coordinates allowed. Next ask whether a map with
+those data exists. Finally analyse its possible companions
+and its deformations. Even for smooth curves one invariant
+need not serve all three purposes.
+
+\begin{problems}
+\item\label{problem:36.1} Let $f:C\to Y$ have target genus at least two. Show
+that the maps $F_{Y/k}^a f$ have the same entire rational
+pullback subspace for every $a\ge0$. Compute their degrees.
+\item\worked{36.2} In Example~\ref{txt:AScommon} take $g=3$.
+Compute the genus of $C$ and exhibit a basis of the common
+regular one-forms from the two targets. Explain why a
+genus-three source Jacobian cannot be used in place of $J(C)$.
+\item\label{problem:36.3} Prove the analogue of Lemma~\ref{txt:joint-jac} for
+any finite list of maps. Verify that the common subspace
+has even dimension.
+\item\label{problem:36.4} For a smooth curve $D$ of genus at least two, prove
+injectivity of Frobenius pullback on $H^1(L^\vee)$ under the
+weaker numerical condition $p\deg L>2g(D)-2$.
+\item\label{problem:36.5} Let $C$ be hyperelliptic of genus at least three.
+Show that every first-order deformation of $C$ gives a
+deformation of its relative Frobenius with constant target.
+Explain why the last corollary needs a hypothesis on $C$.
+\end{problems}
+\hint{5}{The Frobenius of $k[\epsilon]/(\epsilon^2)$ kills
+$\epsilon$. Use the kernel of the curve Torelli differential
+and compare \cite{tor:land} in characteristic two.}
+\reading{For the infinitesimal Torelli theorem use
+\cite{tor:landinf,tor:land}, and for Serre--Tate theory
+see \cite{tor:st}. The common quotient and the precise
+pole bound are in \supp{tor:commonR} and \supp{tor:poles}.
+For higher-dimensional tests using projective coordinates
+and slopes of vector bundles see \supp{tor:pos-ratios} and
+\supp{tor:pos-slope}.}

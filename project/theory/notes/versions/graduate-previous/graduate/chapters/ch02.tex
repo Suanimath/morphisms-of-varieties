@@ -1,0 +1,341 @@
+\lead{Suppose we know just one class $D=f^*h$, with $h$ a hyperplane
+class on the target. From the powers of $D$ we will read the dimension
+of the image. From its zeros on curves we will read the contractions.
+We then ask how to reconstruct the missing linear system.}
+
+\topic{1}
+\roadmap{How much of the image can one read from the pullback of one hyperplane class?}
+{Intersect with successive general hyperplanes on the target.
+After pulling them back, complete the intersection on the source.
+The last positive mixed intersection counts how many target
+conditions the image can satisfy.}
+
+
+We start with the number we will use most often. For a map
+$f:X\to Y$ between projective varieties, choose ample rational
+divisor classes $a$ on $X$ and $h$ on $Y$. Set $D=f^*h$. Put
+$n=\dim X$. For $0\le j\le n$ we will compute
+\[
+                         a^{n-j}D^j .
+\]
+After scaling to make $a,h$ very ample, this is a count with
+multiplicities. What does the count mean if $X$ or the
+intersection is singular?
+
+First take $X$ smooth. A closed integral
+subvariety $Z$ of codimension $r$ defines a class\ix{cycle class}
+$[Z]\in H^{2r}(X)$ characterized by
+\[
+       \int_X [Z]\alpha=\int_{\widetilde Z} j^*\alpha
+                   \qquad(\alpha\in H^{2n-2r}(X)),
+\]
+where $j$ is the composite of a resolution and the inclusion.
+Indeed a resolution pushes the fundamental class to the fundamental
+class of $Z$ with multiplicity one. This follows by comparing the
+local orientations over a dense smooth open and observing that
+the omitted set has smaller real dimension. Poincaré duality
+gives uniqueness. We usually omit the cup symbol. For a divisor
+the class so obtained is $c_1(\cO_X(Z))$.
+
+This construction is linear in the cycle, respects rational equivalence,
+and takes proper transverse intersections to products. At an
+isolated intersection which is not transverse one needs a local
+multiplicity. For $n$ divisors meeting properly at a point of $X$
+this is the length of the quotient of the regular local ring by
+their equations. For example, the line $y=0$ and the parabola
+$y=x^2$ meet at the origin with local algebra
+$\CC[x]_{(x)}/(x^2)$. Its basis $1,x$ gives multiplicity two.
+On a singular ambient variety we will use intersections of
+Cartier divisors with cycles and take degrees of zero-cycles
+\cite{gen:fulton}. Chapter~\ref{ch:3} treats the case of a whole
+component of excess dimension.
+
+\begin{example}
+Let $h$ be the class of a hyperplane in $\PP^m$. Since $m$
+general hyperplanes meet at one reduced point and the standard
+cell decomposition has one cell in each even real dimension,
+\[
+                H^*(\PP^m)=\QQ[h]/(h^{m+1}).
+\]
+For an embedding $X\subset\PP^m$ the top intersection of
+$h|_X$ is the degree of $X$. If $u:X\to\PP^m$ factors through a
+curve, then $(u^*h)^2=0$. To see this, choose two hyperplanes
+whose intersection misses the curve. Even when $u$ has large
+fibers the two pulled-back divisors are disjoint.
+\end{example}
+
+\begin{proposition}\label{txt:rank}
+Let $f:X\to Y$ be a morphism of projective varieties with
+$\dim X=n$. Choose ample rational divisor classes $a$ on $X$ and $h$ on $Y$,
+and put $D=f^*h$. For $0\le j\le n$ one has
+\[
+       a^{n-j}D^j>0\quad\Longleftrightarrow\quad
+       j\le \dim f(X).
+\]
+This holds for singular varieties using Cartier intersections.
+\end{proposition}
+\begin{proof}
+Use sufficiently divisible multiples to make both classes very
+ample. Set $r=\dim f(X)$. For $j>r$ general hyperplanes of the
+target have empty common intersection with the image. For
+$j\le r$ cut the image by $j$ general hyperplanes. The cut meets
+the open on which the fibers have dimension $n-r$ and gives a
+nonempty inverse image of dimension $n-j$ there. At each stage
+a general section of the pulled-back system avoids containing
+any component already obtained. Components mapped to points
+can be missed. Thus the product gives a nonzero effective cycle
+of dimension $n-j$. Its degree against $a$ is positive.
+\end{proof}
+
+In particular one can recover the rank\ix{rank of a morphism}
+even if only the numerical divisor class of $D$ is known.
+For $r=n=\dim Y$ we obtain
+\[
+                     D^n=\deg(f)\, h^n.
+\]
+A degree counts sheets over a general point. It gives no
+bound on the size of an exceptional fibre. Both the identity
+of a smooth surface and its blowup at a point have degree one.
+The latter contracts a whole projective line.
+
+For a calculation with $r<n$, project $\PP^1\times\PP^2$ to
+$\PP^2$. Write $b,h$ for the two pulled-back hyperplane classes.
+With $a=b+h$ and $D=h$ the four mixed intersections are
+\[
+        a^3=3,\qquad a^2D=2,\qquad aD^2=1,\qquad D^3=0.
+\]
+The last positive entry occurs at $j=2$, the dimension of
+the image. Geometrically $D^2$ leaves one fibre and $a$ cuts
+it in one point.
+
+\topic{2}
+\roadmap{Why can the indefinite intersection pairing give a useful inequality on divisors?}
+{Split off the line spanned by an ample divisor. The primitive
+part of type $(1,1)$ is negative definite. Projecting a divisor
+onto that part gives the index inequality and its equality case.}
+
+
+On a surface with a curve of negative square, the intersection
+form cannot be a norm. It takes opposite signs on that curve
+and on a hyperplane section. To separate these signs in any
+dimension, choose an ample class $a$ on a smooth projective
+$n$-fold and put
+$L\alpha=a\alpha$. The hard Lefschetz theorem gives isomorphisms
+$L^{n-k}:H^k(X)\to H^{2n-k}(X)$ for $k\le n$.
+In these degrees the primitive subspace\ix{primitive cohomology}
+$H^k_{\rm prim}$ is the kernel of $L^{n-k+1}$. We have
+\[
+                H^k(X)=H^k_{\rm prim}\oplus LH^{k-2}(X).
+\]
+In fact $L^{n-k+1}$ restricted to the second summand is an
+isomorphism onto its target by hard Lefschetz in degree $k-2$.
+Iteration, together with the isomorphisms above the middle,
+gives the Lefschetz decomposition.
+
+For $0\ne v\in H^{p,q}\cap H^k_{\rm prim}$, $p+q=k$, the
+Hodge--Riemann bilinear relations\ix{Hodge--Riemann relations}
+give
+\[
+ i^{p-q}(-1)^{k(k-1)/2}\int_X v\overline v\,a^{n-k}>0.
+\]
+Taking the resulting Hermitian forms on primitive pieces and
+declaring different pieces orthogonal gives a positive definite
+metric. The choice of $a$ matters. On $\PP^1\times\PP^1$ the class
+$A-B$ of the difference of the rulings is primitive for $A+B$.
+Its pairing with $A+2B$ is one. Even the identity between these
+two polarized surfaces does not preserve primitive cohomology.
+
+\begin{corollary}[Index inequality]\label{txt:index}
+For a real divisor class $B$ on a smooth projective $n$-fold,
+$n\ge2$,
+\[
+             (Ba^{n-1})^2\ge (B^2a^{n-2})a^n.
+\]
+Equality holds precisely when $B$ is a real multiple of $a$ in
+cohomology. Divisors modulo numerical equivalence over $\RR$
+embed by their first Chern class into $H^2(X,\RR)$.
+\end{corollary}
+\begin{proof}
+Subtract $(Ba^{n-1}/a^n)a$ from $B$. The result is primitive
+of type $(1,1)$. Its square paired with $a^{n-2}$ is strictly
+negative unless it vanishes. This proves the inequality with
+its equality case. If $B$ has degree zero on every curve, both
+$Ba^{n-1}$ and $B^2a^{n-2}$ vanish by linearity on cycles. The
+equality case now gives $B=0$ in cohomology. Conversely a
+cohomologically trivial divisor has degree zero on every curve.
+\end{proof}
+
+Write $N^1(X)_{\RR}$ for the resulting space of numerical
+divisor classes.\ix{numerical equivalence} Its dimension is the
+Picard number $\rho(X)$. The intersection matrix with the other
+$n-2$ slots occupied by $a$ has signature $(1,\rho(X)-1)$.
+For example, on a surface two classes of square zero with positive
+mutual intersection span a plane of signature $(1,1)$. On that
+plane each lies on the boundary of its positive cone.
+
+\begin{remark}
+A numerical divisor class and an isomorphism class of line
+bundles answer different questions. On a curve all degree-zero
+bundles have zero integral first Chern class. Two points
+$P\ne Q$ on an elliptic curve give a nontrivial example
+$\cO(P-Q)$. A trivialization would give a rational function
+of degree one and hence an isomorphism with $\PP^1$.
+There can be a further loss on other varieties, since tensoring
+integral cohomology with $\QQ$ kills torsion.
+\end{remark}
+
+\topic{3}
+\roadmap{Which curves must every realization of the same numerical pullback contract?}
+{Restrict the pulled-back line bundle to each curve and take
+its degree. Then compare three distinct features of a bundle,
+its numerical positivity, the existence of sections and the
+absence of base points.}
+
+
+A divisor class is \emph{nef} if it has nonnegative degree on
+every integral curve.\ix{nef divisor} On a projective variety
+the nef cone is the closure of the ample cone. Equivalently,
+a rational class $D$ is nef if $D+\epsilon a$ is ample for
+every positive rational $\epsilon$ and every ample rational $a$. Here ampleness of a
+rational class is tested on a positive integral multiple. The
+numerical criterion of Kleiman proves these descriptions. The
+closed cone generated by effective divisors is called the
+pseudoeffective cone.\ix{pseudoeffective cone} Nef classes lie
+in it by approximation. An exceptional curve of square $-1$
+is effective and fails nefness.
+
+\begin{proposition}\label{txt:contract}
+Let $h$ be ample on $Y$ and $f:X\to Y$ projective between
+projective varieties. The class $D=f^*h$ is nef. For each integral
+curve $C\subset X$ one has
+\[
+           DC=0\quad\Longleftrightarrow\quad f(C)
+                            \text{ is a point}.
+\]
+The class $D$ is ample if and only if $f$ is finite onto its image.
+\end{proposition}
+\begin{proof}
+On a noncontracted curve the degree is the degree of its map to
+its image times the positive degree of $h$ there. On a contracted
+curve the line bundle is trivial. Every positive-dimensional
+projective fiber contains a curve. Thus ampleness forces quasi-finiteness,
+and proper quasi-finite maps are finite. Conversely finite pullback
+preserves ampleness, for instance by applying Nakai--Moishezon to
+every integral subvariety and using the degree formula.
+\end{proof}
+
+The direction of the effective cone test requires more care.
+An effective Cartier divisor $E$ on $Y$ pulls back to an effective
+divisor, possibly empty, if $f(X)$ is not contained in $E$.
+For the inclusion $f$ of a $(-1)$-curve $E$ on a smooth surface,
+$f^*\cO_Y(E)$ has degree $-1$. Its defining section has become
+zero. A proposal for the pullback of a dominant map must pass
+the test for all effective divisors. For an arrow of smaller
+rank even a correct proposal can fail that test.
+
+\begin{example}[A numerical class and its representatives]
+Let $B$ be an elliptic curve, $X=B\times\PP^1$ with projections
+$p,q$, and $M$ a degree-zero line bundle of infinite order on
+$B$. The bundles
+\[
+            L=q^*\cO(1),\qquad L'=L\otimes p^*M
+\]
+have the same first Chern class. The first gives the ruling $q$.
+For every $k>0$ the second has
+\[
+        H^0(X,(L')^k)=H^0(B,M^k)\otimes H^0(\PP^1,\cO(k))=0.
+\]
+A nonzero section of a degree-zero line bundle on a curve would
+have zero divisor of degree zero, hence give a trivialization.
+Thus semiampleness\ix{semiample line bundle}, the generation of
+some positive power by sections, distinguishes these two bundles.
+The common numerical class still singles out exactly the
+curves contracted by $q$.
+\end{example}
+
+\topic{4}
+\roadmap{What extra information turns a divisor class into a map to a prescribed projective variety?}
+{Choose a line bundle and a generating tuple of sections.
+Their ratios give local coordinates. Substitution into the
+equations of the target checks whether these coordinates
+actually take values there.}
+
+
+Write $[x_0:\cdots:x_m]$ for homogeneous coordinates. A point
+of $\PP^m$ determines a quotient of $\CC^{m+1}$ of dimension
+one. Varying the point over $X$ gives a quotient
+$\cO_X^{m+1}\to L$. Thus a morphism to $\PP^m$ amounts to
+an invertible sheaf $L$
+and an ordered tuple of $m+1$ global sections generating it,
+up to an isomorphism carrying one tuple to the other
+\cite{t:projective}. On $s_i\ne0$ the ratios $s_j/s_i$ are
+regular and give the map into the $i$th chart. Agreement of
+the ratios glues the charts. In the opposite direction pull
+back the quotient onto $\cO(1)$. These operations are inverse,
+also over bases with nilpotent functions. In that setting the
+sections must generate the bundle as a sheaf and their ratios
+are compared as regular functions. Equality only at closed
+points can miss an infinitesimal variation. For example
+$[1:0]$ and $[1:\epsilon]$ define different maps from
+$\operatorname{Spec}\CC[\epsilon]/(\epsilon^2)$ to $\PP^1$.
+
+For fixed $L$ on an integral projective $X$ the ambiguity in
+a choice of isomorphism is a common scalar. Thus the tuples
+form an open in the space of lines in $H^0(X,L)^{\oplus(m+1)}$.
+Indeed the incidence of a common zero is closed in the product
+with $X$ and the projection is proper. If the image is required
+to span $\PP^m$, the sections must be independent. Dividing the
+independent tuples by changes of coordinates gives the open of
+base-point-free subspaces in a Grassmannian.\ix{linear system}
+If a closed target $Y\subset\PP^m$ is given by homogeneous
+equations $F_\lambda$, one imposes
+\[
+      F_\lambda(s_0,\ldots,s_m)=0
+      \quad\text{in }H^0(X,L^{\deg F_\lambda}).
+\]
+These are equations on sections. They contain information
+absent from $c_1(L)$.
+
+\begin{example}
+Let $X=\PP^1$ and prescribe $h\mapsto d[\mathrm{pt}]$ for
+a map to $\PP^m$, with $d>0$. Every solution comes from
+binary forms of degree $d$ without common zero, modulo a common
+scalar. For $m\ge1$ this is a nonempty open of dimension
+$(m+1)(d+1)-1$. For $m=1$ its complement is the resultant
+hypersurface. For a smooth plane curve $Y$ of degree at least
+three, imposing its one equation on a triple leaves no solutions.
+Indeed Riemann--Hurwitz rules out a nonconstant map from $\PP^1$
+to a curve of positive genus. The equation on sections has
+removed the entire open.
+For a conic $x_0x_2=x_1^2$ the result is quite different.
+There is no solution for $d$ odd, since the degree of
+$\cO(1)$ on the conic is two. For $d=2e$ every map is obtained
+from a pair of degree-$e$ forms $s,t$ with no common zero
+by taking $(s^2,st,t^2)$. This follows by identifying the
+smooth conic with $\PP^1$ via the indicated parametrization.
+\end{example}
+
+\begin{problems}
+\item\label{problem:2.1} Let $u:X\to\PP^m$ have image of dimension $r$. Express
+$a^{n-r}(u^*h)^r$ as the degree of the image times a degree on
+a general fiber. Explain which fiber multiplicities enter.
+\item\worked{2.2} Suppose $D$ is nef and $Da^{n-1}=0$ on a smooth projective
+$n$-fold. Prove $D=0$ numerically. Give a divisor with the same
+vanishing for which the nef hypothesis fails and so does the
+conclusion.
+\item\label{problem:2.3} For $X=B\times\PP^1$ as above classify all bundles of
+the numerical class of $L$ with a globally generated positive
+power. Which give the map $q$ using the bundle itself?
+\item\label{problem:2.4} Let $u,v:X\to\PP^m$ be given by tuples on $L,M$. Interpret
+the minors $s_it_j-s_jt_i$ as sections on $X$ and recover the
+scheme where $u=v$. What is its divisor class for $m=1$ and
+$u\ne v$?
+\end{problems}
+\hint{2}{Approximate by ample classes to get $D^2a^{n-2}\ge0$ for
+$n\ge2$. Apply Corollary~\ref{txt:index}. On $\PP^1\times\PP^1$
+take the difference of the two ruling classes.}
+\reading{For intersection products see \cite{gen:fulton}. The
+Lefschetz decomposition and the sign in the index theorem are
+discussed in \cite{t:voisin}. Positivity criteria are developed
+in \cite{t:laz}. Chapter~\ref{ch:4} uses the first mixed degree
+$a^{n-1}D$ to bound families when $D$ itself can vary.}

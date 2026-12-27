@@ -1,0 +1,162 @@
+\section{Rational surfaces with a prescribed group of ambiguities}
+\label{srf:radicialsection}
+\roadmap{Can a prescribed finite group of affine transformations give every
+ambiguity in a pullback fibre on a smooth rational surface?}{In arbitrary positive characteristic, choose invariant plane curves
+whose ratios generate the fixed field. Blow up fixed points along
+those curves until their strict transforms are negative. A
+comparison of multiplicities recovers the actual inverse divisors,
+and a linear relation between the chosen equations fixes the
+scalars in their ratios.}
+
+Let $k$ be algebraically closed of characteristic $p>0$
+and $\ell\ne p$ a prime. We compare pullbacks on
+$H^*_{\mathrm{\acute et}}(-,\mathbb Q_\ell)$ for smooth
+projective sources. For any integral projective source $X$
+we may instead test equality after pullback to a smooth
+projective alteration $X'\to X$, that is, on the image
+$P_\ell(X)$ in the cohomology of $X'$. Only one such
+alteration is needed in the argument.
+
+\begin{lemma}[Negative curves in arbitrary characteristic]
+\label{srf:negp}
+Let $f,g:X\to T$ be surjections from a normal projective
+variety to a smooth projective surface with equal numerical
+pullbacks of all divisors. For every integral curve $D$
+on $T$ with $D^2<0$ one has $f^*D=g^*D$ as divisors.
+\end{lemma}
+\begin{proof}
+Take the Stein factorization $X\to V\to T$ of $f$.
+On every curve contracted by the first map the pullback
+by $g$ of an ample class has degree zero. Thus $g$ is
+constant on each connected fibre, by cutting a curve
+over any proposed positive-dimensional image component.
+It descends since the pushforward of the structure sheaf
+is $\mathcal O_V$. The two maps $u,v:V\to T$ still have
+equal numerical pullbacks, by lifting curves to
+multisections. Both maps are finite, since $u$ is finite
+and $v$ contracts no curve.
+
+We use negativity to pass from numerical equivalence to equality of divisors. Set $B=u^*D$ and $B'=v^*D$ on the normal surface $V$. Put
+\[
+ \lambda=\min_{C\subset\operatorname{Supp}B}
+              \frac{\operatorname{ord}_C B'}{\operatorname{ord}_C B},
+\]
+where $C$ runs through the prime components of $B$. Then $B'-\lambda B$ is effective and has no component along any minimizing $C$. If $\lambda<1$, the projection formula gives
+\[
+       0\le (B'-\lambda B)C
+        =(1-\lambda)\deg(C\to D)D^2<0 .
+\]
+The first inequality uses an effective Cartier multiple
+and restriction to the normalization of $C$. Thus $B'\ge B$.
+Interchanging the two maps gives equality, which pulls
+back to $X$. This proof allows inseparable finite maps.
+\end{proof}
+
+\begin{theorem}[A rational surface realizing the involution]
+\label{srf:radicialexample}
+In every characteristic $p>0$ there is a smooth projective
+rational surface $T$ with $L=k(T)=k(x,y)$ carrying the involution
+\[
+             \sigma(x,y)=
+                   \begin{cases}
+                   (-x,y)&p>2,\\
+                   (x+1,y)&p=2
+                   \end{cases}
+\]
+such that the entire fibre through every surjection
+$f:X\to T$ from an integral projective source is
+$\{f,\sigma f\}$. The assertion holds for the two
+cohomological tests above, and already for the pullback
+of numerical divisor classes. In particular the optimal
+bound is two.
+
+More generally every finite nontrivial group
+$G\subset\operatorname{Aut}(\mathbb A^1_k)$ can replace
+$\langle\sigma\rangle$, acting on $x$ and fixing $y$.
+Every such fibre is exactly $\{g f:g\in G\}$.
+\end{theorem}
+\begin{proof}
+We give the construction for the whole group statement.
+Let $d=|G|$, use coordinates $[X_0:Y_0:Z_0]$ on
+$\mathbb P^2$ with $x=X_0/Z_0$, $y=Y_0/Z_0$, and set
+\[
+     F(X_0,Z_0)=\prod_{g\in G}(a_gX_0+b_gZ_0),\qquad
+                          g(x)=a_gx+b_g .
+\]
+Right multiplication permutes the factors, so $F(x,1)$ is
+invariant. The rational map $x\mapsto F(x,1)$ has degree $d$. The
+inclusion $k(F(x,1))\subseteq k(x)^G$ is therefore an equality,
+since the fixed field also has index $d$ in $k(x)$. Moreover this
+extension is Galois, so the rational map is separable even if
+$p\mid d$. For the stated involution one may
+take $F=X_0^2$ up to scalar if $p>2$, and
+$F=X_0(X_0+Z_0)$ if $p=2$. In the latter case its affine
+derivative is one, so the degree-two map remains separable.
+
+Consider the $(d+1)$-dimensional system of sections spanned
+by
+\[
+                F,\qquad Y_0^j Z_0^{d-j}\quad(0\le j<d).
+\]
+Its ratios generate $k(F(x,1),y)=L^G$. A general member
+is a smooth integral plane curve of degree $d$ through
+the fixed point $o=[0:1:0]$. In fact the equation is
+$F(x,1)+Q(y)=0$ in the affine plane, with $\deg Q=d-1$
+and $Q'\ne0$ for a general choice. The critical pairs for
+the two polynomials form a finite set, avoided by varying
+the constant term. At infinity only $o$ occurs, and the
+term $Y_0^{d-1}Z_0$ gives a nonzero differential there.
+A smooth plane curve of positive degree is integral by
+B\'ezout.
+
+Choose $d+1$ such sections $s_0,\ldots,s_d$ as a basis
+and one more smooth member $s_{d+1}$ whose coefficients
+in this basis are all nonzero. Write $D_i=(s_i=0)$.
+Along each $D_i$, starting at $o$, prescribe a sequence
+of $d^2+1$ blowup centres, each next centre being where
+the strict transform of $D_i$ meets the last exceptional
+curve. Blow up the union of these sequences in order of
+increasing depth, using each shared centre only once.
+Every centre is fixed by $G$, since the smooth branch and its
+predecessor centre are invariant. Once two sequences separate they
+cannot meet again. Each curve starts with square $d^2$, passes
+simply through exactly its $d^2+1$ prescribed centres and misses
+the remaining centres. On the resulting smooth projective surface
+$\pi:T\to\mathbb P^2$ its strict transform has square $-1$. Every
+exceptional prime starts with square $-1$ and subsequent blowups
+can only decrease it.
+
+The lifted $G$-action is trivial on all the $\ell$-adic
+cohomology of $T$. Indeed the hyperplane and successive
+exceptional classes give a basis in degree two with its
+Tate twist, the odd groups vanish, and the automorphisms
+fix the fundamental class. These statements follow by the
+point blowup formula, or directly from the localization
+sequences comparing the removed point and the exceptional
+projective line at each step. The same classes generate
+the numerical divisor group.
+
+Conversely let $f,h:X\to T$ be two surjections passing
+the test. Pass to the smooth projective alteration in the
+cohomological case, or to the normalization in the numerical
+case. Equality on first Chern classes gives numerical
+equality by restriction to normalizations of integral curves
+and the degree map. Lemma~\ref{srf:negp} applied to all
+the strict transforms and all exceptional prime curves gives
+\[
+                    (\pi f)^*D_i=(\pi h)^*D_i
+                        \qquad(0\le i\le d+1).
+\]
+For each $i>0$ the two pullbacks of $s_i/s_0$ now differ
+by a nonzero constant, by normality and projectivity of
+the source. Express $s_{d+1}$ in the chosen basis.
+Its coefficients are nonzero and $1,s_1/s_0,\ldots,s_d/s_0$
+are independent, also after dominant pullback. Comparing
+coefficients forces all the constants to be one.
+Consequently the two embeddings of $L$ in the source field
+agree on $L^G$. The extension $L/L^G$ is Galois with group
+$G$, so the two embeddings differ by a unique element of
+$G$. Separatedness and surjectivity of the chosen change
+of source give $h=g f$ already on the original source.
+Distinct elements give distinct maps by dominance.
+\end{proof}

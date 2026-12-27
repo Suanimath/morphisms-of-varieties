@@ -1,0 +1,667 @@
+\section{Values at very general points in all degrees}\label{pt:values}
+\roadmap{How many values distinguish every surjection to a fixed
+target, even if its degree is unknown?}
+{On a suitable finite cover of the target each connected family
+acts by translations. If two such families agree at several
+points, record a deck transformation at each point. Moving
+the points independently forces independent spaces of translations.
+Bringing them together forces those spaces to occur in just one
+stabilizer.}
+
+Fix a proper complex variety $X$ and a normal projective complex
+variety $Y$ of dimension $n>0$ which is not uniruled. The word
+\emph{variety} here includes irreducibility and reducedness.
+All maps considered in this section are surjective. A tuple in
+$X^r$ is very general if it is chosen outside a specified countable
+union of proper closed subsets. The exceptional set will depend
+on $X,Y$ and $r$, and will work for \emph{all} the maps at once.
+
+For orientation, maps from a pointed curve to a semi-abelian
+variety can be distinguished by finitely many values, uniformly in
+the semi-abelian target \cite[Proposition~5.8]{pt:mild}.
+In the study of mild boundedness one asks for finiteness with
+prescribed values on a curve. Here we fix both varieties, allow
+arbitrary source dimension and ask for uniqueness. Dominance is
+essential. A rational curve lying in the target could otherwise
+supply families of arbitrarily large dimension.
+
+Use the finite Galois cover of Theorem~\ref{gen:degree-independent}
+and write
+\[
+ \pi:W\longrightarrow Y,\quad J=\operatorname{Gal}(W/Y),
+ \quad T=\operatorname{Aut}^0(W),\quad M=\operatorname{Lie}(T).
+\]
+Set $k=\dim T$ and $a=\dim\operatorname{Aut}^0(Y)=\dim M^J$.
+We write $t w$ for the action of $t\in T$ on $w\in W$, add
+parameters in $T$ and denote conjugation by $\sigma\in J$ by
+$\rho_\sigma$. It acts on $T$ and on $M$.
+
+Here is the more precise integer governing the answer. Consider
+those subgroups $H\le J$ for which the fixed locus $W^H$ meets a
+general $T$-orbit. Equivalently $T\cdot W^H=W$, since $T$ is proper.
+Put
+\[
+             b=\max_H\{\dim M-\dim M^H\}.
+\]
+The trivial subgroup is allowed. Thus $0\le b\le k-a\le n-a$.
+A smooth target has $b=0$, by purity of the branch locus
+\cite{cor:purity}. There are singular targets with $b=0$ as well.
+
+\begin{theorem}[Separation by values]\label{pt:main}
+For a very general ordered tuple $(x_1,\ldots,x_r)$ the map
+\[
+      f\longmapsto (f(x_1),\ldots,f(x_r))
+\]
+distinguishes all surjections $X\to Y$ as soon as
+$r\ge\max\{2,b+1\}$. If $k=0$, one value suffices. In particular
+two values suffice for a smooth target and $n+1$ for any normal
+target under the stated hypotheses.
+
+Two very general points always give an injective differential
+on the scheme of surjections, even when they do not distinguish
+all its points. At the stated separation bounds evaluation on
+any finite union of connected components is a closed immersion.
+For a prescribed finite union, each assertion holds on a
+nonempty Zariski open set of tuples.
+\end{theorem}
+
+The case $b=0$ offers a useful way into the proof. Over a
+general translation orbit there is no branching. A deck
+transformation that accounts for coincidence at one point must
+also account for coincidence at the other. A nonconstant
+translation cannot take the same value at two independent
+very general points. We prove these assertions with branching
+allowed, so as to identify the extra choices explicitly.
+
+\subsection{A common space on which to compare the maps}
+
+\begin{lemma}\label{pt:lift}
+On passing to a finite normal cover $D\to X$, all members of
+one connected component of surjections are of the form
+\[
+                         \pi\,tF,\qquad t\in T
+\]
+after precomposition with the cover. Here $F:D\to W$ is fixed
+and surjective. Every tangent vector to the component lifts to
+an infinitesimal translation. For two components we may use the
+same $D$, with maps $F,G$ to $W$.
+\end{lemma}
+\begin{proof}
+First assume $X$ normal. Fix a member $f$ and write it as the
+Stein contraction followed by a finite map $u:S\to Y$.
+Theorem~\ref{gen:stein} identifies the two components, with
+their scheme structures. Normalize a component of
+$S\times_Y W$ dominating $S$. Its group over $S$ is the
+monodromy image $L=L_u$ of Theorem~\ref{gen:degree-independent}.
+Indeed over $Y_{\rm reg}$ the pullback comes from a torsor,
+and the corresponding extension of function fields has this
+Galois group. Its quotient by $L$ is $S$ by normality.
+
+Translations in $(T^L)^0$ commute with $L$. Composing them with
+the projection to $W$ and then with $\pi$ gives maps descending
+to $S$, also in families by the finite quotient. This defines a
+morphism from the abelian variety $(T^L)^0$ to the component
+through $u$, itself an abelian variety with origin $u$ by
+Theorem~\ref{gen:component-norm}. It is a homomorphism by rigidity.
+Its kernel is finite, since the projection to $W$ is dominant and
+only deck transformations preserve $\pi$. The dimensions agree
+by Theorem~\ref{gen:degree-independent}. This is an isogeny,
+hence \'etale. Pull back the finite cover to $X$ and normalize a
+component dominating $X$ to obtain $D$. The induced map $F$ is
+dominant since $\pi$ is finite and $f$ surjective. It is proper.
+
+For a nonnormal $X$ apply the result after normalization.
+Precomposition is a closed immersion by
+Proposition~\ref{gen:closed-descent}. In particular the original
+component is proper and its tangent vectors inject into those
+of the normalized problem. Finally take a normalization in a
+compositum of the two finite extensions to treat a pair.
+\end{proof}
+
+The stabilizers for $T$ on $W$ are finite. In fact they are
+contained in the finite kernel of $T\to\operatorname{Alb}(W)$
+given by translations \cite[Theorem~2]{gen:brion}. Each nonidentity
+element of this kernel fixes a proper closed subset. We may
+therefore restrict to a dense $J$- and $T$-invariant open
+$W^\circ$ on which $W$ is smooth and $T$ acts freely, removing
+also the $T$-saturations of all $W^H$ that do not meet a
+general orbit. At any $w\in W^\circ$ fixed by $H$, the tangent
+space to the orbit is $M$ and the differential of $H$ there
+is the conjugation representation. In particular
+\[
+   \operatorname{codim}_w(W^H,W)\ \ge\ k-\dim M^H .
+\]
+The local fixed locus is smooth, as follows by averaging local
+parameters to linearize the finite group. If $W^H$ meets a
+general orbit, the codimension on a component sweeping out $W$
+is exactly $k-\dim M^H$. Indeed the fibres of the action from
+$T\times W^H$ there have dimension at least $\dim M^H$.
+Thus a nontrivial such $H$ has $k-\dim M^H\ge2$ by
+quasi-\'etaleness. We may remove the saturations of the other
+components of all these fixed loci too.
+
+There are countably many connected components of maps. For
+example, use graphs on a projective modification of $X$ and
+Proposition~\ref{gen:closed-descent}. Fix the covers of the
+lemma for each pair once and for all. We may take a very general
+tuple of smooth points on $X$ and work at any lifts $z_i$ in
+$D$. They lie in the \'etale locus over $X$, the values of both
+$F$ and $G$ belong to $W^\circ$, and both maps are submersive
+there. A proper closed subset of $D^r$ has proper closed image
+under the finite map to $X^r$. This observation will also allow
+all the further exclusions below.
+
+\subsection{Independent points and a common stabilizer}
+
+Suppose $\pi\,tF$ and $\pi\,uG$ agree at $z_1,\ldots,z_r$.
+Choose $\sigma_i\in J$ with
+\[
+                  tF(z_i)=\sigma_i uG(z_i).
+\]
+For each label $\sigma$ in use there is a rational map
+$c_\sigma:D\dashrightarrow T$ satisfying
+\[
+                   F(z)=c_\sigma(z)\,\sigma G(z).
+\]
+Indeed membership in the same $T$-orbit is closed by properness.
+For a fixed pair of components and a fixed label, if the
+condition occurs at a very general point it holds generically.
+The translating element is unique on the free locus and
+rational by generic injectivity in characteristic zero. We
+avoid the indeterminacy loci. These exclusions do not involve
+$t,u$. Write $c_i=c_{\sigma_i}$ and $\rho_i=\rho_{\sigma_i}$.
+Then
+\[
+                       t-\rho_i u=-c_i(z_i).
+\]
+If any $c_i$ is constant the two maps already agree everywhere.
+We consider distinct maps, so each $c_i$ is nonconstant. This
+also settles separation when $k=0$.
+
+Let $V_i\subset T$ be the abelian subvariety generated by all
+differences of values of $c_i$. It has positive dimension $v_i$
+by irreducibility. Consider the abelian subvariety
+\[
+ P=\operatorname{im}\bigl(T^2\longrightarrow T^r,\quad
+                (t,u)\longmapsto(t-\rho_i u)_i\bigr).
+\]
+The image under $(c_1,\ldots,c_r)$ of the product of their
+domains of definition lies in $P$. Indeed membership in $P$
+is a closed condition there and holds at a very general tuple.
+There are only finitely many lists of labels for this pair.
+Two consequences pull in different directions.
+\begin{enumerate}
+\item Varying one input at a time gives $\prod_i V_i\subset P$.
+In particular the labels must be distinct.
+\item Putting \emph{all} inputs equal to the same general $z$
+gives some $t,u$ with $tF(z)=\sigma_i uG(z)$ simultaneously
+for every $i$. Thus
+\[
+ H=\langle\sigma_1^{-1}\sigma_i:1\le i\le r\rangle
+\]
+fixes a point of the general $T$-orbit through $G(z)$.
+Here the parameters may range over the whole of $T$, even
+when only some of them descend. Enlarging their range is
+legitimate for this necessary condition.
+\end{enumerate}
+
+\begin{lemma}\label{pt:rank}
+If $r\ge2$ and the two maps are distinct, then
+$r\le k-\dim M^H$. If $r\ge3$, the $V_i$ have linearly
+independent tangent spaces and their sum has dimension
+$k-\dim M^H$.
+\end{lemma}
+\begin{proof}
+For $i\ne j$ one has
+\[
+                       V_i+V_j=(\rho_i-\rho_j)T .
+\]
+Projection of $P$ by difference of two coordinates gives
+the inclusion from left to right. For the reverse, the
+translation $c_i(z)-c_j(z)$ takes $\sigma_i w$ to
+$\sigma_j w$ for $w=G(z)$. Replacing $w$ by $s w$ changes
+it by $(\rho_j-\rho_i)s$. For each $s\in T$ both $w$ and
+$s w$ can be taken in the dense open of values of $G$ used
+in this calculation. Subtract the two resulting identities.
+
+Equip $M$ with a $J$-invariant Hermitian inner product. The sum
+of the images of $\rho_i-\rho_1$ is
+$\rho_1((M^H)^\perp)$, by taking orthogonal complements.
+The preceding equalities therefore give
+\[
+    d=\dim\sum_i V_i=k-\dim M^H=\dim(P/\Delta T),
+\]
+where $\Delta T$ is the diagonal. The last equality follows
+also by projecting away the first coordinate by differences.
+For $r=2$ the group $H$ is nontrivial and we saw $d\ge2$.
+For $r\ge3$ let $c=\dim\bigcap_i V_i$. Projection of the
+product of the $V_i$ modulo the diagonal gives
+\[
+          \sum_i v_i-c\le d\le\sum_i v_i-(r-1)c.
+\]
+The right inequality follows by factoring out the common
+tangent subspace. Hence $c=0$ and $d=\sum_i v_i\ge r$.
+\end{proof}
+
+This proves separation in Theorem~\ref{pt:main}. In the smooth
+case the second consequence alone rules out two distinct labels,
+as any nonidentity deck transformation acts freely. In the
+singular case the estimate uses the dimension of the translations
+\emph{moved by a single stabilizer}, which can be substantially
+smaller than the dimension of the target.
+
+\subsection{The differential of evaluation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{pt:main}]
+Write $w_i=tF(z_i)$ and $H_i=J_{w_i}$. A tangent vector in the
+kernel lifts to a vector $v\in M$ whose value at each $w_i$
+is killed by $d\pi$. The invariant cotangent vectors at $w_i$
+are all obtained from functions downstairs. Indeed prescribe
+first jets on the finite orbit in the inverse image of an
+affine open by the Chinese remainder theorem, and average over
+$J$. Restricting invariant covectors to $M$ gives all invariant
+covectors on $M$, again by averaging. Hence
+\[
+                 v\in U_i=(M^{H_i})^\perp
+                  \quad\text{for every }i .
+\]
+
+For very general independent $z_i$, the subspaces $U_i$ have
+direct sum. To see this, fix the list of subgroups and impose
+$tF(z_i)\in W^{H_i}$ simultaneously on $(t,z_1,\ldots,z_r)$.
+On the submersive open used above the dimension of this locus
+is at most
+\[
+                 k+r\dim D-\sum_i\dim U_i .
+\]
+Over every tuple in its image the fibre in $T$ contains a
+translate of $(\bigcap_i T^{H_i})^0$. For an image containing a
+very general tuple, dominance and the fibre dimension inequality
+give
+\[
+          \sum_i\dim U_i\le k-\dim\bigcap_i M^{H_i}
+                            =\dim\sum_i U_i .
+\]
+This proves the assertion. For $r\ge2$ the common vector $v$
+must vanish. For $k=0$ there is no tangent vector to consider.
+
+On a finite union of components we now have a proper map
+injective on complex points with injective differential in the
+separation range. It is a closed immersion. For example, it
+is finite, and on each closed fibre its algebra is either zero
+or $\mathbb C$ by the differential test and Nakayama's lemma.
+Applying Nakayama once more gives surjectivity of the algebra
+map. For a finite union the bad tuples are constructible by
+using pairs off the diagonal and nonzero tangent vectors. The
+closures of these exceptional sets are proper by the argument
+above. This proves the Zariski open assertion.
+\end{proof}
+
+\section{One point, the Albanese variety and a jet}\label{pt:jets}
+\roadmap{When can we replace the list of values by a single marked
+point?}
+{The map on first cohomology fixes the linear part of the
+Albanese map. Where this leaves extra translations on a cover,
+we examine the first derivative upstairs. Invariant homogeneous
+polynomials tell us how much of the jet downstairs recovers
+that derivative.}
+
+Suppose first that the geometric points of each connected
+component under consideration form a single orbit of
+$A=\operatorname{Aut}^0(Y)$. To compare points we can use the
+argument above with $W=Y$, $J=1$, $T=A$. For tangent vectors
+we keep the original cover in Lemma~\ref{pt:lift}. At a very
+general point a fixed representative has value in $Y_{\rm reg}$
+and all its translates still do, since automorphisms preserve
+the smooth locus. Above it $\pi$ is \'etale, and the translation
+action on $W^\circ$ has injective differential. A tangent vector
+lifted by the lemma is therefore detected by this one evaluation.
+The argument allows the component itself to be nonreduced. In
+Theorem~\ref{gen:nonnormal-hkp} the assertion of smoothness for
+arbitrary proper sources uses smoothness of the target.
+
+\begin{corollary}[One value and first cohomology]\label{pt:one}
+For any collection of such components and any very general $x\in X$,
+the data
+\[
+                     f(x),\qquad
+             f^*:H^1(Y,\mathbb Q)\longrightarrow H^1(X,\mathbb Q)
+\]
+determine $f$. On a finite unmarked list of components two very
+general values suffice without first cohomology. The same two
+points work for the entire countable collection.
+On finite unions with fixed action on $H^1$, evaluation at one
+very general point is a closed immersion.
+
+These conclusions hold for all surjective endomorphisms of $Y$
+and all their iterates, with no assumption on order or degree.
+They hold for every proper source if $k=a$.
+\end{corollary}
+\begin{proof}
+If two maps can agree after translation at a very general point,
+their representatives are related by the rational translating
+map $c$ used above. The difference in $\operatorname{Alb}(Y)$
+of their maps from a resolution of $X$ is constant if they
+have the same pullback on $H^1$. Indeed the difference kills
+first cohomology, so the induced homomorphism of Albanese
+varieties is zero. On a dense open this difference is the
+image of $c$ under the translation homomorphism
+$A\to\operatorname{Alb}(Y)$, which has finite kernel.
+Thus $c$ is constant. Freeness at a general point gives equality
+of the two maps. For the differential use the preceding
+lifting argument. Conclude as in
+Theorem~\ref{pt:main}. The second value without cohomology
+excludes a nonconstant $c$ directly.
+
+For endomorphisms use Theorem~\ref{gen:general-iteration}.
+If $k=a$, the faithful conjugation action on $M$ is trivial,
+so $J=1$. On a normal source all components are then target
+orbits. After normalization a component on the original source
+still contains the whole orbit, so the same holds there.
+\end{proof}
+
+In particular one can test equality of $f^i$ and $g^j$ by the
+equality of the two powers of the linear actions on $H^1$ and
+a single equality $f^i(x)=g^j(x)$. The point is chosen before
+the endomorphisms and the two positive integers.
+
+\subsection{Recovering a derivative through a finite quotient}
+
+For a finite group $H$ acting faithfully on a complex vector
+space $V$, let $d(H,V)$ be the least positive integer $d$ such
+that the linear transformations in $\mathrm{GL}(V)$ preserving
+\emph{each} invariant homogeneous polynomial of degree at most
+$d$ form exactly $H$. We take $d(1,0)=1$. We have
+\[
+                            d(H,V)\le |H|.
+\]
+Indeed the coefficients of
+$\prod_{h\in H}(s-\ell(hv))$ in the variable $s$ are invariant.
+For $v$ and $v'$ in distinct orbits choose a linear form
+$\ell$ separating their finite union. Thus a transformation
+preserving these polynomials sends every $v$ into $Hv$.
+A finite union of proper linear subspaces cannot cover $V$,
+so the transformation belongs to $H$. Adding a trivial summand
+to $V$ does not change $d$. Degree-one invariants fix the
+coordinates on that summand. There can be no shear into $V$
+preserving the polynomials in question, by the translation
+argument in the next proof.
+
+\begin{lemma}\label{pt:lin}
+Let $B,C:U\to V$ be surjective linear maps. If
+$P B=P C$ for every invariant homogeneous polynomial of
+degree at most $d(H,V)$, then $B=h C$ for some $h\in H$.
+Moreover a vector $v\in V$ with $\partial_v P=0$ identically
+for all these polynomials must vanish.
+\end{lemma}
+\begin{proof}
+If all the polynomials are constant on lines parallel to a
+nonzero $v$, the linear transformations
+$w\mapsto w+s\ell(w)v$ for a nonzero covector $\ell$
+preserve them and are invertible for all but at most one
+scalar $s$. This contradicts finiteness of $H$. The vanishing
+of the derivatives has exactly this consequence in
+characteristic zero. For $u\in\ker C$ the polynomials are
+constant along $B(w)+sB(u)$ for every $w$. Surjectivity of
+$B$ gives $B(u)=0$. Thus the kernels agree, and the induced
+change of coordinates belongs to $H$ by definition.
+\end{proof}
+
+For the cover in Section~\ref{pt:values} define
+\[
+ d_Y=\max_{w\in W^\circ}d(J_w,M).
+\]
+The open $W^\circ$ may be shrunk equivariantly as in that
+section. For $w$ in it the action on $T_wW$ is the sum of
+$M$ and a trivial representation. Indeed the codimension of
+the fixed locus is already accounted for by the orbit
+directions. A complement exists by averaging. Hence the same
+integer works on the whole tangent space. If $b=0$ then
+$d_Y=1$. A rough dimension bound, with the empty product
+interpreted as one, is
+\[
+    d_Y\le |J|\le |\mathrm{GL}_{2k}(\mathbb F_3)|
+                    =\prod_{i=0}^{2k-1}(3^{2k}-3^i).
+\]
+The action on the integral lattice of $T$ is faithful. The
+kernel of reduction modulo three has no nontrivial torsion.
+In fact an element of prime order $p$ there would have the
+form $I+3^eB$ with $e\ge1$ and $B$ nonzero modulo three.
+In its $p$th power minus the identity the first term has
+strictly smaller $3$-adic valuation than the rest, also for
+$p=3$, by the binomial formula.
+
+\begin{theorem}[A single jet in every degree]\label{pt:jet}
+Let $x$ be very general in $X$ and let
+$X_{x,d}=\operatorname{Spec}(\mathcal O_{X,x}/\mathfrak m_x^{d+1})$.
+For $d\ge d_Y$ restriction to $X_{x,d}$ distinguishes every
+surjection $X\to Y$ and is a closed immersion on any finite
+union of components. For a smooth $Y$ the value and the
+ordinary differential suffice. A prescribed finite union
+again allows a Zariski open choice of $x$.
+\end{theorem}
+\begin{proof}
+Use the common cover of Lemma~\ref{pt:lift} and a very general
+point $z$ over $x$. After one deck transformation the two lifts
+$tF$ and $\sigma uG$ have the same value $w$. Put $H=J_w$.
+Any $H$-invariant homogeneous polynomial $P$ on $T_wW$ of
+positive degree $l$ is the initial term of the pullback of
+a regular function near $\pi(w)$. Prescribe its class in
+$\mathfrak m_w^l/\mathfrak m_w^{l+1}$, transport it to the
+finite orbit and average as in the proof for first jets.
+Equality of the restrictions to $X_{x,d}$ therefore gives
+equality of $P$ on the two differentials for all $l\le d$.
+Both differentials are surjective. Lemma~\ref{pt:lin} allows
+a further change by $H$ after which the two lifts have
+identical first jets.
+
+With the new label still denoted by $\sigma$, write
+$F=c_\sigma\,\sigma G$ as in the separation proof. Differentiating
+$tF=(t+c_\sigma)\sigma G$ at $z$, the difference from the
+differential of $\sigma uG$ is the image of $dc_\sigma$ by the
+infinitesimal action at $w$. This action is injective. Hence
+$dc_\sigma(z)=0$. A nonconstant rational map in characteristic
+zero has nonzero differential at a general point. There are
+only countably many $c_\sigma$ to consider. We conclude that
+$c_\sigma$ is constant and the two maps agree.
+
+For the infinitesimal assertion let a nonzero translation
+give the vector $v\ne0$ at $w$. By Lemma~\ref{pt:lin} some
+$P$ as above has $\partial_v P\ne0$. For a function with
+this initial term the variation of its pullback has initial
+term
+\[
+               (\partial_v P)\circ d(tF)_z
+\]
+of degree $l-1$. Higher Taylor terms and the variation of the
+vector field away from $w$ contribute only higher degrees.
+This polynomial is nonzero by surjectivity. Thus the differential
+of restriction is injective. Properness on finite unions and
+constructibility give the last assertions as before, using the
+scheme of maps from the finite scheme $X_{x,d}$ and its
+relative version on the smooth locus.
+\end{proof}
+
+The result concerns jets at a \emph{source} point. The order may
+be positive even though the component of the morphism scheme is
+smooth. The next examples calculate how much of the loss is
+due to passage through the singularities of the target.
+
+\section{Sharpness after fixing all rational cohomology}\label{pt:examples}
+\roadmap{Can cohomology lower the number of marked points or the
+necessary order of a jet?}
+{We compare two lifts differing by one coordinate automorphism.
+It is invisible on invariant cohomology. At each marked point
+a different deck transformation can conceal the change. At a
+point with large stabilizer we calculate the first degree of
+an invariant polynomial that detects it.}
+
+\begin{example}[Two points on a smooth target]\label{pt:bielliptic}
+Let $A=E_1\times E_2$ be a product of elliptic curves, with
+multiplication by $i$ on $E_2$. Divide by
+$(z,w)\mapsto(z+\tau,-w)$ for $0\ne\tau\in E_1[2]$.
+This gives an \'etale quotient $\pi:A\to Y$ onto a smooth
+non-uniruled surface. Pullback identifies the rational cohomology
+of $Y$ with the classes of even degree on the second factor,
+by averaging. Thus both maps
+\[
+          \pi\circ t,\qquad \pi\circ(1,i)\circ t
+\]
+for any translation $t$ have the same pullback. They are distinct
+because the two lifts cannot differ by a deck transformation.
+For any chosen point we can take $t$ sending it to the origin.
+The values there coincide. Thus even after fixing the entire
+pullback, two values really can be required.
+\end{example}
+
+\begin{theorem}[The dimension bound is sharp]\label{pt:signs}
+For every $n\ge2$ there are an abelian $n$-fold $A$, a normal
+non-uniruled projective $n$-fold $Y$ with $b=k=n$, and a single
+pullback on rational cohomology such that no list of $n$ points
+distinguishes the finite surjections $A\to Y$ realizing this
+pullback.
+\end{theorem}
+\begin{proof}
+Take $A=E^n$ and choose $\tau\in A[2]$ with all coordinates
+nonzero. For a sign vector $\epsilon$ let $p(\epsilon)$ be
+the parity of its number of minus signs, in $\{0,1\}$. Let
+\[
+                h_\epsilon(z)=\epsilon z+p(\epsilon)\tau.
+\]
+These transformations form a group $J$ because every sign
+change fixes $\tau$. Any odd sign change leaving a coordinate
+unchanged has no fixed point. A nonidentity stabilizer element
+therefore reverses at least two coordinates. Its age, the sum
+of the arguments of its tangent eigenvalues in turns in $[0,1)$,
+is at least one. Hence $\pi:A\to Y=A/J$ is quasi-\'etale and
+$Y$ is not uniruled by \cite[Theorem~2]{pt:kl}. The cover has
+maximal translation dimension and faithful linear action, so
+it is the one used in Section~\ref{pt:values}. The even changes
+fix the origin and have no common invariant direction. Thus
+$b=n$.
+
+Let $D_i$ reverse coordinate $i$, with no translation. For
+$a\in A$ compare
+\[
+                f_a(z)=\pi(z+a),\qquad
+                g_a(z)=\pi(D_1(z+a)).
+\]
+They are distinct since $D_1\notin J$. Indeed equality would
+express the irreducible variety $A$ as a finite union of
+equalizers with deck transformations, forcing one equalizer
+to be all of $A$. On cohomology translations act trivially,
+and $D_1$ acts as $h_{D_1}$, where the subscript denotes its
+sign vector. It fixes $\pi^*H^*(Y,\mathbb Q)$ pointwise. The
+common pullback is independent of $a$.
+
+Given $z_1,\ldots,z_n$, take $a_i=-(z_i)_i$. At $z_i$ the
+$i$th coordinate of $z_i+a$ is zero. The even change $D_1D_i$
+acts on this value as $D_1$ does. Thus $f_a(z_i)=g_a(z_i)$
+at all the prescribed points.
+\end{proof}
+
+The affine shifts are important. Using the full linear sign
+group would introduce divisorial ramification. Using only the
+even subgroup would leave invariant tensors on which $D_1$
+need not act trivially.
+
+\subsection{The exact order of a jet on a family of quotients}
+
+\begin{theorem}\label{pt:highjet}
+For every $n\ge3$ there is a normal non-uniruled projective
+$n$-fold $Y$ with the following properties.
+\begin{enumerate}
+\item On every proper source a jet of order $n+6$ at a very
+general point separates all surjections to $Y$, with the scheme
+assertion of Theorem~\ref{pt:jet}.
+\item On one abelian source no point and no order less than
+$n+6$ suffice, even on a single fibre of the full rational
+pullback. On this source $n+1$ values are necessary as well.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose an elliptic curve $E$ with the scalar action of $\mu_6$,
+put $A=E^n$ and choose a primitive cube root $\zeta$. Let $P$
+cycle the first three coordinates. Use the group
+\[
+ J=\{sP^j\mid j=0,1,2,\quad s_i\in\mu_6,\quad
+                            \prod_i s_i=\zeta^j\}
+\]
+of linear transformations of $A$, with $s$ diagonal. Every
+nonidentity diagonal element has age a positive integer.
+The eigenvalues of a monomial three-cycle are the three
+cube roots of the product on that cycle, and their arguments
+in turns sum to at least one. Thus the quotient $\pi:A\to Y$
+is quasi-\'etale and $Y$ is not uniruled by
+\cite[Theorem~2]{pt:kl}. Again this cover has maximal translation
+dimension and faithful action.
+
+\emph{The lower bound.}
+Write $D_i$ for multiplication by $\zeta$ on coordinate $i$.
+Use the same two maps as in Theorem~\ref{pt:signs}, now with
+this $D_1$. They are distinct since $D_1\notin J$. To check
+the pullback, decompose complex cohomology into tensor products
+of classes on the factors. Their $\mu_6$-weights are
+$0,1,-1$, with weight zero in degrees zero and two.
+Invariance under the diagonal product-one subgroup requires
+all weights to coincide modulo six. The two possibilities
+with nonzero weight give the holomorphic and antiholomorphic
+volume lines. The cycle is even and a lift of $P$ acts on
+these lines by $\zeta$ and $\zeta^{-1}$, so neither contributes
+to the invariants. The weight-zero part is fixed by $D_1$.
+This proves equality on rational cohomology. For $n$ values
+repeat the coordinate argument with $D_1D_i^{-1}$.
+
+Now translate any proposed point to the origin. In linear local
+coordinates $x_i$ at the origin put $U=\prod_i x_i$ and
+$y_i=x_i^6$. A monomial invariant under the diagonal subgroup
+has the form $U^l\prod_i y_i^{m_i}$ with $0\le l\le5$.
+Below degree $n+6$, terms with $l>0$ cannot involve a $y_i$,
+and $l\ge3$ gives degree at least $3n\ge n+6$. But $U$ and
+$U^2$ transform nontrivially under a lift of $P$. All invariant
+terms below degree $n+6$ are therefore fixed by $D_1$. Apply
+this to the Taylor expansions of functions pulled back from
+the quotient. The two maps have equal jets up to order $n+5$.
+
+\emph{The upper bound at every stabilizer.}
+Let $w\in A$. Write $\mu_{e_i}$ for the subgroup fixing $w_i$
+in $\mu_6$. If $J_w$ is diagonal, the individual powers $x_i^{e_i}$
+and the product $U$ are invariant. Fixing them forces a diagonal
+transformation with the required entries and product one.
+
+Otherwise the first three coordinates of $w$ belong to one
+$\mu_6$-orbit. Conjugating by a diagonal element of $\mu_6^n$
+preserves $J$ and makes them equal. Now
+\[
+ J_w=\{sP^j\mid s_i\in\mu_{e_i},\quad \prod s_i=\zeta^j\},
+             \qquad e_1=e_2=e_3=e.
+\]
+Put $z_i=x_i^{e_i}$. The powers $z_i$ for $i>3$ are individually
+invariant. On the first three coordinates both $\sum_{i=1}^3 z_i$
+and $\sum_{i=1}^3 x_i^l$ are invariant, where $l$ is the least
+multiple of $e$ at least three. Thus $3\le l\le6$. A linear
+transformation preserving these polynomials must be monomial
+on the first three coordinates. Indeed the radical of the
+directional derivative map of the second polynomial is the
+space of the other coordinates. On the quotient its Hessian
+determinant is a nonzero multiple of
+$(x_1x_2x_3)^{l-2}$, so the three coordinate hyperplanes are
+permuted. Preservation of $\sum_{i=1}^3 z_i$ now imposes
+the entries in $\mu_e$. The other individual powers preclude
+any mixing of coordinates from the first block into the rest.
+
+Choose a linear combination $L$ of $z_1,z_2,z_3$ with
+$L(Px)=\zeta^{-1}L(x)$. Its three coefficients, up to a common
+scalar, are the three cube roots of unity in a suitable order.
+Then $U L$ is invariant, of degree $n+e\le n+6$.
+The permutations preserving the line of $L$ are exactly the
+powers of $P$, and preserving $U L$ imposes precisely the
+product condition. Thus $d(J_w,T_wA)\le n+6$ for every $w$.
+Apply Theorem~\ref{pt:jet}.
+\end{proof}
+
+This calculation also distinguishes two kinds of first-order
+question. The differential of restriction tests an infinitesimal
+change of an entire map. Its injectivity does not assert that
+the first jets of two isolated maps, or of two distinct members
+of a family, distinguish those maps.

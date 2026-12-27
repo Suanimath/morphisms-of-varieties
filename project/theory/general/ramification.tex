@@ -1,0 +1,862 @@
+\section{Recovering divisorial ramification from differential forms}
+\label{gen:ramification}
+\roadmap{Which divisorial ramification indices of a finite map can be recovered from the pullbacks of differential forms of several degrees?}{Over a discrete valuation ring in characteristic zero, Smith
+normal form measures the loss of rank in contraction with the
+given forms. Logarithmic frames separate the ramification
+index from degeneracy of the forms on the target. We then
+use infinitesimal stabilizers or a metric on a klt model to
+exclude branching and identify a common intermediate cover.}
+
+For a finite map, a nowhere vanishing top form acquires a zero
+of order $e-1$ along a prime of ramification index $e$. Lower
+degree forms behave differently. On a product, forms pulled
+back from one factor miss any ramification confined to the other
+factor. Several forms together can recover the missing directions.
+We will first find the exact local test, then apply it to two
+maps with the same pullback. The distinction between \emph{equal}
+ramification and \emph{absent} ramification will be important.
+
+\subsection{The last nonzero elementary divisor}
+
+At a general point of a branch divisor the differential
+multiplies one transverse covector by a power of a local
+parameter. We want to decide whether some contraction of the
+given forms detects the full exponent. The largest nonzero
+elementary divisor of the contraction matrix measures this
+loss, even when the matrix is rectangular.
+
+Let $\mathcal A=(\alpha_i)$ be a finite collection of
+holomorphic forms of positive, possibly different, degrees $p_i$
+on a smooth open of a complex variety. Consider the contraction
+map
+\[
+     J_{\mathcal A}:T\longrightarrow
+              \bigoplus_i\Omega^{p_i-1},
+                    \qquad v\longmapsto(\iota_v\alpha_i)_i .
+\]
+At the generic point of a prime divisor $D$ use the discrete
+valuation ring there. If the generic rank is $r>0$ let
+$d_D(\mathcal A)$ be the largest exponent among the
+$r$ nonzero elementary divisors of this matrix. Thus a unit
+elementary divisor has exponent zero. Equivalently
+take the source modulo its saturated kernel, and maximize
+$\min_i\operatorname{ord}_D(\iota_v\alpha_i)$ over primitive
+vectors of the quotient lattice. A vector is primitive when
+it is nonzero after reduction modulo the uniformizer. This
+description follows by putting the matrix in Smith normal form.
+The exponents can equally be computed at general analytic germs
+along $D$, by the valuations of minors.
+
+\begin{lemma}\label{gen:smith}
+Let $a:Z\to Y$ be finite surjective between normal varieties,
+$E$ a prime divisor above $D$ and $e$ the ramification index.
+Work near general smooth points of these divisors. Suppose
+$J_{\mathcal A}$ has the same positive rank at a
+general point of $D$ as at the generic point of $Y$. Write
+$\mathcal K$ for its kernel bundle there. Then
+\[
+ d_E(a^*\mathcal A)=
+ \begin{cases}
+      e-1 &\text{if }\mathcal K|_D\subseteq T_D,\\
+      0   &\text{otherwise}.
+ \end{cases}
+\]
+If the forms first have a common factor of order $h$ at $D$
+and the residual collection satisfies the rank hypothesis,
+add $eh$ to the right hand side and use the residual kernel.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $a(t,z)=(t^e,z)$ as in Lemma~\ref{cor:remove},
+with target transverse coordinate $y=t^e$. Let
+$U=\operatorname{Ann}(\mathcal K)\subseteq\Omega_Y^1$.
+By alternation every $\alpha_i$ belongs to
+$\bigwedge^{p_i}U$, and on the dual of $U$ the joint contraction
+has zero kernel even over $D$. If $\mathcal K$ is not tangent,
+$dy$ is outside $U$ along $D$ generically. Pullback of a frame
+of $U$ is then independent modulo $t$, so the contraction on
+the quotient has no positive elementary divisor.
+
+In the tangent case choose a frame $\beta_1,\ldots,\beta_r$ of
+$U$ with $\beta_1=dy$ along $D$ and the remaining forms
+independent after restriction to $T_D$. The forms
+\[
+            \gamma_1=t^{1-e}a^*\beta_1,\qquad
+            \gamma_i=a^*\beta_i\quad(2\le i\le r)
+\]
+are part of a local coframe. Indeed the tangential coefficients
+of $\beta_1$ vanish to order at least one in $y$, so
+$\gamma_1=e\,dt$ modulo $t$. Use the dual coordinates
+$v_1,\ldots,v_r$ on the tangent quotient. The pulled back forms
+are obtained from the original ones in the $\beta$ frame by
+evaluating their coefficients at $(t^e,z)$ and replacing the
+first covector by $t^{e-1}\gamma_1$, the others by $\gamma_i$.
+Contracting by
+the first dual basis vector selects precisely the terms that
+contain the first covector. At least one such coefficient is a
+unit before scaling, by injectivity of the contraction on the
+dual of $U$ along $D$. Thus this vector gives order $e-1$.
+
+To prove the upper bound take any primitive vector. If $v_1$
+is not a unit then the vector with components
+$(t^{e-1}v_1,v_2,\ldots,v_r)$ is primitive. Before scaling
+the remaining covectors some contraction therefore has a unit
+coefficient. Scaling them loses at most $e-1$ since a term
+contains the first covector at most once. If $v_1$ is a unit,
+consider just the components of the contractions not containing
+$\gamma_1$. In degree $t^{e-1}$ their coefficients are the
+contractions of the forms at $y=0$ by the vector
+\[
+             \big(v_1(0),[t^{e-1}]v_2,\ldots,[t^{e-1}]v_r\big)
+\]
+restricted to the hyperplane of the last $r-1$ vectors.
+Indeed the original coefficient functions have no intermediate
+powers between $1$ and $t^e$. This vector is transverse to
+the hyperplane. If all those restrictions vanished,
+write any vector as a multiple of the transverse vector plus
+a vector in the hyperplane. Multilinearity and alternation
+would imply that every contraction by this vector vanished on
+the whole space, contrary to injectivity. This proves the
+formula. A common factor pulls back with order $eh$.
+\end{proof}
+
+In particular suppose the contraction is injective away from
+codimension at least two. If finite surjections $a,b:Z\to Y$
+between normal varieties give
+the same pullback forms, then their divisorial ramification
+cycles on $Z$ satisfy
+\[
+                        R_a=R_b.
+\]
+The conclusion includes all prime divisors of the normal source
+because a finite map takes them to divisors. More generally, for
+a common kernel of positive rank the lemma identifies the part of
+the ramification cycle lying above divisors tangent to that kernel.
+The latter conclusion alone gives no control of the other primes.
+
+\subsection{A simultaneous integral weight at the rank drops}
+
+The first test assumes the residual contraction has constant
+rank along the divisor. For a rank drop that cannot be removed
+by dividing all forms by a common factor, we need a weight
+intrinsic to the collection. The logarithmic differential of
+$y=t^e$ is multiplication by the unit $e$. Thus a logarithmic
+matrix transforms by scalar extension, so its elementary
+exponents scale exactly by $e$.
+
+In the discrete valuation ring at $D$, take the
+logarithmic contraction
+\[
+ J^{\log}_{\mathcal A,D}:T_Y(-\log D)
+       \longrightarrow \bigoplus_i\Omega_Y^{p_i-1}(\log D).
+\]
+Only the generic smooth pair is used. In coordinates $y,z$ with
+$D=(y=0)$ the source has basis $y\partial_y,\partial_{z_j}$,
+and in the target we use $dy/y,dz_j$. Let
+$m_{D,1},\ldots,m_{D,r}$ be the nonzero elementary divisors'
+exponents in increasing order, including any zero exponents.
+Write $m_D=m_{D,r}$ for $r>0$.
+
+\begin{lemma}\label{gen:log-smith}
+Under any finite surjection $a:Z\to Y$ of normal varieties, for
+$E$ over $D$ of index $e$ one has, with the indicated collections,
+\[
+       m_{E,j}(a^*\mathcal A)=e\,m_{D,j}(\mathcal A).
+\]
+If the contraction is generically injective, write
+$s_D=d_D(\mathcal A)$ and $\epsilon_D=m_D-s_D$. Then
+\[
+ m_D\ge1,\qquad \epsilon_D\in\{0,1\},\qquad
+ d_E(a^*\mathcal A)=e\,m_D-\epsilon_D .
+\]
+\end{lemma}
+\begin{proof}
+In the local coordinates $y=t^e$ the map on logarithmic
+one-forms is an isomorphism, since $dy/y$ pulls back to
+$e\,dt/t$. Contraction consequently commutes with this
+change of logarithmic frames, and scalar extension multiplies
+all the valuations of elementary divisors by $e$.
+
+Assume generic injectivity. A useful characterization of the
+last exponent of an injective matrix $J$ over a discrete
+valuation ring is
+\[
+ \max_{w\ne0}\big(\operatorname{ord}(Jw)-\operatorname{ord}(w)\big)
+\]
+over the fraction field, where the order of a vector is the
+minimum order of its components. This follows by dividing by
+the common power of the uniformizer. Write $w=(u,z')$ in the
+ordinary frame, and let $A(w)$ and $B(w)$ be the orders of the
+ordinary contractions in the components without and with $dy$,
+respectively. An empty group of components has order $+\infty$.
+In the logarithmic frames the corresponding difference is
+\[
+ \min\{A(w), B(w)+1\}
+              -\min\{\operatorname{ord}u-1,\operatorname{ord}z'\}.
+\]
+It is at least the ordinary difference. For an upper bound
+take $w$ ordinary primitive. If $u$ is a unit, the vectors
+$w,\partial_{z_j}$ give a frame. Each contraction by $w$
+annihilates $w$, so its order is detected on the tangential
+vectors alone. Thus $A(w)\le B(w)$ and the difference rises
+by exactly one. Otherwise $z'$ is primitive and the difference
+rises by at most one. This proves the two choices for
+$\epsilon_D$. Taking $w=\partial_y$ shows $m_D\ge1$.
+
+We have compared the ordinary and logarithmic exponents on
+each variety separately. To compare the possible discrepancy
+of one across a finite map, we will detect $\epsilon_D=0$ on
+the residue field. This avoids comparing arbitrary primitive
+vectors before and after ramification.
+
+Write
+$V=T_Y(-\log D)$, $B=\bigoplus_i\Omega_Y^{p_i-1}(\log D)$
+over the discrete valuation ring, and put
+\[
+      M=(J^{\log}_{\mathcal A,D})^{-1}(y^{m_D}B)\subset V .
+\]
+On $M/yM$ consider two residue-field linear maps. The first
+is the image in $T_D$ of the logarithmic vector. The second
+takes the residues along $D$ of
+$y^{-m_D}J^{\log}_{\mathcal A,D}(w)$. In degree zero the
+residue is taken to be zero. The second map has kernel
+not contained in that of the first exactly when $s_D=m_D$.
+Indeed this condition exhibits an ordinary primitive vector
+whose ordinary contractions are divisible by $y^{m_D}$, since
+a logarithmic form has zero residue precisely when it is
+regular. Conversely, if $s_D=m_D$, an ordinary primitive
+vector achieving $s_D$ must have normal component divisible
+by $y$, by the transverse case considered above. Thus it lies
+in $M$, has nonzero tangential image and gives zero residues.
+
+View $M$ as the kernel of
+$V\to B/y^{m_D}B$. Formation of this kernel commutes with the
+indicated extension of discrete valuation rings by flatness, since $m_E=e m_D$ and
+$y^{m_D}$ becomes $t^{m_E}$. The two linear maps on the
+new residue field are obtained by scalar extension and the
+invertible tangent identifications, with the logarithmic
+residues multiplied by the unit $e$. The kernel condition
+is therefore unchanged. This proves the formula.
+\end{proof}
+
+\begin{theorem}\label{gen:weighted-ramification}
+Suppose $Y$ is normal and the forms are regular on $Y_{\rm reg}$
+with generically injective joint contraction. There is an effective
+integral Weil divisor
+\[
+                F_{\mathcal A}=\sum_D(m_D-1)D
+\]
+supported on the divisorial rank drops of $J_{\mathcal A}$.
+For all finite surjections $a,b:Z\to Y$ of normal varieties with
+$a^*\mathcal A=b^*\mathcal A$ one has simultaneously
+\[
+             R_a+a^*F_{\mathcal A}=R_b+b^*F_{\mathcal A}.
+\]
+Here Weil pullback is by the ramification indices in codimension
+one. For $D_a=a(E)$ and $D_b=b(E)$ the binary quantities
+$\epsilon_{D_a},\epsilon_{D_b}$ are equal, and the lists
+$(m_{D,j}/m_D)_j$ agree. In particular the divisors with
+$\epsilon_D=0$ have the same reduced divisorial inverse image
+under the two maps.
+\end{theorem}
+\begin{proof}
+Outside the rank drops $s_D=0$ and hence $m_D=1$ and
+$\epsilon_D=1$. This gives finite support. At $E$ both
+logarithmic Smith lists coincide because the pulled back
+forms coincide. Thus $e_a m_{D_a,j}=e_b m_{D_b,j}$ for all
+$j$. The last equality is exactly the asserted divisor
+identity after subtracting one on each side. Comparison of
+the ordinary last exponents gives the binary invariant.
+\end{proof}
+
+For a single top form the divisor $F_{\mathcal A}$ is its zero
+divisor and the identity is the ordinary ramification formula.
+For forms of different degrees the proof uses only their joint
+contraction. In particular the weight records an order of
+degeneracy even if there is no specified top form.
+
+\subsection{A local test using infinitesimal stabilizers}
+
+Equality of two ramification divisors does not yet rule out a
+common branch. Suppose the two maps are generically one-to-one
+as a pair. A local permutation of the sheets of one map must
+change the other. The leading coefficient of this change
+produces a rank-one infinitesimal symmetry of the forms, which
+can often be excluded by linear algebra.
+
+\begin{lemma}\label{gen:rank-one-symbol}
+Let $a,b:Z\to Y$ be finite surjections of normal varieties,
+generically one-to-one as a pair. Suppose their pullbacks agree
+on a collection $\mathcal A$ of holomorphic forms defined on
+$Y_{\rm reg}$. If $a$ ramifies along $E$, at a general point
+$y$ of $D=b(E)$ there is a nonzero $v\in T_{Y,y}$ such that
+\[
+              (\iota_v\alpha)|_{T_{D,y}}=0
+                                 \qquad(\alpha\in\mathcal A).
+\]
+Equivalently, for $\ell$ defining $T_{D,y}$, the rank-one
+endomorphism $v\otimes\ell$ belongs to the Lie algebra of the
+pointwise stabilizer of the forms at $y$.
+\end{lemma}
+\begin{proof}
+Take $a(t,z)=(t^e,z)$ along the divisor and let
+$s(t,z)=(\zeta t,z)$ for a primitive $e$th root of unity.
+We have $(bs)^*\alpha=b^*\alpha$. In local target coordinates
+$bs$ cannot coincide identically with $b$, since otherwise
+the joint map has at least two sheets on an analytic open.
+Write
+\[
+                    bs-b=t^k v(z)+O(t^{k+1}),\qquad k\ge1,
+\]
+with $v$ generically nonzero. In the difference of the pulled
+back $p$-forms, evaluate on $\partial_t$ and any $p-1$ coordinate
+directions in $z$. The term of order $k-1$ is precisely $k$
+times $\alpha$ applied to $v$ and the images under $db$ of those
+directions at $t=0$. Variation of the coefficient functions
+and of the tangential derivatives starts in order $k$. As
+$b|_E$ is generically of maximal rank, the images span $T_D$.
+This proves the first assertion. The infinitesimal action of
+$v\otimes\ell$ on a covariant alternating form is, up to sign,
+$\ell\wedge\iota_v\alpha$. Its vanishing is exactly the stated
+restriction.
+\end{proof}
+
+The first assertion works also for arbitrary holomorphic covariant
+tensors with equal pullbacks, inserting $v$ in each slot separately
+and tangent vectors in every other slot. The equivalence with
+the rank-one Lie algebra condition here uses alternation.
+
+For a normal projective $Y$, call a holomorphic $p$-form on
+$Y_{\rm reg}$ visible if it is the restriction of a holomorphic
+form on a resolution whose cohomology class comes from
+$P^p(Y)_{\mathbb C}$. In particular equal pure pullbacks give
+equal pullbacks of these forms on the common smooth domain,
+as one sees on a common resolution by Hodge theory.
+
+\begin{theorem}\label{gen:rank-one-boundary}
+Let $Y$ be normal projective. Suppose a finite collection of
+visible forms has injective joint contraction away from a set
+of codimension at least two. On $Y_{\rm reg}$ let $\Sigma$
+be the locus where the infinitesimal stabilizer of their values
+contains a rank-one endomorphism. Assume $\Sigma\ne Y_{\rm reg}$.
+Let $D$ be the reduced union of the closures of its divisorial
+components and put $U=Y_{\rm reg}\setminus D$.
+
+For any finite surjections $a,b:Z\to Y$ from a normal variety
+with $P(a)=P(b)$, one has $R_a=R_b$ and
+\[
+    a(E)\subseteq D\quad\Longleftrightarrow\quad b(E)\subseteq D
+                        \qquad(E\subset Z\text{ a prime divisor}).
+\]
+If the pair is generically one-to-one, both maps are \'etale
+over $U$. In particular they are quasi-\'etale if $\Sigma$
+has codimension at least two.
+\end{theorem}
+\begin{proof}
+The locus $\Sigma$ is closed in $Y_{\rm reg}$ by projecting the
+closed incidence of projective rank-one endomorphisms in the
+infinitesimal stabilizer. The latter is given by the linear
+equations for fixing the specified values. First take a pair
+generically one-to-one. By Lemma~\ref{gen:smith}, a prime is
+ramified for one map if and only if it is ramified for both,
+with the same index. At such a prime apply
+Lemma~\ref{gen:rank-one-symbol} in both directions. Both image
+divisors are then contained in $\Sigma$ at their general points
+and hence belong to $D$. At every other prime the two differentials
+are isomorphisms at a general point. Their ratio identifies the
+forms and conjugates their infinitesimal stabilizers. Having a
+rank-one element is preserved by this conjugation. This proves
+the equivalence also at the unramified primes. Purity over the
+smooth $U$ excludes any remaining branch there.
+
+For an arbitrary pair pass to the normalization of the joint
+image. Its two projections are finite since each original map
+is finite. The map from $Z$ to the normalization is proper and
+surjective, so Proposition~\ref{gen:pure} gives equality of the
+pure pullbacks there.
+Every source prime maps to a prime there, so the equivalence
+follows. Equality of the indices follows either by multiplication
+in the tower or directly from Lemma~\ref{gen:smith}.
+\end{proof}
+
+The test does not assert preservation of arbitrary tangent
+conditions at a branch point. The use of the full rank-one
+locus makes the unramified comparison invariant under an
+arbitrary linear change of tangent space. The local lemma
+also gives the more restrictive conormal direction when the
+prime is ramified.
+
+\begin{corollary}\label{gen:rank-one-bounded}
+Keep the assumptions of Theorem~\ref{gen:rank-one-boundary}
+except that the contraction need only be generically injective.
+For a generically one-to-one pair and a prime $E$ with $a(E)$
+meeting $U$ one has
+\[
+                  e_b(E)=1,\qquad e_a(E)=m_{b(E)}.
+\]
+In particular all ramification indices over $U$ divide one
+integer independent of the pair. They are bounded by
+$1+\max_D d_D(\mathcal A)$.
+\end{corollary}
+\begin{proof}
+At any rank drop a vector in the common kernel supplies a
+rank-one infinitesimal stabilizer by tensoring with any nonzero
+covector. Thus the general point of $a(E)$ has full rank and
+lies outside $\Sigma$. By Lemma~\ref{gen:rank-one-symbol}
+applied to $b$, that projection cannot ramify at $E$.
+Now $m_{a(E)}=1$ and the weighted formula gives the assertion.
+Take the least common multiple of the finitely many weights.
+\end{proof}
+
+The corollary permits a branch above $U$ when the opposite
+projection lands on the weighted divisor. It gives no fixed
+branch locus there.
+
+\subsection{One open set for the whole tower}
+
+To compare a tower of covers we need an open set that works
+for \emph{both} projections of every normalized joint image.
+We can tolerate different exceptional subsets of codimension
+two, because purity controls extensions over a smooth base.
+What matters is that the inverse images of the boundary agree
+in codimension one. Theorem~\ref{gen:rank-one-boundary} gives
+such an open set. When the projections are quasi-\'etale we can
+simply take $U=Y_{\rm reg}$.
+
+\begin{theorem}\label{gen:stable-open}
+Let $Y$ be normal projective, $U=Y_{\rm reg}\setminus D$ for a
+possibly empty reduced divisor $D$. Assume that for every
+normalized joint image of two surjections with equal pure
+action from a normal proper source the following hold.
+\begin{enumerate}
+\item Both projections are finite and \'etale over $U$.
+\item A prime on the joint image lies above $D$ for one
+projection if and only if it does for the other.
+\end{enumerate}
+For a surjection $f:X\to Y$ with $X$ normal proper write
+$f=ph$ using the greatest intermediate normal finite cover
+$p:Z_f\to Y$ \'etale over $U$. Then precomposition gives a
+bijection of pure pullback fibres $R_p^P\to R_f^P$.
+Every member of $R_p^P$ is \'etale over $U$ and has the
+same divisorial inverse image of $D$ as $p$, with reduced
+structure.
+
+In the notation of Theorem~\ref{cor:main}, let $K_U$ be the
+union in $\Omega$ of the finite extensions of $K$ corresponding
+to covers \'etale over $U$. Then $G$ preserves $K_U$ setwise.
+Write $G_U$ for its restriction to $K_U$,
+$\Pi=\operatorname{Gal}(K_U/K)=\pi_1^{\text{\'et}}(U)$
+after a base point choice, and $\Pi_f=\operatorname{Gal}
+(K_U/\mathbb C(Z_f))$. There is an identification
+\[
+                       R_f^P=(G_U/\Pi)^{\Pi_f}.
+\]
+\end{theorem}
+\begin{proof}
+Intermediate fields of the finite Stein extension that are
+unramified over $U$ are closed under compositum, by finite
+\'etale base change and normalization. Their largest field is
+the intersection of the Stein field with $K_U$. Indeed every
+intermediate field of a finite cover \'etale over $U$ defines
+such a cover by passing to a Galois refinement. Normality of
+the source gives the required lifts. The normalized joint
+image for $f$ and another member of its fibre is an intermediate
+cover of this kind. The desired factorization follows, and
+one cancels $P(h)$ by injectivity. Conversely composition gives
+a member of the fibre, uniquely by surjectivity of $h$.
+
+Every $v\in R_p^P$ is finite, since it pulls back an ample
+class to the numerical class of an ample bundle on $Z_f$.
+Normalize the joint image of $p,v$ and write
+$p=ac$, $v=bc$ with $c$ finite. Every prime over $U$ for $v$
+is generically over $U$ for $p$, by the second assumption
+and finiteness. At such a prime $c$ is unramified because
+$p$ is, and $b$ is unramified by the first assumption.
+Thus $v$ is \'etale over $U$ by purity. The same argument
+proves the asserted divisorial equivalence.
+
+We now check that the same field works in both directions.
+Let $\sigma\in G$. The normalization in $K\,\sigma K$ has
+the two finite projections of Theorem~\ref{cor:main} with
+equal pure action. For any finite $L/K$ in $K_U$ normalize
+this joint image in $K\,\sigma L$. At the generic point of
+each prime over $U$ by the first projection the second also
+lands in $U$. The extra extension is unramified there since
+it is obtained by base changing the cover of $U$ defined
+by $L$ along the second projection. The composite to $Y$
+via the first projection is thus unramified above every prime
+in $U$. Purity gives a cover \'etale over $U$. In particular
+$\sigma L\subset K_U$. Applying the argument to $\sigma^{-1}$
+proves setwise stability. This reasoning only needs the
+complements of the two inverse images of $U$ to agree in
+codimension one.
+
+The image of $H$ is $\Pi$ by extension of field automorphisms,
+and the kernel of restriction is contained in $H$. The image
+of the subgroup fixing the Stein field is $\Pi_f$ by Galois
+correspondence, since the image is compact and its fixed field
+is precisely the stated intersection. Now apply
+Theorem~\ref{cor:main}.
+\end{proof}
+
+\begin{corollary}\label{gen:finite-open}
+Assume also that $Y$ is non-uniruled and $\Pi$ is finite.
+Let $p_*:V\to Y$ be the normalization in $K_U$, and put
+\[
+ \begin{aligned}
+     H_*&=\operatorname{Aut}(V/Y),\\
+     K_*&=\{c\in\operatorname{Aut}(V):
+                c^*|_{p_*^*P(Y)}=1\}.
+ \end{aligned}
+\]
+Then $K_*$ is finite and the optimal bound for the size of a
+surjective pullback fibre over all proper integral sources is
+$[K_*:H_*]$, for either the pure or the ordinary action.
+A projective resolution of $V$ attains both bounds. The
+non-uniruledness assumption holds in
+Theorem~\ref{gen:rank-one-boundary}.
+\end{corollary}
+\begin{proof}
+The covering $p_*^{-1}U\to U$ is the finite universal
+\'etale cover. The preceding theorem gives $G_U/\Pi$ itself
+as the fibre for $p_*$. Each restriction in $G_U$ acts by
+a birational map of $V$ preserving on a common resolution
+the pullback of an ample class from $Y$. This class is ample
+on $V$ by finiteness. Lemma~\ref{cor:regular} makes the map an
+automorphism. Conversely every element of $K_*$ extends on
+fields to an element of $G$. Thus $G_U$ and $\Pi$ identify
+contravariantly with $K_*$ and $H_*$, respectively.
+
+Geometrically, for any $v$ in the fibre of $p_*$ the open
+$p_*^{-1}U\cap v^{-1}U$ omits at most codimension two in
+$p_*^{-1}U$. It still has trivial \'etale fundamental group by
+purity. Thus $v$ lifts there to $p_*^{-1}U$ and the lift extends
+over $V$ by normality and finiteness. Equality of degrees makes
+it an automorphism. This verifies directly that no additional
+sheets arise at the boundary.
+
+The smooth open $p_*^{-1}U$ has zero rational $H^1$.
+Indeed its topological fundamental group is finitely generated.
+A nonzero homomorphism to $\mathbb Q$ would give a nonzero
+finite cyclic quotient by reducing its image modulo a prime,
+contrary to Riemann existence and triviality of the \'etale
+fundamental group. Hence $q(V)=0$, since Albanese forms can be tested
+on that open by resolution and injectivity of degree-one
+restriction. The variety $V$ is non-uniruled by its finite
+map to $Y$. Its connected automorphism group is therefore
+trivial by Theorem~\ref{gen:component-norm} and the Albanese
+translation theorem. Since $K_*$ fixes an ample class, it
+is finite by Theorem~\ref{gen:finitetype}. The preceding
+description bounds every normal-source fibre by the stated
+index. Normalizing an arbitrary proper source bounds the
+other fibres as well. Pullback to a resolution of $V$ preserves
+distinctness and makes the ordinary and pure comparisons
+equivalent by Proposition~\ref{gen:pure}.
+
+Finally a uniruled variety has a dominant generically finite
+rational parametrization by $\mathbb P^1\times M$ with $M$
+smooth projective. Visible forms pull back to holomorphic forms
+on this product via a resolution of the target and extension
+across codimension two. All such forms annihilate the rational
+curve direction, contradicting injectivity of the joint
+contraction at general points.
+\end{proof}
+
+\subsection{A metric with a prescribed curvature term}
+
+We give another way to rule out common ramification. If two
+pullbacks have equal ramification divisors, the ratio of their
+adapted volume densities has no divisorial zeros or poles.
+A curvature identity then lets us compare the two pullbacks
+of a single Monge--Amp\`ere equation. Uniqueness produces a
+local isometry on the part of the target retained by a
+birational contraction.
+
+Let $Y$ be normal projective of positive dimension $n$ with Kawamata log terminal (klt)
+singularities. By a smooth metric on a rational line bundle we
+mean one on an invertible positive multiple, with the curvature
+divided by that multiple. We take local weights smooth in ambient
+analytic charts, so they pull back smoothly on resolutions.
+Write $dd^c=i\partial\bar\partial/(2\pi)$. Let $L$ be a big
+semiample rational line bundle and
+\[
+                         j:Y\longrightarrow B
+\]
+its birational contraction to a normal projective variety, obtained
+using sufficiently divisible powers. Write $\omega_0$ for the
+pullback of a positive multiple of a projective K\"ahler form on
+$B$ representing $c_1(L)$ on $Y$, and $\gamma$ for the curvature
+of a smooth metric on $K_Y$ as a rational line bundle.
+
+\begin{theorem}\label{gen:ramification-metric}
+Let $a,b:Z\to Y$ be two finite surjections from a normal variety
+which are generically one-to-one as a pair. Assume
+\[
+ \begin{gathered}
+       R_a=R_b,\qquad a^*L\equiv b^*L,\\
+       a^*(\gamma-\lambda\omega_0)=
+       b^*(\gamma-\lambda\omega_0)\quad\text{for some }\lambda\ge0 .
+ \end{gathered}
+\]
+The last equality is of forms on a common smooth open.
+The normalization of the joint image of $(ja,jb)$ has two
+finite quasi-\'etale projections to $B$. Every ramification
+divisor of $a$ or $b$ maps by both projections to divisors on
+$Y$ contracted by $j$. In particular if $j$ contracts no
+divisors, both $a,b$ are quasi-\'etale.
+\end{theorem}
+
+\begin{proof}
+\emph{The adapted density and the ratio on a resolution.}
+A smooth
+metric on $K_Y$ defines an adapted density $\Omega$ over
+$Y_{\rm reg}$. In coordinates with $mK_Y$ invertible it is
+the positive density associated to a local generator $\sigma$
+of $mK_Y$, divided by $|\sigma|^{2/m}$ in the chosen metric.
+In particular $dd^c\log\Omega=\gamma$ in a coordinate chart.
+On a log resolution its expression is a smooth positive density
+times the product of the absolute squares of exceptional divisor
+equations to their discrepancy powers. These powers exceed
+$-1$ by the klt hypothesis. See
+\cite[Lemma~6.4]{gen:egz}. Thus $\Omega$ has finite positive
+mass and we scale it to have total mass $L^n$.
+
+On the open set where $a,b$ are both \'etale over the smooth
+locus put $\psi=\log(b^*\Omega/a^*\Omega)$. This function pulls back
+to a smooth function on a common resolution of $Z$. In fact,
+on a neighbourhood where generators at both images are chosen,
+the ratio of the two pulled back pluriforms on $Z_{\rm reg}$
+has divisor $m(R_b-R_a)=0$. The omitted inverse images of
+the singular locus of $Y$ have codimension at least two by
+finiteness. The ratio and its inverse therefore extend to
+holomorphic functions on the normal $Z$. Their pullbacks remain
+units. The Jacobian of a resolution of $Z$ occurs to the same
+power in numerator and denominator, so there is no undetected
+exceptional divisor in the ratio. The other terms in $\psi$
+come from the smooth metric weights. On the resolution we have
+\[
+                         dd^c\psi
+             =\lambda(b^*\omega_0-a^*\omega_0).
+                                                         \tag{*}
+\]
+
+\emph{The metric on the uncontracted locus.}
+On a smooth projective log resolution $\widetilde Y$ solve
+\[
+                T=\omega_0+dd^c\varphi,\qquad
+                      T^n=e^{\lambda\varphi}\Omega .
+\]
+All forms and densities are pulled up to the resolution.
+The background form is semipositive and big, and the right
+hand density has precisely the integrable product of zeros
+and poles allowed by Demailly and Pali
+\cite[Theorem~6.1]{cor:dp}. This gives a bounded potential,
+unique up to a constant for $\lambda=0$ and unique for
+$\lambda>0$. Our normalization of $dd^c$ just rescales the
+potential and the nonnegative coefficient of the exponential.
+The metric is smooth and positive over a smooth open in $B$
+whose complement has codimension at least two. Indeed the map
+$\widetilde Y\to B$ is birational, and on its isomorphism locus
+away from the exceptional divisors the background is positive
+and the density smooth and positive. The augmented base locus
+of the pullback of an ample class by a birational morphism
+is contained in its exceptional locus. In this projective setting
+one can see the inclusion by fixing a very ample bundle $M$ on
+$\widetilde Y$ and generating the direct image of $M^{-1}$
+after a sufficiently large ample twist on $B$. Evaluation is
+surjective wherever the morphism is an isomorphism. This
+exhibits the requisite positive currents with singularities
+away from that open. For smooth metrics this is the usual
+Aubin--Yau equation \cite{cor:ay,cor:calabi}. In dimension one
+the target and the contraction are smooth and unmodified, so
+one uses the smooth equation directly.
+
+\emph{Comparison of the two pulled-back equations.}
+Take a further smooth projective model $\widetilde Z$ on which
+the two lifts to $\widetilde Y$ are regular, suppressing lifts
+in the notation. The currents $a^*T$ and $b^*T$ have bounded
+potentials. Their equations obtained by pullback hold on this
+whole model. They hold where the maps are local isomorphisms
+and the data smooth, and bounded-potential Monge--Amp\`ere
+measures charge no proper analytic subset
+\cite{cor:bt}. The pulled back densities have the same
+integrability property by change of variables. On a further
+log resolution they are again products of real powers of
+divisor norms and smooth positive factors, since one includes
+the divisors of the Jacobians. More explicitly, choose Hermitian
+metrics on the line bundles of the resulting simple normal
+crossings divisors. Divide each density by the corresponding
+product of powers of squared section norms. The remaining
+factor is smooth and strictly positive. Integrability forces
+each exponent of a squared norm to be greater than $-1$,
+so the pullback still satisfies the hypotheses of the same
+existence and uniqueness theorem. The background $a^*\omega_0$
+is still semipositive and big, and
+$\int_{\widetilde Z}a^*\Omega=\int_{\widetilde Z}(a^*\omega_0)^n$.
+
+For $\lambda>0$, equation $(*)$ writes $b^*T$ relative to
+$a^*\omega_0$ with potential $\varphi\circ b+\psi/\lambda$.
+Its Monge--Amp\`ere measure is
+\[
+        e^{\lambda(\varphi\circ b+\psi/\lambda)}a^*\Omega .
+\]
+Consequently the two potentials solve the same equation with
+the same background, and uniqueness gives $a^*T=b^*T$.
+For $\lambda=0$, $(*)$ makes $\psi$ constant. It is zero
+because $\deg a=\deg b$ by numerical equality and bigness of
+$L$. The background classes agree on the smooth model since
+numerically equivalent divisors have equal real Chern classes.
+The $\partial\bar\partial$ lemma puts the two bounded potentials
+in one background. Uniqueness up to constants gives the same
+conclusion.
+
+\emph{Removal of branching on the contracted model.}
+The maps $ja,jb$ have the same numerical pullback of
+the polarization on $B$. By Theorem~\ref{gen:stein} they have
+a common Stein contraction. Their joint image thus has finite
+projections, and $Z$ maps birationally to its normalization
+because $j$ is birational and the original pair was generically
+one-to-one. The metric over the smooth open of $B$ has equal
+pullbacks by the two finite projections. Every prime divisor
+on the normalized joint image meets the inverse images of this
+open in dense opens. The local calculation of
+Lemma~\ref{cor:remove} excludes ramification there, so both
+maps are quasi-\'etale by purity. A prime divisor on $Z$ that survives
+on the normalized joint image corresponds to the same discrete
+valuation there. Both images on $Y$ also survive on $B$, so
+$j$ is an isomorphism near their generic points. The indices
+of $a,b$ at this prime are therefore one. A contracted divisor has image of
+codimension at least two by both maps to $B$ since the two
+projections are finite. This proves the last assertion.
+\end{proof}
+
+\begin{remark}
+There are two particularly useful choices of the curvature data.
+\begin{enumerate}
+\item If $K_Y$ is torsion, take a flat metric, $\lambda=0$ and
+any ample $L$. The same choice of $\lambda$ works whenever a
+smooth curvature representative of $K_Y$ is fixed pointwise
+under the two pullbacks. For example this occurs if a base point
+free multiple of $K_Y$ defines a projection whose two composites
+agree, by taking the pullback of a projective metric.
+\item Let $N$ be a rational line bundle with smooth curvature
+$\eta$ satisfying $a^*\eta=b^*\eta$ pointwise. If $L=K_Y+N$
+is big and semiample, take $\lambda=1$ and the quotient metric
+with $\gamma=\omega_0-\eta$. This includes $N=0$ when $K_Y$
+is big and semiample. It also includes pullbacks of ample line
+bundles with invariant curvature on the Albanese variety when
+the degree-one pullbacks agree. Indeed the two Albanese maps
+then differ by a translation, as is seen on a resolution by
+pulling back holomorphic one-forms.
+\end{enumerate}
+The pointwise condition on the curvature term has genuine
+content. Equality of numerical classes alone need not give
+equality of their chosen smooth representatives.
+\end{remark}
+
+\begin{corollary}\label{gen:weighted-metric}
+In Theorem~\ref{gen:ramification-metric}, let $F$ be an effective
+$\mathbb Q$-Cartier $\mathbb Q$-divisor all of whose components
+are contracted by $j$. One may replace $R_a=R_b$ by
+$R_a+a^*F=R_b+b^*F$ and take $\gamma$ to be the curvature of
+$K_Y-F$. In particular one can use $F=F_{\mathcal A}$ from
+Theorem~\ref{gen:weighted-ramification} whenever it satisfies
+these Cartier and contraction hypotheses.
+\end{corollary}
+\begin{proof}
+Take a divisible $m$ and a generator of $m(K_Y-F)$ viewed as
+a pluriform with zeros $mF$ on $Y_{\rm reg}$. Use its density
+and the smooth metric on $K_Y-F$ in the preceding proof. On a
+log resolution the discrepancy powers acquire the nonnegative
+coefficients of the pullback of $F$. They remain integrable
+and give exactly the additional zeros allowed by the same
+Monge--Amp\`ere theorem. At the ratio step the divisor of the
+quotient of pluriforms is now
+$m(R_b+b^*F-R_a-a^*F)=0$. Thus it is still a unit on the
+normal source. The curvature computation is made off the zero
+divisors and extends on the resolution using this unit. Finally
+the extra zeros lie over codimension at least two on $B$.
+The smooth positive locus needed for the local calculation at
+every surviving prime is unchanged after removing their images.
+\end{proof}
+
+\subsection{The finite cover after a birational contraction}
+
+After contracting $Y$ we can recover a map to the smaller
+model $B$ from a finite cover. To return to $Y$ we must still
+check what happens on the classes lost in the contraction.
+A comparison on a resolution both tests these missing classes
+and proves regularity of the rational lift. We use visible
+forms as above, in agreement with Section~\ref{gen:quasi-volume},
+and work with sets of maps.
+
+\begin{corollary}\label{gen:ramification-factor}
+Let $Y$ be normal projective klt. Assume a finite collection of
+visible forms has jointly injective contraction away from
+codimension at least two. Take either
+\begin{enumerate}
+\item a torsion $K_Y$, with $j$ the identity, or
+\item $L=K_Y+N$ big and semiample with $N=0$ or the pullback
+of a rational line bundle on the Albanese variety, and let
+$j:Y\to B$ be its contraction.
+\end{enumerate}
+Let $f:X\to Y$ be a surjection from a normal proper source
+and write $jf=ph$ with $p:Z_f\to B$ its maximal intermediate
+quasi-\'etale cover. For $g$ with $P(g)=P(f)$ the normalized
+joint image of $jf,jg$ has quasi-\'etale projections. There
+is an injection
+\[
+       \{g:P(g)=P(f)\}\lhook\joinrel\longrightarrow
+       \{v:Z_f\to B\mid P(v)=P(p),\ v\text{ quasi-\'etale}\},
+                             \qquad jg=vh .
+\]
+To test membership in its image choose a graded vector space
+complement $C$ to $P(j)P(B)$ in $P(Y)$. Resolve the rational
+lift $j^{-1}vh$ on $\rho:T\to X$ with $T$ smooth projective,
+writing $w:T\to Y$ for that lift. The exact test is
+\[
+                            P(w)|_C=P(f\rho)|_C .
+\]
+When $j$ is the identity the whole fibre of $P(p)$ is obtained,
+and all its elements are quasi-\'etale.
+\end{corollary}
+\begin{proof}
+By the Stein comparison the normalization of the joint image
+of $f,g$ has finite projections $a,b$ to $Y$. Their pure
+actions agree by injectivity under a proper surjection. On a
+resolution this gives equality of the visible holomorphic
+forms, by Hodge theory. Lemma~\ref{gen:smith} gives $R_a=R_b$.
+Numerical equality for $L$ follows by testing on curves. The
+curvature conditions hold by the preceding remark, using the
+translation invariant representative of the Chern class of
+a line bundle on an abelian variety. Apply
+Theorem~\ref{gen:ramification-metric}.
+
+The normalized joint image over $B$ is an intermediate
+quasi-\'etale cover of $jf$, hence receives a map from $Z_f$.
+Composing with its second projection gives $v$. The intervening
+map is finite by finiteness over $B$. Multiplicativity of the
+ramification indices shows that it is quasi-\'etale, since its
+composite with the first projection is quasi-\'etale. Thus $v$ is quasi-\'etale, and $P(v)=P(p)$
+by injectivity of $P(h)$. Uniqueness follows by dominance,
+as does injectivity since $j$ is birational.
+
+For the converse, a map $g$ realizing the required action
+necessarily passes the test on $C$. For a candidate $v$ the
+two actions already agree on $P(j)P(B)$, since $jw=vh\rho$
+and $P(v)=P(p)$. The test therefore
+gives full equality on $P(Y)$. In particular $w$ contracts
+every $\rho$-vertical curve by comparison of one ample class
+on $Y$. It descends to $g$ by Theorem~\ref{gen:stein} and
+normality of $X$. Then $P(g)=P(f)$ by Proposition~\ref{gen:pure}.
+If $j$ is the identity, every map with $P(v)=P(p)$ produces
+$g=vh$ directly, and the forward argument proves that $v$ is
+quasi-\'etale.
+\end{proof}
+
+For ordinary cohomology on two singular ends, compare also the
+lower weights after descent as in Proposition~\ref{gen:pure}.
+If one end is smooth or has pure cohomology there is no such
+additional test. The case of a contraction that has exceptional
+divisors explains why passing to the smaller model and restoring
+the complementary action in the last corollary are separate steps.

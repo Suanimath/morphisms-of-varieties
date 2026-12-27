@@ -1,0 +1,552 @@
+\section{A single hypersurface in positive characteristic}
+\label{cor:positiveone}
+\roadmap{Can one marked hypersurface detect a family even when its generic map is inseparable?}
+{We interpret the symmetric product of a fibre by the determinant norm. For tangent vectors we first remove the inseparable part of the field of directions, then normalize the separate conjugates before taking their trace. This gives a nonzero test direction of controlled degree without division by the number of sheets.}
+
+Let $k$ be algebraically closed of characteristic $p>0$. We use
+$b(f)$, $\mathcal F_b(X,Y)$ and the mixed degree of
+Section~\ref{cor:onemark}. These definitions use ordinary
+intersection degrees, so the degree of a finite map includes
+its inseparable part. To see that the bound on $b(f)$ still
+defines an open and closed union of components, note that
+$f^*H$ has constant numerical class in a connected family.
+Numerically equal pullbacks give the same Stein factor. Indeed
+each map contracts every curve in a connected fibre of the
+other contraction and hence that whole fibre. Descent follows
+from properness and $c_*\mathcal O_X=\mathcal O_S$ for the
+Stein contraction $c$ (work over affine opens of the target).
+The two induced polarizations on $S$ are numerically equal
+by lifting curves to multisections. This determines their
+common top self-intersection.
+
+We compare the actual inverse divisor. Its ideal records more
+than its support, already over the dual numbers.
+
+\begin{theorem}\label{cor:positivejet}
+Theorem~\ref{cor:markmono} holds over $k$ with the same linear
+bound $m\ge64(N+1)^2 b$, including inseparable maps, nonnormal
+varieties, and nonreduced test schemes. For the mixed degree
+condition the reduced inverse support determines every geometric
+map. The full ideal determines each family.
+\end{theorem}
+\begin{proof}
+We check the two curve arguments on which
+Theorem~\ref{cor:markmono} rests. In the second, the trace
+of the constant function $1$ can be zero, and a purely
+inseparable extension can have identically zero trace.
+
+\emph{Geometric points.}
+The plane projections of curves in Lemma~\ref{cor:sectionsamples}
+can be chosen separable. Indeed at a smooth point the ambient
+linear coordinates separate tangent vectors, so a general
+projection has nonzero differential generically. The pair
+incidence then gives generic degree one. The dimension and
+restriction estimates of that lemma are unchanged. For
+Lemma~\ref{cor:pairlinear}, the product of linear forms of a
+fibre is defined by the determinant norm for a finite flat map
+of normal curves. A point of length $d$ contributes a $d$th
+power, even if the entire generic extension is purely inseparable.
+The degree of the map recording these products is still the
+degree of the second projection against a hyperplane. Indeed
+norms push forward principal divisors and a hyperplane avoiding
+any given finite fibre shows absence of base points. Multiplicity
+choices in the point lists are finite. Interpolation by cross
+minors, the bound on the number of neighbours, and the argument
+by transcendence degree therefore apply. Interpolating the
+unknown curve or map requires only that its parameters be
+algebraic over the recorded data. A finite purely inseparable
+ambiguity costs no transcendence degree.
+
+\emph{A replacement for trace.}
+Keep the notation $x:V\to C\subseteq\mathbb P^N$, $\deg C=e$,
+$w=(w_{ij})$ of Lemma~\ref{cor:tangentlinear}. In this proof
+all curves and function fields may be considered over the
+algebraically closed field of the geometric generic computation
+there. Remove the base divisor of $w$ on $V$ to obtain its
+projective direction. Take the normalization $D$ of the joint
+image of $x$ and this projective direction. Write
+\[
+ K=k(C),\quad L=k(D),\quad
+ L_0=\{u\in L\mid u\text{ is separable over }K\},
+ \quad q=[L:L_0].
+\]
+Here the letter $k$ also denotes the enlarged constants for
+simplicity. Then $L^q\subseteq L_0$ and $qe\le b$.
+Let $D_0$ be the normalization of $C$ in $L_0$.
+On $D$ denote the homogeneous direction by $[w]$ again. Its
+hyperplane degree is at most $2b$. Taking the coordinate
+$q$th powers gives a projective map on $D_0$ of degree at
+most $2b$ as well. Indeed after pullback to $D$ its degree is
+multiplied by $q$, and the coordinate power map multiplies
+hyperplane degrees by the same $q$.
+
+At the generic point take the distinct conjugate vectors
+$W_\alpha$ of the projective point $[w_{ij}^q]$ over $K$,
+with arbitrary nonzero representatives. They are pairwise
+nonproportional. For if two embeddings have proportional
+directions after taking powers, the original direction ratios
+also agree by uniqueness of $q$th roots. These ratios together
+with $K$ generate $L$ by the joint image definition, so the
+embeddings of $L_0$ coincide. For a general linear functional
+$\lambda$ the vector of rational functions
+\[
+               U=\sum_\alpha \frac{W_\alpha}{\lambda(W_\alpha)}
+                    =\operatorname{Tr}_{L_0/K}
+                         \left(\frac{w^{[q]}}{\lambda(w^{[q]})}
+                         \right)
+\]
+is nonzero. Indeed as a rational function of the coefficients
+of $\lambda$, a term has a pole on its own distinct hyperplane
+and the other terms are regular at the generic point there.
+One coordinate of the numerator of the term is nonzero.
+This argument includes a single term, and works when the
+number of terms is divisible by $p$. The constant tuples over
+an infinite field are Zariski dense in affine space even after
+any extension of that field. Thus we can fix a constant
+functional for which the trace is nonzero and the denominator
+does not vanish on any of the finitely many directions above
+the marked points.
+
+The pole divisor of $U$ has degree at most $2b$ by the
+same trace estimate for the separable map $D_0\to C^\nu$.
+It follows that its common zeros have degree at most $2b$
+by using one nonzero coordinate, and that the projective
+direction $[U]$ has degree at most $2b$. Remove the images of
+the original base points of $w$ and these common zeros. At
+any remaining smooth marked point, the coordinatewise $q$th
+root of $[U]$ is a nonzero tangent direction annihilated by
+$ds$. In fact before taking roots, the linear equations of
+the tangent direction space and the derivative equation,
+with coefficients raised to the $q$th power, hold on every
+sheet of $D_0$. They still hold upon taking the weighted sum
+of specializations. The weights are the fibre lengths reduced
+in the field. Excluding the zeros of $U$ deals with all
+cancellation from such lengths.
+
+\emph{Counting derivatives.}
+The field of definition bound of Lemma~\ref{cor:tangentlinear}
+applies to $C,[U]$, using $4b+1$ values of the latter. There
+are only finitely many possibilities for $q$.
+There are more than $4b$ simple smooth zeros by
+Lemma~\ref{cor:sectionsamples}. At a surviving one the tangent
+line of $C$ fails the derivative equation. Thus $[U]$ cannot
+agree generically with the $q$th power of the Gauss direction,
+since both are regular on the smooth locus. This proves the
+claim for $N=1$. Otherwise choose an equation $F$ of $C$ of
+degree at most $e$ as in Lemma~\ref{cor:tangentlinear}, using
+a plane projection which separates the root direction from
+the curve tangent at a general point. A nonzero
+contraction now has the form
+\[
+                    \sum_j (F_{x_j}(x))^q U_{ij}
+\]
+and has degree at most $qe(e-1)+2b$. At a point where this
+contraction does not vanish the derivative constraint on adding
+$Ft$ still imposes the single linear evaluation of $t$. Taking
+a $q$th root over the algebraic closure costs no transcendence
+degree. The usable number of points is at least
+\[
+           l'=me-2L_e-G(e)-6b-qe(e-1).
+\]
+The lost rank is at least
+$\min\{l',(m-e)e+1\}-G(e)$, strictly greater than
+$2Ne^2+(4b+1)\binom{N+1}{2}$ by $qe\le b$ and
+$m\ge64(N+1)^2 b$. This contradicts genericity and proves
+the tangent test without dividing by an inseparable degree.
+
+\emph{Passage to all maps.}
+For constructibility, record the tangent vector upstairs
+together with the quadratic monomials in $x$ as in
+Lemma~\ref{cor:tangentlinear}. The degree bound $3b$ on the
+image in the Segre embedding and the pointwise derivative
+equations are valid in every characteristic. Hence excluding
+the bad curves and tangent vectors still gives a nonempty
+open of hypersurfaces.
+
+When cutting a Stein space by a free ample system that may be
+inseparable, use a reduced component of the cut meeting the
+prescribed nonempty open. Such a component exists by finiteness
+onto the image. The intersection cycle has positive integral
+multiplicities and bounds the degree on that component for
+either of two numerically equal polarizations. For the mixed
+degree use general very ample cuts on the source, which give
+an integral curve meeting its smooth dense open. Passing to
+the normalization preserves the support and tangent tests.
+The remaining Hilbert scheme argument uses only flatness of
+the relative Cartier divisor, the tangent criterion and the
+open diagonal of an unramified morphism. In particular the
+last step gives injectivity over arbitrary test schemes. The
+lower bound from a common component over the projective line
+uses total degree and is unchanged.
+\end{proof}
+
+The use of the constant field in this argument is harmless over
+$\overline{\mathbb F}_p$. The final good locus is a nonempty
+Zariski open, so it contains a point over the algebraic closure.
+We have made no countable avoidance assertion. A rational choice
+over the original finite field is a different question.
+
+\section{Very general values in positive characteristic}\label{ps:points}
+\roadmap{When do $d+1$ values distinguish dominant rational maps in families of dimension at most $d$ in characteristic $p$?}
+{A surface cut suffices for rigidity at one fixed value, and a dimension count then gives $d+2$ values. To study the last point we pass to the field common to the two sets of parameters and compare their Albanese maps. This detects the exceptional case without differentiating an inseparable incidence projection.}
+
+Here $X$ is an integral variety of dimension $m$ and $Y$ is
+projective of dimension $n>0$ over an algebraically closed
+field $k$ of characteristic $p>0$. Assume $Y$ is not uniruled.
+We exclude even an inseparable covering family of rational
+curves. In particular the generic point of $Y$ lies on no
+rational curve after any field extension. Indeed such a curve
+would spread out to a dominating family. At a smooth point
+$x$ of $X$ record $e_x(f)=f(x)$ or the symbol $\bot$ if the
+rational map is undefined there.
+
+We work with a countable collection of finite type strata of
+distinct dominant rational maps $X\dashrightarrow Y$, of
+dimensions at most $d$. As in Section~\ref{pt:rational}, all
+dominant rational maps can be so parameterized. Use a projective
+closure of a smooth affine open of $X$ and stratify its Hilbert
+schemes of graphs. The first projection has generic degree one
+\emph{including} inseparable degree. Over the smooth open its
+zero-dimensional fibres detect the domain of definition by
+properness and normality. Thus all the incidences below are
+constructible, including the ones using $\bot$.
+
+A very general tuple lies outside a specified countable union
+of proper closed subsets of $X^r$. One may use geometric points
+after extension to an uncountable algebraically closed field.
+For finitely many strata we obtain a single nonempty open of
+tuples over $k$, since we exclude one proper closed set for
+each pair of strata.
+
+\subsection{The dimension bound without generic smoothness}
+
+We first establish the characteristic-free part of the
+incidence argument. The only resolution needed takes place
+on the product of two curves.
+
+\begin{lemma}\label{ps:fixedvalue}
+At a smooth $x$ and a value $y$ on no rational curve, only
+finitely many maps of a fixed stratum have value $y$ at $x$.
+Consequently each stratum has dimension at most $n$, and
+$d+2$ very general values separate the maps. One value
+suffices when $d=0$.
+\end{lemma}
+\begin{proof}
+A positive-dimensional fibre of evaluation gives a varying
+family on an open of a smooth complete curve $B$. Its rational
+map $X\times B\dashrightarrow Y$ is regular at the generic
+point of $\{x\}\times B$ and constant there. Choose two
+parameters in this open with distinct maps. On a smooth
+neighbourhood of $x$ choose an integral curve through $x$
+whose generic point belongs to the open of disagreement.
+For instance, in local parameters at $x$ take a general line
+direction on which the lowest nonzero term of an equation
+vanishing on the excluded closed set does not vanish, and
+cut by the corresponding linear equations. The component
+through $x$ is smooth there. On its smooth completion $C$
+the restricted family still varies.
+
+Resolve the rational map on $C\times B$ by point blowups
+\cite{ps:surface}. The exceptional fibre over each $(x,b)$
+is a point or a connected union of rational curves. Its image
+contains $y$ by the strict transform of the constant section,
+so the whole fibre maps to $y$. The graph projection is
+therefore finite, hence an isomorphism, near this section.
+Properness of $B$ gives regularity on $U\times B$ for a
+neighbourhood $U$ of $x$ in $C$. Shrinking $U$ further puts
+the image in an affine neighbourhood of $y$, and regular
+functions on $U\times B$ come from $U$. This contradicts
+variation.
+
+Over an irreducible stratum $S$ the map
+$(s,x)\mapsto(x,f_s(x))$ is generically finite onto its
+image, by the first assertion applied at a geometric generic
+image point. Hence $\dim S\le n$. For a pair of strata
+consider an irreducible simultaneous coincidence of distinct
+maps dominating $X^r$, if one exists. At its generic point
+write $s,t$ for the two parameters and $x_i$ for the
+independent points of $X$. Replace the strata by the closures
+of the parameter images. Call an index good if the common
+value is defined and generic in $Y$ over $k$. Otherwise
+$x_i$ is nongeneric over each of $k(s)$ and $k(t)$, by
+dominance of the general maps. If $r>d$, not all indices
+can be bad since $d+r(m-1)<rm$. At a good index $i$ the
+parameter $t$ is algebraic over $k(s,x_i)$ by the fixed
+value assertion. For fixed distinct maps each additional
+coincidence costs at least one dimension. Thus
+\[
+ rm\le \operatorname{trdeg}_k k(s,t,x_1,\dots,x_r)
+       \le d+m+(r-1)(m-1).
+\]
+This excludes $r=d+2$. For $d=0$ apply the proper coincidence
+condition separately to each pair.
+\end{proof}
+
+\subsection{The remaining case and the common parameter field}
+
+In the case of equality in the dimension count it is tempting
+to work with tangent hyperplanes, as in Lemma~\ref{pt:saturated}.
+A generically finite projection can have zero differential
+here. We use the fields of definition of the coincidence
+divisors instead.
+
+\begin{theorem}\label{ps:pointresidue}
+Let $d\ge1$. If $d+1$ very general values do not separate the
+maps, there is a stratum $S$ of dimension $d$ with the
+following property. Let $W_0$ be the closed image in
+$Y_{\overline{k(X)}}$ of evaluation on $S$ at the geometric
+generic point of $X$. After an algebraically closed extension
+of $\overline{k(X)}$ there is an integral closed subvariety
+$W$ of the base change of $W_0$ such that
+\begin{enumerate}
+\item its generic point maps to the generic point of $W_0$
+before extension, and hence to the generic point of $Y$ over $k$,
+\item $2\le\dim W\le d$, and
+\item every rational map from $W$ to an abelian variety
+over the enlarged field is constant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take a simultaneous incidence as in Lemma~\ref{ps:fixedvalue}
+with $r=d+1$, in an algebraically closed overfield $\Omega$
+of its function field. There are at least two good indices.
+Indeed $d$ bad points would leave $s$ algebraic over them,
+since the combined transcendence degree is at most
+$d+d(m-1)=dm$. The same holds for $t$, contradicting the
+independence of the remaining point.
+
+\emph{Equality in the count.}
+For any good $i$, equality throughout the preceding proof
+implies that $(s,x_i)$ and $(t,x_i)$ are generic in the two
+products of parameter space with $X$, and that both strata
+have dimension $d$. For every $j\ne i$ the point $x_j$
+contributes $m-1$ to the transcendence degree over $k(s,t)$.
+Using a second good index gives this statement for every $j$.
+In particular
+\[
+ \operatorname{trdeg}_k k(s,t)=d+1,\qquad
+ \operatorname{trdeg}_{k(s,t)} k(s,t,x_j)=m-1\quad(1\le j\le r).
+\]
+The original strata already have dimension $d$, so the
+parameter closures here are components of the original strata.
+
+\emph{Removing common parameters.}
+Take algebraic closures inside $\Omega$ and put
+\[
+ F=\overline{k(s)}\cap\overline{k(t)},\qquad
+ u=\operatorname{trdeg}_k F,\qquad e=d-u .
+\]
+The field $F$ is algebraically closed. The transcendence
+degrees of $s,t,(s,t)$ over $F$ are $e,e,e+1$, respectively.
+In particular $e\ge1$ and $u\le d-1$.
+
+At any bad index $j$, $x_j$ has transcendence degree $m-1$
+over each of $\overline{k(s)}$ and $\overline{k(t)}$, by
+nongenericity and the equality just proved. Its two loci
+become the same divisor over $\overline{k(s,t)}$. Indeed
+they stay integral and the locus there has the same dimension.
+Consequently
+\[
+                  \operatorname{trdeg}_{F} F(x_j)\le m-1 .
+\]
+To see descent explicitly, choose an affine embedding of an
+open of $X$ meeting the generic point. In any bounded degree
+the subspace of equations of the divisor has a unique reduced
+row echelon basis in the chosen monomials. Its coefficients
+belong to both algebraically closed fields, hence to $F$.
+Some such equation does not vanish identically on $X$.
+This step also handles simultaneous indeterminacy.
+
+\emph{The restricted evaluation image.}
+Take smooth projective alterations $S',T'$ over $F$ of
+projective models of the loci of $s,t$ over $F$
+\cite[Theorem~4.1]{cor:dejong}. Choose lifts $s',t'$ in
+$\Omega$, algebraic over $F(s)$ and $F(t)$ respectively.
+They preserve the preceding transcendence degrees. For
+every good $i$, $x_i$ is generic over $F(s')$ and also over
+$F(t')$. Write $x$ for an abstract generic point of $X_F$
+and $L=\overline{F(x)}$. The two evaluation maps
+\[
+        S'_L\dashrightarrow Y_L,\qquad T'_L\dashrightarrow Y_L
+\]
+have the same closed image $W$. Indeed specialize the
+identification of function fields by $x\mapsto x_i$ and
+extend it to an embedding $L\hookrightarrow\Omega$. The
+common value at $(s',t',x_i)$ is generic in both images.
+Its transcendence degree over $L$ is $e$, by finiteness
+at a fixed good value. The pair $(s,x_i)$ was generic
+over $k$, so this point is still generic in $W_0$ over
+$\overline{k(X)}$. Thus $W$ has the required dominance
+property and $\dim W=e$.
+
+\emph{An abelian image would spend too many parameters.}
+Suppose $W\dashrightarrow B$ is nonconstant with $B$ an
+abelian variety over $L$. Composing with the two evaluations
+gives morphisms $S'_L\to B$ and $T'_L\to B$ by Weil's
+extension theorem \cite[Chapter~I, Theorem~3.2]{cor:av}.
+Choose origins for the Albanese maps over $F$. The difference
+of the two morphisms is a constant plus a homomorphism
+\[
+ \psi:(\operatorname{Alb}S'\times\operatorname{Alb}T')_L
+       \longrightarrow B
+\]
+applied to the Albanese points. Here Albanese formation
+commutes with the extension $L/F$ since $F$ is perfect
+\cite[Theorem~4.1]{ps:alb}.
+
+The reduced identity component of $\ker\psi$ descends to
+$F$. Indeed the $\ell$-power torsion of this abelian subvariety
+is dense for any prime $\ell\ne p$, and all these torsion
+points of the ambient constant abelian variety are defined
+over $F$. Their closure commutes with extension of algebraically
+closed fields, as one also sees by taking the spaces of
+polynomials vanishing on the points. Density follows, for
+example, by quotienting by the identity component of the
+closure and comparing the orders of the $\ell^j$-torsion
+groups as $j$ grows. Let $D/F$ be the quotient by the
+descended abelian subvariety. We obtain nonconstant maps
+$a:S'\to D$, $b:T'\to D$ over $F$, with the sign in $b$
+chosen so that the original difference is the image of
+$a-b$ under $D_L\to B$ plus a constant. This homomorphism
+has finite kernel, possibly nonreduced.
+
+Put $h=a(s')-b(t')$. For every good $i$, under the embedding
+$x\mapsto x_i$ used above the composed evaluations agree.
+Thus $h$ lies in a finite fibre defined over
+$\overline{F(x_i)}$ and is algebraic over $F(x_i)$. The
+same $h$ works for all these indices because $a,b$ are
+defined over $F$. If $h$ is $F$-rational, the coordinates
+of $a(s')=h+b(t')$ belong to
+$\overline{k(s)}\cap\overline{k(t)}=F$, contradicting
+nonconstancy. Hence $v=\operatorname{trdeg}_F F(h)\ge1$.
+Each good point contributes at most $m-v$ over $F(h)$,
+and each bad point at most $m-1$ by the divisor argument.
+Writing $g$ for the number of good points yields
+\[
+ \begin{aligned}
+ rm&\le u+v+g(m-v)+(r-g)(m-1)\\
+   &\le rm+u-(r-1)<rm .
+ \end{aligned}
+\]
+This rules out every nonconstant abelian image.
+
+Finally if $e=1$, the normalization of $W$ is a smooth
+projective curve. It cannot have genus zero since $W$
+passes through the generic point of $Y$. Positive genus
+gives a nonconstant rational map to its Jacobian, which has
+just been excluded. This proves $e\ge2$.
+\end{proof}
+
+\begin{corollary}\label{ps:pointalb}
+For $d=1$ two very general values suffice. For $d\ge2$,
+$d+1$ suffice if the geometric generic evaluation image of
+each $d$-dimensional stratum admits a rational map to an
+abelian variety with image of dimension at least $d-1$.
+In particular this holds if $Y$ itself has a rational map
+to an abelian variety with general fibres of dimension at
+most one onto its image.
+\end{corollary}
+\begin{proof}
+The evaluation image has dimension $d$ by Lemma~\ref{ps:fixedvalue}.
+A subvariety $W$ as in Theorem~\ref{ps:pointresidue} must
+meet the open on which the proposed map has fibres of
+dimension at most one. It cannot be contracted. The same
+argument applies on $Y$ itself.
+\end{proof}
+
+The bound two for $d=1$ is attained on an elliptic curve by
+the two families $x\mapsto x+a$ and $x\mapsto -x+b$.
+They can agree at any prescribed point but are distinct,
+also in characteristic two since $[2]$ is nonconstant. The
+obstruction in Theorem~\ref{ps:pointresidue} is necessary.
+We have not shown that such a $W$ produces a coincidence.
+
+\subsection{A uniform two-point test on finite \'{e}tale quotients}
+
+A finite \'{e}tale cover can carry more abelian information
+than the target itself. We now lift the whole family to use
+this information, and explain why two independent points
+remove the ambiguity in choosing a sheet.
+
+\begin{proposition}\label{ps:pointtorus}
+If $Y$ admits a finite \'{e}tale surjection from an abelian
+variety, two very general values separate \emph{all} rational
+maps $X\dashrightarrow Y$, including nondominant ones. If
+$Y$ is itself abelian, one value need not suffice either.
+\end{proposition}
+\begin{proof}
+Pass to a connected Galois closure $A\to Y$ with group $J$.
+It is still abelian. Indeed a connected finite \'{e}tale
+cover of an abelian variety becomes an abelian variety
+upon choosing a point over zero. For a quick verification,
+the product formula for fundamental groups with a proper
+factor follows from \cite{pw:pi1proper} using the two
+projections and a section. The group law therefore induces
+multiplication on the fundamental group. It lifts from the
+product of the cover with itself to the cover by the subgroup
+criterion, as does inversion. The group axioms follow by
+uniqueness of pointed lifts. Thus the cover is a connected
+smooth projective group.
+
+Take a smooth projective alteration $X'$ of a projective
+model of $X$ and work over a smooth open $U\subset X$ on
+which the alteration is finite surjective. Every rational
+map $X'\dashrightarrow Y$ lifts after a finite \'{e}tale
+cover of $X'$. In fact the pullback of $A$ extends from
+the domain of definition by purity \cite{cor:purity} since
+the omitted locus has codimension at least two. A lift to
+$A$ is everywhere regular by Weil's extension theorem.
+In particular any original rational map on $X$ is defined
+on $U$. Its graph there is dominated by a scheme finite
+over $U$, hence is finite and birational over the normal
+base $U$.
+
+For a finite type stratum $S$ shrink to a smooth dense
+open and apply the same argument to $S\times X'$. The
+extended finite \'{e}tale cover becomes trivial after a
+product of connected finite \'{e}tale covers $S'\to S$
+and $D\to X'$. Indeed
+$\pi_1(S\times X')=\pi_1(S)\times\pi_1(X')$, and the
+kernels of the two finite monodromy actions suffice.
+The resulting lift to $A$ has the form
+\[
+                          F(z)+a(s'),\qquad z\in D .
+\]
+Subtract the values on two fixed slices and apply rigidity
+to the proper connected factor $D$ to see this. After
+shrinking $S$ the joint map represents every member on a
+dense open of its source. Equality as rational maps then
+gives the formula over all of $U$. Treat the remaining
+strata by Noetherian induction.
+
+For two strata take a connected component of the fibre
+product of their two covers of $X'$ as a common cover,
+again denoted by $D$. Write their lifted maps as $F(z)+a$
+and $G(z)+b$. For fixed $\sigma_1,\sigma_2\in J$ consider
+pairs $(z_1,z_2)\in D^2$ for which the equations
+\[
+                F(z_i)+a=\sigma_i(G(z_i)+b)
+                   \qquad(i=1,2)
+\]
+admit some $(a,b)\in A^2$. This condition is closed by
+properness. A proper such subset has nondense image in
+$U^2$ on restricting over $U$, by generic finiteness.
+If the condition holds on all of $D^2$, evaluate on the
+diagonal. Freeness gives $\sigma_1=\sigma_2=\sigma$.
+Write $\sigma(w)=\rho(w)+c$ with $\rho$ a homomorphism
+\cite[Chapter~I, Corollary~3.7]{cor:av}. Now $F-\rho G$
+has equal values on every pair, hence is constant. Any
+actual pair of lifts satisfying the equations consequently
+agrees modulo $J$ everywhere. Excluding the proper loci
+for all choices proves separation. The elliptic curve
+example above shows that one point can fail.
+\end{proof}
+
+The distinction between geometric and ground-field tuples
+is essential. Over $\overline{\mathbb F}_p$ take an elliptic
+curve defined over $\mathbb F_p$. For every finite tuple of
+ground-field points some positive power of its Frobenius
+endomorphism fixes all of them. The identity and this power
+have different degrees. Thus even a countable list of
+zero-dimensional strata may have no separating finite tuple
+over the original field.

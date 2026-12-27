@@ -1,0 +1,629 @@
+\section{The two small stabilizers}
+\roadmap{Why can the cohomological action have order at most two in the two
+numerical settings of the manuscripts?}{We specialize the divisor lattice to $K_S^2=7$ and $8$ and compute
+the integral isometries fixing the canonical class. In rank three
+the fixed plane of the possible reflection contains no rational
+line of square zero. In rank two the parity of the lattice
+determines whether the reflection is integral.}
+
+\begin{lemma}[The two small stabilizers]
+\label{srf:small}
+Let $S$ be a smooth minimal complex surface of general type with
+$p_g=q=0$, and write $k=K_S^2$. For $k=7,8$ the image of
+$\operatorname{Aut}(S)$ on rational cohomology has order at most
+two. At $k=7$ its possible nonidentity element $P$ fixes $h$ and
+interchanges $e_1,e_2$
+in an orthogonal basis of squares $1,-1,-1$ with
+$K_S=3h-e_1-e_2$. Its fixed plane has no nonzero rational isotropic
+vector. If it occurs, $K_S$ is ample.
+At $k=8$ the only possible nonidentity action on $H^2$ is
+$v\mapsto (K_Sv)K_S/4-v$. It requires the even lattice.
+\end{lemma}
+
+\begin{proof}
+At $k=7$ the odd indefinite unimodular lattice is $I_{1,2}$. In a
+diagonal basis write the characteristic vector as $(a,-b,-c)$,
+with $a>0$, $b\geq c\geq1$ odd.  If $a<b+c$, reflect in
+$h-e_1-e_2$. The new first coefficient $3a-2(b+c)$ is positive
+and smaller. At termination $2bc\leq7$, and $(b,c)=(3,1)$ gives the
+impossible square $17$. The remaining case gives $a=3$, $b=c=1$.
+A vector $v=xh+ye_1+ze_2$ of square $-1$ with $K_Sv=1$ satisfies
+$(7x-3)^2+7(y-z)^2=16$. Among the three solutions $e_1,e_2,h-e_1-e_2$
+only the first two are perpendicular. The fixed form is $x^2-2y^2$.
+The only roots perpendicular to $K_S$ are $\pm(e_1-e_2)$.
+A curve of canonical degree zero would be such a root by the index
+theorem and adjunction, while $P$ interchanges the two signs. Both
+cannot be effective.
+
+At $k=8$ the perpendicular space is a line. In the odd lattice
+$I_{1,1}$ the equation $a^2-b^2=8$ with odd coefficients gives
+$K_S=3h-e$ up to signs. The displayed reflection is not integral on
+$e$. In the even hyperbolic plane the characteristic vector has the
+form $2(L_1+L_2)$ up to basis choice, and the reflection interchanges
+the two null generators. This recovers the lattice computations of
+\cite[pp.~3--5]{srf:K7} and \cite[pp.~3--4]{srf:FQ}.
+\end{proof}
+
+\section{Branch curves, lifting and deformation}
+\label{srf:ramified}
+\roadmap{Which branch data recover an order-four subgroup acting
+nontrivially on a surface with $K_S^2=7$?}{We pass to the involution quotient and retain a square root of its
+branch divisor together with the residual involution. In the
+reverse construction the fixed intersection form rules out
+irregularity. We then test whether any further automorphism is
+possible and construct the data from a configuration on an Enriques
+surface.}
+
+A quotient with a fixed curve requires a line bundle on a resolution
+together with the branch divisor. This section isolates a converse
+construction in which regularity is forced by symmetry. We do not use
+the exclusions of higher orders in \cite[Sections~4--5]{srf:K7}.
+
+\begin{theorem}[Two descriptions of an order-four action]
+\label{srf:camp}
+The following data determine one another up to isomorphism, with
+the two choices of a generator of the order-four group identified.
+\begin{enumerate}
+\item A smooth minimal surface $S$ of general type with $p_g=q=0$,
+$K_S^2=7$, and a cyclic subgroup of order four acting nontrivially
+on rational cohomology.
+\item A smooth minimal numerical Campedelli surface $W$, a smooth
+elliptic curve $B$ with $B^2=-2$, and an unordered set of five
+disjoint $(-2)$-curves $N_j$ disjoint from $B$, together with an
+involution $\tau$ and a line bundle $L$ such that
+\[
+ 2L\sim B+\sum_j N_j,\qquad \tau^*L\simeq L.
+\]
+The involution fixes $B$ pointwise, preserves the set of five curves,
+and exchanges at least one pair.
+\end{enumerate}
+In the second description no extra vanishing condition on
+$H^0(W,K_W+L)$ is needed. The number of roots for fixed
+$(W,B,\{N_j\},\tau)$, if nonzero, is
+$|\operatorname{Pic}(W)[2]^\tau|$ before taking automorphisms of
+these data.
+\end{theorem}
+
+\begin{proof}
+We first construct the surface from the data in (2). Let
+$\rho\colon V\to W$ be the double cover, with deck involution $s$.
+The ramification curves above the $N_j$ are disjoint $(-1)$-curves.
+Contract them by $\beta\colon V\to S$, and write $E$ for the image
+of the ramification curve above $B$. Then $E^2=-1$ and $K_SE=1$.
+The double-cover and blow-up formulas give
+\[
+ \chi(\mathcal O_S)=2+\tfrac12L(K_W+L)=1,\qquad
+ 2\beta^* K_S\sim \rho^*(2K_W+B),\qquad K_S^2=7.
+\]
+Indeed $L^2=-3$, $K_WL=1$ and $(2K_W+B)^2=14$.
+The divisor $2K_W+B$ has degree two on $B$ and nonnegative degree
+on every other curve. Thus $S$ is minimal of general type.
+
+By Proposition~\ref{srf:lift} either lift $g$ of $\tau$ has square
+$s$, and the contraction is equivariant. Every fixed point of $\tau$
+lies on the branch divisor. A stable $N_j$ is either fixed pointwise or
+contains precisely two isolated fixed points, since the fixed locus
+is smooth and no other branch component meets it.
+Formula~\eqref{srf:involution} gives $4+K_W B=6$ isolated points,
+so three $N_j$ are stable with a nonidentity action. The other two
+are exchanged by hypothesis. Thus the fixed divisor of $\tau$ is
+exactly $B$. Its trace on $H^2(W)$ is four, giving an invariant
+subspace of dimension six.
+
+Pullback identifies $H^2(V)^{\langle g\rangle}$ with
+$H^2(W)^\tau$. Contracting the five exceptional curves removes four
+invariant dimensions, one per orbit. It follows that
+$H^2(S)^{\langle g\rangle}$ has basis $K_S,E$, with matrix
+\[
+ \begin{pmatrix}7&1\\1&-1\end{pmatrix}.
+\]
+This form is anisotropic over $\mathbb Q$. If $q(S)>0$, every
+one-form is anti-invariant for $s$ since $q(W)=0$. Their wedges
+are invariant and vanish since $p_g(W)=0$. Hence the Albanese image
+is a curve. The fibre class of its Stein factorization is invariant
+under $g$, nonzero and isotropic, a contradiction. Thus $q=p_g=0$.
+In particular $H^0(W,K_W+L)=0$ by the double-cover decomposition.
+Now $b_2(S)=3$, so the action on cohomology is nontrivial. This gives
+a symmetry-based verification of the vanishing needed at the step
+in \cite[pp.~13--14]{srf:K7}.
+
+Conversely let $g$ generate the group in (1), and let $s=g^2$.
+By Lemma~\ref{srf:small} one has $g^*=P$ on $H^2$, $s\in A_S$
+and $K_S$ ample. Write $R$ for the fixed divisor of $s$.
+Formula~\eqref{srf:involution} gives $R^2=-1$ and
+$t'=K_SR\in\{1,3,5,7\}$ by parity. The class $R=xh+y(e_1+e_2)$
+satisfies
+\[
+            (7x-3t')^2=2(t')^2+14 .
+\]
+The only solutions have $(t',x,y)=(1,1,-1)$ or $(5,1,1)$.
+For $t'=1$ ampleness gives irreducibility, since each component has
+positive integral canonical degree. For $t'=5$ there are nine
+isolated points. By the nine-point rows of
+\cite[Theorem~1.3(5),(6)]{srf:CSZ}, every reducible branch divisor
+contains a component of square zero. Its ramification component
+also has square zero by the degree formula. The ramification
+components are disjoint, so the sum of all those of square zero
+would be nonzero, $g$-invariant and isotropic, contradicting
+Lemma~\ref{srf:small}. This is where the classification is used.
+Now $R$ is smooth and irreducible, and adjunction gives genus one
+or three.
+
+The restriction of $g$ to $R$ must be trivial.
+An involution with fixed points on either curve has at least four
+fixed points by Riemann--Hurwitz. They would be isolated on $S$,
+contradicting $e(\operatorname{Fix}(g))=3$. If the restriction is
+free, its action on the normal bundle squares to $-1$. Multiplication
+by $i$ gives an involutive linearization, forcing the degree $-1$
+to be even by descent.
+
+Replace $g$ by $g^{-1}$ if necessary to give normal multiplier $i$.
+For genus three, \eqref{srf:local} gives curve contributions
+$-3/2-i$ and $-7/2-4i$ for $\mathcal O_S$ and $2K_S$. At the other
+fixed points the tangent eigenvalues are $\pm i$, so their two
+contributions agree. Thus $\operatorname{Tr}(g^*|H^0(2K_S))=-1-3i$.
+But the $s$-odd subspace has dimension $(8-6)/2=1$ by
+\eqref{srf:involution}. It cannot supply that imaginary part.
+This reproduces the order-four argument of
+\cite[Lemma~4.2 and p.~51]{srf:K7}.
+
+Consequently $R=E$ is elliptic and $s$ has five isolated fixed
+points. Exactly three are fixed by $g$, and the other two are
+exchanged. The curve term for $\mathcal O_S$ is $-1/2$. The three
+possible local contributions at an isolated point are
+$i/2,-i/2,1/2$. Their sum over the three points must be $3/2$, so
+each contributes $1/2$ and has mixed type $(i,-i)$. Blow up the
+five points and take the quotient by $s$.
+The resulting $W$ is the minimal resolution of $S/\langle s\rangle$.
+It is a minimal numerical Campedelli surface by
+\cite[Theorem~1.3(1)]{srf:CSZ}. Its branch data are precisely those
+of (2), with the root recovered from the anti-invariant line and
+preserved by the induced $\tau$. The two lifts generate the same
+subgroup. Blow-up, quotient and the reverse construction recover the
+given data, including the actual root. This proves the assertion.
+\end{proof}
+
+\subsection{From one element of order four to the whole group}
+Start with a specified element of order four acting nontrivially.
+We use the elliptic curve fixed by its square to make the entire
+automorphism group act faithfully on a single tangent plane. After
+controlling its $2$-part, the main difficulty is an order-three
+symmetry. The obstruction to that symmetry uses an integral norm on
+a K3 cover.
+
+\begin{theorem}\label{srf:full}
+For every surface in Theorem~\ref{srf:camp}, let $a$ generate the
+specified group. Then
+\[
+        \operatorname{Aut}(S)=\langle a\rangle,\qquad
+        A_S=\langle a^2\rangle .
+\]
+In particular, the two fibres of the cohomological representation
+are $\{1,a^2\}$ and $\{a,a^{-1}\}$.
+\end{theorem}
+
+We give the proof because of its logical dependence on the initial
+hypothesis. This is the full-group conclusion of
+\cite[Theorem~1.2]{srf:K7}. We use its odd-order argument
+\cite[pp.~51--58]{srf:K7} below, with the integral calculation made
+explicit. Neither the construction of an example nor the long
+exclusions of orders eight and sixteen enter this implication.
+
+\begin{proof}
+Put $s=a^2$. By Theorem~\ref{srf:camp} its fixed divisor is a smooth
+elliptic curve $E$ with $E^2=-1$, fixed pointwise by $a$. Choose the
+generator with normal multiplier $i$. The hypotheses on $S$ are
+exactly those of \cite[Theorems~1.1 and 1.2]{srf:Chen}. Each
+involution is central. Thus all automorphisms preserve $E$ and
+its conormal bundle of degree one. They fix the unique point $o$
+in the linear system of this bundle. The group is finite by general
+type, so linearization at $o$ gives a faithful representation.
+Every matrix commutes with the matrix $\operatorname{diag}(1,-1)$
+of $s$. Hence all are diagonal and the group is abelian.
+
+A Klein four subgroup would give three involution divisors with
+Gram diagonal $-1$ and off-diagonal entries $(5,9,7)$, $(7,5,1)$ or
+$(1,3,1)$, by the same reference. The respective determinants are
+$784,144,16$. Their classes would span $H^2(S)$, and centrality
+would force $a^*=1$. Thus $s$ is the only involution. The Sylow
+$2$-subgroup is cyclic. If its order were at least eight, $a$ would
+be a square in it. This contradicts the exponent two of the image
+in Lemma~\ref{srf:small}. It remains to exclude an element $c$ of
+odd prime order. Such an element acts trivially on cohomology and
+commutes with $a$.
+
+\smallskip
+\noindent\emph{The pointwise case.}
+Suppose first that $c$ fixes $E$ pointwise. The fixed locus of $ac$
+is the intersection of the two fixed loci, since $a,c$ are powers of
+$ac$. Its Euler number is three, so $c$ fixes all three isolated
+$a$-fixed points. The remaining pair of isolated $s$-fixed points
+is fixed individually by odd order. The quotient by $a$ has three
+$A_3$ points and one $A_1$ point by the local types in the proof of
+Theorem~\ref{srf:camp}. On its minimal resolution $Z$, the image
+$E_Z$ is disjoint from these exceptional curves and
+\[
+ K_Z^2=(K_S-3E)^2/4=-2,\qquad E_Z^2=-4,\qquad K_ZE_Z=4 .
+\]
+Here $p_g(Z)=q(Z)=0$ by dominance from $S$, so $b_2(Z)=12$.
+The ten exceptional classes and $K_Z,E_Z$ span by nondegeneracy.
+The induced action of $c$ fixes all these classes since an odd-order
+action cannot reverse a chain. It is nonidentity since $c$ is not
+a deck transformation.
+
+The surface $Z$ is birational to the quotient of the minimal
+numerical Campedelli surface $W$ in Theorem~\ref{srf:camp} by
+$\tau$. That involution has six isolated fixed points. These are
+the hypotheses for the bicanonical case of
+\cite[Propositions~2.3, 2.6 and 3.3]{srf:CMP}. After the contractions
+in that reference the quotient model is rational or Enriques.
+We use only this birational dichotomy for $Z$.
+
+Every $(-1)$-curve is stable under $c$ since it is determined by
+its numerical class. At each contraction numerical triviality
+persists, the induced automorphism remains nonidentity and the
+pointwise fixed elliptic image stays smooth by linearization.
+Its square therefore increases by at most one at each step.
+A minimal Enriques model would require two steps, leaving the
+square at most $-2$, contrary to adjunction. On a minimal rational
+model a nontrivial finite-order automorphism cannot fix this curve
+pointwise. On $\mathbb P^2$ its fixed components are linear. On
+$\mathbb F_0$ odd order preserves both rulings. On $\mathbb F_n$
+with $n>0$ the ruling and the negative section are preserved.
+A nontrivial base action leaves only vertical fixed curves, and
+over a fixed base the generic fibre has at most one further fixed
+point besides the section. Such a further fixed curve is rational.
+
+\smallskip
+\noindent\emph{The order-three case.}
+Now $c$ acts nontrivially on $(E,o)$, hence has order three. Indeed
+its tangent multiplier preserves a rank-two period lattice. Replace
+$c$ by its inverse if necessary so that this multiplier is
+$\zeta=\exp(2\pi i/3)$. Its three fixed points on $E$ exhaust the
+fixed locus of $ac$ by the same Euler number. If $n_j$ count the
+normal multipliers $\zeta^j$ at these points, then
+\[
+  \sum_{j=0}^2 n_j=3,\qquad
+  \sum_{j=0}^2\frac{n_j}{(1-\zeta)(1-i\zeta^j)}=1 .
+\]
+Expanding in $\mathbb Q(i,\zeta)$ gives $(2,0,1)$. The fixed divisor
+$D$ of $c$ meets $E$ transversely twice. Since $a$ preserves $D$,
+the lattice in Lemma~\ref{srf:small} gives
+\[
+ D\equiv 2n h+(1-n)(e_1+e_2),\qquad
+ K_SD=4n+2,\qquad D^2=2n^2+4n-2
+\]
+for an integer $n$. Let $r_1,r_2$ count isolated $c$-fixed points
+with equal and mixed eigenvalues. Topological Lefschetz and the
+holomorphic sum for $c,c^2$ give
+\[
+ r_1+r_2=5+K_SD+D^2,\qquad
+ r_1+2r_2=6+\tfrac32 K_SD-\tfrac12 D^2 .
+\]
+Indeed the point contributions to the sum are $1/3,2/3$ and the
+total curve contribution is $-K_SD/2+D^2/6$.
+Ampleness gives $n\geq0$, while $r_2=5-4n-3n^2\geq0$. Thus
+$n=0$, $(r_1,r_2)=(0,5)$ and $K_S\equiv3E+2D$.
+
+If reducible, $D$ has two disjoint components of canonical degree
+one. They cannot be exchanged by $a$ since $a$ fixes $E$ pointwise
+and $ED>0$. Each component $F$ has an invariant class
+$xh+y(e_1+e_2)$. Adjunction and the index theorem give
+$F^2=-3$ or $-1$. Then $(7x-3)^2=2-14F^2$ gives only
+$(x,y)=(1,-1)$, impossible since $EF$ would be negative.
+Thus $D$ is elliptic. The restriction of $a$ to $D$ has order
+four since $s$ does not fix $D$ pointwise. Its two fixed points
+are $E\cap D$, with tangent multiplier $i$. The other two points
+of $D$ fixed by $s$ are the isolated pair exchanged by $a$.
+
+
+\smallskip
+\noindent\emph{Divisibility on the order-twelve quotient.}
+Put $g=ac$ and $\epsilon=\exp(2\pi i/12)$, so $a=g^9$ and $c=g^4$.
+Write $Y$ for the minimal resolution of $S/\langle g\rangle$
+and $B,C$ for the images of $E,D$ on $Y$. We compute the line
+bundle belonging to the character $g\mapsto\epsilon^7$ on functions
+under pullback. Here are local eigenfunctions $z$ for its restriction
+to each stabilizer, with tangent multipliers written as exponents of
+$\epsilon$. The letters $u,v$ denote the coordinates after dividing
+out the reflections.
+\[
+\begin{array}{c|c|c|c|c|c}
+\text{points}&\text{generator}&\text{weights}&z&(u,v)&z^{12}\\ \hline
+ E\cap D &g&(4,3)&xy&(x^3,y^4)&u^4v^3\\
+ \text{third on }E &g&(4,11)&x^2y&(x,y^4)&u^{24}v^3\\
+ \text{pair on }D &g^2&(2,6)&x&(x^3,y)&u^4\\
+ \text{three off }E &a&(3,9)&x&(x,y)&u^{12}\\
+ \text{four off }E\cup D &c&(4,8)&x&(x,y)&u^{12}
+\end{array}
+\]
+In the fourth row these are the isolated $a$-fixed points, permuted
+by $c$. In the last row none can be fixed by $s$ by the preceding
+description, so they form one orbit. The normal multiplier of $c$
+along $D$ is $\zeta$ by its value at $E\cap D$, which also gives
+the third row. The residual quotient types in rows two through five
+are $A_2,A_1,A_3,A_2$. Hence $K_Y\equiv0$ by the ramification
+formula and $K_S\equiv3E+2D$. As $p_g(Y)=q(Y)=0$, $Y$ is Enriques.
+
+The curves $B,C$ are smooth rational curves by the local charts and
+the elliptic quotients. They meet twice transversely. In the order
+\[
+ \mathcal V=(B,C,P,Q,M,A_1,A_2,A_3,T_1,T_2)
+\]
+the last eight curves are the exceptional chains in the order of
+the rows. All ten have square $-2$. Besides $BC=2$ the only edges
+are $BP=PQ=CM=A_1A_2=A_2A_3=T_1T_2=1$.
+The exceptional valuations for an $A_{m-1}$ chart are
+$(j/m,1-j/m)$ for $1\leq j<m$. In the second row these give
+$10,17$, hence $10,5$ modulo twelve, starting from $B$. The other
+rows give $2$, then $3,6,9$, then $4,8$.
+
+Normalize $Y$ in $\mathbb C(S)$. The resulting finite morphism
+is flat since its source is a normal surface and its target smooth.
+The specified eigensummand is a line bundle $L^{-1}$. At each
+prime divisor a local eigenfunction can be changed by a rational
+function downstairs. Choosing the integral generator reduces the
+valuation of its twelfth power to the range $0,\ldots,11$. Thus
+multiplication gives actual linear equivalences
+\[
+ \begin{split}
+ 12L&\sim w\mathcal V^{\,t},\qquad w=(3,4,10,5,2,3,6,9,4,8),\\
+ 2H_0&\sim B+Q+A_1+A_3,\qquad
+ H_0=6L-\lfloor w/2\rfloor\mathcal V^{\,t}.
+ \end{split}
+\]
+The second equivalence is needed in the Picard group, including
+its torsion.
+
+\smallskip
+\noindent\emph{The integral obstruction.}
+Let $\pi:\widetilde Y\to Y$ be the canonical \'etale K3 cover,
+with involution $\iota$. Each of the ten curves splits into two
+copies $V^\pm$. The inverse image of $B+C$ is connected. Otherwise
+$B^++C^+$ and $B^-+C^-$ are orthogonal isotropic divisors and
+hence proportional numerically by the index theorem. This fails
+upon intersection with $P^+$ meeting only $B^+$. Thus both lifts of
+$B$ meet both lifts of $C$ once. All other edges can be given equal
+signs by propagating the labels along trees.
+
+Order the twenty curves by the two copies of $\mathcal V$ and
+write $G$ for this Gram matrix. Let $\Lambda$ be their span over
+$\mathbb Z$, $n=(w,w)^t/12=\pi^*L$ and $\Lambda'=\Lambda+\mathbb Z n$.
+The finite calculation is
+\[
+ \det G=-20736,\qquad n^2=-4,\qquad
+ [\Lambda':\Lambda]=12,\qquad \det\Lambda'=-144.
+\]
+There is exactly one nonzero isotropic discriminant class of
+$\Lambda'$, represented by
+\[
+       \delta=(A_1^++A_3^++A_1^-+A_3^-)/2,\qquad \delta^2=-2 .
+\]
+For reproducibility, take $T$ equal to a column Hermite basis
+of $(12I_{20}\mid(w,w)^t)$ divided by twelve. Put $J=T^tGT$.
+It is even with Smith factors $1^{18},12,12$. Start a set with
+the zero vector, repeatedly adjoining sums of its elements with
+each column of $J^{-1}$ modulo $\mathbb Z^{20}$ until stable.
+This gives $144$ classes, of which only $0,T^{-1}\delta$ have
+$x^tJx=0$ modulo $2\mathbb Z$. This enumeration is implemented
+in \texttt{global\_checks.py} using rational arithmetic.
+
+The rank is already twenty. Any larger N\'eron--Severi lattice
+would be an even overlattice, hence contain $\delta$. Riemann--Roch
+and intersection with an ample divisor would make $\delta$
+effective. Each of its four components has intersection $-1$
+with $\delta$. Removing all four from an effective representative
+would make $-\delta$ effective too. Thus
+$\operatorname{NS}(\widetilde Y)=\Lambda'$.
+
+Set $U=B^++Q^++A_1^++A_3^+$ and
+\[
+        \alpha=U-\pi^*H_0=(U-\iota^*U)/2 .
+\]
+This is integral, anti-invariant and has square $-4$. Its line
+bundle has trivial norm by the equivalence for $2H_0$. Consequently
+$\pi_*\alpha=0$ in \emph{integral} cohomology.
+Since $n$ is invariant,
+$(1-\iota^*)\Lambda'=(1-\iota^*)\Lambda$, which cannot contain
+the half-integral vector $\alpha$ in the twenty-curve basis.
+Nor can $\alpha=(1-\iota^*)\beta$ with
+$\beta\in H^2(\widetilde Y,\mathbb Z)$. Indeed $\iota$ acts by $-1$
+on $H^{0,2}$, so $\beta^{0,2}=0$ and the integral $(1,1)$ theorem
+puts $\beta$ in $\Lambda'$. For precisely this canonical cover of
+a complex Enriques surface, \cite[Corollary~5.6]{srf:Brauer}
+now gives $\alpha^2\equiv2\bmod 4$, a contradiction.
+This excludes $c$ and completes the proof.
+\end{proof}
+
+\begin{corollary}\label{srf:forget}
+Forgetting the subgroup in Theorem~\ref{srf:camp} is bijective on
+isomorphism classes. For fixed $(W,B,\{N_j\},\tau)$ the isomorphism
+classes of resulting surfaces are the orbits of the invariant
+roots under the automorphisms of this tuple.
+\end{corollary}
+\begin{proof}
+The subgroup is intrinsic by Theorem~\ref{srf:full}. Every
+isomorphism must descend through the unique involution and
+preserve the anti-invariant eigensheaf. Conversely every identification
+of the data lifts to the double covers.
+\end{proof}
+
+\begin{remark}
+A surface carrying an element acting nontrivially on cohomology
+has not yet been shown by this argument to carry such an element
+of order four. For instance the nontrivial character of a cyclic
+group of order eight is trivial on its index-two subgroup. The
+additional geometric exclusions of \cite[Sections~4--5]{srf:K7}
+concern precisely this prior step.
+\end{remark}
+
+
+\subsection{Constructing the double-cover data without three vanishings}
+We next build the branch data of Theorem~\ref{srf:camp} in two
+stages. The first tests the existence of an intermediate numerical
+Campedelli surface by a single vanishing. The symmetry argument in
+the converse to Theorem~\ref{srf:camp} will supply the vanishing
+needed for the final cover.
+
+We isolate a sufficient configuration on an Enriques surface. This
+also shortens the application of the explicit construction in
+\cite[pp.~5--14]{srf:K7}. For a chain $a_j,b_j,c_j$ of three nodal
+curves the adjacent intersections are one, and the ends are disjoint.
+
+\begin{proposition}\label{srf:config}
+Let $Z$ be an Enriques surface with three disjoint such chains.
+Write $a=\sum a_j$, $b=\sum b_j$, $c=\sum c_j$. Suppose that
+\begin{enumerate}
+\item $h$ is nef, $h^2=4$, and $h$ is perpendicular to all nine
+curves. A member of $|h|$ is integral, avoids the chains, and is
+smooth except for an ordinary tacnode.
+\item There is an actual line bundle $H$ with
+$4H\sim h+a+2b+3c$.
+\item Some irreducible curve $d$ satisfies
+$hd>2$ and $(h-a-2b-c)d<0$.
+\end{enumerate}
+These data produce a surface as in Theorem~\ref{srf:full}.
+\end{proposition}
+
+\begin{proof}
+Blow up the tacnode and then the infinitely near double point.
+Write $f:Y\to Z$ for this map, $e_1,e_2$ for the total exceptional
+classes and $T=e_1-e_2$. The strict transform $C$ of the member is
+elliptic by adjunction and has square $-4$. It is disjoint from $T$.
+Suppress pullbacks from $Z$ and put
+\[
+ M_1=H-e_2,\quad A=2H-b-c,\quad M_2=A-e_1-e_2 .
+\]
+Then $2M_2\sim C+a+c$ and $2M_1=M_2+b+c+T$.
+We need just the vanishing $H^0(Z,K_Z+A)=0$. The class
+$A\equiv(h+a+c)/2$ meets every end curve in $-1$. An effective
+representative of either torsion twist would first have to contain
+all six ends. The remainder, numerically $(h-a-c)/2$, meets each
+middle curve $b_j$ in $-1$, so we must remove all three middle
+curves as well. We are left with an effective divisor of class
+$(h-a-2b-c)/2$. Its negative intersection with $d$ forces it to
+contain $d$, impossible because $h$ is nef and the whole remainder
+has $h$-degree two whereas $hd>2$. This proves the vanishing for
+both twists.
+
+Let $\rho:\widehat W\to Y$ be the smooth double cover with root
+$M_2$. Its branch divisor is $C+a+c$. Then $p_g(\widehat W)=0$ by
+the vanishing, and $\chi(\mathcal O_{\widehat W})=1$ since
+$M_2^2=-4$, $K_YM_2=2$. Contract the six ramification $(-1)$-curves
+over the ends by $\nu:\widehat W\to W$. Denote their sums over
+$a,c$ by $F_a,F_c$. The canonical formula gives
+$2\nu^*K_W\sim\rho^*f^*h$, so $W$ is minimal with $K_W^2=2$.
+
+The ramification over $C$ gives the elliptic $B$. The three
+preimages of $b_j$ are rational of square $-4$ and become disjoint
+nodal curves after contraction. The two preimages of $T$ are
+disjoint nodal curves exchanged by the involution. These are the
+five curves $N_j$ of Theorem~\ref{srf:camp}. The bundle
+$\rho^*M_1-F_c$ has degree zero on all six contracted curves,
+so it descends uniquely to a bundle $L$ on $W$. It is invariant.
+The ramification section gives $\rho^*M_2\sim B+F_a+F_c$ with
+$B$ also denoting its strict transform. Thus
+\[
+   2\nu^*L\sim\rho^*(M_2+b+T)
+           \sim\nu^*(B+\textstyle\sum_j N_j).
+\]
+Apply Theorems~\ref{srf:camp} and~\ref{srf:full}. In particular the
+other two eigensheaf vanishings of the cyclic fourfold model need
+not be checked for this construction.
+\end{proof}
+
+\begin{example}[How the explicit equations supply the inputs]
+\label{srf:realisation}
+We spell out how to use the geometric calculations of
+\cite[pp.~5--11]{srf:K7} with Proposition~\ref{srf:config}.
+The file \texttt{construction.py} checks the indicated polynomial,
+field and intersection computations directly. The identification of
+the divisors of the functions below uses the fibre valuations
+in that manuscript.
+
+Start with the elliptic K3 surface
+\[
+ s^2=q=(4t^2+1)/5,\qquad y^2=x(x-1)(x-t^2),\qquad
+ P=(q,2is(t^2-1)/5).
+\]
+The base change is unramified over the two $I_4$ and two $I_2$
+fibres. It doubles their number, giving Euler number $24$ with
+a section over a rational base. The involution
+$(s,Q)\mapsto(-s,Q-P)$ acts freely, being translation by a
+nonzero two-torsion point over the two fixed base points.
+The quotient $Z$ is Enriques. Use the two nonidentity $I_4$
+chains at $t=0,\infty$ and the third chain of
+\cite[pp.~6--7]{srf:K7} from the zero section and the two selected
+$I_2$ components. Write $Q_j=a_j+2b_j+c_j$. With $E$ an old
+half-fibre, $h=2E+Q_3$ has square four and is perpendicular to
+the chains. The identity component $d$ at $t=0$ satisfies
+\[
+      hd=4,\qquad (Q_1d,Q_2d,Q_3d)=(2,0,4).
+\]
+
+For the member of $|h|$, put $T=t^2$ and
+\[
+ \begin{aligned}
+ \ell&=\frac{y+2is(T-1)/5}{x-q},& v&=s\ell,\\
+ w&=s(2x-\ell^2+q-T-1),& A&=\frac{w+\ell^2+T-q-1}{T-1}.
+ \end{aligned}
+\]
+The poles in \cite[(E2)--(E6)]{srf:K7} give three sections $1,t,A$
+with no common zero. The first two vanish together on $Q_3$,
+where the last is nowhere zero by degree zero. Hence $h$ is nef.
+The line
+\[
+             A=(44-8i)/25-(24+32i)t/25
+\]
+misses the contracted chain images $[1:0:2],[0:1:0],[0:0:1]$.
+Its inverse image is integral. Indeed the nine roots span a
+negative definite lattice, so each component has numerical class
+a positive multiple of $h$, which is primitive in the even lattice
+since $h^2=4$.
+
+For clarity, the quartic of \cite[(E7)]{srf:K7} can be recovered
+by taking $x$ and its transform under the involution. Their sum,
+difference and product are respectively
+\[
+  v^2/q-q+1+T,\qquad w/s,\qquad
+                (v+2i(T-1)/5)^2.
+\]
+The degree over the $t$-line is $h(2E)=4$. Eliminating $w$ gives
+the quartic in $v$, since the coordinates recover $x,y$ upon
+adjoining $s$ at the generic point. On the indicated line its
+discriminant is a nonzero constant times
+$q^8(t-\kappa)^4Q_4(t)$, with $\kappa=-(1+i)/2$ and $Q_4$ the
+squarefree quartic of \cite[p.~8]{srf:K7}. Its roots avoid the
+singular and multiple fibres and $\kappa$. At $t=\kappa$ the only
+double root is $v=-(3+i)/10$ and the derivative in $A$ is
+$(6-8i)/25$. The inverse chart is regular there, as checked at the
+explicit lift over $s^2=(1+2i)/5$. Completing the square in the
+quadratic local factor gives a tacnode. Its genus drop is two.
+Conversely four simple discriminant roots and the two double
+fibres give ramification at least $4+2+2$ on the normalization.
+Riemann--Hurwitz forces genus at least one. As the arithmetic genus
+is three, this accounts for every singularity.
+
+Finally use the half-fibre $F$ computed in
+\cite[(E8)--(E12) and p.~11]{srf:K7}. What matters here is only
+$F^2=0$, $hF=3$, and $(Fa_j,Fb_j,Fc_j)=(0,0,1)$ after orienting
+the chains. Thus $H=h-F$ satisfies the required relation
+numerically. To see why the actual root exists, normalize the K3
+surface in the extension $z^2=x$. The odd valuations are precisely
+the lifts of the four ends of the first two chains. The involution
+lifts by
+\[
+                z\longmapsto (v+2i(T-1)/5)/z
+\]
+by the product identity. The numerator is invariant, so the lift
+has square one. Its quotient supplies a double cover of $Z$ with
+$2M_{12}\sim a_1+c_1+a_2+c_2$. Consequently
+\[
+ h+a+2b+3c
+ \sim 2(E+M_{12}+b_1+c_1+b_2+c_2+a_3+2b_3+2c_3).
+\]
+The class inside parentheses differs from $2H$ by torsion, killed
+by two on $Z$. This proves the required Picard relation. The
+location of the tacnode relative to the half-fibres of the second
+pencil is unnecessary for Proposition~\ref{srf:config}.
+\end{example}

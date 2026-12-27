@@ -1,0 +1,106 @@
+% Suggested position: after the proof of ch:unbounded.
+\subsection{Keeping all but one source curve fixed}
+
+The construction above lets the degree of the cover used to remove
+torsion vary with the list of maps. We can make that choice once,
+before specifying the length of the list. The key is to divide a
+correspondence on the original curve and then control its residual
+line bundle.
+
+\begin{corollary}\label{ch:growth}
+For the targets in Theorem~\ref{ch:unbounded} one can fix a product
+$D_*$ of $n-1$ curves and a real number $A>1$ with the following
+property. For every $l\ge1$ the source can be taken to be
+$B_l\times D_*$, with
+\[
+              g(B_l)\le A^l,\qquad \deg f_i\le A^l
+                          \quad(1\le i\le l).
+\]
+All the conclusions of that theorem, including the triviality of the
+automorphism group of the source, still hold.
+\end{corollary}
+
+\begin{proof}
+Use the surface $Y_0$, the quotient $p:C\times D\to Y_0$ and the map
+$q:Y_0\to\mathbb P^1\times\mathbb P^1$ above. Write
+$qp=\pi_C\times\pi_D$ and $H=\pi_C^*\mathcal O(1)$. In the Chow
+groups below a line bundle denotes its divisor class.
+There are a fixed integer $m\ge1$ and integral classes
+$z_i\in\mathrm{CH}^{2-i}(D\times Y_0)$ such that
+\[
+      m[\Gamma_p]=[C]\times z_0+H\times z_1.
+\]
+Indeed Theorem~\ref{ch:kim} identifies $[\Delta_{Y_0}]$ rationally
+with $(q\times q)^*[\Delta_{\mathbb P^1\times\mathbb P^1}]/\deg q$.
+The pullback on the right has precisely the dominant components
+with multiplicity one, by finiteness and generic separability.
+Pull back by $p\times1$ and use the projective bundle formula on
+the first copy of $\mathbb P^1$. Clearing denominators and then
+killing the single residual torsion class gives the displayed
+\emph{integral} equality.
+
+Fix $c_0\in C$ and put $\rho_m([x:y])=[x^m:y^m]$. We claim that
+there are a smooth connected projective curve
+$\widetilde C$ and finite maps $a:\widetilde C\to C$,
+$h:\widetilde C\to\mathbb P^1$ such that
+\[
+\begin{aligned}
+     \pi_C a&=\rho_m h,\\
+     {}[\Gamma_{p(a\times1_D)}]
+        &=[\widetilde C]\times z_{c_0}
+                         +h^*\mathcal O(1)\times z_1 ,
+\end{aligned}
+\]
+where $z_{c_0}$ is the restriction of $[\Gamma_p]$ at $c_0$.
+To see this, first take the cover of $C$ in
+Proposition~\ref{ch:degree} for $m$ and $c_0$. Take the normalization
+of a dominating component after adjoining an $m$th root of the
+coordinate of $\pi_C$. We have the first identity and
+\[
+     [\Gamma_a]-[\widetilde C\times\{c_0\}]=mW
+             \quad\text{in }\operatorname{Pic}(\widetilde C\times C).
+\]
+Regard $W$ as acting from $C$ to $\widetilde C$ by intersection
+and pushforward. Then $W^*[C]=0$ since $\mathrm{CH}^0(\widetilde C)$
+has no torsion. Also
+\[
+                m W^*H=a^*H=m h^*\mathcal O(1).
+\]
+The difference $W^*H-h^*\mathcal O(1)$ is an $m$-torsion line bundle.
+Pull back once more by a fixed connected finite \'etale cover
+trivializing it, for instance a connected component of its
+$\mu_m$-torsor of trivializations compatible with a chosen
+trivialization of its $m$th power. Keep the same letters for the
+composites and the pulled-back class. Now $W^*H=h^*\mathcal O(1)$
+integrally. Applying $W$ in the first variable to $m[\Gamma_p]$
+gives the second identity. This last step uses bilinearity, without
+cancelling $m$ in a Chow group.
+
+Put $d=\deg h$ and let $s$ be the number of branch values of $h$.
+Choose $N$ nonzero constants $\zeta_i$ with distinct $m$th powers.
+Over a line with coordinate $x$ take the fibre product of the $N$
+covers defined by $h(b_i)=\zeta_i x$. The normalization $B$ of a
+dominating component has maps $b_i:B\to\widetilde C$ and
+$x:B\to\mathbb P^1$ of degrees $\deg(x)/d$ and $\deg(x)\le d^N$,
+respectively. The last cover is unramified outside at most $Ns$
+values, so Riemann--Hurwitz gives
+\[
+                         2g(B)-2\le Ns\,d^N .
+\]
+The maps $p(a b_i\times1_D)$ are distinct, as seen on the first
+quotient coordinate $(\zeta_i x)^m$. Their integral graphs agree
+because every $b_i^*h^*\mathcal O(1)$ is $x^*\mathcal O(1)$.
+Their common degree is $(\deg p)(\deg a)\deg(x)/d$.
+
+Adjoin the fixed factors of the higher-dimensional target as in
+Theorem~\ref{ch:unbounded}. Apply Lemma~\ref{ch:asym} once to each
+fixed source factor, with pairwise distinct resulting genera. Their
+product gives $D_*$. For $B$ of genus $b\ge2$, the proof of the
+lemma works with $\deg L=4b+M$ for a fixed sufficiently large $M$.
+Indeed this separates first jets and pairs of points, and
+$11b+2M-2$ exceeds both $6b+4$ and all the fixed genera. The new
+first factor therefore has genus bounded by a constant times
+$1+Nd^N$, and the change of source multiplies all degrees by $3^n$.
+Take $N=l|\operatorname{Aut}(Y)|$ for the final fixed target $Y$.
+The same orbit selection proves the assertion after increasing $A$.
+\end{proof}

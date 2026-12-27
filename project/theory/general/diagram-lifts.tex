@@ -1,0 +1,410 @@
+\section{Lifting the quotient diagrams}\label{gen:diagram-lifts}
+\roadmap{When does deforming a quotient surface determine a simultaneous deformation of its covers and all the maps between them?}{For finite covers that are \'etale over the smooth locus, we lift the punctured diagram and extend its algebras across the singular points. Smooth points above the singularities force local triviality of the deformed target. We apply this to the MacLane diagrams, then treat the divisorial branch of a Campedelli quotient by keeping track of an actual square root.}
+
+A deformation of a surface with quotient singularities may
+smooth one of its singular points. Requiring even one covering
+map to deform with it can rule out this possibility. We will see
+that this constraint holds for each of the four maps in
+Theorem~\ref{cor:four}, including the two non-Galois covers.
+
+We work with flat deformations over local Artin $\mathbb C$-algebras
+$A$ with residue field $\mathbb C$. All special fibres and arrows
+are marked. Isomorphisms respect these markings. Local triviality
+means a product on analytic neighbourhoods, allowing nontrivial
+gluing. One can use analytic deformations throughout. For a fixed
+projective deformation of a base, finite coherent algebras and
+their homomorphisms are algebraic by GAGA.
+
+\subsection{Finite covers with a common target}
+
+We start with maps over a common surface. On its smooth locus
+the lift is forced by invariance of finite \'etale covers under
+nilpotent thickenings. The issue is whether the lifted algebras
+extend as flat algebras at the missing points and whether the
+target is free to deform there.
+
+Let $M$ be a normal compact complex surface with quotient
+singularities. Take a finite diagram $\mathcal D$ of normal
+surfaces $p_i:X_i\to M$, finite surjective and \'etale over
+$U=M_{\rm reg}$, including $M$ and the structure maps. All its
+other arrows commute with the maps to $M$. Write $\operatorname{Def}^{\rm lt}(M)$ for the groupoid of locally
+trivial deformations and $\operatorname{Def}(\mathcal D)$ for
+the groupoid of deformations of all objects and arrows satisfying
+the given relations.
+
+\begin{theorem}\label{gen:quasi-diagram}
+Over a locally trivial deformation of $M$, the entire diagram
+has a unique lift up to unique marked isomorphism over the base.
+Every source is locally trivially deformed. If each singularity of
+$M$ has at least one smooth point above it in some $X_i$, then
+forgetting the diagram gives an equivalence
+\[
+                  \operatorname{Def}(\mathcal D)
+           \ \simeq\ \operatorname{Def}^{\rm lt}(M)
+\]
+with no local triviality condition on the left.
+In particular this holds for a single arrow with smooth source,
+regardless of its monodromy group.
+\end{theorem}
+
+\begin{proof}
+First restrict to the open set $U$. Finite \'etale covers with all
+their maps lift uniquely up to unique marked isomorphism across
+nilpotent thickenings. Analytically one glues disjoint copies of
+sufficiently small neighbourhoods by the original permutations.
+For the algebraic statement see \cite[Tag 0BQB]{gen:stacks}.
+In an arbitrary deformation of the diagram the maps stay finite
+by properness and finiteness of the fibres. Their restrictions
+over the thickened open set are \'etale by flatness over $A$ and
+the fibre criterion for \'etaleness.
+
+Let $j$ denote the inclusion of the thickened open set. Over a
+locally trivial deformation of $M$ take $j_*$ of each lifted
+cover algebra. On a product chart this is the product of the
+original finite algebra with $A$, by the preceding uniqueness
+and Hartogs extension on the normal special cover. In particular
+the resulting algebras are coherent and $A$-flat. They give
+locally trivial covers, and the algebra maps give every arrow
+with all the original relations.
+
+There is no second extension among flat deformations. Indeed the
+finite direct image of a deformed structure sheaf has a filtration
+with quotients isomorphic to copies of the central direct image.
+Use a composition series of $A$, flatness of the deformed source
+over $A$ and exactness of finite pushforward. Local cohomology in degrees zero and one at the omitted points
+vanishes on these quotients by normality and finiteness. Thus it
+vanishes on the whole sheaf, which is recovered by $j_*$. This
+also proves full faithfulness for isomorphisms covering a given
+marked isomorphism of targets.
+
+For the converse let $x$ be a smooth point above a singularity
+$m$. Choose the quotient presentation of the germ at $m$ by a
+finite linear group acting freely off the origin. A connected
+cover of the punctured germ corresponds to a subgroup of that
+group. The punctured germ at $x$ is simply connected, so the
+subgroup is trivial. Consequently the central map of germs is
+the smooth uniformizing cover. Use a small neighbourhood
+of $m$ and the component belonging to $x$. Its local deck group
+$F$ lifts across any deformation by the \'etale argument on the
+punctured neighbourhood and the same Hartogs argument for the
+cover algebra. The target germ is the quotient. The natural map
+to the invariant algebra is an isomorphism on the special fibre,
+and both sides are $A$-flat since invariants split by averaging.
+Nakayama first gives surjectivity and then kills the kernel, using
+flatness of the invariant algebra to reduce the kernel modulo
+the maximal ideal.
+
+In the smooth source germ lift linearizing coordinates, then
+average the lifts equivariantly for the original representation
+of $F$ on the coordinates. These functions are again relative
+coordinates since they are so on the special fibre. This identifies
+the deformed action with the product action. Its quotient is a
+product germ at $m$. This proves the asserted local triviality at
+every singularity.
+\end{proof}
+
+\begin{corollary}\label{gen:gal-diagram}
+For a finite quasi-\'etale Galois cover $V\to M$ with smooth
+source and group $F$
+there are equivalences
+\[
+ \operatorname{Def}(V,F)\simeq\operatorname{Def}(V\to M)
+                      \simeq \operatorname{Def}^{\rm lt}(M).
+\]
+The tangent space is $H^1(M,T_M)=H^1(V,T_V)^F$.
+Every intermediate cover, including a non-Galois one, is recovered
+from its marked special fibre.
+\end{corollary}
+\begin{proof}
+Deck transformations lift uniquely, so their products lift as well.
+Conversely an equivariant deformation gives the quotient by taking
+invariants, which commute with base change. Local triviality of
+the quotient follows by the coordinate argument above.
+For a finite quotient $p:V\to M$ of normal surfaces \'etale off
+finitely many points one has $(p_*T_V)^F=T_M$. Indeed this holds
+on the \'etale locus and derivations extend across the omitted
+points by Hartogs applied to their values on functions. Taking
+cohomology proves the asserted equality, since $p$ is finite and
+invariants are exact. Locally trivial first-order deformations
+are classified by $H^1(T_M)$ by gluing product charts.
+\end{proof}
+
+An extra arrow need not be over the chosen $M$. For later use,
+if $h:X\to Y$ is finite and \'etale outside finite sets between
+normal surfaces and $H^0(X,T_X)=0$, an extension of $h$ between
+given deformations, if it exists, is unique. Across a small
+extension with kernel $I$ the difference of two lifts lies in
+\[
+        \operatorname{Hom}_X(h^*\Omega_Y,\mathcal O_X)\otimes I .
+\]
+Restriction to the \'etale smooth locus injects this space into
+$H^0(X,T_X)\otimes I$ by Hartogs. Induction proves uniqueness.
+Existence for arrows outside the diagram over $M$ requires a
+separate argument.
+
+\subsection{The MacLane diagrams are formally rigid}
+
+We apply the extension theorem to the four objects of
+Theorem~\ref{cor:smallcat}. It suffices to prove rigidity for
+locally trivial deformations of the quotients $R$ and $T$.
+To do so, we pass to the nodal complete intersection $Z$ of
+Section~\ref{cor:maclane} and use the paired sign changes to
+reduce the deformation problem to the incidence equations of
+eight lines. This avoids assuming rigidity of the smooth fake
+quadrics.
+
+\begin{theorem}\label{gen:mac-rigid}
+Let $K=\langle J,U_0\rangle\subset G$, with $J$ generated
+by the even paired sign changes and $U_0$ changing the signs
+of all four $u_i$. Then
+\[
+ H^1(Z,T_Z)^K=0,\qquad H^1(R,T_R)=H^1(T,T_T)=0 .
+\]
+Each of the arrows $S_k\to T$ of Theorem~\ref{cor:four} is
+formally rigid even with both ends allowed to vary. The same
+holds for each $S_k\to R$ in Theorem~\ref{cor:smallcat} and
+for the entire diagram of dominant maps in that theorem.
+More precisely every marked deformation is uniquely isomorphic
+to the product deformation.
+\end{theorem}
+
+\begin{proof}
+We calculate the invariant locally trivial tangent space on $Z$.
+Let $P=\mathbb P^7$ and $E$ be the five-dimensional space of its
+defining quadrics. The complete intersection resolution gives
+$H^1(Z,\mathcal O_Z(m))=0$ for every $m$, and the restrictions
+of ambient forms generate every nonnegative graded piece of the
+section ring. Also $K_Z=\mathcal O_Z(2)$. The restricted Euler
+sequence gives $H^1(Z,T_P|_Z)=0$. Indeed the relevant map
+\[
+ H^2(\mathcal O_Z)\longrightarrow H^2(\mathcal O_Z(1))^{\oplus 8}
+\]
+is dual to the surjective multiplication map from eight copies of
+$H^0(\mathcal O_Z(1))$ to $H^0(\mathcal O_Z(2))$.
+
+The conormal sequence is left exact here since the conormal
+bundle is locally free and the map is injective generically.
+Consequently every first-order class in
+$\operatorname{Ext}^1_Z(\Omega_Z,\mathcal O_Z)$ comes from a map
+$E\to H^0(\mathcal O_Z(2))$ perturbing the five equations. This
+includes the subspace $H^1(Z,T_Z)$ of locally trivial classes by
+the local-to-global Ext sequence. For a $K$-invariant class choose
+an invariant perturbation by averaging, including when lifting
+the sections to ambient quadrics. The common sign acts trivially
+on quadrics and $K$ fixes $E$ pointwise.
+
+All these perturbations are diagonal. An even paired sign
+$d_i+d_l$ changes the sign of any mixed term between the $i$th
+and $j$th pairs if $l$ differs from $i,j$. Within a pair the
+term $u_iv_i$ changes sign under $U_0$. Thus over
+$A=\mathbb C[\eta]/(\eta^2)$ the five perturbed equations still
+give a plane in the eight squared coordinates. Restricting the
+eight coordinates to this plane gives eight deformed linear forms.
+One may change coordinates on the plane and rescale the forms
+individually by units reducing to one. Such a rescaling is induced
+by scaling the original coordinates by square roots of the units.
+
+We must now impose the fact that the class lies in $H^1(Z,T_Z)$
+and has zero local smoothing parameters. At each triple
+point this means that the three corresponding lines remain
+concurrent over $A$.
+To see this, divide by one nonvanishing form and use the first
+two vanishing forms as affine coordinates on the plane. Eliminate
+these coordinates using their square roots on $Z$. The roots of
+the other nonvanishing forms are locally \'etale, so the deformed
+node has equation
+\[
+                    w^2=a x^2+b y^2+\eta d
+\]
+with $a,b$ units and $d\in\mathbb C$. Modulo the Jacobian ideal
+of the central node the perturbation is the constant term.
+It vanishes precisely when the third form also vanishes at the
+intersection of the first two.
+
+The four $A_i$ give a frame in the dual plane. Fix it and use the
+coordinates $\sum t_i=0$. Concurrence of $A_i,A_{i+1},B_i$ then
+writes the deformed $B_i$ as
+\[
+                   t_i+c_i t_{i+1}=0,\qquad c_i=c+\eta l_i .
+\]
+The other four triples $B_i,B_{i+1},A_{i+3}$ give
+\[
+           c_ic_{i+1}-c_{i+1}+1=0,\qquad
+           c\,l_i+(c-1)l_{i+1}=0 .
+\]
+Both lists are ordinary triples, as is seen at the respective
+points $(0,0,1,-1)$ and $(c^2,-c,1,0)$ in cyclic order.
+Since $c(1-c)=1$, one gets $l_{i+1}=c^2l_i$. Following the
+four indices around the cycle gives $l_i=(c^2)^4 l_i$. As $c^2$
+has order three, the multiplier is different from one and every
+$l_i$ vanishes. The perturbation therefore comes only from changing
+coordinates and the basis of equations. This proves the first
+vanishing.
+
+Both $J_\epsilon$ and $G$ contain $K$. The invariant tangent
+sheaf identity in the proof of Corollary~\ref{gen:gal-diagram}
+works with a normal source, since only extension of derivations
+across finitely many points enters that identity. Apply it to
+$Z\to R$ and $Z\to T$ to obtain the other two vanishings. A locally trivial
+deformation of either quotient is now formally trivial. For
+clarity, one can lift a chosen product identification across a
+small extension first on each chart. A change of product chart
+reducing to the identity lifts locally, since its logarithm is a
+derivation with nilpotent coefficients, which can be lifted as
+a linear combination of derivations and then exponentiated.
+Indeed the binomial powers of a unipotent automorphism are
+multiplicative for integral exponents, hence for every complex
+exponent by polynomiality, and differentiation gives the logarithm.
+The differences of chart lifts are then a $1$-cocycle of the
+tangent sheaf tensored with the small kernel, so they can be
+removed.
+
+All four surfaces have no global vector fields. This holds for
+the smooth ones by general type, and for the others by pulling
+vector fields to a smooth cover on the \'etale locus and using
+Hartogs. Thus trivializations are unique. Apply
+Theorem~\ref{gen:quasi-diagram} to any single arrow from a smooth
+source to $R$ or $T$. For the full diagram this trivializes all
+objects compatibly with their markings. Every additional arrow
+is now forced to be the constant lift by the uniqueness just
+proved for arrows between fixed deformations.
+\end{proof}
+
+\begin{corollary}\label{gen:odd-fake}
+Write $\iota$ for the unique involution on $S_k$. Then
+\[
+ H^1(S_k,T_{S_k})^{\langle\iota\rangle}=0,\qquad
+ \dim H^2(S_k,T_{S_k})^{\langle\iota\rangle}=2 .
+\]
+For the order-four action the multiplicities of the trivial
+and sign characters in $H^2(S_k,T_{S_k})$ are both one.
+\end{corollary}
+\begin{proof}
+The quotient by $\iota$ is $R_\epsilon$. Use
+Corollary~\ref{gen:gal-diagram}, Theorem~\ref{gen:mac-rigid}
+and the virtual character in Remark~\ref{srf:characters}.
+\end{proof}
+
+Thus every possible first-order direction on the smooth surface
+is anti-invariant under $\iota$. The graph Hodge equations alone impose no restrictions on
+these directions by Theorem~\ref{gen:group}. Indeed $p_g=q=0$
+makes every nonzero cohomological degree of a fake quadric
+of type $(j,j)$ in degree $2j$, so its period differential
+vanishes.
+To decide whether there are any such directions requires a further
+calculation, given in Theorem~\ref{gen:irregular}.
+
+\subsection{The actual square root on the Campedelli quotient}
+
+The double cover of Theorem~\ref{srf:camp} is branched in
+codimension one. Extension from a punctured surface no longer
+suffices. To recover the arrow we deform the branch components
+and the line bundle defining the double cover, then contract
+the ramification curves above the exceptional components.
+
+Use the notation $V,S,W,\rho,\beta,g$ of that theorem. Put
+$s=g^2$ and $\Delta=B+\sum_jN_j$. Mark the actual line bundle
+$L$ together with an isomorphism
+$L^{\otimes2}\simeq\mathcal O_W(\Delta)$. In deformations of the pair the components
+remain disjoint smooth relative divisors with their original
+labelling on the special fibre. In the presence of $\tau$ the
+specified permutation of the labels is retained.
+
+\begin{theorem}\label{gen:k7-root}
+There are compatible equivalences of marked deformation groupoids
+\[
+ \begin{aligned}
+ \operatorname{Def}(S,s)&\simeq\operatorname{Def}(W,\Delta),\\
+ \operatorname{Def}(S,g)&\simeq\operatorname{Def}(W,\Delta,\tau).
+ \end{aligned}
+\]
+On the right each chosen actual root on the central fibre extends
+uniquely up to unique marked isomorphism as a root. The second
+equivalence uses the chosen invariant root and the marked choice
+of generator. For $i=0,1,2$ one has
+\[
+ \begin{aligned}
+ H^i(S,T_S)^{\langle s\rangle}
+     &\simeq H^i(W,T_W(-\log\Delta)),\\
+ H^i(S,T_S)^{\langle g\rangle}
+     &\simeq H^i(W,T_W(-\log\Delta))^{\langle\tau\rangle}.
+ \end{aligned}
+\]
+Here $T_W(-\log\Delta)$ denotes the derivations preserving the
+ideal of the divisor.
+\end{theorem}
+
+\begin{proof}
+Over an Artin deformation of the pair, the line bundle $L$ extends
+uniquely up to isomorphism. Indeed for a small extension with kernel
+$I$ the obstruction and the ambiguity lie respectively in
+$H^2(\mathcal O_W)\otimes I$ and $H^1(\mathcal O_W)\otimes I$,
+both zero. Its square is therefore the deformed divisor bundle.
+One can lift the chosen identification of the square, and the ratio
+of two such lifts is a unit reducing to one. This unit has a unique
+square root reducing to one. Thus the root together with its square
+identification lifts uniquely up to unique marked isomorphism.
+When $\tau$ deforms, pull back the root and apply the same argument
+to the central isomorphism defining the marked lift $g$. The square of the resulting lift covers the identity. On the
+odd summand of the double cover algebra it reduces to $-1$ and
+preserves the multiplication pairing. Thus it acts by a unit
+whose square is one and whose residue is $-1$. That unit equals
+$-1$, so the square of the lift is still the deck involution.
+This is where the chosen root and central lift enter.
+
+Construct the smooth double cover of the deformed pair from this
+root. The five ramification curves over the $N_j$ form disjoint
+relative exceptional curves. Their simultaneous contraction is
+canonical. We recall a direct infinitesimal argument for this step.
+On the central space $S$ use the sheaf $\beta_*\mathcal O_{V_A}$
+as the deformed structure sheaf. The identity
+$R^1\beta_*\mathcal O_V=0$ for a point blowup and induction along
+small extensions give flatness and compatibility with reduction.
+More explicitly, over each affine open of $S$ the inverse image
+has vanishing $H^1$ of the central structure sheaf. The rings of
+sections upstairs thus lift by exact sequences with kernel the
+central ring tensored with $I$, and commute with localization
+by the same sequences. They give a flat surface $S_A$.
+The exceptional curves map to sections since their global
+functions are $A$, by the same induction on $\mathbb P^1$.
+The deformed $S_A$ is smooth over $A$ by flatness and smoothness
+of its special fibre. Its sections are disjoint and regular, and
+their blowup is flat over $A$ as one sees in relative coordinates.
+The pullback of the ideal of these sections generates the ideal
+of their union by Nakayama's lemma. The resulting morphism to
+the blowup of $S_A$ at the sections is an isomorphism, since both
+spaces are flat over $A$ and it is an isomorphism on the central
+fibre. This construction respects every permutation of the curves.
+Here one may work algebraically, since $p_g=0$ on the smooth
+surfaces in question lets an ample bundle extend over each
+Artin deformation.
+
+Conversely a deformation carrying $s$ has a smooth fixed curve
+and five isolated fixed sections by equivariant local coordinates.
+Blow up these sections. The quotient by $s$ is smooth, with
+branch divisor the fixed curve and the five exceptional images.
+Indeed at each exceptional curve the lifted action is a reflection,
+as it is at the fixed curve. The anti-invariant summand recovers
+the inverse of the extended root. If $g$ is present it descends
+to the marked involution $\tau$. The constructions invert each
+other on objects and marked isomorphisms.
+
+For the cohomology identities, the cokernel of
+$T_V\hookrightarrow\beta^*T_S$ on each exceptional line $F$
+is the tautological quotient of $T_{\beta(F)}S\otimes\mathcal O_F$
+by $\mathcal O_F(-1)$. The involution fixes $F$ pointwise and
+acts by $-1$ on this quotient, so there is no invariant cohomology
+from the cokernel. The projection formula now identifies invariant
+cohomology on $S$ and $V$. In the double cover chart $x=u^2$,
+invariant vector fields in the normal direction are generated over
+the base by $u\partial_u$, which descends to $2x\partial_x$.
+It follows that $(\rho_*T_V)^{\langle s\rangle}=T_W(-\log\Delta)$.
+Take cohomology, then $\tau$-invariants for the second identity.
+\end{proof}
+
+In particular the equivariant formal deformation problem after a
+root has been chosen depends only on the marked pair with involution.
+Different invariant roots over that pair may still yield different
+global covers. The equivalence is local at a marked cover. It leaves open
+whether monodromy permutes the different root classes in a
+global family.

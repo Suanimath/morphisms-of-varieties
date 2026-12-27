@@ -1,0 +1,249 @@
+\section{A rank description on an integral curve}
+\label{cor:curvebettisection}
+
+An open immersion bounds generic lengths by those of
+the ambient scheme. The same inference for Betti numbers
+would be invalid, since deleting points from a curve can
+create new cohomology. We give an alternative description
+by a projective bundle, with the ranks explicitly determined
+by the degree. It will be useful when our parameters must
+also satisfy extension tests on higher-dimensional sources.
+
+Let $C$ be an integral projective curve of arithmetic
+genus $g$ over an algebraically closed field. Singular
+curves will be important when we take sections. Fix $\delta\ge0$,
+a projective scheme $Y\subset\mathbb P^N$ with defining
+equations of degree at most $r\ge2$, and a prime $\ell$
+invertible in the field. Put
+\[
+       \mathcal H=\operatorname{Hom}_{\delta}(C,Y),\qquad
+       b_c(V)=\sum_i\dim_{\mathbb Q_\ell}
+                        H_c^i(V,\mathbb Q_\ell).
+\]
+All degrees on $Y$ refer to $H=\mathcal O_Y(1)$.
+Set
+\begin{equation}\label{cor:ranknumbers}
+ t=\delta+2,\qquad h=(N+1)(\delta+t),\qquad
+                     s=\max(r,h-t+1).
+\end{equation}
+
+\begin{theorem}\label{cor:curvebetti}
+Let $c$ be the number of singular points of $C$.
+There is a rank-$t$ vector bundle on $\mathcal H$ whose
+projectivization is an open of a locally closed rank
+stratum in $\mathbb P^{h-1}$. It is the difference of
+two closed subschemes with equations of degree at most
+\[
+ s_C=\max\{s,(h-t+1)\min(c+1,(\delta^2+1)^2+1)\}.
+\]
+For smooth curves $s_C=s$. In particular
+\[
+             \boxed{\displaystyle
+       b_c(\mathcal H)\le\frac{6h}{t}(24s_C+12)^{h-1}.}
+\]
+For fixed $N,r$ this is
+$\exp(O_{N,r}((\delta+1)\log(\delta+2)))$ uniformly in
+the genus, field, curve, equations and prime $\ell$.
+For complex varieties one can use compactly supported
+Betti cohomology by comparison.
+\end{theorem}
+
+For comparison, \cite[Theorem~A]{cor:fenghl} gives an
+exponential bound in degree for \emph{fixed} genus,
+in degrees at least $\max(1,2g-1)$ and with the
+number and degrees of set-theoretic defining equations
+of the reduced target fixed. The preceding affine construction gives
+an exponential bound independent of the genus. The present
+construction gives explicit projective coordinates, at
+the cost of a logarithm in the estimate.
+One has to account for the extension problem at a singular
+point. A tuple of sections always gives a rational map,
+but two branches of a node can have different limits.
+
+\subsection{Reading degree as a kernel dimension}
+
+\begin{lemma}\label{cor:allpencils}
+For a general $A\in\operatorname{Pic}^{g-1+\delta+t}(C)$
+one has $h^0(A)=\delta+t$. For every effective line bundle
+$M$ of degree $e$, the following assertions hold
+simultaneously.
+\begin{enumerate}
+\item If $e\le\delta$, then $A\otimes M^{-1}$ is
+nonspecial, globally generated, and has $\delta+t-e$
+independent sections.
+\item If $e>\delta$, then $h^0(A\otimes M^{-1})<t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the dimension estimate in the proof of
+Lemma~\ref{gen:traceaux}. If $F$ is a fixed rank-one
+torsion-free sheaf, the locus where
+$h^0(F\otimes B)=u>0$ and $h^1(F\otimes B)=v>0$
+has dimension at most $g-u-v+1$ in the Picard variety.
+In particular effective line bundles of degree $e$
+vary in dimension at most $e$.
+
+In the first case put $B=A\otimes M^{-1}$ and exclude
+$H^1(B\otimes\mathcal I_x)\ne0$ at any point $x$.
+The ideal sheaf $\mathcal I_x$ can fail to be invertible,
+but it is torsion free of rank one. Such nonvanishing
+forces $h^0(B\otimes\mathcal I_x)\ge t+\delta-e$
+by Riemann--Roch. For fixed $x$ the dimension estimate
+bounds the locus of $B$ by $g-t-\delta+e$. Varying
+$M$ and $x$, the resulting $A$ range in dimension at
+most $e+1+g-t-\delta+e\le g-1$. This is an incidence
+of finite type, using the ideal of the diagonal for
+the moving point. Avoiding these loci proves (1),
+including the assertion about $A$.
+
+For (2), only integers $e\le\deg A$ need be considered.
+If $B$ has $u\ge t$ sections then
+$v=h^1(B)=u-\delta-t+e\ge e-\delta$.
+Applying the estimate with $F=\mathcal O_C$ and
+allowing $M$ to vary bounds the dimension of the
+resulting $A$ by
+\[
+               e+g-u-v+1\le g+\delta-t+1=g-1 .
+\]
+There are only finitely many degrees and dimensions here.
+This proves (2).
+\end{proof}
+
+\subsection{A projective bundle described by minors}
+
+\begin{proof}[Proof of Theorem~\ref{cor:curvebetti}]
+Use $A$ as in the lemma and let
+$W=H^0(C,A)^{\oplus(N+1)}$. For a nonzero tuple $x\in W$
+consider the linear map
+\[
+       D_x:W\longrightarrow
+                    H^0(C,A^2)^{\binom{N+1}{2}},
+       \qquad z\longmapsto(x_i z_j-x_j z_i)_{i<j}.
+\]
+On $\mathbb P(W)$ impose the equations of $Y$ on the tuple
+and require $\operatorname{rank}D_x=h-t$ exactly, using
+the determinantal scheme structures. Write $q=h-t$.
+For each singular point $p$ require in addition
+\[
+                 \operatorname{rank}
+           \begin{pmatrix} D_x\\ \operatorname{ev}_p\end{pmatrix}
+                              \ge q+1,
+\]
+where evaluation takes all $N+1$ entries of a row in $W$.
+Denote the resulting locally closed scheme by $T$.
+On the rank stratum this says that the kernel contains
+a tuple with a nonvanishing entry at $p$. All entries of
+$D_x$ are linear in $x$, and the added rows are constant.
+The excluded closed set inside the upper rank locus is
+the union of a lower rank locus and $c$ failure loci.
+Using products of their equations gives degree at most
+$(c+1)(q+1)$. The lower rank locus is empty for $q=0$.
+
+Over a field such a tuple $x$ defines a rational map.
+At a singular point a kernel row nonvanishing there
+represents the same rational map and extends it across
+the point. The equations of $Y$ hold by density. At all
+smooth points use the valuative criterion. This gives
+a morphism $v:C\to Y$. Put $M=v^*H$. The tuple is a nonzero multiple of the
+generating coordinates of $v$, by a section of
+$A\otimes M^{-1}$. Moreover
+\[
+                  \ker D_x=H^0(C,A\otimes M^{-1})
+\]
+under multiplication by those coordinates. This follows
+on the generic point and extends at every point since
+some coordinate of $v$ is a unit in a local frame.
+Lemma~\ref{cor:allpencils} detects degree $\delta$ by
+the equality $\dim\ker D_x=t$. The lemma also holds
+after extension of algebraically closed fields, since
+the excluded conditions at the chosen $A$ are empty
+finite type loci.
+
+We verify the scheme structure. Over $T$ the kernels
+form a rank-$t$ subbundle $J$ of the trivial bundle
+with fibre $W$, by the exact rank condition. Locally
+choose a frame of $J$ and evaluate the rows on $C$.
+They have no simultaneous zero by global generation in
+Lemma~\ref{cor:allpencils}. They are mutually proportional
+in the sense of vanishing minors and satisfy the equations
+of $Y$. Indeed this holds where $x$ has a nonvanishing
+entry. This open is schematically dense on the product,
+also after base change. Locally trivialize the projective
+choice of $x$. At any given point some entry is a
+nonzero section on the integral fibre curve. Its germ
+on that fibre is a nonzerodivisor, so is also a
+nonzerodivisor on the total space by flatness and the
+relative Cartier criterion. Thus the equalities on the
+open extend. The generating rows give a family of maps
+by the same gluing as in Lemma~\ref{cor:auxtuples}.
+
+For the universal map $w:C\times\mathcal H\to Y$ let
+$E$ be the pushforward of
+$\operatorname{pr}_C^*A\otimes(w^*H)^{-1}$ to
+$\mathcal H$. It is locally free of rank $t$ with
+arbitrary base change by (1) of the lemma. Multiplication
+by the coordinates of $w$ realizes it as a subbundle
+of the trivial bundle with fibre $W$. This is an
+injection on every fibre. On the projective bundle of
+lines $\mathbb P(E)$ the resulting tuple $x$ satisfies
+the equations of $Y$ and $D_x$ kills all of $E$. This
+forces the upper rank bound as a scheme condition. The
+lower bound holds at all geometric points. Conversely
+the maps constructed over $T$ identify their bundle
+of multipliers with $J$, since the two subbundles
+coincide by inclusion and rank. The tuple $x$ supplies
+a line in $J$. The constructions are inverse by the
+generating row description, giving $T\simeq\mathbb P(E)$.
+
+This proves the claimed description with $c+1$.
+We can also bound the number of singular points used in
+the procedure. The empty case is immediate. For
+$\delta>0$ choose one degree-$\delta$ map and let $L$
+be its hyperplane pullback. It is ample and globally
+generated. By Theorem~\ref{cor:exactpower} we may
+replace $C$ by the image of $|L^\delta|$, replacing the
+degree by $\delta$ divided by the degree of the image
+map. The bundle rank will be kept fixed even when the
+degree decreases.
+
+The image curve has degree $d\le\delta^2$. Its number
+of singular points is at most its arithmetic genus by
+normalization, and this genus is at most $(d+1)^2$.
+For the latter estimate project finitely to $\mathbb P^1$
+by two sections. The finite algebra generically has
+dimension $d$ and is generated by ratios of embedding
+coordinates. Monomials of degree at most $d-1$ span it
+generically, by successively taking products until the
+dimension stops increasing. Choosing a basis of such
+monomials and homogenizing gives an injection
+\[
+       \mathcal O_{\mathbb P^1}(1-d)^d
+                    \longrightarrow \pi_*\mathcal O
+\]
+with torsion cokernel. Comparing Euler characteristics
+gives the estimate.
+
+Apply the same rank construction on this curve, with
+desired degree $\delta'\le\delta$ and the original
+$t=\delta+2$. The proof of Lemma~\ref{cor:allpencils}
+used only $t\ge\delta'+2$, with $\delta'$ in place of
+$\delta$. Hence the bundle still has rank $t$. The
+ambient vector space has dimension
+$(N+1)(\delta'+t)\le h$ and can be embedded as a linear
+subspace in the stated one. For $\delta=0$ all maps are
+constant, also over Artin bases. One can use the same
+construction on $\mathbb P^1$. This proves the assertion
+with the smaller of the two degree bounds.
+
+The projective bundle formula gives $b_c(T)=t b_c(\mathcal H)$.
+For a closed set in affine $i$-space defined by any number
+of equations of degrees at most $s$, the bound of Wan and
+Zhang \cite[Corollary~1.1.4]{cor:wz} is at most
+$3(24s+12)^i$. For $i=0$ the same estimate is immediate.
+Stratify projective space into its $h$ standard affine
+cells and use the long exact sequence with compact
+supports. Each of the two closed rank loci contributes
+at most $3h(24s_C+12)^{h-1}$. Taking their difference
+proves the formula.
+\end{proof}
+

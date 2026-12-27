@@ -1,0 +1,210 @@
+\section{The next term in the arithmetic count}
+\label{srf:refinement}
+\roadmap{How large can the first correction to the degree exponent $1/3$ be
+for a fixed arithmetic target?}{Compare the number of vertices fixed in each local tree with the
+cube root of the local index. Only a balanced configuration can
+contribute a positive excess at a large place. On a fixed Beauville
+surface, elements of prescribed reduced norm realize this excess
+simultaneously at many primes on one connected source.}
+
+We retain the fixed-target convention of Theorem~\ref{cor:upper}.
+Let $M_Y^{\rm et}(d)$ denote the maximum size of a rational pullback
+fibre containing a connected \'{e}tale map of degree $d$ to $Y$,
+with value zero when there is no such map. For $d\geq3$ put
+\[
+ \mathcal E_Y(d)=
+ \frac{\log\log d}{\log d}
+ \left(\log\max\{1,M_Y^{\rm et}(d)\}-\frac13\log d\right).
+\]
+All logarithms here are natural. The next result measures the excess
+over the leading power, including the contributions from allowing the
+set of primes to vary.
+
+\begin{theorem}\label{srf:second}
+For every fixed arithmetic target covered by Theorem~\ref{cor:upper},
+\[
+                   \limsup_{d\to\infty}\mathcal E_Y(d)
+                      \leq\frac{\log 2}{9}.
+\]
+For the particular Beauville surface of Section~\ref{cor:triangle}
+there is equality. Both statements hold also for the number of
+classes modulo target automorphisms in a fibre. For the upper bound
+one may even count all degree-$d$ \'{e}tale maps from one connected
+source to $Y$, maximizing over that source.
+\end{theorem}
+
+\subsection{Counting places with a positive contribution}
+After taking logarithms the local excesses add. We show that most
+tree configurations contribute at most zero for large residue
+fields. For the others, the index cost grows fast enough to bound
+the number of contributing places.
+
+Use the notation of Lemma~\ref{cor:tree}. The local quantity to be
+bounded is $|\mathcal T^P|/e^{1/3}$. At an odd place where the
+diameter $\ell$ satisfies $s=\ell-2r\geq1$, the proof of that
+lemma gives
+\[
+              |\mathcal T^P|/e^{1/3}
+                     \leq C(s+1)q^{-s/3}
+\]
+with absolute $C$, including the case $r=0$. For all sufficiently
+large $q$ this is at most one, uniformly in $s$. The singleton case
+also contributes at most one.
+
+It remains to treat $\ell=2r$ with $r\geq1$. Every fixed vertex is
+in the radius-$r$ ball about the midpoint. The diameter endpoints and
+a vertex at distance $r$ from the diameter give three distinct
+directions there. The ball size and the triple orbit computation give
+\[
+ |\mathcal T^P|
+ \leq 1+(q+1)\frac{q^r-1}{q-1}
+ \leq q^r\left(1+\frac2{q-1}\right),\qquad
+ e\geq \frac{1-q^{-2}}2\,q^{3r}.
+\]
+Thus the logarithm of the local quantity is at most
+$(\log2)/3+O(q^{-1})$, while $e\geq q^3/3$.
+
+\begin{proof}[Proof of the upper bound]
+In the global counting argument the boundedly many dyadic and
+small places contribute a bounded factor by Lemma~\ref{cor:tree}.
+The constants from permutation choices, the normalizer and marking
+the target are also fixed. For each permutation let $k$ count the
+remaining places with $\ell=2r>0$. Order their residue sizes as
+$q_1\leq\cdots\leq q_k$. There is a constant $B$ depending only
+on the finitely many fields, with repetitions, such that $q_j\geq j/B$.
+Indeed, above any rational prime there are at most $B$ places and
+each residue size is at least that prime. Thus $\sum q_j^{-1}$ is
+$O(\log(k+1))$. The index inequality $\prod_v e_v\leq C_1d$ and the cost $e_v\geq q_v^3/3$ at the selected places give
+\[
+ \log d\ \geq\ 3\sum_{j=1}^k\log q_j-k\log 3-\log C_1
+         \ \geq\ 3\log(k!)-O(k+1).
+\]
+Consequently $k\leq(1/3+o(1))\log d/\log\log d$ as $d$ tends to
+infinity. By the same product bound, the logarithm of the number
+of maps in this permutation class is at most
+\[
+ \tfrac13\log d+\tfrac{\log2}{3}k+O(\log(k+1)+1)
+\]
+when the class is nonempty. Summing over the fixed finite number of
+permutations proves the asserted upper bound.
+\end{proof}
+
+\subsection{One congruence level at a time}
+
+For the lower bound we need to move the standard vertex by one edge
+at each selected place. A matrix of reduced norm one preserves the
+parity of the distance from the standard vertex. We first construct
+an element of totally positive reduced norm with valuation one at
+each selected place and integral inverse elsewhere. Only after this
+step do we use strong approximation for the norm-one group.
+
+\begin{lemma}\label{srf:norm}
+Let $R$, $F$ and $X$ be the quaternion order, its centre field and
+the first rotation lift in Lemma~\ref{cor:trianglegroup}. For each
+rational prime $p\equiv1\bmod 5$ there exists $\alpha_p\in R$ whose
+reduced norm is totally positive and generates a prime ideal of
+$O_F$ of norm $p$.
+\end{lemma}
+
+\begin{proof}
+The lift $X$ has eigenvalues primitive fifth roots, so the order
+contains $\mathbb Z[X]\simeq\mathbb Z[\zeta_5]$ inside the field
+$E=\mathbb Q(\zeta_5)$. Its real subfield is $F$ and reduced norm
+on $E$ is $\alpha\mapsto\alpha\bar\alpha$. We give a short lattice
+argument to obtain the desired element without a class group
+assumption. The discriminant of $1,X,X^2,X^3$ is $125$, by taking
+the product of $\Phi_5'$ at the four roots of $\Phi_5$. Under one
+embedding from each complex conjugate pair the resulting lattice
+in $\mathbb C^2$ has covolume $\sqrt{125}/4$.
+
+Choose a primitive fifth root modulo $p$ and evaluate $X$ at that
+root. The kernel of this map to $\mathbb F_p$ is a sublattice of
+index $p$. Inside $\mathbb C^2$ the centrally symmetric convex body
+$|z_1|+|z_2|\leq L$ has volume $\pi^2 L^4/6$ by polar integration.
+Take $L^4=30p$. Its volume exceeds $16p\sqrt{125}/4$, so Minkowski's
+convex body theorem gives a nonzero element $\alpha_p$ of the
+kernel in this body. Its absolute field norm is a positive multiple
+of $p$, since multiplication by it has image in the kernel, and
+\[
+ 0<|z_1|^2|z_2|^2\leq L^4/16<2p.
+\]
+Thus its norm to $\mathbb Q$ equals $p$. The assertion follows by
+transitivity of the norm.
+\end{proof}
+
+\begin{proof}[Proof of equality in Theorem~\ref{srf:second}]
+We work on the surface $Y$ of Section~\ref{cor:triangle}, keeping
+the groups $\Delta_0,\Gamma$ and the homomorphism $\rho$ there.
+Choose the first $k$ primes
+$p\equiv1\bmod5$ after excluding the finitely many rational primes
+under bad places for the algebra or order. Choose $\alpha_p$ as in
+Lemma~\ref{srf:norm}, put $b_0=\prod_p\alpha_p$ in the commutative
+subfield and $\mu=\operatorname{nrd}(b_0)$. Write $I$ for the $k$
+places defined by the norms. Thus $q_v=p$ at the corresponding
+place, $\mu$ has valuation one there, and $b_0$ is a unit of the
+local order everywhere else. The last statement follows also from
+$b_0^{-1}=\overline b_0/\mu$.
+
+Let $D$ be the kernel of the reduction map
+\[
+  \Delta_0\longrightarrow
+     \prod_{v\in I}\bigl(\mathrm{SL}_2(\mathbb F_{q_v})/\{\pm1\}\bigr).
+\]
+As in Theorem~\ref{cor:lower}, strong approximation
+makes all these reductions jointly surjective, independently of
+$\rho$. Form the single source
+\[
+ \Lambda=\{(\gamma,\delta)\in\Gamma:\gamma\in D\},\qquad
+ X_k=\Lambda\backslash\mathbb H^2.
+\]
+Its degree over $Y$ is
+\[
+ d_k=[\Gamma:\Lambda]=
+       2^{-k}\prod_{v\in I}q_v^3(1-q_v^{-2}).
+\]
+
+For each tuple $s_v\in\mathbb F_{q_v}$ put
+$n(s_v)=\left(\begin{smallmatrix}1&0\\s_v&1\end{smallmatrix}\right)$
+using integral lifts. Choose $g_s=h_s b_0$ with $h_s$ rational of
+reduced norm one so that at each selected place
+\[
+ g_s\in\mathrm{SL}_2(O_v)
+        \begin{pmatrix}\mu&0\\0&1\end{pmatrix}n(s_v),
+\]
+and $h_s$ is an integral unit at every other finite place. These
+conditions are nonempty open conditions on the norm-one group.
+Indeed right multiplication of the displayed set by $b_0^{-1}$
+gives an open subset of $\mathrm{SL}_2(F_v)$, since the two
+determinants agree. Strong approximation applies exactly as before.
+At the split real place the determinant of $g_s$ is positive.
+
+Every $\gamma\in D$ is locally scalar modulo the selected prime,
+and diagonal conjugation loses at most one power of that prime.
+Consequently $g_s\gamma g_s^{-1}$ is integral everywhere. Its
+reduced norm is one and its image under $\rho$ is unchanged, since
+$g_s$ is an integral unit at the place over five and the quotient
+ring defining $\rho$ is commutative. Hence $(g_s,1)$ defines a map
+$X_k\to Y$ of degree $d_k$ with the same rational pullback for
+all $s$, by the invariant area forms in Theorem~\ref{cor:lower}.
+If two maps differed by a target automorphism, $g_{s'}g_s^{-1}$
+would normalize the local projective norm-one group at every
+selected place by the argument of that theorem. Its determinant
+is one. Fixing the standard vertex then forces integrality, and
+the lower unipotent parameter in the conjugated difference is
+$(s'_v-s_v)/\mu$. Thus $s'_v=s_v$ modulo the selected prime.
+We obtain at least $m_k=\prod_{v\in I}q_v$ distinct classes even
+after forgetting the target marking.
+
+The prime number theorem in arithmetic progressions
+\cite{srf:PNT} gives $p_j\sim4j\log j$ for the selected primes.
+Therefore $\log d_k\sim3k\log k$ and
+\[
+ \log m_k-\tfrac13\log d_k
+       =\tfrac{k\log2}3-\tfrac13\sum_{v\in I}\log(1-q_v^{-2})
+       =\tfrac{k\log2}3+O(1).
+\]
+Since $\log\log d_k\sim\log k$, multiplying the last expression by
+$\log\log d_k/\log d_k$ gives $(\log 2)/9$ in the limit. This
+proves the lower bound for the limsup even after the target marking
+is forgotten.
+\end{proof}

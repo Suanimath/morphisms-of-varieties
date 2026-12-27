@@ -1,0 +1,335 @@
+\section{All maps to the MacLane quotient}\label{cor:maclane}
+\roadmap{How many dominant rational maps from each smooth MacLane
+covering surface to its quotient have the same cohomological pullback?}
+{The canonical class and the absence of lines first force every
+dominant rational map to be a finite cover of degree four.
+Local monodromy bounds the possible covers over a fixed target.
+An explicit change of the pairing of the branch lines produces
+the two missing dihedral classes.}
+
+A list of cyclic covers leaves open the possible contributions of
+non-Galois maps. Even a complete list of covers up to isomorphism
+requires an additional count when the source is fixed. The
+automorphism group of the source and the deck group of each cover
+both enter that count.
+
+\subsection{Statement and geometric input}
+
+We specify the intermediate covers and their group actions
+from \cite[Sections 5--6]{srf:FQ}. They give a common space on
+which both the local monodromy test and the construction of new
+maps can be carried out.
+
+Let $c^2-c+1=0$ and take indices modulo four. With
+$Q=\{\sum t_i=0\}\subset\mathbb P^3$, the eight branch lines
+are $A_i=\{t_i=0\}$ and $B_i=\{t_i+ct_{i+1}=0\}$ on $Q$.
+The two surfaces above $Q$ used here are
+\begin{align*}
+ Y_c&:\quad \sum t_i=0,\quad x_i^2=t_i(t_i+ct_{i+1}),\\
+ Z&:\quad \sum u_i^2=0,\quad v_i^2=u_i^2+c u_{i+1}^2 .
+\end{align*}
+The map $Z\to Y_c$ has coordinates $t_i=u_i^2$, $x_i=u_i v_i$.
+Write $T=T_c$ for the quotient of $Y_c$ by the free cyclic
+order-eight action of \cite[Section 5.3]{srf:FQ}, and
+$U=T_{\rm reg}$. We use the following inputs.
+
+\begin{enumerate}
+\item By \cite[Lemma 5.1 and Proposition 5.3]{srf:FQ},
+$Y_c\to T$ is \'etale, $K_{Y_c}=\mathcal O_{Y_c}(1)$ and $T$
+has ample Cartier canonical divisor of square two, two $A_3$
+points, one $A_1$ point, $b_2=1$, and $p_g=q=0$ on the minimal
+resolution. Its automorphism group is $\langle\sigma\rangle$
+of order two. The two choices of $c$ give nonisomorphic targets.
+\item The construction and proof of
+\cite[Theorem 5.4, pp.~21--22]{srf:FQ} give a simply connected
+normal surface $Z$ with only nodes, and a smooth double cover
+$\widehat Z\to Z$, unramified off the nodes and nontrivial at
+every node. Write $z$ for its deck involution. Every automorphism
+of $Z$ lifts uniquely up to $z$. The composite $\widehat Z\to T$
+is Galois of degree 128 and is \'etale over $U$. The inverse
+image of $U$ in $Z$ is $Z^\circ=Z_{\rm reg}$. At each node the
+local map to $T$ is either the index-two cover of an $A_3$ point
+or a local isomorphism over the $A_1$ point.
+\item Put $\widehat G=\operatorname{Gal}(\widehat Z/T)$ and
+$G=\widehat G/\langle z\rangle$. We use the generators
+$\delta,E$ of $\widehat G$ in that proof. On $Z$ they are the
+paired sign change at $0$ and the four-cycle $\rho$ followed
+by changing the sign of $u_0$. The element $\delta$ generates
+a local inertia group of order four and $\delta^2=z$.
+All characters of $\pi_1(U)$ of finite order factor through
+$\widehat G$. Indeed the cited computation identifies
+$\operatorname{Pic}(U)_{\rm tors}$ with $\widehat G^\vee$
+via the cover, and one applies Kummer theory. The element $s_0$
+lifting the sign change of $u_0,u_2$ normalizes $\widehat G$
+and covers $\sigma$.
+\item The four cyclic covers are
+\begin{gather*}
+   p_k:S_k=S_{c,k}=\widehat Z/H_k\longrightarrow T,\\
+   H_k=\ker\chi_k,\quad \chi_k(\delta)=i,\quad
+   \chi_k(E)=i^k,\quad k\in\mathbb Z/4 .
+\end{gather*}
+Here $i=\sqrt{-1}$ in the character formulas. In particular
+$\chi_k(z)=-1$. Conjugation by $s_0$ sends $H_k$ to $H_{k+2}$.
+By \cite[Theorems 1.4 and 5.4, Proposition 6.3]{srf:FQ},
+$K_{S_k}$ is ample, $K_{S_k}^2=8$ and
+$\operatorname{Aut}(S_k)=\operatorname{Deck}(p_k)=C_4$.
+Its unique involution acts trivially on cohomology. The
+cohomological kernel is this $C_2$. The two parity classes of
+$k$ give distinct isomorphism classes. Their numerical lattices
+have nef generators $L_1,L_2$ with
+$L_i^2=0$, $L_1L_2=1$, $K_{S_k}\equiv2(L_1+L_2)$.
+\end{enumerate}
+
+\begin{theorem}[The full fibre]\label{cor:four}
+With the preceding inputs, for each $k$ there are exactly four
+dominant rational maps from $S_k$ to $T_c$. Every one is a finite
+quasi-\'etale morphism of degree four, and all have the same
+ordinary rational pullback. Two are cyclic Galois covers. The
+other two are non-Galois with dihedral monodromy of order eight.
+There is no dominant rational map to the target for the other
+root of $c^2-c+1=0$.
+
+Over the fixed $T_c$, allowing the smooth connected source to vary,
+there are exactly six isomorphism classes of finite degree-four covers
+\'etale over $U$. Four are cyclic and two have dihedral monodromy.
+The two dihedral classes have nonisomorphic sources, both already
+in the list of cyclic sources.
+\end{theorem}
+
+\subsection{Reduction of arbitrary rational maps}
+
+The canonical squares bound the degree by four. Degree three
+is the delicate case, since resolving a rational map can lower
+the square of a pulled-back divisor. The last blowup would
+produce a rational curve of canonical degree one on the target.
+
+\begin{lemma}\label{cor:nolines}
+On either target $T_{c'}$ a nonconstant map
+$\mathbb P^1\to T_{c'}$ has canonical degree at least two.
+\end{lemma}
+\begin{proof}
+Such a map lifts to $Y_{c'}$ by simple connectedness and the
+\'etale cover. Canonical degree one would give a line on $Y_{c'}$.
+Projection from this line to $Q$ is linear and nonconstant by
+finiteness, hence maps it isomorphically onto a line $\ell$.
+For each $i$ the two linear factors $t_i$ and $t_i+c't_{i+1}$
+on $\ell$ have square product. They must be proportional or one
+must vanish identically. In either case $\ell$ contains the
+point $p_i=\{t_i=t_{i+1}=0\}$ in $Q$. The four points are not
+collinear, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{cor:volume}
+Let $S=S_{c,k}$. Every dominant rational map $S\dashrightarrow
+T_{c'}$ is a finite quasi-\'etale morphism of degree four.
+\end{proposition}
+\begin{proof}
+Use a resolution $p:W\to S$ by a minimal number of point blowups
+on which the map becomes a morphism $q:W\to T_{c'}$. Put
+$M=q^*K_{T_{c'}}$, $D=p_*M$ and $d=\deg q$. The Cartier divisor
+$M$ is nef with square $2d$. The class $K_W-M$ is represented by
+an effective divisor. Indeed one may further resolve the map to
+the minimal resolution of the target, which is crepant, apply
+the usual ramification formula there and push down to $W$.
+Thus $K_S-D$ is effective up to linear equivalence, and $D$ is
+nef by the projection formula.
+
+Write $D\equiv aL_1+bL_2$. Intersecting the two inequalities
+with $L_1,L_2$ gives $0\le a,b\le2$, with $a,b$ integral.
+For the total transforms $e_j$ of the exceptional classes write
+$M\equiv p^*D-\sum m_je_j$, where each $m_j$ is integral. Hence
+\[
+             2d+\sum_jm_j^2=2ab\le8.
+\]
+If $d=3$, we have $a=b=2$ and $\sum m_j^2=2$. The final
+exceptional curve cannot be contracted by $q$, since otherwise
+the map would descend through that blowup by normality.
+If it is the $j$th exceptional curve, its $M$-degree equals
+$m_j$ by orthogonality of the total transforms. Thus $m_j>0$,
+and $m_j^2\le2$ forces $m_j=1$, contradicting
+Lemma~\ref{cor:nolines}. If $d=4$, the same argument with sum
+zero shows that no blowup is needed. Then $q^*K_{T_{c'}}$ is
+numerically $K_S$, hence ample. The map is finite and the
+effective ramification divisor has numerical class zero.
+It is \'etale over the smooth locus by purity.
+
+Degree one is impossible since the minimal surfaces of the two
+fields have squares eight and two. In degree two the quadratic
+extension supplies a birational involution of $S$, hence an
+automorphism by minimality and general type. It must be the
+unique involution in the given cyclic deck group. Its fixed
+points are isolated since $p_k$ is quasi-\'etale. Its quotient
+therefore has ample canonical class of square four and only
+$A_1$ singularities. The crepant resolution is minimal of
+square four and cannot be birational to the target.
+\end{proof}
+
+\subsection{The full monodromy calculation}
+
+We now allow the smooth source to vary. A cover over $U$
+extends uniquely to a finite normal cover over $T$ by normalization.
+Smoothness of that extension determines the cycle types at the
+three singular points. This restriction lets us test every
+degree-four monodromy representation using the same finite group.
+
+\begin{lemma}\label{cor:mono}
+Every connected degree-four cover of $T$ with smooth source,
+\'etale over $U$, is dominated by $\widehat Z$. Besides the four
+cyclic covers there are at most two isomorphism classes over $T$.
+Their monodromy, if they occur, is dihedral of order eight.
+\end{lemma}
+\begin{proof}
+A transitive monodromy representation on four letters contains
+a four-cycle at each $A_3$ point and a double transposition at
+the $A_1$ point. Indeed every local component must be the smooth
+universal cover of the punctured quotient, extended across the
+point. A transitive subgroup containing a four-cycle has order
+$4,8,12$ or $24$. The order-twelve subgroup is alternating and
+has no four-cycle. Thus the possibilities are $C_4,D_8,S_4$,
+where $D_8$ is the symmetry group of the square.
+
+Write $\Pi=\pi_1(U)$, $\Pi_Z=\pi_1(Z^\circ)$ via the connected
+cover, and $\Pi_{\widehat Z}$ for the corresponding subgroup
+from $\widehat Z$. Every map $\Pi\to C_2$ factors through $G$,
+since it factors through $\widehat G$ and kills $z=\delta^2$.
+In particular each is zero on $\Pi_Z$. For a map $\Pi\to S_4$
+onto the full symmetric group, compose with $S_4\to S_3$ given
+by the action on the three partitions into pairs. The image
+of $\Pi_Z$ then lies in $A_3\subset S_3$ by the sign character.
+This cyclic group of order three receives no nontrivial map
+from any node link of $Z$, whose fundamental group has order
+two. The homomorphism on $\Pi_Z$ would descend to the trivial
+group $\pi_1(Z)$ by van Kampen. Hence $S_3$ would be a quotient
+of the $2$-group $G$, an impossibility.
+
+For $D_8$, the quotient by the centre is $C_2^2$. Thus $\Pi_Z$
+has image in the centre of order two. At every node of $Z$ the
+restriction is nontrivial, by the two local models in the input
+and the inertia cycles just computed. The generator of the node
+link maps to the square of a four-cycle over an $A_3$ point
+and to a double transposition over the $A_1$ point. The
+restriction is consequently the character of $\widehat Z\to Z$.
+Indeed the difference of two such characters is trivial on the
+links and factors through
+$\pi_1(Z)=1$. Therefore $\Pi_{\widehat Z}$ acts trivially and
+the representation factors through $\widehat G$.
+The cyclic case already factors by the character calculation.
+
+Identify the vertices of a square with $\mathbb Z/4$ and put
+$r(x)=x+1$, $s(x)=-x$. By conjugating in $S_4$ a dihedral
+representation can be arranged to have $\delta\mapsto r$.
+Then $E$ must go to $r^j s$ for some $j$, since the images
+generate. Conjugating by $r$ changes $j$ by two. There are at
+most two classes, without assuming the abstract generator
+assignments respect all relations.
+\end{proof}
+
+\subsection{Changing the pairing of the eight lines}
+
+To attain this upper bound we conjugate the subgroup defining a
+cyclic cover by an automorphism of the common covering space.
+The conjugate must still lie in the deck group over $T$ but must
+lose normality in that group. We check containment on $Z$ and
+test normality on $\widehat Z$.
+
+For the following calculation use additive notation for projective
+sign changes on $Z$. Let $a_i,b_i$ change the sign of $u_i,v_i$
+respectively, and put $d_i=a_i+b_i$. The space of sign changes is
+$\mathbb F_2^8$ modulo the common sign. The shift $\rho$ sends
+each subscript to its successor under conjugation. We write
+$\bar E=a_0\rho$ using multiplication for a sign followed in
+the group expression by a shift. Then
+\[
+ \bar\delta=d_0,\qquad U_0=\bar E^4=\sum_i a_i=\sum_i b_i,\qquad
+ J=\langle d_i+d_j\mid i,j\in\mathbb Z/4\rangle .
+\]
+Here $J$ has order four and $G=\langle d_0,\bar E\rangle$.
+The image of $H_k$ in $G$ is
+\[
+       J_\epsilon=\langle J,(a_0+\epsilon d_0)\rho\rangle,
+                        \qquad \epsilon=k\bmod 2 .
+\]
+Indeed $\chi_k^2$ factors through $G$ with values $-1$ on $d_0$
+and $(-1)^\epsilon$ on $\bar E$. Its kernel contains this group
+of order 32, since the fourth power of the indicated signed cycle
+is $U_0\notin J$. The map $H_k\to J_\epsilon$ is an isomorphism
+because $z\notin H_k$.
+
+\begin{lemma}\label{cor:repaired}
+For each $k$ a conjugate of $H_k$ in $\operatorname{Aut}(\widehat Z)$
+is contained in $\widehat G$, projects to $J_{1-\epsilon}$, and
+is not normal in $\widehat G$.
+\end{lemma}
+\begin{proof}
+Choose $\lambda^2=-c$. The substitution
+\[
+            P:(u,v)\longmapsto(u',v'),\qquad
+            u'_j=v_{-j},\quad v'_j=\lambda u_{2-j}
+\]
+defines an automorphism of $Z$. Indeed
+$\sum v_i^2=0$ and the defining equations imply
+$u_{i+2}^2=-(1-c)(v_i^2+c v_{i-1}^2)$, with $c(1-c)=1$.
+It conjugates $a_i$ to $b_{2-i}$, $b_i$ to $a_{-i}$ and
+$\rho$ to $\rho^{-1}$. In particular it sends $d_i$ to
+$a_{-i}+b_{2-i}$. This is the different pairing of the lines.
+
+Let $P_0=b_3P$ and $P_1=a_0P$. The subgroup
+$\langle J,U_0\rangle$ is preserved by both substitutions.
+Indeed replacing $d_j$ by $a_{j+2}+b_j$ changes an even sum of
+the $d_j$ by either zero or $U_0$, and $P$ fixes $U_0$.
+For the other generator, conjugation by $P$ gives
+$b_2\rho^{-1}$ in the even case and $a_0\rho^{-1}$ in the
+odd case. The additional sign gives, respectively,
+$b_3\rho^{-1}$ and $a_3\rho^{-1}$, the inverses of the generators
+of opposite parity. It follows that
+$P_\epsilon J_\epsilon P_\epsilon^{-1}=J_{1-\epsilon}$.
+
+Lift $P_\epsilon$ to $\widehat P_\epsilon$ and set
+$H'_k=\widehat P_\epsilon H_k\widehat P_\epsilon^{-1}$.
+The preceding calculation puts $H'_k$ inside $\widehat G$,
+which contains both lifts of every element of $G$. To test
+normality, observe that
+\[
+      P_\epsilon^{-1}d_0P_\epsilon=b_0+a_2=d_0+(a_0+a_2).
+\]
+Thus $\widehat P_\epsilon^{-1}\delta\widehat P_\epsilon$
+is $\delta s_0$ up to the central factor $z$. Since $s_0$
+interchanges $H_k$ and $H_{k+2}$ while $\delta$ normalizes
+both, $\delta$ cannot normalize $H'_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:four}]
+The quotient by $H'_k$ is isomorphic to $S_k$ via the lift
+just constructed. It gives a non-Galois cover of $T$, \'etale
+over $U$. Its monodromy must be dihedral by Lemma~\ref{cor:mono}.
+The two parities give distinct isomorphism classes over $T$.
+In fact the images $J_0,J_1$ are distinct normal subgroups of
+$G$, so the subgroups upstairs cannot be conjugate. This
+realizes both possible dihedral classes and exhausts the list.
+In particular there are no other smooth sources. The different
+values of $c$ give nonisomorphic sources by the input classification
+(the quotient by the entire automorphism group is intrinsic).
+This and Proposition~\ref{cor:volume} also settle the assertion
+for the other target.
+
+For a fixed $S_k$ there are two cyclic classes and one dihedral
+class with that source up to isomorphism. A class of covers with
+source isomorphic to $S_k$ contributes
+$|\operatorname{Aut}(S_k)|/|\operatorname{Deck}|$ actual maps.
+Indeed the choices of an identification of sources form a
+torsor under $\operatorname{Aut}(S_k)$, and two choices give
+the same map exactly when they differ by a deck transformation.
+On a connected cover the deck group is the centralizer of
+monodromy in the permutation group on a fibre.
+The centralizer of the square group on its vertices has order
+two, since it consists of the rotations commuting with a reflection.
+The cyclic deck group has order four. Thus the exact number is
+\[
+                         2\frac44+\frac42=4 .
+\]
+Finally $H^2(T,\mathbb Q)$ is spanned by $K_T$. Its odd
+cohomology vanishes by the quotient singularities and the
+resolution. The canonical pullback is $K_{S_k}$ for all four
+maps, and the degree is four. Their full rational pullbacks
+therefore agree.
+\end{proof}

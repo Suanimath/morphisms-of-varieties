@@ -1,0 +1,213 @@
+\begin{titlepage}
+\pagecolor{covergold}\color{ink}
+\noindent{\sffamily\large\bfseries Algebraic Geometry}\hfill
+{\sffamily\large Graduate Text}\par
+\vspace{2.4mm}
+\noindent\rule{\textwidth}{.92pt}\par
+\vspace{11mm}
+{\sffamily\bfseries\raggedright\fontsize{35}{38}\selectfont
+ \noindent Morphisms of\\Varieties\par}
+\vspace{6mm}
+{\sffamily\raggedright\fontsize{17}{21}\selectfont
+ \noindent Reconstruction, Realization,\\and Deformation\par}
+\vfill
+\noindent\makebox[\textwidth][c]{\input{cover}\unskip}\par
+\vfill
+\noindent\rule{\textwidth}{.72pt}\par
+\vspace{2.5mm}
+\noindent{\sffamily Working Edition}\hfill{\sffamily December 2026}\par
+\end{titlepage}
+\nopagecolor
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+A rational function of degree $d$ on a smooth projective
+curve $C$ determines a divisor of poles of degree $d$.
+In cohomology one can recover the degree. One cannot
+recover a single pole.
+
+Now replace the projective line by a smooth projective
+curve $Y$ of genus at least two. Let $f,g:C\to Y$ be
+nonconstant morphisms. Then
+\[
+    f^*=g^*:H^1(Y,\QQ)\longrightarrow H^1(C,\QQ)
+                            \quad\Longrightarrow\quad f=g .
+\]
+What accounts for this difference?
+
+Here is a short proof in genus at least two. Embed $Y$
+in its Jacobian. The difference of the two maps into the
+Jacobian has zero pullback on holomorphic one-forms.
+These span the cotangent space at every point, so the
+difference is constant. Thus a translation carries $Y$
+onto itself. On $Y$ the induced automorphism acts trivially
+on every holomorphic differential. It is the identity.
+Indeed the canonical map is an embedding unless $Y$ is
+hyperelliptic, and in the latter case the only other
+possibility is the involution, which acts by $-1$.
+
+The argument also locates the exception in genus one.
+Every translation of an elliptic curve preserves the curve
+and acts trivially on cohomology. Specifying the value at
+one point removes precisely this ambiguity.
+
+This book studies the analogous questions for morphisms
+of varieties. Given a homomorphism
+\[
+                           u:I(Y)\longrightarrow I(X)
+\]
+of contravariant invariants, we ask whether it is induced
+by a morphism $X\to Y$. If it is, we wish to describe
+\emph{all} such morphisms. The answer can be a single point,
+a finite set, or a family. Even when there is just one
+point, its local ring may contain information about maps
+over the dual numbers. Finally we may ask how much of $Y$
+itself can be recovered if we are given $X$ and only the
+part of its invariant contributed by $Y$.
+
+A graph gives two quite different approaches to these
+questions. As a cycle on $X\times Y$ it acts on cohomology,
+and its intersections with other cycles give tests for
+the existence of a map. As a point of a Hilbert scheme
+it has a local ring and can be specialized. Much of what
+follows concerns the passage from one description to the
+other. On the way we shall meet, for example, a diagram
+whose periods allow a deformation that its graph forbids.
+
+\subsection*{Prerequisites}
+We assume a first course in algebraic geometry, including
+schemes, coherent sheaves and the theory of smooth curves.
+For the first chapters the reader will also need the cup
+product and Poincaré duality. The parts on birational
+geometry, Hodge theory and derived categories have their
+own introductions. We state the deeper results used there
+with their hypotheses and give references. The appendices
+collect a few calculations that recur in different parts
+of the book.
+
+\subsection*{Exercises and references}
+There are hints at the ends of the chapters. Numbers
+linked to the selected solutions lead to full arguments
+beginning on page~\pageref{workedsolutions}. A reference
+to the \emph{Supplement} means the separately numbered
+research volume \emph{Pullback Fibres of Morphisms of
+Varieties}. It contains longer arguments, refinements of
+some of the estimates and problems left open here. The
+research results in this working edition are offered for
+review. Their inclusion implies no claim of priority.
+
+\chapter*{Guide to the Chapters}
+\markboth{Guide to the Chapters}{Guide to the Chapters}
+\addcontentsline{toc}{chapter}{Guide to the Chapters}
+
+\noindent\textit{A short course.}
+Read Chapters~\ref{ch:1}--\ref{ch:4} and
+Chapter~\ref{ch:6}. By then one can prove that the
+morphisms between two smooth projective varieties with a
+given pullback form a scheme of finite type, and that for
+a curve of genus at least two as target there is at most
+one nonconstant map. Add Chapters~\ref{ch:5}
+and~\ref{ch:7} for finite covers and common quotients.
+The calculations with translates in Chapter~\ref{ch:32}
+make a suitable conclusion.
+
+\medskip\noindent\textit{An automorphism acting trivially.}
+Start with Chapters~\ref{ch:8}--\ref{ch:10}. Compare the
+fixed point calculation with the branch locus of the
+quotient. Chapters~\ref{ch:11}--\ref{ch:13} apply the two
+methods to surfaces. Appendix~\ref{ap:A} explains the
+integral lattice calculations.
+
+\medskip\noindent\textit{A map that fails to lift.}
+Return to the ruled surfaces of Chapter~\ref{ch:1}
+after reading Chapters~\ref{ch:17}--\ref{ch:20}.
+Chapters~\ref{ch:21}--\ref{ch:23} compare the two loci
+on which the graph and its Hodge class persist.
+For the same lifting problem expressed in terms of
+complexes read Appendix~\ref{ap:C} and
+Chapters~\ref{ch:24}--\ref{ch:26}.
+
+\medskip\noindent\textit{A rational map and its iterates.}
+Read Chapters~\ref{ch:14}--\ref{ch:16} before
+Chapters~\ref{ch:27}--\ref{ch:29}. The example to bear in
+mind is a plane transformation contracting a line to a
+point of indeterminacy of the next map. For a finer
+equivalence relation on graphs see Chapter~\ref{ch:30}.
+
+\medskip\noindent\textit{An unknown target.}
+After Chapters~\ref{ch:6} and~\ref{ch:21}, the reader can
+begin Chapter~\ref{ch:33}. The last section of
+Chapter~\ref{ch:34} uses the functorial results of
+Chapters~\ref{ch:24} and~\ref{ch:25}. For the local theory
+in Chapter~\ref{ch:35} read Chapters~\ref{ch:17}
+and~\ref{ch:23}. Finally Chapters~\ref{ch:31}
+and~\ref{ch:36} take up inseparability and the changes
+it makes to both versions of the Torelli problem.
+
+\chapter*{Notation and Conventions}
+\markboth{Notation and Conventions}{Notation and Conventions}
+\addcontentsline{toc}{chapter}{Notation and Conventions}
+
+\subsection*{Varieties and parameter schemes}
+A variety is an integral separated scheme of finite type over
+a field. The field is $\CC$ unless another is specified.
+We make no assumption of smoothness or properness in this
+convention. A statement about a general point holds on
+some dense Zariski open. A very general point is required
+to avoid a specified countable union of proper closed
+subsets. Over a countable field such points need not be
+rational over the field.
+
+An irreducible space is nonempty and is not the union of
+two proper closed subsets. A reduced scheme has no nonzero
+nilpotents in its local rings. An integral scheme is both
+irreducible and reduced. In particular the schemes
+\[
+        \operatorname{Spec}\CC[t]/(t^2),\qquad
+        \operatorname{Spec}\CC[x,y]/(xy)
+\]
+fail to be integral for different reasons. The first has
+just one point, so is irreducible. The class of $t$ is a
+nonzero nilpotent. The second consists of two lines, so is
+reducible, but its ring is reduced since $(xy)=(x)\cap(y)$.
+Both phenomena occur in parameter schemes.
+
+\subsection*{Morphisms}
+We write $X$ for the source and $Y$ for the target.
+The notation $\Mor(X,Y)$ denotes the scheme of morphisms
+when it exists, and otherwise the functor under discussion.
+For a contravariant invariant $I$ and a homomorphism $u$
+from $I(Y)$ to $I(X)$, write
+\[
+                 R_I(X,Y;u)=\{f:X\to Y\mid I(f)=u\}.
+\]
+We omit arguments fixed in the discussion. In particular
+$R_f$ denotes the fiber for the pullback $f^*$ on all
+rational cohomology. When a scheme structure is used we
+specify the parameter space and the condition defining
+the fiber.
+
+The rank of a map means $\dim\overline{f(X)}$.
+The rank of its differential at $x$ is written
+$\operatorname{rank}(df_x)$. The degree of a dominant
+generically finite map is the degree of the extension
+of function fields. For a proper surjection the Stein
+degree is the degree of the finite map in its Stein
+factorization. A quotient includes its map from the source.
+An isomorphism of quotients must commute with these maps.
+
+\subsection*{Cohomology and signs}
+We write $H^i(X)=H^i(X(\CC),\QQ)$ and retain the grading on
+$H^*(X)$. For proper $X$, $P^i(X)=H^i(X)/W_{i-1}H^i(X)$
+is the pure quotient of weight $i$. A product in top
+degree often stands for its integral. We sometimes use
+the same letter for a line bundle and its first Chern
+class in a numerical calculation.
+
+Unless specified otherwise $\PP(E)$ parametrizes line
+quotients of $E$. On a smooth variety $K_X$ denotes a
+canonical divisor and $\omega_X$ the corresponding line
+bundle. Thus $H^0(K_X)$ means $H^0(X,\omega_X)$.
+Complexes are cohomologically graded, with
+$H^i(C[a])=H^{i+a}(C)$.

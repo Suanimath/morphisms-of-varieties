@@ -1,0 +1,764 @@
+\section{A Zariski open set of blowup centres}
+\label{gen:pointopen}
+\roadmap{When can one replace a very general blowup centre by every point in a nonempty Zariski open set?}{For a target detected by forms, a uniform degree bound on
+correspondences through the proposed centre suffices. A
+product cover gives such a bound directly, while relative
+Albanese maps can force a correspondence to preserve a
+larger base. For fibres with torsion canonical bundle we
+bound the vertical derivatives of all local branches at
+once.}
+
+Let $Y$ be a normal projective complex $n$-fold, $n\geq2$,
+detected by the forms of Definition~\ref{cor:dettest}.
+Theorem~\ref{cor:verygeneralpoint} gives two conclusions
+after blowing up a very general smooth point. The diagonal
+is the unique effective representative of its homology class,
+also after positive scaling, and the pullback on $P$ determines
+a surjection to the blowup. The exceptional set of centres
+in that argument is a countable union of proper closed sets.
+To exclude a single proper closed set, we seek a degree bound
+\emph{independent of the centre and the correspondence}, as in
+Corollary~\ref{cor:boundedincidence}.
+
+Fix a very ample bundle $H$ on $Y$, with class $h$. For
+$y\in Y_{\rm reg}$ consider all integral $D\subset Y\times Y$
+with two finite surjective projections satisfying
+\eqref{cor:balancedpair} for $h$, and
+\begin{equation}\label{gen:pointcondition}
+                 D\cap(\{y\}\times Y)=\{(y,y)\}
+                 \qquad\text{as sets}.
+\end{equation}
+Write $a,b$ for the projections, also on a common model.
+The diagonal is allowed.  All opens of centres below are
+chosen independently of $D$.
+
+\subsection{A degree bound from the product cover}
+
+On a product of an abelian variety with a simply connected
+factor, the number of distinct second values over a first value
+can be read off from a finite subgroup of the abelian variety.
+The incidence at the chosen point will bound this subgroup,
+and therefore the degree at a general point.
+
+\begin{theorem}\label{gen:pointcy}
+Suppose there is a finite quasi-\'etale surjection
+$\pi:A\times Z\to Y$ of degree $m$, with $A$ abelian and
+$Z$ smooth simply connected projective with trivial canonical
+bundle. Either factor may be a point. This includes smooth
+$Y$ with $c_1(Y)=0$ in real cohomology, by
+Section~\ref{gen:mixed-section}.
+Every $D$ as above, for \emph{any} $y$, satisfies
+\[
+                           \deg a=\deg b\leq m^2.
+\]
+In particular the conclusions of
+Theorem~\ref{cor:verygeneralpoint} hold on a nonempty
+Zariski open set.
+\end{theorem}
+\begin{proof}
+A nonzero determinant polynomial yields a pluricanonical
+section on $Y_{\rm reg}$. Its pullback to the product extends
+across codimension two, and is nowhere zero since the canonical
+bundle of the product is trivial. Thus the original section
+has no zeros on $Y_{\rm reg}$. Its pullbacks under the two
+projections agree, so Theorem~\ref{gen:quasi-unram} gives
+finite quasi-\'etale maps $a,b:D^\nu\to Y$.
+
+Pull back $\pi$ to $D^\nu$ by both $a$ and $b$ and normalize
+a component of the fibre product of these two covers dominating
+$D^\nu$. The resulting variety has two finite quasi-\'etale
+maps to $A\times Z$. Indeed at the generic point of every
+divisor all the original maps are \'etale, since finite
+surjections preserve codimension. Both new maps are \'etale
+by purity. The product description at the start of
+Section~\ref{gen:mixed-section} identifies this common cover
+with $A'\times Z$, on which the composites to $Y$ become
+\[
+           (x,z)\longmapsto \pi(ix,z),\qquad
+           (x,z)\longmapsto \pi(Sx+t,wz)
+\]
+for isogenies $i,S:A'\to A$, a translation parameter $t$
+and an automorphism $w$ of $Z$.
+
+The cover $\pi$ is \'etale over $Y_{\rm reg}$ by purity.
+Choose $(ix_0,z_0)$ over $y$. For every $k\in\ker i$ the point
+$(S(x_0+k)+t,wz_0)$ belongs to $\pi^{-1}(y)$ by
+\eqref{gen:pointcondition}. Hence $|S(\ker i)|\leq m$.
+Now take an arbitrary smooth $y'$ and its $m$ lifts under $\pi$.
+For each lift, the corresponding coset of $\ker i$ gives
+at most $m$ distinct values of the second map. At a general
+$y'$ the number of distinct second values is exactly
+$\deg a$, since the joint image is $D$ and we are in
+characteristic zero. This proves the bound. Apply
+Corollary~\ref{cor:boundedincidence}.
+\end{proof}
+
+\subsection{A translation on the general fibre}
+
+Suppose all the correspondences in question already preserve
+a rational map. On a general fibre the two induced maps to an
+abelian variety may differ by a translation. We show how to
+eliminate that translation using the coincidence at the chosen
+centre, even when the correspondence degenerates over its
+image on the base.
+
+Let $\rho:Y\dashrightarrow B_0$ be a dominant rational map
+to a projective variety such that on a fixed nonempty open
+of centres every $D$ under consideration has
+\begin{equation}\label{gen:pointinvariant}
+                            \rho a=\rho b
+                  \qquad\text{as rational maps}.
+\end{equation}
+For example take the map to its image given by a morphism
+to an abelian variety and finitely many ratios of determinant
+polynomials of equal degree, as in
+Corollary~\ref{cor:jointalbchar}.  Resolve $\rho$ and take
+Stein factorization, writing
+\[
+        p:X\longrightarrow Y,\qquad
+        v:X\longrightarrow B,\qquad B\longrightarrow B_0 .
+\]
+Here $X$ is smooth projective, $p$ is birational and $B$
+is normal. Set $r=\dim X-\dim B$.
+We may take $v$ smooth with geometrically connected
+fibres over a dense smooth open of $B$, and $B\to B_0$ finite
+\'etale over a dense open of $B_0$.  Restrict the centres
+to where $p$ is an isomorphism and these open conditions hold.
+
+For each $D$ resolve its strict transform in $X\times X$,
+obtaining a smooth projective $T$ with projections
+$u,w:T\to X$. Then $vu=vw$. Indeed, the pair of maps
+to $B$ lies in the fibre product over $B_0$. The image meets the diagonal over the
+\'etale locus. In fact any point of $T$ above $(y,y)$
+maps to the same point under $u$ and $w$, since $p$ is an
+isomorphism there. The diagonal over that locus is open and
+closed. Irreducibility of $T$ gives equality on a dense
+open, hence everywhere. Put $M=p^*H$. We have
+\[
+                 u^*M\equiv w^*M .
+\]
+In particular for some $m>0$ the bundle
+$N=(w^*M\otimes (u^*M)^{-1})^{\otimes m}$ belongs to
+$\operatorname{Pic}^0(T)$. Indeed numerical triviality
+on $T$ gives vanishing of the rational Chern class by the
+Hodge index theorem, and one can kill its integral torsion.
+
+For a complex abelian scheme $\mathcal A\to U$, the real
+tori underlying its fibres are locally the quotients of
+$H_1(\mathcal A_s,\mathbb R)$ by $H_1(\mathcal A_s,\mathbb Z)$.
+Local bases of the latter give Betti coordinates modulo
+integers \cite[\S\S3.1--3.2]{gen:pointbetti}.
+An elementary observation will be useful. In a continuous
+family of group homomorphisms from a \emph{fixed} compact
+real torus to $\mathcal A_s$, the image of any fixed point
+has locally constant Betti coordinates. In these coordinates
+each homomorphism is determined by its matrix on integral
+first homology, and this matrix is locally constant.
+
+\begin{lemma}[Eliminating the relative translation]
+\label{gen:pointtranslate}
+Suppose $r>0$. Over a connected finite
+\'etale cover $U$ of a dense smooth open $B^\circ\subseteq B$
+where $v$ is smooth, let
+\[
+                   \varphi:X_U\longrightarrow\mathcal A
+\]
+be a morphism over $U$ to an abelian scheme. Use subscripts
+for base change. Suppose on each component of the geometric
+generic fibre of $T_U$ that
+\[
+                       \varphi w-\varphi u
+\]
+is constant on that component.  If $v(p^{-1}y)\in B^\circ$,
+then all these constants are zero.  In particular no further
+exceptional set of centres depending on $T$ is needed.
+\end{lemma}
+\begin{proof}
+\emph{The translation on a smooth component.}
+Shrink $U$ temporarily to a dense open $U_1$ over which
+$T_U$ is smooth over $U$, its fibre components vary locally
+as smooth proper families and the difference is constant
+on each. To justify the last assertion one can apply Stein
+factorization on the smooth open and spread the finitely
+many generic equalities. We may also require both maps on
+each component $R$ over $s\in U_1$ to be surjective and
+generically finite onto $F=X_s$. This holds generically
+since $u,w$ are dominant and generically finite on the total
+spaces, and the geometric components of the generic fibre
+before base change are conjugate. The number
+$e=\int_F c_1(M)^r$ is positive, since $p$ is birational
+and $H$ is very ample. The two degrees on $R$ agree by
+the numerical equality above. Denote the common degree
+by $d$, and the translation by $t_R\in\mathcal A_s$.
+The degrees are locally constant in the family of components,
+by the same intersection formula. The open $U_1$ may depend
+on $D$. We do not require that it contain a point over the
+chosen centre.
+
+For $\alpha=\varphi u|_R$ write $\Sigma_\alpha$ for the
+map from zero-cycles on $R$ to $\mathcal A_s$ given by
+addition of their images with multiplicity. It vanishes
+on rational equivalences by the universal property of the
+Jacobian of a curve \cite[Chapter~III, \S6]{cor:av}.
+Write $A_1=c_1(u^*M|_R)$, $A_2=c_1(w^*M|_R)$ in the
+Chow ring. Consider the homomorphism
+\[
+ \begin{split}
+ \Psi_R:\operatorname{Pic}^0(T)&\longrightarrow\mathcal A_s,\\
+ L&\longmapsto
+ \Sigma_\alpha\left(c_1(L|_R)
+             \sum_{i=0}^{r-1}A_1^i A_2^{\,r-1-i}\right).
+ \end{split}
+\]
+Here restriction uses the map from the base change to $T$.
+By the difference of powers identity and projection formula,
+\begin{equation}\label{gen:pointnorm}
+       \Psi_R(N)=m\Sigma_\alpha(A_2^r-A_1^r)
+                         =-mde\,t_R .
+\end{equation}
+Indeed $\alpha=\varphi w-t_R$ on $R$. Pushing the two
+zero-cycles by $w$ and $u$, respectively, gives the same
+cycle class $d\,c_1(M|_F)^r$ on $F$. The translation
+subtracts $t_R$ once for each unit of degree.
+
+\emph{Constancy in Betti coordinates.}
+The point $N$ in the fixed torus $\operatorname{Pic}^0(T)$
+is independent of the fibre component. It is therefore enough
+to show that the homomorphisms $\Psi_R$ vary continuously.
+Here are
+details to handle the use of Chow classes. Near a given
+$L$ in the Picard variety represent it and its neighbours
+by a difference of two divisors on $T$ varying continuously,
+by twisting a Poincar\'e bundle by a sufficiently positive
+fixed very ample bundle. Its direct image to the Picard
+variety is then locally free with formation commuting with
+base change, so a general section at $L$ extends locally.
+At the given $R$ intersect these divisors with general
+members of the two base point free systems defining the
+$A_i$. Each required intersection is empty or a transverse
+zero-cycle, by Bertini on $R$. The same choices work locally
+by properness and transversality. Addition of the moving
+images now proves continuity. Thus $\Psi_R(N)$ has locally
+constant Betti coordinates. So does $t_R$ by
+\eqref{gen:pointnorm}, since multiplication by $mde$ on a
+real torus is a covering.
+
+\emph{Returning to the chosen centre.}
+Choose $s_0\in U$ over $v(p^{-1}y)$, possibly outside $U_1$.
+If $B$ is a point, the translation vanishes by evaluation
+over $y$. Otherwise proceed as follows.
+Take a small analytic ball $J$ about $s_0$ with Betti
+coordinates for $\mathcal A$ and a local section $x(s)$ of
+$X_U$ through $p^{-1}y$. The finite multiset of translation
+values in these coordinates is constant on $J\cap U_1$,
+since this complement of a proper analytic subset is connected.
+To follow one value in this multiset, choose any sequence
+$s\in J\cap U_1$ tending to $s_0$. For each $s$ take a
+component $R$ giving that value and a point $z_s\in R$ with
+$u(z_s)=x(s)$, using surjectivity. Every accumulation point
+of $w(z_s)$ projects to $y$ by \eqref{gen:pointcondition},
+since $(pu,pw)$ takes values in the closed set $D$.
+By properness and the choice of $p$ this forces
+$w(z_s)\to p^{-1}y$ in the fibre over $s_0$. Hence every
+translation tends to zero. The multiset was constant, so
+all entries vanish. This gives the assertion on every
+geometric generic component, since the components over
+$U_1$ all dominate $U_1$.
+\end{proof}
+
+\subsection{Enlarging the common rational map}
+
+We now construct a relative abelian quotient to which the
+translation lemma applies. A form on $X$ with exactly one
+vertical factor in its leading term gives a one-form on the
+geometric generic fibre. A nonzero such form will increase
+the dimension of the base preserved by every correspondence.
+
+Let $K=\mathbb C(B)$ and $F$ be the smooth geometric generic
+fibre of $v$. We specify a subspace
+\[
+                     V\subseteq H^0(F,\Omega^1_{F/\overline K})
+\]
+using only $v$ and the visible forms on $Y$. On the smooth
+open of the family, filter $\Omega_X^j$ by the number of
+factors from $v^*\Omega_B^1$. In filtration degree $j-1$
+the graded bundle is
+\[
+           v^*\Omega_B^{j-1}\otimes\Omega^1_{X/B}.
+\]
+Take each $\theta\in D^j(Y)$ whose pullback to $X$ lies
+generically in filtration degree at least $j-1$. It lies
+there throughout this open because the filtration is by
+subbundles. Restrict the indicated graded image to $F$
+and contract its base factor against arbitrary dual vectors
+over $\overline K$. Let $V$ be the span of the resulting
+one-forms for all $j$ and $\theta$.
+
+\begin{theorem}[Increasing the base dimension]
+\label{gen:pointraise}
+Suppose $r>0$ and $V\ne0$. There is a dominant rational
+map $\rho':Y\dashrightarrow B'_0$ with
+\[
+    \mathbb C(B)\subseteq\mathbb C(B'_0)\subseteq\mathbb C(Y),
+                    \qquad \dim B'_0>\dim B
+\]
+such that \eqref{gen:pointinvariant} holds with $\rho'$
+on a possibly smaller nonempty open of centres. More
+precisely, the increase in dimension is at least the
+dimension of the image of $F$ in the abelian quotient
+constructed below.
+
+The procedure may be repeated. If it reaches relative
+dimension zero, every $D$ under consideration at a centre
+in a nonempty open is the diagonal. If it stops in positive
+relative dimension, that dimension is at least two.
+\end{theorem}
+\begin{proof}
+Identify one-forms on $F$ with invariant one-forms on
+$J=\operatorname{Alb}(F)$ by the Albanese morphism, choosing
+a base point over $\overline K$. We use here characteristic
+zero \cite[\S0.9, in particular Proposition~0.9.18 and the
+discussion following it]{srf:CDL}. There is a largest
+abelian subvariety $J_0\subseteq J$ on which all the forms
+in $V$ vanish. Indeed this property is closed under sums,
+so it suffices to maximize dimension. Set
+\[
+                \varphi:F\longrightarrow J/J_0
+\]
+equal to the composite of the Albanese map with the
+quotient. Its image has positive dimension since $V\ne0$.
+
+On each component $R$ of the geometric generic fibre of
+$T\to B$ the two maps to $F$ have equal pullbacks on $V$.
+Indeed $u^*p^*\theta=w^*p^*\theta$ on $T$ by
+\eqref{cor:balancedpair}. Taking the indicated graded
+components commutes with pullback over the same base,
+so the contractions agree. The difference of the two maps
+to $J$ therefore pulls each of these invariant forms to
+zero. After subtracting its value at a point, the difference
+factors through a homomorphism $\operatorname{Alb}(R)\to J$.
+The forms pull back to zero on $\operatorname{Alb}(R)$ by
+the Albanese isomorphism on one-forms. They therefore vanish
+on the image abelian subvariety, by injectivity of pullback
+along a surjection in characteristic zero. This image lies
+in $J_0$. Thus
+$\varphi w-\varphi u$ is constant on $R$.
+
+The abelian variety $J/J_0$ and the morphism $\varphi$ are
+defined over a finite extension $K'/K$. Spread them over
+a connected finite \'etale cover $U\to B^\circ$ as in
+Lemma~\ref{gen:pointtranslate}, shrinking a dense open
+of $B$ using only these data. For all the centres over
+$B^\circ$ the lemma proves $\varphi w=\varphi u$ on all
+geometric generic components. This equality descends to
+an equality of rational functions over $K$ as follows.
+
+Choose finitely many generators for the function field of
+the image of $\varphi$ over $K'$, viewed as functions on
+the generic fibre over $K'$. Expand them as
+\[
+              f_j=\sum_i \lambda_i f_{ij},\qquad
+    f_{ij}\in\mathbb C(X),\qquad
+    (\lambda_i)_i\ \text{a basis of }K'/K .
+\]
+This is possible since the generic fibre is geometrically
+integral, so $\mathbb C(X)\otimes_K K'$ is a field.
+Equality of the two pullbacks holds in
+$\mathbb C(T)\otimes_K K'$, a product of fields, since it
+holds on every component after extension to $\overline K$.
+The two maps $\mathbb C(X)\to\mathbb C(T)$ coincide on $K$.
+The elements $1\otimes\lambda_i$ form a basis of this
+tensor product over $\mathbb C(T)$, whether or not it is
+a field. Comparing coefficients gives $f_{ij}\circ u=f_{ij}\circ w$
+for all $i,j$. Take a projective
+model of the subfield generated over $K$ by the $f_{ij}$.
+After adjoining $K'$ it contains the field generated by the
+$f_j$, proving the claimed dimension increase. All choices
+here were independent of the correspondence.
+
+Each step increases the base dimension by at least one.
+When the rational map is generically finite, restrict to
+an open where it is \'etale. Its fibre product there has
+open and closed diagonal. Meeting that diagonal at $(y,y)$
+forces $D=\Delta_Y$ by irreducibility.
+
+Finally if $r=1$, every $j$-form has at least $j-1$ base
+factors. If $V=0$, all the pulled back forms would have
+only base factors at the generic point of $X$. Every
+determinant polynomial of positive degree would vanish
+there by the rank test in Definition~\ref{cor:dettest}.
+This contradicts detection.
+\end{proof}
+
+\begin{corollary}\label{gen:pointcurve}
+Suppose the joint rational map in
+Corollary~\ref{cor:jointalbchar} has image of dimension at
+least $n-1$. Then on a nonempty Zariski open of smooth
+centres the blowup has all the properties in
+Theorem~\ref{cor:verygeneralpoint}.  The same conclusion
+holds whenever the procedure in
+Theorem~\ref{gen:pointraise} reaches relative dimension zero.
+\end{corollary}
+\begin{proof}
+The theorem gives degree one in
+Corollary~\ref{cor:boundedincidence}.
+\end{proof}
+
+For example, on a smooth surface with $p_g>0$ this applies
+as soon as $q>0$ or $p_g\geq2$. In the first case use a
+nonconstant Albanese map. In the second take the ratio of
+two linearly independent canonical forms. If $q=0$ and
+$p_g=1$, these two starting maps are constant. The relative
+argument alone gives no open-set assertion in that case.
+
+\subsection{Fibres with torsion canonical bundle}
+
+A fibre with torsion canonical bundle admits another argument
+when there is no further base to construct. Bounding the
+degree on each component of a restricted correspondence would
+still leave the number of components uncontrolled. Instead we
+associate a vertical derivative to every local branch at the
+centre, prove that these derivatives distinguish the branches,
+and bound the number of possibilities uniformly in the fibre.
+
+\begin{theorem}\label{gen:pointrelativecy}
+Keep the hypothesis \eqref{gen:pointinvariant}, the resolution
+$p:X\to Y$ and the morphism $v:X\to B$ above. Suppose that on
+the positive-dimensional geometric generic fibre $F$ of $v$
+the canonical bundle is torsion and $M|_F$ is ample. Then
+the conclusions of Theorem~\ref{cor:verygeneralpoint} hold
+on a nonempty Zariski open of centres. If $Y$ is smooth and
+$p$ is a sequence of blowups in smooth centres, ampleness
+on $F$ follows from the other assumptions.
+\end{theorem}
+\begin{proof}
+\emph{An open fixed before the correspondence is chosen.}
+Let $\sigma$ be a nonzero section of $K_X^{\otimes l}$
+obtained from the detecting forms. On the smooth geometric
+generic fibre, after choosing a generator of the base
+determinant, it gives a nonzero section of $K_F^{\otimes l}$.
+This section has no zeros by torsion. Thus, shrinking a
+dense open $B^\circ$ in the smooth base of the family, we
+can require that $\sigma$ have no zeros \emph{anywhere}
+over $B^\circ$. Indeed the image of its zero locus is
+closed by properness and misses the generic point. If $Y$
+is smooth as in the last assertion, every exceptional divisor
+of $p$ occurs in the relative canonical divisor and hence in
+the zero locus of $\sigma$. Thus the general fibres avoid the
+exceptional locus, proving the ampleness assertion. We take
+$M$ relatively ample over $B^\circ$ in all cases.
+
+After shrinking $B^\circ$ further and taking a connected
+finite \'etale base change, we have a family of finite
+\'etale covers
+\[
+            \pi_s:A_s\times Z_s\longrightarrow F_s,
+                         \qquad \deg \pi_s=m ,
+\]
+where the $A_s$ form an abelian scheme and the $Z_s$ form
+a smooth projective family with connected fibres, trivial
+canonical bundle, trivial \'etale fundamental group and
+no vector fields. To see this, use the product decomposition
+of Section~\ref{gen:mixed-section} over the geometric generic
+point. As an abstract field $\overline{\mathbb C(B)}$ is
+isomorphic to $\mathbb C$, since both have the same
+transcendence degree over $\mathbb Q$. The product cover
+therefore exists over this algebraically closed field.
+Spread the finite diagram, including a trivialization of
+the canonical bundle of the second factor, from a finite
+extension of $\mathbb C(B)$. Use semicontinuity for the
+absence of vector fields and smooth proper specialization
+for the \'etale fundamental group
+\cite{gen:pointspecialize}. The product argument for finite
+\'etale maps in Section~\ref{gen:mixed-section} uses only
+triviality of the \'etale fundamental group of $Z_s$.
+Indeed its topological fundamental group then has no finite
+quotients, by Riemann existence, and its Albanese is trivial.
+
+\emph{Local isometry germs and their vertical derivatives.}
+Now take a centre $y$ over this fixed open where $p$ is an
+isomorphism and $Y$ is smooth. We identify $y$ with its lift
+to $X$. For any $D$ in \eqref{gen:pointcondition}, both
+normalized projections are \'etale at every point above
+$(y,y)$. We explain the local use of the metric argument here.
+Choose an open $O$ of $Y_{\rm reg}$ about $y$ where $p$ is
+an isomorphism, $v$ is smooth and the detecting section
+is nonvanishing. On $O$ the metric in the proof of
+Theorem~\ref{gen:quasi-unram}, using this one section,
+is smooth and positive and is the same for every $D$.
+The construction and equality of
+pullback metrics there still apply with zeros elsewhere,
+since the mixed integral uses the full mass on the
+nonvanishing open. The absence of divisorial zeros was
+needed only to apply the local argument at every prime.
+The metric is fixed on $O$, but for the local comparison
+we need both projections of the correspondence to land in
+$O$. Put
+\[
+              O_D=O\setminus a\big(b^{-1}(Y\setminus O)\big).
+\]
+Finiteness makes the removed set closed, and
+\eqref{gen:pointcondition} gives $y\in O_D$. Both $a,b$
+map $a^{-1}(O_D)$ into $O$. Only this last neighbourhood
+is allowed to depend on $D$. Thus
+Lemma~\ref{cor:remove} excludes divisorial ramification
+there for $a$, and purity gives \'etaleness above $y$.
+Equality of the metrics by continuity gives invertibility
+of $db$ there as well.
+
+Consequently there are $\deg a$ distinct local isometry
+germs $g=b\circ a^{-1}$ at $y$, each fixing $y$. Distinct
+sheets give distinct germs because the normalization is
+generically one-to-one onto $D$. These germs satisfy
+$vg=v$. Write $s=v(y)$, choosing also a lift of $s$ to the
+finite base change, and write $F_s$ for the fibre through $y$.
+The derivative preserves $T_yF_s$ and its orthogonal
+complement for the metric. The identity $dv\,dg_y=dv$
+forces it to be the identity on this complement, where
+$dv$ is injective. Thus its restriction to $T_yF_s$
+determines $dg_y$. A local isometry fixing
+a point is determined by its differential, as follows by
+using the exponential map. Thus the vertical derivatives
+of the different germs are distinct.
+
+\emph{Algebraic correspondences on the fibre.}
+We next extend each restricted germ to a correspondence on
+the fixed smooth fibre. Let $D'\subset X\times_B X$ be the
+strict transform used above. Its projections have equal
+numerical pullbacks of $M$, by descent from $T$ using
+multisections over curves. On $D'_s\subset F_s\times F_s$
+both projections are finite. Indeed any contracted curve
+would be contracted by the other projection, by ampleness
+of $M|_{F_s}$. The graph of the restricted germ therefore
+has an integral Zariski closure of dimension $r$, with both
+projections surjective. It has the incidence
+\eqref{gen:pointcondition} on the fibre, since $p^{-1}(y)$
+is a single point.
+
+On this closure the two pullbacks of the induced
+pluricanonical form of $F_s$ agree on a resolution. To check
+this, start with $g^*\sigma=\sigma$ near $y$ and use
+$vg=v$ in the determinant of the cotangent sequence for
+$v$. The base determinant cancels. The resulting identity
+on the restricted germ extends by density. The section on
+$F_s$ is nowhere zero, so Theorem~\ref{gen:quasi-unram}
+applied with this density and $M|_{F_s}$ gives two
+\'etale projections on the normalization of this closure.
+The restricted germ comes from a sheet of the first
+projection, since its irreducible graph germ is contained
+in the finite union of the graphs of those sheets.
+
+\emph{A uniform finite list of derivatives.}
+Fix the fibre temporarily and omit $s$.
+Pull back both projections to the product cover as in
+Theorem~\ref{gen:pointcy}. The two lifted maps from a common
+product are $(ix,z)$ and $(Sx+t,wz)$, and
+$|S(\ker i)|\leq m$. Put $N=m!$. Since $NS$ kills
+$\ker i$, there is an endomorphism $J$ of $A$ with
+$Ji=NS$. If $L_A,L_Z$ denote the restrictions of
+$\pi^*(M|_{F_s})$ to the two factors, then
+\[
+                    J^*L_A\equiv N^2 L_A,\qquad
+                    w^*L_Z\equiv L_Z .
+\]
+In fact restriction to slices gives $i^*L_A\equiv S^*L_A$
+and the equality for $w$, since varying the slice and
+translating on $A$ preserve numerical classes. Pull back
+the asserted equality for $J$ by $i$ and use the theorem
+of the square.
+
+There are uniformly bounded numbers of possibilities for
+$J$ and $w$ as the fibre varies. The graph Hilbert polynomials
+in the two product polarizations are those of
+$L_A^{\otimes(1+N^2)}$ and $L_Z^{\otimes2}$ by numerical
+invariance of Euler characteristics. They are fixed in
+the family. One can take fixed relatively very ample
+powers throughout and choose a section of the family of
+second factors after a further finite base change and
+shrinking, to define $L_A$. In the corresponding relative
+Hilbert schemes use the loci of pointed maps on $A_s$
+fixing zero and of automorphisms on $Z_s$, as in
+Theorem~\ref{gen:finitetype}. These loci are of finite
+type with zero-dimensional fibres. Indeed an infinitesimal
+variation of a map to an abelian variety is a translation,
+killed by the marked origin, and $Z_s$ has no vector fields.
+Quasi-finiteness over a base of finite type gives the
+uniform bounds.
+
+Finally the vertical differential on the product cover is
+the direct sum of $dJ/N$ in translation coordinates and
+the differential of $w$ at the chosen point of $Z_s$.
+To recover it on $F_s$ it suffices to specify the input and
+output lifts of $y$ under $\pi_s$, with at most $m^2$ choices,
+and use the differentials of $\pi_s$ there. This counts
+possibilities across all components at once. The resulting
+uniform bound on $\deg a$ proves the theorem by
+Corollary~\ref{cor:boundedincidence}.
+\end{proof}
+
+\subsection{Allowing a correspondence on the base curve}
+
+If the base is a curve, we can allow the two maps on the
+base to differ. Equality of the numerical fibre classes
+still forces each local isometry to preserve the vertical
+tangent space. On the remaining horizontal line its derivative
+is a scalar, which the volume form constrains. For a surface
+we need a further fact about this scalar, since the induced
+one-form on a fibre can have zeros.
+
+\begin{lemma}\label{gen:pointmultiplier}
+Let $F$ be a smooth connected projective curve of genus $g$
+and $\eta$ a nonzero holomorphic one-form. Let $a,b:R\to F$
+be finite surjections of equal degree from a smooth connected
+projective curve. Suppose
+\[
+              b^*\eta=\lambda a^*\eta,\qquad
+              a^{-1}(y)\subseteq b^{-1}(y)
+\]
+for some $y\in F$. Then $\lambda$ belongs to a finite set
+depending only on $g$.
+\end{lemma}
+\begin{proof}
+Take the Abel map based at $y$ and quotient the Jacobian
+by the largest abelian subvariety annihilated by the
+invariant form corresponding to $\eta$. Denote the resulting
+map by $\phi:F\to A$. Thus $\phi(y)=0$, the image generates
+$A$, and $\eta=\phi^*\eta_A$ for an invariant one-form on
+$A$ which vanishes on no positive-dimensional abelian
+subvariety. Descent of the invariant form follows by
+factoring its linear functional on the Lie algebra.
+
+Choose a point of $R$ over $y$ under $a$. The map
+$(\phi a,\phi b)$ sends that point to zero. Let $J$ be the
+image of the resulting homomorphism
+$\operatorname{Jac}(R)\to A\times A$, and let $p_1,p_2$
+be the projections of $J$. Both are onto, and on $J$ we have
+\[
+                         p_2^*\eta_A=\lambda p_1^*\eta_A
+\]
+by injectivity of pullback along the homomorphism onto $J$
+and the Abel isomorphism on one-forms. The identity component
+of $\ker p_1$ embeds by $p_2$ into an abelian subvariety
+annihilated by $\eta_A$, so it is trivial. Hence $p_1$ is
+an isogeny.
+
+It is important here to control the degree of this isogeny.
+The cover $F\times_{\phi,A,p_1}J\to F$ is connected.
+Indeed pulling $p_1$ back first to $\operatorname{Jac}(F)$
+gives a connected cover, since the projection of this
+pullback to $J$ has connected fibres and is proper and
+surjective. Apply \cite[Chapter~III, Proposition~9.1]{cor:av}
+to pull it back by the Abel map. Consequently the natural
+map from $R$ to this fibre product is surjective, since its
+image dominates $F$ and the product is a connected smooth
+curve. Over $y$ all its values are $(y,(0,0))$. Thus $p_1$
+has degree one.
+
+Write $J$ as the graph of an endomorphism $S$ of $A$.
+It preserves $\phi(F)$ since $S\phi a=\phi b$. On the
+normalization $F_0$ of that image it induces a self-map
+$S_0$ of degree one, by cancelling the degree of $F\to F_0$
+and using $\deg a=\deg b$. On $F_0$ the restriction of
+$\eta_A$ is nonzero, with eigenvalue $\lambda$ under $S_0^*$.
+An automorphism of a smooth projective curve acts unitarily
+on $H^1$ for the Hodge metric and preserves integral cohomology.
+Its characteristic polynomial has integer coefficients and
+all its roots have absolute value one. In degree at most
+$2g$, the coefficients are therefore bounded by the binomial
+coefficients of order $2g$. Since $g(F_0)\leq g$, there
+are only finitely many possible polynomials and roots.
+\end{proof}
+
+\begin{theorem}\label{gen:pointovercurve}
+Let $v:Y\to C$ be a surjection to a smooth projective curve
+with connected fibres, smooth over a nonempty open of $C$.
+Under the standing detection assumption, the conclusions of
+Theorem~\ref{cor:verygeneralpoint} hold on a nonempty Zariski
+open set of centres in either of the following cases.
+\begin{enumerate}
+\item The geometric generic fibre has torsion canonical bundle.
+\item $Y$ is a surface.
+\end{enumerate}
+In particular every smooth projective surface with $p_g>0$
+admitting a fibration over a curve has the open-set conclusion
+for effective real cycles up to numerical equivalence.
+\end{theorem}
+\begin{proof}
+It suffices to bound the degrees of the $D$ under
+consideration with the additional equality
+\[
+                  (va)^*[s]\equiv(vb)^*[s],\qquad s\in C .
+\]
+Indeed every component obtained by blowing down in the proof
+of Theorem~\ref{cor:verygeneralpoint} has equal numerical
+pullbacks of \emph{all} divisors. The bounded-degree
+incidence argument of Corollary~\ref{cor:boundedincidence}
+can then be applied to all pairs \eqref{cor:balancedpair}
+in that degree range.
+
+In the first case use a detecting pluricanonical section
+$\sigma$ of degree $l$ as before. In the surface case one
+can take $l=1$. Indeed either a visible two-form is nonzero
+or two visible one-forms have nonzero wedge, since otherwise
+all the forms would factor generically through at most one
+dimension. Work over the smooth open of the family, shrinking
+it in the first case to obtain the product covers and the
+nowhere vanishing fibre sections as in
+Theorem~\ref{gen:pointrelativecy}. In the surface case we
+only ask that $\sigma(y)\ne0$ at the centre.
+
+Fix such a centre, set $s=v(y)$ and write $F=Y_s$. Take the
+open $O$ about $y$ where the total space is smooth, the
+section nonvanishing and $v$ smooth. As in
+Theorem~\ref{gen:pointrelativecy}, restricting the first
+projection away from $a(b^{-1}(Y\setminus O))$ puts both
+images in $O$ near this fibre of $a$. The two projections
+are \'etale there after normalization, and give $\deg a$
+distinct local isometry germs $g$ fixing $y$.
+
+By Theorem~\ref{gen:stein}, the joint image of $va,vb$ is
+a curve finite over $C$ under either projection. On each
+germ, $vg$ is therefore constant along the connected local
+fibres of $v$, since it has only finitely many possible
+values there. In local submersion coordinates this gives
+$vg=\gamma v$ for a holomorphic germ $\gamma$ fixing $s$.
+The derivative of $g$ preserves $T_yF$, so it also preserves
+its orthogonal complement. On this complementary line it
+acts by $\xi=\gamma'(s)$, with $|\xi|=1$. The identity
+$g^*\sigma=\sigma$ gives
+\[
+              \big(\xi\det(dg_y|_{T_yF})\big)^l=1 .
+\]
+Thus each vertical derivative allows at most $l$ full
+derivatives, each determining its germ.
+
+Let $\sigma_F$ be the induced section on $F$ after choosing
+a base parameter at $s$. The Zariski closure of the graph
+of $g|_F$ in $F\times F$ is irreducible, with both projections
+finite surjective. Indeed the graph germ lies in
+$D\cap(F\times F)$ and the original projections are finite,
+while both images of the germ contain analytic neighbourhoods.
+Write $a_F,b_F$ for the maps from the normalization of this
+closure. The incidence at $y$ persists, the pullbacks of
+$H|_F$ are numerically equal and
+\[
+                     b_F^*\sigma_F=\xi^{-l} a_F^*\sigma_F
+\]
+on a resolution. The last equality follows on the germ by
+taking the base determinant in $vg=\gamma v$, then extends
+by density. In particular the degrees agree.
+
+In the first case the densities are equal because $|\xi|=1$.
+The fibre argument of Theorem~\ref{gen:pointrelativecy}
+applies unchanged from the application of
+Theorem~\ref{gen:quasi-unram} on $F$ onward. It bounds the
+number of possible vertical derivatives uniformly. In the
+surface case apply Lemma~\ref{gen:pointmultiplier} with
+$\eta=\sigma_F$. Its genus bound is uniform on the smooth
+open of the family. The multiplier $\xi^{-1}$ is the vertical
+derivative itself, since $\sigma_F(y)\ne0$. Thus in either
+case only a bounded number of full derivatives can occur.
+Each determines its local isometry germ at $y$, and the germs
+distinguish the $\deg a$ sheets. This gives the required
+degree bound.
+\end{proof}

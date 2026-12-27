@@ -1,0 +1,156 @@
+\section{Pointed finiteness through curve fibres in characteristic zero}
+\label{pt:relative-section}
+\roadmap{Can the same two points control all lifts of a given
+base map even when the fibres degenerate?}
+{Work with the generic fibre above the given map. An infinite
+set of lifts forces a constant curve after a controlled
+extension. Extend its map to the target before specializing to
+the marks.}
+
+The following statement does not require a countable choice of
+exceptional sets and does not assume that the fibres are groupless.
+The pair is uniform in the morphism to be lifted.
+
+\begin{theorem}[Two-point finiteness for lifts]\label{pt:relative-mild}
+Assume $\operatorname{char}k=0$. For every positive-dimensional
+integral $X$ there is a pair of points in any prescribed dense
+open of $X_{\rm reg}$ with the following property. Let $Y$ be
+any projective variety without rational curves, let $p:Y\to B$
+have fibres of dimension at most one, and fix any rational map
+$h:X\dashrightarrow B$. Among rational maps $f:X\dashrightarrow Y$
+with $pf=h$, only finitely many take two prescribed values at
+the pair. The choice depends on $X$ and the open alone.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{pt:relative-mild}]
+Pass to a smooth projective model and choose the points in the
+common open by Corollary~\ref{pt:hilbert-source} with $b=6$.
+Work over $K=k(X)$. A lift is specified by its generic value
+in the fibre of $p$ above the $K$-point supplied by $h$. Use the
+reduced fibre. Its isolated points and the singular loci of
+its curve components account for only finitely many choices.
+For each integral curve component normalize and consider its
+$K$-points over the regular locus. If any exist, its normalization
+$F$ is a smooth geometrically integral projective curve over $K$.
+Indeed a rational point forces its field of constants to be $K$,
+and the characteristic is zero. The map $F\to Y_K$ is nonconstant,
+so $F$ has positive genus.
+
+If the genus is at least two, Grauert's function field Mordell
+theorem \cite{pt:grauert} gives finiteness unless $F$ is
+$K$-isomorphic to a curve $F_0$ over $k$. If the genus is one,
+use one rational point as origin and apply
+Lemma~\ref{pt:elliptic-good}. In either remaining case there is
+a connected finite \'etale cover $X'\to X$ of degree at most six
+such that $F_{k(X')}$ is constant with model $F_0$.
+
+The generic morphism now extends to $F_0\times X'\to Y$ by
+Lemma~\ref{pt:surface-extension}. Its restrictions to all
+$F_0$-fibres are nonconstant, hence finite onto their images,
+by constancy of the degree. This includes fibres over the marked
+points even when $p$ is singular there. A rational point of $F$
+gives a map $X'\to F_0$, extended from the generic point by the
+same lemma. At fixed lifts of the two marks its values belong
+to finite sets, since the prescribed composition to $Y$ is
+known. Two values determine this map by the embedding of $F_0$
+in its Jacobian and the choice of the marks. Thus there are
+only finitely many maps upstairs and consequently finitely
+many lifts downstairs.
+\end{proof}
+
+\begin{corollary}[Towers and irregular surfaces]\label{pt:mild-towers}
+Over any algebraically closed field of characteristic zero,
+let $Y$ be projective without rational curves and suppose there
+is a tower
+\[
+              Y=Y_m\longrightarrow Y_{m-1}\longrightarrow
+                \cdots\longrightarrow Y_0
+\]
+of projective varieties without rational curves, each map with
+fibres of dimension at most one, with $Y_0$ quasi-finite over an
+abelian variety. Two points as above give finite pointed sets of
+rational maps from $X$ to $Y$. The same pair works for all such
+towers of arbitrary length. In particular these targets are mildly
+bounded.
+
+Every projective surface without rational curves whose normalization
+has a finite \'etale cover admitting a nonconstant map to an abelian
+variety is mildly bounded, again with two points. Singular fibres
+and elliptic curves on the surface are allowed.
+\end{corollary}
+\begin{proof}
+For the tower use the same pair at each stage, starting with
+finiteness on $Y_0$ and applying Theorem~\ref{pt:relative-mild}
+to each of the finitely many possible preceding maps. For the
+surface use a connected cover of the normalization of degree $b$.
+Choose the marks on a smooth projective source model for all
+connected finite \'etale covers up to degree $6b$. A map whose
+image misses the nonnormal locus generically lifts to the
+normalization. Pulling back the given cover and taking a connected
+component gives one of finitely many source covers of degree
+at most $b$. At chosen lifts of the marks there are only finitely
+many possible lifted values. Apply the tower result on this
+source cover. The nonconstant map from the covering surface to
+the abelian variety has fibres of dimension at most one, and
+any further source cover of degree at most six was already
+included in the choice of the pair. For maps contained in the
+nonnormal locus use its finitely many curve normalizations,
+all of positive genus, and treat constants separately.
+\end{proof}
+
+This proves the corresponding cases of
+\cite[Conjecture~1.11]{pt:mild} over fields such as
+$\overline{\mathbb Q}$. In comparison with
+\cite[Theorem~1.13 and Lemma~8.2]{pt:mild}, the fibres of the
+projective maps may contain elliptic curves. We do not assert
+the analogous extension to arbitrary nonproper fibrations.
+
+\begin{corollary}\label{pt:mild-extension}
+Mild boundedness in characteristic zero ascends along projective
+morphisms of projective varieties with fibres of dimension at most
+one containing no rational curves.
+\end{corollary}
+\begin{proof}
+The base contains no rational curve by mild boundedness, hence
+neither does the total space. For each smooth open source curve,
+adjoin the two points of Theorem~\ref{pt:relative-mild} to any
+list witnessing mild boundedness of the base. There are only
+finitely many possible base maps, and for each there are finitely
+many lifts with the prescribed values.
+\end{proof}
+
+\begin{corollary}[A criterion on subvarieties]\label{pt:mild-subvarieties}
+In characteristic zero let $Y$ be projective without rational
+curves. Suppose that for every integral closed subvariety
+$W\subset Y$ of dimension at least two, some connected finite
+\'etale cover of its normalization admits a morphism to an
+abelian variety with general fibre of dimension at most one
+over its image. Then two points on any positive-dimensional
+integral source give finite pointed sets of rational maps to $Y$.
+In particular $Y$ is mildly bounded.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{pt:relative-mild} only the dimension of the
+fibre at the generic value of $h$ is used. Choose a cover and
+an abelian morphism for $Y$. Remove the nonnormal locus and
+the image in $Y$ of the locus upstairs where that morphism
+has fibre dimension at least two. Both are proper closed
+subsets, the latter by properness and finiteness of the map to
+$Y$. Repeat on the irreducible components of the removed set.
+This produces a finite list by dimension descent, stopping on
+curves and points. Let $d$ bound the degrees of the chosen
+\'etale covers.
+
+On a smooth projective source model take the pair of
+Corollary~\ref{pt:hilbert-source} for degree $6d$. A map generically
+meeting one of the chosen opens, with image in its closed
+subvariety, lifts to the normalization and then lifts on one
+of finitely many source covers of degree at most $d$. At the
+two lifted points the possible values upstairs form finite
+sets by finiteness over the subvariety. The projected maps
+to the abelian variety are determined by these values.
+Their generic values lie in the locus of fibres of dimension
+at most one. Apply the lifting theorem upstairs, whose auxiliary
+covers have degree at most six over that source cover. The
+terminal curve cases follow by their normalizations as before.
+\end{proof}

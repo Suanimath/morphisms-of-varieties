@@ -1,0 +1,1476 @@
+\section{Which deformations of the source preserve the maps?}\label{gt:deformations}
+\roadmap{If the periods of a variety miss some tangent directions, can the requirement that several maps survive detect them?}
+{Let the source and every target vary, retaining a separate target for each map. Project the tangent space to the source and use the trace to recover the target classes. The directions missed by the period map are then determined by linear conditions on the source and a quotient of the vector fields along the maps.}
+
+The period map of a diagram carries two kinds of information. Its
+values record Hodge filtrations, and its domain remembers which
+objects can deform together. The second feature can be decisive.
+We will exhibit finite étale maps between smooth varieties of ample
+canonical class for which the periods of either endpoint miss genuine
+deformations, while the periods of the source alone embed the marked
+deformation germ of the map.
+
+Throughout this chapter the ground field is $\mathbb C$. We use
+the marked deformation problem of Section~\ref{tor:local}. Thus
+an isomorphism of deformations must induce the identity on the
+special fibre. An automorphism of that fibre can still act on its
+deformation space by changing the marking. This distinction will
+account for a quadratic term in the period map.
+
+\subsection{A common source and independent targets}
+Consider a finite list $\mathbf f=(f_i:X\to Y_i)_{i\in I}$ of
+surjective morphisms of smooth connected projective varieties.
+The copies of the targets are labelled separately, even if two are
+isomorphic. In particular, preserving one map imposes no choice of
+coordinates on the target of another map. All maps must, however,
+use the same deformation of $X$.
+
+Write $T_{\rm arr}(\mathbf f)$ for the space of first-order
+deformations of this diagram. Use the same collection of cohomological
+degrees for the full Hodge filtrations on each object. Denote by
+$K(X)$ the kernel of the chosen period differential on $H^1(X,T_X)$,
+and by $\mathcal K(\mathbf f)$ its counterpart on
+$T_{\rm arr}(\mathbf f)$ when all endpoint periods are recorded.
+Define
+\[
+\begin{aligned}
+ A_i&=H^1(X,f_i^*T_{Y_i})/f_i^*H^1(Y_i,T_{Y_i}),\\
+ \rho_i&: H^1(X,T_X)\xrightarrow{\,df_i\,}
+              H^1(X,f_i^*T_{Y_i})\longrightarrow A_i,\\
+ E(\mathbf f)&=\operatorname{coker}\left(
+ H^0(T_X)\oplus\bigoplus_i H^0(T_{Y_i})
+ \longrightarrow \bigoplus_i H^0(f_i^*T_{Y_i})\right).
+\end{aligned}
+\]
+In the last line $(u,(v_i)_i)$ acts by $(df_i(u)-f_i^*v_i)_i$.
+The use of a single $u$ matters whenever the source has vector
+fields.
+
+\begin{proposition}[The tangent constraint on the source]\label{gt:constraints}
+The source periods alone have kernel $\mathcal K(\mathbf f)$.
+There is a natural exact sequence
+\[
+ 0\longrightarrow E(\mathbf f)\longrightarrow\mathcal K(\mathbf f)
+ \longrightarrow K(X)\cap\bigcap_i\ker\rho_i\longrightarrow0.
+\]
+If $H^0(T_X)=0$ and every $E(f_i)$ vanishes, a sublist of at
+most $\dim K(X)$ maps gives the same kernel inside $H^1(X,T_X)$.
+The empty sublist means the source by itself.
+\end{proposition}
+\begin{proof}
+A source class $\xi$ lifts to the diagram precisely when there are
+target classes $\eta_i$ with
+\[
+                 df_i(\xi)=f_i^*\eta_i\quad\text{for all }i.
+\]
+Indeed, in the proof of Proposition~\ref{tor:kernel} use one system
+of source transition maps and solve for the local corrections to
+each $f_i$ separately. The injection there makes each $\eta_i$
+unique. Once the source class is zero all endpoint classes vanish,
+so the ambiguity in lifting is exactly $E(\mathbf f)$.
+
+To see why the periods of the targets give no further differential
+test, take an ample class $a$ on $X$ and put
+$r_i=\dim X-\dim Y_i$. The map
+\[
+       b\longmapsto (f_i)_*(a^{r_i}\smile b)
+\]
+composed with $f_i^*$ on rational cohomology is multiplication by
+the positive degree of $a^{r_i}$ on a general fibre. After division
+by this degree it splits the pullback as a map of Hodge structures.
+Consequently pullback is injective on each graded piece of the
+Hodge filtration. In a deformation lifting the maps, functoriality
+of the variation of the filtration gives
+\[
+       \partial_X(\xi)\circ f_i^*= f_i^*\circ\partial_{Y_i}(\eta_i)
+\]
+on these pieces. This identity follows as well by contracting
+forms with the two cocycles representing the same class in
+$H^1(f_i^*T_{Y_i})$. Thus vanishing on the source implies vanishing
+on every target, proving the sequence.
+
+Under the final hypotheses $E(\mathbf f)=\bigoplus_i E(f_i)=0$,
+also for each sublist. Start with $K(X)$ and add a constraint
+whenever it decreases the current intersection. If none does, this
+intersection is already the one for the full list. Each strict
+decrease costs at least one dimension.
+\end{proof}
+
+The bound in the proposition concerns detection of
+directions missed by the chosen periods. It need not preserve
+the entire deformation space viewed in $H^1(T_X)$. For étale
+maps of curves we will preserve even that space and its analytic
+germ, with a logarithmic bound on the number of maps.
+
+\subsection{Quadratic differentials and the trace}
+To compute each constraint on a curve it is useful to turn the
+quotient defining $A_i$ into a subspace. Let $f:X\to Y$ be a
+nonconstant map of smooth connected projective curves, let
+$g=g(X)\ge2$ and write $R_f$ for its ramification divisor. The
+inclusion $f^*\omega_Y\hookrightarrow\omega_X$ identifies
+\[
+ D_f=H^0(X,\omega_X\otimes f^*\omega_Y)
+      =H^0(X,\omega_X^{\otimes2}(-R_f))
+          \ \subseteq\ H^0(X,\omega_X^{\otimes2}).
+\]
+On $D_f$ there is a trace
+$\operatorname{Tr}_f:D_f\to H^0(Y,\omega_Y^{\otimes2})$.
+Apply the trace on canonical forms to the first factor and the
+projection formula to the second. On the unramified locus this is
+the sum of pullbacks by the inverse branches. The condition along
+$R_f$ ensures that this prescription gives regular forms on $Y$.
+
+\begin{lemma}[The equations dual to the tangent constraint]\label{gt:traces}
+Under Serre duality the annihilator of $\ker\rho_f$ in
+$H^0(X,\omega_X^{\otimes2})$ is $\ker\operatorname{Tr}_f\subset D_f$.
+For a list of maps it follows that
+\[
+ \dim\mathcal K(\mathbf f)=\sum_i\dim E(f_i)+\dim K(X)-
+ \dim\left(\sum_i
+  \operatorname{res}_{K(X)}\ker\operatorname{Tr}_{f_i}\right).
+\]
+Here the sum on the right is taken in the single space $K(X)^\vee$.
+\end{lemma}
+\begin{proof}
+Serre duality identifies the dual of $H^1(f^*T_Y)$ with $D_f$.
+The dual of pullback on $H^1(T_Y)$ is the trace just defined, and
+the dual of $df$ on $H^1(T_X)$ is the inclusion of $D_f$ into the
+quadratic differentials. Thus the image of $\rho_f^\vee$ is
+precisely the stated kernel. Restriction to $K(X)$ gives the rank
+of the combined constraints. Since $H^0(T_X)=0$, the vertical
+space splits as a direct sum.
+\end{proof}
+
+Even a large number of individual trace kernels can give few
+independent equations after restriction. The next step identifies
+the restriction explicitly and evaluates its rank for a single map.
+
+\section{The period differential for maps of curves}\label{gt:curves}
+\roadmap{For a finite map of smooth curves, how many first-order deformations of the map and its endpoints preserve all periods?}
+{Allow the branch points and ramification indices to vary. The normal sheaf gives the tangent dimension of the map, and the hyperelliptic involution separates the tangent directions that the periods miss. For a rational target the calculation depends on whether the map factors through the hyperelliptic pencil.}
+
+Let $f:X\to Y$ be a nonconstant morphism of smooth connected
+projective curves. Put $g=g(X)\ge2$, $h=g(Y)$, $d=\deg f$ and
+$r=\deg R_f$. On curves the only varying filtration is in degree one.
+We allow every deformation of the morphism. For instance, one
+ramification point may split into several on a nearby curve.
+
+\subsection{The local space of maps}
+We first determine the dimension before imposing the period
+conditions. The natural parameter for motion of a map with target
+fixed and source allowed to move is its normal sheaf
+\[
+        0\longrightarrow T_X\xrightarrow{df}f^*T_Y
+          \longrightarrow N_f\longrightarrow0 .
+\]
+At a point of index $m$ the differential is multiplication by
+a unit times $z^{m-1}$ in a local parameter $z$. Hence $N_f$ has
+length $r$ and $H^1(N_f)=0$.
+
+\begin{lemma}\label{gt:cursmooth}
+The marked deformation germ $\mathcal D(f)$ is smooth of dimension
+$3h-3+r$. Its tangent space fits into a natural exact sequence
+\[
+ 0\longrightarrow H^0(N_f)/H^0(T_Y)\longrightarrow
+ T_{\rm arr}(f)\longrightarrow H^1(T_Y)\longrightarrow0.
+\]
+Here $H^0(T_Y)$ maps by pullback followed by reduction modulo $df$.
+\end{lemma}
+\begin{proof}
+With the target fixed and its coordinates retained, two local
+corrections to $f$ that differ by a change of source coordinates
+have the same image in $N_f$. Conversely a global section of
+$N_f$ lifts locally to $f^*T_Y$. Differences of the lifts determine
+unique source transition fields since $df$ is injective as a map
+of sheaves. These fields satisfy the cocycle condition. This
+identifies the tangent space for the fixed target with $H^0(N_f)$.
+Allowing changes of target coordinates removes $H^0(T_Y)$, which
+injects since $f$ is surjective and $H^0(T_X)=0$. Finally the map
+$H^1(T_X)\to H^1(f^*T_Y)$ is surjective. Proposition~\ref{tor:kernel}
+therefore allows every first-order deformation of $Y$.
+
+The same surjection proves formal smoothness. Over a small
+extension with kernel $J$ choose lifts of both curves, possible
+because the second cohomology of each tangent sheaf vanishes.
+Local lifts of the map exist by smoothness of the target. Their
+differences define a class in $H^1(f^*T_Y)\otimes J$. Changing the
+lift of $X$ by a class of $H^1(T_X)\otimes J$ changes this obstruction
+by its image under $df$, so one can kill it and glue. Taking
+dimensions in the sequence now gives $r-\chi(T_Y)=r+3h-3$.
+
+For clarity, an analytic germ representing these calculations
+can be obtained from the relative Hom scheme of universal local
+families of curves, as in \cite[Theorem~6.6]{cor:nitsure}.
+For genus at least two one can use a full level structure to take
+a local chart with the specified marking. In genus one, choose
+a local section of the source family and make its image the
+origin on the target, using a chart for pointed elliptic curves.
+In genus zero choose three source sections with distinct images
+and normalize the images to $0,1,\infty$ in coordinates fixed on
+the central target. These prescriptions also remove the translations
+or projective changes of coordinates over an Artin base. They
+add no moduli. The resulting germs have no infinitesimal
+automorphisms of the marked diagram, and formal smoothness gives
+analytic smoothness.
+\end{proof}
+
+For a list of maps the germ $\mathcal D(\mathbf f)$ is the fibre
+product of these germs over the marked germ $\operatorname{Def}(X)$.
+There is no automatic smoothness assertion for this fibre product.
+
+\subsection{The sign missed by the periods}
+We next identify the subspace $K(X)$ that appears in
+Proposition~\ref{gt:constraints}. As in \cite[Theorem~4.3]{tor:landinf},
+the dual of the weight-one period differential is the multiplication map
+\[
+ \operatorname{Sym}^2 H^0(X,\omega_X)
+       \longrightarrow H^0(X,\omega_X^{\otimes2}).
+\]
+Indeed the pairing with a tangent vector contracts one form with
+the vector and pairs the result with the other form by Serre
+duality. For a nonhyperelliptic curve this multiplication is
+surjective by Max Noether's theorem. We also recover this case
+from the immersion theorem in Section~\ref{gt:quotient}.
+
+For a hyperelliptic curve write $\pi:X\to\mathbb P^1$ for the
+double cover and $\iota$ for its involution. Superscripts $+$ and
+$-$ refer to its eigenspaces. The canonical bundle is
+$\pi^*\mathcal O(g-1)$ and the one-forms have sign $-$. Thus their
+products give all the invariant quadratic differentials. In fact
+$\pi_*\mathcal O_X=\mathcal O\oplus\mathcal O(-g-1)$ gives
+\[
+\begin{aligned}
+ H^0(\omega_X^{\otimes2})^+&=H^0(\mathbb P^1,\mathcal O(2g-2)),\\
+ H^0(\omega_X^{\otimes2})^-&=H^0(\mathbb P^1,\mathcal O(g-3)).
+\end{aligned}
+\]
+The two dimensions are $2g-1$ and $g-2$. By duality
+$K(X)=H^1(T_X)^-$, including the case $g=2$ when this space is
+zero. Compare the computation of the restricted differential
+in \cite[Proposition~3.1]{tor:land}. In Lemma~\ref{gt:traces},
+restriction now means projection of quadratic differentials to
+their minus part.
+
+A map to a curve of positive genus carries this sign to the target.
+For every $x\in X$ the divisors $x+\iota x$ are linearly equivalent.
+Their pushforwards $f(x)+f(\iota x)$ are linearly equivalent as
+well, by the norm of rational functions. These divisors vary and
+have no common point, since the two maps $f$ and $f\iota$ have
+finite fibres. If $h\ge2$ this gives the hyperelliptic pencil on $Y$.
+For $h=1$ it gives a degree-two pencil whose involution is
+$y\mapsto a-y$ in elliptic coordinates, with $a$ the common sum.
+In both cases there is a unique involution $\iota_Y$ satisfying
+\[
+                         f\iota=\iota_Y f .
+\]
+Uniqueness follows from surjectivity. We can therefore act on the
+whole marked deformation problem by changing both markings.
+
+\subsection{The exact dimension for one map}
+We now compute the rank of the period differential without having
+to choose bases for the trace kernels. The positive-genus case
+requires the action on the ramification sheaf. For pencils we will
+instead lift the entire invariant tangent space of $X$.
+
+\begin{theorem}[Moving endpoints and unrestricted branching]\label{gt:hurwitz}
+Write $k(f)=\dim\mathcal K(f)$. If $X$ is nonhyperelliptic, then
+\[
+ k(f)=
+ \begin{cases}
+       0 & h\ge1,\\
+       h^0(X,f^*T_{\mathbb P^1})-3 & h=0.
+ \end{cases}
+\]
+If $X$ is hyperelliptic, then
+\[
+ k(f)=
+ \begin{cases}
+       h-2+\dfrac r2=g-2-(d-1)(h-1) & h\ge1,\\[4pt]
+       2d-4 & h=0.
+ \end{cases}
+\]
+In particular, for a hyperelliptic source and $h\ge2$ the period
+differential of the map is injective exactly when $h=2$ and $f$
+is étale. For $h=1$ it is injective exactly when $g=2$, and for
+$h=0$ exactly when $d=2$.
+\end{theorem}
+\begin{proof}
+If $h\ge2$, negativity gives $H^0(f^*T_Y)=0$. For $h=1$ every
+section of the trivial line bundle $f^*T_Y$ comes from $Y$.
+Thus $E(f)=0$ in both cases. For $Y=\mathbb P^1$ the changes
+of coordinates have dimension three. This proves the assertion
+for nonhyperelliptic $X$ by Proposition~\ref{gt:constraints}.
+
+Suppose now that $X$ is hyperelliptic and $h\ge1$. The projection
+of $T_{\rm arr}(f)$ to $H^1(T_X)$ is injective and equivariant for
+the simultaneous involution. Its minus subspace is exactly the
+period kernel. Consider the sequence of Lemma~\ref{gt:cursmooth}.
+Over a pair of ramification points exchanged by $\iota$, the two
+local summands of $H^0(N_f)$ contribute equally to the two signs.
+At a fixed point choose local coordinates in which the two
+involutions act by negation. The map is odd, hence its index $m$
+is odd. Locally $N_f$ is freely generated over $\mathbb C[z]/(z^{m-1})$
+by the target coordinate field. This generator has sign $-$
+and successive powers of $z$ alternate the sign. Again the two
+dimensions agree. Consequently $\dim H^0(N_f)^-=r/2$.
+
+For $h\ge2$ the minus part of $H^1(T_Y)$ has dimension $h-2$
+and $H^0(T_Y)=0$. For $h=1$ the reflection negates the translation
+field and acts trivially on $H^1(T_Y)$, since it negates both
+$H^1(\mathcal O_Y)$ and the field. Thus in either case the
+contribution from the target is $h-2$. Taking the minus part is
+exact in characteristic zero. This gives the first formula, with
+its second expression obtained from Riemann--Hurwitz.
+
+It remains to treat $Y=\mathbb P^1$. We claim that every invariant
+class of $H^1(T_X)$ lifts to the map. If $f$ factors through $\pi$,
+write $d=2l$. Use the simultaneous action $(\iota,\mathrm{id})$.
+Then $f^*T_Y=\pi^*\mathcal O(2l)$ with the pullback action, so
+$H^1(f^*T_Y)^+=H^1(\mathbb P^1,\mathcal O(2l))=0$. This proves
+the claim by equivariance of $df$. Otherwise $(\pi,f)$ is birational
+onto its image in $\mathbb P^1\times\mathbb P^1$. Indeed its degree
+divides two, and degree two would force factorization through
+$\pi$. The image has arithmetic genus $(2-1)(d-1)$, whence
+$g\le d-1$. Thus $\deg f^*T_Y=2d>2g-2$ and $H^1(f^*T_Y)=0$.
+
+In both cases the period rank is $2g-1$, the full rank available
+on the source. The dimension of the germ is
+$r-3=2g+2d-5$ by Lemma~\ref{gt:cursmooth}. Subtracting gives
+$2d-4$, as asserted.
+\end{proof}
+
+\begin{remark}
+A rational target in a list with hyperelliptic source is easy
+to test. If $f=\varphi\pi$ with $\deg\varphi=l>1$, the pullbacks
+of sections of $\mathcal O(2l)$ give more than three vector fields
+along $f$. If $f$ does not factor, the inequality $d\ge g+1$ gives
+$h^0(f^*T_Y)=2d+1-g>3$. Thus every such map of degree greater
+than two contributes a nonzero vertical summand to the kernel
+for the list. A degree-two pencil contributes none and by itself
+eliminates the entire source kernel. This explains why the more
+delicate question of combining constraints occurs for targets of
+positive genus.
+\end{remark}
+
+\section{The analytic germ of the period map}\label{gt:quotient}
+\roadmap{When the period differential of a curve diagram has a kernel, what is the local fibre as an analytic space?}
+{Assume all targets have positive genus, so a deformation of the maps is determined by its source if it exists. Restrict the Oort--Steenbrink immersion for the quotient by the sign of a level structure to this closed deformation germ. Exactness of invariants then determines the local ring of the fibre, even for a nonreduced diagram germ.}
+
+For a finite list of maps of curves with $g(X)\ge2$ write
+$D=\mathcal D(\mathbf f)$ for the marked germ at the given diagram.
+Continue to record the weight-one periods. We assume throughout
+this section that $g(Y_i)\ge1$ for all $i$. The list may be empty.
+
+\subsection{Restricting the Torelli immersion}
+We first explain why a statement on the moduli of the source
+can be restricted scheme-theoretically to $D$. The projection
+$D\to\operatorname{Def}(X)$ is a closed immersion of germs.
+Indeed it is injective on tangent spaces, since every $E(f_i)$
+vanishes and $H^0(T_X)=0$. The analytic criterion of
+Section~\ref{tor:local} applies even when the equations of the
+fibre product defining $D$ have nilpotents.
+
+For hyperelliptic $X$ let $\sigma$ be the change of marking of
+the diagram given by $\iota$ on $X$ and the involutions
+$\iota_{Y_i}$ constructed above. Then the immersion of germs is
+equivariant. Set $\sigma=1$ if $X$ is nonhyperelliptic.
+
+\begin{theorem}[The quotient and its central fibre]\label{gt:square}
+The marked period map of the diagram is the quotient
+$D\to D/\langle\sigma\rangle$ followed by a closed immersion
+of germs. The same holds for the source periods alone. The
+analytic local ring of the fibre through the marked diagram is
+\[
+       \mathbb C\oplus \mathcal K(\mathbf f)^\vee,\qquad
+                    (\mathcal K(\mathbf f)^\vee)^2=0 .
+\]
+Its length is $1+\dim\mathcal K(\mathbf f)$. If $D$ is smooth
+and $k=\dim\mathcal K(\mathbf f)$, there are local coordinates
+$(u,v)$ on $D$ with $v=(v_1,\ldots,v_k)$ in which the quotient
+map, in generators of its image ring, is
+\[
+                (u,v)\longmapsto (u,(v_a v_b)_{1\le a\le b\le k}).
+\]
+\end{theorem}
+\begin{proof}
+We specify the local Torelli input. Take full symplectic level
+$N\ge3$. The Torelli map from the fine space of curves of genus
+$g\ge2$ with level to the corresponding space of principally
+polarized abelian varieties factors through the quotient by
+changing the sign of the level. The induced map from this
+quotient is an immersion by \cite[Theorem~3.1]{gt:os}. See also
+\cite[Theorem~2.4 and Lemma~2.5]{gt:ric} for this precise form
+and the passage from level structures to deformation germs.
+Over $\mathbb C$ the period domain of marked principally polarized
+abelian varieties is locally a chart for the level space. The
+source level space likewise gives the marked curve germ since
+adding the level is étale over the moduli stack.
+
+Here is the local effect of the sign. We may take $N$ so large
+that an automorphism of this particular curve acting by $-1$
+modulo $N$ already acts by $-1$ on integral first homology.
+There are only finitely many automorphisms. An automorphism
+acting by $-1$ fixes the canonical image pointwise, since the
+action on forms is scalar. For a nonhyperelliptic curve the
+canonical map is an embedding, so no such automorphism exists.
+For a hyperelliptic curve it must be the deck involution of
+the canonical double cover, which indeed has this action.
+Thus in the former case the sign interchanges two distinct
+level points and the quotient is locally an isomorphism there.
+In the latter case the local action is change of marking by
+$\iota$. This also covers genus two, where the induced action
+on the deformation germ is trivial.
+
+Apply this description to the closed immersion
+$D\hookrightarrow\operatorname{Def}(X)$. For a surjection of local
+analytic algebras equivariant for an involution, averaging any
+lift of an invariant element gives an invariant lift. Hence
+$D/\langle\sigma\rangle$ embeds as a closed subgerm of the
+corresponding quotient of the source germ. Its source periods
+already give a closed immersion. Each target involution acts
+by $-1$ on first cohomology, so each further filtration is
+unchanged under $\sigma$. Adding these invariant functions to
+the source period map preserves the immersion of the quotient.
+
+Let $R$ be the local ring of $D$ with maximal ideal $\mathfrak m$.
+The fibre has ring $R/(\mathfrak m^\sigma R)$, where
+$\mathfrak m^\sigma$ denotes the invariant elements in $\mathfrak m$.
+Every product of two elements of $\mathfrak m$ belongs to this ideal.
+To see this, split each into its two signs. An invariant factor
+already lies in the ideal, and the product of two odd factors is
+invariant. The maximal ideal of the fibre therefore has square
+zero. Its dual is the tangent space to the fibre, which is exactly
+$\mathcal K(\mathbf f)$. This proves the ring description.
+
+For a smooth $D$ lift a basis of each sign in the cotangent space
+and average the lifts with the appropriate sign. These functions
+give coordinates by the inverse function theorem. The invariant
+convergent series are generated as an analytic algebra by $u$ and
+the pairwise products of the odd coordinates. For instance one may
+separate terms according to the parities of all their exponents,
+and factor the finitely many possible even-size squarefree products
+into pairs.
+\end{proof}
+
+\begin{example}[A branch point of the marked period map]
+An étale map from a hyperelliptic curve to a curve of genus three
+has a smooth six-dimensional germ by Lemma~\ref{gt:cursmooth}.
+Theorem~\ref{gt:hurwitz} gives one missing direction. The local
+formula is $(u,v)\mapsto(u,v^2)$ with five coordinates in $u$.
+The marked fibre at the centre has length two, although its
+underlying space is a single point. Already the identity of a
+hyperelliptic genus-three curve illustrates the distinction.
+The sign here describes the local map with markings. Other
+automorphisms enter when one passes to coarse moduli.
+\end{example}
+
+\section{Several étale maps with the same source}\label{gt:etale}
+\roadmap{How can one recover the deformation germ and the period kernel of a whole diagram of étale maps of curves?}
+{Use a common universal cover and generate a group from the deck groups of the targets. A surviving tangent vector gives an invariant quadratic differential and forces discreteness. For a discrete group, lift the diagram to one finite cover and count invariant differentials on two quotient curves.}
+
+From now until the end of Section~\ref{gt:testing}, suppose the
+maps $f_i:X\to Y_i$ are finite étale and the curves have genus
+at least two. A common finite Galois cover of all the maps is
+useful, but its existence requires proof. We first give the
+argument that becomes available once such a cover is found.
+
+\subsection{Lifting all deck actions at once}
+This step works in arbitrary dimension. The issue is whether
+relations between deck transformations from different maps
+continue to hold in a deformation. Vanishing of vector fields on
+the covering variety ensures uniqueness across each infinitesimal
+extension.
+
+\begin{proposition}[Deformations from a common finite cover]\label{gt:common}
+Let a finite group $G$ act on a smooth connected projective variety
+$W$ with $H^0(W,T_W)=0$. Suppose $G$ is generated by subgroups
+$G_i$ containing a common subgroup $G_0$ and that each $G_i$
+acts freely. Consider the diagram
+\[
+                 W/G_0\longrightarrow W/G_i\qquad (i\in I).
+\]
+Its marked deformation functor is the functor of deformations of
+$W$ with its given $G$-action. Equivalently it is the fixed locus
+of $G$ on the marked deformation functor of $W$. No freeness is
+required of the generated action on $W$.
+\end{proposition}
+\begin{proof}
+Start with a deformation of the diagram over a local Artin
+$\mathbb C$-algebra. The cover $W\to W/G_0$ lifts uniquely up
+to unique marked isomorphism by nilpotent invariance of finite
+étale covers \cite[Tag~0BQB]{gen:stacks}. Each deformed arrow
+is still finite étale. Indeed it is proper and quasi-finite,
+and étaleness follows by the fibrewise criterion since source
+and target are flat over the Artin base. Composing gives a
+finite étale lift of each cover $W\to W/G_i$. All its deck
+transformations lift by the same equivalence of categories.
+
+The resulting actions agree on $G_0$. More generally, a word
+in the lifted generators representing a relation restricts to
+the identity on $W$. Any automorphism of a deformation of $W$
+with this property is the identity. Induct over small extensions
+with kernel $J$, observing that a difference from the identity at
+one step lies in $H^0(T_W)\otimes J=0$. Hence the lifts satisfy
+all the relations of $G$. The quotients recover the given objects
+and arrows, since the finite étale torsor identities can be
+checked on the central fibre.
+
+Conversely a lift of the $G$-action gives the arrows by taking
+the indicated free quotients. These quotients exist locally by
+étale descent, or by taking finite quotients of the analytic
+deformations. The constructions are inverse on marked objects
+and their isomorphisms. Finally a marked deformation class fixed
+by every element of $G$ admits a lift of each element by the
+definition of change of marking. The same uniqueness argument
+forces all the group laws. This proves the statement about the
+fixed locus.
+\end{proof}
+
+For a curve $W$ of genus at least two its marked deformation
+germ is smooth. The fixed germ of a finite group on it is smooth
+as well. Indeed choose local coordinates with prescribed linear
+terms and average the coordinate map equivariantly over the group.
+Its differential stays invertible and the action becomes linear.
+In particular, formal smoothness obtained from
+Proposition~\ref{gt:common} implies smoothness of the analytic
+diagram germ. Its tangent space is $H^1(W,T_W)^G$.
+
+\subsection{When a common finite cover exists}
+We now construct the group intrinsic to the diagram. Uniformize
+$X$ by the upper half-plane $\mathbb H$ and denote its deck group
+by $\Gamma_0$. The composite $\mathbb H\to X\to Y_i$ is the
+universal cover of $Y_i$, with deck group $\Gamma_i$ containing
+$\Gamma_0$. Put
+\[
+             \Gamma=\langle\Gamma_0,\Gamma_i\ (i\in I)\rangle
+                           \subset\operatorname{PSL}_2(\mathbb R).
+\]
+A change of uniformization conjugates all the groups together.
+
+\begin{lemma}[A nonzero tangent forces discreteness]\label{gt:discrete}
+If $\Gamma$ is nondiscrete, the marked diagram germ is a reduced
+point. If it is discrete, $[\Gamma:\Gamma_0]$ is finite and the
+diagram comes from Proposition~\ref{gt:common}.
+\end{lemma}
+\begin{proof}
+By étaleness and Proposition~\ref{tor:kernel} the tangent space of
+the diagram, viewed in $H^1(T_X)$, is the intersection of the
+images of $H^1(T_{Y_i})$ under pullback. The same simultaneous
+cocycle argument as in Proposition~\ref{gt:constraints} gives
+sufficiency. On a compact hyperbolic curve the metric
+$\rho^2|dz|^2$ of curvature $-1$ gives an antilinear identification
+\[
+       \phi\,dz^2\longmapsto
+       [\,\overline\phi\,\rho^{-2}d\overline z\otimes\partial_z\,]
+       \quad\text{from }H^0(\omega^{\otimes2})\text{ to }H^1(T).
+\]
+The displayed tensor is intrinsic and defines a Dolbeault class.
+Pairing it with the original quadratic differential integrates
+its pointwise squared norm up to a fixed nonzero factor. Thus
+the map is injective and by Serre duality it is bijective. It
+commutes with pullback by finite étale maps, which are local
+isometries. The tangent space therefore corresponds exactly to
+the holomorphic quadratic differentials on $\mathbb H$ invariant
+under $\Gamma$.
+
+Any nonzero such differential has a zero, since it descends to
+$X$ where the quadratic canonical bundle has degree $4g-4>0$.
+Let $z_0$ be a zero of order $m$. Elements of $\Gamma$ sufficiently
+close to the identity must fix $z_0$, because the zeros are
+isolated. Comparing leading terms shows that their derivatives
+there are $(m+2)$-th roots of unity. Close enough to the identity
+the derivative is one, and an automorphism of the disc fixing
+an interior point with derivative one is the identity. Thus a
+nonzero tangent vector forces discreteness. If the tangent space
+vanishes, Nakayama's lemma makes the local ring $\mathbb C$.
+
+If $\Gamma$ is discrete, take a compact set whose $\Gamma_0$-translates
+cover $\mathbb H$. The $\Gamma$-orbit of a point with trivial
+stabilizer meets it in only finitely many points by proper
+discontinuity. Each coset $\Gamma_0\gamma$ supplies one of
+these points, so the index is finite. Intersecting the finitely
+many conjugates of $\Gamma_0$ in $\Gamma$ gives a normal
+finite-index subgroup $\Pi\subseteq\Gamma_0$. Set
+\[
+ W=\mathbb H/\Pi,\qquad G=\Gamma/\Pi,\qquad
+ G_j=\Gamma_j/\Pi\quad(j=0\text{ or }j\in I).
+\]
+Then $W$ is a compact smooth curve, and each $G_j$ acts freely
+because $\Gamma_j$ is torsion-free. The desired diagram is
+obtained by the stated quotients. For an empty list one simply
+takes $W=X$ and the trivial group.
+\end{proof}
+
+This criterion also detects a common quotient curve. In the
+discrete case every $Y_i$ maps finitely to $\mathbb H/\Gamma$
+and the composites from $X$ agree. Conversely such a common
+nonconstant composite, pulled back to $\mathbb H$, is invariant
+under $\Gamma$. Around any point where it is locally injective,
+every element sufficiently close to the identity must act as
+the identity on a smaller disc. This implies discreteness.
+For two maps compare the criterion for a correspondence to
+have a core in \cite[Lemma~4.2]{cor:krish}.
+Here the tangent computation also covers a finite list and
+distinguishes a rigid quotient from a moving one.
+
+\subsection{Two quotient curves determine the period kernel}
+Suppose $\Gamma$ is discrete. Write $B=\mathbb H/\Gamma$, a
+smooth compact curve of genus $b$, and let $P$ be the reduced
+divisor of points with nontrivial stabilizer upstairs. Denote
+its degree by $s$. The marked points of $P$ record the ramification
+of $W\to B$, although all arrows in the original diagram were
+étale.
+
+\begin{theorem}[Dimension from the generated group]\label{gt:orbifold}
+Every marked diagram germ under consideration is smooth.
+In the discrete case it has dimension $t=3b-3+s$. If $X$ is
+nonhyperelliptic its period map is an immersion. If $X$ is
+hyperelliptic, lift $\iota$ to an automorphism $j$ of $\mathbb H$
+and set $\Gamma^+=\langle\Gamma,j\rangle$. This is a discrete
+group of index at most two over $\Gamma$. Its quotient $B^+$
+has genus zero. Write $s^+$ for its number of points with
+nontrivial stabilizer upstairs. Then
+\[
+ \operatorname{rank}(d\mathrm{Per}_{\mathbf f})=s^+-3,\qquad
+ \dim\mathcal K(\mathbf f)=3b+s-s^+ .
+\]
+In particular the local ring of the central period fibre has
+length $1+3b+s-s^+$ in the hyperelliptic discrete case.
+\end{theorem}
+\begin{proof}
+Smoothness follows from Lemma~\ref{gt:discrete} and
+Proposition~\ref{gt:common}. In the discrete case the dual
+tangent space is $H^0(W,\omega_W^{\otimes2})^G$, by Serre
+duality and averaging. It identifies with
+$H^0(B,\omega_B^{\otimes2}(P))$. Indeed near a point of
+stabilizer order $m$ the quotient has local expression $x=z^m$.
+A monomial $z^a dz^2$ is invariant precisely when $m$ divides
+$a+2$. For $m\ge2$ the lowest allowed exponent $m-2$ gives a
+nonzero multiple of $dx^2/x$, and subsequent allowed exponents
+give regular terms. This proves the assertion at every branch
+point. Riemann--Hurwitz for $W\to B$ shows
+\[
+        2b-2+\sum_{x\in P}(1-1/m_x)>0 ,
+\]
+so $2b-2+s>0$. Duality and Riemann--Roch give dimension
+$3b-3+s$.
+
+Only the hyperelliptic case remains, by
+Theorem~\ref{gt:square}. Since $f_i\iota=\iota_{Y_i}f_i$, the
+lift $j$ normalizes every $\Gamma_i$ as well as $\Gamma_0$.
+Also $j^2\in\Gamma_0$. This proves the index and discreteness
+assertions, and changing the lift does not change $\Gamma^+$.
+The quotient map from $X$ to $B^+$ factors through
+$X/\langle\iota\rangle=\mathbb P^1$, so $B^+$ has genus zero.
+
+Choose $\Pi$ normal in $\Gamma^+$ by taking the core of
+$\Gamma_0$ there. With this choice $j$ acts on $W$ and induces
+the simultaneous involution on the diagram. Its invariant
+tangent subspace is $H^1(W,T_W)^{\Gamma^+/\Pi}$, of dimension
+$s^+-3$ by the same computation on $B^+$. Equivalently, one
+can take the $j$-invariants of the quadratic differentials in
+Lemma~\ref{gt:discrete}. The complementary minus space is the
+period kernel by Theorem~\ref{gt:square}. Taking dimensions and
+then using the fibre ring there proves the formulas.
+\end{proof}
+
+If $\Gamma$ itself is torsion-free, $X\to B$ is étale and $B$
+has genus $b\ge2$. The diagram then has the same deformation
+space in the source as this single map. Both tangent spaces
+are given by $\Gamma$-invariance and both germs are smooth,
+with the germ of the common quotient mapping into that of
+the diagram by lifting the intermediate étale covers. In this
+case the hyperelliptic defect reduces to $b-2$, as in
+Theorem~\ref{gt:hurwitz}. In contrast, when $j$ belongs to
+$\Gamma$, the two quotient groups coincide and the defect is
+zero even if the germ has positive dimension.
+
+\section{How many arrows are needed?}\label{gt:testing}
+\roadmap{Can a bounded sublist of étale maps of curves impose all the constraints of a finite diagram?}
+{Keep the genus of the source fixed and measure each new constraint by the index of the enlarged deck group. Riemann--Hurwitz bounds that index as long as a deformation survives. To test the dependence on genus, construct a family of diagrams from cyclic isogenies of elliptic curves in which the relevant index is a least common multiple.}
+
+We continue with étale maps of curves of genus at least two. The
+germ of any sublist is a smooth closed subgerm of
+$\operatorname{Def}(X)$. A sublist can therefore be tested by
+its full tangent space, which is often larger than its period
+kernel.
+
+\subsection{An index bound while the diagram moves}
+To see why the number of necessary constraints grows slowly,
+start from $X$ alone and add only maps that strictly shrink the
+current germ. We bound the number of possible enlargements of the
+generated group up to the last such step.
+
+\begin{theorem}[A logarithmic bound for a fixed source]\label{gt:log}
+For a fixed source of genus $g\ge2$, every finite list of finite
+étale maps to curves of genus at least two contains a sublist of
+at most
+\[
+                   1+\left\lfloor\log_2(12(g-1))\right\rfloor
+\]
+maps with the same marked deformation germ inside
+$\operatorname{Def}(X)$. In particular the period kernels and
+the central period fibres agree under the forgetful map.
+\end{theorem}
+\begin{proof}
+While the current tangent space is larger than that of the
+full list, choose one map decreasing it. This is possible by
+the intersection description of Lemma~\ref{gt:discrete}.
+When equality holds, the immersion of the full germ in the
+current germ has an isomorphism on tangent spaces. Both are
+smooth, so the germs agree. Their source periods agree under
+this identification. The assertion about the central fibres
+then follows from Theorem~\ref{gt:square}, or directly from
+the common sign action on the embedded germs.
+
+Write $\Gamma^{(a)}$ for the group after $a$ choices, starting
+at $\Gamma^{(0)}=\Gamma_0$. Each choice strictly enlarges it,
+since equality would leave the space of invariant quadratic
+differentials unchanged. Before the last choice the tangent
+space is positive-dimensional. The group is then discrete,
+and its quotient satisfies $3b-3+s>0$. Put
+\[
+       \delta=2b-2+\sum_{x\in P}(1-1/m_x).
+\]
+We claim $\delta\ge1/6$. This is immediate for $b\ge2$. For
+$b=1$ there must be a branch point and $\delta\ge1/2$. For
+$b=0$ there are at least four branch points. Five or more give
+$\delta\ge1/2$. With four, strict positivity excludes four
+indices equal to two, so at least one index is three or more.
+This gives $1/6$.
+
+Riemann--Hurwitz on a common normal cover as above gives
+\[
+ 2g-2=[\Gamma^{(a)}:\Gamma_0]\,\delta .
+\]
+Every previous strict inclusion contributes an index of at least
+two. Thus $2^a\le12(g-1)$ as long as another choice is required.
+The final choice can leave no tangent vector at all, which explains
+the extra one in the bound.
+\end{proof}
+
+\begin{example}[Sharp leading coefficient for the entire germ]\label{gt:sharp}
+For $a\ge3$ put $b=\lceil a/2\rceil$ and choose a curve $B$ of
+genus $b$. Reduction of its first homology modulo two admits a
+surjection onto $G=(\mathbb Z/2)^a$. The associated connected
+étale Galois cover $X\to B$ has genus $g=1+2^a(b-1)$. Choose
+the $a$ double covers from $X$ obtained by quotienting by the
+individual basis involutions. A sublist of $j$ of them generates
+a free action of a subgroup of order $2^j$. By
+Proposition~\ref{gt:common} its deformation germ is the marked
+deformation germ of the quotient by this subgroup, of dimension
+$3(g-1)/2^j$. Every omission thus changes the dimension. Since
+$a/\log_2(g-1)\to1$, the leading coefficient of the logarithm
+in Theorem~\ref{gt:log} is best possible for preservation of the
+entire germ.
+\end{example}
+
+\subsection{Lists with no redundant arrow}
+A different issue arises if one allows the genus to grow. We
+construct diagrams in which even the weaker requirement of
+preserving injectivity of the period differential needs every
+arrow. In the construction the normal covering group has a cyclic
+subgroup and an involution acting on it by inversion.
+
+\begin{theorem}[A least common multiple formula]\label{gt:lcm}
+For each integer $n\ge2$ there is a hyperelliptic curve $X$
+of genus $1+n$ and, for every divisor $d$ of $n$, an étale map
+$f_d:X\to X_d$ of degree $d$ to a hyperelliptic curve of genus
+$1+n/d$. For any list of these maps put
+$l=\operatorname{lcm}(d_1,\ldots,d_a)$, with $l=1$ for an empty
+list. Then
+\[
+         \dim\mathcal D(\mathbf f)=3n/l,\qquad
+         \dim\mathcal K(\mathbf f)=n/l-1 .
+\]
+Consequently no absolute bound on the number of necessary
+maps is possible, even when each selected map has prime degree.
+\end{theorem}
+\begin{proof}
+Take a cyclic isogeny $E'\to E$ of elliptic curves of degree
+$n$, with translation group $C_n$. The composite
+$E'\to E\to E/\{\pm1\}=\mathbb P^1$ is Galois with group
+$G=C_n\rtimes H$, where $H$ is generated by inversion on $E'$.
+Its four branch values have all inertia groups of order two.
+Let $Y\to\mathbb P^1$ be a double cover ramified at these four
+values and two further distinct points, so $Y$ has genus two.
+
+Normalize $Y\times_{\mathbb P^1} E'$ to obtain $W$. This is
+connected because the pulled-back quadratic extension of the
+function field of $E'$ is ramified over the two extra points.
+Thus the two original function fields are linearly disjoint
+over $\mathbb C(\mathbb P^1)$ and $W\to Y$ is Galois of degree
+$2n$ with group $G$. It is étale. Over the four common branch
+values the local equation before normalization is $u^2=v^2$,
+whose two normalized branches map isomorphically to the $u$-disc.
+Elsewhere étaleness follows by base change from $E'\to\mathbb P^1$.
+For the use of elliptic covers and cancellation of ramification
+in related constructions see \cite[proof of Corollary~2.5]{gt:bt}.
+
+Write $C_d\subset C_n$ for the subgroup of order $d$ and put
+\[
+             X=W/H,\qquad X_d=W/(C_d\rtimes H).
+\]
+All these groups act freely on $W$. In particular $X_1=X$ and
+$X_n=Y$. Riemann--Hurwitz gives the asserted genera and degrees.
+The double cover $W\to E'$ descends to a double cover
+\[
+                X_d\longrightarrow (E'/C_d)/\{\pm1\}=\mathbb P^1.
+\]
+Indeed the action on $E'$ is faithful and the two quotient maps
+by $C_d\rtimes H$ have the same degree. This proves
+hyperellipticity.
+
+The subgroups $C_{d_i}\rtimes H$ together with $H$ generate
+$C_l\rtimes H$. Proposition~\ref{gt:common} identifies the
+diagram germ with the fixed germ for that group on $W$, exactly
+the one obtained from the single arrow $f_l$. The identification
+commutes with projection to the marked source because it always
+uses the quotient $W/H$. The two dimensions now follow from
+Lemma~\ref{gt:cursmooth} and Theorem~\ref{gt:hurwitz}. For
+the empty list the same formulas are the ordinary dimension and
+period defect of $X$.
+
+Finally take $n$ to be a product of any prescribed number of
+distinct primes and select one $f_d$ for each of those primes.
+The full list has zero kernel. Omitting even one map makes
+$l<n$ and the kernel positive-dimensional. The full germ
+still has dimension three.
+\end{proof}
+
+Example~\ref{gt:sharp} is sharp for preservation of the entire
+germ, whereas Theorem~\ref{gt:lcm} concerns the period kernel.
+For the latter problem the construction gives unboundedness
+but does not settle the optimal order in the genus.
+
+\section{A finite test in arbitrary dimension}\label{gt:index}
+\roadmap{On a smooth variety of general type, can a short list of finite étale maps impose the same deformation conditions to every order?}
+{Start with a common quotient of full dimension and lift the maps to one finite cover. Averaging over the deck groups shows which omitted actions can be restored uniquely, including when the source has vector fields. For a source of general type, intersections of pluricanonical systems test the quotient hypothesis and the canonical volume bounds the number of necessary maps.}
+
+There is a higher-dimensional version of the finite test, provided
+one can find a common quotient of full dimension. We will give
+an intrinsic test for that hypothesis and a short witness when
+it fails. Nothing here requires a minimal source or unobstructed
+deformations.
+
+\subsection{The intersection of the target fields}
+Take a finite list of finite étale maps $f_i:X\to Y_i$ of smooth
+connected projective $n$-folds, $n\ge1$. For the moment we impose
+no condition on the canonical bundle. Put
+\[
+          L=\bigcap_i f_i^*\mathbb C(Y_i)\subseteq\mathbb C(X).
+\]
+For an empty list use $\mathbb C(X)$. Choose the analytic
+universal cover $U\to X$, with deck group $\Gamma_0$. The deck
+groups $\Gamma_i$ of the composite universal covers $U\to Y_i$
+contain $\Gamma_0$. Let $\Gamma$ be generated by these groups and
+$\Gamma_0$. We test finite index directly, without assuming any
+uniformization or any properness of the generated action.
+
+\begin{lemma}\label{gt:fieldindex}
+The following are equivalent.
+\begin{enumerate}
+\item The field $L$ has transcendence degree $n$.
+\item The group $\Gamma_0$ has finite index in $\Gamma$.
+\item The diagram is obtained from a smooth connected projective
+finite étale cover $W\to X$ and a finite group $G$ of automorphisms
+of $W$ as in Proposition~\ref{gt:common}, apart from the condition
+on vector fields.
+\end{enumerate}
+When these conditions hold, one may choose $G$ generated by the
+deck groups $G_i$ over $Y_i$ and $G_0$ over $X$. Then
+\[
+       L=\mathbb C(W)^G,\qquad
+       [\mathbb C(X):L]=[G:G_0]=[\Gamma:\Gamma_0].
+\]
+In particular $X$ and the $Y_i$ admit actual finite maps to the
+common normal projective quotient $W/G$.
+\end{lemma}
+\begin{proof}
+If the first condition holds, choose $n$ algebraically independent
+elements of $L$. Together they define a generically finite rational
+map $h:X\dashrightarrow\mathbb P^n$ factoring rationally through
+each $Y_i$. Its pullback to $U$ is $\Gamma$-invariant as a
+meromorphic map. There is a dense open subset $V\subset X$
+where $h$ is regular, locally biholomorphic and has finite fibres
+on $V$. Choose $u\in U$ such that every $\gamma u$, $\gamma\in
+\Gamma$, lies above $V$. This is possible by the Baire theorem
+because $\Gamma$ is countable and each translated inverse image
+of $V$ is open dense. The stabilizer of $u$ in $\Gamma$ is trivial.
+An element fixing it must preserve a locally injective map, hence
+is the identity on a neighbourhood and then on $U$. Consequently
+distinct cosets $\Gamma_0\gamma$ yield distinct images of
+$\gamma u$ in $X$. These images lie in one finite fibre on $V$,
+giving finite index.
+
+Under the second condition let $\Pi$ be the core of $\Gamma_0$
+in $\Gamma$. The manifold $W=U/\Pi$ is a finite étale cover of
+$X$, hence algebraic and projective. The group $G=\Gamma/\Pi$
+acts faithfully on it. Its subgroups $G_j=\Gamma_j/\Pi$ act
+freely and give the stated quotients. Their invariant subfields
+in $\mathbb C(W)$ intersect in the invariants of the group they
+generate. This proves the field and index formulas. Conversely,
+any presentation in the third condition supplies the common
+subfield $\mathbb C(W)^G$ of full transcendence degree. Taking
+the subgroup generated by the given deck groups gives the same
+intersection description. The empty list uses the trivial
+presentation.
+\end{proof}
+
+\subsection{Tangent spaces in the presence of vector fields}
+The finite presentation of Lemma~\ref{gt:fieldindex} also has
+a first-order application when $W$ has vector fields. In this
+case lifts of relations between different deck groups need
+not be unique. One can nevertheless compute the exact tangent
+kernel using only the original actions on cohomology.
+
+\begin{proposition}\label{gt:vectors}
+Assume the equivalent conditions of Lemma~\ref{gt:fieldindex}.
+Write $B=H^0(W,T_W)^{G_0}$, $B_i=H^0(W,T_W)^{G_i}\subseteq B$
+and view $H^1(X,T_X)$ inside $H^1(W,T_W)$ by pullback. Then
+\[
+ \begin{aligned}
+ \dim\mathcal K(\mathbf f)={}&
+     \sum_i\operatorname{codim}_{B}B_i
+      -\operatorname{codim}_{B}H^0(W,T_W)^G\\
+      &+\dim\big(K(X)\cap H^1(W,T_W)^G\big).
+ \end{aligned}
+\]
+In particular, the vertical part of the kernel vanishes precisely
+when the annihilators $B_i^\perp\subseteq B^\vee$ form a direct
+sum in $B^\vee$.
+\end{proposition}
+\begin{proof}
+For a free finite group action the cohomology of the tangent
+bundle of the quotient identifies with the invariant part of
+the tangent cohomology upstairs, by étaleness and averaging.
+Identify $f_i^*T_{Y_i}$ with $T_X$ via $df_i$. The equation
+$\rho_i(\xi)=0$ says exactly that the image of $\xi$ on $W$ is
+$G_i$-invariant. Together the equations give $G$-invariance.
+In degree zero $E(\mathbf f)$ is the cokernel of
+$B\to\bigoplus_i B/B_i$ given by simultaneous reduction. Its
+kernel is the common invariant subspace $H^0(W,T_W)^G$.
+Apply Proposition~\ref{gt:constraints} and dualize the simultaneous
+reduction map to obtain the last assertion.
+\end{proof}
+
+For example, take an abelian surface $X=E_1\times E_2$ and the
+free involution $(x,y)\mapsto(x+t,-y)$, with $t$ a nonzero
+two-torsion point of $E_1$. Use two separately labelled copies
+of the same quotient map. Each individual vertical space
+vanishes by étaleness, since $df$ identifies the fields on $X$
+with the fields along $f$. For the pair, $B$ has dimension
+two and each $B_i$ is the same line. The vertical space has
+dimension one. A change of coordinates on the common source
+removes only the simultaneous motion of both maps.
+
+\subsection{Which maps can be restored to every order?}
+We now keep the finite-index assumption and remove any condition
+on vector fields or on Kodaira dimension. Suppose a sublist
+together with $G_0$ already generates $G$. A deformation of this
+sublist lifts the elements of $G$ as automorphisms of the cover
+by writing them as words. Their relations may fail. We must
+first correct the relations for a missing map and then decide
+whether the correction is unique.
+
+\begin{theorem}[A test with vector fields]\label{gt:restore}
+Use the notation of Proposition~\ref{gt:vectors} and put
+$D=[G:G_0]$. Let $J\subseteq I$ satisfy
+$\langle G_0,G_j\ (j\in J)\rangle=G$. Then the following hold.
+\begin{enumerate}
+\item Over every local Artin $\mathbb C$-algebra each marked
+deformation of the sublist extends to the full list.
+\item Forgetting the omitted maps is an equivalence of marked
+deformation groupoids over every such algebra if and only if
+$B_i=B$ for every omitted $i$. The kernel on tangent spaces has
+dimension $\sum_{i\notin J}\operatorname{codim}_B B_i$.
+\item There is a sublist inducing such an equivalence with at most
+\[
+               \lfloor\log_2 D\rfloor+\dim E(\mathbf f)
+\]
+maps. It has the same common field and the same period kernel.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let the coefficient algebra be $A$ with maximal ideal
+$\mathfrak m$. As in Proposition~\ref{gt:common}, lift $W\to X$
+uniquely as a marked finite étale cover of the deformed source.
+Write $W_A$ for its total space. We obtain an action of $G_0$
+and actions of all $G_j$ for $j\in J$ on $W_A$, agreeing on
+$G_0$. A missing arrow with group $G_i$ is recovered by choosing
+an action of $G_i$ on $W_A$ lifting its given action and agreeing
+with the specified $G_0$-action, then taking the quotient. The
+action is free because its reduction is free. The quotient
+exists even if the deformation is not supplied with a polarization.
+Every orbit on the projective central fibre lies in an affine
+open. Intersecting its finitely many translates gives an
+invariant affine open, and a nilpotent thickening of an affine
+scheme is affine. Thus the finite quotients glue. Conversely any
+extension of the diagram gives such an action by lifting the
+deck transformations of $W\to Y_i$. These constructions are
+inverse up to the unique marked isomorphism over the retained
+diagram, once the actions have been chosen.
+
+Let $P\subseteq\operatorname{Aut}_A(W_A)$ be the inverse image
+of $G$ under reduction. The word construction gives a surjection
+$P\to G$. Filter its kernel by the subgroups
+\[
+ N_a=\{\alpha\mid \alpha\equiv1\bmod\mathfrak m^a\},
+                      \qquad a\ge1 .
+\]
+They are normal in $P$, and $N_a=1$ for large $a$. Taking the
+difference from the identity modulo $\mathfrak m^{a+1}$ embeds
+each quotient
+\[
+ N_a/N_{a+1}\ \hookrightarrow\
+      H^0(W,T_W)\otimes_{\mathbb C}
+                        \mathfrak m^a/\mathfrak m^{a+1}
+\]
+additively and compatibly with conjugation. In particular the
+conjugation action factors through $G$.
+
+We need only that the image is a vector subspace. This does
+not require every vector field to lift. For $\alpha\in N_a$
+the underlying topological map is the identity. On the
+structure sheaf write $\alpha^*=1+u$, where $u$ raises the
+$\mathfrak m$-adic filtration by at least $a$. The finite sum
+$\sum_{r\ge0}\binom{t}{r}u^r$ defines an algebra automorphism for
+every $t\in\mathbb C$. Multiplicativity and the inverse formula
+with parameter $-t$ are polynomial identities following from
+integer powers. Its class in the quotient is $t$ times the
+original class, since $2a\ge a+1$. This proves the assertion.
+
+For a missing $i$ construct a section of $P\to G$ over $G_i$
+matching the given section over $G_0$. Induct up the quotients
+$P/N_a$, starting with $P/N_1=G$. At a step the kernel is the
+vector space $V_a=N_a/N_{a+1}$. Choose lifts $s_g$ of the
+previous section, using the prescribed lifts on $G_0$. The
+error $e(g,h)=s_gs_hs_{gh}^{-1}$ in $V_a$ satisfies the cocycle
+identity by associativity. Averaging that identity in the last
+variable gives
+\[
+ e(g,h)=b_g+g b_h-b_{gh},\qquad
+ b_g=|G_i|^{-1}\sum_{t\in G_i}e(g,t).
+\]
+Replacing $s_g$ by $(-b_g)s_g$ gives a homomorphism. On $G_0$
+two homomorphic lifts differ by a cocycle $c_g$ with
+$c_{gh}=c_g+g c_h$. Averaging in $h$ expresses it as $u-gu$
+for $u\in V_a$. Conjugation by an element of $V_a$ therefore
+restores the prescribed lifts on $G_0$. Induction constructs
+the required action. Each omitted map has its own target, so
+these choices can be made independently.
+
+If $B_i=B$, two lifts agreeing at the preceding stage and on
+$G_0$ differ by a cocycle $u-gu$ on $G_i$ with $u$ fixed by
+$G_0$. In the displayed embedding of $V_a$ every such element
+is fixed by $G_i$ as well. Thus the two lifts agree at this
+stage, proving uniqueness by induction. Any marked isomorphism
+of the retained diagram lifts uniquely on $W_A$ and transports
+the unique missing actions to one another. It descends uniquely
+on the missing targets. This proves the equivalence including
+isomorphisms and compatibility with change of coefficient algebra.
+
+For the converse, the tangent directions lost on forgetting
+have zero source class. The map on vertical spaces is surjective,
+as it is induced by projection on the summands defining
+$E(\mathbf f)$. Both lists generate the same $G$, so subtracting
+the vertical dimensions in Proposition~\ref{gt:vectors} gives
+exactly the claimed sum. A positive sum prevents equivalence
+already over the dual numbers.
+
+Finally choose subgroups successively, starting from $G_0$ and
+requiring a strict enlargement at each step until they generate
+$G$. Each step at least doubles the order, so this takes at most
+$\lfloor\log_2 D\rfloor$ maps. Add back all omitted maps with
+$B_i\ne B$. Their number is at most $\dim E(\mathbf f)$ by
+the kernel formula. The field assertion follows from generation
+and the period assertion from Proposition~\ref{gt:constraints}.
+\end{proof}
+
+The vector-field term is necessary. For $a\ge2$ labelled copies
+of the abelian surface quotient above, $D=2$ and
+$\dim E(\mathbf f)=a-1$. Every proper nonempty sublist loses
+a tangent direction, and the empty sublist loses the whole
+vertical space. Thus all $a$ arrows are necessary.
+
+\subsection{Finding the quotient in one pluricanonical degree}
+Assume now $X$ is of general type. Write $v=\operatorname{vol}(K_X)$.
+Choose $m_n$ as in Corollary~\ref{tor:pluri} by
+\cite[Theorem~1.1]{cor:hm}, and let $c_n$ be the bound for the
+order of the birational automorphism group divided by the
+canonical volume in \cite[Theorem~1.1]{gt:hmx}. Use the canonical
+identifications of the étale pullbacks of canonical bundles and
+form the subspaces
+\[
+       V_a=\bigcap_i f_i^*H^0(Y_i,aK_{Y_i})
+                           \subseteq H^0(X,aK_X).
+\]
+An empty intersection means the full space. The linear systems
+$V_a$ are additional geometric data. We make no assumption that
+ordinary cohomology determines them.
+
+\begin{theorem}[A bounded test for full-dimensional intersection]\label{gt:fieldpower}
+The field $L$ has transcendence degree $n$ if and only if some
+$V_{m_n j}$ with $1\le j\le\lfloor c_n v\rfloor$ defines a
+generically finite rational map onto its image. When this holds,
+put $D=[\mathbb C(X):L]$. Then
+\[
+      D\le c_n v,\qquad
+      \mathbb C\big(s/t\mid s,t\in V_{m_n D},\ t\ne0\big)=L .
+\]
+Thus a single degree in the indicated range recovers the entire
+common field.
+\end{theorem}
+\begin{proof}
+Every ratio of two sections in the same $V_a$ belongs to all
+the target fields, proving sufficiency. For necessity take $W$
+and $G$ from Lemma~\ref{gt:fieldindex} and put $p:W\to X$.
+The variety $W$ is of general type with
+\[
+       \operatorname{vol}(K_W)=|G_0|v .
+\]
+Indeed $K_W=p^*K_X$ and $p_*\mathcal O_W$ has rank $|G_0|$.
+For a sufficiently positive fixed divisor $A$ this bundle lies
+between direct sums of $|G_0|$ copies of $\mathcal O_X(-A)$ and
+of $\mathcal O_X(A)$, by choosing generically independent sections
+after twisting the bundle and its dual. Twisting $aK_X$ by
+$\pm A$ changes its section count by $O(a^{n-1})$, as is seen
+by restriction to a fixed general $A$ and bounding there by a
+sufficiently positive multiple of an ample divisor. Projection
+formula gives the volume identity. The bound for birational
+automorphisms of $W$ gives
+\[
+       |G|\le c_n\operatorname{vol}(K_W)=c_n|G_0|v ,
+\]
+which proves the estimate for $D$.
+
+It remains to recover the field without multiplying the
+pluricanonical degree by the possibly much larger $|G|$.
+Choose a basis $s_0,\ldots,s_N$ of $H^0(X,m_nK_X)$ and introduce
+variables $T_0,\ldots,T_N$. Form the product of linear forms
+\[
+        F(T)=\prod_{G_0\gamma\in G_0\backslash G}
+              \left(\sum_{\nu=0}^N T_\nu\,\gamma^*p^*s_\nu\right).
+\]
+The factor depends only on the displayed coset, and pullback by
+$G$ permutes the factors. Thus every coefficient is a $G$-invariant
+section of $m_n D K_W$. Descent by the free subgroups $G_0$ and
+$G_i$ identifies these coefficients with elements of $V_{m_n D}$.
+
+At a general point of $W$ evaluate the coefficients projectively.
+A change of trivialization multiplies them by a common scalar.
+Unique factorization of the resulting polynomial gives the
+unordered list of pluricanonical images of the points
+$p(\gamma w)$, with multiplicities. Work on the $G$-invariant
+dense open where all these points lie in the locus on which
+$|m_nK_X|$ is an embedding. If two general points have the same
+projective coefficients, one point of the first list equals
+one of the second in $X$. As $p$ is the quotient by $G_0$,
+the original points of $W$ belong to the same $G$-orbit.
+The coefficient map on $W/G$ is therefore generically injective.
+In characteristic zero it is birational onto its image. Its
+ratios generate $\mathbb C(W)^G=L$, proving the formula.
+\end{proof}
+
+\subsection{Testing diagrams even at obstructed points}
+We can now recover the whole deformation functor whenever
+the field test succeeds. The finite test of Theorem~\ref{gt:restore}
+then requires no correction term for vector fields, and the
+volume estimate controls the number of selected arrows.
+
+\begin{corollary}\label{gt:fulltest}
+In the situation of Theorem~\ref{gt:fieldpower}, suppose
+$\operatorname{trdeg}_{\mathbb C}L=n$. There is a sublist of
+at most $\lfloor\log_2 D\rfloor$ arrows such that forgetting
+the others gives an isomorphism of marked deformation functors
+on local Artin $\mathbb C$-algebras. It preserves the common
+field and the period kernel in any choice of full cohomological
+degrees. The field hypothesis always holds if $\pi_1(X)$ is
+finite.
+
+If $\operatorname{trdeg}_{\mathbb C}L<n$, the failure of full
+transcendence degree already occurs on a sublist of at most
+$1+\lfloor\log_2(c_n v)\rfloor$ arrows.
+\end{corollary}
+\begin{proof}
+In the finite-index case, $W$ has no vector fields since it is
+of general type and has finite automorphism group. In particular
+$E(\mathbf f)=0$ by Proposition~\ref{gt:vectors}, and
+Theorem~\ref{gt:restore} gives the first assertion. Equivalently
+the selected arrows and the full list give the same fixed
+deformation functor of $W$ in Proposition~\ref{gt:common}.
+
+If $\pi_1(X)$ is finite, the universal cover itself is a smooth
+projective variety of general type, so its automorphism group
+is finite. The second condition of Lemma~\ref{gt:fieldindex}
+follows. Finally, in the infinite-index case perform the same
+selection with $\Gamma_0$ and the $\Gamma_i$ until the first
+infinite index occurs. At every previous step the index is at
+most $c_n v$ by the theorem applied to that sublist. This
+proves the last assertion.
+\end{proof}
+
+The final assertion detects failure of the common quotient test.
+It does not imply rigidity in higher dimension. A deformation
+of a separate factor can survive every constraint coming from
+the other factors. The product calculations below make explicit
+how such independent directions enter the period kernel.
+
+\section{Products and free quotients in higher dimension}\label{gt:products}
+\roadmap{Can the periods embed a marked finite map even when infinitesimal Torelli fails for both endpoints in all cohomological degrees together?}
+{Start with products of curves of genus at least two, where deformations and the first cohomology split by factors. For a free finite quotient, keep precisely the deformations compatible with the group and compute the period fibre on each orbit of factors. An explicit quotient surface then gives examples in every dimension at least two.}
+
+The distinction between a variety and an arrow persists in higher
+dimension. Two features make the following calculations possible.
+First, the deformations of a product of hyperbolic curves are
+independent on its factors. Second, descending a family along a
+free group action imposes invariance conditions on those factors.
+We give the details for marked germs, since even the nilpotence
+order of a period fibre can change under products.
+
+\subsection{Surjections between products}
+Let $X=\prod_{\alpha=1}^m C_\alpha$ with each $C_\alpha$ a smooth
+connected projective curve of genus at least two. We first recover
+the geometric factors selected by a map. This makes it possible
+to apply the preceding calculations even to a map of positive
+relative dimension.
+
+\begin{proposition}\label{gt:prodmap}
+Let $f:X\to\prod_{\beta=1}^r D_\beta$ be surjective, with
+$g(D_\beta)\ge2$. After reordering source factors, $f$ is given
+by maps $f_\beta:C_\beta\to D_\beta$ for $1\le\beta\le r$.
+The marked deformation germ is
+\[
+          \prod_{\beta=1}^r\mathcal D(f_\beta)\ \times\
+          \prod_{\alpha=r+1}^m\operatorname{Def}(C_\alpha).
+\]
+Set $V_\alpha=\mathcal K(f_\alpha)$ for the selected factors
+and $V_\alpha=K(C_\alpha)$ for the others. The local ring of
+the central period fibre, for weight one or for all degrees, is
+\[
+              \bigotimes_{\alpha=1}^m
+                      (\mathbb C\oplus V_\alpha^\vee),
+              \qquad (V_\alpha^\vee)^2=0
+                    \ \text{in the individual factor}.
+\]
+\end{proposition}
+\begin{proof}
+For the component $f_\beta:X\to D_\beta$ the pullbacks of the
+one-forms span a space of dimension at least two in
+$\bigoplus_\alpha H^0(C_\alpha,\omega_{C_\alpha})$. Every pair
+has wedge zero. If one vector $u$ has nonzero components in
+two distinct summands $i,j$, the vanishing
+$u_i\otimes v_j=v_i\otimes u_j$ for every other vector $v$
+forces $v_i,v_j$ to be the same scalar multiple of $u_i,u_j$.
+Pairing with $i$ then forces the same scalar in all remaining
+summands. This contradicts the dimension. Thus the entire
+space is supported in one summand. Since the canonical system
+on $D_\beta$ is base point free, $df_\beta$ vanishes on the
+tangents of the other factors. The map is constant on each
+connected fibre of the selected projection and factors through
+it. Surjectivity to the full product prevents two different
+targets from using the same source curve.
+
+For either endpoint, products of the marked deformations of
+its factors give all its deformations. Indeed the Künneth
+formula and $H^0(T_{C_\alpha})=0$ give
+\[
+           H^1(X,T_X)=\bigoplus_\alpha H^1(C_\alpha,T_{C_\alpha}).
+\]
+The product family is smooth on its base and its
+Kodaira--Spencer map is this isomorphism. The resulting map
+of the smooth base into the Kuranishi germ is a closed
+immersion on germs by the tangent criterion. Its dimension
+equals the embedding dimension of that germ, so the germ is
+regular and the immersion is an isomorphism. This argument
+also excludes additional nilpotent directions. Compare the
+product result in \cite[Theorem~8]{gen:catkur}.
+
+Over any local Artin base, choose sections of the other source
+factors and restrict the deformed component map to the selected
+factor. Compare its composite with the projection to the
+original deformed map. They agree on the central fibre. If
+they agree modulo a small extension with kernel $J$, their
+difference lies in $H^0(X,f_\beta^*T_{D_\beta})\otimes J=0$,
+by negativity on the selected curve. Induction proves equality
+and independence of the sections. This gives the displayed
+decomposition on deformation functors, hence on analytic
+germs by the product construction and the resulting isomorphism
+on completed local rings.
+
+Under the fixed marking, $H^1(X)$ is a direct sum and its
+filtration restricts to each summand. Conversely the filtrations
+of the summands determine the whole cohomology by products and
+Künneth, including over nonreduced bases. The corresponding maps
+of filtrations are holomorphic, given locally by projection on
+the direct sum locus and by tensor operations. The same applies
+to the target. Thus the equations fixing the periods are the
+individual equations on the factors. Apply
+Theorem~\ref{gt:square} and take the tensor product, which needs
+no completion for these finite-dimensional rings.
+\end{proof}
+
+For instance, choose an étale map onto a genus-two curve from
+Theorem~\ref{gt:lcm} on every selected factor and use genus-two
+curves for the omitted factors. The marked map satisfies
+infinitesimal Torelli for every relative dimension. Its source
+can have arbitrarily many invisible directions. More generally,
+the length in Proposition~\ref{gt:prodmap} is
+$\prod_\alpha(1+\dim V_\alpha)$. If exactly $a$ of the $V_\alpha$
+are nonzero, the maximal ideal has nilpotence index $a+1$.
+Products drawn from different factors need not vanish.
+
+\subsection{Free quotients and orbits of factors}
+We now allow a finite group $G$ to act freely on $X$ by permutations
+of the factors and isomorphisms between them. Write $q:X\to X/G$
+for the quotient. For each orbit choose one representative
+$\alpha$, and let $H_\alpha\subset\operatorname{Aut}(C_\alpha)$
+be the image of its stabilizer on the chosen curve. Even though
+the action on $X$ is free, a point of $C_\alpha$ can have a
+nontrivial stabilizer in $H_\alpha$.
+
+\begin{theorem}[The period fibre of a free quotient map]\label{gt:freeprod}
+The marked deformation germ of $q$ is smooth and isomorphic to
+\[
+         \prod_{\alpha\ \mathrm{representative}}
+                   \operatorname{Def}(C_\alpha)^{H_\alpha}.
+\]
+Its marked central period fibre has ring
+\[
+          \bigotimes_{\alpha\ \mathrm{representative}}
+                \left(\mathbb C\oplus
+                      (K(C_\alpha)^{H_\alpha})^\vee\right)
+\]
+with square-zero second summand in each factor. The weight-one
+periods of the source suffice for this description, even if one
+records all degrees at both ends.
+
+For a finite group $H$ on a curve $C$ let $t(C,H)=3b-3+s$, where
+$b$ is the genus of $C/H$ and $s$ the number of distinct branch
+values. A representative contributes dimension $t(C_\alpha,H_\alpha)$
+to the smooth germ. Its contribution to the tangent kernel is
+zero for a nonhyperelliptic curve, and for a hyperelliptic curve
+it is
+\[
+           t(C_\alpha,H_\alpha)
+              -t(C_\alpha,\langle H_\alpha,\iota_\alpha\rangle).
+\]
+\end{theorem}
+\begin{proof}
+Proposition~\ref{gt:common} gives
+$\mathcal D(q)=\operatorname{Def}(X)^G$. The decomposition of
+the product deformation germ just proved respects permutations
+and isomorphisms of factors by its construction. On one orbit
+a fixed tuple is determined by the chosen entry. Transport to
+another index is independent of the chosen group element exactly
+when the entry is fixed by $H_\alpha$. This holds over Artin
+bases as well. These fixed germs are smooth by linearization,
+and the computation with quadratic differentials in
+Theorem~\ref{gt:orbifold} gives their dimensions.
+
+For a hyperelliptic representative the involution is central,
+by uniqueness of its double pencil. Thus its action preserves
+the fixed germ. Restrict the immersion of the sign quotient in
+Theorem~\ref{gt:square} to that germ, using averaging as in
+the proof there. Its period fibre is the square-zero algebra
+for the invariant part of $K(C_\alpha)$. The dimension of this
+space is the difference between the full fixed tangent dimension
+and the dimension fixed also by $\iota_\alpha$. For a
+nonhyperelliptic representative ordinary infinitesimal Torelli
+already gives a reduced point.
+
+The first cohomology of the product detects the individual
+filtrations, and transport along the orbit determines the others.
+As before this gives the tensor product of the fibre rings.
+All source degrees follow by Künneth. On the quotient the
+cohomology is identified by pullback with the $G$-invariants
+on the source, with the same assertion for Hodge filtrations
+by the averaging projector. This is a constant projector in
+the markings and splits the filtered bundles over the whole
+germ. Thus even the higher equations imposed by fixing the
+target periods already follow from the source conditions.
+\end{proof}
+
+\subsection{When neither endpoint has infinitesimal Torelli}
+We finish with a case in which the target has a positive-dimensional
+deformation space invisible in every degree. The surface and the
+branching data are those of Bauer and Catanese
+\cite[Section~3.1, Theorem~3.1 and Remark~3.2]{gt:bc}. We use
+their construction to compare three different differentials,
+on the source alone, on the quotient alone and on their marked
+quotient map.
+
+\begin{theorem}\label{gt:bothfail}
+In every dimension $m\ge2$ there is a finite étale map of
+degree eight between smooth connected projective varieties
+with ample canonical bundles such that both endpoints fail
+infinitesimal Torelli for the collection of all Hodge filtrations.
+The weight-one periods of the source nevertheless give a local
+embedding of the marked deformation germ of the map. This germ
+is smooth of dimension $5+3(m-2)$.
+\end{theorem}
+\begin{proof}
+Write $G=(\mathbb Z/2)^3$ additively with basis $a,b,c$. Take
+two connected $G$-covers $C,D$ of $\mathbb P^1$ with the
+following local monodromies at distinct branch values on their
+respective bases.
+\[
+\begin{array}{c|l}
+ C& c,\ c,\ a,\ b,\ a+b\\
+ D& c+a,\ c+a,\ c+b,\ c+b,\ c+a+b,\ c+a+b .
+\end{array}
+\]
+Each row sums to zero and generates $G$, so the fundamental
+group presentation of the punctured sphere and normalization
+give the required connected smooth curves. Every inertia group
+has order two. Riemann--Hurwitz gives genera three and five.
+No nonzero label occurs in both rows, hence the diagonal action
+on $X=C\times D$ is free.
+
+On $C$ the element $c$ fixes eight points, four over each of its
+two branch values. Its quotient has genus zero, so $c$ is the
+hyperelliptic involution. On $D$ every nonidentity element fixes
+at most eight points, whereas a hyperelliptic involution would
+fix twelve. If $D$ were hyperelliptic with involution outside $G$,
+centrality would embed $G$ in $\operatorname{PGL}_2(\mathbb C)$
+on the quotient line. This is impossible. After putting one
+involution in the form $z\mapsto -z$, all commuting elements have
+the form $z\mapsto az$ or $z\mapsto a/z$. In an elementary abelian
+two-group the diagonal subgroup has at most two elements and
+index at most two. This proves that $D$ is nonhyperelliptic.
+
+The source $X$ has a one-dimensional kernel for its complete
+period differential, coming from $C$. Its $G$-invariant part
+is zero, since $c$ acts by negation on that line. Consequently
+Theorem~\ref{gt:freeprod} gives an immersion for the marked
+arrow from $X$ to $Y=X/G$. Its germ has dimension
+$(5-3)+(6-3)=5$.
+
+For the target, $H^1(\mathcal O_Y)=0$ because both factor
+quotients are rational. Étaleness and Riemann--Roch give
+\[
+             \chi(\mathcal O_Y)=\frac{(3-1)(5-1)}8=1 .
+\]
+Thus $p_g(Y)=0$. The odd cohomology vanishes and every even
+degree has just one Hodge type. The period differential is zero
+in all degrees. There are indeed deformations of $Y$, since
+$H^1(T_Y)=H^1(T_X)^G$ has dimension five by the calculation
+above.
+
+Finally multiply both endpoints and the map by the identity on
+a product of $m-2$ genus-two curves, with trivial $G$-action on
+these new factors. They add three dimensions each to the diagram
+germ and no kernel. The original nonzero source and target
+directions still kill all periods by Künneth, and remain nonzero
+by the tangent decomposition for products. The canonical bundle
+is ample on the source by the product formula and on the target
+by finite étale descent.
+\end{proof}
+
+In this example the pullback on the marked cohomology groups
+is locally constant, just as it is for any family of maps. The
+change in the Torelli problem comes from the requirement that a
+deformation of the source support the same covering action. The
+single direction lost by the source periods cannot satisfy that
+requirement.
+

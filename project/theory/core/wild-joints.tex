@@ -1,0 +1,227 @@
+\section{A fixed wild cover with linear growth}
+\label{cor:asexample}
+\roadmap{Can a fixed branch divisor support linearly many connected components of a pullback fibre, and what are their local lengths?}
+{We rigidify one coordinate of a rational surface and vary the other by scaling. An Artin--Schreier equation turns the count into the dimension of a space over $\mathbb F_p$. At a single pole the regularity of a deformed integral function detects the first nontrivial obstruction.}
+
+The tame hypothesis of Theorem~\ref{cor:postame} allows
+the branch divisor to control the count. We show how this
+conclusion fails for a family of wild covers with fixed
+branch support and even fixed pole orders.
+
+Take a smooth rational surface
+\[
+ Q=\operatorname{Bl}_{(\infty,0),\,(\infty,1),\,(0,\infty)}
+                     (\mathbb P^1_x\times\mathbb P^1_z)
+\]
+and let $q:Y\to Q$ be its normalization in the extension
+\[
+                       u^p-u=x+z .
+\]
+This is a degree $p$ Galois cover. The simple pole at the
+generic point of $x=\infty$ rules out a root in $k(x,z)$,
+since every pole of $h^p-h$ has order divisible by $p$.
+The field $k(u,z)$ shows that $Y$ is a normal projective
+rational surface. We make no smoothness assertion for $Y$.
+
+\begin{theorem}\label{cor:asgrowth}
+Use any of the rational realizations $R$ in
+Section~\ref{gen:positive}. For a surjection from a normal
+projective source to $Y$, let $L$ be the field of its
+finite Stein part, marked by $k(Y)\subseteq L$. Set
+\[
+ \wp(h)=h^p-h,\qquad
+ V_L=\{c\in k:cx\in\wp(L)\},\qquad
+ h_L=\dim_{\mathbb F_p}V_L .
+\]
+If the finite part has separable degree $d_s$ then
+$h_L\le v_p(d_s)$. The pullback fibre is finite and has
+\[
+             p\big(p^{h_L}-{\bf1}_{-1\in V_L}\big)
+\]
+geometric points, each its own connected component. For
+every positive total degree $d$ and every $s\ge1$,
+\[
+               c_Y(d)=p^{\,1+v_p(d)},\qquad
+               J_s(Y)=J_s^{\rm sep}(Y)=p^{s-1}.
+\]
+In particular $J_2=p$, and at degrees $p^a$ the component
+count can be $p$ times the degree. The conclusions hold
+for ordinary cohomology as well as for $P_R$. The local
+ring of the morphism scheme at every such point is $k$
+for $p>2$ and $k[\epsilon]/(\epsilon^2)$ for $p=2$.
+\end{theorem}
+
+\begin{proof}
+\emph{The action on the base.}
+The strict transforms of $x=0,\infty$ and $z=0,1,\infty$
+and the three exceptional curves have negative square.
+Two surjections to $Q$ with the same $P_R$-action have
+equal numerical pullbacks of divisors by the curve test.
+The negative curve argument of Lemma~\ref{srf:negp}
+therefore identifies the pulled back divisors of each of
+these curves. Taking total transforms and comparing rational
+functions on the normal projective source, the two values
+of $x$ differ by a scalar. The values of $z$ differ by a
+scalar, as do the values of $z-1$, so $z$ agrees. Conversely
+the scalings $x\mapsto b x$ with $b\in k^\times$ lift to $Q$
+and act trivially on its cohomology by connectedness.
+Thus these scalings account for the full equality test
+on surjections to $Q$.
+
+\emph{The cover adds no cohomology.}
+The open plane of $Q$ has inverse image the plane with
+coordinates $u,z$. The reduced boundary of $Q$ consists
+of the strict transforms of $x=\infty$ and $z=\infty$
+and the three exceptional curves. Each is a smooth rational
+curve. Along each of them exactly one of $x,z$ has a simple
+pole at the generic point, while the other is regular.
+For a valuation upstairs with ramification index $m$ we
+obtain $p\,\operatorname{ord}(u)=-m$. Hence $m=p$.
+The degree formula for the discrete valuation ring gives
+a single prime upstairs with trivial residue extension.
+It maps finitely and birationally to a smooth curve and
+is therefore isomorphic to it. Every point over the curve
+lies on this prime, since its inverse image is an effective
+Cartier divisor on an integral surface. Thus the map of
+reduced boundaries is finite, surjective and universally
+injective, including at intersections.
+
+This gives an isomorphism on boundary cohomology by
+topological invariance or proper descent as in
+Lemma~\ref{gen:rigalter}. The affine planes have compactly
+supported cohomology only in degree four, of dimension one,
+by the projective space calculation and localization
+\cite{cor:milne-et,gen:kedrig}. Boundary cohomology vanishes
+above degree two, also seen by the normalization of the
+union of curves. The two localization sequences give
+identical Betti numbers in every degree. Pullback from
+smooth $Q$ injects even on passing to $P_R(Y)$. Thus
+\[
+         H_R(Q)\xrightarrow{\ q^*\ } H_R(Y)
+                   \longrightarrow P_R(Y)
+\]
+consists of isomorphisms. In particular equality on $P_R$
+for two maps to $Y$ implies ordinary equality, since their
+composites to $Q$ are related by a scaling.
+
+\emph{Counting on a given source.}
+Pass to the finite Stein part with field $L$. Once the
+first map is fixed, the possible composites to $Q$ have
+coordinates $(b x,z)$. A lift to $Y$ exists exactly
+when
+\[
+                       (b-1)x\in\wp(L).
+\]
+Necessity follows by subtracting the equations, and
+sufficiency by normality and the universal property of
+normalization. For each such $b$ there are $p$ distinct
+roots, hence $p$ lifts. The exclusion $b\ne0$ removes
+$c=-1$ precisely if $-1\in V_L$.
+
+For linearly independent $c_1,\ldots,c_l$ over $\mathbb F_p$,
+the classes
+\[
+                     x+z,\quad c_1x,\ldots,c_lx
+                  \quad\text{in } k(x,z)/\wp(k(x,z))
+\]
+are independent. Look first at the pole along $z=\infty$
+and then along $x=\infty$. Adjoining all roots therefore
+has degree $p^{l+1}$. Indeed its Galois group is a subgroup
+of the translation group $\mathbb F_p^{l+1}$, and any
+proper subgroup would give a nonzero linear combination
+of the roots in the base field. Thus $p^l$ divides $d_s$
+whenever the $c_i$ belong to $V_L$. This proves finiteness
+and the point formula. It proves also the joint degree
+formula by taking $s-1$ independent constants avoiding
+$-1$, and using the elementary upper bound of one degree
+$p$ extension for each additional map.
+
+\emph{Attaining the maximum.}
+For $l=v_p(d)$ take the $c_i$ independent together with
+$1$, possible even over $\overline{\mathbb F}_p$. Use the
+joint field just constructed and then a separable extension
+of degree $d/p^l$, obtained by extracting that root of a
+uniformizer at a prime divisor. The dimension bound forces
+$V_L$ to be precisely the chosen span. Normalize $Y$ in
+this field. This gives exactly the stated maximum.
+
+\emph{Local rings.}
+Fix any one of the maps and denote the images of the three
+rational functions by $x,z,u$ again. We work on the normal
+finite Stein part, since the Stein contraction also descends
+deformations. Let $A$ be a local Artin $k$-algebra with
+residue field $k$. For a deformation, the pulled-back
+negative curves on $Q$ used in the first step are constant
+as Cartier divisors, including their multiplicities. This
+uses the negative divisor lemma proved below,
+Lemma~\ref{cor:negformal}, which is independent of this
+calculation. Consequently the ratios of the new and old
+pullbacks of $x,z,z-1$ are global units and hence belong
+to $A^\times$. Comparing the last two and using independence
+of $1,z$ forces both those ratios to be one. Thus on generic
+functions the deformation has the form
+\[
+  x\longmapsto(1+\alpha)x,\qquad z\longmapsto z,\qquad
+  u\longmapsto u-\sum_{i\ge0}(\alpha x)^{p^i},
+                  \qquad \alpha\in\mathfrak m_A .
+\]
+The sum is finite and is forced by the equation, since
+$\wp$ is bijective on the nilpotent ideal. A map on the
+generic functions determines the deformation, by injectivity
+of restriction to $L\otimes_k A$ on affine source opens.
+
+Test regularity over the generic point of the strict
+transform of $x=\infty$. There $x$ has order $-p$ on $Y$
+and $u$ has order $-1$. Hence $u^{p-1}/x$ is regular.
+For $p>2$ its deformed value modulo $(\alpha^2)$ is
+\[
+           \frac{u^{p-1}}x
+               -\alpha\left((p-1)u^{p-2}+\frac{u^{p-1}}x\right).
+\]
+The coefficient of $\alpha$ has a pole, which remains a pole
+above any finite surjection. Regularity implies
+$\alpha=0$ modulo $(\alpha^2)$, hence $\alpha=0$. For $p=2$
+the corresponding expression for $u/x$ modulo $(\alpha^3)$ is
+\[
+        (1+\alpha)^{-1}\big(u/x+\alpha+\alpha^2 x\big).
+\]
+The pole of $x$ forces $\alpha^2=0$ modulo $(\alpha^3)$,
+so $\alpha^2=0$. In both tests one may apply any $k$-linear
+functional on the coefficient ring after reduction, since
+a regular function has regular coefficients.
+
+Conversely in characteristic two the derivation
+\[
+            D(x)=x,\qquad D(z)=0,\qquad D(u)=-x
+\]
+is regular on $Y$. It lifts the scaling vector field on
+$Q$ over the \'etale open. At a boundary prime let $s$ be
+the inverse of the coordinate with a pole, and $v$ the
+other coordinate. Over the base discrete valuation ring
+the element $t=su$ satisfies
+\[
+                      t^2-st=s+s^2v .
+\]
+This Eisenstein equation gives the entire normalized local
+ring, since the algebra it defines is local with maximal
+ideal generated by $t$. The base derivation is regular
+there, and $D(t)=-t-1$ for $s=1/x$ or $D(t)=-sx$ for
+$s=1/z$. Thus $D$ preserves every codimension-one local
+ring. It is regular by normality. The automorphism with
+pullback $1+\alpha D$ for $\alpha^2=0$ realizes exactly
+the displayed formula. This gives the claimed local rings
+by their functors on Artin rings.
+\end{proof}
+
+In this example one can use $T=Q$ and $\pi=1$ in
+Theorem~\ref{cor:pospair}. All scalings preserve the
+divisorial branch locus. Nevertheless the covers
+$u^p-u=b x+z$ for distinct $b$ are pairwise nonisomorphic
+over $Q$, since two distinct right sides span a plane
+modulo $\wp$ by the pole calculation. Thus the uniform
+bound in terms of the divisor alone fails at the first
+possible value $J_2=p$. The degree-$p$ cover is primitive
+and its connected stabilizer drops, giving $\omega=1$ in
+Proposition~\ref{ps:wildsteps}. The exponent is sharp.
+For $p=2$ the length of every fibre is twice its component
+count.

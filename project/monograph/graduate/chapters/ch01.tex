@@ -1,0 +1,307 @@
+\lead{A map of the projective line to itself is given by a rational function. On integral cohomology the function is replaced by a single integer. We shall ask what can be recovered from such a replacement.}
+
+\topic{1}
+\roadmap{Which endomorphisms of the cohomology ring of a projective line are induced by maps?}
+{The image of the class of one point gives the answer.}
+
+Write $h$ for the positive generator of $H^2(\PP^1,\ZZ)$. We have
+\[
+                   H^*(\PP^1,\ZZ)=\ZZ[h]/(h^2).
+\]
+A graded endomorphism preserving $1$ sends $h$ to $dh$, with
+$d$ any integer. For a nonconstant morphism $f$, take the inverse
+image of a point outside the branch locus. It consists of
+$\deg f$ points, each with multiplicity one. Thus $d=\deg f$.
+For a constant map $d=0$. Conversely $z\mapsto z^d$ realizes
+every positive integer. It follows that the image of the
+pullback map is precisely $\ZZ_{\ge0}$.
+
+There is little uniqueness. Even for $d=1$ we obtain all the
+fractional linear transformations. Three distinct values at
+three specified points determine such a transformation. It
+is worth separating the two questions that this example answers.
+
+\begin{definition}\label{txt:fibre}
+Let $I$ be a contravariant functor on varieties and let
+$u:I(Y)\to I(X)$. A \emph{realization}\ix{realization} of $u$
+is a morphism $f:X\to Y$ for which $I(f)=u$. The
+\emph{pullback fiber}\ix{pullback fiber} of $u$ is
+\[
+                 R_I(u)=\{f:X\longrightarrow Y\mid I(f)=u\}.
+\]
+\end{definition}
+
+The realization problem asks whether $R_I(u)$ is empty. The
+recovery problem\ix{recovery of a morphism} asks how to find
+its members and distinguish them. A third question arises as
+soon as $X$ or $Y$ is allowed to vary. Does a realization at
+one parameter extend to neighboring parameters? We shall see
+in Section~\ref{sec:1.5} that this can fail even for the identity.
+
+Our usual $I$ on complex varieties is rational singular
+cohomology, with cup product. For a given $f$ we abbreviate
+$R_I(f^*)$ to $R_f$. On restricting to automorphisms, the
+description of a nonempty fiber reduces to finding a kernel.
+Indeed, if $f$ and $g$ are automorphisms and $f^*=g^*$, then
+$(gf^{-1})^*=1$. Already for two double covers $X\to Y$ this
+calculation has no meaning. Their joint map to $Y\times Y$
+will take its place in Chapter~\ref{ch:5}.
+
+\subsection*{Changing the functor}
+
+The Torelli theorem for K3 surfaces gives a useful standard
+of comparison. An integral Hodge isometry in degree two
+taking a Kähler class to a Kähler class is the pullback of
+a unique isomorphism \cite{tor:k3}. It is important here both
+that the isometry be specified and that one ask for an
+isomorphism of surfaces.
+
+Suppose instead that we are given an equivalence of derived
+categories. For smooth projective varieties with ample canonical
+or anticanonical bundle, the category determines the variety
+up to isomorphism \cite{BO}. For a smooth cubic threefold its
+Kuznetsov component already does so \cite{Cubic}. Can we then
+realize the given equivalence as a pullback? On any nonempty
+variety the shift by one\ix{shift functor} gives a counterexample.
+It sends $\cO$ to $\cO[1]$, whereas a derived pullback sends
+$\cO$ to $\cO$.
+
+There is a precise way of supplying the missing structure.
+For quasi-compact quasi-separated schemes over $\CC$, the
+symmetric monoidal reconstruction theorem
+\cite[Theorem~1.5]{gen:bhatt} identifies
+\[
+ \Mor(X,Y)(\CC)\simeq
+ \operatorname{Fun}^{\otimes,\mathrm{ex}}_{\Perf(\CC)}
+                 (\Perf(Y),\Perf(X))^{\simeq}.
+\]
+On the right one takes exact symmetric monoidal functors of
+the stable categories of perfect complexes, over the base,
+and equivalences between such functors. The space so obtained
+is discrete up to homotopy. The reader unfamiliar with this
+language can defer it to Chapters~\ref{ch:24} and~\ref{ch:25}.
+
+\topic{2}
+\roadmap{How much positivity must a candidate pullback preserve?}
+{We shall test the image of an effective divisor of negative square on a ruled surface.}
+
+We use projective bundles of one-dimensional quotients. Put
+\[
+        \FF_e=\PP_{\PP^1}\bigl(\cO\oplus\cO(e)\bigr)
+                     \qquad(e\ge0).
+\]
+The quotient onto the first summand defines a section $S$.
+Its normal bundle is $\operatorname{Hom}(\cO(e),\cO)$, since
+a deformation of a quotient is given infinitesimally by a map
+from the kernel to the quotient. Hence $S^2=-e$. With $F$
+the class of a fiber we have $SF=1$ and $F^2=0$. These two
+classes freely generate the Picard group and $H^2(\FF_e,\ZZ)$.
+Indeed the tautological quotient line bundle has class
+$S+eF$, as one checks on $F$ and $S$, and the projective
+bundle formula applies.\ix{Hirzebruch surface}
+
+Take $Y=\FF_2$ and $X=\FF_0$. Denote the two rulings on $X$
+by $A,B$, so $A^2=B^2=0$ and $AB=1$. Both intersection forms
+are even. In particular neither surface contains a curve of
+self-intersection $-1$.
+
+\begin{proposition}\label{ruled}
+There is a graded integral Hodge ring isomorphism
+$u:H^*(Y,\ZZ)\to H^*(X,\ZZ)$ carrying the point and canonical
+classes to their counterparts and taking nef classes to nef
+classes and ample classes to ample classes. It has no realization.
+\end{proposition}
+\begin{proof}
+Send $F$ to $A$. The two equations $SF=1$, $S^2=-2$ force
+$u(S)=B-A$. This is an integral change of basis preserving
+the intersection form. Sending $1$ to $1$ and the point
+class to the point class now gives the ring isomorphism.
+The Hodge assertion follows because the two rings are
+generated by divisor classes. Adjunction on $S$ and $F$ gives
+\[
+          K_Y=-2S-4F,\qquad u(K_Y)=-2A-2B=K_X.
+\]
+
+A divisor is nef if it has nonnegative intersection with every
+curve.\ix{nef cone} The classes $F$ and $S+2F$ are generated
+by global sections, hence nef. Conversely, intersecting
+$xS+yF$ with $F$ and $S$ gives $x\ge0$ and $y\ge 2x$ for
+a nef class. Thus $F,S+2F$ generate the nef cone. Their
+images are $A,A+B$. An ample class has both coefficients
+strictly positive in the first pair, so its image has positive
+coefficients in the two rulings of the product and is ample.
+
+A realizing map would have degree one by the action on top
+cohomology. In particular it would be dominant. Pulling back
+the defining section of $S$ would then give a nonzero section
+whose zero divisor has class $B-A$. This is impossible since
+$(B-A)B=-1$ and $B$ is nef.
+\end{proof}
+
+The direction of the cone condition deserves notice.
+The inverse of $u$ fails to preserve the nef cone
+(Exercise~1.1).
+
+\topic{3}
+\roadmap{What does one numerical pullback tell us about the size of a fiber?}
+{It gives the degree of every graph in a fixed projective space.}
+
+For smooth projective $X,Y$ write $\Mor(X,Y)$ for the scheme
+representing families of maps $X\to Y$. Chapter~\ref{ch:4}
+gives its construction. We use here two facts from it. The
+map $f\mapsto\Gamma_f$ identifies it with an open subscheme
+of the Hilbert scheme of $X\times Y$, and its tangent space
+at $f$ is $H^0(X,f^*T_Y)$.\ix{graph}
+
+\begin{theorem}\label{finite}
+Fix a very ample line bundle $L$ on $Y$ and a numerical
+divisor class $D$ on $X$. The maps $f$ with $[f^*L]=D$
+form an open and closed subscheme of finite type in
+$\Mor(X,Y)$. If $H^0(X,f^*T_Y)=0$ for every such map,
+this subscheme is finite and reduced.
+\end{theorem}
+\begin{proof}
+A line bundle on $X$ has constant degree on each fixed curve
+in a connected family. Thus the numerical condition selects
+whole connected components. These are open since the Hilbert
+scheme is locally of finite type.
+
+Choose a very ample divisor $H$ on $X$. The Segre embedding
+given by $H$ and $L$ induces $H+f^*L$ on $\Gamma_f\simeq X$.
+Consequently every graph in question has degree
+$(H+D)^{\dim X}$. Integral subvarieties of fixed dimension
+and degree in a fixed projective space have only finitely
+many Hilbert polynomials \cite{gen:chowref}. Each Hilbert
+scheme for a fixed polynomial is projective. This proves
+finite type. If the tangent spaces vanish, Nakayama's lemma
+applied to the maximal ideal at each closed point shows that
+the local ring there is a field. A scheme of finite type
+over $\CC$ with this property is a finite union of reduced
+points.
+\end{proof}
+
+For constant maps the numerical class is zero and the fiber
+contains a copy of $Y$. At the other extreme, a zero-dimensional
+fiber may have a nonzero tangent space. We shall meet such
+fibers even with smooth source and target.
+
+\topic{4}
+\roadmap{Which changes of coordinates are allowed when comparing two maps?}
+{The answer depends on which of the objects and identifications in the diagram have been fixed.}
+
+An isomorphism from the arrow $f:X\to Y$ to another arrow
+$g:X\to Y$ is a pair of automorphisms $(a,b)$ with $bf=ga$.
+The isomorphism classes of arrows\ix{moduli of arrows} are
+therefore the orbits for
+\[
+                     (a,b)f=bfa^{-1}.
+\]
+For a self-map of one object we have to take $a=b$. For
+example all isomorphisms of two projective lines are equivalent
+as arrows, but for conjugation the identity is an orbit by
+itself. A requirement on a particular cohomological action
+also restricts the changes of coordinates to those preserving
+that action.
+
+\begin{example}[A choice of generator]\label{txt:marked-generator}
+Suppose $\operatorname{Aut}(S)=\langle g\rangle$ is cyclic
+of order four and the kernel on rational cohomology is
+$\langle g^2\rangle$. An action of an abstract cyclic group
+of order four can send its distinguished generator to $g$
+or to $g^{-1}$. The two operators on cohomology agree, yet
+the actions are not conjugate, since $\operatorname{Aut}(S)$
+is abelian. They define the same subgroup of automorphisms.
+\end{example}
+
+The stabilizer of the pair $(S,g)$ is the centralizer of $g$.
+Forgetting $g$ enlarges the stabilizer to $\operatorname{Aut}(S)$.
+A moduli stack\ix{moduli stack} records this information. For
+an application to canonical models see \cite{Li}.
+
+\topic{5}
+\roadmap{If an integral Hodge correspondence remains of Hodge type in a family, must a map realizing it persist?}
+{The isomorphism in Section~\ref{sec:1.2} occurs by transporting the identity in a family of ruled surfaces.}
+
+Recall the first-order test for deforming a map. Let $X,Y$
+be smooth and write $\xi_X\in H^1(X,T_X)$, $\xi_Y\in H^1(Y,T_Y)$
+for two first-order deformations. A lift of $f$ requires
+\[
+                  df(\xi_X)=f^*\xi_Y\quad
+                         \text{in }H^1(X,f^*T_Y).
+\]
+Indeed choose local trivializations of the deformations. The
+changes of trivialization are vector fields on overlaps. To
+glue the local lifts of $f$, the difference of the two induced
+cocycles along $f$ must be a coboundary. Conversely a cochain
+with this coboundary corrects the local lifts, so the condition
+is sufficient. The difference is the obstruction class.
+\ix{obstruction class}
+
+\begin{example}[A moving source]\label{family}
+Let $\eta$ generate $H^1(\PP^1,\cO(-2))$. Vary the extension
+\[
+               0\longrightarrow\cO\longrightarrow E_t
+                 \longrightarrow\cO(2)\longrightarrow0
+\]
+with class $t\eta$. At zero its projective bundle is $\FF_2$.
+For $t\ne0$ rescale the first summand in the extension to
+identify it with the twisted Euler sequence. Hence
+$E_t\simeq\cO(1)\oplus\cO(1)$ and $\PP(E_t)\simeq\FF_0$.
+
+Keep the target $\FF_2$ fixed. The fiber and tautological
+classes extend over the parameter line. They generate the
+integral cohomology and remain of Hodge type $(1,1)$. On
+a nearby fiber they are $A$ and $A+B$, respectively. On
+the central fiber they are $F$ and $S+2F$. Thus the
+transport of the identity pullback is precisely the operator
+of Proposition~\ref{ruled}. It has no realization off the origin.
+
+In fact the identity does not lift even to first order.
+The relative Euler sequence for $p:\FF_2\to\PP^1$ gives
+\[
+ H^1(\FF_2,T_{\FF_2/\PP^1})\simeq
+               H^1(\PP^1,\operatorname{End}E_0).
+\]
+Here $H^1$ and $H^2$ of the structure sheaf of $\FF_2$ vanish.
+Differentiating the upper triangular transition matrices of
+the extension gives $\eta$ in the $\cO(-2)$ entry on the
+right. Its image in $H^1(\FF_2,T_{\FF_2})$ is nonzero. Indeed
+all vector fields on $\PP^1$ lift via the $\mathrm{SL}_2$-action
+on the split bundle, so the connecting map in the tangent
+sequence of $p$ vanishes. For the identity map $df$ is the
+identity, whereas the deformation of the target is zero.
+The obstruction is therefore nonzero.
+\end{example}
+
+Chapter~\ref{ch:17} develops the cocycle calculation for a
+general diagram. Chapter~\ref{ch:26} places the same obstruction
+in the tangent complex of a derived mapping stack.
+\ix{derived mapping stack}
+
+\begin{problems}
+\item\label{problem:1.1} Find $u^{-1}(B)$ in Proposition~\ref{ruled}
+and exhibit a curve on which it has negative degree.
+\item\worked{1.2} For $r>0$ replace $\FF_2$ by $\FF_{2r}$. Construct
+the analogous isomorphism and verify each assertion of
+Proposition~\ref{ruled}.
+\item\label{problem:1.3} Exhibit the scheme of degree $d>0$ maps
+$\PP^1\to\PP^1$ as an open subscheme of a projective space.
+Compute its dimension and explain why this agrees with
+Theorem~\ref{finite}.
+\item\label{problem:1.4} Let $S$ be a smooth projective surface
+with $p_g=q=0$. Determine the Hodge types in degree two.
+For $g\in\operatorname{Aut}(S)$, describe the first-order
+deformations of $S$ to which $g$ lifts.
+\item\worked{1.5} Fix $d\ge1$. Prove that $2d+1$ distinct values
+of the argument suffice to distinguish maps of degree $d$
+from $\PP^1$ to itself. Can one always do with $2d$?
+\end{problems}
+\hint{1}{Pair the proposed inverse image with the negative section.}
+\hint{3}{Use two binary forms of degree $d$ up to simultaneous
+scaling. The excluded pairs have a common root.}
+\hint{4}{Apply Hodge symmetry and use $dg$ to identify the two
+coefficient bundles in the obstruction equation.}
+\reading{The realization problem for a cohomological correspondence
+is treated in \supp{gen:integral} and \supp{cor:realize}.
+For Hilbert schemes see \cite{Stacks}. For the relation between
+deformation theory and periods see \cite{Toen,Period}.}

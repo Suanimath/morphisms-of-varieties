@@ -1,0 +1,850 @@
+\section{The geometry of connected pullback fibres}
+\label{gen:connected}
+\roadmap{How much of a connected family of surjections with the same
+pullback comes from automorphisms of the target?}{We first use the Stein contraction to fix a finite source
+and a quasi-\'etale cover to describe lifts of the maps.
+Pullback of a polarization and displacement in the Albanese
+then separate the affine part of the family from its complete
+subvarieties. When the target is not uniruled, one finite
+group representation gives the dimensions of all components
+for normal sources, in every degree.}
+
+We work over $\mathbb C$. For a surjection from a proper variety to
+a projective variety, fixing the pullback of one ample numerical
+class fixes the Stein contraction by Theorem~\ref{gen:stein}.
+We assume at first that the resulting Stein space $S$ is normal.
+This holds for a normal source. Later we will impose the descent
+conditions for a nonnormal Stein space. Write
+\[
+      u:S\longrightarrow Y,\qquad
+      \mathcal H_u=\mathrm{Mor}_u(S,Y)
+\]
+for the remaining finite surjection and the connected component
+of the morphism scheme containing it. Throughout, a component
+carries its full open and closed scheme structure. Every member
+of $\mathcal H_u$ is finite and surjective. By
+Theorem~\ref{gen:finitetype} each of the following conditions
+selects a finite union of these components. We may impose
+equality on
+numerical divisor classes, on ordinary cohomology or on its
+pure quotient. For ordinary cohomology with singular source
+and target, we test equality after composing with pullback
+along the contraction, as in Theorem~\ref{gen:stein}.
+
+There are three different sources of variation. A finite cover
+of the target can carry automorphisms that do not descend to
+the target. A family of maps can vary the pullback of the
+polarizing line bundle within its algebraic equivalence class.
+Finally, even after that line bundle is fixed there can be
+an affine family of maps. We separate these possibilities below.
+
+\subsection{Composition with a finite cover}
+
+We begin by following a lift as the original map deforms.
+A finite morphism gives only finitely many choices on
+function fields. Normality of the source extends a limiting
+choice, and a codimension-two argument will control the lift
+over infinitesimal parameter schemes.
+
+\begin{proposition}\label{gen:finite-post}
+Let $S$ be normal projective, and let $\beta:Z\to Y$ be a finite
+map of projective varieties. Postcomposition
+\[
+   \mathrm{Mor}(S,Z)\longrightarrow\mathrm{Mor}(S,Y)
+\]
+is finite. At a map $a:S\to Z$ it is \'etale if the inverse image
+under $\beta a$ of the non-\'etale locus in $Y$ has codimension
+at least two in $S$. In particular it is finite \'etale over
+the locus of finite surjections whenever $\beta$ is quasi-\'etale.
+\end{proposition}
+\begin{proof}
+On a fixed numerical class for an ample bundle $H$ on $Y$, the
+source has fixed numerical class for $\beta^*H$, so the map is
+of finite type there. A lift is determined by its value at the generic point.
+This value is a rational point in a finite scheme over a
+field, so there are only finitely many choices, also after
+extending the algebraically closed ground field. To check properness, take
+a discrete valuation ring $R$ over $\mathbb C$, a family
+$S_R\to Y$ and a lift over its fraction field. The scheme $S_R$
+is normal, by flatness with geometrically normal fibres over the
+regular base. The reduced closure of the generic section in
+$S_R\times_Y Z$ is finite birational over $S_R$. It is therefore
+isomorphic to $S_R$, giving the unique extension. This proves
+finiteness.
+
+For the second assertion consider a small extension of local
+Artin rings, with an extended map $b:S_A\to Y$ and a specified
+lift to $Z$ over the smaller ring. Off the stated set the lift
+extends uniquely by formal \'etaleness. The lift is an algebra map
+\[
+              b^*\beta_*\mathcal O_Z\longrightarrow\mathcal O_{S_A}.
+\]
+For the open immersion $j$ of the complement of the omitted
+set we have $\mathcal O_{S_A}=j_*j^*\mathcal O_{S_A}$.
+Indeed this is the extension property for regular functions
+on the normal variety $S$, tensored over $\mathbb C$ with $A$.
+Adjunction now extends the displayed map uniquely. The unit
+and multiplication identities, as well as agreement with the
+specified lift on reduction, extend by the same uniqueness. The infinitesimal criterion
+proves the assertion, without reducing the morphism schemes.
+\end{proof}
+
+Suppose $Y$ is normal. The \emph{maximally \'etale factorization}
+of Kebekus and Peternell \cite{gen:kp} is written
+\[
+                     S\xrightarrow{a}Z\xrightarrow{\beta}Y .
+\]
+Here $Z$ is normal, $\beta$ is finite quasi-\'etale, and every
+factorization of $u$ through another such cover comes uniquely
+from a map out of $Z$ over $Y$ compatible with the maps from $S$.
+One can construct $Z$ by taking the compositum of all such
+intermediate fields in $\mathbb C(S)$ and normalizing $Y$.
+There are finitely many intermediate fields by separability.
+Over $Y_{\rm reg}$ the covers are \'etale by purity, and the
+compositum is obtained from a component of their fibre product
+there. The input map from $S$ exists by normality and integrality.
+
+\begin{theorem}\label{gen:etale-torsor}
+With this factorization and $\Gamma=\operatorname{Aut}(Z/Y)$,
+the scheme of all lifts of the maps in $\mathcal H_u$ to $Z$
+is a finite \'etale $\Gamma$-torsor over $\mathcal H_u$.
+Every member has the same maximal intermediate cover over $Y$.
+In particular, writing $\Gamma_a$ for the stabilizer of the
+connected component $\mathcal H_a$ under postcomposition,
+\[
+                       \mathcal H_u=\mathcal H_a/\Gamma_a .
+\]
+The same assertion applies before the Stein contraction.
+\end{theorem}
+\begin{proof}
+For every fixed quasi-\'etale cover the lift scheme is finite
+\'etale by Proposition~\ref{gen:finite-post}, so existence of a
+lift is constant on $\mathcal H_u$. At $u$ each lift to $Z$
+is obtained by postcomposition with a unique element of $\Gamma$
+by maximality. A self-map of $Z$ over $Y$ so obtained is an
+automorphism since it is finite of degree one. The group acts
+freely on every geometric lift because the lift is surjective.
+Constancy of the finite \'etale degree now gives the torsor.
+For another point, its own maximal intermediate cover admits
+a lift at $u$, hence is dominated by $Z$. It in turn dominates
+$Z$ by existence of a lift at that point. This proves equality
+of the intermediate covers. Every component of a finite \'etale
+cover of a connected base surjects, so restricting to one
+component gives the last quotient. Before Stein contraction,
+apply Theorem~\ref{gen:stein} with $H$ and with $\beta^*H$.
+\end{proof}
+
+Kebekus and Peternell \cite[Theorem~1.7]{gen:kp} prove stability
+of the intermediate cover, proper surjectivity on reduced
+components and \'etaleness on normalizations. The argument above
+uses the fixed Stein space and extension of the lift algebra to
+retain the full scheme structure. It requires no restriction
+on rational curves on the target.
+
+\subsection{An affine morphism to the Picard variety}
+
+Keeping the numerical class of a line bundle fixed allows
+it to move in a Picard variety. We now record that motion
+and show that, once the line bundle is fixed, only affine
+parameters remain. For an ample line bundle $H$ on $Y$ put
+\[
+       p_u:\mathcal H_u\longrightarrow\operatorname{Pic}^0(S),
+       \qquad g\longmapsto g^*H\otimes(u^*H)^{-1}.
+\]
+We choose a complex point of $S$ to rigidify the Poincar\'e
+bundle. The chosen point fixes the universal bundle up to
+unique isomorphism respecting the rigidification.
+
+\begin{theorem}\label{gen:pic-affine}
+The morphism $p_u$ is affine. This assertion allows a nonnormal
+target. If the Stein space is nonnormal, pull the line bundles
+back further to its normalization. The resulting morphism to
+the Picard variety of the normalization is still affine.
+\end{theorem}
+\begin{proof}
+Take $n=\dim Y>0$, the case of a point being immediate.
+For a sufficiently large $m$ choose a finite linear projection
+$\ell:Y\to\mathbb P^n$ with $\ell^*\mathcal O(1)=H^m$.
+Increase $m$ at the outset so that all the bundles
+$(u^*H)^m\otimes P$ for $P\in\operatorname{Pic}^0(S)$ are very
+ample with no higher cohomology. This is uniform by the Poincar\'e
+bundle, properness of $\operatorname{Pic}^0(S)$ and relative
+Serre vanishing. For a normal projective variety the connected
+Picard variety is abelian. For example, pullback embeds it in
+the Picard variety of a smooth resolution by the projection
+formula.
+
+Consider the maps from $S$ to $\mathbb P^n$ whose pullback
+of $\mathcal O(1)$ lies in this component of the Picard scheme.
+They form an open set in the projective bundle of $(n+1)$-tuples
+of sections of the universal bundle, up to simultaneous scaling.
+Indeed direct image is locally free with base change, and the open
+condition is that the sections have no common zero. This description
+also holds over nonreduced parameter schemes, since rigidifying the
+pulled back bundle leaves precisely a line bundle on the parameter
+scheme.
+
+To prove affineness we identify the missing tuples as the
+support of a relatively ample effective Cartier divisor.
+Write $r$ for the dimension of the space of sections of the
+line bundle in one fibre. The ambient projective space has
+dimension $(n+1)r-1$.
+Imposing a common zero at a variable point is an irreducible
+incidence of dimension $(n+1)r-2$, since one imposes $n+1$
+independent conditions and varies the point in $S$. The incidence
+of two distinct common zeros has strictly smaller dimension by
+separation of points. Thus the image is a hypersurface. The same
+incidence over the entire Picard component is irreducible and
+proper over the projective bundle. Its reduced image is Cartier
+since the ambient bundle is smooth, and has positive degree on
+each projective fibre. The complement of such a divisor is affine
+over the base.
+
+Postcomposition by $\ell$ is finite by
+Proposition~\ref{gen:finite-post}, and $\mathcal H_u$ is open
+and closed in the inverse image of the indicated open parameter
+scheme of maps. Thus $[m]p_u$ is affine. Since $[m]$ is separated,
+$p_u$ is affine as well, by factoring through its graph.
+For a nonnormal Stein space use the closed immersion of
+Proposition~\ref{gen:closed-descent} into the morphism scheme
+from its normalization.
+\end{proof}
+
+\subsection{The part accounted for by the target}
+
+We next compare movement in $\operatorname{Pic}^0(S)$
+with translation on the target. The trace of a derivation
+along a finite map will produce a vector field on $Y$.
+Taking the corresponding trace on line bundles makes this
+comparison uniform on a connected family.
+
+Assume that $S,Y$ are normal. Write $q(Z)=\dim\operatorname{Pic}^0(Z)$
+for a normal projective variety. Set
+\[
+ \begin{aligned}
+    G_Y&=\operatorname{Aut}^0(Y),\\
+    A_Y&=\operatorname{im}\big(G_Y\xrightarrow{\ell_Y}
+                                   \operatorname{Alb}(Y)\big),\\
+    B_u&=\operatorname{Pic}^0(S)/u^*\operatorname{Pic}^0(Y).
+ \end{aligned}
+\]
+Here $\ell_Y(a)=\operatorname{alb}_Y(ay)-\operatorname{alb}_Y(y)$.
+The expression is independent of $y$, since the connected group
+acts by translations on the Albanese. Its kernel is affine by
+the normal case of the Nishi--Matsumura theorem
+\cite[Theorem~2]{gen:brion}. In particular, $A_Y$ is isogenous
+to the maximal abelian variety quotient of $G_Y$.
+For $x\in S$ put
+\[
+       t_u(g)=\operatorname{alb}_Y(gx)-\operatorname{alb}_Y(ux).
+\]
+This gives a morphism to $\operatorname{Alb}(Y)$ independent of
+$x$. Indeed the induced homomorphism of Albanese varieties is
+constant on the connected component. Infinitesimally the same
+statement follows because maps to an abelian variety with fixed
+source point have no nonzero relative tangent vectors. Equivalently
+one applies rigidity to the difference after subtracting its value
+at the chosen point. Denote by $\bar p_u$ the projection of
+$p_u$ to $B_u$.
+
+\begin{theorem}\label{gen:alb-affine}
+For arbitrary normal projective $Y$ the morphism
+\[
+        (\bar p_u,t_u):\mathcal H_u
+                  \longrightarrow B_u\times\operatorname{Alb}(Y)
+\]
+is affine. The image of $t_u$ on the reduction is precisely $A_Y$.
+For every complete subvariety $D\subset\mathcal H_u$ one has
+\[
+                       \dim D\le q(S)-q(Y)+\dim A_Y .
+\]
+Let $r:\operatorname{Alb}(Y)\to A_Y$ be a homomorphism restricting
+to $[m]$ on $A_Y$ for some $m>0$, obtained by Poincar\'e
+reducibility. Put $F=(rt_u)^{-1}(0)$ with its scheme structure.
+Then $F\to B_u$ is affine, and
+\[
+ \mathcal H_u\times_{A_Y}G_Y\simeq G_Y\times F,\qquad
+           (a,h)\longmapsto(ah,a)
+\]
+where the arrows to $A_Y$ are $rt_u$ and $[m]\ell_Y$,
+and the displayed formula gives the isomorphism from right to
+left. The same conclusions, with $S$ replaced in the Picard
+formulas by its normalization, hold on a component coming
+from a nonnormal Stein space.
+\end{theorem}
+
+For a single finite cover the normalized trace splits
+pullback. The next lemma shows why we can use one splitting
+throughout the component, even if the Galois closure of the
+cover changes.
+
+\begin{lemma}\label{gen:pic-trace}
+For a finite surjection $g:S\to Y$ of normal projective varieties
+of degree $e$, there is a homomorphism up to isogeny
+\[
+ r_g:\operatorname{Pic}^0(S)\longrightarrow\operatorname{Pic}^0(Y),
+ \qquad r_g g^*=1 ,
+\]
+whose differential on $H^1(\mathcal O)$ is induced by
+$e^{-1}\operatorname{Tr}_g:g_*\mathcal O_S\to\mathcal O_Y$.
+It is constant as $g$ varies in $\mathcal H_u$.
+\end{lemma}
+\begin{proof}
+Take the normal Galois closure $\pi:W\to Y$ of $g$, with
+group $J$ and projection $p:W\to S$. Pull back by $p$, average
+over $J$, and invert $\pi^*$ on the invariant part up to isogeny.
+This makes sense because $\pi^*$ is an isogeny onto the identity
+component of the fixed subgroup. Indeed its differential identifies
+$H^1(Y,\mathcal O_Y)$ with $H^1(W,\mathcal O_W)^J$ by finiteness
+and averaging. Averaging functions pulled back from $S$ gives
+the normalized trace on a dense open, hence everywhere by
+normality. The construction gives the claimed splitting.
+
+On rational first cohomology the same operator is characterized by
+\[
+ \int_Y r_g(x)\,y\,c_1(H)^{n-1}
+       =\frac1e\int_S x\,g^*y\,c_1(g^*H)^{n-1},
+       \qquad n=\dim Y>0 .
+\]
+Pull this identity to $W$ to verify it by averaging. The pairing
+on the left is nondegenerate. In fact $H^1(Y)$ injects into the
+cohomology of a resolution by connected fibres and is a pure
+Hodge substructure. For a nonzero holomorphic one-form $\omega$ in this subspace
+on a resolution $\tau:\widetilde Y\to Y$, the number
+\[
+                 \int_{\widetilde Y} \sqrt{-1}\,
+                     \omega\wedge\bar\omega\wedge
+                     c_1(\tau^*H)^{n-1}
+\]
+is positive. A positive multiple of $H$ is very ample, so we
+may use a semipositive representative of $c_1(\tau^*H)$
+which is positive over the dense open where $\tau$ is an
+isomorphism. The action on the rational lattice
+of the Picard variety is the same action on first cohomology by
+the exponential sequence. This determines the homomorphism up to
+isogeny, and the right hand side is constant on the component.
+In dimension zero the statement is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gen:alb-affine}]
+Write $\lambda(a)=a^*H\otimes H^{-1}\in\operatorname{Pic}^0(Y)$.
+It is a homomorphism since $G_Y$ acts trivially on the connected
+Picard variety. Clear denominators in the lemma, writing
+$N=b\,r_u$ for an actual homomorphism with $b>0$.
+Consider the abelian subvariety
+\[
+ I=\operatorname{im}\big(G_Y\longrightarrow
+           \operatorname{Pic}^0(Y)\times\operatorname{Alb}(Y),
+                 \quad a\longmapsto (b\lambda(a),\ell_Y(a))\big).
+\]
+Projection $I\to A_Y$ is an isogeny. Indeed $\ker\ell_Y$ is
+affine and its image in the abelian variety $\operatorname{Pic}^0(Y)$
+is finite, since a connected affine group admits no nonconstant
+homomorphism to an abelian variety.
+
+We claim that $(Np_u,t_u)$ maps $(\mathcal H_u)_{\rm red}$ into $I$.
+At a point $g$ a tangent vector $v$ is a derivation along $g$.
+Applying $e^{-1}\operatorname{Tr}_g$ to its values gives a
+global vector field $v_0$ on $Y$. We have
+\[
+        d(Np_u,t_u)_g(v)
+           =\big(b\,d\lambda_1(v_0),d(\ell_Y)_1(v_0)\big).
+\]
+Indeed, for transition functions $h_{ij}$ of $H$ the line
+bundle variation is represented on the inverse image cover by
+$v(h_{ij})/g^*h_{ij}$. The normalized trace gives
+$v_0(h_{ij})/h_{ij}$, proving the first identity by the lemma.
+For the second, the derivative after composition to the Albanese
+is a constant vector on the proper connected $S$, hence unchanged
+by normalized trace. After projection to the quotient by $I$
+the differential is therefore zero everywhere. In characteristic
+zero the resulting map is constant on every reduced irreducible
+component, and thus constant by connectedness. At $u$ it vanishes.
+Postcomposition by $G_Y$ realizes all of $I$, proving in particular
+the assertion about the image of $t_u$.
+
+The map $(p_u,t_u)$ is affine by Theorem~\ref{gen:pic-affine}
+and the closed graph of $t_u$. On the reduction it factors through
+the closed subgroup
+\[
+  D_0=\{(p,t)\in\operatorname{Pic}^0(S)\times\operatorname{Alb}(Y)
+                                      \mid (Np,t)\in I\}.
+\]
+The projection $D_0\to B_u\times A_Y$ is finite. Its kernel is
+finite since $I\to A_Y$ is finite and $N$ restricts to an
+isogeny on $u^*\operatorname{Pic}^0(Y)$. The projection is proper,
+so this proves finiteness. We obtain the asserted affineness on the
+reduction, hence on the full scheme since affineness is unchanged
+by nilpotent thickenings of Noetherian schemes. In particular
+we have not inferred a scheme-theoretic factorization merely
+from a differential calculation. A complete subvariety maps
+finitely by an affine morphism, giving the dimension bound.
+
+Likewise $(\bar p_u,rt_u)$ is affine since $r$ is finite on $A_Y$,
+so its fibre over zero in the second coordinate is affine over
+$B_u$. The product formula follows from
+$t_u(ah)=\ell_Y(a)+t_u(h)$, with inverse
+$(g,a)\mapsto(a,a^{-1}g)$. The group map to $A_Y$ is smooth and
+surjective. Finally use the closed immersion from normalization
+as in Theorem~\ref{gen:pic-affine} for the last assertion.
+\end{proof}
+
+\subsection{Quotients by target automorphisms and compactification}
+
+To use target orbits as parameters we must know that two maps
+in the same orbit cannot specialize to maps in different
+orbits. We prove this by extending the graph of the intervening
+automorphism over a discrete valuation ring. The affine
+morphism just constructed will then give both a properness
+criterion and a compactification.
+
+\begin{proposition}\label{gen:proper-action}
+Postcomposition by $G_Y$ on $\mathcal H_u$ is free and proper.
+If $q(S)=q(Y)$ then the following hold.
+\begin{enumerate}
+\item The component is affine over $A_Y$ via $rt_u$. In particular
+it is affine if $G_Y$ is affine.
+\item The component is proper if and only if $G_Y$ is an abelian
+variety and $(\mathcal H_u)_{\rm red}$ is a single $G_Y$-orbit.
+\end{enumerate}
+In general there is a projective compactification over $B_u\times A_Y$
+of the reduction via $(\bar p_u,t_u)$ with boundary supporting a
+relatively ample effective Cartier divisor whenever the boundary
+is nonempty.
+\end{proposition}
+\begin{proof}
+A target automorphism fixing a surjection is the identity. Its
+infinitesimal stabilizer is zero by injectivity on vector fields.
+To prove properness of
+$(a,g)\mapsto(ag,g)$, suppose two families $g,h:S_R\to Y_R$
+over a discrete valuation ring are related by a target
+automorphism on the generic fibre. Both families are finite
+by properness and quasi-finiteness. The reduced closure of the
+graph of the generic automorphism in $Y_R\times_R Y_R$ is
+dominated by the joint map $(g,h)$ and is finite over either
+factor. Indeed each projection is proper with finite geometric
+fibres, by finiteness of the corresponding family. Both
+projections are birational, hence isomorphisms by normality.
+They give the unique extended automorphism, still in the identity
+component since it is closed. This proves properness. The action
+map is thus finite with geometric fibres empty or a single reduced
+point, hence a closed immersion by Nakayama's lemma.
+
+If $q(S)=q(Y)$ then $B_u=0$, proving the first assertion by
+Theorem~\ref{gen:alb-affine}. If the component is proper the
+closed orbit through $u$ is proper, forcing $G_Y$ to be an
+abelian variety. Each orbit has dimension $\dim G_Y=\dim A_Y$.
+The dimension estimate of Theorem~\ref{gen:alb-affine} bounds
+the dimension of the whole component by this number. A closed
+orbit through a general point of an irreducible component thus
+equals that component. Distinct orbits are disjoint, so
+connectedness proves transitivity on the reduction. The converse
+is immediate.
+
+For the compactification, write the reduction as the relative
+spectrum of a finite type algebra over the projective base.
+Finitely many vector bundle generators suffice, by twisting a
+coherent generating subsheaf by a sufficiently ample line bundle.
+This embeds it as a closed subvariety of the total space of a
+vector bundle. Take the reduced closure in the associated
+projective completion and cut by the hyperplane at infinity.
+No component is contained in the hyperplane, which gives the
+required boundary. This compactification does not assign
+morphisms to boundary points.
+\end{proof}
+
+There is a direct test for a complete family. If the pullback
+of a single ample line bundle is fixed up to isomorphism, every
+map from a connected reduced proper parameter variety to
+$\mathcal H_u$ is constant by Theorem~\ref{gen:pic-affine}.
+Fixing only its numerical class permits complete families.
+
+\subsection{One finite group for all components over a non-uniruled target}
+
+When the target is not uniruled, a theorem of Hwang, Kebekus
+and Peternell describes each component via automorphisms of
+an intermediate cover. For comparisons between components
+we want those automorphisms to act on a single variety. For
+now we allow this variety to depend on the degree of the
+maps.
+
+Keep $S$ and $Y$ normal, suppose $Y$ is not uniruled and let
+$e=\deg u$.
+Choose a connected normal finite Galois cover $\pi:W\to Y$
+\'etale over $Y_{\rm reg}$ and dominating all connected covers
+of this kind of degree at most $e$, including non-Galois covers.
+Indeed $\pi_1(Y_{\rm reg})$ is finitely generated, so there are
+only finitely many subgroups of bounded index. Intersect their
+normal cores, use Riemann existence and normalize over $Y$.
+Put
+\[
+      J=\operatorname{Gal}(W/Y),\qquad
+      T=\operatorname{Aut}^0(W),\qquad
+      N_J=\sum_{\sigma\in J}\operatorname{Ad}(\sigma):T\to T .
+\]
+The group $T$ is an abelian variety, since $W$ cannot be
+uniruled. For $L\leq J$ write $T_L=(T^L)^0$ using conjugation.
+For each component the maximal intermediate cover above has
+the form $Z=W/L$. All members of the numerical pullback fibre
+have the same degree, read from $(u^*H)^n=eH^n$.
+
+\begin{theorem}\label{gen:component-norm}
+With the preceding notation $\mathcal H_u$, with origin $u$, is
+an abelian variety. One has
+\[
+ \begin{aligned}
+ \mathcal H_u &\simeq
+       \operatorname{Aut}^0(Z)/
+       \big(\operatorname{Aut}(Z/Y)\cap\operatorname{Aut}^0(Z)\big),
+       & \mathcal H_u&\ \text{is isogenous to }T_L,\\
+ \mathcal H_u/G_Y &\ \text{is isogenous to }
+       \ker(N_J|_{T_L})^0,
+       & G_Y&\ \text{is isogenous to }T_J .
+ \end{aligned}
+\]
+The target acts by translations. The homomorphism
+$t_u:\mathcal H_u\to A_Y$ is surjective and its connected kernel
+is isogenous to $\mathcal H_u/G_Y$. In particular
+\[
+           0\leq\dim T_L-\dim T_J\leq q(S)-q(Y).
+\]
+The map $p_u$ is an isogeny onto an abelian subvariety of
+$\operatorname{Pic}^0(S)$. Thus the whole pullback fibre, with
+any of the three conditions at the start of this section, is a
+finite disjoint union of smooth projective components, and the
+one representation of $J$ on $\operatorname{Lie} T$ gives all
+their dimensions after the occurring subgroups $L$ are known.
+\end{theorem}
+
+\begin{proof}
+The abelian variety description and the first isomorphism are
+the theorem of Hwang, Kebekus and Peternell
+\cite[Theorem~1.2]{cor:hkp} in the maximal formulation of
+\cite[Theorem~1.8]{gen:kp}. In particular this includes
+smoothness of the morphism scheme at these points. A connected
+group of automorphisms of an abelian variety acts by translations.
+
+For the finite group calculation consider $p:W\to W/L$. All
+automorphisms in the identity component downstairs lift to $W$.
+Indeed at the identity there is a lift of $p$ to $W$, and by
+Proposition~\ref{gen:finite-post} the scheme of lifts along $p$
+over the family $ap$ for $a\in\operatorname{Aut}^0(W/L)$ is
+finite \'etale. Its identity component maps onto that group.
+Every lift is an automorphism by finiteness and degree one.
+The lifts in the identity component commute with $L$ by
+connectedness, and conversely $T_L$ acts on the quotient.
+Thus
+\[
+                  T_L\longrightarrow\operatorname{Aut}^0(W/L)
+\]
+is an isogeny with kernel $L\cap T_L$. The same argument applies
+to $J$. The resulting isogeny $T_L\to\mathcal H_u$ takes $T_J$
+onto the orbit of $G_Y$, by the commuting quotient maps.
+
+The norm takes values in $T_J$ and restricts there to $[|J|]$,
+so its connected kernel on $T_L$ is complementary to $T_J$
+up to isogeny. Also $t_u$ is a homomorphism by rigidity and
+restricts on the target orbit to $\ell_Y$, an isogeny onto $A_Y$.
+This identifies the connected kernel up to isogeny. The dimension
+bound follows from Theorem~\ref{gen:alb-affine} with the whole
+component as complete subvariety. Finally $p_u$ is a homomorphism
+by rigidity, finite onto its image by properness and affineness.
+\end{proof}
+
+If $q(S)=q(Y)$ every component is exactly a target translation
+orbit. More generally, the same conclusion holds precisely when
+$(\operatorname{Lie}T)^L=(\operatorname{Lie}T)^J$. The choice of
+the common cover is independent of the number of connected
+components, so this criterion does not require choosing a new
+automorphism group for each map.
+
+\subsection{Descent through a nonnormal source}
+
+For a nonnormal source we have to cut out the descending maps
+inside an abelian variety of lifts. We first compare the values
+on different branches. On each locus where those values and
+their stabilizers match in a fixed way, a common translation
+identifies the completed target germs. This will also control
+all higher order descent conditions.
+
+\begin{theorem}\label{gen:nonnormal-hkp}
+Let $X$ be a proper complex variety and $Y$ a normal projective
+variety which is not uniruled. Fix a surjection $f:X\to Y$, with
+Stein space $S$ and normalization $\nu:S'\to S$. In the component
+of the normalized finite map $S'\to Y$, the reduced locus of
+maps descending to $S$ is a finite union of translates of abelian
+subvarieties. In particular its irreducible components are smooth
+and projective. If $Y$ is smooth, the connected component of $f$
+in the morphism scheme is itself a smooth abelian variety, even
+if $S$ is nonnormal.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{gen:stein} it suffices to work with the finite
+map from $S$. Apply Theorem~\ref{gen:component-norm} to $S'$.
+Up to a finite \'etale isogeny the parameters are $t\in T_L$
+and the maps are
+\[
+     h_t:S'\xrightarrow{a}W/L
+             \xrightarrow{\ t\ }W/L\longrightarrow Y=W/J .
+\]
+Here $t$ acts on $W/L$ since it centralizes $L$. Every point of
+$W$ has finite stabilizer in $T$, since fixing a point implies
+trivial translation on $\operatorname{Alb}(W)$ and the kernel
+there is finite by \cite[Theorem~2]{gen:brion}.
+
+Fix $s\in S$ with inverse images $s_i\in S'$ and choose
+$w_i\in W$ over $a(s_i)$. The local descent condition at $s$
+is closed in the parameter space. First impose equality of the
+images of the $s_i$. Once they have common image $y$, require
+that the functions pulled back from the germ of $Y$ belong to
+$\widehat{\mathcal O}_{S,s}$ inside
+$\prod_i\widehat{\mathcal O}_{S',s_i}$. This can be tested
+modulo every power of the ideal of $s$ in the finite direct image
+algebra, by the Krull intersection theorem on the quotient by
+$\mathcal O_{S,s}$. Each test is closed. Indeed on a target
+affine chart the coordinate functions must belong to a fixed
+linear subspace of a finite-dimensional algebra, namely the
+image of the corresponding truncated ring of $S$. These charts
+cover the equality locus. The tests at all closed $s$ are
+sufficient by faithful flatness of completion and
+Proposition~\ref{gen:closed-descent}.
+
+For equality of the values choose $j_i\in J$ with
+$t w_i=j_i t w_1$. Also prescribe the stabilizer $K$ of
+$t w_1$ in $J$. There are finitely many choices. The solution locus of
+each equation $t w_i=j t w_1$ is a finite union of translates
+of abelian subvarieties. In fact it says that $(1-\operatorname{Ad}j)t$
+carries $w_i$ to $j w_1$, and the possible translations doing
+so form a finite set. The same applies to the stabilizer equations.
+Consequently these choices give strata which are open subsets of
+translates of abelian subvarieties, omitting the additional
+stabilizer loci.
+
+On each such stratum the local descent condition is constant.
+For parameters $t,t'$ on one translate satisfying the same
+equations, $\delta=t'-t$ centralizes the $j_i$ and the elements
+of $K$. Indeed the relevant differences
+$(1-\operatorname{Ad}j)\delta$ are in finite point stabilizers,
+so vanish on the connected translation subgroup. On the stratum
+where the stabilizer is exactly $K$, translation by $\delta$
+therefore identifies the two quotient germs of $Y$. In completed
+rings these are the invariants at $tw_1$ and $t'w_1$ under $K$.
+The identification is the same on every branch because $\delta$
+commutes with the $j_i$. It is compatible with the germs of
+$W/L$ since $\delta$ also commutes with $L$. Hence every pulled
+back germ at $t'$ is obtained at $t$ by the same change of target
+coordinates on every branch. This proves constancy, including the
+higher jet conditions. By closedness the local locus is a union
+of closures of the indicated strata. The intersection over all
+$s$ is a finite intersection by Noetherianity. Intersections and
+isogeny images of finite unions of such translates are again of
+this form.
+
+Finally assume $Y$ smooth. Then $W\to Y$ is \'etale.
+At a descending parameter $t_0$, for each $s$ and each branch
+there is a unique $j_i$ with $t_0w_i=j_i t_0w_1$. For any
+local Artin displacement $\delta$ of zero, equality of the
+values on the thickened constant points forces
+\[
+                         (1-\operatorname{Ad}j_i)\delta=0 .
+\]
+Indeed the equality lifts through the \'etale cover uniquely,
+and the point stabilizers in $T$ are finite \'etale. Conversely
+these equations identify the target germs on every branch by
+the same translation argument over the Artin ring. All further
+conditions then hold because they hold at $t_0$. The completed
+descent locus is thus the completion of an intersection of
+kernels of homomorphisms of abelian varieties, smooth in
+characteristic zero. Since the parameter isogeny is \'etale,
+the scheme downstairs is smooth. Its irreducible components
+are therefore disjoint, and each is a translate as above.
+\end{proof}
+
+\subsection{Arbitrary iterates and target translations}
+
+Iteration acts on the parameters of maps, even when the
+endomorphism has infinite order. On the Albanese variety it
+reduces to iteration of an affine transformation. We use
+this calculation first to prove affineness and then, for
+a non-uniruled target, to describe all roots in one component.
+
+Let $Y$ be normal projective, $u:Y\to Y$ a surjective endomorphism
+and $U$ the homomorphism induced by $u$ on $\operatorname{Alb}(Y)$.
+The map $u$ is finite and $U$ is an isogeny, by the numerical
+argument following Theorem~\ref{gen:stein} and surjectivity on
+the Albanese. Write $I_l(g)=g^l$ for $l\geq1$.
+
+\begin{theorem}\label{gen:general-iteration}
+On the reduced connected component of $u$ the displacement map
+$t_u$ is an affine surjection onto $A_Y$. This abelian subvariety
+is preserved by $U$ and
+\[
+       t_{u^l}(g^l)=(1+U+\cdots+U^{l-1})\,t_u(g) .
+\]
+If the displayed sum is an isogeny on $A_Y$, the morphism
+$I_l:\mathcal H_u\to\mathcal H_{u^l}$ is affine. These statements
+require no hypothesis on the Kodaira dimension or order of $u$.
+
+If $Y$ is not uniruled, every nonempty ordinary or pure pullback
+fibre of surjective endomorphisms is a finite disjoint union of
+copies of $G_Y$, each parametrized by postcomposition. There is
+a unique isogeny $\lambda_u:G_Y\to G_Y$ satisfying
+\[
+             u a=\lambda_u(a)u,\qquad
+             \ell_Y\lambda_u=U\ell_Y .
+\]
+It is the same for every representative of the given pullback
+on $H^1(Y,\mathbb Q)$. With additive notation in $G_Y$,
+\[
+ (a u)(b v)=(a+\lambda_u b)(uv),\qquad
+            (a u)^l=\big((1+\lambda_u+\cdots+\lambda_u^{l-1})a\big)u^l .
+\]
+Consequently the set of $l$th roots of a given map within one
+component is empty or a translate of the kernel of the indicated
+sum. When the sum is an isogeny, iteration on that component is
+finite \'etale onto the whole target component, of degree the
+order of the kernel.
+\end{theorem}
+\begin{proof}
+The first assertion follows from Theorem~\ref{gen:alb-affine},
+since $B_u=0$. The family $ua$ obtained by precomposition gives
+$t_u(ua)=U\ell_Y(a)$, hence $U(A_Y)\subset A_Y$ and equality
+by finiteness. The homomorphism induced by every $g$ in this
+component is $U$. Composing the affine actions on the Albanese
+gives the sum formula. If that sum is an isogeny on $A_Y$, its
+composition with $t_u$ on the reduction is affine. Since the
+target displacement map is separated, the iteration map on
+reductions is affine by the closed graph argument. Affineness
+again passes to the full morphism schemes.
+
+In the non-uniruled case use Theorem~\ref{gen:component-norm}
+with equal irregularities. Every component is the closed orbit
+of $G_Y$, with the indicated scheme structure. The family $ua$
+therefore gives a unique homomorphism $\lambda_u$ by cancellation
+of the surjection on the right. Its kernel is finite, being a
+subgroup of the deck group. The identity on Albanese translations
+follows by evaluation. It determines $\lambda_u$ uniquely because
+$\ell_Y$ has finite kernel and $G_Y$ is connected. Finally $U$ is
+determined by the rational $H^1$-action. The composition formula
+and iteration follow by substitution.
+\end{proof}
+
+The criterion for the sum to be an isogeny is the absence of
+nontrivial $l$th roots of unity among the eigenvalues on the
+corresponding Lie algebra. The finite set of components still
+has its own composition law. The translation formula resolves
+the root problem on each component once that discrete choice
+has been made.
+
+\subsection{A single finite representation in every degree}
+\label{gen:universal-monodromy}
+
+We now remove the degree restriction in
+Theorem~\ref{gen:component-norm}. Passing to larger Galois
+covers can only increase the dimension of the connected
+automorphism group, and this dimension is bounded by that
+of $Y$. At its maximum the tangent representation stabilizes.
+We divide out its kernel and show that the resulting finite
+cover controls every degree.
+
+\begin{theorem}\label{gen:degree-independent}
+Let $Y$ be a normal projective non-uniruled variety of dimension
+$n>0$. There is a connected finite quasi-\'etale Galois cover
+$W_*\to Y$ with group $J_*$, unique up to isomorphism over $Y$,
+characterized by the two properties below.
+\begin{enumerate}
+\item The dimension of $T_*=\operatorname{Aut}^0(W_*)$ is maximal
+among all normal connected finite quasi-\'etale covers of $Y$.
+\item The action of $J_*$ on $M=\operatorname{Lie}T_*$ by
+conjugation is faithful.
+\end{enumerate}
+For any finite surjection $u:S\to Y$ from a normal variety let
+$L_u$ be the image of $\pi_1(u^{-1}Y_{\rm reg})$ in $J_*$ via
+$u$, up to conjugacy. Then
+\[
+ \mathcal H_u\ \text{is isogenous to }(T_*^{L_u})^0,\qquad
+              \dim\mathcal H_u=\dim M^{L_u}.
+\]
+In particular, for all normal sources and all finite surjections
+of degree $e$ the set of possible dimensions is exactly
+\[
+                \{\dim M^L:L\leq J_*,\ [J_*:L]\mid e\}.
+\]
+All surjective morphisms from normal proper sources have only
+target translation orbits as their connected components if and
+only if $J_*=1$.
+\end{theorem}
+\begin{proof}
+The dimensions of the automorphism varieties in question are
+bounded by $n$ because their point stabilizers are finite. They
+cannot decrease when passing to a dominating Galois cover, by the
+lifting calculation in Theorem~\ref{gen:component-norm}. Choose
+a Galois cover $W$ attaining the maximum. For any further Galois
+refinement $W'\to Y$ with $W'\to W$ and relative group $N$,
+the identity component of the $N$-fixed automorphisms of $W'$
+maps isogenously to $\operatorname{Aut}^0(W)$. By maximality this
+fixed component is the whole $\operatorname{Aut}^0(W')$. The
+isogeny is equivariant for the deck groups via restriction.
+Thus the tangent representations on every such refinement are
+identical after inflation to $\pi_1(Y_{\rm reg})$.
+
+Taking a common refinement shows independence of the maximizing
+Galois cover. Divide it by the kernel of its tangent representation.
+The dimension stays maximal by the same formula for fixed
+automorphisms, since a finite-order automorphism of an abelian
+variety as a group is determined by its tangent action.
+The resulting cover is determined by the kernel of the common
+representation of $\pi_1(Y_{\rm reg})$, proving uniqueness.
+
+For a given $u$ choose a Galois refinement dominating both $W_*$
+and its maximal intermediate cover $Z$. In the larger deck group
+the image of $\pi_1(u^{-1}Y_{\rm reg})$ is the subgroup defining
+$Z$. Indeed the lift on the open set to the cover defined by
+that image extends over $S$ by normality and finiteness, using
+the reduced closure of its graph. The lift to $Z$ first puts the monodromy image inside
+the subgroup defining $Z$. Conversely the extended lift gives
+an intermediate cover dominated by $Z$ by maximality. This
+puts the subgroup defining $Z$ inside the monodromy image. Apply
+Theorem~\ref{gen:component-norm} on the refinement and descend
+the resulting isogeny on fixed subgroups by averaging. This
+also proves $[J_*:L_u]\mid e$.
+
+Conversely put $Z_0=W_*/L$ and $b=e/[J_*:L]$. If $b>1$,
+adjoin to $\mathbb C(Z_0)$ a $b$th root of a rational function
+of valuation one at a prime divisor. The extension is cyclic
+and totally ramified of degree $b$ there. Its intersection with
+$\mathbb C(W_*)$ is trivial over $\mathbb C(Z_0)$, since
+$W_*\to Z_0$ is unramified in codimension one and every nontrivial
+subextension of the cyclic extension is ramified there. Normalize
+$Z_0$ in this extension. The composite to $Y$ has degree $e$
+and monodromy image $L$ in $J_*$, by linear disjointness over
+$\mathbb C(Z_0)$. For $b=1$ just take $Z_0$. This proves exact
+attainment. Finally the dimension of the target orbit is
+$\dim M^{J_*}$. Taking $u:W_*\to Y$ tests whether that dimension
+is maximal, which by faithfulness is equivalent to $J_*=1$.
+\end{proof}
+
+\begin{corollary}\label{gen:product-splitting}
+There is a finite quasi-\'etale cover $T_*\times F\to Y$ with
+$F$ normal projective such that every connected normal finite
+quasi-\'etale cover of $F$ has trivial connected automorphism
+group. The maximal dimension in Theorem~\ref{gen:degree-independent}
+is precisely the largest abelian factor dimension attainable in
+a finite quasi-\'etale product cover of $Y$. It equals $n$ if
+and only if $Y$ admits a finite quasi-\'etale cover by an
+abelian variety.
+\end{corollary}
+\begin{proof}
+The translation map $T_*\to\operatorname{Alb}(W_*)$ has finite
+kernel. By Poincar\'e reducibility choose a map back whose
+composition is $[m]$ for some $m>0$. The resulting morphism
+$h:W_*\to T_*$ satisfies $h(aw)=ma+h(w)$.
+Its base change by $[m]$ is the product
+$T_*\times h^{-1}(0)$ by translation. Any connected component
+of that product covers $W_*$ by a finite \'etale morphism, so
+its second factor $F$ is normal. A further positive-dimensional
+connected automorphism group after a finite quasi-\'etale cover
+of $F$ would contradict maximality on taking the product with
+$T_*$. Every product cover contributes at least its abelian
+translation dimension to the same maximum.
+\end{proof}

@@ -1,0 +1,382 @@
+\section{Moduli created by identifying two points}
+\label{cor:symsource}
+
+The distinction between boundedness and a finite list
+of isomorphism types in
+Corollary~\ref{cor:allsourcecriterion} is necessary.
+We give the full scheme in a family where even the
+reductions have moduli. It illustrates the difference
+between a finite set of possible subgroups and the
+possible positions of their translates.
+
+Let $A$ be a complex abelian surface, $s\ge1$ and
+\[
+       Y_s=\operatorname{Sym}^s A,\qquad
+       \pi:A^s\to Y_s.
+\]
+The quotient is normal and projective. The nonfree
+locus has codimension at least two. Every permutation
+fixes a translation-invariant volume form of $A^s$
+since $\dim A=2$. The invariant cohomology calculation
+and pullback to a resolution of $Y_s$ therefore give a
+nonzero top form on that resolution. In particular $Y_s$
+is not uniruled. Its cohomology is pure.
+
+\subsection{All maps from normal sources}
+
+\begin{proposition}\label{cor:symnormal}
+For any surjection $f:X\to Y_s$ from a normal proper
+integral complex source, the entire rational pullback
+fibre is isomorphic to $A^l$, where $l$ is the number
+of orbits on $\{1,\ldots,s\}$ of the monodromy of $f$
+in the permutation cover. In particular it is connected.
+For the map $\pi$ itself the parameters are exactly
+the translations of $A^s$ followed by $\pi$.
+\end{proposition}
+\begin{proof}
+Reduce to the normal finite Stein source and take a
+second map $g$ in the fibre. Pass to a common finite
+cover followed by resolution, so that we have lifts
+$u,v:Z\to A^s$ of the two maps, with $Z$ smooth projective
+of dimension $2s$. They have equal pullbacks on all
+permutation-invariant cohomology. In particular for a
+constant K\"ahler form $\alpha$ obtained by summing
+copies of the same positive form on $A$ and a
+constant holomorphic volume form $\theta$ we have
+\[
+                [u^*\alpha]=[v^*\alpha],\qquad
+                          u^*\theta=v^*\theta .
+\]
+The second equality holds on forms by Hodge theory.
+Thus the volume densities of the pulled-back metrics
+agree. On the open where both differentials are
+invertible, the arithmetic-geometric mean inequality
+gives
+\[
+        (u^*\alpha)^{2s-1}\wedge v^*\alpha
+                                     \ \ge\ (u^*\alpha)^{2s}.
+\]
+The integrals are equal, so equality holds at every
+point of that open. The differentials differ by a
+unitary operator in translation frames. This operator
+is holomorphic, hence constant, since each column has
+constant squared norm. Write it as $B$ on the real
+tangent space $V^s$, $V=\operatorname{Lie}(A)_{\mathbb R}$.
+
+Pullback on the cohomology of $A^s$ by $u$ is injective
+by the degree formula. Constant forms represent that
+cohomology. It follows that $B$ fixes all invariant
+alternating tensors. In degree two use
+$\sum_i\operatorname{pr}_i^*\eta$ for every
+$\eta\in\bigwedge^2 V^*$. For a line $L\subset V$ the
+intersection of the kernels of all $\eta$ vanishing
+on $L$ by contraction is precisely $L$, since
+$\dim V=4$. Thus $B$ preserves $L^s$ for every line.
+Applying this to basis lines and to their pairwise sums
+gives $B=1_V\otimes P$ for a real matrix $P$ on
+$\mathbb R^s$. The same tensors show that $P$ is
+orthogonal. Degree three, using sums of pullbacks of
+a nonzero alternating three-form, says that $P$ preserves
+\[
+                  (x,y,z)\longmapsto\sum_i x_i y_i z_i .
+\]
+Indeed evaluate on three vectors of $V$ with nonzero
+pairing, tensored with $x,y,z$ respectively. Together
+with orthogonality this says that $P$ preserves
+coordinatewise multiplication. It permutes the
+primitive idempotents. After a permutation, $u$ and $v$
+have the same differential and hence differ by a
+translation.
+
+Let $H\le\mathfrak S_s$ be the monodromy of $f$, and
+use the normalized dominating component of the pullback
+of $\pi$ along $f$. With its lift $w$ the preceding
+calculation expresses $g$ there as $\pi(w+t)$ for a
+constant $t\in A^s$, since the equality can be checked
+on a further cover. This expression descends exactly
+when $t$ is $H$-fixed. In fact for each $\sigma\in H$ the
+condition is $\pi(\sigma w+t)=\pi(w+t)$. As $w$ is
+surjective, comparison at a generic point forces the
+permutation matching the two expressions to be $\sigma$
+itself. Conversely fixed parameters give invariant maps,
+which descend through the finite group quotient. The
+monodromy can equally be computed on the original
+source over the free locus, by the connected-fibre
+contraction or the algebraic closure of the target field
+in the source field.
+
+The fixed subgroup is $A^l$, connected, so all its
+parameters give the same pullback. No two give the same
+map, by the same comparison. The parameter map is
+proper, bijective on points, and the component downstairs
+is smooth by Theorem~\ref{gen:component-norm}. Finiteness,
+characteristic zero and normality make it an isomorphism.
+\end{proof}
+
+\subsection{The scheme of an equality of two unordered tuples}
+
+If $U\to Y$ is finite and $z,w\in U$ are distinct points
+over the same value, identify the points by taking the
+subalgebra of the finite direct image whose values at
+$z,w$ agree. Its relative spectrum $S$ is finite over
+$Y$ and $U\to S$ is finite and an isomorphism off the
+identified point. For normal integral $U$ this is the
+normalization of the integral projective $S$. Descent
+along $U\to S$ is just equality of the two values, also
+scheme-theoretically on parameter spaces, by the defining
+equalizer of functions and flat base change over the
+field. We call this operation pinching.
+
+For $U=A^s$ let $w=z+d$, where $d=(d_1,\ldots,d_s)$.
+Using $u=z+t$ instead of the translation parameter $t$,
+the pullback fibre for the induced map to $Y_s$ is the
+closed subscheme of $A^s$ defined by
+\begin{equation}\label{cor:symmatch}
+                   \sum_i [u_i]=\sum_i [u_i+d_i] .
+\end{equation}
+On points the brackets denote zero-cycles. In families
+this denotes equality in the symmetric product.
+Indeed the fibre on the normalization is given by
+Proposition~\ref{cor:symnormal}, and ordinary pullbacks
+from $Y_s$ can be checked after normalization by purity
+and strictness. This last use of purity is important
+for members in different connected components.
+
+\begin{lemma}\label{cor:symdistribution}
+Let $R$ be a local Artin $\mathbb C$-algebra with residue
+field $\mathbb C$. A tuple of $R$-points of $A$ determines
+the sum of its evaluations in
+\[
+          \bigoplus_{a\in A(\mathbb C)}
+            \operatorname{Hom}_{\mathbb C,\rm cont}
+                        (\widehat{\mathcal O}_{A,a},R),
+\]
+where each evaluation uses its reduction as support.
+Two tuples of equal length have the same image in the
+symmetric product over $R$ if and only if these sums
+are equal. For a point $p\in A$ of infinite order the
+operator $T_p-1$ on this direct sum is injective, where
+$T_p$ translates the points by $p$.
+\end{lemma}
+\begin{proof}
+Evaluation on the constant $1$ in each summand records
+the multiplicities. For a fixed reduced cycle the
+completed quotient ring is a completed tensor product over $\mathbb C$ of
+the invariant coordinate rings of the blocks of
+coincident points, with one permutation group per
+block. This follows by taking invariants in the
+completed semilocal ring of the finite orbit.
+In each block the invariant ring is topologically
+generated by sums of the values of monomials in the
+coordinates of a single point. Indeed multiply such
+sums and remove terms with coincident indices by
+induction on the number of distinct indices, obtaining
+all orbit sums up to nonzero integer factors.
+Completion and evaluation on an Artin ring give the
+equivalence. For injectivity, every orbit of translation
+by $p$ on the support set is infinite, whereas an
+element of the direct sum has finite support.
+\end{proof}
+
+\subsection{Five points and a moving pair of diagonals}
+
+\begin{theorem}\label{cor:symfive}
+For $Y_5$ there are finite surjections of degree $120$
+from integral projective varieties whose ordinary
+rational pullback fibres are connected but have
+uncountably many distinct isomorphism types even
+upon reduction. Their normalizations as \emph{sources}
+are all $A^5$, with normalized map $\pi$. Each reduced
+fibre consists of six copies of $A^2$ joined cyclically.
+The full scheme has a nonzero square-zero ideal along
+the intersections.
+\end{theorem}
+\begin{proof}
+Choose any nontorsion $p\in A$ and pinch $z$ and $z+d$
+for
+\[
+       z=(0,4p,-p,-2p,3p),\qquad d=(-2p,-p,p,p,p).
+\]
+The second point is a permutation of the first.
+Write $x=u_1,\ y=u_2$ and
+$D=[u_3]+[u_4]+[u_5]$. Equation~\eqref{cor:symmatch}
+becomes
+\[
+ \begin{aligned}
+ (T_p-1)D
+   &=(1-T_{-2p})[x]+(1-T_{-p})[y]\\
+   &=(T_p-1)\big([x-p]+[x-2p]+[y-p]\big).
+ \end{aligned}
+\]
+Cancellation is valid on all local Artin points by
+Lemma~\ref{cor:symdistribution}. Thus the fibre, with
+its entire scheme structure, is
+\begin{equation}\label{cor:symfivescheme}
+         A^2\times_{\operatorname{Sym}^3 A} A^3,\qquad
+ (x,y)\longmapsto[x-p]+[x-2p]+[y-p].
+\end{equation}
+Both descriptions are closed subschemes of $A^5$ and
+agreement on local Artin points identifies their ideals.
+
+Set-theoretically the last three entries run through
+the six permutations of this list. Each choice gives
+a closed copy of $A^2$. On every copy the intersection
+with all the others has reduced support the two disjoint
+translates
+\[
+                          y=x,\qquad y=x-p .
+\]
+At each such translate exactly two copies meet.
+The transpositions interchanging the third entry of
+the list with either of the first two generate
+$\mathfrak S_3$. Their graph on the six permutations
+is a connected hexagon.
+
+At a meeting point the separated third value splits
+off. In logarithm coordinates on the abelian surface,
+equality of the remaining unordered pairs means equality
+of their centres and equality of all pairwise products
+of their difference coordinates. The first equations
+eliminate the centre of the unknown pair. The difference
+of the prescribed pair is a free two-component coordinate
+transverse to the diagonal of $A^2$. Thus apart from
+the two smooth coordinates along the diagonal, the
+complete local ring is
+\[
+ \mathbb C[[u_1,u_2,v_1,v_2]]/
+                    (u_i u_j-v_i v_j:1\le i\le j\le2).
+\]
+With $a=u-v$ and $b=u+v$ the equations are
+$a_1b_1=a_2b_2=a_1b_2+a_2b_1=0$. The radical is generated
+by all four products $a_i b_j$, since it cuts out the
+two coordinate planes with reduced structure. The class
+$a_1b_2=-a_2b_1$ is nonzero by inspection in degree two,
+and is annihilated by all four variables. This describes
+the nilpotent structure, invisible to the generic
+multiplicities.
+
+An abstract isomorphism of reductions sends a component
+to a component and preserves the unordered pair of its
+intersection loci. An isomorphism of abelian varieties
+as varieties is a translation followed by a group
+isomorphism. Its group part must carry the common
+direction of these two translates to the analogous
+one. On the quotient by that diagonal, identified
+with $A$ via $y-x$, the difference of the two points
+is $p$ up to sign. Hence $p$ and $p'$ of isomorphic
+reductions must be in the same orbit under
+$\operatorname{Aut}_{\rm gp}(A)$. This group is countable
+by its action on the integral lattice. There are
+uncountably many nontorsion points, proving the claim.
+\end{proof}
+
+\begin{proposition}\label{cor:symthreshold}
+For a fixed abelian surface $A$, five is the first
+symmetric power in which pinching a \emph{single pair}
+in a fibre of $\pi$ gives infinitely many isomorphism
+types of reduced pullback fibres.
+\end{proposition}
+\begin{proof}
+In \eqref{cor:symmatch} cancel indices with $d_i=0$,
+which give free factors. Assume the remaining shifts
+are nonzero. A solution arises from a permutation
+matching the tuples. Along each cycle, vertices in $A$
+are obtained successively by adding the shifts of its
+indices, with sum zero around the cycle. Each cycle
+contributes one free starting point. If two vertices
+in one cycle coincide, it splits there into shorter
+cycles with the same solution point.
+
+With at most three indices only a single cycle can
+occur, and the different solution sets are disjoint
+copies of $A$, since the matching at distinct vertices
+is unique. With four indices, single cycles with
+distinct vertices again give disjoint copies. A cycle
+with a repeated vertex splits into two pairs, and the
+entire translated copy given by that cycle lies in
+the pair solution set. A pairing can occur only for
+$d=(p,-p,q,-q)$ up to permutation. A unique pairing
+gives one copy of $A^2$. If a second pairing occurs
+then $q=\pm p$. For $2p\ne0$ the two pairings, after
+reordering and translating coordinates, simply match
+two ordered pairs up to permutation. Their union
+has the fixed reduction of
+$A^2\times_{\operatorname{Sym}^2 A}A^2$.
+For $2p=0$ in the multiple-pairing case the shifts
+themselves range in a finite set. The numbers of the
+remaining disjoint components are bounded by the
+number of permutations. This proves the assertion.
+\end{proof}
+
+\subsection{Degrees of the local equations}
+
+There is no absolute bound on the degrees in logarithm
+coordinates in Theorem~\ref{cor:conductorfamily} if the
+dimension varies. For every $l\ge2$ take $s=2l$ and
+use $l$ shifts $-p$ followed by $l$ shifts $p$ for
+a nontorsion point $p$. One can take the first $l$
+entries of $z$ all equal to $p$ and the last $l$
+entries all zero. The same cancellation identifies
+the scheme with
+\[
+                 A^l\times_{\operatorname{Sym}^l A} A^l .
+\]
+Consider the point with all entries in both factors
+zero. In logarithm coordinates set one tuple to zero
+and restrict each entry of the other tuple to the
+same line in the tangent space of $A$. The resulting
+ideal in $\mathbb C[[z_1,\ldots,z_l]]$ is generated
+by all elementary symmetric polynomials $e_1,\ldots,e_l$.
+Indeed the restrictions of the invariant power sums
+give exactly the usual power sums on the line.
+This homogeneous ideal cannot be generated by polynomials
+of degree less than $l$, even after completion.
+Every such polynomial belonging to it lies in the
+ideal of $e_1,\ldots,e_{l-1}$ by homogeneous comparison.
+The last elementary symmetric polynomial is outside
+that smaller ideal, as can be seen by taking the $l$
+distinct $l$-th roots of unity times a common formal
+parameter. A linear restriction of coordinates does
+not raise degrees, proving the assertion.
+
+Here is a sharp local calculation in codimension one.
+In applying Lemma~\ref{cor:condlocal} at an individual
+point of $D$, only those $s$ where the normalization
+is not an isomorphism need be considered. In the
+following example their maximum stabilizer order at
+the given parameter is three and the length is three.
+
+\begin{example}\label{cor:cubicpinch}
+Let $E$ be an elliptic curve with an automorphism
+$\zeta$ of order three fixing zero, and put $W=E^4$.
+Take $J$ generated by all diagonal sign changes of
+determinant one and
+$\gamma=\operatorname{diag}(\zeta,\zeta,\zeta,1)$.
+Let $L$ consist of the determinant-one sign changes
+fixing the first coordinate. The quotient $Y=W/J$
+is non-uniruled by the invariant volume argument.
+The representation has determinant one and is faithful,
+so the cover is quasi-\'etale. Indeed a nonidentity
+element has fixed locus of codimension at least two.
+It attains the maximal translation dimension four.
+The component of $W/L\to Y$ is the first elliptic
+factor of $W$ by Lemma~\ref{cor:wholecomponent}.
+
+Choose $0\ne q\in\ker(1-\zeta)$ and $b\in E$ of infinite
+order. The point $w=(q,q,q,b)$ has stabilizer
+$\langle\gamma\rangle$ in $J$, since $q$ has order
+three. The images of $w,-w$ in $W/L$ are distinct.
+Pinch them. For a displacement $t$ in the first factor,
+the two values upstairs, compared using $-1\in J$,
+are $w+t$ and $w-t$. At $w$ the stabilizer acts on the
+first three formal directions by the same primitive
+cube root, and fixes the fourth. Its invariants restrict
+on the first line to $\mathbb C[[z^3]]$. Equality of
+the two values in $Y$ is therefore precisely $z^3=0$
+in the parameter of the first factor, by comparing
+$z^3$ with $(-z)^3$. The completed local ring is
+$\mathbb C[[z]]/(z^3)$. This is also the local ring
+in the ordinary cohomological fibre. It records an
+isolated nonreduced map in characteristic zero with a
+normal non-uniruled target and a nonnormal source.
+\end{example}

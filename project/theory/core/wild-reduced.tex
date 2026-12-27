@@ -1,0 +1,348 @@
+\section{Reducedness for every source}
+\label{cor:wildreduced}
+\roadmap{Why are the finite pullback fibres of these minimal targets reduced, even for inseparable maps or nonnormal sources?}
+{We find one nef divisor that gives both lines in the tangent filtration negative degree. A norm argument then excludes every positive tensor power on every cover. The same calculation survives contraction of two exceptional curves and extends the construction to the smallest possible parameters of higher height.}
+
+A count of points need not give the length in positive
+characteristic. We will show that it does so here, by
+ruling out infinitesimal motions before counting the
+possible lifts. The reason is a property of the tangent
+bundle which can be tested on the target alone.
+
+\begin{lemma}\label{ps:tensorvanish}
+Let $T$ be a smooth projective variety and $E$ a vector
+bundle on it. Suppose that on an open set with complement
+of codimension at least two, $E$ has a filtration by
+subbundles whose successive quotients are restrictions of
+line bundles $L_i$ on $T$. Suppose a real linear functional
+on $N^1(T)_{\mathbb R}$ is nonnegative on effective classes
+and strictly negative on each $L_i$. Then for every
+surjection $f:X\to T$ from an integral projective variety,
+\[
+                   H^0(X,f^*E^{\otimes m})=0
+                   \qquad(m>0).
+\]
+\end{lemma}
+\begin{proof}
+Pullback to the normalization of $X$ is injective on
+sections of a vector bundle by dominance. Then Stein
+factorization and the projection formula allow us to
+assume $X$ normal and $f$ finite.
+On the inverse image of the open set the pulled-back
+filtration is still by subbundles. The tensor filtration
+has factors pulled back from products of $m$ of the
+$L_i$, allowing repetitions. Any section of such a line
+factor extends by normality since the omitted set still
+has codimension at least two. A nonzero section would
+give one downstairs on a positive power by taking its
+norm, contradicting the sign of the functional. Induction
+on the filtration proves the vanishing.
+\end{proof}
+
+\begin{theorem}\label{cor:wildrigidity}
+Let $V$ be any of the varieties constructed in
+Theorems~\ref{cor:minwildthm} and~\ref{srf:wildthreshold}.
+For every surjection $f:X\to V$ from an integral projective
+variety and every integer $m\ge1$,
+\[
+                  H^0(X,f^*(T_V^{\otimes m}))=0 .
+\]
+Every surjection is a reduced isolated point of the
+morphism scheme. In particular all the corresponding
+pullback fibres are finite \'etale over $k$, and all
+the cardinality formulas of the two theorems are also
+length formulas under the same hypotheses on the source.
+\end{theorem}
+
+\begin{proof}
+\emph{The two line bundles.}
+Start with the surface and use the notation of
+Section~\ref{srf:ampletwo}, allowing $e=1$ for the first
+construction. Put $j=e-1$ and $\rho=\rho_j:V\to S_j$.
+Outside a finite set there is an exact sequence
+\[
+          0\longrightarrow\mathcal F\longrightarrow T_V
+               \xrightarrow{d\rho}\rho^*\mathcal D
+                       \longrightarrow0 .
+\]
+Here $\mathcal F$ is the saturated kernel and $\mathcal D$
+is the saturated line on $S_j$ annihilated by $dz_j$.
+Both are invertible on the respective smooth surfaces
+since saturated lines in vector bundles are reflexive.
+The codimension-one differential bases in
+Section~\ref{srf:heightone} identify the image of $d\rho$
+there with $\rho^*\mathcal D$. The canonical formula gives
+$K_V\sim\rho^*K_{S_j}+(p-1)c_1(\mathcal F)$. Comparing
+with the expressions for $K_V$ and $K_{S_j}$ following
+\eqref{srf:powerdiff}, we obtain
+\[
+ \begin{split}
+   p\,c_1(\mathcal F)&\sim_{\mathbb Q}-\rho^*\Delta_j,
+       \qquad \Delta_j=p^{-j}\tau_j^*\Delta_0,\\
+   c_1(\mathcal D)&\sim_{\mathbb Q}-K_{S_j}+\Delta_j
+                    \sim_{\mathbb Q}\tau_j^*(-K_S+\Delta_0).
+ \end{split}
+\]
+In the case $e=1$ these are just the computations in
+Lemma~\ref{cor:minwildK}.
+
+\emph{One degree for both lines.}
+To apply Lemma~\ref{ps:tensorvanish}, we need a divisor
+on $S$ meeting both $\Delta_0$ and $K_S-\Delta_0$
+positively. Write $F$ for a fibre of $a:Y_0\to B$
+and $E_i=H_i+\sum_l A_{il}$ for the total transforms of
+the first exceptional curves. Consider
+\[
+        H=\pi^*(ND+bF)-N\sum_i E_i-\sum_{i,l}A_{il}
+                           \qquad (b\gg0).
+\]
+This divisor is nef. It has intersection zero with $H_i$,
+one with each $A_{il}$ and zero with the strict transforms
+of the two special fibres. Indeed none of the second
+centres lies in the fibre direction, so each of those
+strict transforms has class $\pi^*F-E_i$ numerically.
+The other fibres have degree $N$. For a horizontal curve
+of degree $d$ over $B$, the multiplicity at either first
+centre is at most $d$ by intersection with the fibre.
+The sum of multiplicities above that centre at the next
+step is at most the first multiplicity, by intersection
+with the first exceptional curve. Since $D$ is nef on
+$Y_0$ by the product cover, the strict transform has
+$H$-degree at least $(b-2N-2)d$.
+
+Formula~\eqref{srf:powerdiff} now gives
+\[
+               H\cdot\Delta_0=-2N(N-1)+2N(N+1)=4N .
+\]
+The coefficient of $b$ in $H\cdot(K_S-\Delta_0)$ is
+$N-1>0$. Fix $b$ sufficiently large. Then $\tau_e^*H$
+is nef, and its intersection with both line classes is
+strictly negative by the displayed formulas. This already
+proves the assertion on the surface. If an ample polarization
+is desired, a sufficiently small positive rational multiple
+of any ample divisor may be added without changing the
+two strict inequalities.
+
+For a product with curves of genus at least two take
+the sum of the pullbacks of these ample polarizations.
+The lines from the surface filtration and the tangent
+lines of the curves have strictly negative degree for
+the resulting polarization, by the product intersection
+formula. Ordering the factors gives a filtration of the
+direct sum on an open set with complement of codimension
+at least two. Apply the lemma with the functional given
+by intersection with the appropriate power of this
+polarization.
+
+\emph{Consequences for the morphism scheme.}
+Taking $m=1$ gives zero tangent space. The local ring is
+$k$ by Nakayama's lemma. For normal sources we know that
+the pullback fibre is of finite type by the argument of
+Section~\ref{cor:posjoints}, so it is finite and reduced.
+For an integral projective source, precomposing with its
+normalization injects the set of these maps into a finite
+fibre on the normalization. Each point is reduced and
+isolated on the original scheme of maps as well.
+\end{proof}
+
+Thus the number of maps from a varying source can be
+unbounded even though all positive tensor powers have
+the stated vanishing. We finish by showing that both
+phenomena persist in the two cases of small $t$ left
+out of Theorem~\ref{srf:wildthreshold}.
+
+\subsection{The two boundary cases of the inseparable threshold}
+
+Recall that $q=p^e$, $P=p^r$, $r\ge e\ge2$,
+$N=(p-1)P-1$ and $t=(N+1)/q$. For this range of
+integers $t$ is either one, two or at least four.
+At $t=2$ we can use the two-point interpolation already
+proved in Lemma~\ref{cor:ellcritical}. At $t=1$ the two
+points must be chosen together, and the surface so
+obtained needs two contractions. The main issue is
+whether those contractions lose the conditions on maps
+imposed by the exceptional classes.
+
+\begin{theorem}\label{ps:smallthreshold}
+For $t=2$ or $t=1$ there are smooth minimal targets
+in every dimension at least two with the same fibre
+counts, joint degrees, realization comparisons and
+attainment assertions as in Theorem~\ref{srf:wildthreshold}.
+The degrees of the least quotients in
+Theorem~\ref{cor:wildtwo} and the tensor vanishing of
+Theorem~\ref{cor:wildrigidity} also hold.
+\begin{enumerate}
+\item For $t=2$ the canonical bundle is big and nef
+but not ample. The surface has the same Chern number
+formulas as in Theorem~\ref{srf:wildthreshold}.
+\item For $t=1$ one necessarily has $p=2$ and $P=q$.
+The canonical bundle is ample and the surface has
+\[
+ c_2=2(N+1)-2,\qquad
+ K^2=2\big((q^2-1)N-(2q^2-2q+1)\big)+2 .
+\]
+\end{enumerate}
+In particular the ample examples of
+Corollary~\ref{srf:fourthroot} also exist for $P=4$
+with the Chern numbers $c_2=6$ and $K^2=42$.
+\end{theorem}
+\begin{proof}
+\emph{Interpolation at $t=2$.}
+Use Lemma~\ref{cor:ellcritical} with $q$ in place of $p$.
+The polar subtraction is by a full $q$-th power. The
+argument of Section~\ref{srf:ampletwo} from the definition
+of $\Phi(x)$ onwards therefore applies. The central
+curves have square $-2$ and the others have square $-q$.
+The bigness calculation there and the list of rational
+curves give minimality and nefness by adjunction.
+The central curves obstruct ampleness. The field
+calculation uses $r\ge e\ge2$ and requires no lower
+bound on $t$. The tensor calculation above uses only
+$N>1$ and the stated configuration, so remains valid.
+
+\emph{An elliptic function at $t=1$.}
+Now $p=2$, $P=q\ge4$ and $N=q-1$. On the ordinary
+elliptic curve $B$ choose points $A,A'$ with $A-A'$
+of exact order $q$ in its group law. Choose a function
+$\rho$ with divisor $q([A]-[A'])$. As before,
+$d\rho/\rho$ is a nowhere zero regular differential.
+For the involution $\iota(z)=A+A'-z$ the product
+$\rho\cdot\iota^*\rho$ is a nonzero constant. Rescale
+$\rho$ to make that product one.
+
+The fibre $\rho=1$ consists of $q$ distinct points,
+since $\rho$ has degree $q$ and is unramified over one.
+It is stable under $\iota$, which has just two geometric
+fixed points by ordinarity in characteristic two.
+Choose a two-element orbit $\{b_1,b_2\}$ in this fibre.
+As $b_1+b_2=A+A'$ in the group law, there exists a
+function $\phi$ with divisor
+$[A]+[A']-[b_1]-[b_2]$. Put
+\[
+                  h=\frac{1}{\phi^q(\rho+1)} .
+\]
+It has zeros of order $q-1$ at the two $b_i$ and simple
+poles at the remaining $q-2=N-1$ points of $\rho=1$.
+At $A'$ it is a unit. At $A$ the difference
+$h-\phi^{-q}$ is regular since $\rho$ has order $q$.
+The identity
+\[
+                  dh=-\frac{\phi^{-q}d\rho}{(\rho+1)^2}
+\]
+shows that $dh$ has order $N-1$ at each $b_i$, order
+$-2$ at the simple poles and order zero elsewhere.
+This gives all the properties used in the normalization
+tower, including removal of the polar part by a $q$-th
+power.
+
+\emph{Contracting the central curves.}
+Construct $V=S_e$ as in Section~\ref{srf:ampletwo}.
+The local equations, Chern number calculation, bigness,
+translation criterion and count apply on this smooth
+surface without any assumption of minimality. In particular
+the two coefficients in the bigness calculation are still
+strictly greater than $-(N-1)$. The central curves $L_i$
+have square $-1$. Contract them to obtain a smooth projective
+surface $\sigma:V\to\overline V$ \cite{ps:contract}.
+The images of the remaining rational curves on
+$\overline V$, denoted $\overline R_{ij}$, have
+square $1-q\le-3$. Indeed each $R_{ij}$ meets $L_i$
+transversely once. The points on $L_i$ are distinct, so
+for each $i$ any two $\overline R_{ij}$ meet transversely
+at the contraction point and nowhere else. There are no
+other rational curves since a further one would have a
+rational strict transform on $V$. Bigness is birationally
+invariant here, so adjunction and the Hodge index theorem
+as in Lemma~\ref{cor:minwildK} give ampleness. Two point
+contractions add two to $K^2$ and subtract two from $c_2$.
+
+\emph{Transporting the counts.}
+Each contraction point is the scheme-theoretic intersection
+of two negative curves just identified. Thus
+Proposition~\ref{ps:unchanged} applies to $\sigma$.
+Every surjection from a normal projective source to
+$\overline V$ has the same pullback fibre as its lift
+after a modification of the source, and every such map
+to $V$ can simply be composed with $\sigma$. In particular
+all upper bounds and their attainments pass to $\overline V$.
+The least quotient degrees depend only on the marked
+function fields by Proposition~\ref{cor:posindividualfield},
+so the formulas of Theorem~\ref{cor:wildtwo} also pass
+to the contraction. The field proof of that theorem
+applies on $V$ since the first level has
+$(N+1)/p=q/2\ge2$ and none of the later field steps
+uses $t\ge4$.
+
+\emph{Ordinary cohomology of a possibly nonnormal source.}
+The map $\pi\tau_e:V\to Y_0$ descends to
+$a_0:\overline V\to Y_0$, because it contracts the
+$L_i$ and $\sigma_*\mathcal O_V=\mathcal O_{\overline V}$.
+Suppose two existing surjections from an integral
+projective source to $\overline V$ agree on $P_R$.
+Pass to a common normal modification on which both
+lift. Their exceptional pullbacks agree by the proof
+of Proposition~\ref{ps:unchanged}, so the two lifts agree
+on $P_R$. Hence the two composites with $a_0$ satisfy
+the translation criterion \eqref{cor:mintest} already on
+the original source. We show that this criterion implies
+ordinary equality there. This last step cannot be inferred
+merely from injectivity on $P_R$.
+
+For the $j$-th tangent direction over $b_i$ let $I_{ij}$
+be the corresponding ideal on $Y_0$ as in
+\eqref{srf:tangentideal}. Its inverse image on $V$ satisfies
+\[
+ \begin{split}
+ I_{ij}\mathcal O_V
+  &=\mathcal O_V\Big(-qL_i-\sum_l R_{il}-R_{ij}\Big)\\
+  &=\sigma^*\mathcal O_{\overline V}
+           \Big(-\sum_l\overline R_{il}-\overline R_{ij}\Big)
+ \end{split}
+\]
+as ideals. The first line uses the total first exceptional
+divisor and the one additional exceptional divisor. For
+the second line use $N+1=q$ and
+$\sigma^*\overline R_{il}=R_{il}+L_i$. Consequently
+\[
+        I_{ij}\mathcal O_{\overline V}
+          =\mathcal O_{\overline V}
+           \Big(-\sum_l\overline R_{il}-\overline R_{ij}\Big).
+\]
+Indeed the inclusion into the right side holds off the two
+points and hence everywhere by normality. After division
+by this invertible ideal the remaining ideal pulls back
+to the unit ideal on $V$, so is the unit ideal by
+surjectivity. By \eqref{srf:tangentideal} the Frobenius
+powers of these ideals agree under the two given maps.
+They therefore give equal pullbacks in rational cohomology
+of the classes $\sum_l[\overline R_{il}]+[\overline R_{ij}]$,
+hence of each $[\overline R_{ij}]$ separately by summing
+and dividing by $N+1$.
+
+The classes just obtained, together with $a_0^*H_R(Y_0)$,
+generate $H_R(\overline V)$. To see this, pull back by
+$\sigma$. On $V$ the blowup formula on $S$ and the finite
+universal homeomorphism $\tau_e$ give the classes from
+$Y_0$ and the $L_i,R_{ij}$ as additive generators. Modulo
+the two classes of the $L_i$, each $R_{ij}$ is represented
+by $\sigma^*\overline R_{ij}$. The point blowup formula
+for $\sigma$ gives the claim. The classes from $Y_0$
+agree by the translation criterion. This proves the
+comparison on the original source.
+
+\emph{Tangent bundles and products.}
+The nef divisor $\tau_e^*H$ used above has degree zero
+on the $L_i$, so its numerical class is pulled back from
+a nef class on $\overline V$ by the intersection formula
+for a point blowup. Away from the two contraction points
+the tangent filtration is unchanged. Its line factors
+extend as line bundles on $\overline V$ by smoothness.
+Their degrees against the descended class are the same
+as on $V$, since exceptional divisors have degree zero
+against the pullback. Thus Lemma~\ref{ps:tensorvanish}
+applies. In both cases the passage to products with
+curves is exactly as in Theorems~\ref{cor:minwildthm}
+and~\ref{cor:wildrigidity}. The function fields of the
+extra factors are independent, and their maps are fixed
+by the degree-one test.
+\end{proof}

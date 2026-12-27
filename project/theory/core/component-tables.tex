@@ -1,0 +1,209 @@
+\section{A criterion for uniformly bounded numbers of components}
+\label{cor:componenttables}
+\roadmap{When can one bound the number of connected components of a
+pullback fibre independently of the source and the degree?}
+{If all joint degrees are bounded, a single Galois cover turns
+each reduced fibre into a fixed locus in a homogeneous space.
+We construct every subgroup allowed by a given degree.
+For a non-uniruled target we also prove the converse by lifting
+an entire connected component to a family of translations.}
+
+The number of connected components of a pullback fibre
+counts choices which cannot be joined in a family on the
+given source. In this section the source is normal and
+projective and the maps are surjective. The target $Y$ is
+normal complex projective of positive dimension. We use $P$
+and write $\mathcal R_f$
+for the open and closed subscheme of the morphism scheme with
+point set $R_f$. The non-uniruled hypothesis will only enter
+the converse and the description by abelian varieties.
+
+\subsection{A finite table from a single Galois cover}
+
+We first distinguish the automorphisms that change a map from
+those that only change its lift. Assume $J_\infty(Y)<\infty$
+and take the least cover $p:T\to Y$
+of Theorem~\ref{cor:listcriterion}. Write
+\[
+       V=\operatorname{core}_G H,\qquad
+       F=H/V,\qquad B=G/V=B_p^{\rm op}.
+\]
+We let $B$ act on the right of $T$, so that the map
+$r_b:t\mapsto t\cdot b$ has pullback on functions given by
+$b$. Here $F$ is the finite deck group in this convention.
+The equality $p r_{bf}=p r_f r_b=p r_b$ for $f\in F$ puts
+the projected maps on the cosets $bF$. Changing the
+source lift will act on these cosets by left multiplication.
+
+\begin{theorem}[All reduced fibres]\label{cor:jointtable}
+For $f:X\to Y$ write $S$ for its Stein space and mark
+$U=\operatorname{Aut}(\Omega/\mathbb C(S))\subseteq H$ as
+in Theorem~\ref{cor:main}. Let $I$ be its image in $F$.
+There is an isomorphism
+\begin{equation}\label{cor:fixtable}
+                    (\mathcal R_f)_{\rm red}
+                             \simeq (B/F)^I .
+\end{equation}
+The right side is smooth. If the finite part has degree $d$,
+the complete list of possibilities is obtained by taking
+all $I\leq F$ with $[F:I]\mid d$. In particular the sharp
+bound on the number of connected components over all degrees
+is
+\[
+                   \max_{I\leq F}\#\pi_0\big((B/F)^I\big).
+\]
+\end{theorem}
+
+\begin{proof}
+The Stein reduction identifies the morphism fibres on $X$ and
+$S$, including their scheme structures. Normalize
+$S$ in $\mathbb C(S)\mathbb C(T)$ to obtain $Z$ with
+$w:Z\to T$. The cover $Z\to S$ is Galois with group $I$
+and $w$ is equivariant. Indeed restriction identifies the
+Galois group of the compositum over $\mathbb C(S)$ with the
+image of $U$ on $\mathbb C(T)$. Consider the family
+\[
+              B/F\longrightarrow\mathrm{Mor}(Z,Y),\qquad
+                         bF\longmapsto p r_b w.
+\]
+We prove that the family is a closed immersion by checking
+finiteness, geometric points and tangent vectors. In fact
+$B$ is a closed union
+of components of $\mathrm{Mor}(T,T)$. Preservation of the
+ample numerical class from $Y$ implies that every member of
+the relevant components is finite of degree one, hence an
+automorphism. Pullback along $w$ is a closed immersion by
+Proposition~\ref{gen:closed-descent}, and postcomposition
+with $p$ is finite by Proposition~\ref{gen:finite-post}.
+The resulting map is finite also on dividing by the finite
+free right action of $F$, by taking invariants on affines.
+It is injective on geometric points since two equal composites
+differ by a single deck transformation at the generic point.
+It is unramified since $p$ is \'etale over a dense open.
+A tangent vector killed after postcomposition vanishes on
+that open and therefore everywhere as a vector field on the
+integral $T$. The quotient by $F$ is \'etale. A finite
+unramified universally injective morphism is a closed immersion.
+
+To descend to $S$, precompose by the deck transformation
+of $Z$ corresponding to $i\in I$. Equivariance of $w$ gives
+$p r_b r_i w=p r_{ib}w$, which induces precisely the left
+action on $B/F$. The invariant maps on $Z$ are precisely the maps from $S$,
+including over parameter schemes, since $S=Z/I$ and
+formation of the finite quotient commutes with scalar
+extension. This cuts out the fixed subscheme. A finite
+group in characteristic zero has smooth fixed subscheme
+on a smooth variety. For instance at a fixed point average
+a section of the cotangent space into the maximal ideal and
+use the resulting equivariant formal coordinates. The field
+formula $(G/H)^U$ of Theorem~\ref{cor:main} shows that all
+points of the desired fibre have been obtained, since
+$V\subseteq H$ identifies $G/H$ with $B/F$ and the action of
+$U$ factors through $I$. The closed immersion from this
+smooth fixed scheme therefore identifies exactly the reduction.
+
+Finally $[F:I]$ divides $[H:U]=d$. Conversely start with
+$T/I\to Y$, and if $b=d/[F:I]>1$ extend its field by a
+$b$th root of a rational function of valuation one at a
+prime where $T\to T/I$ is unramified. The extension is
+cyclic, totally ramified there, and disjoint from the
+extension for $T$ since every nontrivial subextension of
+the former is ramified there. Normalize to obtain the
+required source with image $I$. This proves attainment.
+\end{proof}
+
+\subsection{The converse for non-uniruled targets}
+
+We now ask whether a uniform component bound forces the
+existence of the cover used above. The first step is to
+bound the joint degree within a single component, however
+many maps it contains. Suppose $Y$ is not covered by rational
+curves. Take
+$W_*\to Y$, $J_*$ and $T_*=\operatorname{Aut}^0(W_*)$
+as in Theorem~\ref{gen:degree-independent}. We need the
+following simultaneous form of the component calculation.
+
+\begin{lemma}\label{cor:wholecomponent}
+Fix a finite surjection $u:S\to Y$ from a normal variety.
+After one change of source of degree at most $|J_*|$,
+there is a lift $w$ of $u$ to $W_*$ such that every member
+of its connected component becomes the projection of
+$t w$ for some $t\in T_*$. More precisely if $L\le J_*$
+is the image of the monodromy of $u$ as in
+Theorem~\ref{gen:degree-independent}, the component with
+origin $u$ is isomorphic to $(T_*^L)^0$.
+\end{lemma}
+\begin{proof}
+Take the normalization of a dominating component of
+$S\times_Y W_*$. It is Galois over $S$ with group $L$ and
+has the stated lift $w$. For $t\in(T_*^L)^0$ the map $t w$
+projects to an invariant map and so descends to $S$. This
+gives a family through $u$. It is injective on geometric
+points. Indeed equality gives a deck transformation in
+$T_*\cap J_*$, trivial since $J_*$ acts faithfully by
+conjugation on $\operatorname{Lie}T_*$ and $T_*$ is abelian.
+The family is proper, and its dimension equals that of the
+component by Theorem~\ref{gen:degree-independent}. That
+component is a smooth abelian variety by
+Theorem~\ref{gen:component-norm}. The resulting finite
+bijective map is an isomorphism by characteristic zero and
+normality. The same lift therefore works for the whole
+component.
+\end{proof}
+
+\begin{theorem}[Uniform component criterion]\label{cor:componentscriterion}
+For normal complex projective non-uniruled $Y$ the following
+are equivalent as the normal projective source and the
+surjection $f$ vary without any bound on degree.
+\begin{enumerate}
+\item The numbers $\#\pi_0(\mathcal R_f)$ are uniformly bounded.
+\item Only finitely many isomorphism types of the whole
+schemes $\mathcal R_f$ occur.
+\item The degrees of joint images of arbitrary finite lists
+are uniformly bounded, that is, $J_\infty(Y)<\infty$.
+\item All lists can be obtained using automorphisms of one
+fixed finite Galois cover of $Y$ as in
+Theorem~\ref{cor:listcriterion}.
+\end{enumerate}
+When these hold, \eqref{cor:fixtable} is the full scheme, with
+no reduction necessary. Testing only finite maps in (1)
+gives the same criterion.
+\end{theorem}
+
+\begin{proof}
+The last two assertions are equivalent by
+Theorem~\ref{cor:listcriterion}. They imply (2) and (1)
+by Theorem~\ref{cor:jointtable} and smoothness of the
+components. Clearly (2) implies (1).
+
+Suppose (1) holds with bound $c$ for finite maps. Put
+$h=|J_*|$. Any finite list in a single connected component
+has joint degree at most $h$ by Lemma~\ref{cor:wholecomponent},
+since its joint image is dominated by $W_*$ with first map
+of degree $h$. We first show $J_2(Y)$ finite. If pair degrees
+were unbounded, choose $c+1$ marked fields $K_i=\sigma_i K$
+with the numbers $r_i=[K K_i:K]$ successively increasing
+by a factor strictly greater than $h$. Realize them together
+with $K$ on one finite normal cover. If two are in one
+component then
+\[
+               r_j\le [K K_i K_j:K]\le r_i [K_iK_j:K_i]
+                        \le h r_i\qquad(i<j).
+\]
+This contradicts the choice. Thus $c+1$ components would
+be required.
+
+Put $r=J_2(Y)$. Partition an arbitrary marked list on a
+common finite cover according to its connected components.
+In each part choose one field $K_i$. The compositum within
+that part has degree at most $h$ over $K_i$. After adjoining
+$K$ its degree over $K$ is therefore at most $rh$.
+There are at most $c$ parts, so the entire degree is at most
+$(rh)^c$. This proves (3).
+\end{proof}
+
+If $Y$ is of general type, each component is a point.
+For a non-uniruled target admitting abelian factors on a
+finite quasi-\'etale cover, even a one-component fibre can
+have positive dimension. The theorem bounds the discrete
+choices independently of that dimension.

@@ -1,0 +1,378 @@
+\section{Logarithmic tests over other fields}\label{cor:other}
+\roadmap{How much of the recovery by marked rational functions survives over an arbitrary algebraically closed field?}
+{Kummer theory records the order of a function at every prime divisor, including those outside the chosen open. We use image dimensions to make the lower-bound construction work for inseparable maps. A degree bound then lets us replace the inverse system by a single finite coefficient group.}
+
+Let $k$ be an algebraically closed field and let $\ell$ be a
+prime invertible in $k$. For an integral variety over $k$ and
+a nonzero rational function $u$, use the Kummer classes
+\[
+ [u]_a\in H^1_{\rm et}(\operatorname{Spec}k(X),\mu_{\ell^a}),
+ \qquad
+ [u]_\ell\in
+ \left(\varprojlim_a H^1_{\rm et}(\operatorname{Spec}k(X),
+              \mu_{\ell^a})\right)\otimes_{\mathbb Z_\ell}\mathbb Q_\ell .
+\]
+The finite classes come from any open where $u$ is a unit. In
+the last expression we first pass to the function field at
+each finite level, then take the inverse limit and rationalize.
+To check \eqref{cor:unit} for this class, use the Kummer
+identification
+\[
+ H^1_{\rm et}(k(X),\mu_{\ell^a})
+       =k(X)^\times/(k(X)^\times)^{\ell^a}
+\]
+from \cite{srf:Kummer}. Each divisorial valuation gives a
+compatible system of maps to $\mathbb Z/\ell^a$. After taking
+the displayed limit and tensor product it sends $[u]_\ell$ to
+the integer $\operatorname{ord}_D(u)$ in $\mathbb Q_\ell$.
+Thus a vanishing class forces every such integer to be zero.
+On a normal projective model the function is then a global
+unit, hence constant. Conversely constants have all their
+roots in $k$. In particular the test sees poles at infinity
+even when the source is affine.
+
+\begin{theorem}\label{cor:markother}
+Theorem~\ref{cor:markedall}, Proposition~\ref{cor:markrel}
+and the optimal formula in Theorem~\ref{cor:markedsharp}
+hold over $k$ with these Kummer classes in place of the Betti
+classes. No generic separability of the maps is required.
+\end{theorem}
+\begin{proof}
+For the upper bounds the only inputs are interpolation at
+distinct points, the dimension of constructible incidences
+and the criterion for constants. These apply over $k$. For
+example equality of two Kummer tests on the same ratio gives
+a single multiplicative constant on the joint image, exactly
+the parameter used in Proposition~\ref{cor:markrel}.
+
+In the lower bounds one has an integral $h$-fold and finitely
+many projections to be kept dominant onto images of prescribed
+dimensions. For one projection of image dimension $j$ a general
+hyperplane cut on a quasi-projective dense open gives image
+dimension $\min(j,h-1)$. If $j=h$, cut on the quasi-finite
+open. Otherwise a general hyperplane meets the positive-dimensional
+generic fibre inside that open. Indeed base change to an
+algebraic closure of the image field and intersect a curve
+there as in Lemma~\ref{cor:ontocut}. The nonempty open of
+hyperplanes over the extension contains a hyperplane over $k$,
+since $k$ is infinite. The same choice can be made for all
+the projections. Start in a smooth dense open, preserve the
+open of distinct values, apply Bertini for the ambient embedding
+and stop in positive dimension. A smooth affine open of the
+last slice supplies the required source. This uses image
+dimension throughout, including when the differentials have
+rank zero.
+\end{proof}
+
+\begin{proposition}[One finite coefficient group]\label{cor:finitecoef}
+Let $X$ be normal projective of dimension $h>0$ with a very
+ample divisor $A$. For morphisms into a quasi-projective
+$n$-fold $Y$ with hyperplane class $H$, impose
+\[
+                       A^{h-1}f^*H\le D .
+\]
+Fix the equations of degree $b$ from Theorem~\ref{cor:markother}.
+For this entire collection of nonconstant maps it suffices to
+use $[\,\cdot\,]_a$ at any one level $\ell^a>2bD$.
+\end{proposition}
+\begin{proof}
+Take two maps $f,g$ obeying the bound and two indices $i,j$
+available for both. The ratio
+\[
+          u=f^*(s_i/s_j)/g^*(s_i/s_j)
+\]
+has zeros bounded by the sum of the divisors of $f^*s_i$ and
+$g^*s_j$, and poles bounded by the other two divisors. Both
+sums have $A$-degree at most $2bD$. If the tests agree at
+level $a$, each order of $u$ is a multiple of $\ell^a$.
+A nonzero order would already contribute at least $\ell^a$
+to one of the two degrees. This is impossible, so $u$ is
+constant and the preceding theorem applies.
+\end{proof}
+
+The same assertion applies to rational maps on a common normal
+projective model on which both are morphisms, with the bound
+measured on that model. Without a size bound one fixed Kummer
+level need not suffice. On $\mathbb G_m$ the maps $x\mapsto x^d$
+and $x\mapsto x^{d+\ell^a}$ agree on the standard unit at
+level $a$. More generally, given two distinct maps and any
+finite list of common unit tests, adjoin $\ell^a$th roots of
+the finitely many ratios to be compared. On a model of this
+finite extension the two maps remain distinct by dominance
+and the selected classes agree at level $a$.
+
+\section{Surjections and inseparable degrees}\label{cor:poschar}
+\roadmap{Which degree counts a pullback fibre when the quotient may be inseparable?}
+{We remove precisely the classes lost on a projective alteration and compare field embeddings on common smooth models. A finite permutation action produces a quotient after a purely inseparable extension. Intersecting its fixed field with the original function field gives the quotient of least total degree on the given target.}
+
+From now on $k$ is algebraically closed of characteristic $p>0$
+and $\ell\ne p$. There are two degrees to distinguish. The
+pushforward of a generically finite map on the fundamental
+class uses its total degree. The number of embeddings of
+its function field over the base counts the separable degree.
+Both will enter the same construction.
+
+\subsection{The quotient detected by projective alterations}
+
+For singular varieties a class can vanish after pullback to
+a projective cover. We first separate this issue from the
+choice of cover, using only proper maps.
+
+Write $H_\ell^i(V)=H^i_{\rm et}(V,\mathbb Q_\ell)$ for projective
+$V$, with Tate twists understood for cycle classes. Put
+\[
+ R_\ell(V)=\bigcup_{u:W\twoheadrightarrow V}\ker H_\ell^*(u),
+          \qquad P_\ell(V)=H_\ell^*(V)/R_\ell(V),
+\]
+where $W$ ranges over integral projective varieties. Given two
+such surjections, a component of the fibre product dominates
+both sources. To see this take a component over the generic
+point of $V$ dominating the two generic fibres, and close it
+up. Thus the union is a directed union of ideals. Given a
+morphism $V_1\to V$, base change a surjection and choose a
+component dominating $V_1$. This proves functoriality. For a
+surjection $V_1\to V$, a further surjection witnessing
+vanishing over $V_1$ also witnesses vanishing over $V$.
+Consequently pullback on $P_\ell$ is injective.
+
+\begin{lemma}\label{cor:alter}
+Any smooth projective alteration $a:V'\to V$ identifies
+$P_\ell(V)$ with the image in $H_\ell^*(V')$. In particular
+$P_\ell(V)=H_\ell^*(V)$ for smooth projective $V$. Finite
+universal homeomorphisms induce isomorphisms on $P_\ell$.
+For a finite group $F$ of automorphisms one has
+$P_\ell(V/F)=P_\ell(V)^F$ via pullback.
+\end{lemma}
+\begin{proof}
+A surjection from a projective variety to a smooth projective
+variety induces injective pullback on $H_\ell^*$. Cut the
+source to a generically finite projective multisection, take
+a smooth projective alteration by de Jong
+\cite[Theorem 4.1]{cor:dejong}, then use Poincar\'e duality
+and the projection formula. The composite of pullback and
+pushforward on the two smooth varieties is multiplication by
+the total degree, nonzero in $\mathbb Q_\ell$
+\cite{cor:milne-et}. This argument does not discard inseparable
+degree. Now if a class dies on $W\to V$, pull it to a common
+dominating component for $W$ and $V'$. Injectivity over the
+smooth $V'$ shows that it already dies on $V'$. Conversely
+$a$ itself is among the maps in the union defining $R_\ell$.
+
+Universal homeomorphisms induce isomorphisms on ordinary
+\'etale cohomology by \cite{cor:etop}, hence on the indicated
+quotient by functoriality and injectivity. For a finite group
+quotient the geometric fibres are single orbits. Proper base
+change and averaging give ordinary cohomology equal to the
+invariants, also when $\ell$ divides $|F|$, since coefficients
+are rational. The quotient assertion follows by averaging
+lifts and using injectivity under surjections.
+\end{proof}
+
+\subsection{A maximum counted with separable degree}
+
+We next recover actual morphisms from field embeddings. The
+fixed field of a stabilizer can be larger than the field used
+to mark a source. We will keep both fields in view.
+
+Use a normal projective $Y$ of positive dimension, $K=k(Y)$,
+an algebraic closure $\Omega$ of $K$, and $H=\operatorname{Aut}
+(\Omega/K)$. On all smooth projective models marked by
+full-dimensional subfields of $\Omega$, form the direct
+limit in Section~\ref{cor:field} with $H_\ell^*$ in place of
+Betti cohomology. The system is filtered by taking alterations
+of simultaneous graphs after forming composita. All transition
+maps are injective. The copy of $P_\ell(Y)$ in it is well
+defined by Lemma~\ref{cor:alter}. Let $G$ be its pointwise
+stabilizer in $\operatorname{Aut}_k(\Omega)$.
+
+\begin{theorem}\label{cor:perfectquot}
+Let $M$ denote the supremum, over projective sources and
+surjections to $Y$, of the sizes of fibres for $P_\ell$.
+We count in $\mathbb N\cup\{\infty\}$, so an infinite index
+means that no common finite bound exists.
+\begin{enumerate}
+\item One has $M=[G:H]$. Smooth projective sources of dimension
+$\dim Y$ suffice. For a finite surjection from a normal source
+with marked field $L$ the exact set of maps in its fibre is
+\[
+                \{\sigma H\in G/H:\sigma K\subset L\}.
+\]
+In general this containment cannot be replaced by a condition
+on stabilizers of the nonperfect fields.
+\item One has $M<\infty$ exactly when a finite surjection
+$q:Y\to Q$ to a normal projective variety can test equality
+for all surjections by $qf=qg$. In the finite case put
+\[
+                       N=K\cap\Omega^G .
+\]
+There is such a quotient with field $N$, unique up to
+isomorphism of the target. It induces an isomorphism on
+$P_\ell$. Its separable and total degrees satisfy
+\[
+              \deg_{\rm sep}q=M,\qquad
+              \deg q=[K:N]=M p^u\quad (u\ge0).
+\]
+Every other finite quotient testing equality factors uniquely
+through this one by a finite universal homeomorphism. In
+particular $[K:N]$ is the minimum total degree.
+\item A finite universal homeomorphism between normal projective
+targets leaves $G,H$ and $M$ unchanged under the resulting
+field marking. It can change the minimum total degree.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Regularity and counting.}
+Equality on $P_\ell$ forces equality of numerical pullbacks
+of an ample divisor. Indeed one can pull back to a smooth
+alteration and test on a curve above each curve, using the
+degree of the first Chern class. For a proper surjective map
+such a curve is obtained by a multisection. For a prescribed
+finite map $S\to Y$ and an embedding of $K$ into $k(S)$ in
+the indicated list, compare the map and the rational map
+on a smooth alteration of their joint graph. The equality of
+pullbacks in the limit holds there by injectivity. Testing
+curves on the graph as above shows that each curve contracted
+by the first projection is contracted by the second. The
+first projection is birational onto a normal variety. Its
+fibres are connected, so the reduced graph projects finitely
+and birationally onto $S$ and hence is $S$. The new morphism
+is finite since its pullback of an ample divisor is numerically
+equivalent to that for the given finite map. This proves
+regularity, and injectivity on $P_\ell$ gives equality on $S$.
+
+For a general projective source, normalization gives an
+injection of the set of maps into that on the normalization.
+For normal $X$ take the Stein factorization $X\to S\to Y$ of
+the given map. The same curve test forces every map in the
+fibre to be constant on the connected fibres over $S$. The
+joint image over $S$ is finite over $S$, and its structure
+algebra injects into the direct image of $\mathcal O_X$,
+which is $\mathcal O_S$. Thus it is $S$ itself. In particular
+this descent introduces no purely inseparable extension.
+We have reduced the upper bound to a finite normal cover.
+Conversely each finite list of cosets is realized by taking
+the normalization in the compositum of its image fields and
+$K$, followed by a smooth projective alteration. Distinct
+embeddings remain distinct after this step.
+
+The fixed field of $\operatorname{Aut}(\Omega/L)$ is the
+purely inseparable closure $L^{\rm perf}$ in $\Omega$.
+An inclusion of stabilizers would test only containment in
+$L^{\rm perf}$, whereas a map on the prescribed source
+requires $\sigma K\subset L$.
+
+\emph{The finite group.}
+Suppose $[G:H]<\infty$. Let $L$ now be the compositum of
+\emph{all} $\sigma K$ for $\sigma\in G$. It is finite over
+$K$, stable under $G$, and the image $F$ of $G$ in
+$\operatorname{Aut}_k(L)$ is finite. Indeed the restriction
+to each of the finitely many marked copies of $K$ has only
+finitely many choices, since one obtains embeddings in the
+same list. Put $B=\operatorname{im}(H\to F)$. Thus
+$[F:B]=[G:H]$, since the kernel fixes $L$ pointwise.
+Write $M_0=L^F$.
+
+Let $T$ be the normalization of $Y$ in $L$. The $F$-action on
+fields gives regular automorphisms of $T$, reversing composition.
+In fact the induced map $T\dashrightarrow Y$ is regular and
+finite by the first step, and the lift to the normalization
+is regular by the universal property of normalization in a
+field extension. Apply this also to the inverse.
+The maps
+\[
+                  Y\ \longleftarrow\ T/B\
+                      \longrightarrow\ Z=T/F
+\]
+are finite. The first one is a universal homeomorphism since
+$L^B/K$ is purely inseparable, by the fixed field observation
+above. For clarity, a finite dominant map of normal varieties
+with purely inseparable field extension is radicial. Locally
+every section upstairs has a high $p$-power in the field
+downstairs and regular there by integral closedness. On
+$P_\ell$, the images from $Z$ and from $Y$ in $T$ are
+identical, since $F$ fixes the latter pointwise and
+\[
+             P_\ell(T)^F\subseteq P_\ell(T)^B=P_\ell(Y).
+\]
+
+\emph{A quotient of the given model.}
+The field $M_0$ need not lie in $K$. To get a morphism from
+$Y$ itself put $N=M_0\cap K$. Choose $a$ with
+$(L^B)^{p^a}\subset K$, so $M_0^{p^a}\subset N$. Under relative
+Frobenius the image field of the twist $Z^{(p^a)}$ is
+$M_0^{p^a}$ since $k$ is perfect. Normalize that twist in $N$
+and call the result $Q$. The factorization of relative
+Frobenius gives a finite universal homeomorphism $Z\to Q$.
+The composite $T/B\to Q$ descends to a finite map $q:Y\to Q$.
+Indeed its joint image with $T/B\to Y$ in $Y\times Q$ is
+finite over both factors by properness and finiteness of the
+fibres. Its field is $KN=K$, so the first projection is
+birational and is an isomorphism by normality. Equality of
+the two images in $P_\ell(T)$ proves that $P_\ell(q)$ is an
+isomorphism.
+
+Now $\operatorname{Aut}(\Omega/N)=G$. Every automorphism
+over $N$ fixes $M_0$ because $M_0^{p^a}\subset N$. It acts
+on the finite Galois extension $L/M_0$ through $F$ and thus
+differs from a member of $G$ by one fixing $L$. The converse
+is the definition of $N$. Counting the embeddings of $K$
+over $N$ proves the separable degree formula. Equal pullbacks
+give the same composite to $Q$ by the field description and
+the common Stein factor. Conversely $P_\ell(q)$ is an
+isomorphism.
+
+\emph{Minimality.}
+Let $q':Y\to Q'$ be any finite quotient testing equality.
+The separable degree bounds the fibre sizes by counting
+embeddings over the common target field. Thus $M$ is finite.
+Its field $N'$ is fixed by every element of $G$, by the
+simultaneous realization of two embeddings. Hence $N'\subset N$.
+Every automorphism of $\Omega$ over $N'$ produces two maps to
+$Y$ over $Q'$ on a common finite normal model. To see regularity
+here without assuming membership in $G$, normalize $Q'$ in
+the compositum of $K$ and the second image field. The two
+maps to $Y$ exist because $Y$ is the normalization in $K$.
+The assumed test puts the automorphism in $G$. Hence each
+element of $N$ is fixed by $\operatorname{Aut}(\Omega/N')$,
+so $N/N'$ is purely inseparable. The joint image of $Y$ in
+$Q\times Q'$ again gives the unique finite factorization.
+It is a universal homeomorphism from $Q$ to $Q'$ by normality.
+Finally a finite universal homeomorphism of targets identifies
+their copies of cohomology in the limit, and their two subgroups
+$H$ coincide because an automorphism fixing a field also fixes
+its purely inseparable closure. This proves the invariance
+assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:etactual}
+Even for a singular normal projective $Y$, the supremum over
+all projective sources with ordinary rational $\ell$-adic
+pullback is the same $M$. If $M<\infty$ and
+$H_\ell^*(Y)=P_\ell(Y)$, the quotient $q$ also tests equality
+of the ordinary pullbacks for every projective source. Without
+this last hypothesis the equality test still works for smooth
+projective sources.
+\end{corollary}
+\begin{proof}
+An ordinary equality implies equality on the quotients. Every
+finite list in the preceding proof is realized on a smooth
+source where no quotient is needed, since the action on
+$H_\ell^*(Y)$ then factors through $P_\ell(Y)$. Finally, if
+the target has no kernel, surjectivity of $P_\ell(q)$ implies
+surjectivity of $H_\ell^*(q)$. The argument for the supremum
+works unchanged for singular normal complex projective
+targets with Betti cohomology and $P$.
+\end{proof}
+
+The construction can also be used without the whole group
+$G$. For a subgroup $H\subseteq J\subseteq G$ with $[J:H]<\infty$
+take the compositum of its translates. The same argument gives
+a quotient of minimum total degree among those with this
+subgroup, with field $K\cap\Omega^J$ and separable degree
+$[J:H]$. Distinct quotients giving this subgroup can differ by
+a purely inseparable extension. In the double coset formula
+of Theorem~\ref{cor:finite} the contribution of a joint field is
+the number of its embeddings over the first projection, hence
+its separable degree. An inseparable factor can increase the
+degree of the quotient without creating another map in a fibre.

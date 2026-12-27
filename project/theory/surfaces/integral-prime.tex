@@ -1,0 +1,233 @@
+\section{Torsion under a cyclic quotient}
+\label{ia:prime-section}
+\roadmap{Which torsion classes in degree two must move when
+first homology loses torsion in a cyclic quotient?}
+{Remove the exceptional orbits. Boundary duality gives the
+index of pullback on the free lattices. The low degrees of
+the Cartan--Leray sequence measure the difference between
+pullbacks and invariant classes. We keep the torsion in this
+second calculation.}
+
+Let $G=\langle h\rangle$ be cyclic of order $n>1$, acting
+smoothly and preserving orientation on a closed connected
+oriented four-manifold $M$. Suppose the set of points with
+nontrivial stabilizer is finite, possibly empty. Let $B=M/G$.
+Delete the interiors of small disjoint equivariant balls
+about these points. Write $\pi:X\to Y$ for the resulting
+free cover, so that $B$ is obtained from $Y$ by coning its
+boundary components separately. Write
+\[
+       c\in H^2(Y,\mathbb Z)
+\]
+for the first Chern class of the line bundle associated to a
+faithful character of $G$. It generates the image of
+$H^2(G,\mathbb Z)$. All coefficients below are integral unless
+otherwise indicated. Subscripts $\mathrm t$ and $\mathrm f$
+denote the torsion subgroup and the quotient by it respectively.
+For a $G$-module $A$ write $A_G=A/(h-1)A$.
+
+\begin{theorem}[Cyclic quotient formula]\label{ia:prime}
+Set
+\[
+ T=H_1(M)_{\mathrm t},\qquad T'=H_1(B)_{\mathrm t},
+ \qquad L=H^2(M)_{\mathrm f},
+ \qquad D=(h^*-1)H^2(M).
+\]
+Then $|(L_G)_{\mathrm t}|$ is a square and
+\[
+ \boxed{\displaystyle
+    |D_{\mathrm t}|=\frac{|T|}{|T'|}\,
+          \sqrt{|(L_G)_{\mathrm t}|}\,
+          |c\smile H^1(Y)| .}
+\]
+Here the last factor is the order of the image in $H^3(Y)$.
+In particular, if $h$ acts trivially on $H^2(M,\mathbb Q)$,
+then $|D|\ge |T|/|T'|$. If also $T'=0$, then
+$D=H^2(M)_{\mathrm t}$. Neither assertion requires triviality
+on $H_1(M)$.
+\end{theorem}
+
+We give the proof for all cyclic orders. A boundary component
+may come from an orbit whose stabilizer is proper. The argument
+also allows free actions. For background on the spectral sequence
+for actions on four-manifolds see \cite{ia:hp}. No degeneration
+is assumed.
+
+\subsection{Two lattice indices}
+
+For a free abelian group $A$ of finite rank with $G$-action,
+let $N=1+h+\cdots+h^{n-1}$, $P=N/n$ on $A_{\mathbb Q}$
+and put
+\[
+ \delta(A)=|\det(1-h\mid\ker P)|,\quad
+ s(A)=|(A_G)_{\mathrm t}|,\quad u(A)=[PA:A^G].
+\]
+An empty determinant is one. Then, for $a=\operatorname{rank}A^G$,
+\[
+   s(A)=\delta(A)/u(A),\qquad
+   |H^2(G,A^\vee)|=n^a/u(A).
+\]
+Indeed $(A_G)_{\mathrm t}$ is $(A\cap\ker P)/(h-1)A$.
+Replacing $A$ in the denominator by $A\cap\ker P$ increases
+the order by $[A:(A\cap\ker P)+A^G]=u(A)$. For the second
+formula, cyclic periodicity gives
+$H^2(G,A^\vee)=(A^\vee)^G/NA^\vee$. Restricted to the
+invariant rational space, the invariant functionals form
+$(PA)^\vee$, whereas $PA^\vee=(A^G)^\vee$ since $A^G$
+is primitive. If $A$ has a $G$-invariant unimodular pairing,
+the same argument identifies $u(A)$ with the absolute
+discriminant of $A^G$.
+
+Use this notation for $A=H_1(M)_{\mathrm f}$ and for $L$.
+Let $a=\operatorname{rank} A^G$ and $b=\operatorname{rank} L^G$.
+Let $m_1,\ldots,m_r$ be the stabilizer orders of the exceptional
+orbits, one per orbit. We shall use
+\[
+           \frac{\delta(L)}{\delta(A)^2}
+                =\frac{n^{2-2a+b}}{\prod_i m_i}.
+\]
+To see this, take the alternating sum of the rational cohomology
+representations of $M$. The free part $X$ contributes
+$\chi(Y)\mathbb Q[G]$, since each cell of $Y$ lifts to a free
+orbit. Each orbit of balls contributes the permutation module
+on $n/m_i$ letters. The boundary spheres contribute zero as
+the stabilizers preserve orientation. On the noninvariant
+part of a cyclic permutation module on $j$ letters the
+determinant of $1-h$ is $j$. Taking determinants, with
+odd degrees in the denominator, gives the identity by
+duality and $\chi(Y)+r=2-2a+b$.
+
+\subsection{The free and torsion parts of pullback}
+
+\begin{proof}[Proof of Theorem~\ref{ia:prime}]
+The restrictions from $M$ to $X$ are isomorphisms in
+degrees one and two, and on first homology. Put
+\[
+  U=H_1(Y)_{\mathrm t},\qquad
+  V=\operatorname{im}(H_1(\partial Y)\to H_1(Y)).
+\]
+Each boundary component is a lens space of order $m_i$, since
+the stabilizer acts freely and linearly on its boundary sphere.
+Coning gives $|V|=|U|/|T'|$. By Poincar\'e--Lefschetz duality
+the two lattices in
+\[
+       j:H^2(Y,\partial Y)_{\mathrm f}\to H^2(Y)_{\mathrm f}
+\]
+are dual. The full restriction to $H^2(\partial Y)$ has image
+of order $\prod_i m_i/|V|$, since the connecting map is dual
+by cap product to boundary inclusion on first homology.
+The restriction of torsion alone has image of order $|V|$.
+Indeed universal coefficients identify it with restriction
+of characters of $U$ to $V$, and all characters extend to
+$U$ with values in $\mathbb Q/\mathbb Z$. Thus
+\[
+                     |\det j|=\prod_i m_i/|V|^2 .
+\]
+
+Let $J$ be the index in $L^G$ of the pullbacks from $Y$.
+This is finite by rational transfer. Relative and absolute
+cohomology in degree two on $X$ agree since its boundary is
+a union of three-spheres. In dual bases downstairs the
+absolute and relative pullbacks therefore have matrices $R$
+and $Rj$ in a basis of $L^G$. Their pairing is $n$ times
+the pairing downstairs. Taking determinants and using the
+unimodularity of $L$ gives
+\[
+  J^2 u(L)|\det j|=n^b,\qquad
+  J=\frac{n^{a-1}}{\delta(A)}\,
+                 \frac{|U|}{|T'|}\sqrt{s(L)}.
+\]
+
+We next restore the torsion. Put $E=H_1(M)$,
+$R_0=|\operatorname{im}(T\to E_G)|$, and let $e$ be the
+order of the image of $U$ under monodromy $H_1(Y)\to G$.
+The homology sequence for the cover gives
+\[
+                 0\to E_G\to H_1(Y)\to G\to0.
+\]
+Indeed the preceding term $H_2(G,\mathbb Z)$ is zero. Hence
+$|U|=e R_0 s(A)$, by right exactness of coinvariants. Also
+$|c|=e$ by the coefficient sequence for $\mathbb Q/\mathbb Z$,
+since the monodromy character restricts to order $e$ on $U$.
+The pullback of torsion in $H^2(Y)$ has order $R_0$ by
+character duality. A class whose pullback is torsion was
+already torsion by transfer.
+
+Write $F=H^2(M)$ and $I=\pi^*H^2(Y)\subset F^G$. The torsion of
+$F^G$ has order $|T_G|$ by duality. A lift in $F$ of an
+element of $L^G$ has difference in $D_{\mathrm t}$. These
+differences fill $D_{\mathrm t}$, and changing the lift adds
+an element of $(h^*-1)F_{\mathrm t}$, of order $|T|/|T_G|$.
+Consequently the index of the image of $F^G$ in $L^G$ is
+$|D_{\mathrm t}|\,|T_G|/|T|$. The index on the full groups is
+therefore
+\[
+         [F^G:I]=\frac{J\,|T|}{R_0\,|D_{\mathrm t}|}.
+\]
+
+\smallskip\noindent
+\emph{The obstruction to descent.}
+Use the multiplicative Cartan--Leray sequence
+\[
+             E_2^{i,j}=H^i(G,H^j(X))\Rightarrow H^{i+j}(Y).
+\]
+The only possibly nonzero differential leaving $(0,2)$
+is $d_2$, since $H^3(G,\mathbb Z)=0$. Its image has order
+$[F^G:I]$ and lies in
+\[
+             E_2^{2,1}=H^2(G,A^\vee),\qquad
+             |E_2^{2,1}|=n^a s(A)/\delta(A).
+\]
+For clarity we compute both the outgoing differential and
+the survivors of this term. Multiplication by a generator
+$z$ of $H^2(G,\mathbb Z)$ maps $E_2^{0,1}$ onto $E_2^{2,1}$,
+and $E_2^{2,0}$ isomorphically to $E_2^{4,0}$, by the cyclic
+resolution. The image of $d_2$ from $(0,1)$ has order $n/e$
+since the edge image of $z$ is $c$. The derivation rule
+then gives the same order $n/e$ for the image out of $(2,1)$.
+Moreover every surviving class there is the product of $z$
+with a survivor at $(0,1)$. There are no later differentials
+at $(2,1)$, and $E_\infty^{3,0}=0$. Thus $E_\infty^{2,1}$
+identifies with $c\smile H^1(Y)$ in the filtration of $H^3(Y)$.
+It follows that
+\[
+        [F^G:I]=
+        \frac{n^{a-1}e\,s(A)}
+                 {\delta(A)\,|c\smile H^1(Y)|}.
+\]
+Comparison of the two indices proves the formula. In particular
+$\sqrt{s(L)}$ is rational, hence integral. For a trivial action
+on rational degree two, $D$ is torsion, $s(L)=1$ and
+$|D|\le |T|$. This gives both assertions.
+\end{proof}
+
+\begin{corollary}[A criterion on the orbit space]\label{ia:orbit-criterion}
+Suppose $h$ acts trivially on rational cohomology and has a
+fixed point. Then it acts trivially on integral cohomology
+if and only if
+\[
+    H_1(M)_{\mathrm t}\longrightarrow H_1(B)_{\mathrm t}
+      \text{ is an isomorphism},\qquad c\smile H^1(Y)=0.
+\]
+In this case it suffices to test degree two over $\mathbb Z$.
+\end{corollary}
+\begin{proof}
+A boundary component over a fixed point maps onto $G$ by
+monodromy. Thus $H_1(M)\to H_1(B)$ is onto, with finite kernel
+by rational triviality. This kernel contains $(h_*-1)H_1(M)$.
+The formula shows that vanishing of $D$ is equivalent to the
+two conditions and implies triviality on $H_1(M)$. Now use
+Poincar\'e duality and universal coefficients.
+\end{proof}
+
+\begin{example}[Both correction factors occur]\label{ia:free-examples}
+Let $C_n$ act by scalar multiplication on the unit three-sphere
+in $\mathbb C^2$ and trivially on the circle. Then $M=S^3\times S^1$
+and $Y=B$ is a lens space times the circle. We have $|T|=1$,
+$|T'|=n$, $L=0$ and $|c\smile H^1(Y)|=n$ by the product formula.
+Next take the simultaneous antipodal involution on $S^2\times S^2$.
+It acts by $-1$ on $L=\mathbb Z^2$. The quotient has fundamental
+group $C_2$, so $|T'|=2$ and $H^1(Y)=0$. Here it is the factor
+$\sqrt{|(L_G)_{\mathrm t}|}=2$ that cancels the denominator.
+In both examples $D_{\mathrm t}=0$.
+\end{example}

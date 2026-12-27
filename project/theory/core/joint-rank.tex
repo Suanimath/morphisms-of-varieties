@@ -1,0 +1,432 @@
+\section{Growth of total joint degrees}
+\label{cor:jointrank}
+
+Keep the notation of Section~\ref{cor:posjoints}. Assume throughout
+this section that $J_2(Y)<\infty$ for the chosen rational
+realization $R$. We determine the eventual value of
+$J_{s+1}(Y)/J_s(Y)$, its leading constant, and a formula at
+the shorter lengths. The purely inseparable part of a joint
+degree is a rank in a finite-dimensional vector space.
+Keeping this rank in the same parameter space as the finite
+group action is essential for the formula.
+
+Write $X=G/H$ for the set of markings, $D=D_*$ for the
+compositum of all the translates $\sigma K$ and
+$V=\operatorname{core}_G H$. Put
+\[
+  \delta=[K^\sharp:K]=p^u,\qquad P=p^a,\qquad
+  F=D^P,\qquad U=KF .
+\]
+Here $a$ is the least uniform exponent of
+Theorem~\ref{cor:sharptarget}. In particular $D/K^\sharp$
+is separable algebraic. The same theorem identifies
+\[
+        U=D\cap K^{\rm sep},\qquad [D:U]=\delta,\qquad
+        [U:F]=P^n/\delta=:h .
+\]
+In fact $F$ is contained in $D\cap K^{\rm sep}$, and any
+element of this intersection lies in the field generated
+over $K$ by its $P$-th power, by separability. For the
+dimension assertion take a separating transcendence basis
+of $K^\sharp/k$. Its monomials of exponents less than $P$
+are a basis of $D$ over $D^P$, since separable extensions
+and purely inseparable extensions are linearly disjoint.
+
+\subsection{Two minimal quotients}
+
+Apply Lemma~\ref{srf:degreestrong} to $G$ acting on $X$,
+using the separable degrees. Put
+\[
+ m=\min_{S\subset X}\ \max_{x\in X}|\operatorname{Stab}_G(S)_{\rm pt}\,x|,
+\]
+where $S$ ranges over nonempty finite sets and the stabilizer
+is pointwise. We obtain a compact open normal subgroup with
+orbits of size $m$. Denote the stabilizer of the block
+containing $H$ by $J$ and replace the normal subgroup by
+$N=\operatorname{core}_G J$, without changing the blocks.
+Thus
+\[
+        J=NH,\qquad A=G/N,\qquad P_0=J/N,\qquad
+        Z=A/P_0,\qquad \beta=|P_0|.
+\]
+The group $P_0$ acts faithfully on $Z$. It is finite since
+$N$ is open in the compact group $J$. In particular
+$[J:H]=m$. We use $P_0$ for this finite group, $P$ for the
+power of $p$ and $P_R$ for the cohomological quotient.
+
+Consider two subfields of $U$ containing $F$,
+\[
+          I_0=\bigcap_{j\in J}jU,\qquad
+          I_1=\bigcap_{\sigma\in G}\sigma U .
+\]
+The first intersection uses at most $m$ different subfields.
+The second also equals a finite intersection, since all are
+subspaces of the finite-dimensional $F$-space $D$. We will
+call a finite surjection of normal projective varieties
+a $P_R$-isomorphism when it induces an isomorphism on $P_R$.
+
+\begin{theorem}\label{cor:twominquot}
+There are least finite $P_R$-isomorphisms $q_i:Y\to Q_i$
+of the following two kinds. Least means that every other
+arrow of the specified kind factors through the given one.
+\begin{enumerate}
+\item For $q_0$ one requires $J_\infty(Q_0)<\infty$.
+\item For $q_1$ one requires in addition that every joint
+projection for $Q_1$ be generically separable. Equivalently,
+one requires the first arrow of a diagram as in
+Theorem~\ref{cor:pospair}, with separable Galois cover.
+\end{enumerate}
+They satisfy
+\[
+ \begin{gathered}
+ k(Q_i)=I_i^J,\qquad
+  \deg_{\rm sep}q_i=m,\qquad
+  \deg q_i=m[U:I_i],\\
+ J_\infty^{\rm sep}(Q_i)=\beta,\qquad
+ J_\infty(Q_1)=\beta .
+ \end{gathered}
+\]
+The intervening map $Q_0\to Q_1$ is a finite universal
+homeomorphism of degree $[I_0:I_1]$. In particular the
+least quotient for the separable diagram has degree at most
+$mP^n/\delta$.
+\end{theorem}
+\begin{proof}
+Use the proof of Theorem~\ref{cor:pospair} with the present
+compact open $N$, which contains $V$. It gives the fields
+\[
+   M_0=K\cap\Omega^J,\qquad
+   F^J=(D^J)^P\subseteq M_0,\qquad
+   F^N=(D^N)^P
+\]
+and finite target morphisms for $M_0$ and $F^J$. The latter
+field is the field of the Frobenius twist used in that
+proof. The subgroups fixing either field pointwise are
+$J$. We have $U^H=K$ since $U/K$ is separable. Consequently
+$I_0^J=U\cap D^J=K\cap\Omega^J$. Both $I_i^J$
+are intermediate fields between $F^J$ and $M_0$. They
+give finite morphisms by normalizing the target for $F^J$
+in these fields. The intermediate maps below $M_0$ are
+finite universal homeomorphisms, since $M_0^P\subset F^J$.
+This proves the assertions on existence of morphisms
+and on the cohomological isomorphisms.
+
+For either $I=I_i$, the extension $I/I^J$ is Galois with
+group $J/V$, by compactness as for $D$ and faithfulness
+modulo $V$ on $F$. Hence $[I^H:I^J]=m$. Also
+$K^P\subseteq I^H\subseteq K$, $KI=U$, and $I/I^H$
+is separable. Linear disjointness gives
+$[K:I^H]=[U:I]$, as required. The marked space for each
+quotient is unchanged and the new point stabilizer is
+$J$. This gives $J_\infty^{\rm sep}=\beta$ by the core
+formula. The pair degrees of each quotient are bounded by
+$J_2(Y)\deg q_i$, by adjoining the corresponding translates
+of $K$. Thus $J_\infty$ is finite by
+Theorem~\ref{cor:poslist}. For $I=I_1$ all translates of
+$I^J$ lie in $I^N$, Galois of degree $\beta$ over $I^J$.
+This proves the extra separability for $Q_1$.
+
+Now let $M'\subseteq K$ correspond to any finite
+$P_R$-isomorphism to a target with bounded joint degrees
+of all lengths. Let $J'$ be its point stabilizer. The core
+of $J'$ is compact open and contains $V$, by the bound
+on separable joint degrees. Its intersection with $N$
+contains a finite tuple stabilizer by compactness. Thus
+its orbits have size at least $m$ by normality and the
+definition of $m$, and coincide with the $N$-orbits.
+It follows that $J\subseteq J'$, giving $M'\subseteq M_0$.
+If in addition the translated compositum of $M'$ is
+separable over $M'$, that compositum is contained in $U$,
+by separability after extending to $K$. As it is $G$-stable,
+it is contained in $I_1$. Therefore $M'\subseteq I_1^J$.
+Field inclusions here give factorizations by finite
+morphisms. For example the joint image of the two quotient
+maps projects finitely and birationally to the proposed
+intermediate normal target.
+
+Finally the two conditions for the second kind are
+equivalent. With bounded separable joint fields and all
+projections generically separable, the full translated
+compositum is a finite Galois extension of the marked
+field, so Theorem~\ref{cor:poslist} gives the diagram.
+In the other direction realize any pair of embeddings
+$1,\sigma$ of $K$ and lift their composites with the given
+quotient as in the diagram. In a larger algebraic closure
+of the field of the common source, embed $\Omega$ extending
+the marking of the given joint field. Both lifted fields
+are algebraic over $M'$ and so lie in this copy of
+$\Omega$. Since the covering field of
+the diagram is Galois over $M'$, its image for the first
+lift is independent of that lift. It contains $\sigma M'$
+as well. Hence all translates of $M'$ lie in a single
+finite separable extension of $M'$. This proves the
+equivalence and minimality.
+\end{proof}
+
+\subsection{A finite rank for the inseparable contribution}
+
+For a tuple $\mathbf x=(H,\sigma_2 H,\ldots,\sigma_s H)$ let
+$E_{\mathbf x}=\prod_{i=1}^s\sigma_iK$ be its joint field,
+with $\sigma_1=1$. Here and below a product of subfields in
+$D$ is their compositum. Write $e(\mathbf x)$ for the
+inseparable degree of $E_{\mathbf x}/K$. Then
+\begin{equation}\label{cor:jointrankidentity}
+       e(\mathbf x)=
+       \frac{\dim_F(FE_{\mathbf x})}{h}
+       =\frac{\dim_F(\prod_i\sigma_iU)}{h}.
+\end{equation}
+Indeed $FE_{\mathbf x}=UE_{\mathbf x}$. Since $U$ contains
+the full separable part of $E_{\mathbf x}/K$, the first
+equality follows by linear disjointness over that part.
+Each field $\sigma_iU$ has dimension $h$ over $F$. The
+products of basis elements span the compositum, since a
+finite-dimensional subalgebra of a field over a subfield
+is a field.
+
+We next retain only the blocks
+$\mathbf z=(z_2,\ldots,z_s)\in Z^{s-1}$ under the fixed
+first marking. Set
+\[
+ b(\mathbf z)=|P_0\mathbf z|,\qquad
+ e(\mathbf z)=\max_{\mathbf x\ {\rm over}\ \mathbf z}e(\mathbf x).
+\]
+In this maximum the first marking is still $H$. We can
+also let the first marking vary in its block, keeping
+\eqref{cor:jointrankidentity} for the dimension formula.
+Acting simultaneously by an element of $N$ carries the first
+marking back to $H$ and preserves all the blocks and that
+dimension.
+
+The algebraic group structure on $A$ used below comes from
+the construction of Theorem~\ref{cor:pospair}, taking the
+opposite group where appropriate. It acts by automorphisms
+on a projective normal model of $F^N=(D^N)^P$. To work on
+the field $D^N$ take the inverse Frobenius twist of both
+model and acting group. This gives the action of $A$ on
+$D^N$ with the transported algebraic group structure.
+It preserves the topology on $k$-points, also on all
+finite powers. Indeed $k$ is perfect and the $P$-power
+map and its inverse identify the closed sets after twisting
+coefficients. We use the reduced algebraic group and the
+quotient by its finite subgroup $P_0$.
+
+\begin{lemma}[Openness of the rank test]\label{cor:jointrankopen}
+For any integers $b',e'$ the set of block tuples with
+$b(\mathbf z)\ge b'$ and $e(\mathbf z)\ge e'$ is Zariski
+open in $Z^{s-1}$.
+\end{lemma}
+\begin{proof}
+For $b$ use closedness of the fixed sets of elements of
+the finite group $P_0$. For $e$ pull back along the finite
+surjection $A^{s-1}\to Z^{s-1}$. Write $L=D^N$.
+The extension $D/L$ is Galois with group $N/V$ by
+compactness and $LK/L$ is finite separable of degree $m$,
+by the orbit calculation. Choose a model $T_0$ of $L$
+as above. Over a smooth dense open $T^\circ\subseteq T_0$
+the normalization in $LK$ gives a finite \'etale cover
+$W^\circ\to T^\circ$. Fix a finite set of field generators
+of $K/k$. Shrink $T^\circ$ so that they are regular on
+$W^\circ$.
+
+Put $B=A^{s-1}$. For a varying
+$(a_2,\ldots,a_s)\in B$ and $a_1=1$, pull the cover back
+by the $s$ automorphisms on $T_0$ whose pullbacks are the
+specified $a_i$ on $L$. Use the open of $T_0\times B$
+where all $s$ evaluations lie in $T^\circ$. This open
+is smooth over $B$ with dense fibre in $T_0$ at every
+parameter. The fibre product $W$ of the $s$ covers there
+is finite \'etale over the open and smooth of relative
+dimension $n$ over $B$.
+
+For a fixed parameter, the field factors at the generic
+point of $T_0$ are given by choosing an embedding of
+each pulled back finite separable field in $D$, up to
+simultaneous conjugacy over $L$. In detail, a lift in
+$G$ of $a_i$ gives one such embedding of $LK$, twisting
+the inclusion of $L$ by $a_i$. Every other choice is its
+postcomposition by an element of $N$, since $D/L$ is
+Galois. Thus these are exactly the independent choices
+of sheets in the specified blocks. All field factors
+are realized, by the description of points of a tensor
+product of finite \'etale algebras after passing to a
+separable closure. The independent first choice is
+permissible by the preceding observation.
+
+Take all monomials of exponents less than $P$ in the
+pulled back field generators from all $s$ factors.
+Their span over $F$ in any of these embeddings is the
+space in the numerator of \eqref{cor:jointrankidentity}.
+Over a field factor $L'$ we may compute the rank over
+$(L')^P$ before extending to $F$. In fact $D/L'$ is
+separable algebraic, so $F/(L')^P$ is separable and
+linearly disjoint from $L'/(L')^P$.
+
+The $a$-fold relative Frobenius of $W/B$ is finite locally
+free of rank $P^n$ and commutes with base change
+\cite[Tags 0CC6 and 0FW2]{gen:stacks}. This also follows
+in \'etale coordinates from the monomial basis for affine
+space. Regard the indicated monomials as sections of the
+direct image of the structure sheaf on $W^{(P/B)}$.
+The minors give an open where their rank is at least
+$he'$. Its image in $B$ is open by smoothness of
+$W^{(P/B)}/B$. At each closed parameter the open meets
+the fibre precisely when it contains a generic point of
+a component of that fibre. All components dominate the
+open of $T_0$ used there, by the finite \'etale description.
+The generic ranks on the components are precisely the
+ranks just computed, since the residue field of the
+parameter is perfect. This proves the assertion over $B$,
+and hence on the block tuples by the quotient topology.
+\end{proof}
+
+\begin{theorem}[All lengths and the eventual constant]
+\label{cor:jointrankformula}
+For every $s\ge1$ the following formulas hold, using an
+empty tuple for $s=1$.
+\[
+ \begin{aligned}
+ J_s^{\rm sep}(Y)&=m^{s-1}\max_{\mathbf z} b(\mathbf z)
+                =m^{s-1}J_s^{\rm sep}(Q_0),\\
+ J_s(Y)&=m^{s-1}\max_{\mathbf z} b(\mathbf z)e(\mathbf z).
+ \end{aligned}
+\]
+In the second formula one can take the two separate
+maxima on each connected component of $Z^{s-1}$, multiply
+them, and then maximize over the components. Define
+\[
+ r=\dim_D\operatorname{span}_D\{dx:x\in K\}
+                       \quad\text{in }\Omega^1_{D/k}.
+\] Then $1\le r\le n$, and
+\[
+ \begin{aligned}
+ J_s^{\rm sep}(Y)&=\beta m^{s-1}
+     &&\text{if }s\ge1+\lfloor\log_2\beta\rfloor,\\
+ J_s(Y)&=\delta\beta m^{s-1}
+     &&\text{if }s\ge1+\lfloor\log_2\beta\rfloor+
+                                          \min(u,n-r).
+ \end{aligned}
+\]
+In particular the integer multiplier governing total
+degrees is the separable degree of the least quotient
+of either kind.
+\end{theorem}
+\begin{proof}
+The separable degree is the orbit size of the tuple of
+additional markings under $H$. It is at most $m^{s-1}b$
+since each block has size $m$. The first formula follows
+from Lemma~\ref{srf:degreegoodblocks}, and the same bound
+multiplied by $e$ gives the upper estimate in the second.
+
+Fix a tuple realizing the maximum product. By
+Lemma~\ref{cor:jointrankopen}, the conditions that neither
+factor decrease give a nonempty open of block tuples.
+By Lemma~\ref{srf:degreegoodblocks} choose in it a tuple
+with a lift having the full orbit size $m^{s-1}b$.
+Its $H$-orbit then contains every lift of that block
+tuple with first marking $H$. Inseparable degree is
+constant on this orbit. Thus the same lift attains $e$
+as well, proving the reverse inequality. Each connected
+component of the block parameter space is irreducible,
+being a product of images of components of a smooth
+algebraic group. The two nonempty opens where the
+respective maxima are attained on it must intersect.
+This proves the component assertion.
+
+A faithful permutation action of a group of order $\beta$
+admits a tuple of at most $\lfloor\log_2\beta\rfloor$
+points with trivial stabilizer, by reducing the stabilizer
+order by a factor of at least two at each step. Start with
+such a block tuple and any lift. Append further markings
+until the corresponding joint field $E$ has $FE=D$.
+At most $u$ additional markings suffice, as in
+Theorem~\ref{cor:sharptarget}.
+
+There is also a dimension bound on this last procedure.
+The differential space of $D/k$ has dimension $n$ by
+separability over $K^\sharp$. The differentials of all
+translates of $K$ span it. Each translate contributes a
+space of dimension $r$, so $r\ge1$. If $FE\ne D$ then
+$dE$ does not yet span. For $P>1$ this follows because
+$D/FE$ is finite purely inseparable and a nontrivial such
+extension has nonzero relative differentials. Indeed it
+admits a last step of degree $p$ with nonzero differentials,
+a quotient of the relative differential space. Moreover
+$dF=0$. For $P=1$ there is nothing to add. We may therefore
+choose each new marking to increase differential rank.
+This takes at most $n-r$ steps and at each step the field
+degree over $F$ increases by a factor at least $p$. Thus
+the same choices respect both bounds. We now have a tuple
+with $b=\beta$ and $e=\delta$. Repetitions preserve these
+two maxima. Applying the all-length formula proves the
+claimed thresholds.
+\end{proof}
+
+\begin{corollary}\label{cor:jointranksep}
+If $q_0$ is generically separable then
+$J_s(Y)=m^{s-1}J_s(Q_0)$ for every $s$. If $J_2(Y)$ is
+prime and $J_\infty(Y)$ is infinite then $\delta=\beta=1$,
+$m=J_2(Y)$, $q_0=q_1$ up to isomorphism and
+$J_s(Y)=m^{s-1}$ for all $s$.
+\end{corollary}
+\begin{proof}
+In the first case put $M=k(Q_0)$. We have $FK=FM$, since
+$K/M$ is separable and $K^P\subset F$. The extension $U/M$
+is separable as well. Thus for a block tuple the inseparable
+degree of its joint field over $M$ is exactly
+\eqref{cor:jointrankidentity}, independently of the lifts.
+Indeed the joint field for $Q_0$ is generated by the
+corresponding translates of $M$. Its compositum with $U$
+is the product of the translated $U$'s, and its separable
+part is contained in $U$ by separability after base change
+to $K$. The separable degree is $b(\mathbf z)$. Apply the
+formula. In the prime case $m>1$ by the eventual formula,
+and $m\mid J_2(Y)$ by the all-length formula. Therefore
+$m=J_2(Y)$ and $J_s(Y)\le m^{s-1}$ forces $\delta\beta=1$.
+Now $F=U=D$ and the assertions follow.
+\end{proof}
+
+\begin{example}\label{cor:jointrankgap}
+For the rational surfaces of Theorem~\ref{cor:radgap} write
+$d=p^e$. With the notation of that construction
+$K=k(u,v^d)$, $D=k(u,v)$, and there are just two markings,
+interchanging $u,v$. Thus $m=\beta=1$ and
+$\delta=d$. Here $U=K$, $I_0=K$, $I_1=D^d$ and
+$J_s=d$ for every $s\ge2$. The least quotient for bounded
+joint degrees is the identity. The least quotient for a
+separable Galois diagram has degree $d$. To make all
+composites equal one must still take the involution quotient,
+giving degree $2d$. The three conditions can therefore have
+three different minimum degrees, even for surfaces.
+\end{example}
+
+\subsection{The number of maps up to a degree}
+
+Let $M_Y(B)$ be the supremum of the numbers of maps in a
+$P_R$-pullback fibre of surjections from normal projective
+sources of finite Stein degree at most $B$. Infinite values
+are allowed. Here the sources vary.
+
+\begin{corollary}\label{cor:jointrankrate}
+Assume $J_2(Y)<\infty$ and $G/H$ infinite. The limit
+\[
+       \lim_{B\to\infty} M_Y(B)/\log_2 B
+          \quad\text{exists in } (0,\infty].
+\]
+Its value is the supremum in
+\eqref{srf:degreecoefficient} with $L=D^N$. For $m>1$
+it is at least $1/\log_2 m$. For $m=1$ the counts are
+infinite at a bounded degree.
+\end{corollary}
+\begin{proof}
+The field $L$ is stable under $G$, $K\cap L=M_0$ because
+$NH=J$, and $L/M_0$ is finite by
+Theorem~\ref{cor:twominquot} and the diagram construction.
+The one-point tuple has $[LK:L]=m$. Every tuple in
+Lemma~\ref{srf:degreerepeat} is realized on the normalization
+of $Y$ in its joint field by the marked-field criterion.
+Conversely, the joint degree of any finite tuple in a fibre
+divides the given finite Stein degree. Apply the lemma.
+For $m=1$ a fixed joint field of maximal degree contains
+all translates, so its normalization realizes all markings
+at once.
+\end{proof}

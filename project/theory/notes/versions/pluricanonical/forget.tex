@@ -1,0 +1,100 @@
+\begin{example}[Plane cubics and curves on quadrics]
+The bound $m\ge4$ has a small exception worth isolating.
+For $m=3>\min(d_1,d_2)$ the smaller embedding has degree
+one or two, hence is a plane or a smooth quadric. Indeed a
+general section by two hyperplanes spans its linear ambient
+section, giving $\deg S\ge\operatorname{codim}S+1$.
+On either surface with a very ample class of degree $D$ the
+genus of a member of $|3H|$ is $3D+3g_H-2$, where $g_H$ is the
+genus of a smooth hyperplane section. Thus a plane cubic forces
+the other surface also to be a plane. Translation on the cubic
+by a point outside its three-torsion does not preserve the
+line bundle of degree three, so it does not extend to the plane.
+For the quadric the genus is four and the other surface must
+also be a quadric. In this case every isomorphism extends.
+Indeed the given embedding of the curve is canonical, and the
+quadric containing it is unique by the degree of the curve.
+\end{example}
+
+\begin{example}[The choice of a root can matter]
+Take an abelian surface $S$, a very ample class $H$ and
+$m>\max(3,H^2)$. Each of the $m^4$ choices $H+P$ for
+$P\in\operatorname{Pic}^0(S)[m]$ is very ample. Indeed each
+is a translate of $H$ by surjectivity of the polarization
+isogeny. For a general $C\in|mH|$ the choices give distinct
+polarized pairs up to isomorphism. The group preserving the
+line bundle $mH$ is finite, since its translation subgroup is
+the finite kernel of the isogeny and the origin-preserving
+polarized group is finite. Its action on $|mH|$ is faithful
+by very ampleness. A general member has trivial stabilizer,
+since each nonidentity projectivity fixes a proper closed
+subset. Any automorphism preserving $C$ would preserve $mH$.
+Thus the bound in Corollary~\ref{st:ppav} is attained.
+\end{example}
+
+\subsection{Forgetting the multiplicity as well}
+
+A different estimate removes even the integer $m$ from the
+data. The price is a larger sufficient lower bound. We compare
+self-intersections instead of embedding degrees and keep any
+residual points of the pencil until the last intersection
+calculation. This time the complete map, including its base
+locus, removes those points.
+
+\begin{theorem}[An unlabelled multiple]\label{st:forget}
+Let $C_i\in|m_i H_i|$ on two surfaces, with $H_i$ very ample,
+$C_i$ smooth connected and
+\[
+                         m_i>4(H_i^2)^2\qquad (i=1,2).
+\]
+Every isomorphism of the curves extends to a unique isomorphism
+of the surfaces. The integers $m_i$ can differ. Consequently the
+principally polarized Jacobian alone determines the pair $(S,C)$
+in this class.
+\end{theorem}
+\begin{proof}
+Use the notation $C\in |mH|$, $C'\in |m'H'|$, $D=H^2$,
+$d=(H')^2$, and invert the curve isomorphism if necessary so
+that $m^2D\ge (m')^2d$. With $b=\max(D,d)$ we have $m>4b^2$,
+since $m\ge m'\sqrt{d/D}$ if $d>D$. Put $s=\sqrt{Dd}$.
+Use the pencil construction of Theorem~\ref{st:extend} on
+$A=H'|_{C'}$ itself, with no points removed. Instability holds
+since $m^2D\ge (m')^2d>4m'd$. As before the quotient gives
+a line bundle $N$ with $N|_C=A+R$ for some effective divisor
+$R$ and
+\[
+          t=NH<mD/2,\qquad mt-t^2/D\le m'd\le ms .
+\]
+
+We claim $t\le s$. Otherwise let $j=\lfloor s\rfloor+1$.
+By monotonicity, $m(j-s)\le j^2/D$. For integral $s$ this
+gives $m\le4d$. For nonintegral $s$ we have $j\le b$ and
+$j^2\le2s^2$, the latter because $s^2$ is an integer at least
+$(j-1)^2+1$. Since $(j-s)^{-1}\le j+s\le2b$, we obtain
+$m\le4db$. Both alternatives are impossible. Thus
+\[
+                0\le\deg R=mt-m'd\le t^2/D\le d<m .
+\]
+
+As before $N$ is nef, and $mH-N$ is ample by
+Lemma~\ref{st:projection} since $m>t$. Lift the sections of
+$A$ multiplied by the defining section of $R$ to a subsystem
+of $|N|$ using $H^0(S,N)\simeq H^0(C,N|_C)$. It has no fixed
+curve. Such a curve would have to cut a subdivisor of $R$
+of degree at least $m$, whereas $C$ itself is excluded by
+$t<mD$. Equations of degree at most $d$ force the image into
+the second surface, since $dt\le b^2<mD$. If the image were
+a curve, a general hyperplane would cut $m'd$ different
+fibres through points of $C$ away from $R$. This contradicts
+$t<m'd$, which follows from $t(m-t/D)\le m'd$.
+
+Finally the argument with base multiplicities gives
+$d\le N^2\le t^2/D\le d$. The map has degree one and no
+base points. In particular $R=0$. Equality in the index theorem
+makes $N$ numerically a positive multiple of $H$, so the
+morphism is finite and an isomorphism. For uniqueness, the
+pullbacks of $H'$ under two extensions have numerical class
+$(m/m')H$ because the curves match. The minors after subtraction
+of $C$ have class $m(2/m'-1)H$ and hence vanish.
+\end{proof}
+

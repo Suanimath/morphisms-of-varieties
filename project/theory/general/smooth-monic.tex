@@ -1,0 +1,93 @@
+\subsection{Actual algebraic marks for monic covers}
+
+\begin{theorem}\label{pt:monic-values}
+Let $U$ be a smooth projective $n$-fold embedded in an abelian
+variety $A$ over an algebraically closed field $k$ of
+characteristic zero, with $n\ge4$. Let $L$ be a line bundle
+on $U$. Suppose $Y$ is smooth and integral and is cut out in the total
+space of $L$ by a monic equation
+\[
+              w^d+s_1 w^{d-1}+\cdots+s_d=0,
+                  \qquad s_i\in H^0(U,L^i).
+\]
+For any integral source of positive dimension there is an
+infinite set of smooth $k$-points any $n-1$ distinct members
+of which distinguish all rational maps to $Y$. This includes
+smooth monic covers with singular discriminant.
+\end{theorem}
+
+\begin{proof}
+The case $d=1$ follows from the result for abelian varieties.
+Write $\pi:Y\to U$ for the finite projection. Its critical locus
+$R$ is given the reduced structure. Since $\pi$ is induced by a
+line bundle projection, the kernel of its differential along
+$R$ is $\pi^*L$. The map
+\[
+               \gamma:R\to \operatorname{Gr}(n-1,\operatorname{Lie} A)
+\]
+defined by the differential thus satisfies
+\[
+             \gamma^*\mathcal O(1)
+               =(K_Y\otimes\pi^*L)|_R
+               =\pi^*(K_U\otimes L^d)|_R
+\]
+by adjunction.
+
+For each $2\le j\le d$ let $\Delta_j$ be the sum of the
+squared Vandermonde determinants on all $j$-subsets of the
+$d$ labelled roots, including repeated roots with their labels.
+This is a symmetric polynomial homogeneous of degree $j(j-1)$
+in the roots. Substitution of the coefficients gives a section
+of $L^{j(j-1)}$. If fewer than $j$ distinct roots occur then
+$\Delta_j$ vanishes. If exactly $j$ distinct roots occur,
+it is the square of the Vandermonde determinant of these
+distinct roots times the product of their multiplicities,
+nonzero in characteristic zero.
+
+Work on a smooth projective model $X$ of the source and use the
+projections $h_a=a+u_m$ as in Theorem~\ref{pt:analytic-jets}.
+After the tests comparing two projected values, impose the
+following bad test for each $j$, with $r=n-1$. Ask whether
+there exist $a\in A$ and $y_1,\ldots,y_r\in R$ such that
+\[
+\begin{gathered}
+ h_a(X)\subset U,\quad h_a^*\Delta_j\ne0,\quad
+             \Delta_j(h_a(x_i))=0,\quad \pi(y_i)=h_a(x_i),\\
+        dh_a(T_{x_i}X)\subset \operatorname{im}d\pi_{y_i}
+                                         \quad(1\le i\le r).
+\end{gathered}
+\]
+Here nonvanishing means that the section is not identically
+zero. These tests are constructible by
+Lemma~\ref{pt:analytic-contain} and Chevalley's theorem.
+Two distinct lifts with the specified coincidences force a bad
+test. Indeed the two root sections on $X$ are distinct and
+agree at each $x_i$. Divide the pulled-back polynomial by the
+two corresponding linear factors, which is possible locally
+over the integral source by monic division. At specialization
+the number of distinct roots drops at each coincidence.
+One can check this on an affine trivialization after a finite
+surjective cover splitting the remaining monic polynomial,
+since any equality between generic roots persists. Take $j$
+equal to the number of distinct geometric generic roots. The derivative
+condition follows by lifting $h_a$.
+
+Suppose a bad test for fixed $m,j$ dominates $X^r$. Keep the
+$y_i$ in the incidence, take its irreducible closure $I$ and
+let $P\subset A$ be the image of its translations. The choices
+of $y_i$ are finite, and the nonzero section forces each input
+to vary in dimension at most $\dim X-1$ over a general $a$.
+Thus $\dim P\ge r$. Differentiate $\pi(y_i)=a+u_m(x_i)$ on
+$I$ at a general point. The input term belongs to
+$\operatorname{im}d\pi_{y_i}$, so surjectivity of $d(I\to P)$
+gives $T_aP\subseteq\operatorname{im}d\pi_{y_i}$. Equality
+follows by dimension. Hence all $\gamma(y_i)$ agree everywhere
+on $I$. The Pl\"ucker formula implies equality of the restrictions
+of $h^*(K_U\otimes L^d)$, with $h:P\times X\to U$ the common
+evaluation. These line bundle isomorphisms are obtained on
+$I$, which may be finite over the incidence without the $y_i$.
+Lemma~\ref{pt:torsion-pair} would give torsion on the
+$X$-slices. This is impossible since $K_U$ is nef and $h_a^*L^{j(j-1)}$ has a nonzero effective
+divisor on a general slice. Thus all tests are generically false.
+Use Corollary~\ref{pt:analytic-infinite} to conclude.
+\end{proof}

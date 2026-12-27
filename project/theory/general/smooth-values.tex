@@ -1,0 +1,313 @@
+\section{Smooth targets with many necessary point values}
+\label{pt:many-smooth}
+\roadmap{How close to $\dim Y$ can the optimal number of values be
+on a smooth target containing no rational curves?}
+{Vary all divisors of a given degree on an elliptic curve. On a
+prescribed locus of the parameters each divisor gives a pair of
+lifts meeting along it. Two transverse parameters yield a smooth
+branch divisor in every degree. For degree two a conic of squares
+requires just one transverse parameter.}
+
+Fix an elliptic curve $E$ over $\mathbb C$. We keep the same
+source in all dimensions. A lower bound within one fixed pullback
+uses ordinary integral cohomology in every degree.
+
+\begin{theorem}\label{pt:many-smooth-main}
+There are smooth projective targets $Y$, finite of degree two
+over abelian varieties and with $K_Y$ ample, with the following
+exact thresholds for maps $E\to Y$.
+\begin{enumerate}
+\item In dimension three one can arrange that jets of orders
+$q_i\ge0$ at a very general tuple distinguish all maps exactly when
+$\sum_i(q_i+1)>2$. Thus three values are sometimes necessary.
+Together with Theorem~\ref{pt:normal-values}, three is the optimal
+universal bound for smooth projective threefolds without rational
+curves and arbitrary integral sources.
+\item For every $d\ge2$ and $N\ge1$ one can arrange, in dimension
+$d+2$, that the exact condition is
+\[
+                    \sum_i\left\lceil\frac{q_i+1}{N}\right\rceil>d.
+\]
+In particular, in every dimension $n\ge4$ the optimal universal
+number of values for smooth projective targets without rational
+curves is at least $n-1$ and at most $n$. For these examples the
+least order at a single point is $(n-2)N$.
+\end{enumerate}
+In both cases each lower bound holds at every tuple within one
+fixed pullback, and each one-point assertion holds at every point.
+\end{theorem}
+
+\subsection{The elliptic slice}
+
+Let $b:E\to B$ be the quotient by a point $\tau$ of order two.
+Let $P$ be the associated nontrivial line bundle of order two
+on $B$. As in Proposition~\ref{sj:pinch} fix $P^2\simeq\mathcal O_B$
+and write $v$ for the tautological section of $b^*P$ with
+$v^2=1$ and $v(x+\tau)=-v(x)$. Let $M$ have degree $d$ on $B$.
+Choose an abelian variety $S$ which is a power of an elliptic
+curve not isogenous to $E$, and a very ample bundle $H$ on $S$.
+Use the double cover of $B\times S$ with equation
+\[
+                 w^2=\sigma,\qquad
+         L=(M^N\otimes P)\boxtimes H^N,\qquad
+                    \sigma\in H^0(B\times S,L^2).
+\]
+For a smooth branch divisor this cover is smooth and integral,
+and $K_Y=\pi^*L$ is ample. There are no rational curves.
+
+We will arrange that every nonzero section $s$ of $M$ occurs
+up to scalar as a slice
+$\sigma|_{B\times\{z\}}=s^{2N}$, using a frame of $H$ at $z$.
+Then
+\[
+      x\longmapsto \bigl(b(x+a),z,\,
+                        s^N(b(x+a))v(x+a)\bigr)
+\]
+and its precomposition with translation by $\tau$ meet to order
+$N$ times the multiplicity of the corresponding zero of $s$.
+Suppose the sum of the required multiplicities
+$l_i=\lceil(q_i+1)/N\rceil$ is at most $d$. On $B$ start with
+$\sum_i l_i[b(x_i)]$, adding arbitrary points to reach degree $d$.
+One translation of this divisor belongs to $|M|$, since on
+$\operatorname{Pic}^d(B)$ translation acts through multiplication
+by $d$ up to sign. Lift the translation through $b$. This produces
+the desired pair even if some inputs coincide.
+
+For the assertion about one fixed pullback we need these slice
+maps to lie in a single connected family. We shall specify that
+family in each construction. Translations of $E$ and the exchange
+of signs by $\tau$ do not change the pullback.
+
+For the upper bound the composite with $\pi$ of any map from $E$
+has constant $S$-coordinate. Its $B$-coordinate is constant or a
+translated isogeny. One first jet, or two very general values,
+determines this composite. Distinct lifts of a constant are
+separated by values. For a nonconstant composite two distinct
+lifts are opposite square roots. Since a nonconstant map of
+elliptic curves is \'etale, the nonzero branch section on the
+slice must have even divisor and must vanish to order at least
+$2(q_i+1)$ at the projected inputs. These inputs are distinct
+for a very general tuple simultaneously for all translated
+isogenies, since their differences avoid torsion. When $N=1$,
+the degree $2d$ of the section gives the exact upper bound by
+itself.
+
+\subsection{A conic of squares on a threefold}
+
+\begin{proof}[Proof of Theorem~\ref{pt:many-smooth-main}, first assertion]
+Take $d=2$, $N=1$ and $\dim S=2$. Let $u_0,u_1$ be a basis of
+$H^0(B,M)$, a base point free pencil. Set
+\[
+        \sigma=A_0u_0^2+A_1u_0u_1+A_2u_1^2
+\]
+for three general sections $A_i$ of $H^2$. This linear system
+on the product is base point free, so its general member is
+smooth. The three coefficients have no common zero and define a
+finite surjective morphism $\varphi:S\to\mathbb P^2$, by ampleness
+of $H$. The squares of the sections of the pencil form a conic
+in the coefficient plane. Its inverse image has a component
+surjecting onto the conic. Thus all required slices occur.
+
+For completeness, take the finite cover of this component which
+chooses an actual square root of the restricted section in
+$H^0(B,M)\otimes H|_z$. It is obtained by pulling back the
+squaring map of vector bundles, finite over its image. Choose an
+irreducible component still dominating the conic. Its maps
+from $E$ with $a=0$ form one connected algebraic family of the
+displayed kind. Each required divisor occurs in that family.
+Pullback on integral cohomology is constant by path connectedness,
+and translating on $E$ preserves it. The preceding comparison
+proves the assertion.
+\end{proof}
+
+\subsection{Two transverse parameters in every degree}
+
+\begin{proof}[Proof of Theorem~\ref{pt:many-smooth-main}, second assertion]
+Take $\dim S=d+1$. Choose a basis $m_1,\ldots,m_d$ of $H^0(B,M)$
+and put
+\[
+ s=\sum_{j=1}^d T_jm_j,\qquad
+            \sigma=s^{2N}+A_0 U_0+A_1 U_1 .
+\]
+Here $T_j\in H^0(S,H)$, $A_i\in H^0(S,H^{2N})$, and
+$U_0,U_1\in H^0(B,M^{2N})$ are a general pair with no common zero.
+For fixed $T_j,U_i$ a general choice of the $A_i$ gives a smooth
+branch divisor. Indeed the varying part alone is base point
+free on the product, so Bertini applies to its span with the
+fixed term and we can normalize the coefficient of that term.
+The common zero set $Z$ of $A_0,A_1$ is a smooth integral complete
+intersection of dimension $d-1$, for general choices. The $T_j$
+have no common zero on $Z$ for general choices. They give a
+finite surjective map $Z\to\mathbb P^{d-1}$ by ampleness.
+All asserted generality conditions hold simultaneously since
+each holds on a dense open in the product of the parameter spaces.
+This realizes all prescribed divisors. Over $Z$ the actual root
+$s^N$ varies algebraically, so the displayed maps lie in one
+connected family and have the same pullback.
+
+For $N=1$ the upper bound was proved by degree. Suppose $N\ge2$.
+In $H^0(B,M^{2N})$ the nonzero sections with even divisor belong
+to the union of the four cones of squares of sections of
+$M^N\otimes Q$, $Q\in\operatorname{Pic}^0(B)[2]$. Indeed halve
+the divisor and compare its bundle with $M^N$. Each cone has
+dimension $Nd$. The closure of the cone of differences
+\[
+                   r^2-s_0^{2N},
+     \qquad r\in H^0(B,M^N\otimes Q),\quad
+                        s_0\in H^0(B,M),
+\]
+has dimension at most $Nd+d$, for each $Q$. Its projectivization
+is disjoint from a general line in $\mathbb P^{2Nd-1}$, since
+$(N-1)d\ge2$. We can therefore take the line spanned by $U_0,U_1$
+disjoint from all four projectivized closures. Outside $Z$ a
+slice can never give a nonzero section with even divisor. On $Z$
+the branch section is exactly a $2N$th power, so agreement of
+all jets forces zeros of the degree-$d$ section of multiplicities
+at least $l_i$ at distinct points. This proves the upper bound.
+Translation of the source gives the one-point assertion everywhere.
+\end{proof}
+
+\subsection{An optimal upper bound for smooth branched covers}
+
+The threshold $n-1$ is optimal for smooth double covers of abelian
+varieties in every dimension $n\ge4$, even when all source
+dimensions are allowed. The proof only uses translated projections
+of the maps and a line bundle read off from a Gauss map.
+
+\begin{lemma}\label{pt:equal-slices}
+Let $P$ be projective, $X$ smooth projective and $r\ge3$.
+Let $I\subset P\times X^r$ be irreducible and dominate $P$ and
+$X^r$ separately. Write $e_i:I\to P\times X$ for projection to
+the parameter and input $i$. If a line bundle $\mathcal L$ on
+$P\times X$ has all $e_i^*\mathcal L$ isomorphic, its restrictions
+to the $X$-slices are numerically trivial.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{pt:picard-pair} gives an external product
+$\mathcal L=M\boxtimes N$ here as well. Indeed on the alteration
+$Z$ of a component over a geometric generic pair $x_i,x_j$, the
+two restrictions $L_{x_i}$ and $L_{x_j}$ are isomorphic. This
+suffices to kill the Albanese difference in that proof. Thus the
+Picard value is algebraic over each pair, and three independent
+inputs force it to be constant. By see-saw we have the asserted
+product. Cancelling $M$ now shows that the pullbacks of $N$ by
+two different projections to $X$ agree on $I$. Pullback on
+numerical divisor classes is injective under the proper
+surjection $I\to X^r$, by lifting a curve and cutting down to a
+curve dominating it. Varying just one input shows $N\equiv0$.
+\end{proof}
+
+\begin{theorem}\label{pt:smooth-branch-values}
+Let $U$ be a smooth projective $n$-fold embedded in an abelian
+variety, $n\ge4$. Let $\pi:Y\to U$ be a finite cover with $Y$
+smooth. Suppose $\pi$ is \'etale away from a smooth divisor $D$
+and totally ramified over $D$, locally of the form
+$(w,z_2,\dots,z_n)\mapsto(w^e,z_2,\dots,z_n)$ there.
+For every integral source, $n-1$ very general values distinguish
+all rational maps into $Y$. In particular the optimal universal
+number for smooth double covers of abelian varieties is $n-1$
+in dimensions $n\ge4$, and is three in dimension three.
+\end{theorem}
+\begin{proof}
+The target has no rational curves. Work on a smooth projective
+model $X$ of the source, of dimension $m>0$, and write $A$ for
+the ambient abelian variety. On each of the countably many
+irreducible projective parameters of maps, the projections to
+$A$ are translates of a fixed based map by rigidity. Suppose the
+incidence of distinct maps agreeing at $r=n-1$ inputs in some
+pair of families dominates $X^r$. Two independent inputs force
+the two based projections to agree, since their difference takes
+the same value at these inputs. Consequently on the incidence
+the full projections agree.
+
+Take the closure of one dominating incidence component and denote
+it by $I$. Let $P$ be its projective image of parameter pairs,
+with reduced structure. The two universal maps on $P\times X$
+have the same projection
+\[
+                   h(p,x)=a(p)+u(x)\in U\subset A .
+\]
+The map $a:P\to A$ has finite fibres. Indeed for each translation
+the possible lifts are finite, by looking at the generic point of
+$X$ and using separatedness. We take the parameters in the
+scheme of morphisms itself. Over a general pair every input
+varies in dimension at most $m-1$ since the two maps are distinct.
+Thus $\dim P\ge r$. At a point where the lifts agree the common
+projection lies in $D$, since the diagonal is open over the
+\'etale locus. At a general point of $I$ the parameter
+differential $da$ has full rank by generic finiteness in
+characteristic zero. Its image, in the translation trivialization
+of $T_A$, is contained in $T_{h(p,x_i)}D$ for each $i$ by the
+local description of $\pi$. Therefore $\dim P=n-1$ and all
+these tangent spaces are equal.
+
+The Gauss map of $D$ to the Grassmannian of $(n-1)$-planes in
+$\operatorname{Lie}(A)$ is everywhere defined and pulls the
+Pl\"ucker bundle back to $K_D$. The maps $h\circ e_i:I\to D$
+have identical Gauss maps by the preceding equality on a dense
+open. By adjunction, Lemma~\ref{pt:equal-slices} applies to
+\[
+                      \mathcal L=h^*(K_U+D).
+\]
+Its conclusion is impossible. The bundle $K_U$ is nef since
+$\Omega_U^1$ is globally generated. At the generic parameter the
+image in $U$ meets $D$ but is not contained in it. Indeed total
+ramification would then give identical lifts on the reduced
+source. Thus the pullback of $D$ to this slice is a nonzero
+effective divisor. This gives the required contradiction.
+
+For a smooth double cover of a smooth base, flatness follows by
+miracle flatness and the trace splitting gives a local equation
+$w^2=s$. Smoothness implies a smooth branch divisor where there
+is branching. An \'etale cover is immediate from the argument at
+the first common value after the projections agree. The lower
+bounds are Theorem~\ref{pt:many-smooth-main}.
+\end{proof}
+
+\begin{corollary}[Normal crossing branch divisors]
+\label{pt:snc-branch-values}
+The conclusion of Theorem~\ref{pt:smooth-branch-values} in
+dimension $n\ge4$ still holds for any finite cover $\pi:Y\to U$
+of smooth complex projective varieties, with $U$ embedded in
+an abelian variety and $\pi$ \'etale outside a simple normal
+crossing divisor $\bigcup_\lambda D_\lambda$. Neither cyclicity
+nor total ramification is necessary.
+\end{corollary}
+\begin{proof}
+Locally the map is a product of power maps in the boundary
+coordinates and the identity in the other coordinates. To see
+this, take a polydisc with $b$ coordinate hyperplanes removed.
+Its fundamental group is $\mathbb Z^b$, so any connected finite
+cover is dominated by a common coordinate power cover. It is
+the quotient by a subgroup of the diagonal group of roots of
+unity. This description extends over the hyperplanes by uniqueness
+of normalization. For each variable take its least positive
+invariant power under the subgroup. If some invariant monomial
+were not a product of these pure powers, there would be an
+indecomposable mixed invariant monomial. Its class together with
+those of the pure powers would give more independent cotangent
+vectors than the dimension, since invariant series have invariant
+monomials and the square of the maximal ideal has no indecomposable
+monomial. Smoothness excludes this. Thus the quotient coordinates
+are precisely the indicated pure powers.
+
+Use the incidence of Theorem~\ref{pt:smooth-branch-values}.
+The parameter rank at a generic coincidence is at least $n-1$.
+The local model therefore has exactly one ramified coordinate
+there, and the corresponding hyperplane is the tangent space
+of one $D_{\lambda_i}$. The choice can be fixed at each index
+on a dense open of the incidence. The Gauss maps of these smooth
+components agree on the entire incidence by closedness.
+Specialize all inputs to a common point, which is possible by
+properness. All projected values now coincide. Through a common
+point distinct components have distinct tangent spaces. Thus
+every $\lambda_i$ is the same $\lambda$.
+
+The common projection at a general parameter cannot have its
+image contained in $D_\lambda$. Indeed near a generic coincidence
+the reduced preimage of this component maps locally isomorphically
+to it, by the one ramified coordinate description. The two
+lifts would then agree on a neighbourhood and hence everywhere.
+Now apply Lemma~\ref{pt:equal-slices} with $h^*(K_U+D_\lambda)$
+exactly as before.
+\end{proof}

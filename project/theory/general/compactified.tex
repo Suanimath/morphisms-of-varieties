@@ -1,0 +1,546 @@
+\section{Pullback on compactifications and a finite parameter space}
+\label{gen:compactified}
+\roadmap{How much of a map on an open variety can we recover by
+comparing its pullbacks on all compactifications?}{A joint graph lets us compare two extensions on a single
+proper model at a time. For a projective target we use Stein
+factorization and finitely many jets on the normalization of
+the source to construct a parameter space. When the image is
+nonproper and has dimension at least two, blowups over one
+boundary point already distinguish the maps.}
+
+The maps $t\mapsto t$ and $t\mapsto t^2$ from $\mathbb A^1$
+to $\mathbb P^1$ have the same ordinary pullback, since
+$H^2(\mathbb A^1)=0$. After extending both to $\mathbb P^1$
+we can read off their different degrees. We now make this
+stronger test independent of the choice of extension. Work
+over $\mathbb C$, except that the descent lemma holds over
+any algebraically closed field.
+
+\subsection{A functor and its comparison with ordinary pullback}
+
+An extension can require a modification of the source, even
+if the target is already proper. To allow such modifications
+without choosing one in advance, we take direct limits. For
+a variety $X$ put
+\[
+ H_\partial(X)=\varinjlim_{X\subset\overline X}H^*(\overline X),
+       \qquad
+ P_\partial(X)=\varinjlim_{X\subset\overline X}P(\overline X).
+\]
+The indexing objects are integral proper compactifications,
+with transition maps given by pullback along domination inducing
+the identity on $X$. This is a filtered system by the graph
+construction of Proposition~\ref{gen:open}. In particular
+$P(\overline X)$ embeds in $P_\partial(X)$ for every
+compactification, by Proposition~\ref{gen:pure}.
+
+\begin{proposition}\label{gen:boundary}
+Both constructions are contravariant functors on varieties.
+There are natural maps
+\[
+ H_\partial(X)\twoheadrightarrow P_\partial(X),\qquad
+ H_\partial(X)\longrightarrow H^*(X),\qquad
+ P_\partial^i(X)\longrightarrow\operatorname{Gr}_i^W H^i(X).
+\]
+A dominant arrow acts injectively on $P_\partial$. For
+$f,g:X\to Y$ and each compactification $\overline Y$ let
+$D\subset\overline Y^2$ be the reduced closure of the joint
+image and let $a,b:D^\nu\to\overline Y$ be its projections
+after normalization. Then
+\[
+ P_\partial(f)=P_\partial(g)
+ \quad\Longleftrightarrow\quad
+ P(a)=P(b)\text{ for every }\overline Y .
+\]
+One may use any cofinal collection of compactifications here.
+In particular a proper target requires only itself.
+If $Y$ is proper and at least one of $X,Y$ is smooth, the
+displayed equality implies $f^*=g^*$ on $X$.
+\end{proposition}
+\begin{proof}
+To pull back a class from $\overline Y$, use any compactification
+of $X$ on which the map extends to $\overline Y$. The closure
+of its graph gives one. Dominate any two choices by a third,
+and use separatedness and density. This proves independence
+and compatibility with changing $\overline Y$. Choosing
+successively compatible models for two composable maps proves
+functoriality. Restriction gives the second comparison arrow.
+Functoriality of weights gives the third, and the first is
+surjective by construction. An extension of a dominant arrow
+is surjective on proper models. This gives the injectivity
+assertion.
+
+For a fixed $\overline Y$ take simultaneous extensions on
+$\overline X$. Equality in $P_\partial(X)$ can be checked
+on $\overline X$ itself. The map to $D$ is surjective, so by
+Proposition~\ref{gen:pure} equality is equivalent to that of
+the two projections on $P(D)$, and then on $P(D^\nu)$.
+If $Y$ is proper and smooth, ordinary pullbacks already agree
+on $D$ by that proposition. Restrict using $X\to D$.
+If $X$ is smooth, choose $\overline X$ smooth by resolution
+preserving the open, and apply the same proposition there.
+\end{proof}
+
+For a proper target and arbitrary $X$, equal $P_\partial$-actions
+give equal maps on the graded pieces of weight $i$ in degree
+$i$. If both ends are singular one must still test ordinary
+pullback when that is required. The example at the beginning of this section shows that the
+converse fails even when both varieties are smooth. In
+particular, two ordinary cohomology classes can become equal
+after restriction to a dense open.
+
+\subsection{Descent along a finite morphism by jets}
+
+Our first task is to detect whether a map on the normalization
+comes from the original open variety. Without properness, the
+finite covering argument at the end of
+Proposition~\ref{gen:closed-descent} is unavailable. We replace
+it by a test on infinitesimal neighbourhoods of closed points.
+Each neighbourhood gives a finite-dimensional linear condition
+on an affine chart of the target.
+
+\begin{lemma}\label{gen:jet-descent}
+Let $r:Z\to X$ be finite surjective, with $X$ possibly
+nonproper. For a closed point $x$ and $d\ge1$ put
+\[
+ B_{x,d}=(r_*\mathcal O_Z)_x/
+                 \mathfrak m_x^d(r_*\mathcal O_Z)_x,\qquad
+ D_{x,d}=\operatorname{im}(\mathcal O_{X,x}\to B_{x,d}).
+\]
+A morphism $h:Z_T\to Y_T$ descends to $X_T$ if and only if
+for every $x,d$ its restriction to
+$(\operatorname{Spec}B_{x,d})_T$ factors through
+$(\operatorname{Spec}D_{x,d})_T$. These tests are closed
+conditions on $T$, universally for arbitrary base change.
+Consequently precomposition is representable by closed
+immersions, and on a noetherian parameter scheme finitely
+many such jets suffice, including for nonreduced tests.
+\end{lemma}
+\begin{proof}
+Each $D_{x,d}$ is local and its map into $B_{x,d}$ is
+injective. For a single test first impose equality of the
+values of all the reduced points of $\operatorname{Spec}B_{x,d}$
+as maps on $T$. This is closed. Locally the common image
+then belongs to an affine chart. The remaining equations
+are the vanishing of the coordinate images modulo $D_{x,d}$,
+computed in the finite-dimensional vector space
+$B_{x,d}/D_{x,d}$ tensored with functions on the base. These
+equations are necessary and sufficient after any base change.
+Intersect all the resulting closed subschemes. Necessity is
+clear. Uniqueness follows from the injection of structure
+sheaves, preserved by scalar extension.
+
+For sufficiency, the tests with $d=1$ imply that the map is
+constant on geometric fibres
+of $r_T$ by the density argument of
+Proposition~\ref{gen:closed-descent}. Work over affine opens
+$U=\operatorname{Spec}A$ of $X$ and $\operatorname{Spec}C$ of
+$T$. Set $M=(r_*\mathcal O_Z/\mathcal O_X)(U)$. Near any
+point of $U\times\operatorname{Spec}C$ choose a principal
+open $D(s)$ whose inverse image maps into an affine target
+chart, by finiteness of $r$. The obstruction to descent of
+a coordinate is
+\[
+                    m/s^a\in(M\otimes_k C)_s .
+\]
+Write $\xi,t$ for the projections of the chosen point.
+Shrink $U$ to discard the associated primes of $M$ whose
+supports miss $\xi$. For each remaining associated prime
+$\wp$, $s$ is nonzero in
+$(A/\wp)\otimes_k\kappa(t)$, since it is nonzero at
+the chosen point. Hence there is a closed $x\in V(\wp)$
+with $s(x,t)\ne0$. Invert $s(x)$ in $C$ for each of these
+finitely many choices. All the jet schemes over such an $x$
+now lie over $D(s)$, since the error from evaluation at $x$
+is nilpotent on each jet.
+
+The key point is that the obstruction module can be read
+directly from these jets. Right exactness of reduction modulo
+$\mathfrak m_x^d$ identifies $B_{x,d}/D_{x,d}$ with
+$M_x/\mathfrak m_x^d M_x$. Thus $m$ vanishes in this quotient
+tensored with $C$ for every $d$, and consequently in
+$M_x\otimes_k C$ by Krull intersection
+\cite[Tag 00IP]{gen:stacks}, applied to the coefficients in
+a $k$-basis of $C$. It vanishes in
+$M_{\wp}\otimes_k C$ for every associated prime.
+The map $M\to\bigoplus_{\wp\in\operatorname{Ass}M}
+M_{\wp}$ is injective, since a nonzero submodule of
+a finite module over a noetherian ring has an associated
+prime. This injection persists over $C$. Hence $m=0$ locally
+as required. The coordinates glue by uniqueness. Finally the
+sum of the defining ideals on a noetherian parameter scheme
+is already a finite sum.
+\end{proof}
+
+The use of the image subalgebra $D_{x,d}$ accounts for the
+possible kernel after reduction modulo $\mathfrak m_x^d$.
+For a proper surjection with nonproper target the same closed
+descent assertion follows by first imposing point equalities
+for the contraction in its Stein factorization and applying
+Lemma~\ref{gen:descent}, then using Lemma~\ref{gen:jet-descent}
+for the finite part.
+
+\subsection{One projective source for the entire fibre}
+
+For a projective target we now replace the system of models
+by one finite morphism into $Y$. This requires care with
+families. Equalities on closed fibres say nothing about
+infinitesimal variation at infinity, so we specify the
+extension condition on the entire family.
+
+Fix $f:X\to Y$ with $Y$ projective. Neither dominance nor
+smoothness is assumed. Let $\nu:X^\nu\to X$ be the
+normalization. A family in the fibre of $P_\partial(f)$
+will be called extendible if, on some fixed normal proper
+compactification $M$ of $X^\nu$ carrying an extension of
+$f\nu$, its pullback along $\nu_T$ extends to $M_T$ with
+the same pure action there on each fibre. We use the
+cohomological components of Theorem~\ref{gen:finitetype}
+for this last condition. The compactification is over the
+ground field and may at first depend on the family. Denote
+this functor by $\mathcal R_\partial(f)$. The requirement on
+infinitesimal families is part of the definition.
+
+\begin{theorem}\label{gen:finite-model}
+Choose once any such $M$ and take the Stein factorization
+$M\to S\xrightarrow{u}Y$. Write $h:X^\nu\to S$ for the
+restriction of the contraction. Then the following hold.
+\begin{enumerate}
+\item $\mathcal R_\partial(f)$ is the closed subscheme of
+the finite type pure pullback fibre $R^P_u$ consisting of the
+$v$ for which $vh$ descends along $\nu$. Its complex points
+are exactly the maps $g:X\to Y$ with
+$P_\partial(g)=P_\partial(f)$. Every extendible family extends
+after normalization to the single chosen $M$.
+\item There is a finite morphism $u':S'\to Y$ from a
+projective integral variety, with normalization $S$ and
+$S\to S'$ an isomorphism away from finitely many points,
+such that
+\[
+                  \mathcal R_\partial(f)\simeq R^P_{u'}
+\]
+as schemes. If $X$ is normal one may take $S'=S$.
+\item Every family on a reduced complex scheme of finite
+type whose closed fibres have the indicated $P_\partial$-action
+belongs to $\mathcal R_\partial(f)$. If ordinary pullback on
+$X$ is also prescribed, it selects an open and closed
+subscheme.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The common model.}
+A fixed $M$ exists by taking the normalized closure of the
+graph of $f\nu$. Any two choices admit a third dominating
+both by proper birational maps. Such a map to a normal
+variety has direct image of the structure sheaf equal to the
+structure sheaf. Hence the Stein space $S$ and the morphism
+$h$ are unchanged, with canonical identifications.
+For a single $g$ take a simultaneous model for $f\nu,g\nu$.
+By Proposition~\ref{gen:boundary}, including injectivity for
+$\nu$, equality in the question is equivalent to equality on
+$P$ of this model. Theorem~\ref{gen:stein} gives the unique
+$v\in R^P_u$ with $g\nu=vh$. Conversely any such descended
+map passes the test. For a family extendible on any model
+the same Stein theorem gives a family of $v$ on the same
+$S$, so it extends on our original $M$ as well. Uniqueness
+also follows from dominance of $h$ and schematic density
+after scalar extension. Apply Lemma~\ref{gen:jet-descent}
+to the universal family restricted to $X^\nu$, using
+Theorem~\ref{gen:finitetype}. This proves the first assertion.
+
+\emph{Realization by a finite map.}
+We want to replace the equations on the mapping scheme by
+a change of source. Each jet records a finite collection of
+values and derivatives on $S$ that must come from a smaller
+algebra. We impose these requirements on regular functions
+on $S$ itself.
+
+Choose finitely many jets as in that lemma, writing
+$D_i\subseteq B_i$ for their algebras. There are maps
+$\operatorname{Spec}B_i\to S$ induced by $h$. Their
+composites to $Y$ factor through $\operatorname{Spec}D_i$
+because $uh=f\nu$. Regard $B_i,D_i$ as finite modules on
+$Y$ via these maps. Define
+\[
+ \mathcal B=\ker\left(u_*\mathcal O_S
+       \longrightarrow\bigoplus_i B_i/D_i\right),
+       \qquad S'=\operatorname{Spec}_Y\mathcal B .
+\]
+This kernel of modules is a coherent subalgebra containing
+the image of $\mathcal O_Y$. The factorization
+$S\xrightarrow{j}S'\xrightarrow{u'}Y$ is finite on both
+sides. The map $j$ is surjective and $S'$ is reduced,
+hence integral. Away from the indicated finite supports $j$
+is an isomorphism. If $S$ has positive dimension this proves
+that $j$ is the normalization since $S$ is normal. For $S$ a
+point the subalgebra is the whole algebra and the conclusion
+still holds.
+
+To check that this algebra has the required universal
+property, we first identify the points that $j$ glues and
+then verify descent of functions on their neighbourhoods.
+The point identifications of $j$ are exactly those generated
+by identifying the images of the points of each
+$\operatorname{Spec}B_i$. Indeed the functions in $\mathcal B$
+have a common value on each such set since $D_i$ is local.
+Conversely over each affected point of $Y$ prescribe a constant
+on each equivalence class, imposing that same constant on
+the entire corresponding finite subschemes of $S$. The
+Chinese remainder theorem in the semilocal ring over the
+point permits these prescriptions, since the subschemes for
+different classes have disjoint supports. The constants
+belong to $D_i$, so the resulting functions lie in $\mathcal B$
+and separate the classes. This also works after any extension
+of the ground field.
+
+A family $v:S_T\to Y_T$ satisfying all the selected jet
+conditions is therefore constant on geometric fibres of
+$j_T$. On the inverse image of an open downstairs mapping
+to an affine target chart, descent of each coordinate is
+exactly its membership in the indicated kernel, which
+commutes with scalar extension from the ground field.
+More explicitly, the maps of the kernel sequence are linear
+over $\mathcal B$, since the action of $\mathcal B$ on $B_i$
+is through $D_i$. They thus give the same kernel sequence on
+$S'$ itself. Each coordinate lies in the kernel because its
+restriction to each jet comes from $D_i$. This can be
+checked after restriction to the open in question and base
+change to $T$. Conversely every morphism through $j_T$
+satisfies these conditions since
+$\operatorname{Spec}B_i\to S'$ factors through
+$\operatorname{Spec}D_i$. This proves the asserted descent
+on all tests. Finally $P(j)$ is injective, so precomposition
+by $j$ identifies $R^P_{u'}$ with precisely the closed
+subscheme in the first assertion.
+
+\emph{Recovering a family from finitely many evaluations.}
+Set $R=R^P_u$. We prove there exist closed points
+$z_1,\ldots,z_N\in X^\nu$ for which
+\[
+         e:R\longrightarrow Y^N,\qquad
+             v\longmapsto(vh(z_1),\ldots,vh(z_N))
+\]
+is a locally closed immersion. Point separation and injectivity on tangent spaces alone
+would give too little control over the image of $e$. We will
+also separate an actual map from any boundary point of a
+Hilbert scheme compactification that could have the same
+evaluations. Take a smooth
+projective modification $\widetilde S\to S$. As in the proof
+of Theorem~\ref{gen:finitetype}, $R$ embeds as a locally
+closed subscheme of one projective Hilbert scheme of
+$\widetilde S\times Y$, with a single graph polynomial.
+Write $\overline R$ for its scheme-theoretic closure. Use the
+dense set of points of $\widetilde S$ over points $h(z)$ in
+the isomorphism locus, with $z$ closed.
+
+For each such point, say $s$, impose on $(D,v)\in
+\overline R\times R$ the closed incidence
+$(s,v(s))\in D$, writing $v$ also for its lift by
+precomposition. The intersection over all $s$ has underlying
+set the graph of $R\hookrightarrow\overline R$, with the
+two factors in the displayed order. In fact a closed point
+of the intersection gives $D$ containing the graph of $v$
+as a subscheme by density and reducedness of that graph.
+Equality of Hilbert polynomials forces equality of the
+subschemes. By noetherianity a finite list of $s$ suffices.
+Enlarge it so the evaluations also separate tangent vectors.
+A nonzero tangent vector is nonzero on the modified source
+as $R$ embeds into its morphism scheme. It is a nonzero
+homomorphism from the pullback of $\Omega^1_Y$ to
+$\mathcal O_{\widetilde S}$ and is detected somewhere in the
+dense set. The projective scheme of tangent directions
+$\mathbb P_R(\Omega^1_R)$, in the convention of one-dimensional
+quotients, is quasi-compact. The nonvanishing opens from
+these evaluations therefore have a finite subcover.
+
+The resulting $e$ is unramified and universally injective,
+as can be checked on tangent spaces and on the complement
+of the diagonal in $R\times_{Y^N}R$ using closed points.
+Take the graph closure of $e$ in $\overline R\times Y^N$.
+Its boundary over $\overline R\setminus R$ has closed image
+in $Y^N$, disjoint from $e(R)$ by the finite incidences, which
+persist on this graph closure. Over the complement of that
+closed image, the graph of $e$ is proper. Thus $e$ is a
+closed immersion into that open by \cite[Tag 04XV]{gen:stacks}.
+
+Now evaluate any family as in the third assertion at
+$\nu(z_i)$. The resulting map of its reduced parameter scheme
+to $Y^N$ factors through $e(R)$ since this holds on all closed
+points. This gives a family $v$ on $S$. The original family
+pulled back to $X^\nu$ equals $vh$ by equality on closed
+points and reducedness of the product over $\mathbb C$.
+This proves extendibility. Finally ordinary pullback on $X$
+is constant on each connected component of the parameter
+scheme by homotopy, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{gen:compactified-bound}
+For projective $Y$, the schemes $\mathcal R_\partial(f)$ of
+dominant maps with arbitrary sources have exactly the same
+isomorphism types as the pure pullback fibres through finite
+surjections from projective integral sources. The statement
+holds separately with normal sources on both sides. Dropping
+dominance on the left corresponds to allowing all finite maps
+on the right.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{gen:finite-model} in one direction. In the
+other, a proper source is its only compactification. Every
+family with fixed pure action on it passes the extension test
+on its normalization by Proposition~\ref{gen:pure}.
+\end{proof}
+
+These assertions concern a stronger comparison at infinity.
+For example the constant map from $\mathbb A^1$ to a point of
+$\mathbb P^1$ has arbitrary polynomial first-order variations
+along a tangent vector if only the closed-fibre test is used.
+In $\mathcal R_\partial(f)$ only constant first-order
+variations remain. The reduced-family assertion does not
+extend to such unrestricted infinitesimal tests.
+
+\subsection{An open target and the effect of boundary blowups}
+
+Suppose the image of $f$ approaches a point at infinity.
+Blowing up an ideal supported there converts the orders of
+that ideal along curves into degrees of a line bundle.
+We use all powers of the maximal ideal to detect whether a
+local function vanishes on a curve. Varying the function in a
+pencil will then recover the local ring homomorphism itself.
+
+\begin{theorem}\label{gen:boundary-rigidity}
+Let $Y$ be quasi-projective, let $f,g:X\to Y$ be morphisms
+and suppose the closure of $f(X)$ in $Y$ is nonproper of
+dimension at least two. Then
+\[
+                         P_\partial(f)=P_\partial(g)
+                            \quad\Longrightarrow\quad f=g .
+\]
+In particular the conclusion holds for every dominant
+$f$ to a nonproper quasi-projective target of dimension at
+least two. No normality or smoothness is required.
+
+More precisely choose a projective compactification
+$\overline Y$ and just one closed point $y$ in the closure
+of $f(X)$ on its boundary. It suffices to compare in
+$P_\partial^2(X)$ the pullbacks of one ample class of
+$\overline Y$ and the tautological classes on the blowups
+of the ideals supported at $y$ with stalks
+\[
+               \mathfrak m_y,\qquad
+               (a)+\mathfrak m_y^d
+          \quad (a\in\mathfrak m_y,\ d\ge1).
+\]
+\end{theorem}
+\begin{proof}
+Write $S$ for the normalization of the closed joint image
+in $\overline Y^2$ with projections $u,v$ to $\overline Y$.
+The closure of $f(X)$ in $\overline Y$ cannot be contained
+in $Y$ by the nonproperness hypothesis, so $y$ exists.
+The argument of Proposition~\ref{gen:boundary} for the
+single ample class gives $[u^*H]=[v^*H]$ on $S$.
+Their sum is ample by finiteness of the normalization over
+the joint image. Thus both projections are finite onto their
+images and $\dim S=\dim\overline{f(X)}\ge2$.
+
+\emph{The numerical calculation on curves.}
+Each stated ideal $I$ extends to $\overline Y$ by taking the
+inverse image of its image in the skyscraper algebra
+$\mathcal O_{\overline Y}/\mathfrak m_y^d$, using the ideal
+sheaf of the point for this expression. Its blowup is a
+projective compactification of $Y$. On the normalization of
+the joint image in the product of two copies of this blowup
+the two tautological bundles are numerically equal by the
+same argument. This normalized joint image has a proper
+birational morphism to $S$, an isomorphism away from the
+finite set $u^{-1}(y)\cup v^{-1}(y)$. The isomorphism
+assertion follows by restricting the two joint closures
+to the open where both coordinates avoid $y$.
+
+Every integral curve $C\subset S$ therefore lifts on its
+normalization $\widetilde C$ to this modified space, first
+on a dense open and then everywhere by properness. The
+pulled-back tautological ideal line bundle has degree equal
+to the negative of the total order of the ideal on
+$\widetilde C$. Indeed its map to the structure sheaf is
+nonzero generically and its image is the pulled-back ideal.
+Consequently
+\begin{equation}\label{gen:boundary-orders}
+ \sum_{u(c)=y}\operatorname{ord}_c (u^* I)
+     =\sum_{v(c)=y}\operatorname{ord}_c (v^* I),
+\end{equation}
+where $u,v$ in the sums include normalization of the curve,
+and the order of an ideal is the minimum of the orders of
+its generators. This calculation does not require a Cartier
+boundary or a regular local ring at $y$.
+
+Take $I=\mathfrak m_y$. Every point in the first finite
+fibre can be joined to a curve missing all other points
+of the two fibres. For example cut by general hyperplanes
+through that point, taking an integral curve component
+through it. All terms at a point of the fibre are positive.
+Equation~\eqref{gen:boundary-orders} and its symmetric
+version prove
+\[
+                         u^{-1}(y)=v^{-1}(y)
+\]
+as sets. Fix a point $x$ of this common nonempty fibre.
+For $a\in\mathfrak m_y$ and an integral curve passing through
+$x$, the first sum for $I=(a)+\mathfrak m_y^d$ is unbounded
+as $d$ increases exactly when $u^*a$ vanishes on that
+curve near $x$. In fact a nonzero rational function on the
+integral curve has finite order at every branch over $y$,
+while the zero function leaves the order of the $d$-th
+power of the maximal ideal. The same holds for $v$. Thus
+the two local zero sets in $S$ have the same curves through
+$x$.
+
+\emph{Recovering the local homomorphisms.}
+Write $R=\mathcal O_{S,x}$ and put $a_u=u^*a$, $a_v=v^*a$
+in $R$. We have $a_u=0$ if and only if $a_v=0$. If a
+nonzero function vanished on all curves through $x$, a
+general curve through $x$ escaping its zero set would give
+a contradiction. Likewise the supports of the divisors of
+$a_u,a_v$ coincide when they are nonzero. Indeed on any
+prime divisor through $x$ a curve through $x$ can escape
+any prescribed proper closed subset of that divisor. To
+see this, take successive general hyperplanes through
+$x$ in its projective closure, cutting the prescribed
+subset locally down to dimension at most zero. The
+divisor has dimension at least one, which is the relevant
+dimension hypothesis.
+
+Suppose $a_u\ne0$. Choose $b\in\mathfrak m_y$ for which
+$b_u$ belongs to none of the height-one primes dividing
+$a_u$. This is possible by prime avoidance since
+$\mathfrak m_yR$ for the map $u$ is primary to the maximal
+ideal at $x$ by finiteness. For every $t\in\mathbb C$ the
+element $a_u+t b_u$ is a nonzero nonunit. It has a prime
+divisor by the principal ideal theorem, and no such prime
+can occur for two different $t$ by the choice of $b$.
+Each prime also divides $a_v+t b_v$ by the preceding
+support equality. It follows that
+\[
+                         a_u b_v=b_u a_v ,
+\]
+since a nonzero element of the noetherian domain $R$ has
+only finitely many height-one prime divisors. Replace $a$
+by $a^2$, using the same $b$, to conclude $a_u=a_v$ by
+cancellation in the fraction field. This holds on the
+whole maximal ideal and hence on $\mathcal O_{\overline Y,y}$
+since the residue field is $\mathbb C$. The projections
+agree on a neighbourhood of $x$ by taking finitely many
+affine coordinate functions. They agree everywhere by
+separatedness. The joint image lies on the diagonal, and
+hence $f=g$.
+\end{proof}
+
+Dimension one requires a separate statement. On the affine
+line every compactification is dominated by $\mathbb P^1$,
+using normalization. The two maps $t\mapsto t$ and
+$t\mapsto t+1$ on the affine line are distinct and have
+equal $P_\partial$-actions. For comparison, on $\mathbb A^2$ a nontrivial translation
+extends to a projective linear automorphism of $\mathbb P^2$.
+It acts trivially on $H^*(\mathbb P^2)$, yet the theorem
+separates it from the identity using the additional tests
+\eqref{gen:boundary-orders}.

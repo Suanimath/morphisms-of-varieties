@@ -1,0 +1,128 @@
+\section{One unramified test for a singular target}
+\label{cor:onecomplex}
+
+We work over $\mathbb C$. Fix a projective map $a:Y\to A$,
+where $Y$ is integral and $A$ is an abelian variety of
+dimension $g>0$. Write $W=a(Y)$ and $b=\dim W$. Assume the
+translation stabilizer of $W$ is finite. No restriction on
+the relative dimension or the singularities of $Y$ is needed.
+
+For any projective $V\to A$ put $V_m=V\times_{A,[m]}A$.
+It may be disconnected. A character $\chi$ of the deck group
+$A[m]$ selects a rank-one summand $L_\chi$ of $[m]_*\mathbb C$.
+Choose the indexing so that
+\[
+          H^d(V_m,\mathbb C)_\chi=H^d(V,L_\chi|_V).
+\]
+Here restriction denotes pullback along the structure map.
+Denote the corresponding summand of the top weight quotient
+by $P^d(V_m)_\chi$, with coefficients extended to $\mathbb C$.
+
+\begin{theorem}[Uniformity in the source]\label{cor:complextwist}
+There is a constant $C_a$ such that for each $m\ge1$ all but
+at most $C_a m^{2g-2}$ of the $m^{2g}$ characters have the
+following property. Let $v:X\to A$ have image $W$ with $X$
+integral projective. Take any finite list $f_i:X\to Y$ with
+$af_i=v$, any scalars $c_i$ and any $j\ge0$. For general $t$
+in $W$, put
+\[
+ \rho_j=\operatorname{rk}\left(\sum_i c_i f_{i,t}^*:
+                  P^j(Y_t)\longrightarrow P^j(X_t)\right).
+\]
+For every such character one has
+\[
+ \operatorname{rk}\left(\sum_i c_i f_{i,m}^*:
+          P^{b+j}(Y_m)_\chi\longrightarrow P^{b+j}(X_m)_\chi
+                    \right)\ \ge\ \nu(W)\rho_j ,
+\]
+where $\nu(W)>0$ is as in Corollary~\ref{srf:abelianbase}.
+In particular a single sufficiently large $m$ works for all
+the indicated tests. On the whole cover the lower bound is
+$(m^{2g}-C_a m^{2g-2})\nu(W)\rho_j$.
+\end{theorem}
+
+\begin{proof}
+Put $K=\mathbf Ra_*\mathbb C_Y$ and list all simple factors
+of its perverse cohomology. Exclude the characters for which
+one of these factors, twisted by $L_\chi$, has nonzero
+hypercohomology in a degree other than zero. In the character
+torus of dimension $2g$ the exceptional set is closed of
+codimension at least two by \cite[Theorem~1.3]{gen:bss}.
+A closed set of dimension $h$ contains $O(m^h)$ points of
+the $m$-torsion grid. Indeed on an irreducible piece choose
+$h$ coordinate functions giving a generically finite
+projection. Count over the open with bounded finite fibres,
+then use induction on the dimension of the complement in
+the piece. This proves the estimate simultaneously in all
+degrees.
+
+Fix a remaining character. On the category of perverse
+sheaves all of whose composition factors are on the list,
+$H^0(A,-\otimes L_\chi)$ is exact and all its other degrees
+vanish. This follows from the long exact sequences of a
+composition series. In particular
+\[
+ H^d(A,K\otimes L_\chi)
+       \simeq H^0(A,{}^pH^d K\otimes L_\chi)
+\]
+canonically by the perverse spectral sequence.
+
+Resolve $X$. This can only decrease the ranks on the total
+spaces, and on the general fibres the change of source is
+injective on $P$ by proper surjectivity. Thus take $X$
+smooth. By generic smoothness over $W$ its general fibre
+is smooth. Put $d=b+j$. The morphism
+\[
+                K\longrightarrow \mathbf Rv_*\mathbb C_X
+\]
+given by the linear combination has, in perverse degree $d$,
+a semisimple image. Its part $I$ supported on all of $W$
+has generic rank $\rho_j$ by proper base change. In fact the
+ordinary fibre operator has that rank, since its smooth
+destination kills the lower weights in its domain.
+
+Project the target complex onto $I[-d]$ by the decomposition
+theorem, choosing the projection on perverse cohomology to
+be the identity on $I$. The resulting epimorphism in
+perverse degree $d$ remains onto under twisted $H^0$ by
+exactness. It therefore gives a surjection in total degree
+$d$ onto $H^0(A,I\otimes L_\chi)$. Its dimension equals
+$\chi(A,I)$ by concentration and invariance of Euler
+characteristic under a rank-one twist. The characteristic
+cycle argument of Corollary~\ref{srf:abelianbase} bounds this
+below by $\nu(W)\rho_j$. The map on the total spaces factors
+through $P^d(Y_m)$ since the new source of the geometric
+maps is smooth. Summing over characters finishes the proof.
+\end{proof}
+
+\begin{corollary}[Independence in one character]
+\label{cor:complexonechar}
+Suppose $a$ is generically finite onto $W$, with $n=\dim Y$.
+Replace $A$ by its quotient by the finite translation stabilizer
+of $W$, and use the resulting structure map on $Y$. For all
+large $m$ one can fix a single character such that any distinct
+surjections $f_1,\ldots,f_s:X\to Y$ with the same $P^1$-action
+induce linearly independent maps
+\[
+          P^n(Y_m)_\chi\longrightarrow P^n(X_m)_\chi.
+\]
+The source $X$ is any integral projective variety.
+\end{corollary}
+\begin{proof}
+Before taking the quotient the composites differ by translations
+by the Albanese property on a resolution. These translations
+preserve $W$. On the quotient the composites coincide and the
+image has finite stabilizer. Put $j=0$ in the theorem. On a
+general fibre the maps land in a finite set and at a general
+point of $X$ their values are pairwise distinct. Evaluation on
+the individual indicator functions proves independence.
+\end{proof}
+
+The choice is made on the target before the source has been
+specified. The conclusion uses the induced maps on the fibre
+products, including their projections to the chosen copy of
+$A$. It does not require choosing a lift of $X$ to an abelian
+cover or identifying two spaces of lifts by a deck translation.
+This test concerns fibre actions. Detecting the whole derived
+arrow over a base requires control of additional blocks, to
+which we turn next.

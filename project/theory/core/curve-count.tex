@@ -1,0 +1,167 @@
+\section{Counting components with their multiplicities}
+\label{cor:curvecount}
+
+Fix the embedding of a projective target. The source
+is allowed to vary with only the degree and dimension
+of an ample generated polarization specified. We seek
+bounds for the cohomology and multiplicities of the
+schemes of maps. Throughout this chapter the ground
+field may have any characteristic. In
+Chapter~\ref{chap:tracecovers} we continue over such fields
+under additional geometric hypotheses. In
+Chapter~\ref{chap:estimatezero}
+we will use a stronger restriction theorem available
+in characteristic zero.
+
+\subsection{An estimate with multiplicities}
+
+For a scheme $T$ of finite type over the field put
+\[
+  \mu(T)=\sum_{Z\in\operatorname{Irr}(T)}
+              \operatorname{length}_{\mathcal O_{T,\eta_Z}}
+                                      \mathcal O_{T,\eta_Z},
+\]
+where $\eta_Z$ is the generic point of the irreducible
+component $Z$. This includes the entire local length of
+each isolated point. Embedded associated primes on larger
+components make no separate contribution.
+
+\begin{lemma}\label{cor:bezlength}
+For an open subscheme $T$ of a subscheme of $\mathbb A^N$
+or $\mathbb P^N$
+defined by any number of equations of degrees at most
+$c\ge1$, one has $\mu(T)\le c^N$.
+\end{lemma}
+\begin{proof}
+In the affine case homogenize the equations to degree $c$
+with a new coordinate. In the projective case multiply each
+form by all monomials that bring it to degree $c$, which
+leaves its sheaf of ideals unchanged. Work in projective space and call their
+common zero scheme $B$. Give each effective cycle of pure
+dimension $s$ weight $c^s$ times its degree. Starting
+with the ambient space, set aside the components of the
+current cycle contained in $B$, retaining their weights.
+Intersect the remaining cycle with a general linear
+combination of the equations. It meets every remaining
+component properly. The total weight, including the cycles
+set aside, is unchanged by the hypersurface degree formula.
+Repeat through dimension zero. The initial weight is $c^N$.
+
+At the generic point $\eta$ of a component of $B$ of
+codimension $j$, no component through $\eta$ was set aside
+before step $j$. The $j$ successive equations form a
+system of parameters in the regular local ring at $\eta$,
+hence a regular sequence. The coefficient recorded there
+is the length modulo these $j$ equations, by successive
+Cartier intersection on a local complete intersection.
+Equivalently, at each step the next nonzerodivisor cuts
+a Cohen--Macaulay scheme in the expected dimension and
+gives the cycle of that scheme. The coefficient is at
+least the length modulo the whole ideal of $B$. Each
+projective component has degree at least one. Restricting
+to the original affine chart and then to $T$ can only
+remove generic points. This gives the estimate.
+\end{proof}
+
+\subsection{Several tuples for a single map}
+
+Over an algebraically closed field of any characteristic,
+suppose $Y\subset\mathbb P^N$ is cut out
+scheme-theoretically by forms of degrees at most $r$, with
+$r\ge2$. Write $H=\mathcal O_Y(1)$.
+
+\begin{lemma}\label{cor:auxtuples}
+Let $S$ be integral projective of dimension $j$. Let
+$\mathcal F$ be a nonempty finite type open subscheme
+of $\operatorname{Hom}(S,Y)$. Suppose there is a line
+bundle $A$ on $S$ such that on a dense open of every
+irreducible component of $\mathcal F$ the bundle
+\[
+              B_v=A\otimes(v^*H)^{-1}
+\]
+is globally generated and $H^1(S,B_v)=0$. Then
+\[
+          \mu(\mathcal F)\le
+             r^{(j+1)(N+1)h^0(S,A)-1}.
+\]
+\end{lemma}
+\begin{proof}
+Use $j+1$ rows, each a tuple of $N+1$ sections of $A$,
+all up to one common scalar. In the resulting projective
+space impose the following conditions.
+\begin{enumerate}
+\item The entries have no simultaneous zero on $S$.
+\item Every two by two minor vanishes identically.
+\item Each row satisfies the equations of $Y$ identically.
+\end{enumerate}
+The first gives an open by properness. The others are
+homogeneous equations of degree at most $r$, by expansion
+in bases of the spaces of sections of powers of $A$.
+
+Such a matrix gives a map $v:S\to Y$. On each open with
+one entry invertible use its row, and glue by the minors.
+This works over arbitrary parameter rings. Locally on
+the base choose a representative of the projective point.
+The rows are then the products of the coordinates of $v$
+by $j+1$ sections of $B_v$ generating it everywhere.
+Indeed each row is proportional to the coordinate vector
+wherever a chosen coordinate of $v$ is invertible, with
+the unique coefficient transforming as a section of
+$B_v$. The common scalar acts on all sections at once.
+
+Restrict to the open of $\mathcal F$ in the hypothesis.
+Vanishing of $H^1$ gives local freeness and base change
+for the direct image of the family of the $B_v$ in
+degree zero. Over this open the parameter space is
+therefore an open of a projective bundle, consisting of
+generating systems. It is surjective since $j+1$ general
+sections of a globally generated line bundle on a
+$j$-fold have no common zero, by the point incidence
+dimension estimate. Each component downstairs gives a
+component upstairs with the same generic length. At a
+generic point this follows also by adjoining independent
+variables to an Artin local ring and localizing at the
+extended prime. Apply Lemma~\ref{cor:bezlength} to the
+resulting open in the matrix parameter space.
+\end{proof}
+
+\begin{theorem}[A bound independent of the genus]\label{cor:curveexp}
+For any smooth integral projective curve $C$ over the
+algebraically closed field and every $\delta\ge0$,
+\[
+       \mu\big(\operatorname{Hom}_{\delta}(C,Y)\big)
+                \ \le\ r^{\,2(N+1)(\delta+2)-1}.
+\]
+The subscript denotes degree with respect to $H$.
+\end{theorem}
+\begin{proof}
+The degree fixes the graph Hilbert polynomial, giving
+finite type. If the scheme is nonempty choose one point
+of each irreducible component, away from the others, and
+write $M_i$ for the pulled-back $H$ at those points.
+With $g$ the genus, take a general line bundle $A$ of
+degree $g+1+\delta$. It has $h^0(C,A)=\delta+2$ by
+Riemann--Roch and nonspeciality. Simultaneously all
+$A\otimes M_i^{-1}$ are nonspecial and globally generated.
+Indeed a general line bundle $B$ of degree $g+1$ has
+these properties. If $H^1(B(-x))\ne0$ for some $x\in C$,
+then $K_C\otimes B^{-1}(x)$ is represented by an
+effective divisor of degree $g-2$. This gives a locus
+of dimension at most $g-1$ in the Picard variety, empty
+for $g<2$. Avoiding this locus suffices. Nonspeciality
+at higher degree follows by adding a fixed effective
+divisor. Only finitely many nonempty open conditions
+on the irreducible Picard variety occur. The properties
+persist on a neighbourhood of each chosen point, by
+cohomology and base change and properness. Apply
+Lemma~\ref{cor:auxtuples}.
+\end{proof}
+
+For comparison, Feng and Hase-Liu \cite{cor:fenghl} give
+exponential bounds for compactly supported Betti numbers
+with the genus fixed. Generic multiplicity is a different
+invariant. A nonreduced point of large length still has
+total Betti number one. Here the freedom to choose an
+auxiliary bundle for a finite set of points permits the
+genus to disappear from the formula.
+

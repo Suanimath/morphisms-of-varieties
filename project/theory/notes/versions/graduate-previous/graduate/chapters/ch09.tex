@@ -1,0 +1,465 @@
+\lead{A fixed projective line and two isolated fixed points have
+the same Euler characteristic. Can we tell them apart from
+traces? We will use one formula that counts fixed simplices
+and a second that remembers the normal directions. Both work
+in every dimension. The surface calculation is a particularly
+short expansion of the second formula.}
+
+\topic{1}
+\roadmap{Why does the derivative describe a finite group action near a fixed point?}
+{Average the coordinate chart over the stabilizer, correcting
+each term by the inverse linear action. In the resulting
+coordinates the fixed scheme and the normal eigenbundles
+are explicit.}
+
+
+Let $u$ be an automorphism of order $m$ on a smooth connected
+complex projective variety $X$, and suppose $u(x)=x$. The derivative
+$A=d u_x$ satisfies $A^m=1$. Thus the tangent space has a basis of
+eigenvectors with eigenvalues among the $m$th roots of unity.
+There is a useful improvement of this first-order description.
+
+\begin{lemma}[Local linearization]\label{txt:srflocal}
+For a finite group $G$ acting holomorphically on a complex
+manifold and fixing $x$, there are holomorphic coordinates
+near $x$ in which every $g\in G$ acts by its derivative at $x$.
+\end{lemma}
+\begin{proof}
+Choose a chart $z$ valued in $T_xX$, centered at $x$ with
+$d z_x=1$. Shrink to the intersection of its translates. Put
+\[
+                w(y)=\frac1{|G|}\sum_{g\in G}
+                               (d g_x)^{-1} z(gy).
+\]
+The derivative of each summand at $x$ is the identity, so $w$
+is a chart by the inverse function theorem. In the formula for
+$w(hy)$ substitute $k=gh$ to get $w(hy)=d h_x\,w(y)$.
+\end{proof}
+
+This linearization\ix{local linearization} gives several conclusions
+at once. If $A$ is diagonal with entries $\lambda_i$, the fixed
+scheme has equations $(1-\lambda_i)w_i=0$. Thus $X^u$ is
+smooth with tangent space $\ker(A-I)$ at $x$. If the action is faithful, the stabilizer of
+$x$ acts faithfully on $T_xX$. An element with identity derivative
+would be the identity on a neighborhood and hence on $X$. The
+fixed components need not have the same dimension.
+
+On a connected component $F$ the action splits the normal
+bundle\ix{normal representation} into eigenbundles,
+\[
+                  N_{F/X}=\bigoplus_{\lambda\ne1}N_\lambda .
+\]
+Apply the projectors of Chapter~\ref{ch:8} to the bundle itself.
+Their ranks are locally constant, because the trace of a projector
+is an integer. If $F$ is a divisor and $u$ has order $m$, its one
+normal eigenvalue is primitive of order $m$. At an isolated point
+only the least common multiple of the orders of the tangent
+eigenvalues is forced to be $m$. For example $(z,w)\mapsto(iz,-w)$
+has an isolated fixed point at the origin, while its square fixes
+a line.
+
+Throughout the chapter an eigenvalue of a local coordinate means
+the multiplier in $u^*z=z\circ u$. In diagonal coordinates this
+equals the corresponding eigenvalue of $d u$. The natural pullback
+on the canonical line at a fixed point is multiplication by
+$\det(d u)$. On a tangent vector field the pullback uses the
+inverse derivative. Keeping track of this convention matters for
+orders greater than two, where complex conjugation can reverse a
+weight.
+
+\topic{2}
+\roadmap{Which traces can we read from the fixed set without knowing the normal eigenvalues?}
+{Use a triangulation on which a stable simplex is fixed
+pointwise. Cancel boundary terms in alternating traces.
+Compare powers to see where odd cohomology can obscure the
+result.}
+
+
+Define the topological Lefschetz number\ix{Lefschetz number} by
+\[
+            L(u,X)=\sum_j(-1)^j\operatorname{Tr}
+                              (u^*\mid H^j(X,\QQ)).
+\]
+The diagonal construction in Chapter~\ref{ch:3} interprets this as
+an intersection number. For finite order there is a particularly
+simple way to include positive-dimensional intersections.
+
+\begin{theorem}\label{txt:srftop}
+For a finite-order automorphism $u$ of a smooth complex
+projective variety $X$ one has $L(u,X)=e(X^u)$, where
+$e$ denotes the topological Euler characteristic.
+\end{theorem}
+\begin{proof}
+Take an equivariant triangulation for the finite cyclic action
+\cite{cor:illman} and barycentrically subdivide it. A simplex of
+the subdivision corresponds to a chain of faces of distinct
+dimensions. If $u$ carries that simplex to itself, it fixes each
+vertex, hence the entire simplex. All other simplices contribute
+zero to the trace on simplicial cochains. The fixed simplices form
+a triangulation of $X^u$.
+
+The alternating trace on a finite cochain complex is the alternating
+trace on its cohomology. Indeed, separate the cycles from the
+cochains and then the boundaries from the cycles. Each boundary
+space occurs once in its own degree and once as a quotient of
+cochains in the preceding degree. The two traces cancel. Counting
+the fixed simplices with signs now proves the formula.
+\end{proof}
+
+\begin{example}[The two generators and their square]
+For $u(z,w)=(-w,z)$ on $\PP^1\times\PP^1$, the fixed points are
+$(0,0)$ and $(\infty,\infty)$. Both have tangent weights $i,-i$.
+The square has four fixed points, all pairs drawn from
+$\{0,\infty\}$. In degrees zero and four the trace is always one.
+The traces on $H^2$ are therefore zero for $u$ and two for $u^2$.
+This recovers the action on the two ruling classes up to change of
+basis. The alternating trace of the square equals the total Betti
+number, which certifies that the square acts trivially.
+\end{example}
+
+If $H^{\rm odd}(X,\QQ)=0$, the trace test of Chapter~\ref{ch:8}
+therefore gives
+\[
+  \operatorname{ord}(u^*)=
+  \min\{a>0:e(X^{u^a})=e(X)\}.
+\]
+The finite-order hypothesis matters. The translation in
+Example~\ref{txt:translation-line} has Lefschetz number two
+but the underlying fixed set has Euler characteristic one.
+For finite order the odd groups still require care. On two elliptic curves
+$E,F$ take the involution $(-1,1)$ on $E\times F$. Both the
+surface and the union of four fixed elliptic curves have Euler
+characteristic zero, but the pullback negates $H^1(E)$.
+
+For an involution on any $X$ there is a useful way to measure
+the possible cancellation. Write $a_{\rm ev}$ and $a_{\rm odd}$
+for the dimensions of the negative eigenspaces on the total
+even and odd cohomology. Subtracting the alternating trace from
+the Euler characteristic gives
+\[
+                  e(X)-e(X^u)=2(a_{\rm ev}-a_{\rm odd}).
+\]
+On a surface duality makes $a_{\rm odd}$ twice the dimension
+of the negative eigenspace on $H^1$. Each of these latter
+dimensions is even over $\QQ$, since classes of types $(1,0)$
+and $(0,1)$ are exchanged by complex conjugation. Thus a
+calculation on one-forms, together with the two Euler
+characteristics, determines the number of negative directions
+on $H^2$. It still takes information about the intersection
+form to locate the corresponding subspace.
+
+\subsection*{A trace over a coset}
+Can fixed points detect a map to the quotient without
+recovering each individual group element?
+Let $\pi:X\to X/G$ be a finite quotient. For an automorphism $v$
+satisfying $(\pi v)^*=\pi^*$, Chapter~\ref{ch:8} gives $v^*P_G=P_G$.
+Taking alternating traces gives the coset identity\ix{coset of a subgroup}
+\[
+                   \sum_{g\in G}L(gv,X)=|G|\,e(X/G).
+\]
+In particular if $G$ acts freely and $e(X)\ne0$, the sum equals
+$e(X)$. Since the sum is nonzero, Theorem~\ref{txt:trace} gives a
+fixed point of at least one $gv$, with no order hypothesis
+on $v$. If the larger group acts freely as well,
+that element must be the identity, so $v\in G$. This proves
+uniqueness of the quotient map among these precompositions even
+though a single Euler characteristic cannot specify $G$.
+
+\topic{3}
+\roadmap{What replaces an isolated fixed-point contribution when a whole subvariety is fixed?}
+{Use the equivariant index theorem. Separate the tangent
+Todd class and the normal eigenvalues, then expand only to
+the dimension of the fixed component. We will do the
+expansion on a surface and on a threefold.}
+
+
+For a vector bundle $B$ with a chosen action $u^*B\simeq B$
+compatible with the order of $u$, the holomorphic Lefschetz
+number\ix{holomorphic Lefschetz formula} is
+\[
+               L(u,B)=\sum_j(-1)^j
+                         \operatorname{Tr}(u^*\mid H^j(X,B)).
+\]
+The choice affects the answer. Multiplying the bundle action by
+an $m$th root of unity multiplies the index by that same number.
+For the structure sheaf and the canonical bundle we take the
+natural actions.
+
+We use the following form of the equivariant index theorem
+\cite[Theorem~4.6]{srf:AS}. On a fixed component $F$ write
+$B|_F=\bigoplus_\mu B_\mu$ for the bundle weight decomposition.
+Let $x_{\lambda,j}$ be the formal Chern roots of $N_\lambda$.
+Then
+\[
+ L(u,B)=\sum_{F\subset X^u}
+         \int_F \frac{\operatorname{td}(T_F)
+                    \sum_\mu\mu\,\operatorname{ch}(B_\mu)}
+                   {\displaystyle\prod_{\lambda,j}
+                                (1-\lambda e^{-x_{\lambda,j}})} .
+\]
+Here the sum ranges over connected components. The Todd
+class\ix{Todd class} contributes $x/(1-e^{-x})$ per tangent
+Chern root. The denominator is the weighted Chern character of
+the alternating exterior algebra of the conormal bundle. A
+normal direction with first Chern class $x$ gives a conormal
+line with first Chern class $-x$, and the pullback of its defining coordinate has weight
+$\lambda$. Each denominator has nonzero constant term, so one
+only has to expand up to degree $\dim F$ in the roots. For
+$u=1$ the single component is $X$ and the theorem reduces to
+Hirzebruch--Riemann--Roch.
+
+At an isolated fixed point with tangent eigenvalues
+$\lambda_1,\ldots,\lambda_n$, the contribution is
+\[
+               \frac{\operatorname{Tr}(u^*\mid B_x)}
+                         {\prod_j(1-\lambda_j)} .
+\]
+There is no absolute value in this formula. One must retain
+the eigenvalues of the chosen generator. On a curve a fixed
+point of multiplier $i$ contributes $(1+i)/2$ to the index of
+$\cO$. This is one way that the two inverse generators of a
+cyclic group can be distinguished.
+
+\subsection*{A fixed curve on a surface}
+Which terms survive integration over a curve? On a surface
+let $C$ be a fixed curve of genus $g$, with normal
+weight $\lambda$, and let $B$ be a line bundle of weight $\mu$
+on $C$. Put $x=c_1(N_{C/X})$. The three expansions needed are
+\[
+ \begin{split}
+ \operatorname{td}(T_C)&=1+\tfrac12c_1(T_C),\\
+ \operatorname{ch}(B|_C)&=1+c_1(B|_C),\\
+ (1-\lambda e^{-x})^{-1}
+     &=\frac{1}{1-\lambda}-\frac{\lambda x}{(1-\lambda)^2}.
+ \end{split}
+\]
+All products of two positive-degree terms vanish on $C$.
+Since $\int_C x=C^2$, the contribution is
+\begin{equation}\label{txt:srfcurveindex}
+       \mu\left(\frac{B\cdot C+1-g}{1-\lambda}
+                         -\frac{\lambda C^2}{(1-\lambda)^2}\right).
+\end{equation}
+
+\begin{example}[A check by counting monomials]
+Let $u$ negate $X_0$ in homogeneous coordinates on $\PP^2$,
+and give $\cO(k)$ its action by substitution, $k\ge0$.
+The fixed line has square one, normal weight $-1$, and bundle
+weight one. The remaining point $[1:0:0]$ has tangent weights
+$-1,-1$ and bundle weight $(-1)^k$. Thus
+\[
+      L(u,\cO(k))=\frac{k+1}{2}+\frac14+\frac{(-1)^k}{4}.
+\]
+Higher cohomology vanishes. The monomials containing $X_0^a$
+with exact exponent $a$ are $k-a+1$ in number and have
+weight $(-1)^a$. Pairing successive terms gives the same
+sum $\lfloor k/2\rfloor+1$. In particular the self-intersection
+term in \eqref{txt:srfcurveindex} is necessary even for $k=0$.
+\end{example}
+
+\subsection*{A fixed surface on a threefold}
+Does the same computation require a new fixed point theorem?
+Let an involution of a smooth projective threefold fix a surface
+$D$ pointwise, with normal eigenvalue $-1$. Write
+$x=c_1(N_{D/X})$ and $c_i=c_i(T_D)$. For the structure sheaf,
+the two factors, through codimension two, are
+\[
+ \operatorname{td}(T_D)=1+\frac{c_1}{2}+
+                 \frac{c_1^2+c_2}{12},\qquad
+ \frac{1}{1+e^{-x}}=\frac12+\frac{x}{4}.
+\]
+There is no $x^2$ term, since replacing $x$ by $-x$ changes
+the second function to one minus itself. Taking the part of
+codimension two gives the contribution
+\[
+ \frac12\chi(\cO_D)+\frac18\int_D x\,c_1(T_D).
+\]
+Here the geometry of the fixed component enters through its
+holomorphic Euler characteristic and a normal intersection.
+
+For a check, negate one coordinate of $\PP^3$. The fixed plane
+has $x=h$, $c_1=3h$, and $\chi(\cO_D)=1$, so it contributes
+$7/8$. The remaining point has three eigenvalues $-1$ and
+contributes $1/8$. The sum is one, as required by the
+cohomology of $\cO_{\PP^3}$. The increase in dimension has
+changed the expansion of the Todd class. The formula itself
+has stayed the same.
+
+\topic{4}
+\roadmap{Which constraints on a surface involution survive when the geometric genus and irregularity are arbitrary?}
+{Apply the topological formula and the holomorphic formula to
+the same fixed locus. Adjunction eliminates the genera of the
+fixed curves. The degree-one traces cancel, leaving a condition
+on the middle cohomology.}
+
+
+Write $K=K_X$ on a smooth projective surface. The natural action
+on $mK$ makes the fixed point and fixed curve calculations quite
+explicit. A point with tangent weights $\alpha,\beta$ contributes
+\begin{equation}\label{txt:srfptindex}
+                \frac{(\alpha\beta)^m}{(1-\alpha)(1-\beta)} .
+\end{equation}
+For a fixed curve in \eqref{txt:srfcurveindex} insert $B=mK$
+and $\mu=\lambda^m$. Indeed the tangential derivative along the
+fixed curve is the identity. For a minimal surface of general
+type and $m\ge2$, the vanishing theorem for a big and nef divisor
+applied to $(m-1)K$ gives $H^j(X,mK)=0$ for $j>0$. Thus the
+equivariant index\ix{equivariant index} computes an actual
+character on pluricanonical sections.
+
+\begin{proposition}[An involution on a surface]\label{txt:srfinvol}
+Let $s$ be a nonidentity involution of a smooth complex
+projective surface $X$. Write $R$ for the sum of its fixed
+curves, $b$ for the number of isolated fixed points and
+$t_K$ for the trace of $s^*$ on $H^0(X,K_X)$.
+Then
+\[
+              4L(s,\cO_X)=b-KR,\qquad
+              L(s,X)=b-KR-R^2 .
+\]
+In particular, without restrictions on $p_g,q$ or $K^2$,
+\[
+       \operatorname{Tr}(s^*\mid H^2(X,\QQ))=2+4t_K-R^2 .
+\]
+If $X$ is minimal of general type with
+$p_g=h^0(K)=0$ and $q=h^1(\cO_X)=0$, then
+\[
+ \begin{split}
+ b&=4+KR,\\
+ \operatorname{Tr}(s^*\mid H^2(X,\QQ))&=2-R^2,\\
+ \operatorname{Tr}(s^*\mid H^0(X,2K))&=1+KR .
+ \end{split}
+\]
+\end{proposition}
+\begin{proof}
+At an isolated point both tangent eigenvalues are $-1$, giving
+$1/4$ for every $mK$. At a fixed curve $C$ its normal weight
+is $-1$. Adjunction gives $2g-2=KC+C^2$, so the corresponding
+contribution simplifies to
+\[
+                         (-1)^m\frac{(2m-1)KC}{4}.
+\]
+Set $m=0$ for the first assertion. For the topological trace,
+sum $e(C)=-KC-C^2$ over the disjoint curves and add $b$.
+Put $t=\operatorname{Tr}(s^*\mid H^1(X,\cO_X))$. The
+eigenvalues are real signs. By Hodge symmetry and Serre
+duality $L(s,\cO_X)=1-t+t_K$. By Hodge symmetry and Poincaré
+duality both $H^1$ and $H^3$ have trace $2t$. Thus
+\[
+\begin{aligned}
+ \operatorname{Tr}(s^*\mid H^2(X,\QQ))
+    &=L(s,X)-2+4t\\
+    &=4(1-t+t_K)-R^2-2+4t .
+\end{aligned}
+\]
+The two occurrences of $t$ cancel.
+
+If $p_g=q=0$, then $t_K=t=0$ and $b=4+KR$. Finally set
+$m=2$. The isolated points contribute $b/4$ and the curves
+contribute $3KR/4$. Vanishing on a minimal surface of
+general type gives the asserted trace on sections.
+\end{proof}
+
+In particular, a cohomologically trivial involution on
+\emph{any} smooth projective surface satisfies
+\[
+               R^2=2+4p_g-b_2(X).
+\]
+Here we used that a trivial operator on $H^2$ also fixes every
+holomorphic two-form. This equality is a necessary condition.
+An involution can change the one-forms even if its action in
+degree two is known.
+
+\begin{example}[Averaging over the generators]\label{txt:srfprimitive}
+Suppose $p_g=q=0$ and $u$ has order $r>1$ with only isolated
+fixed points. Suppose also that every tangent determinant at
+such a point equals one. This occurs, for example, at the
+cyclic quotient points studied in Chapter~\ref{ch:10}.
+Write $N$ for the number of points. At each point the two
+weights are reciprocal primitive $r$th roots, by
+Lemma~\ref{txt:srflocal}. The particular primitive root may
+vary from point to point. Nevertheless $N$ is determined by
+$r$ alone.
+
+Indeed each generator fixes the same points and has structure
+sheaf index one. Average these identities over the
+$\varphi(r)$ generators. At any one point this runs through
+all primitive roots, independently of the starting weight.
+Writing $\zeta=\exp(2\pi i/r)$ we get
+\[
+   1=\frac{N}{\varphi(r)}
+    \sum_{\substack{1\le a<r\\(a,r)=1}}
+               \frac1{(1-\zeta^a)(1-\zeta^{-a})}.
+\]
+For a numerical evaluation first allow all $1\le a<r$.
+Put $P(t)=1+t+\cdots+t^{r-1}$. Its logarithmic derivative
+is $\sum_a(t-\zeta^a)^{-1}$ over this larger range.
+Since $1/((1-z)(1-z^{-1}))=1/(1-z)-1/(1-z)^2$, the
+unrestricted sum equals
+\[
+       \frac{P'(1)}{P(1)}+\frac{P''(1)}{P(1)}
+             -\left(\frac{P'(1)}{P(1)}\right)^2
+                         =\frac{r^2-1}{12}.
+\]
+Separate the roots according to their exact orders dividing
+$r$. Inclusion and exclusion over the prime divisors subtracts
+the nonprimitive ones. The constant term cancels, leaving
+$r^2\prod_{p\mid r}(1-p^{-2})/12$ for the primitive sum.
+Consequently
+\[
+                     N=\frac{12}{r\prod_{p\mid r}(1+1/p)}.
+\]
+For $r=2,3,4,5,6$ this gives respectively $4,3,2,2,1$.
+At $r=7$ the answer would be $3/2$, which is impossible.
+Even an integer answer may be ruled out by returning to one
+generator. For instance at $r=8$ the average predicts one
+point. A single local contribution equal to one requires
+$2-2\cos(2\pi a/r)=1$, so the primitive root would have
+order six. The averaging calculation supplies necessary
+conditions, and the individual traces retain additional
+information.
+\end{example}
+
+\begin{example}[A quintic with an involution]\label{txt:srfquintic}
+On the Fermat quintic surface $\sum_{j=0}^3 X_j^5=0$ interchange
+$X_0$ and $X_1$. The fixed plane cuts a smooth plane quintic
+$C$ of genus six. The remaining fixed point is $[1:-1:0:0]$.
+Here $K$ is the hyperplane class and $KC=C^2=5$. We get
+\[
+                 L(s,\cO_X)=-1,\qquad L(s,2K)=4 .
+\]
+One can read the first number directly on holomorphic forms.
+By adjunction, canonical forms are residues of rational
+three-forms with a linear numerator and the quintic as
+denominator. Interchanging the coordinates changes the sign
+of the ambient volume form. The trace on the space of linear
+polynomials is two, so the canonical trace is $-2$.
+Serre duality gives $1-2=-1$. On quadrics the sign has
+squared to one. In a diagonal basis three of the four linear
+coordinates have sign $+1$ and one has sign $-1$. Among the
+ten quadratic monomials exactly three have negative sign.
+Their trace is $7-3=4$, as predicted.
+\end{example}
+
+\begin{problems}
+\item\label{problem:9.1} Let $u$ have order six and tangent weights $(-1,\zeta_3)$
+at a fixed point. Describe the local fixed loci of $u,u^2,u^3$.
+Which subgroups act by reflections?
+\item\label{problem:9.2} On a smooth curve of genus $g$ use a nonidentity involution
+with quotient of genus $h$ to recover the number of fixed points
+from the trace on $H^1$. Compare with Riemann--Hurwitz.
+\item\worked{9.3} For $p_g=q=0$ as in Proposition~\ref{txt:srfinvol}, compute
+the traces on $H^0(mK)$ for all $m\ge2$. Prove that $KR\le K^2$
+using only $m=2$.
+\item\label{problem:9.4} In Example~\ref{txt:srfquintic} compute $e(X^s)$ and the trace
+on $H^2(X,\QQ)$. Determine the trace on the primitive $(1,1)$
+part by removing the hyperplane class and both extreme Hodge pieces.
+\end{problems}
+\hint{3}{The trace is $1+(1+(-1)^m(2m-1))KR/4$.
+Riemann--Roch and vanishing give $h^0(2K)=1+K^2$.
+An involution has trace at most its representation dimension.}
+\reading{The general fixed component formula is a major input
+from the index theorem of Atiyah and Singer \cite{srf:AS}.
+For equivariant triangulations see \cite{cor:illman}. The
+involution calculations here will be applied in Chapter~\ref{ch:13}.
+For cyclic and noncyclic actions without fixed divisors compare
+\supp{srf:table}.}

@@ -1,0 +1,172 @@
+\section{Uniformly regular maps from a fixed open surface}
+\label{cor:elliptic}
+For a projective target of arbitrary dimension, the entire
+generic comparison in ranks one and two has an elementary
+description in terms of forms on smooth models. We use it to
+distinguish two kinds of unboundedness. One may need to keep
+changing the source. In favourable cases one affine source
+supports infinitely many surjections.
+
+\begin{proposition}[The generic comparison in dimension two]
+\label{cor:gen2}
+Let $Y$ be any integral projective variety. For rational maps
+from a smooth projective surface $M$ to $Y$, resolve a pair on
+a common smooth model. The following are equivalent.
+\begin{enumerate}
+\item The maps give the same pullback into
+$H^*_{\rm gen}(\mathbb C(M))$.
+\item On the resolving model their actions agree on $P^1(Y)$
+and on $D^2(Y)=P^2(Y)^{2,0}$.
+\end{enumerate}
+For a collection of morphisms already regular on $M$, the second
+condition gives equality on a single smooth affine surface mapping
+surjectively and quasi-finitely to $M$ of degree three, regardless
+of the size of the collection.
+\end{proposition}
+\begin{proof}
+Degree one injects on restriction to a dense open, and
+holomorphic two-forms do as well by the logarithmic argument in
+Proposition~\ref{cor:opentop}. Conversely on the common resolution
+the difference in degree two has image a rational Hodge structure
+of type $(1,1)$, since pullback factors through $P$ and the two
+extreme types agree. By the Lefschetz $(1,1)$ theorem this
+difference is algebraic and vanishes on a dense open. In degrees
+three and four every class on a smooth projective surface vanishes
+generically, by hard Lefschetz for an ample divisor which becomes
+trivial on an open. This proves the equivalence. Apply
+Theorem~\ref{cor:kill} to the entire collection for the final
+statement.
+\end{proof}
+
+\subsection{Translations with prescribed contact}
+
+\begin{lemma}[One model for all powers]\label{cor:formaltranslate}
+Let $K$ be the function field of a smooth complex projective curve
+and let $E/K$ be a smooth geometrically integral genus-one curve.
+Given finitely many rational maps from a projective surface model
+of $E$ to projective varieties, there is a finite extension $K'/K$
+and a smooth projective surface model of $E_{K'}$ on which
+\begin{enumerate}
+\item the indicated rational maps all become morphisms, and
+\item translation by some nontorsion point of the Jacobian over
+$K'$ is a regular automorphism.
+\end{enumerate}
+In particular the entire orbit of each indicated map under this
+translation consists of morphisms on the same model.
+\end{lemma}
+\begin{proof}
+After a finite extension acquire an origin and semistable
+reduction and take the relatively minimal regular elliptic surface
+$S\to B$. In characteristic zero one may take ramification indices
+divisible by twelve at the additive fibres, using the Kodaira
+base change table \cite[Section 5.2]{cor:ss}. Such a cover is
+obtained for instance by taking the twelfth root of a rational
+function with valuation one at the finitely many prescribed points.
+Resolve the indicated maps on $S$ by a finite sequence of $h$
+point blowups. Mark the images in $B$ of all the centres, all
+singular fibre values, and at least one point in total.
+
+Choose a short Weierstrass equation
+$y^2=x^3+A x+B_0$ over $\mathbb C(B)$. By weak approximation
+choose a rational value $x=x_0$ with poles of sufficiently high
+even order at all marked points. In the local minimal short
+Weierstrass equations the $x$-coordinates differ by squares of
+scaling factors, so these orders may be required to be $2m_b$
+with every $m_b>h+1$. The right hand side is nonzero, with
+even valuation $-6m_b$ in those local equations. It is a square
+in the completed local field, since the residue field is
+$\mathbb C$. Adjoin its square root to the function field, if
+necessary, and write $B'\to B$ for the resulting smooth curve
+cover. It is unramified at the marked points. The new point $P$
+has formal parameter $-x/y$ of order $m_b$ at every point above
+$b$. In particular it is nontorsion: in characteristic zero
+multiplication by a nonzero integer in the formal group preserves
+the positive order of a nonzero parameter.
+
+The base changed surface is regular and relatively minimal,
+since the base change is unramified at singular fibres and is
+smooth after pullback over the remaining smooth locus.
+Translation extends to an automorphism by minimality
+\cite[Section 7.6]{cor:ss}. Its restriction to the relative
+smooth locus is the group translation on the N\'eron model
+\cite[Theorem 1.1]{cor:lt}. Near a marked value, let $t$ be a
+local parameter on $B'$. The translation is the identity modulo
+$t^{m_b}$ on this smooth locus. It is the identity on the
+entire thickened fibre modulo $t^{m_b}$. Indeed that thickening
+is Cartier in a smooth surface and has no embedded associated
+points. The relative smooth locus contains every generic point
+of the reduced semistable fibre, so is schematically dense in
+the thickening.
+
+All the point blowups above the marked values can now be made
+equivariantly on the base change. To verify this, an automorphism
+of a smooth surface equal to the identity modulo the $k$th power
+of the maximal ideal at a point, $k\ge2$, fixes that point and
+lifts to the blowup. On a chart $x,u=y/x$ the changes in the
+coordinates are divisible respectively by $x^k$ and $x^{k-1}$,
+since the new $x$ is $x$ times a unit congruent to one modulo
+$x^{k-1}$. The other chart gives the same estimate. Thus at
+every point above the centre at most one order of contact is
+lost. Initially the congruence modulo $t^{m_b}$ implies the
+required maximal-ideal congruences. Since $m_b>h+1$, all centres
+including the infinitely near ones are fixed at their respective
+steps. The pulled back resolution therefore carries the
+automorphism, as required.
+\end{proof}
+
+\begin{theorem}[A fixed affine source with infinitely many maps]
+\label{cor:infinitesurjections}
+Let $Y$ be integral projective, and suppose a surface $Z\subset Y$
+is covered by a one-parameter algebraic family of curves of
+geometric genus one, with dominant generically finite evaluation
+onto $Z$. Suppose the induced map from a general normalized curve
+to $Y$ is zero on the pullback of $P^1(Y)$. Then there exist a
+smooth integral affine surface $U$ and infinitely many distinct
+morphisms $U\to Y$, all with image exactly $Z$ and identical
+ordinary rational pullback. The hypothesis in degree one is
+automatic if the elliptic curves have nonconstant $j$-invariant.
+\end{theorem}
+\begin{proof}
+Take the normalized generic curve and apply
+Lemma~\ref{cor:formaltranslate} to the evaluation map.
+We obtain a smooth projective surface $M$, a surjection
+$v:M\to Z$ and a regular automorphism $\tau$ of infinite order
+over the base. The maps $v\tau^i$ are distinct. Otherwise a
+nontrivial power of $\tau$ acts as a deck transformation of the
+generically finite map $v$, whose deck group is finite by the
+field degree.
+
+Any induced holomorphic two-form on $M$ is invariant under
+$\tau$. On a smooth elliptic fibre it is a relative one-form
+times the base differential and the relative one-form is
+translation invariant. This dense-open equality suffices.
+The holomorphic one-forms from $Y$ vanish on the general
+fibres by hypothesis, so they are pullbacks from the base over
+the smooth locus. Indeed in the relative cotangent sequence
+they lie in the base line, and functions along the proper
+connected fibres are constant. This proves invariance in
+degree one also, using complex conjugation. Apply
+Proposition~\ref{cor:gen2} to the composites to $Y$. Surjectivity
+onto $Z$ is preserved by the affine cover.
+
+If the hypothesis on $P^1(Y)$ fails, then general elliptic
+fibres map nontrivially to the fixed Albanese variety of $M$.
+They are isogenous to elliptic subvarieties of this abelian
+variety. There are only countably many such subvarieties,
+by their rational homology subspaces, and each isogeny class
+is countable. Thus a nonconstant algebraic $j$-function cannot
+occur in this case.
+\end{proof}
+
+\begin{corollary}\label{cor:k3strong}
+For every smooth projective complex K3 surface $Y$, one smooth
+affine surface admits infinitely many distinct \emph{surjections}
+onto $Y$ inducing one and the same rational pullback. This
+strengthens Corollary~\ref{cor:openk3}. The same statement holds
+for any projective target admitting such a covering family with
+nonconstant $j$ and dimension two.
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem A and its genus-one corollary]{cor:cg} and
+Theorem~\ref{cor:infinitesurjections}.
+\end{proof}

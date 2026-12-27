@@ -1,0 +1,1353 @@
+% Suggested replacement for the vanishing portion of st:globalres.
+% Keep the earlier residue calculation, the restriction and duality argument,
+% and the proof of st:kernel after changing its numerical hypothesis.
+% New bibliography keys are given in the audit.
+
+\begin{lemma}[A uniform cotangent vanishing]\label{st:eleven}
+Let $\pi:S\to W$ be the canonical contraction of a smooth minimal
+complex projective surface of general type. Write $B=K_W$,
+$k=B^2$, and $\mathcal F=\pi_*\Omega^1_S$. Then
+\[
+          H^i(W,\mathcal F(tB))=0
+          \qquad(i=1,2,\ t\ge12).
+\]
+\end{lemma}
+\begin{proof}
+Set $r=t-1$. We will use sections of different multiples of $B$
+in the same calculation. This lets three low degrees control
+the relations involving a section of higher degree.
+
+\emph{Evaluation and differentials.}
+Write $V_e=H^0(W,eB)$ and choose the set $J$ of degrees from
+the following table. The third column gives the degrees of
+three sections with no common zero. The final column gives the
+degrees of three columns of a matrix that are independent at
+the generic point.
+\[
+\begin{array}{c|c|c|c}
+ \text{case}&J&\text{no common zero}&\text{independent}\\ \hline
+ k\ge3&2,3&3,3,3&2,2,2\\
+ k=2,\ p_g=0&2,3,4&2,4,4&2,2,2\\
+ k=2,\ p_g>0&1,2,4&2,2,2&1,2,2\\
+ k=1,\ p_g\ge2&1,2,5&2,2,2&1,1,2\\
+ k=1,\ p_g=1&1,2,3,4&2,2,2&1,2,2\\
+ k=1,\ p_g=0&2,3,5&2,2,5&2,2,3
+\end{array}
+\]
+Use one column for each element of a basis of each $V_e$.
+A column $s$ of degree $e$ defines the map $es$ from
+$\mathcal O_W(-eB)$ to $\mathcal O_W$. Let $\mathcal P$ be the
+kernel of their sum,
+\[
+   0\longrightarrow\mathcal P\longrightarrow
+       \bigoplus_{e\in J} V_e\otimes\mathcal O_W(-eB)
+       \xrightarrow{(es)}\mathcal O_W\longrightarrow0 .
+\]
+The third column of the table ensures surjectivity. We use the
+base point freeness of $|2B|$ for $p_g>0$ and the generic
+finiteness of the bicanonical map unless $(k,p_g)=(1,0)$
+\cite[Theorems~2.4 and~3.1]{st:ml-xiao}. The systems $|aB|$
+for $a=a(k)$ are free and embed the smooth locus, as proved in
+Section~\ref{st:pluricanonical}. In the second row take a
+nonzero bicanonical section and two general sections of $4B$.
+We justify the last row below.
+
+On $U=W_{\mathrm{reg}}$ use the three entries in the column
+\[
+                         j(s)=(es,ds)
+\]
+in a local frame of $B$. For a change of coefficients
+$s\mapsto h^e s$, the column becomes
+$h^e(es,ds+es\,dh/h)$. Thus on the kernel of the top row,
+summing the differential entries gives a well-defined map
+$\mathcal P|_U\to\Omega^1_U$. The same construction on $S$
+using the pulled-back sections gives by adjunction a map
+\[
+                      \mathcal P\longrightarrow\mathcal F.
+\]
+Denote its kernel by $\mathcal I$. Its cokernel has finite
+support. Indeed at any point of $U$ the columns from a system
+embedding $U$ have rank three, by taking differentials of
+ratios with a section nonzero there.
+
+In the fifth row the embedding system $|5B|$ is absent. We
+check that its columns lie in the span of the chosen ones.
+Here $h^0(2B)=\chi(\mathcal O_S)+1=3$, since the bicanonical
+image is a surface and $p_g=1$. Thus $q=0$. Let $D$ be the
+unique canonical divisor on $W$. It is integral because $B$
+is ample Cartier, $BD=1$, and $D$ is Cartier on the
+Cohen--Macaulay surface $W$. For $e=1,2,3,5$, restriction
+$V_e\to H^0(D,eB)$ is surjective by $q=0$, duality and
+vanishing. The dimensions on $D$ are respectively $0,2,2,4$
+by Riemann--Roch on $S$. The two sections of $2B|_D$
+generate it. The pencil trick makes
+\[
+      H^0(D,2B)\otimes H^0(D,3B)\longrightarrow H^0(D,5B)
+\]
+an isomorphism, since the kernel is $H^0(D,B)=0$. Lifting
+and taking the kernel of restriction gives
+$V_5=V_2V_3+V_1V_4$. Now $j(su)=s j(u)+u j(s)$, as required.
+
+For the independence assertion use the generic rank three of
+the bicanonical columns in the first five rows. A nonzero
+canonical column can be completed to a basis with two such
+columns. Two independent canonical sections have independent
+columns at the generic point, since their ratio is nonconstant
+and the characteristic is zero. They can be completed with one
+bicanonical column.
+
+\emph{The bicanonical pencil when $k=1$ and $p_g=0$.}
+Here $\chi=1$ and $q=0$. No moving pencil on $S$ can have
+moving part $M$ of $K_S$-degree one. Indeed $M^2\ge0$, parity
+and the index theorem force $M^2=1$ and $M\equiv K_S$.
+Then $2M-K_S$ is nef and big, so vanishing and Riemann--Roch
+give $h^0(2M)=2$, whereas the three products of two independent
+sections are independent. Consequently the bicanonical pencil
+has no fixed divisor on $W$. Otherwise its moving part on $S$
+would have canonical degree one. This proves the third entry
+of the last row, since a section of $5B$ can avoid its finite
+base locus. The pencil also has connected general fibre after
+resolution. Indeed the intermediate curve in its Stein
+factorization has genus zero by $q=0$. If the degree of that
+curve over the pencil were greater than one, the moving fibre
+pushed down to $S$ would again have canonical degree one.
+
+Choose a basis $x,y$ of $V_2$ and put
+\[
+       D(u)=\det(j(x),j(y),j(u)),\qquad u\in V_3 .
+\]
+We claim that this linear map into $V_8$ has rank at least
+three. At the generic point, $D(u)=0$ for $u\ne0$ means
+\[
+                   d(y/x)\wedge d(u^2/x^3)=0.
+\]
+Thus $u^2/x^3$ is algebraic over $\mathbb C(y/x)$. This
+subfield is algebraically closed in $\mathbb C(W)$ by the
+connectedness just proved and characteristic zero. If the
+kernel contained independent $u,v$, then $u/v$ would also
+belong to $\mathbb C(y/x)$ and be nonconstant. At a zero on
+the base, its pullback has zero divisor containing the entire
+corresponding member of $|2B|$, with multiplicities. This can
+be checked at the generic point of each component since the
+pencil has no fixed divisor on $W$. As $v$ is regular as a
+section, the divisor of $u$ contains that member. Division
+gives a nonzero section of $B$ by normality, contrary to
+$p_g=0$. Hence the kernel has dimension at most one. We have
+$\dim V_3=4$, proving the claim.
+
+\emph{Relations and their degrees.}
+For three sections of degrees $e_1,e_2,e_3$, the determinant
+of their columns on $U$ is a section of
+$(1+e_1+e_2+e_3)B$, by the change of frame above and
+$K_U=B|_U$. It extends to $W$ by normality. For a fourth
+column, the signed maximal minors give a relation $R$ which
+is a global section of
+\[
+                   \mathcal I\bigl((1+\textstyle\sum_{i=1}^4 e_i)B\bigr).
+\]
+The equations hold first on $U$, and then everywhere by
+torsion freeness of $\mathcal F$ and $\mathcal O_W$.
+The relations formed from one independent triple and each
+of the remaining columns span $\mathcal I$ generically.
+
+To prove $H^2(W,\mathcal I(tB))=0$, Serre duality on the
+Gorenstein surface $W$ reduces us to an arbitrary map
+$\alpha:\mathcal I\to\mathcal O_W(-rB)$. It satisfies
+\[
+                    \alpha(R)\in V_{1+\sum e_i-r}
+\]
+with $V_j=0$ for $j<0$. The independent triples in the table
+give strictly negative indices in rows one, three, four and
+five. In row two, the triple of bicanonical columns suffices
+for $r\ge12$. For $r=11$, all relations with a fourth
+column of degree three still have zero image. A tricanonical
+column can replace one of the three bicanonical columns to
+form a new independent triple. With this new triple, the
+relations with a fourth column of degree four have image
+in $V_1=0$. Together these relations span the kernel at the
+generic point.
+
+In the final row first consider the relations on columns of
+degrees two and three. Those for $x,y,u,v$ with $u,v\in V_3$
+have image zero if $r>11$. For $r=11$ the images are
+constants $c(u,v)$, alternating and bilinear in $u,v$.
+The relations themselves satisfy the identity which gives
+\[
+           D(u)c(v,w)-D(v)c(u,w)+D(w)c(u,v)=0 .
+\]
+Indeed, after taking the quotient by the two independent
+columns $j(x),j(y)$, the last two coefficients of the relation
+for $u,v$ are $D(v),-D(u)$ up to a common sign. The three
+terms cancel on all columns other than $x,y$, so also on
+$x,y$ by independence. Since $D$ has rank at least three,
+$c=0$. For instance, applying linear functionals to $D$
+gives at least three independent linear forms $\ell$ with
+$\ell\wedge c=0$. A two-form divisible by each of three
+independent linear forms is zero.
+
+Thus $\alpha$ vanishes on all relations among the lower
+columns. Fix now a column $z$ of degree five. In a
+trivialization at the generic point, the images of the
+relations on $x,y,u,z$ are a single rational multiple of
+$D(u)$ independent of $u$. Indeed the coefficient of $z$ is
+$\pm D(u)$, and eliminating that coefficient between any
+two relations leaves a relation among the lower columns.
+But these images belong to $V_{13-r}$, of dimension at most
+two for $r\ge11$. A nonzero rational multiple would preserve
+the rank of the space of determinants, at least three. This
+is impossible. Hence $\alpha=0$ also in the last row.
+
+\emph{Cohomology.}
+Positive multiples $jB$ with $j\ge2$ have vanishing higher
+cohomology by pullback to $S$ and Kawamata--Viehweg vanishing.
+The three sections with no common zero in the table have total
+degree at most ten. Their Koszul complex twisted by $tB$
+therefore gives surjectivity of
+\[
+          \bigoplus_{e\in J}V_e\otimes V_{t-e}\longrightarrow V_t
+\]
+for $t\ge12$. The nonzero scalars $e$ do not affect the image.
+The evaluation sequence gives $H^i(W,\mathcal P(tB))=0$ for
+$i=1,2$. The just-proved vanishing of $H^2(W,\mathcal I(tB))$
+gives the two vanishings for the image of $\mathcal P(tB)$.
+The remaining cokernel has finite support, proving the lemma.
+\end{proof}
+
+% Suggested insertion after st:kernel, replacing the sentence on
+% non-optimality of the LOCAL bound. This example does not on its own
+% prove a global upper bound.
+\begin{example}[All ten smaller multiples]\label{st:tenth}
+The bound $r\ge11$ for the description of the period kernel
+is uniform and sharp, even when $K$ is ample. For each
+$1\le r\le10$ there is a smooth connected curve belonging
+to $|rK|$ on infinitely many nonisomorphic surfaces.
+We first treat $r=10$.
+
+Use the classical degree-ten model of a Horikawa surface
+\cite[Proposition~2.3]{st:horikawa}. More explicitly, put
+\[
+ P=\mathbb P(1,1,2,5),\qquad F=x^{10}+y^{10}+z^5+w^2 .
+\]
+The affine cone of $F=0$ is smooth away from its vertex and
+the hypersurface misses the two singular coordinate points
+of $P$. Choose a general independent weighted form $G$ of
+degree ten. The members $S_b=(F+bG=0)$ for $b$ in an open
+neighbourhood of zero are smooth and avoid the same points.
+Weighted adjunction gives $K_{S_b}=\mathcal O_{S_b}(1)$,
+ample with square one. The common curve $C=(F=G=0)$ is smooth
+by Bertini since $\mathcal O_P(10)$ is generated. It is
+connected by vanishing and belongs to $|10K_{S_b}|$ on every
+member. It has genus $56$.
+
+An isomorphism $S_b\to S_{b'}$ inducing the identity of $C$
+forces $b=b'$. Indeed the canonical ring is
+$\mathbb C[x,y,z,w]/(F+bG)$ with the indicated weights.
+For this description take sections in the hypersurface
+sequence. The intermediate cohomology of the twists on $P$
+vanishes by the usual localization complex of the polynomial
+ring in four variables. The same argument works over the
+dual numbers. In degrees $e<10$, restriction from $S_b$ to
+$C$ is injective since the kernel consists of sections of
+$(e-10)K_{S_b}$. The two restrictions of the canonical
+bundle to $C$ are both $\mathcal O_C(1)$, and an
+identification over the identity of $C$ differs from this
+one by a scalar $\lambda$. It follows that in degrees
+$1,2,5$ the induced maps multiply the coordinates by
+$\lambda,\lambda^2,\lambda^5$, respectively. These degrees
+generate the ring. Thus the degree-ten relation on either
+side must span the same line, giving $b=b'$.
+
+Since $\operatorname{Aut}(C)$ is finite, there are only
+finitely many parameters giving any one isomorphism class
+of pairs. Over $\mathbb C[\varepsilon]/(\varepsilon^2)$
+the deformation $b=\varepsilon$ keeps $C$ constant. A
+trivialization reducing to the identity would restrict to
+the identity on $C$, because $H^0(C,T_C)=0$. The same
+graded-ring calculation with $\lambda$ a unit would then
+give $\varepsilon=0$. Thus the period kernel is nonzero
+although there are no exceptional curves.
+
+We check the stronger assertion about the underlying surfaces.
+Every isomorphism induces a graded isomorphism of canonical
+rings. This lifts to a graded automorphism of the polynomial
+ring, since the generators have degrees less than ten and
+the lifted inverse composes to the identity in those degrees.
+Thus the two equations are in the same orbit up to scalar.
+The degree-preserving polynomial automorphisms form an
+algebraic group, given by invertible linear changes in each
+weight and additions of forms in the lower weights. Over
+$\mathbb C$ its orbits are smooth and their tangent spaces
+are the images of the infinitesimal actions. For an equation
+$Q$, the orbit tangent space is the degree-ten part of the
+Jacobian ideal of $Q$, since the infinitesimal changes of
+each variable are arbitrary forms of its weight. Scalars
+are already included by the weighted Euler identity.
+
+At $F$ this ideal is $(x^9,y^9,z^4,w)$ and does not contain
+$x^5y^5$. Thus a general $G$ has nonzero class in the quotient.
+For $Q=F+bG$ near zero the partial derivatives form a regular
+sequence, as the cones stay smooth away from their vertices.
+Their quotient has constant Hilbert series by the Koszul
+resolution. Hence after shrinking the parameter open,
+$G$ stays outside the tangent space to the orbit at every
+$F+bG$. An orbit meeting this open line infinitely often
+would contain a nonempty open part of it by constructibility,
+contradicting the tangent calculation. Thus even after
+forgetting the curve each isomorphism class occurs only
+finitely often.
+
+For each $1\le r<10$ choose general weighted forms $U,V$
+of degrees $r,10-r$ and take $G=UV$. The fixed curve is
+now $C=(F=U=0)$. It is a member of $|rK|$ on every surface
+of the pencil in the smooth parameter open. It is smooth
+by Bertini away from $x=y=0$. On $S_0$ that locus is a
+single point with $z,w$ both nonzero, and $x,y$ in a local
+frame are regular parameters. For even $r$ the monomial
+$z^{r/2}$ avoids the point. For odd $r$ the monomial
+$xz^{(r-1)/2}$ has nonzero differential there, so general
+sections have no singularity there either. Connectedness
+follows by vanishing. The condition $UV$ outside the
+Jacobian ideal of $F$ is nonempty and open in these two
+spaces of forms, since $x^5y^5$ admits a factorization of
+the indicated degrees. The same orbit argument applies.
+Moreover the deformation at zero is already nontrivial as
+a deformation of the surface. A trivialization to first
+order would lift to a change of weighted variables over
+the dual numbers, reducing to the identity. Comparing
+equations modulo $\varepsilon^2$ would put $UV$ in the
+Jacobian ideal. Thus the period kernel is nonzero for
+each of these examples as well. The curve is held fixed
+within the pencil for each chosen exponent.
+\end{example}
+
+% Independent stronger global result. The proof uses st:commoncurve, the
+% definitions of the pencil in st:extend and the calculation st:loss.
+% It does not use st:canonical, st:quadraticgrowth or the revised local bound.
+% The lower bound is the same example st:tenth given above.
+\section{The uniform threshold for pluricanonical markings}
+\label{st:uniform}
+\roadmap{Which single pluricanonical multiple works on every smooth
+minimal complex surface of general type?}
+{Lift a small pluricanonical system and then lift its double.
+The second lift may acquire poles, but their degree is controlled
+by the positive part of a divisor. Relations among these two
+spaces force the image to be the prescribed surface. For the
+smallest invariants we also have to recognize a pencil despite
+the base points it acquires on the marked curve.}
+
+\begin{theorem}[The eleventh multiple]\label{st:optglobal}
+Let $S,S'$ be smooth minimal complex projective surfaces of
+general type. Fix the same integer $r\ge11$ on both sides.
+For smooth connected members $C\in|rK_S|$ and $C'\in|rK_{S'}|$,
+every isomorphism $C\to C'$ extends to a unique isomorphism
+$S\to S'$. Thus for a prescribed $r\ge11$, the principally
+polarized Jacobian determines the marked pair. The least
+integer $r_*$ for which the statement holds for every
+$r\ge r_*$ is $11$, already among surfaces with ample canonical
+class.
+\end{theorem}
+
+We prove the upper bound without assuming that the two
+surfaces have the same geometric genus, irregularity or
+fundamental group. Example~\ref{st:tenth} gives the lower
+bound, even after forgetting the marking on the recovered
+surface. It gives a separate failure at every smaller
+positive exponent.
+
+\subsection{Equations from multiplication in two degrees}
+
+An embedding need not be projectively normal. We therefore
+keep the whole second space of sections, including those
+sections that are not products. In the next lemma, to say that
+coordinates satisfy the equations of an image means that
+every homogeneous polynomial vanishing on the image vanishes
+at the coordinates.
+
+\begin{lemma}\label{st:threerelations}
+On a smooth projective surface $S'$ let $H$ be a generated
+line bundle. Set $R_j=H^0(S',jH)$ and $V=R_1$. Assume
+\[
+ h^0(H)\ge p_g(S')+4,\qquad
+ H^i(S',jH)=0\quad(i=1,2,\ j\ge1).
+\]
+Let $F$ be a field over $\mathbb C$ and let
+$\theta_1:V\to F$, $\theta_2:R_2\to F$ be linear maps with
+$\theta_1\ne0$. Suppose
+\[
+ \begin{aligned}
+  \theta_2(uv)&=\theta_1(u)\theta_1(v) &&(u,v\in V),\\
+  \sum_i\theta_1(u_i)\theta_2(w_i)&=0
+     &&\text{if }\ \sum_i u_iw_i=0,\quad u_i\in V,\ w_i\in R_2 .
+ \end{aligned}
+\]
+Then the coordinates given by $\theta_1$ satisfy the equations
+of the image of $S'$ by $|H|$.
+\end{lemma}
+\begin{proof}
+For an integer $j$ take the exact sheaf Koszul complex with
+terms
+\[
+      E_i=\bigwedge\nolimits^i V\otimes
+                      \mathcal O_{S'}((j-i)H).
+\]
+Write $Z_i$ for the kernel at $E_i$, with $Z_0=E_0$.
+We claim that $V\otimes R_{j-1}\to R_j$ is onto for $j\ge3$,
+and that its kernel for $j\ge4$ is the image of
+$\bigwedge^2 V\otimes R_{j-2}$. It suffices to show
+$H^1(Z_1)=0$ for $j\ge3$ and $H^1(Z_2)=0$ for $j\ge4$.
+For $b=1,2$ and $j\ge b+2$ we have $H^1(E_{b+1})=0$,
+so $H^1(Z_b)$ injects into $H^2(Z_{b+1})$. The latter is
+the cokernel of $H^2(E_{b+3})\to H^2(E_{b+2})$, by exactness
+and cohomological dimension two.
+
+Only $j=b+2$ needs attention. Put $i=b+2$. Duality gives
+the map
+\[
+ \bigwedge\nolimits^i V^\vee\otimes H^0(K_{S'})
+ \longrightarrow
+ \bigwedge\nolimits^{i+1}V^\vee\otimes H^0(K_{S'}+H)
+\]
+which takes the exterior product with the evaluation of
+sections of $H$. Choose $\dim V$ general points whose
+evaluations form a basis of $V^\vee$ after trivializing the
+fibres. At the $h$th point, a section in the kernel has
+zero coefficient on every $i$-tuple omitting $h$. Each
+coefficient, a canonical form, therefore vanishes at
+$\dim V-i\ge p_g(S')$ of the points. The points may be
+chosen so that any $p_g(S')$ of them impose independent
+conditions on canonical sections. This follows by choosing
+points successively and intersecting finitely many dense
+open sets. The map is injective, proving the claim.
+
+The second hypothesis on $\theta_1,\theta_2$ now defines a
+linear map on $R_3$ by multiplication. Inductively define
+$\theta_j(uw)=\theta_1(u)\theta_{j-1}(w)$. For $j\ge4$ the
+kernel description shows that this is well defined, since
+the two orders of multiplying by sections of $H$ agree.
+A polynomial relation in $V$ evaluates to zero by applying
+the corresponding $\theta_j$.
+\end{proof}
+
+\subsection{Lifting sections with a bound on the poles}
+
+Identify $C$ with $C'$ by the prescribed isomorphism. Write
+$K=K_S$, $K'=K_{S'}$ and $k=K^2=(K')^2$, the equality
+following by adjunction. For a divisor $N$ on $S$, suppose
+$M=C-N$ satisfies $M^2>0$ and $KM>0$. The following form
+of the lifting argument will be useful even if $M$ is not nef.
+
+\begin{lemma}\label{st:boundedpoles}
+Under these hypotheses there is an effective integral divisor
+$Z$ on $S$, not containing $C$, with
+\[
+           K(N+Z)\le rk-\sqrt{kM^2},
+\]
+such that every section of $N|_C$, multiplied by the defining
+section of $Z|_C$, extends to a section of $N+Z$.
+\end{lemma}
+\begin{proof}
+The divisor $M$ is big by Riemann--Roch, using $KM>0$ to
+exclude sections of $K-jM$ for large $j$. Take its Zariski
+decomposition $M=P+Q$, with $P$ nef and big and $Q$ effective
+of negative definite support when nonzero \cite{st:bauer}.
+One can decompose an effective rational representative of $M$
+and take $P=M-Q$ as an equality of rational divisors.
+Then $KP\ge\sqrt{kP^2}\ge\sqrt{kM^2}$. Set $Z=\lfloor Q\rfloor$.
+No component of $Q$ is $C$, since $C^2>0$.
+
+Choose a log resolution $\mu$ of the support of $Q$ by
+point blowups. The fractional part of $\mu^*P$ has simple
+normal crossing support. Kawamata--Viehweg vanishing and
+duality \cite[Theorem~6.2]{st:laz} give
+$H^1(-\lceil\mu^*P\rceil)=0$. Thus sections on the whole
+scheme-theoretic inverse divisor $\mu^*C$ of
+\[
+        \mu^*N+\lfloor\mu^*Q\rfloor
+              =\mu^*C-\lceil\mu^*P\rceil
+\]
+extend to the resolved surface. Pull a section of $N|_C$
+to $\mu^*C$ and multiply by the section of
+$\lfloor\mu^*Q\rfloor$. Push the resulting lift down as a
+rational section. Its orders at all prime divisors on $S$
+make it a regular section of $N+Z$. The required equality on
+$C$ holds at the generic point and hence everywhere. Finally
+$K(N+Z)\le K(N+Q)=rk-KP$.
+\end{proof}
+
+Let $H=aK'$ be generated, birational onto its image $W'$
+and an isomorphism at the generic point of the image of $C'$
+on the canonical model. Write $A=H|_{C'}$. A linear system
+on $S$ without fixed curves realizing this map on $C$ will
+be denoted by its divisor class $L$, with $l=KL$. The
+restriction of the sections to $C$ is the prescribed set of
+sections of $A$ times a common nonzero section
+$\sigma$ of $L|_C-A$. Indeed this holds for ratios, and
+one of the prescribed sections is nonzero at any given point.
+In particular $l\ge ak$.
+
+\begin{lemma}\label{st:twolifts}
+Suppose $H$ satisfies the hypotheses of
+Lemma~\ref{st:threerelations}. If
+\[
+                    2l<rk,\qquad k(C-2L)^2>l^2,
+\]
+then the image of the system on $S$ lies in $W'$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{st:boundedpoles} to $2L$ to obtain $Z$ with
+$K(3L+Z)<rk$. For every $w\in H^0(S',2H)$ multiply its
+restriction to $C$ by $\sigma^2$ and lift the result linearly
+to $2L+Z$ with the prescribed multiplier. Divide the lift by
+the section of $Z$ to get a rational section of $2L$.
+Trivialize $L$ at the generic point of $S$ and use these
+rational sections and the original sections of $L$ for
+$\theta_2,\theta_1$ over $F=\mathbb C(S)$.
+
+The two kinds of differences in
+Lemma~\ref{st:threerelations}, after clearing the common
+denominator, are sections of $2L+Z$ and $3L+Z$ that vanish
+on $C$. Both must be zero by intersection with $K$.
+The lemma now gives the assertion.
+\end{proof}
+
+\subsection{The tricanonical system}
+
+We first treat the cases
+\[
+          k\ge2,\quad (k,p_g(S'))\ne(2,3),
+          \qquad\text{or}\qquad (k,p_g(S'))=(1,1).
+\]
+Here $|3K'|$ is free and birational by the classical
+pluricanonical results \cite[Theorem~3.8]{st:bcp}.
+For $(1,1)$ freeness also follows directly from
+$V_5=V_2V_3+V_1V_4$ proved in Lemma~\ref{st:eleven}.
+Indeed a common zero of $V_3$ would be a zero of $V_1$
+since $V_2$ is generated at that point, hence a common zero
+of $V_5$. In this case $q(S')=0$ by the same argument using
+the bicanonical system as in that lemma. For $k\ge2$ we have
+\[
+   h^0(3K')=\chi(\mathcal O_{S'})+3k\ge p_g(S')+4
+\]
+by $\chi\ge1$ and Noether's inequality $2p_g\le k+4$.
+The same bound is an equality for $(1,1)$.
+
+We explain why the map to $W'$ is an isomorphism near the
+generic point of the image of $C'$ on the canonical model.
+This is classical for $k\ge3$. For later use include also
+the case $k=1$, $p_g(S')=0$, $a=4$. In all these small cases
+$W'$ is the image by $|aK'|$, whose map from the canonical
+model is finite birational. Put $d=a^2k$ and write $R+2$
+for the projective dimension. A general hyperplane section
+$B_0$ has normalization of genus $1+(d+ak)/2$, by Bertini
+and adjunction. The one-curve version of
+Lemma~\ref{st:commoncurve} gives $p_a(B_0)\le\delta_R(d)$.
+In the three small cases the excess is bounded as follows.
+\[
+\begin{array}{c|c|r|r|r|r}
+ k&a&d&R\ \text{at least}&
+     \delta_R(d)-1-(d+ak)/2\ \text{at most}&rak/2\ \text{at least}\\ \hline
+ 1&3&9&2&5&33/2\\
+ 2&3&18&4&15&33\\
+ 1&4&16&4&10&22
+\end{array}
+\]
+If $C'$ has degree $b\ge2$ over its image, each of the
+$rak/b$ general section points there contributes at least
+$b-1$ to the excess, a contradiction. If $b=1$ and the image
+curve lies in the singular locus, a general hyperplane cuts
+a singular curve at each of the $rak$ points. Indeed the
+tangent space of the surface has dimension at least three
+there, and a hyperplane removes at most one dimension.
+This also contradicts the bound. Normalization is an
+isomorphism over the smooth locus, proving the assertion.
+
+Now take $a=3$. Use a generating pencil of $A$ in the dual
+evaluation sequence of Theorem~\ref{st:extend}, without
+subtracting any base divisor. The resulting rank-two bundle
+$E$ has determinant $rK$ and second Chern class $3rk$.
+As in the pencil calculation above,
+\[
+    \chi(E(-3K))=
+       2\chi(\mathcal O_S)+\left(\binom{r-6}{2}-9\right)k>0
+          \qquad(r\ge11).
+\]
+Serre duality and $E^\vee=E(-rK)$ give a nonzero section of
+$E(-zK)$ with $z=3$ or $r-4$. Its image in the quotient of
+the dual evaluation sequence gives an inclusion
+$A\hookrightarrow (r-z)K|_C$. Vanishing of $H^1(-zK)$
+lifts the sections of $3K'$ after this inclusion. Remove
+their fixed part, which does not contain $C$. Then
+\[
+                      3k\le l\le(r-3)k .
+\]
+
+The image is a nondegenerate integral surface $W$.
+Indeed if it were the curve image of $C$, a general
+hyperplane would give $3rk$ distinct fibres, each having
+a component of positive integral $K$-degree through a general
+point of $C$. This contradicts $l<3rk$. One may resolve the
+base points first and compute degrees against the pullback
+of $K$, since the strict transform of $C$ meets the exceptional
+locus in at most finitely many points. Write $D=\deg W$,
+let $e$ be the generic degree and put $u=l-3k$. The total
+transform calculation of \eqref{st:loss} gives
+\[
+   \sum m_i^2\ge\sum m_i\ge ru,\qquad
+   eD=L^2-\sum m_i^2\le 9k-u(r-6-u/k)\le 9k=d .
+\]
+Here the $m_i$ are the multiplicities at all base points
+including those infinitely near. If $W=W'$, then $e=1$
+and the required birational extension has been obtained.
+
+Suppose that $W\ne W'$. For a general hyperplane section
+$A_0$ of $W$, when $e=1$ adjunction on the resolved source
+gives the stronger estimate
+\[
+               2p_a(A_0)\ge 2+D+l+ru .
+\]
+Indeed the relative canonical divisor of the successive
+point blowups is the sum of the total exceptional transforms,
+whose intersections with the free class are $\sum m_i$.
+We compare with
+\[
+  p_a(A_0)\le\delta_R(D),\qquad
+  3rk+p_a(A_0)+6k\le\delta_R(D+9k)
+\]
+using Lemma~\ref{st:commoncurve}. The following numerical
+details show that Lemma~\ref{st:twolifts} applies. In particular
+we do not need to assume that all bicanonical or tricanonical
+embeddings are projectively normal.
+
+For $k=1$ put $R=2$. If $e\ge2$ the second bound gives
+$39\le\delta_2(13)=30$. For $e=1$ the first bound excludes
+$D\le6$ and then forces $u=0$, since $\delta_2(9)=12$ and
+for $u\ge1$ the genus lower bound is at least $12$, with
+equality possible only for $D=7$. Thus $D\ge7$ and $l=3$.
+
+For $k\ge2$ use $R_0=3k-2\le R$. If $e\ge2$, then
+$D+d\le27k/2$. For $k=2$ this gives
+$78\le\delta_4(27)=72$. For $k\ge3$, use $R_0\ge7k/3$
+and bound each summand by $\max(0,27k/2-7jk/3)$.
+Their sum is $65k/2<39k$. Thus $e=1$.
+Set $h=d-D$. Since $D\ge R_0+1$ by nondegeneracy and
+$d\ge3R_0+1$, the first four summands give
+$\delta_{R_0}(2d)-\delta_{R_0}(D+d)\ge4h$. Substitution
+of the two genus bounds gives
+\[
+        \tfrac72 h+6u\le \delta_{3k-2}(18k)-1-45k
+         =\begin{cases}
+             45 & k=2,\\
+             39 & k=3,\\
+             36 & k=4,\\
+             35 & k\ge5.
+           \end{cases}
+\]
+These values follow by summing the arithmetic progressions
+in $\delta$. For $k=2$ the first genus bound excludes $D\le11$,
+so $h\le6$ and $u\le7$. If $2\le u\le7$, then
+$h\ge u(5-u/2)\ge8$. If $u=1$, we have $D\le13$ and
+$p_a(A_0)\ge16>\delta_4(13)$. Thus $u=0$.
+For $k\ge3$ we have $u\le6$. When $k=3$, $2\le u\le6$
+would give $h\ge\lceil u(5-u/3)\rceil\ge9$, impossible.
+
+In all cases $2l<rk$. Since $L^2\ge D+ru$, we have
+\[
+      (C-2L)^2\ge (r^2-12r)k+4D\ge 25k-4h ,
+      \qquad h=9k-D .
+\]
+It remains to check $4h+6u+u^2/k<16k$. For $k=1,2$ this
+follows from $u=0$ and $h\le2,6$, respectively. For
+$k\ge3$ we have $4h+6u\le(8/7)39$, and we add at most
+$1/3$ when $k=3$ or $9$ when $k\ge4$. These inequalities
+prove the strict bound. Lemma~\ref{st:twolifts} forces
+$W=W'$, contrary to assumption. This proves birational
+extension in the tricanonical cases.
+
+\subsection{Pencils in the three remaining cases}
+
+We can interchange the surfaces and invert the given curve
+isomorphism. We do so at the outset if necessary to arrange
+$p_g(S')\ge p_g(S)$. By Noether's inequality the remaining
+values of $(k,p_g(S'))$ are $(1,0)$, $(1,2)$ and $(2,3)$.
+In particular when $k=1$ and $p_g(S')=0$ both surfaces are
+numerical Godeaux surfaces. Put $A_1=K'|_{C'}$, viewed as a
+line bundle on $C$. We have
+\[
+                   (r+1)A_1=K_C=(r+1)K|_C .
+\]
+Here and below equalities of line bundles mean isomorphisms.
+The curve is nonhyperelliptic, since the sections of
+$(r+1)K$ induce an embedding by adjunction and the canonical
+model theorem. The curve avoids all exceptional curves of
+the canonical contraction by smoothness, connectedness and
+intersection with $K$.
+
+\begin{lemma}\label{st:smallpencil}
+Let $(k,j)$ be $(1,1)$, $(1,2)$ or $(2,1)$. Suppose a pencil
+in $jA_1$ has base divisor $B$ of degree $b<r$. There is a
+line bundle $N$ on $S$ with
+\[
+     KN=jk,\qquad N^2\ge b,\qquad
+     N|_C=jA_1-B+B',\quad B'\ge0,\quad \deg B'=b.
+\]
+If $b=0$ and $|jK'|$ is generated, its sections lift to
+a system on $S$ without fixed curves of class $L$ satisfying
+$KL=jk$ and $L|_C=jA_1$.
+\end{lemma}
+\begin{proof}
+For the pencil generating $jA_1-B$ form the dual evaluation
+bundle as in Theorem~\ref{st:extend}. Its Chern numbers
+satisfy $r^2k>4(jrk-b)$. Bogomolov instability gives a line
+subbundle away from finitely many points, of class $rK-N$,
+with quotient $N\otimes\mathcal I_\Xi$ for a finite $\Xi$.
+The positive cone inequality gives $t=KN<rk/2$, since $K$ is
+nef and big. As in the proof there, the line map to the
+divisorial quotient is nonzero because $K(rK-N)>0$.
+Thus $jA_1-B$ injects into $N|_C$ and
+\[
+     jrk-b\le rt,\qquad rt-t^2/k\le rt-N^2\le jrk-b .
+\]
+The first bound gives $t\ge jk$. For $t\ge jk+1$ monotonicity
+up to $rk/2$ gives $r+b\le(jk+1)^2/k\le9$. Thus $t=jk$ and
+$N^2\ge b$, proving the first assertion.
+
+When $b=0$, apply Lemma~\ref{st:boundedpoles} to $N$.
+Since
+\[
+ k(C-N)^2\ge r^2k^2-2rjk^2>(rk-jk-1)^2,
+\]
+we get $K(N+Z)<jk+1$. Lift the sections and remove their fixed
+curves. Their ratios on $C$ are the specified ratios. Since
+$|jK'|$ is generated, $L|_C-jA_1$ is effective. It has
+degree zero by $KL\le jk$. This proves the last assertion.
+\end{proof}
+
+\subsection{Recovering the base divisor on a numerical Godeaux surface}
+
+Suppose first that $k=1$ and $p_g(S')=0$. Denote the canonical
+model of $S'$ by $X'$ and its canonical class by $K_{X'}$.
+As proved in Lemma~\ref{st:eleven}, the bicanonical pencil
+on $X'$ has no fixed divisor. Its base scheme $\Lambda$ is
+a complete intersection of length four. The two equations
+cut out a regular sequence locally since $X'$ is
+Cohen--Macaulay. The sequence
+\[
+ 0\longrightarrow\mathcal O_{X'}
+  \longrightarrow\mathcal O_{X'}(2K_{X'})^{\oplus2}
+  \longrightarrow\mathcal I_\Lambda(4K_{X'})\longrightarrow0
+\]
+and $p_g(S')=0$ give surjectivity of restriction of
+$H^0(4K')$ to $\Lambda$. Away from $\Lambda$ the squares
+of bicanonical sections have no common zero. This proves
+freeness of $|4K'|$ as well. Its birationality is classical
+\cite[Theorem~3.8]{st:bcp}.
+
+Take $B=\Lambda\cap C'$, scheme-theoretically, of length
+$b\le4$. The restrictions of the bicanonical sections are
+independent since $r>2$. Let $N,B'$ be as in
+Lemma~\ref{st:smallpencil} for $j=2$. We claim
+\[
+                              N|_C=2A_1 .
+\]
+Cancel common points from $B,B'$ to obtain disjoint
+$D,D'$ of the same degree $s\le b$. Assume $s>0$. We have
+\[
+                4A_1+2D'=2N|_C+2D .
+\]
+The subspace coming from $4A_1$ in the space of sections of
+this line bundle has restriction of rank $s$ on $D$, because
+$D\subset\Lambda$ and $D'$ is disjoint from it. Thus
+$h^0(2N|_C+2D)-h^0(2N|_C)\ge s$.
+Riemann--Roch on $C$ shows that the evaluation of
+$K_C-2N|_C$ on $2D$ has rank at most $s$.
+
+We give the separation argument needed to rule this out.
+Put $T=rK-2N$. Then
+\[
+   KT=r-4,\qquad T^2=(r-4)^2-4(4-N^2)>4(s+1).
+\]
+We show that $|K+T|$ separates every finite subscheme of $C$
+of length $s+1$. Suppose it does not. Take a counterexample
+$\Delta$ of minimal length $m\le s+1$. There is a vector
+bundle given by
+\[
+  0\longrightarrow\mathcal O_S\longrightarrow E
+    \longrightarrow\mathcal I_\Delta(T)\longrightarrow0 .
+\]
+For completeness, duality identifies the kernel of
+\[
+ \operatorname{Ext}^2(\mathcal O_\Delta(T),\mathcal O_S)
+       \longrightarrow H^2(-T)
+\]
+with the dual of the cokernel of evaluation. A nonzero
+functional in this kernel is nonzero on every local socle
+line, since otherwise it would give a counterexample of
+smaller length. Lift it to
+$\operatorname{Ext}^1(\mathcal I_\Delta(T),\mathcal O_S)$
+by the long exact sequence. Locally the ideal of a
+curvilinear scheme in a smooth surface has the form
+$(u,v^a)$ in regular parameters. The Koszul resolution
+identifies the local extension module with the quotient by
+this ideal. A functional nonzero on the socle is a generator
+of its dual as a module. Hence the local extension class
+is a unit in that quotient and the middle term is free, as
+seen by pushing out the Koszul resolution. This proves
+the assertion about the bundle.
+
+Apply Bogomolov instability, since $c_1^2=T^2>4m=4c_2$.
+The destabilizing line $M$ has $K(2M-T)>0$, so $KM>0$ and
+its map to $\mathcal I_\Delta(T)$ is nonzero. We obtain an
+effective divisor $U$ of class $T-M$ containing $\Delta$,
+with
+\[
+           TU-U^2\le m,\qquad
+              0<h=KU<(r-4)/2 .
+\]
+Here $h>0$ since $\Delta$ lies away from the exceptional curves.
+On the negative definite orthogonal complement of $K$ put
+$P=N-2K$ and $Q=U-hK$. Completing the square gives
+\[
+ \begin{aligned}
+    TU-U^2
+       &=(r-4)h-h^2-(P+Q)^2+P^2\\
+       &\ge (r-4)h-h^2-(4-N^2)
+        \ge r-9+N^2\ge b+2 .
+ \end{aligned}
+\]
+This contradicts $m\le s+1$. The separation proof used
+no nefness assumption on $T$. Apply it to a subscheme of
+$2D$ of length $s+1$. Since $(K+T)|_C=K_C-2N|_C$, it
+contradicts the rank bound above, proving the claim.
+
+\subsection{The four-canonical map in the Godeaux case}
+
+Lift the sections of $4K'$ by Lemma~\ref{st:boundedpoles}
+applied to $2N$. We have
+\[
+        K(2N+Z)\le r-\sqrt{(r-4)^2-16}<6 .
+\]
+After removing fixed curves we obtain a system of dimension
+six with $l=KL$ equal to four or five. Its restriction has
+the specified ratios on $C$. By the small cases table above
+the map on $C'$ is birational onto its image of degree $4r$.
+As in the tricanonical argument, the image of $S$ must be a
+surface $W$ and
+\[
+             eD\le L^2-r(l-4)\le l^2-r(l-4) .
+\]
+Here $D=\deg W$ and $e$ is the mapping degree. If $D\le7$,
+then $W\ne W'$ and Lemma~\ref{st:commoncurve} gives
+$54\le4r+10\le\delta_4(23)=50$, which is impossible.
+Thus $D\ge8$.
+
+If $l=5$, then $eD\le14$, so $e=1$. A general hyperplane
+section of $W$ has arithmetic genus at least
+$1+(D+5+r)/2$, strictly larger than $\delta_4(D)$ for
+$8\le D\le14$. Thus $l=4$ and $L|_C=4A_1$. If $e\ge2$,
+then $L^2=16$. If $e=1$, comparison of
+$1+(D+4)/2$ and $\delta_4(D)$ excludes $D\le11$.
+In either case $12\le L^2\le16$.
+
+We claim $L\equiv4K$. First $L-K$ is nef. Otherwise, since
+$L$ is nef as a moving class, some integral curve $U$ with
+$h=KU\ge1$ would satisfy $LU\le h-1$. Cauchy--Schwarz on
+$K^\perp$ and adjunction give
+\[
+     (3h+1)^2\le(16-L^2)(h^2-U^2)
+                     \le4(h^2+h+2).
+\]
+Only $h=1$ with equality is possible. Then $U^2=-3$, $LU=0$
+and equality with the same norms gives $L-4K\equiv U-K$.
+But $L-U\equiv3K$, so by vanishing and Riemann--Roch
+\[
+             7\le h^0(L)\le h^0(L-U)+h^0(L|_U)\le4+1 .
+\]
+This proves nefness. Since $(L-K)^2>0$, vanishing gives
+$7\le h^0(L)=1+(L^2-4)/2$, forcing $L^2=16$ and proving
+the claim by the index theorem.
+
+For $r\ge13$, Lemma~\ref{st:twolifts} with $H=4K'$ applies
+since $(C-2L)^2=(r-8)^2>16$. This forces $W=W'$ and $e=1$.
+For $r=11$ we have $3L|_C=12A_1=K_C$. Thus the numerically
+trivial line bundle $3(L-4K)$ restricts trivially to $C$.
+It is itself trivial, since vanishing and duality lift its
+nonzero section on $C$, and a numerically trivial effective
+divisor is zero. It follows that $3L-C=K$ has no sections.
+All sections of $8K'$ lift from $C$ to $2L$, since
+$H^1(2L-C)=0$ by vanishing and duality. The product identities
+and cubic relations of Lemma~\ref{st:threerelations} hold on
+$S$ since both $2L-C$ and $3L-C$ have no sections. Again
+$W=W'$ and $e=1$.
+
+When $r=12$, $A_1-K|_C$ is killed by $13$. As
+$4\cdot10\equiv1\pmod{13}$, we obtain a line bundle
+\[
+                  J=K+10(L-4K)\equiv K,\qquad
+                         J|_C=A_1 .
+\]
+This is the input to the canonical ring argument below.
+
+\subsection{The two canonical double covers}
+
+Suppose $(k,p_g(S'))=(1,2)$. The canonical pencil on $S'$
+has no fixed curve. Indeed its moving class $M$ has
+$K'M=1$ and $M^2\ge0$. Parity and the index theorem give
+$M^2=1$ and $M\equiv K'$. Hence there is no nonzero fixed
+divisor, and the base scheme has length one. The free
+bicanonical system has at least four sections, since the
+three independent products of canonical sections vanish
+at this point. Thus
+$4\le h^0(2K')=\chi(\mathcal O_{S'})+1\le4$, and $q(S')=0$.
+
+By Lemma~\ref{st:smallpencil} the bicanonical sections lift
+to a system on $S$ with $KL=2$ and $L|_C=2A_1$.
+Its image in $\mathbb P^3$ cannot be a curve. Any nondegenerate
+curve there has degree at least three, whereas a general
+hyperplane would cut at most two fibres of positive canonical
+degree. Here and below, if the image is a curve each general
+fibre has positive canonical degree since the canonical
+contraction and the resolution of base points contract only
+finitely many curves. A surface image has degree $D\ge2$,
+and $eD\le L^2\le4$. If $e=1$ then
+\[
+             1+(D+2)/2\le (D-1)(D-2)/2
+\]
+by the genus of a plane section and adjunction on the
+resolution. This fails for $2\le D\le4$. Thus $L^2=4$ and
+$L\equiv2K$. Vanishing gives
+$4\le h^0(L)=\chi(\mathcal O_S)+1$, hence $p_g(S)=2$ and
+$q(S)=0$.
+
+There are no nontrivial numerically trivial line bundles on
+$S$. Indeed $q=0$ makes them torsion. A line bundle of exact
+order $d\ge2$ gives a connected cyclic \'etale cover with
+canonical square $d$ and Euler characteristic $3d$ for its
+structure sheaf. Noether's inequality would give
+$d\ge2(3d-1)-4$, a contradiction. In particular $L=2K$.
+Now apply the first part of Lemma~\ref{st:smallpencil} to
+the canonical pencil, with $b\le1$. Parity gives $N^2=1$,
+so $N\equiv K$ and hence $N=K$. Since $2A_1=2K|_C$,
+the two divisors $2B,2B'$ are linearly equivalent. They
+must coincide, as $C$ is nonhyperelliptic. We have obtained
+$J=K$ with $J|_C=A_1$.
+
+Finally suppose $(k,p_g(S'))=(2,3)$. The canonical system
+on $S'$ gives a map to $\mathbb P^2$. If the image were a
+curve, it would have degree at least two. Each general moving
+fibre component pushed down from a resolution has canonical
+degree at least two. In fact a moving integral curve has
+nonnegative square, and canonical degree one is impossible
+by parity and the index theorem for $k=2$. This excludes a
+curve image. The plane map has degree at least two as $S'$
+is of general type. The moving part has square at most two
+by the index theorem. Thus there are no base points of this
+part, and equality in the index theorem makes the fixed
+divisor numerically trivial, hence zero. The map on the
+canonical model is finite of degree two. The six products of
+canonical sections are independent, giving
+$6\le h^0(2K')=\chi(\mathcal O_{S'})+2\le6$ and $q(S')=0$.
+
+Lift the canonical sections by Lemma~\ref{st:smallpencil}
+to a system on $S$ with $KJ=2$ and $J|_C=A_1$. The image
+of $C'$ under the canonical map has degree at least $r$,
+since $C'$ maps there with degree at most two. To see the
+latter inequality, localize the finite double cover at the
+generic point of the image curve. The base is a discrete
+valuation ring and the finite torsion-free algebra has
+rank two. Its special fibre has dimension two over the
+residue field. A curve image of $S$ would therefore require
+$KJ\ge r$. The induced plane map has degree at least two
+as before. Consequently $2\le J^2\le2$ and $J\equiv K$.
+
+\subsection{Extending multiplication past the marking degree}
+
+In the cases still to be settled we have $q(S')=0$ and
+a line bundle $J\equiv K$ on $S$ with $J|_C=A_1$. Put
+\[
+              R'_m=H^0(S',mK'),\qquad R_m=H^0(S,mJ).
+\]
+Restriction to $C$ identifies these spaces for $0\le m<r$.
+Indeed $H^0(mJ-C)=H^1(mJ-C)=0$ by intersection, duality
+and vanishing, and the same holds on $S'$. Choose a single
+identification of $J|_C$ with $A_1$ and use all its powers.
+This gives isomorphisms $\Phi_m:R'_m\to R_m$ preserving
+products of total degree less than $r$. We prove that they
+extend to a graded ring homomorphism.
+
+In the numerical Godeaux case one can already use
+Schreyer and Stenger \cite[Lemmas~2.2 and~2.7]{st:ss}.
+Their presentation has generators in degrees at most five
+and defining relations of degrees at most ten. Lifting
+the generators by $\Phi$ preserves these relations. We
+include a direct argument using just the three sections
+below, so the proof also works without that presentation.
+
+We first select three sections $x_1,x_2,x_3$ without common
+zeros on $S'$, of degrees $d_1,d_2,d_3$ as follows.
+\[
+ \begin{array}{c|c}
+   (k,p_g(S'))&(d_1,d_2,d_3)\\ \hline
+    (1,2)&(1,1,2)\\
+    (2,3)&(1,1,1)\\
+    (1,0),\quad r=12&(2,2,3)
+ \end{array}
+\]
+The first two rows follow from the canonical systems just
+studied. For the last row take a basis of the bicanonical
+pencil. A general divisor $D$ of that pencil on $X'$ is
+integral by the connectedness argument in
+Lemma~\ref{st:eleven} and Bertini on the resolved pencil.
+It is Cartier, hence Gorenstein, of arithmetic genus four
+with $\omega_D=\mathcal O_D(3K_{X'})$.
+
+The dualizing sheaf of this integral curve is generated.
+For clarity, a base point $p$ would give a nonconstant
+element of $\operatorname{Hom}(\mathcal I_{p,D},\mathcal O_D)$
+by duality on $D$. At a smooth point it could have only a
+single simple pole and would define a degree-one morphism
+to $\mathbb P^1$, which is impossible. At a singular point,
+mapping onto the unit ideal would make the maximal ideal
+principal, since a surjection of torsion-free rank-one modules
+is an isomorphism. Otherwise the rational function preserves
+the ideal of $p$ and so is integral there by the determinant
+trick. It is regular on the normalization and thus constant.
+As $H^1(X',K_{X'})=0$, the tricanonical sections restrict
+onto $H^0(D,\omega_D)$. A single general one avoids every
+point in the finite base locus, proving the last row.
+
+Let $s=d_1+d_2+d_3$ and let $A$ be the weighted polynomial
+ring acting through the $x_i$. The sheaf Koszul complex is
+exact. For all integers $a$, $H^1(S',aK')=0$ by vanishing,
+duality and $q(S')=0$. Thus all relations
+$\sum_i x_i u_i=0$ with $u_i\in R'_{m-d_i}$ are generated by
+the Koszul relations, where negative graded pieces are zero.
+Indeed the obstruction lies in $H^1((m-s)K')$. Moreover
+$R'_m=\sum_i x_iR'_{m-d_i}$ for $m>s+1$, since also
+$H^2((m-s)K')=0$ there. We can extend $\Phi$ inductively
+to degrees $m\ge r$ by
+\[
+             \Phi_m\Big(\sum_i x_i u_i\Big)
+                         =\sum_i\Phi(x_i)\Phi(u_i).
+\]
+This is well defined because the two terms in any Koszul
+relation cancel by the lower-degree product rule with an
+$x_i$. It is therefore $A$-linear for the action on the
+target through the $\Phi(x_i)$.
+
+For the first two rows $R'$ is generated as an $A$-module in
+degrees at most five. Products of these generators have
+degree at most ten, so $A$-linearity proves multiplicativity.
+For the last row the Hilbert series of
+$R'/(x_1,x_2,x_3)$ is
+\[
+\begin{aligned}
+ &(1-z^2)^2(1-z^3)
+    \left(1+\sum_{m\ge2}\left(1+\binom m2\right)z^m\right)\\
+ &\hspace{25mm}=1+3z^3+4z^4+3z^5+z^8 .
+\end{aligned}
+\]
+Indeed the complex of graded sections is exact at all
+positive Koszul indices by the same $H^1$ vanishing.
+Choose homogeneous lifts of a basis of the quotient.
+They generate $R'$ over $A$ by induction on degree.
+All these generators have degree at most five except
+one element $b$ of degree eight. Call the former the lower
+generators. Their mutual products are preserved.
+
+Choose $u\in R'_3$ independent of $x_3$. In an $A$-expansion
+of $ub$, the coefficient of $b$ is a scalar multiple of
+$x_3$ by degree. Subtract this multiple from $u$ to obtain
+$w\ne0$ such that $wb$ is an $A$-combination of lower
+generators. The map $\Phi$ commutes with multiplication by
+$w$ on every generator, since $3+8=11<r=12$, hence on all
+of $R'$. For every lower generator $v$ it follows that
+\[
+ \Phi(w)\Phi(bv)=\Phi((wb)v)=\Phi(wb)\Phi(v)
+                         =\Phi(w)\Phi(b)\Phi(v).
+\]
+Cancel $\Phi(w)\ne0$ in the section ring of the integral
+surface $S$. This proves multiplicativity on $b$ times each
+lower generator. The same calculation now works for $v=b$.
+This proves the ring assertion in the final row as well.
+
+In particular the linear system in $5J$ given by
+$\Phi_5(R'_5)$ satisfies every homogeneous equation of the
+$5K'$-image of $S'$. The image cannot be a curve, since it
+contains the embedded $C'$ of degree $5rk$ and the moving
+system has canonical degree at most $5k$. The target image
+has degree $25k$, and the index theorem bounds the square of
+the moving class by $25k$. Hence the induced map has degree
+one. This finishes birational extension in all the remaining
+cases.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{st:optglobal}]
+In every case we have a birational map of the two smooth
+minimal surfaces of general type. Its restriction to $C$
+equals the specified isomorphism at the generic point,
+since the pluricanonical map used to recover the image
+is an isomorphism there. By uniqueness of minimal models in
+this class, the birational map extends to an isomorphism.
+Its restriction agrees on all of $C$ by separatedness.
+For any two such extensions, compare their maps into the
+$5K'$-image. The two-by-two minors are sections of $10K$
+vanishing on $C$. Since $r>10$ they are zero. As the map by
+$5K'$ is birational, the extensions coincide. Classical
+Torelli gives the assertion about objects. The sign ambiguity
+for polarized Jacobian isomorphisms does not change it.
+Example~\ref{st:tenth} proves sharpness.
+\end{proof}
+
+\section{Recovering the exponent from the abstract curve}
+\label{st:variable-marking}
+
+\begin{theorem}\label{st:unknown-exponent}
+In Theorem~\ref{st:optglobal} it suffices to know that both
+exponents are at least eleven. More precisely, suppose
+$C\in|rK_S|$ and $C'\in|sK_{S'}|$ are smooth connected curves
+on smooth minimal complex projective surfaces of general type,
+with $r,s\ge11$. If $C\simeq C'$, then $r=s$, and the
+isomorphism extends uniquely. Thus the polarized Jacobian alone
+determines the exponent and the marked surface in this range.
+\end{theorem}
+
+\begin{proof}
+Suppose $11\le r<s$ and identify the curves. Write
+$K=K_S$, $K'=K_{S'}$, $k=K^2$ and $k'=(K')^2$. Then
+\[
+ r(r+1)k=s(s+1)k',\qquad
+ \gamma=\frac{r+1}{s+1},\qquad
+ \beta=\frac{s\gamma}{r}=1+\frac{1-\gamma}{r}.
+\]
+In particular $k>k'$, $sk'=r\gamma k$ and
+$\gamma^2 k=\beta k'$, with $1<\beta<12/11$.
+If $k'=1$ then $k\ge2$, $\gamma<3/4$ and $s\ge16$.
+It will suffice to produce a birational map, contradicting
+the inequality of canonical squares.
+
+\smallskip\noindent
+\emph{Birational systems on the target.}
+Use $H=aK'$ with $a=3$ except when $(k',p_g(S'))$ is
+$(1,0),(1,2)$ or $(2,3)$. In case $(1,0)$ take $a=4$.
+Leave the two double covers for the end of the proof.
+By the preceding arguments $|H|$ is free, gives a birational
+map to $W'$, and is an isomorphism on the canonical model
+at the generic point of the image of $C'$. Its image has
+degree $d=a^2 k'$. Write $R+2$ for the projective dimension.
+All hypotheses of Lemma~\ref{st:threerelations} hold.
+
+Use the dual evaluation bundle $E$ of a generating pencil
+in $H|_{C'}$. It has determinant $rK$ and
+$c_2=as k'=ar\gamma k$. This time
+\[
+ \chi(E(-3K))=2\chi(\mathcal O_S)+
+       \left(\binom r2-3r+12-ar\gamma\right)k>0
+\]
+since $a\gamma<3$ in both cases. The same section and lifting
+argument as in the tricanonical case gives a system on $S$
+of moving class $L$, with the specified ratios on $C$ and
+\[
+        a\gamma k\le l=KL\le(r-3)k.
+\]
+Its image $W$ is a surface. A curve image would have to be
+the image of $C'$, and a general hyperplane on it would
+give $as k'$ fibres of positive canonical degree. In case
+$as k'\le(r-3)k$ this alone does not exclude the curve.
+Instead the restriction to $C$ would have degree one onto
+the normalization of this curve, of genus $g(C)$. Thus on
+a resolution of the linear system $C$ would be a section
+of a fibration over a curve of genus $g(C)$. This would give
+$q(S)\ge g(C)$ by pullback of one-forms, impossible since
+$q(S)\le p_g(S)\le(k+4)/2$ and $g(C)=1+r(r+1)k/2$.
+
+Put $u=l-a\gamma k$, a nonnegative rational number.
+Write $e$ for the generic degree, $D=\deg W$ and $h=d-D$.
+The base multiplicity loss is at least $ru$. Therefore
+\[
+       eD\le L^2-ru\le l^2/k-ru\le a^2\gamma^2 k=d\beta .
+\]
+The last inequality follows by convexity in $l$, since the
+right endpoint $(r-3)k$ is at most $(r-a\gamma)k$ and the
+quadratic has the same value at $a\gamma k,(r-a\gamma)k$.
+If $W=W'$ this already gives degree one, as $\beta<2$.
+
+Suppose $W\ne W'$. Write $p$ for the arithmetic genus of
+a general section of $W$. Lemma~\ref{st:commoncurve}
+and adjunction give
+\[
+    p\le\delta_R(D),\qquad
+    as k'+p+(d+ak')/2\le\delta_R(D+d).
+\]
+If $e=1$ we also have
+\[
+                    2p\ge2+D+as k'/r+(r+1)u .
+\]
+In each case we will check $2l<rk$ and
+\begin{equation}\label{st:unequal-bound}
+   4h+2a\gamma u+u^2/k<
+   \left(\frac{rs(s+1)}{r+1}-4as+4a^2-a^2\beta\right)k'.
+\end{equation}
+Indeed $L^2\ge D+ru$ gives
+$(C-2L)^2\ge r^2k-4as k'+4D$, so the displayed inequality
+gives $k(C-2L)^2>l^2$. Lemma~\ref{st:twolifts} applies
+without a common exponent, since its proof involves only
+$C=rK$, the ratios and the multiplication on the target.
+This gives $W=W'$ as required.
+
+For $a=3$ the parenthesis on the right of
+\eqref{st:unequal-bound} exceeds $25$, using $r\ge11$,
+$s\ge12$ and $\beta<12/11$. For fixed $r$ the lower estimate
+with $\beta$ replaced by $12/11$ increases with $s$.
+If $k'=1$ we have $D\le9$, $R\ge2$. The case $e\ge2$ gives
+$3s+6\le\delta_2(13)=30$, impossible.
+For $e=1$ the first genus bound excludes $D\le6$ as before.
+Since $\delta_2(9)=12$, we get $u\le1$ and $h\le2$.
+These bounds give $2l<rk$ and the left side of
+\eqref{st:unequal-bound} is at most $8+6+1/2<25$.
+
+For $a=3,k'=2$ we have $D\le19$ and $R\ge4$. If $e\ge2$
+then $D\le9$ and $6s+12\le\delta_4(27)=72$, impossible.
+For $e=1$ the genus lower bound excludes $D\le11$.
+Since $\delta_4(19)=32$, we get $u\le11/3$ and $h\le6$.
+In particular $l/k\le 3+11/9<11/2$. The left side of
+\eqref{st:unequal-bound} is at most
+$24+22+121/27<51$. Here $k\ge3$ and the genus equality
+forces $s\ge14$. Substituting $r=11,s=14,\beta=12/11$
+for a lower bound gives a parenthesis exceeding $50$, as
+needed.
+
+For $a=3,k'\ge3$ take $R_0=3k'-2\le R$.
+If $e\ge2$, then $D+d<14k'$ and
+$R_0\ge7k'/3$. Thus
+\[
+       (3s+6)k'\le\delta_R(D+d)
+                 \le \sum_{j\ge1}\max(0,14-7j/3)k'=35k',
+\]
+a contradiction. We have $e=1$.
+For $h\ge0$ the first four summands as before give
+$\delta_{R_0}(D+d)\le\delta_{R_0}(2d)-4h$.
+For $h<0$ we have
+$\delta_{R_0}(D+d)\le\delta_{R_0}(2d)+8|h|$, since
+$D+d<19k'$ and $9R_0\ge21k'$.
+The genus comparisons and $\delta_{R_0}(2d)\le45k'+40$ give
+\[
+      6u+\tfrac72\max(h,0)\le
+            39-3(s-11)k'+\tfrac{15}2\max(-h,0)\le39 .
+\]
+For the last inequality use
+$\max(-h,0)\le9k'(\beta-1)=9k'(s-r)/(r(s+1))$.
+Hence $u\le13/2$, $l/k\le3+13/8<11/2$, and
+\[
+    4h+6\gamma u+u^2/k
+       \le \tfrac87\cdot39+\tfrac{169}{16}<75\le25k' .
+\]
+
+For $a=4,k'=1$ we have $s\ge16$, $R=4$, $D\le17$.
+If $e\ge2$, then $D\le8$ and
+$4s+10\le\delta_4(24)=55$, impossible. Thus $e=1$.
+The first genus bound excludes $D\le11$, and
+$\delta_4(17)=24$ gives $u\le5/2$.
+Hence $l/k\le 3+5/4<11/2$ and the left side of
+\eqref{st:unequal-bound} is at most $16+15+25/8<35$.
+The parenthesis on the right exceeds 39 by substituting
+$r=11,s=16,\beta=12/11$ in the same monotone lower bound.
+This finishes all cases with birational systems.
+
+\smallskip\noindent
+\emph{The two double covers.}
+For $(k',p_g(S'))=(1,2)$ put $a=2$ and $d=4$.
+For $(k',p_g(S'))=(2,3)$ put $a=1$ and $d=2$.
+The system $H=aK'$ is free and gives a degree-two map
+from the canonical model onto a normal rational surface $V$
+of degree $d/2$, a quadric cone or the plane.
+For clarity, in the first case the three products of the
+canonical pencil and one further section give an image in
+the quadric cone, necessarily the whole cone since $H^2>0$.
+In the second case we have the canonical double plane.
+Both descriptions use only the target calculations above.
+Here $ak'=2$ and $a\gamma<3/2$.
+
+Apply the instability argument of
+Lemma~\ref{st:smallpencil} to a free pencil in $H|_{C'}$.
+Indeed $r^2k>4ar\gamma k$. It gives a line bundle $N$ on
+$S$ and an inclusion $H|_{C'}\hookrightarrow N|_C$, with
+\[
+   a\gamma k\le l=KN<rk/2,\qquad
+          Q=rl-2s\le N^2\le l^2/k .
+\]
+Thus $(l/k)(1-l/(rk))\le a\gamma$. Monotonicity below
+$r/2$ and $(9/5)(1-9/55)>3/2$ give $l/k<9/5$. It follows
+that
+\[
+         0\le Q\le l^2/k\le d\beta(55/46)^2<\tfrac85 d.
+\]
+In particular $Q<r$. Lemma~\ref{st:boundedpoles} applied to
+$N$ gives $KZ=0$. In fact
+\[
+        k(C-N)^2=(rk-l)^2-k(l^2/k-N^2)>(rk-l-1)^2,
+\]
+since $l^2/k-N^2<32/5$ while $(rk-l)/k>9$.
+Lift the sections of $H$ as there and remove fixed divisors.
+The moving class $L$ still satisfies $KL=l$, since
+$2s/r\le KL\le l$ and $rl-2s<r$. The total base multiplicity
+loss is at least $Q$.
+
+The map has image in $V$, since a possible quadric equation
+vanishes on $C$ and $2l<rk$. The image cannot be a curve.
+The image of $C'$ has degree at least $s$ by finiteness of
+the double cover and normality at the generic point of the
+image curve on $V$. Indeed the finite torsion-free algebra
+over the discrete valuation ring there has rank two.
+A curve image would require $l\ge s$, whereas
+$l\le(55/46)\,2s/r<s$. Thus the image is $V$ and the degree
+is at least two as $S$ is of general type. This gives
+\[
+                d\le L^2-Q\le l^2/k-Q.
+\]
+Consequently $Q\le2$. If $Q=1$, then $2s\equiv-1\bmod r$
+whereas $r\mid 2s(s+1)$ by the genus equality, which is
+impossible. If $Q=2$, then
+\[
+             l^2/k=d\beta+4a\gamma/r+4/(r^2k)<d+2,
+\]
+also impossible. Thus $Q=0$. We obtain
+$L|_C=H|_{C'}$, $L^2=d$ since $d\beta<d+1$, and a free
+degree-two map from $S$ to $V$ since there is no remaining
+loss of self-intersection.
+
+Take $b=3$ on the quadric cone and $b=4$ on the plane.
+There is a nonzero anti-invariant section
+$w\in H^0(S',bH)$ for the double cover. Indeed the invariant
+part is $H^0(V,\mathcal O_V(b))$ since $V$ is normal,
+and the two dimensions are respectively $18>16$ on the
+cone and $16>15$ on the plane, by Riemann--Roch.
+In particular $w^2$ is the pullback of a section of
+$\mathcal O_V(2b)$.
+
+We show that $C-bL$ is nef and big. On $K^\perp$ put
+\[
+              \epsilon=-(L-a\gamma K)^2=d(\beta-1)<d/11 .
+\]
+For an integral curve $U$ with $KU=0$ one has $U^2=-2$,
+so $0\le LU\le\sqrt{2\epsilon}<1$ and $LU=0$. For
+$h=KU\ge1$, the index theorem and adjunction give
+\[
+       LU\le a\gamma h+\sqrt{\epsilon(h^2/k+h+2)}
+           \le \left(a\gamma+
+                    \sqrt{(d/11)(1/k+3)}\right)h.
+\]
+In both cases $b$ times the parenthesis is less than eleven.
+Moreover $(C-bL)^2=(r-ba\gamma)^2 k-b^2\epsilon>0$.
+Duality and vanishing now give $H^1(bL-C)=0$. Hence $w|_{C'}$
+lifts to a section of $bL$. Its square must equal the pullback
+of the same section of $\mathcal O_V(2b)$, since the difference
+vanishes on $C$ and $2ba\gamma<r$.
+
+Trivializing $\mathcal O_V(b)$ rationally, this section of
+$\mathcal O_V(2b)$ becomes a nonsquare in $\mathbb C(V)$.
+Otherwise its two square roots would lie in $\mathbb C(V)$,
+contrary to the nonzero anti-invariant root on the target.
+Both quadratic function fields are therefore obtained from
+$\mathbb C(V)$ by adjoining the same square root. This proves
+birationality, again a contradiction. Thus the exponents are
+equal, and Theorem~\ref{st:optglobal} completes the proof.
+\end{proof}

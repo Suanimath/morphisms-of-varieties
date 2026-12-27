@@ -1,0 +1,758 @@
+\section{The finite \'etale part when the first Chern class vanishes}
+\label{gen:mixed-section}
+\roadmap{How many components can a pullback fibre have when the target has vanishing first Chern class and the joint projections are finite \'etale?}{A finite product cover separates the linear and translation
+parameters on an abelian variety from the automorphisms of a
+simply connected factor. We impose equality on all invariant
+K\"unneth tensors and use the resulting group of ratios to
+compute self-map growth and the optimal bound over normal
+sources. For nonnormal sources, a bounded list of point
+identifications realizes the additional choices.}
+
+Let $Y$ be a smooth connected projective complex variety with
+$c_1(Y)=0$ in real cohomology. There are two settings in which
+we will compute the entire pullback fibre immediately, namely
+finite \'etale maps to $Y$ and surjective self-maps of $Y$.
+For a general surjection we first count the part of the fibre
+where the normalized joint image is finite \'etale over $Y$
+in both directions. We will specify when this is again the
+entire fibre.
+
+The abelian quotient calculation already exhibits the
+difference between self-maps and maps from arbitrary sources.
+An additional issue here is that two nontrivial actions on
+different factors can cancel in a tensor product. A second
+issue arises on a nonnormal source. A map on its normalization
+can agree on the points identified downstairs yet fail to
+agree to higher order along the conductor.
+
+\subsection{A product cover and its lifts}
+
+To apply the lattice calculation we need a product cover
+on which every further connected finite \'etale cover has
+the same simply connected factor. We will then remove the deck
+translations acting trivially on that factor. The resulting
+presentation will give a unique pair of actions for each
+deck transformation.
+
+By the Bogomolov--Beauville decomposition in the smooth case
+\cite[Th\'eor\`eme 1]{gen:beau-bb} choose a finite \'etale
+product cover of $Y$ by $A\times Z$, where $A$ is abelian,
+$Z$ is simply connected and projective, and
+$K_Z\simeq\mathcal O_Z$. Either factor may be a point. Then
+$H^0(Z,T_Z)=0$. For positive-dimensional $Z$ this follows by
+contraction with a volume form. In dimension $s=\dim Z>0$,
+Hodge symmetry and Serre duality give
+\[
+ h^0(Z,T_Z)=h^{s-1,0}(Z)=h^{0,s-1}(Z)=h^1(Z,K_Z)=0 ,
+\]
+using simply connectedness and triviality of $K_Z$. In particular the group of
+automorphisms of $Z$ preserving a fixed ample numerical class
+is finite by Theorem~\ref{gen:finitetype}. A connected finite
+\'etale cover of $A\times Z$ is a product $A'\times Z$ with
+$A'\to A$ an isogeny after choosing origins. Indeed the
+fundamental group is that of $A$, and the product description
+follows from covering theory and Riemann existence
+\cite{cor:ret}. A Galois refinement may therefore be chosen of
+the same form.
+
+Every finite \'etale map $A'\times Z\to A\times Z$ has the form
+\[
+                        (x,z)\longmapsto(Sx+b,wz)
+\]
+for an isogeny $S$ and $w\in\operatorname{Aut}(Z)$. The
+projection to $A$ is independent of $z$ by the Albanese
+property. Invertibility of the full differential and its
+block triangular form give invertibility of both diagonal
+blocks. Thus the first component is as claimed and the maps
+of $Z$ on each slice are finite \'etale, hence automorphisms.
+They are independent of the slice since the automorphism scheme
+has zero tangent spaces. In particular this describes every
+deck transformation. Dividing the abelian factor by the normal
+subgroup acting by translations and trivially on $Z$, we get
+a Galois presentation
+\[
+ \pi:A\times Z\longrightarrow Y=(A\times Z)/H,\qquad
+        h(x,z)=(R_hx+\tau_h,w_h z)
+\]
+in which $h\mapsto\gamma_h=(R_h,w_h)$ is faithful. The
+representation $h\mapsto R_h$ alone need not be faithful.
+Put $\Gamma=\{\gamma_h:h\in H\}$, $m_H=|H|$. We take the
+origin with $\tau_h\in A[m_H]$, by the averaging argument
+preceding Lemma~\ref{gen:abq-self}. For $L\le H$ put
+\[
+ A_L=\bigcap_{h\in L}\ker(1-R_h),\quad
+ a_L=|\pi_0(A_L)|,\quad a_{\max}=\max_{L\le H}a_L .
+\]
+
+\begin{lemma}\label{gen:mixed-lift}
+Every finite \'etale map $A'\times Z\to Y$ lifts to
+$A\times Z$. There are exactly $m_H$ lifts. Each connected
+finite \'etale map $p:W\to Y$ admits a presentation
+\[
+ \begin{array}{ccc}
+ A'\times Z&\xrightarrow{\ (i,1)\ }& A\times Z\\
+ \downarrow &&\downarrow\pi\\
+ W=(A'\times Z)/L&\xrightarrow{\ p\ }&Y
+ \end{array}
+\]
+where $L\le H$, $A=V_0/\Lambda$, $A'=V_0/\Lambda'$ for
+$V_0=\operatorname{Lie}(A)$, $\Lambda'\subseteq\Lambda$ is
+a finite-index $L$-stable sublattice, and $i$ is induced by
+the identity on $V_0$. The $L$-action upstairs has the form
+\[
+       h(x,z)=(R_hx+\sigma_h,w_hz),\qquad i\sigma_h=\tau_h.
+\]
+\end{lemma}
+\begin{proof}
+For the first claim take a connected component of the
+pullback of $\pi$. It is an isogeny times the identity over
+$A'\times Z$ and is Galois with group the stabilizer of the
+component in $H$. Its projection to $A\times Z$ is again a
+finite \'etale map of products. A deck transformation over
+$A'\times Z$ acts by a translation and the identity on $Z$.
+Equivariance of the projection to $A\times Z$ forces its
+corresponding pair $(R_h,w_h)$ to be $(1,1)$. Thus the
+component has degree one over $A'\times Z$. The number of
+lifts follows by the deck action. For general $p$ take instead
+a component of $W\times_Y(A\times Z)$ and its stabilizer
+$L\le H$. Its projection to $A\times Z$ has the stated form
+after identifying the product cover by the corresponding
+sublattice of $\Lambda$. The quotient of the chosen component
+by $L$ is $W$, since its projection to $W$ is an $L$-torsor.
+Equivariance identifies the linear action on the universal
+cover with $R_h$ and the action on $Z$ with $w_h$. It also
+gives the asserted equation on the translations.
+\end{proof}
+
+\subsection{Counting the entire fibre of a cover}
+
+Fix a connected finite \'etale cover $p:W\to Y$. Every map
+with its pullback is again \'etale. Comparing a lift with the
+reference lift of $p$ thus gives an automorphism of $Z$ and a
+rational isogeny of $A$. We must impose the cohomology test on
+the full space of invariant tensors, including those with
+positive degrees on both factors.
+
+Let $E=\operatorname{End}^0(A)$ and $V=H^1(A,\mathbb Q)$.
+When $A$ is a point the group of invertible linear parts below
+is trivial and the corresponding Lie algebra is zero. Put
+\[
+ \begin{aligned}
+ I_Y&=(\bigwedge\nolimits^\bullet V\otimes H^*(Z,\mathbb Q))^H,\\
+ \mathcal P_Y
+   &=\{(R,w)\in E^\times\times\operatorname{Aut}(Z):
+       (\bigwedge\nolimits^\bullet R^*\otimes w^*)|_{I_Y}=1\},\\
+ \mathcal N_Y&=N_{\mathcal P_Y}(\Gamma),\\
+ \mathfrak p_Y&=\{X\in E:(\partial_X\otimes1)|_{I_Y}=0\},\\
+ \mathfrak n_Y&=\{X\in\mathfrak p_Y:[X,R_h]=0\text{ for all }h\}.
+ \end{aligned}
+\]
+Here $\partial_X$ is the derivation induced by $X^*$ on $V$.
+The finite quotient formula identifies $\pi^*H^*(Y)$ with
+$I_Y$. In $\mathcal P_Y$ there are only finitely many possible
+$w$, since each fixes a chosen $H$-averaged ample class on $Z$.
+The same invariant construction on $A$ puts every $R$ in the
+unitary group for an $H$-invariant polarization at the real
+place. Thus $\mathcal P_Y$ and $\mathcal N_Y$ are the rational
+points of algebraic groups with the indicated Lie algebras.
+Use the finite discrete group of automorphisms preserving that
+ample class on $Z$ in the definition of the algebraic groups.
+
+\begin{proposition}\label{gen:mixed-fibre}
+In the presentation of Lemma~\ref{gen:mixed-lift} let
+$\mathcal F_p$ consist of all pairs $D=(R,w)\in\mathcal P_Y$
+satisfying the following tests.
+\begin{enumerate}
+\item $R\Lambda'\subseteq\Lambda$, giving an isogeny
+$R':A'\to A$.
+\item $D\gamma_hD^{-1}\in\Gamma$ for all $h\in L$.
+Write $D\gamma_hD^{-1}=\gamma_{\phi_D(h)}$.
+\item The equations
+\[
+      (1-R_{\phi_D(h)})b=\tau_{\phi_D(h)}-R'\sigma_h
+                      \qquad(h\in L)
+\]
+have a simultaneous solution $b\in A$. Denote the solution
+coset by $B_D$.
+\end{enumerate}
+This is a finite set stable under left multiplication by
+$\Gamma$. The entire rational pullback fibre through $p$
+consists of finite \'etale maps. As a scheme it is
+\[
+       \left(\coprod_{D\in\mathcal F_p} B_D\right)/H,
+ \qquad
+       \#\pi_0(R_p)=\frac1{m_H}
+                         \sum_{D\in\mathcal F_p}a_{\phi_D(L)}.
+\]
+The deck action on the parameters is by postcomposition with
+the affine action on $A\times Z$.
+\end{proposition}
+\begin{proof}
+For $v$ in the fibre, $v$ is finite by the pullback of an
+ample class. The canonical bundle of $Y$ is torsion
+since it becomes trivial on the finite \'etale cover, as one
+sees by taking norms. The same holds for $W$. The effective
+ramification divisor of $v$ is therefore numerically zero,
+so it is empty by intersection with an ample class. Purity
+gives \'etaleness. Pull back along $A'\times Z\to W$ and apply the lemma.
+The lift takes the form $(R'x+b,wz)$, with $R=R'i^{-1}$
+in the rational isogeny category. Equality on cohomology is
+equivalent to $D\in\mathcal P_Y$, by cancelling pullback by
+$(i,1)$ and by the covering of $W$. Equivariance gives exactly
+the last two tests. The induced homomorphism $\phi_D:L\to H$
+is unique and injective because the pairs $\gamma_h$ are
+faithful. Conversely the tests descend every such map, with
+all translations in the indicated coset. Finiteness follows
+from the restriction on $w$ and compactness for the linear
+parts in the discrete lattice
+$\operatorname{Hom}(A',A)i^{-1}$.
+
+To see the scheme structure, the lifts form a finite \'etale
+$H$-torsor over the fibre by Proposition~\ref{gen:finite-post}
+and Lemma~\ref{gen:mixed-lift}. On the product cover, each
+component through a lift consists of translations with fixed
+$(R',w)$. Indeed evaluation on the abelian factor at one
+point splits off the translation variable as a product, and
+the remaining pointed scheme has zero tangent space. The
+tangent calculation uses triviality of $T_A$ and
+$H^0(Z,T_Z)=0$. Equivariance for a given $\phi_D$ cuts out
+exactly the stated linear equations even over nonreduced
+bases. The choice of $\phi_D$ is locally constant, by the
+disjoint graphs in the fibre product of a finite \'etale
+Galois cover with itself. Equivariant families descend after
+composition with $\pi$ by finite \'etale descent. Finally the
+deck action on the pairs $D$ is free, and $B_D$ is a translate
+of $A_{\phi_D(L)}$. This proves the count.
+\end{proof}
+
+\subsection{Self-maps in all degrees}
+
+For a self-map, the deck subgroup on the source is the whole
+group $H$. Consequently a ratio must normalize the action on
+both factors. We first identify the allowed isogenies and
+translations, then check which steps of the abelian growth
+calculation continue to hold.
+
+Every surjective self-map of $Y$ is finite by numerical
+injectivity as in Theorem~\ref{gen:stein}. It is \'etale by
+torsion of $K_Y$. After precomposing the self-map with $\pi$,
+its lifts to $A\times Z$ are given by
+$(Sx+b,wz)$ where $S\in\operatorname{End}(A)$ is an isogeny,
+$w\in\operatorname{Aut}(Z)$, and for some
+$\phi\in\operatorname{Aut}(H)$ one has
+\begin{equation}\label{gen:mixed-eq}
+ \begin{aligned}
+  SR_h&=R_{\phi(h)}S,\qquad
+       ww_h w^{-1}=w_{\phi(h)},\\
+  (1-R_{\phi(h)})b&=\tau_{\phi(h)}-S\tau_h\qquad(h\in H).
+ \end{aligned}
+\end{equation}
+Indeed apply Lemma~\ref{gen:mixed-lift} after precomposition
+with $\pi$, and use equivariance. Conversely these conditions
+suffice for descent. The induced endomorphism of $H$ is
+injective by faithfulness of the pairs $(R_h,w_h)$, hence an
+automorphism. This also gives uniqueness of $\phi$. The last
+equations, if soluble, have a solution in
+$A[m_H^2]$ by the norm argument in Lemma~\ref{gen:abq-self}.
+
+\begin{theorem}\label{gen:mixed-growth}
+Use $c_d(Y),C_Y(D)$ of Section~\ref{gen:abelian-growth} for
+surjective self-maps. Let $T$ be the connected algebraic
+subgroup defining the identity component for $\mathcal N_Y$,
+and $r=\dim_{\mathbb Q}\mathfrak n_Y$. Then $T$ is a torus
+of dimension $r$ with compact real points, acting on the
+abelian factor. The following are equivalent.
+\begin{enumerate}
+\item The numbers $C_Y(D)$ are bounded.
+\item $\mathcal N_Y$ is finite.
+\item $\mathfrak n_Y=0$.
+\end{enumerate}
+In the finite case the bound
+$a_H|\mathcal N_Y|/m_H$ holds. In all cases
+\[
+              \lim_{D\to\infty}
+              \frac{\log C_Y(D)\log\log D}{\log D}
+                         =\alpha_Y ,
+\]
+where $\alpha_Y$ is given by the weight formula of
+Theorem~\ref{gen:abq-growth} for this $T$ on
+$H_1(A,\mathbb Q)$. If $r>0$ the same prime power result
+$c_{p^{w_0 v}}(Y)\asymp_Y(1+v)^r$ holds for a positive-density
+set of primes and the same choice of $w_0$ from the nonzero
+weights. Actual map counts are uniformly bounded exactly
+when $r=0$ and $q(Y)=0$.
+\end{theorem}
+\begin{proof}
+Two admissible pairs $(S,w),(S',w')$ induce equal pullback
+exactly when
+\[
+                    (S'S^{-1},w'w^{-1})\in\mathcal N_Y .
+\]
+Indeed both pairs normalize $\Gamma$ and act invertibly on
+$I_Y$. This proves the finite bound by the same lift count
+as in Proposition~\ref{gen:mixed-fibre}, with $L=H$ and
+$a_{\phi(H)}=a_H$. Each component is a translate of $A_H^0$
+up to the free permutation of the linear and $Z$ data by $H$.
+Its dimension is $q(Y)$ by the invariant description of $H^1$.
+
+The projection of the algebraic group of ratios to
+$\operatorname{Aut}(Z)$ lies in a finite discrete subgroup.
+The identity component therefore has trivial $Z$-part. It fixes the
+subalgebra $(\bigwedge^\bullet V)^H\otimes1$ and centralizes
+all $R_h$. The proof of Lemma~\ref{gen:compact-torus} applies
+to this representation even if its finite image is a proper
+quotient of $H$. It proves that the connected group is the
+asserted torus. The Lie algebra is $\mathfrak n_Y$ by
+differentiating the full list of invariants and centralizing
+the finite group. If it vanishes the algebraic group is finite.
+
+We verify the hypotheses for both halves of the proof of
+Theorem~\ref{gen:abq-growth}. In each self-map fibre the
+admissible pairs lie in a bounded number of left $T(\mathbb Q)$
+orbits, since the group of ratios has finitely many algebraic
+components. Within such an orbit the $Z$-part is fixed. The
+degree on $Y$ is the determinant of $S$ on $H_1(A,\mathbb Q)$
+because $w$ is an automorphism and $\pi$ occurs on both sides.
+Thus the row valuations, determinant inequality and unit count
+give exactly the previous upper bound. Conversely the weight
+projectors of $T$ on $H_1(A)$ belong over the splitting field
+to $\operatorname{End}^0(A)$ and commute with all $R_h$.
+The isogenies $S_{\ell,p}$ constructed there are congruent to
+one modulo $m_H$. Paired with the identity on $Z$ and zero
+translation they satisfy \eqref{gen:mixed-eq} with $\phi=1$.
+Their ratios, paired with the identity, belong to
+$T(\mathbb Q)$ by construction from its cocharacters. They
+therefore fix \emph{all} of $I_Y$, including the mixed
+invariants. Independent choices
+at distinct split primes are therefore still realized with
+the same degrees and at most the fixed factor $m_H$ lost to
+deck equivalences. This proves the limit, the prime power
+estimate and the unboundedness when $r>0$.
+\end{proof}
+
+If $K_Y$ is trivial, the top forms on $A$ and $Z$ have
+$H$-invariant tensor product. The torus is trivial on $Z$, so
+the nonzero holomorphic weights on $A$ still sum to zero.
+The bound in Corollary~\ref{gen:abq-dimension} in terms of their
+number thus applies. The stronger lower bound on the dimension
+of the fixed subspace in Proposition~\ref{gen:abq-minimum}
+used freeness on the abelian variety itself. In the product
+a deck transformation may be free on the other factor.
+
+\begin{proposition}\label{gen:mixed-self-optimum}
+Suppose $\mathcal N_Y$ is finite. Choose $e>0$ with $eR$ integral
+for every $(R,u)\in\mathcal N_Y$. For $\phi\in\operatorname{Aut}(H)$
+use the lattice
+\[
+ \Gamma_\phi=\{S\in\operatorname{End}(A):
+                              SR_h=R_{\phi(h)}S\ \ (h\in H)\}.
+\]
+Use only $\phi$ for which some $w\in\operatorname{Aut}(Z)$
+satisfies the middle conjugation condition in
+\eqref{gen:mixed-eq} and for which the determinant is not
+identically zero on the rational span of the lattice. For each
+class $s\in\Gamma_\phi/(em_H)\Gamma_\phi$ take a representative
+$S$. Let $b(s)$ be the number of pairs $(R,u)\in\mathcal N_Y$
+such that $RS$ is integral and the translation equations in
+\eqref{gen:mixed-eq} hold for some $b$ with $S$ replaced by
+$RS$ and $\phi$ by $\operatorname{Ad}_{(R,u)}\phi$ on $\Gamma$.
+Keep only classes for which the identity pair passes. Then
+\[
+              \sup_D C_Y(D)=\frac{a_H}{m_H}\max_s b(s).
+\]
+\end{proposition}
+\begin{proof}
+Choose once any witnessing $w$ for each admitted $\phi$.
+Conjugating by $(R,u)$ supplies the required conjugation for
+$uw$. The integrality and translation tests depend only on
+the indicated residue class, since $eR$ is integral and the
+$\tau_h$ are killed by $m_H$. Each class contains an isogeny
+because a nonzero determinant polynomial cannot vanish on a
+whole lattice coset. Thus the selected class with largest
+count supplies an actual self-map and all the tested pairs
+give precisely its fibre before taking the finite deck quotient
+and counting the $a_H$ components per pair. Conversely every
+self-map occurs in the test by \eqref{gen:mixed-eq}.
+\end{proof}
+
+This is a finite formula given the endomorphism lattice and
+the answers to the finitely many conjugacy questions on $Z$.
+It does not assume an algorithm to decide those questions
+from equations for an arbitrary simply connected variety.
+
+\subsection{The optimum over normal sources}
+
+To pass from self-maps to varying normal sources we first
+show that the finite \'etale condition selects whole
+components. We then replace every occurring cover by one whose
+lattice is determined by the finite list of ratios. This
+replacement will preserve the number of components.
+
+For a surjection $f:X\to Y$ from a proper integral variety define
+$R_f^{\rm et}$ to consist of the maps in $R_f$ for which the
+normalization of the joint image of $(f,g)$ has finite \'etale
+projections to $Y$. We use the union of components established
+below. Set
+\[
+ c^{\rm et}_{\rm nor}(Y)=
+       \sup_{X\ {\rm normal},\, f}\#\pi_0(R_f^{\rm et}),\qquad
+ c^{\rm et}_{\rm all}(Y)=
+       \sup_{X,\, f}\#\pi_0(R_f^{\rm et})
+\]
+with proper integral sources in both definitions. These numbers
+measure the possible components in one fibre from a common
+source. The degrees of the individual covers are unrestricted.
+
+\begin{lemma}\label{gen:mixed-reduction}
+For normal $X$ let $f=ph$ be the greatest intermediate
+finite \'etale cover as in Theorem~\ref{gen:etale-torsor}.
+Then $R_f^{\rm et}$ is a union of connected components of
+$R_f$, and precomposition with $h$ identifies it with the
+whole fibre $R_p$. For general $X$ and normalization
+$\nu:X^\nu\to X$, it is the inverse image of
+$R_{f\nu}^{\rm et}$ in $R_f$.
+\end{lemma}
+\begin{proof}
+For normal $X$ the joint map lifts to its normalized image.
+If the two projections are \'etale, the first gives an
+intermediate cover of $f$, so the second gives the required
+map $v$ with $g=vh$. Since $p$ is \'etale over the smooth target, its source
+is smooth. Apart from the pure pullback there is no
+lower-weight part to test. Injectivity of $P(h)$ therefore
+gives $v^*=p^*$ from $g^*=f^*$. Conversely for
+$v\in R_p$ the normalized joint image of $p,v$ is intermediate
+in an \'etale cover for each projection, by
+Proposition~\ref{gen:mixed-fibre}. It is therefore \'etale
+over $Y$ by passing to a Galois refinement.
+
+The map $h$ admits no further nontrivial intermediate finite
+\'etale cover of the source of $p$. Consequently the maximal
+intermediate \'etale cover of $vh$ is $v$ for every
+$v\in R_p$. Indeed a larger such cover would be \'etale over
+the source of $v$ and give just such a factor of $h$.
+By the connected component description of
+Theorem~\ref{gen:component-norm}, each component through $vh$
+is obtained by varying an automorphism of the source of $v$
+before $v$. This applies to a proper source by passing first
+to the projective Stein space. Thus the displayed set is a
+union of smooth components, and the closed immersion of
+Proposition~\ref{gen:closed-descent} is an isomorphism onto
+that union. For general $X$ the joint image is unchanged on
+normalization. Pullback equality can be tested there by
+Proposition~\ref{gen:pure}, since $Y$ is smooth. This proves
+the last assertion, including the open and closed description.
+\end{proof}
+
+For a finite test in the bounded case use the following data.
+Choose $L\le H$ and a left $\Gamma$-stable subset
+$\mathcal F\subseteq\mathcal P_Y$ containing the identity.
+Require for $D=(R,w)\in\mathcal F$ that
+$D\gamma_hD^{-1}=\gamma_{\phi_D(h)}$ for $h\in L$. Put
+\[
+ \Lambda_{\mathcal F}=\bigcap_{(R,w)\in\mathcal F}R^{-1}\Lambda,
+ \qquad A_{\mathcal F}=V_0/\Lambda_{\mathcal F}.
+\]
+This lattice lies in $\Lambda$ and is $L$-stable by the
+conjugation requirement. Write $i_{\mathcal F}:A_{\mathcal F}
+\to A$ and $R_{\mathcal F}:A_{\mathcal F}\to A$ for the maps
+induced by $1$ and $R$. Finally choose an $L$-cocycle
+$\sigma$ in $A_{\mathcal F}$ satisfying
+$i_{\mathcal F}\sigma_h=\tau_h$. Require each of the following solution sets to be nonempty.
+\[
+ B_D=\{b\in A:
+ (1-R_{\phi_D(h)})b=\tau_{\phi_D(h)}-R_{\mathcal F}\sigma_h
+                                  \text{ for all }h\in L\}.
+\]
+Call the triple $(L,\mathcal F,\sigma)$ admissible. It defines
+a connected finite \'etale cover
+\[
+ p_{\mathcal F}:W_{\mathcal F}=(A_{\mathcal F}\times Z)/L
+                                \longrightarrow Y
+\]
+as in Lemma~\ref{gen:mixed-lift}. The action is free because
+$(i_{\mathcal F},1)$ intertwines it with the free action on
+$A\times Z$. Each $b\in B_D$ gives the map
+$v_{D,b}:W_{\mathcal F}\to Y$ using $(R_{\mathcal F}x+b,wz)$.
+If $\mathcal P_Y$ is finite there are finitely many admissible
+triples. The cocycles lift fixed torsion points under a fixed
+isogeny. The equations on $b$ can also be tested on torsion,
+as in Theorem~\ref{gen:abq-all-optimal}.
+
+\begin{theorem}\label{gen:mixed-optimum}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\mathfrak p_Y=0$.
+\item $\mathcal P_Y$ is finite.
+\item $c^{\rm et}_{\rm nor}(Y)$ is finite.
+\item $c^{\rm et}_{\rm all}(Y)$ is finite.
+\end{enumerate}
+If they hold, then
+\[
+ c^{\rm et}_{\rm nor}(Y)=
+     \max_{(L,\mathcal F,\sigma)\ {\rm admissible}}
+          \frac1{m_H}\sum_{D\in\mathcal F}a_{\phi_D(L)}.
+\]
+The maximum is attained by a connected finite \'etale cover.
+If $\mathfrak p_Y\ne0$, already the single source $A\times Z$
+gives unbounded counts for finite \'etale maps.
+\end{theorem}
+\begin{proof}
+A nonzero infinitesimal solution lies on the abelian side and
+is skew-Hermitian by the invariant polarization. The argument
+of Theorem~\ref{gen:abq-uniform} with the exponential and its
+torus closure gives infinitely many rational points of the
+algebraic group defining $\mathcal P_Y$. In this use its
+equations include every invariant tensor from the two factors.
+Conversely a zero Lie algebra implies finiteness. For any finite
+list of representatives $(R,w)$ of different left $\Gamma$-orbits
+in $\mathcal P_Y$ clear the denominators by a positive integer
+$d$. The maps induced on the cover $A\times Z$ by
+$(dR,w)$ followed by $\pi$ are finite \'etale with equal
+action. Proposition~\ref{gen:mixed-fibre} for the reference
+$\pi\circ([d],1)$ puts them in distinct components, giving the
+unboundedness assertion.
+
+In the finite case use Lemma~\ref{gen:mixed-reduction} and
+Proposition~\ref{gen:mixed-fibre} for an arbitrary connected
+finite \'etale $p$. Take $\mathcal F=\mathcal F_p$ in the
+preceding test. Then $\Lambda'\subseteq\Lambda_{\mathcal F}$.
+Project the cocycle on $A'$ to $A_{\mathcal F}$. Every test
+and each solution coset is unchanged for $D\in\mathcal F$,
+because its maps $R'$ factor through this isogeny. This gives
+the required triple and the upper bound. Conversely each
+triple gives a cover and at least the indicated components.
+The set $\mathcal F$ is left stable, so no further
+identifications with omitted parameters are possible.
+This proves the formula and the equivalence of the first three
+conditions. The fourth follows from the next theorem and
+clearly implies the third.
+\end{proof}
+
+\subsection{The exact additional choices on a nonnormal source}
+
+On a nonnormal source there are two descent tests. First
+we require equality on points lying above each identified
+point. Then we require descent of functions on completed
+local rings. We show that the first test can split a component
+into smaller ones, whereas the second can only retain or
+discard a whole component that remains after the first test.
+
+Suppose $\mathcal P_Y$ is finite. For an admissible triple take a
+list $\mathcal J$ of pairs $(s_j,s'_j)$ of closed points of
+$W_{\mathcal F}$ in common fibres of $p_{\mathcal F}$. Allow
+the list to be empty and bound its length by
+\[
+        N=|\mathcal P_Y|\,a_{\max}
+                  \sum_{\ell=0}^{\dim A}(m_H a_{\max})^\ell .
+\]
+For each $D\in\mathcal F$ put
+\[
+       B_D(\mathcal J)=
+       \{b\in B_D:v_{D,b}(s_j)=v_{D,b}(s'_j)
+                                  \text{ for every }j\}.
+\]
+
+\begin{theorem}\label{gen:mixed-pinching}
+In the finite case of Theorem~\ref{gen:mixed-optimum} one has
+\[
+ \boxed{\displaystyle
+ c^{\rm et}_{\rm all}(Y)=
+ \max_{(L,\mathcal F,\sigma),\,\mathcal J}
+         \frac{1}{m_H}\sum_{D\in\mathcal F}
+                                     \#\pi_0 B_D(\mathcal J).}
+\]
+The maximum reduces to finitely many constructible nonemptiness
+tests on varieties of finite type. It is attained by a finite
+map from a projective integral variety whose normalization is
+finite \'etale over $Y$. Only identifications of finitely many
+closed points on that normalization are needed.
+\end{theorem}
+\begin{proof}
+\emph{A single point equality.}
+Work first on any connected finite \'etale $p:W\to Y$ with the
+description of Proposition~\ref{gen:mixed-fibre}. For a pair
+$s,s'$ in one fibre choose lifts $(x,z),(x',z')$ in $A'\times Z$.
+For $D=(R,w)$ the equality of the two values is equivalent to
+the existence of $h\in H$ with
+\begin{equation}\label{gen:mixed-align}
+          w z'=w_h w z,\qquad
+          R'x'+b=R_h(R'x+b)+\tau_h .
+\end{equation}
+The element $h$ is unique at every solution since the action
+is free. Thus the solutions for different $h$ are disjoint
+closed sets. For a finite list and a fixed tuple of such
+elements, all equations on $b$ are linear. The nonempty
+solution is a translate of $A_J$ where $J$ is generated by
+$\phi_D(L)$ and the selected elements. Consequently it has
+$a_J$ components. In particular, on any connected component
+of any previous list a single new equality either holds
+everywhere or cuts out at most $m_Ha_{\max}$ translates of
+strictly smaller dimension, possibly none. For this last claim
+one intersects the new translates with one component of a
+translate for the old group. The components for the larger
+group lie in individual old components.
+
+\emph{Point conditions before the conductor test.}
+Let $\nu:X^\nu\to X$ be the normalization of any proper
+integral source. Write $f\nu=ph_0$ as in
+Lemma~\ref{gen:mixed-reduction}. In the lifted parameters
+$D,b$ impose the preceding point equality on all pairs
+\[
+              s=h_0(y),\quad s'=h_0(y'),\qquad
+                        \nu(y)=\nu(y')
+\]
+of closed points. A sublist of at most $N$ pairs gives the
+same sets for all $D$. Indeed start with at most
+$|\mathcal P_Y|a_{\max}$ connected cosets. On a surviving
+coset failing some condition choose one such equality and
+continue on the resulting smaller cosets. Each branch has
+at most $\dim A$ strict dimension drops and one final test
+may remove a point. At level $\ell$ of this process there are at most
+$|\mathcal P_Y|a_{\max}(m_Ha_{\max})^\ell$ cosets to test.
+Summing through $\ell=\dim A$ gives the stated $N$. Taking all chosen pairs together suffices,
+since every surviving final coset already satisfies all the
+conditions.
+
+\emph{Descent of the completed local maps.}
+A connected coset of this pointwise locus is either entirely
+removed by descent along $\nu$ or entirely retained on points.
+To check this, suppose $b_0$ gives descent and $b$ lies in the
+same coset. At a closed point of $X$ choose lifts to $A'\times Z$
+of the images in $W$ of all its branches, and use the
+corresponding lifts on completed local rings by \'etaleness.
+Align their images in $A\times Z$ with the first branch by
+deck elements. Each alignment is the same at $b_0$ and $b$,
+since \eqref{gen:mixed-align} gives a disjoint finite closed
+decomposition of the connected coset for each of these pairs.
+Thus $b-b_0$ is fixed by the linear parts of all the aligning
+elements. The aligned tuples of completed maps for the two
+parameters differ by one common translation by $b-b_0$ on the
+abelian factor. Since $\pi$ is \'etale, this translation
+identifies the two completed target rings in such a way that
+their images in the product of completed branch rings agree.
+The image for $b_0$ lies in the completed ring of $X$, hence
+so does the image for $b$. By faithful flatness of completion
+and the coordinate test of Proposition~\ref{gen:closed-descent}
+this gives descent. This argument checks all conductor orders
+at once. Counting connected components only requires the
+underlying locus.
+
+Now take $\mathcal F=\mathcal F_p$ and push the cocycle and
+the selected points to $W_{\mathcal F}$ as in the proof of
+Theorem~\ref{gen:mixed-optimum}. All the maps in question
+factor through $W\to W_{\mathcal F}$. The point conditions are
+unchanged. They bound the number of descending components from
+above since the conductor test can only remove whole components.
+The action of $H$ still permutes the pairs $D$ freely and
+respects all these conditions. This proves the upper bound. In
+particular we have not assumed that the original source is
+seminormal.
+
+\emph{Realizing the point equalities.}
+Conversely take a triple and list in the formula. Inside
+$(p_{\mathcal F})_*\mathcal O_{W_{\mathcal F}}$ take the coherent
+subalgebra of functions having equal values at every chosen
+pair. It is the kernel, as a module, of finitely many
+differences of evaluations into skyscraper sheaves on $Y$.
+Its relative spectrum $X$ is finite over $Y$. The inclusion
+gives a finite surjection $W_{\mathcal F}\to X$ which is an
+isomorphism away from the selected fibres. The subalgebra is
+reduced, and $X$ is integral by surjectivity from an integral
+variety. Thus its normalization is $W_{\mathcal F}$. The map
+to $Y$ descends by construction. A map $W_{\mathcal F}\to Y$
+descends precisely when it satisfies the chosen point
+equalities. Indeed the only point identifications are those
+generated by the list, by interpolation on the finite sets
+in each fibre. In affine target charts the coordinate
+condition is exactly the defining subalgebra condition. These
+statements can also be checked on the finite semilocal rings
+over the affected points. Equality on cohomology descends
+by Proposition~\ref{gen:pure}. We obtain at least the
+indicated components, since $\mathcal F$ is left stable.
+The upper bound now gives equality of the maxima.
+
+Finally the pairs range over a bounded power of
+$W_{\mathcal F}\times_Y W_{\mathcal F}$. Choose their lifts
+on the product cover. On this finite parameter cover and for
+each of finitely many alignment tuples, the equations
+\eqref{gen:mixed-align} give closed conditions with the
+variable $b$ in a projective variety. Existence is closed
+after eliminating $b$. When the equations have a solution the
+component count for the tuple is the fixed integer $a_J$.
+The tuples are disjoint for any fixed choice of lifts. Thus
+the counts are constructible and the maximum is given by the
+claimed finite list of tests.
+\end{proof}
+
+\begin{corollary}\label{gen:mixed-whole}
+If $K_Y$ is trivial, all statements about $R_f^{\rm et}$ above
+hold for the entire pullback fibre from any proper integral
+source. The same applies if a finite collection of holomorphic
+forms on $Y$ has injective joint contraction off codimension
+at least two.
+\end{corollary}
+\begin{proof}
+On the normal projective Stein space for the normalized map
+apply Theorem~\ref{cor:unram} in the first case. In the second
+case all holomorphic forms are visible, the canonical bundle
+is torsion and Corollary~\ref{gen:ramification-factor} with
+the identity contraction applies. The normalized joint image
+is unchanged on passage to a surjective model of the source.
+\end{proof}
+
+In the absence of a ramification criterion the unrestricted
+claims above are for self-maps and finite \'etale covers.
+For a general surjection only the part specified in
+Lemma~\ref{gen:mixed-reduction} was counted. The passage from
+maps to components is essential even when $q(Y)=0$, since
+the covering space may have a positive-dimensional translation
+group.
+
+\subsection{Dominant maps from arbitrary sources}
+
+For a nonproper source the closed joint image still makes
+sense, but ordinary cohomology can lose information at the
+boundary. We use the comparison on compactifications from
+Theorem~\ref{gen:finite-model}. This lets us apply the proper
+case without treating a cohomology class that disappears on
+the open as zero on its compactification.
+
+\begin{corollary}\label{gen:mixed-open}
+For any dominant $f:X\to Y$ with arbitrary integral source,
+take the fibre $\mathcal R_\partial(f)$ of
+Theorem~\ref{gen:finite-model} and retain the part where the
+normalization of the closed joint image has two finite
+\'etale projections. This is a union of connected components.
+The two optimal component counts, for normal and for arbitrary
+sources, are exactly $c^{\rm et}_{\rm nor}(Y)$ and
+$c^{\rm et}_{\rm all}(Y)$ of
+Theorems~\ref{gen:mixed-optimum} and~\ref{gen:mixed-pinching}.
+For a normal source the part in question identifies with the
+entire fibre $R_p$ for the largest intermediate finite \'etale
+cover $p:W\to Y$ of $f$. Under the hypotheses of
+Corollary~\ref{gen:mixed-whole} the joint-image condition is
+automatic throughout $\mathcal R_\partial(f)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{gen:finite-model}. The closed joint image
+for a pair on $X$ agrees with that of the corresponding pair on
+$S'$ because $X^\nu$ maps dominantly to the normalization $S$
+and both pairs agree there after precomposition. The resulting
+statement follows from Lemma~\ref{gen:mixed-reduction} and
+the results for proper sources, which themselves are allowed
+here. For normal $X$ the largest intermediate \'etale cover
+of $u:S\to Y$ is also the largest one for $f$. Indeed any
+lift to an intermediate finite cover of $Y$ extends from $X$
+to the chosen normal compactification carrying the extension
+of $f$, by integral closedness on affine charts. It factors
+through the contraction to $S$ by constancy on its connected
+fibres. The converse follows by restriction.
+\end{proof}
+
+The test in this corollary can equivalently be formulated on
+the normalized closed joint image, by requiring its two
+\'etale arrows to have equal ordinary pullback. Indeed
+Proposition~\ref{gen:boundary} and smoothness of $Y$ give
+this equivalence, as well as ordinary equality on $X$.
+For a nonproper source we do not deduce equality on the
+joint image from ordinary equality on $X$.

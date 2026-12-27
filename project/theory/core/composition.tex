@@ -1,0 +1,674 @@
+\section{The Littlewood--Richardson rule for composition}
+\label{cor:lrfields}
+\roadmap{Given the inseparability profiles of two dominant maps, which profiles can their composite have?}
+{The intrinsic tower $J K^{p^i}$ satisfies the Littlewood--Richardson inequalities. We use finite modules and monomial maps to prove sufficiency, interpreting the extra columns in unequal dimensions on the reduced generic fibres. For projective endomorphisms a pair of compatible semilinear frames also prescribes the two algebraic degrees.}
+
+Work over an algebraically closed field $k$ of characteristic
+$p>0$. The field inequalities also hold over perfect fields.
+Consider two dominant rational maps and the induced tower
+\[
+ X\dashrightarrow Y\dashrightarrow Z,\qquad
+ k\subset J=k(Z)\subset K=k(Y)\subset L=k(X).
+\]
+Write $m,n,r$ for the dimensions of $X,Y,Z$. If the original
+maps are everywhere defined and have smaller images, use the
+closures of the images of $X$ in the middle and at the end.
+For a specified tower write
+\[
+ a=\lambda(L/K),\qquad b=\lambda(K/J),\qquad c=\lambda(L/J).
+\]
+What can $c$ be for given $a,b$? The bounds on the partial
+sums in \eqref{cor:comporder} do not give the complete answer.
+The extra conditions have a classical combinatorial form.
+
+We now reverse the convention on ordering profiles. In this
+section each list is in \emph{decreasing} order, omitting or
+padding zeros as convenient. Before zeros are omitted its
+length is the transcendence degree of the smaller field.
+For a list $d$ set
+\[
+    d'_s=\#\{j:d_j\ge s\},\quad
+    h_t(d)=\sum_j\min(t,d_j)=\sum_{s=1}^t d'_s,\quad
+    |d|=\sum_j d_j .
+\]
+In particular if $A\supset B$ have transcendence degrees
+$u\ge v$ and profile $d$, then
+\begin{equation}\label{cor:lrht}
+        \log_p[A:B A^{p^t}]=t(u-v)+h_t(d).
+\end{equation}
+
+\subsection{The combinatorial test}
+
+We first fix the diagram convention, since interchanging
+rows and columns in just one of the three lists changes the
+test. Use the entries of a partition as \emph{column heights}.
+Thus the usual row partition of this diagram is the conjugate.
+A Littlewood--Richardson (LR) sequence from $a$ to $c$
+with content $b'$ is a chain of partitions
+\[
+                 a=\gamma^0,\gamma^1,\ldots,\gamma^q=c
+\]
+in which the following three conditions hold. We allow empty
+final steps.
+\begin{enumerate}
+\item Each column increases by zero or one at a step.
+\item The number of added boxes at step $i$ is $b'_i$.
+The steps exhaust the content, so $q\ge b_1$ if $b$ is nonempty.
+\item Put $\delta_i(t)=h_t(\gamma^i)-h_t(\gamma^{i-1})$.
+For $1\le i<q$ and $t\ge0$ one has
+\[
+                       \delta_{i+1}(t+1)\le\delta_i(t).
+\]
+\end{enumerate}
+Fill each added box with its step number. Each row is
+weakly increasing and each column strictly increasing.
+The last inequality says exactly that in every initial
+part of the word read from right to left by rows, top
+row first, the number of $i+1$'s is at most the number
+of $i$'s. In a row all the $i+1$'s precede the $i$'s, so
+the strongest check compares the former through row $t+1$
+with the latter through row $t$. By the Littlewood--Richardson
+rule the number of these fillings is $c_{a',b'}^{c'}$,
+equal to $c_{a,b}^{c}$ by simultaneous conjugation of
+all three partitions. Write $\mathrm{LR}(a,b;c)$ for
+this number.
+
+We use the following classical realization of the same test.
+Over a principal ideal domain $R$ with prime element $\pi$,
+a finite length $\pi$-primary module has type $d$ if its
+cyclic summands have lengths $d_j$. The Green--Klein theorem
+\cite{pw:Klein,pw:Schmid} gives an exact sequence
+\[
+                  0\longrightarrow U\longrightarrow V
+                     \longrightarrow V/U\longrightarrow0
+\]
+of types $b,c,a$ precisely when the test succeeds. More
+precisely every allowed sequence occurs as the types of
+$V/\pi^iU$ by \cite[Theorems~4.1 and 4.2]{pw:Schmid}.
+Below $R=\mathbb Z$ gives monomial maps and
+$R=\mathbb F_p[\pi]$ gives additive maps. The field
+necessity argument is separate. It does not assume that
+an arbitrary field tower admits such module coordinates.
+
+\begin{theorem}[Composition in equal target dimensions]
+\label{cor:lrcomposition}
+Suppose $m\ge n=r$. The possible triples of length $n$ are
+exactly those with
+\[
+                          \mathrm{LR}(a,b;c)>0 .
+\]
+For a given tower the LR sequence is intrinsic. It is
+\begin{equation}\label{cor:fieldsequence}
+      \gamma^i=\lambda(L/K_i),\qquad
+               K_i=J K^{p^i}\quad(i\ge0).
+\end{equation}
+Conversely each such sequence is attained. One may take all
+three varieties smooth projective and the maps surjective.
+For $m=n\ge1$ one can even prescribe the algebraic degrees of two
+endomorphisms of $\mathbb P^n$, subject to the individual degree
+constraints in Theorem~\ref{cor:allprofiles}.
+\end{theorem}
+
+\begin{lemma}\label{cor:lrstep}
+For arbitrary $m\ge n\ge r$ the initial segment of
+\eqref{cor:fieldsequence} up to $i=q$ is an LR sequence
+with content given by the conjugate of
+\[
+           b(q)=\bigl(q^{[n-r]},\min(b_1,q),\ldots,
+                                    \min(b_r,q)\bigr).
+\]
+Here $q^{[n-r]}$ denotes $n-r$ copies of the integer $q$.
+\end{lemma}
+\begin{proof}
+All fields used in the proof are finitely generated over $k$.
+If $A\subset B$ in $L$ have the same transcendence degree,
+the entries of $\lambda(L/B)$ are at most the corresponding
+entries of $\lambda(L/A)$. Indeed
+\[
+       [B L^{p^t}:B L^{p^{t+1}}]\le
+       [A L^{p^t}:A L^{p^{t+1}}]
+\]
+because the first pair of fields is obtained by adjoining
+$B$ to both fields of the second pair. Taking logarithms
+and subtracting the common relative dimension compares the
+conjugate lists by \eqref{cor:lrht}.
+Also $\lambda(L/B^p)$ adds one to every entry of
+$\lambda(L/B)$, including the zero entries. Indeed for $t\ge1$,
+\[
+         [L:B^p L^{p^t}]=p^m[L:B L^{p^{t-1}}].
+\]
+Apply these two facts to $K_{i-1}^p\subset K_i\subset K_{i-1}$.
+This gives the single-box condition on each column.
+
+For the number of boxes we need the exact increase in total
+size, even if the first map drops dimension. We claim
+\[
+  |\gamma^i|-|\gamma^{i-1}|=\log_p[K_{i-1}:K_i]
+                                =n-r+b'_i .
+\]
+For the first equality take $t$ large. The field
+$K_i L^{p^t}$ is separably generated over $K_i$, hence
+linearly disjoint from the purely inseparable $K_{i-1}/K_i$
+over $K_i$. Apply \eqref{cor:lrht} and subtract. The second
+equality is another application of that formula. Finally
+\[
+            \delta_i(t)=\log_p[K_{i-1}L^{p^t}:K_i L^{p^t}].
+\]
+Raising the two fields on the right to $p$-th powers preserves
+this degree. Adjoining $J$ to both resulting fields can only
+decrease it. The new logarithm is exactly $\delta_{i+1}(t+1)$.
+This proves the third condition.
+\end{proof}
+
+When $r=n$, $K_i/J$ is separable for all $i\ge b_1$, with
+the convention $b_1=0$ for an empty list. Indeed then
+$K_i=J K_i^p$. Consequently $J L^{p^t}=K_i L^{p^t}$ for
+every $t$, as the residual extension is both separable and
+purely inseparable. This proves necessity in
+Theorem~\ref{cor:lrcomposition}. The converse will be proved
+in two forms below.
+
+\subsection{When the second map drops dimension}
+
+For $r<n$ the fields $K_i$ keep shrinking even after the
+defects of $K/J$ vanish. We stop at an index $q$ beyond all
+entries of $b$ and $c$. At that point $n-r$ growing columns
+can be recognized by their height, so the other columns
+recover the profile $c$ without any limiting ambiguity.
+
+\begin{theorem}[A finite test in all dimensions]\label{cor:lrrect}
+Fix $m\ge n\ge r$ and lists $a,b,c$ of respective lengths
+$n,r,r$. Choose an integer $q$ strictly greater than every
+entry of $b$ and $c$, with $q\ge1$. The triple occurs if and
+only if there is a partition $d$ padded to length $n$ such that
+\begin{equation}\label{cor:recttest}
+ \mathrm{LR}(a,b(q);d)>0,\qquad
+         \{\text{entries of }d\text{ strictly below }q\}
+                          =\{\text{entries of }c\}
+\end{equation}
+as multisets, including zeros. The answer is independent of
+the choice of such $q$. The search is finite since
+$|d|=|a|+|b(q)|$. Every witnessing sequence of $q$ steps is
+realized by monomial maps on split tori, extending to
+surjections between smooth projective varieties.
+\end{theorem}
+\begin{proof}
+Take $d=\gamma^q$ in \eqref{cor:fieldsequence}. For $0\le t\le q$
+we have $K_q L^{p^t}=J L^{p^t}$, so
+\[
+                     h_t(d)=(n-r)t+h_t(c).
+\]
+The first differences for $1\le t\le q$ count entries
+at least $t$. In particular exactly $n-r$ entries are
+at least $q$, and the entries below $q$ are those of $c$,
+including zeros. Lemma~\ref{cor:lrstep} gives the first
+condition of \eqref{cor:recttest}.
+
+Conversely take the module sequence for this LR sequence
+over $\mathbb Z$ at the prime $p$. Present $V$ as
+$\mathbb Z^n/M$ using its at most $n$ nonzero elementary
+divisors. Let $N$ be the inverse image of $U$ in
+$\mathbb Z^n$. Thus
+\[
+   M\subset N\subset \mathbb Z^n,\qquad
+   N/M\simeq U,\qquad
+   \mathbb Z^n/(M+p^iN)\simeq V/p^iU.
+\]
+Take $L=k(x_1,\ldots,x_m)$. For a sublattice $P$ of
+$\mathbb Z^n$ write $k(P)$ for the field generated by the
+Laurent monomials in the first $n$ variables with exponents in
+$P$. Sums of lattices give composita, and multiplication of
+a lattice by $p$ gives the field of $p$-th powers. For a
+finite-index inclusion the field degree equals the lattice
+index, by using monomials from distinct cosets as a basis.
+The linear independence follows by clearing denominators.
+The finite span is a field because it is a domain containing
+all the generating monomials.
+
+Put $K=k(N)$. The profile of $L/k(P)$ for a full lattice
+of $p$-power index is the list of lengths of
+$\mathbb Z^n/P$. This follows by adjoining the $p^t$th powers
+and using \eqref{cor:lrht}, with the last $m-n$ independent
+variables accounting for $(m-n)t$. In particular the first
+profile is $a$. Choose a basis $y_1,\ldots,y_n$ of $N$ in
+Smith normal form for the inclusion $M\subset N$, writing
+the corresponding Laurent monomials also as $y_j$. Then
+\[
+       k(M)=k(y_1^{p^q},\ldots,y_{n-r}^{p^q},
+                  y_{n-r+1}^{p^{b_1}},\ldots,y_n^{p^{b_r}}).
+\]
+Let $J$ be generated by just the last $r$ entries. The
+second profile is $b$, and for $0\le i\le q$ one has
+$J K^{p^i}=k(M+p^iN)$. Thus the whole prescribed chain
+through step $q$ is realized. For $0\le t\le q$ we again have
+the displayed equality of truncated sums with the actual
+third profile in place of $c$. Its conjugate at $q$ is zero,
+since precisely $n-r$ entries of $d$ are at least $q$.
+Consequently those sums determine the actual profile, which
+is $c$.
+
+To pass to projective varieties compactify the last torus
+by a smooth projective toric variety. Take the normalized
+graph closure of the map from the middle torus, using a
+projective toric compactification of the latter. The graph
+on the tori is itself a torus, so the normalized closure
+is projective toric and maps to the last variety. Refine
+its fan by star subdivisions to a regular fan, then repeat
+the graph construction and refinement one step earlier.
+Here regular means that each cone is generated by part of
+a lattice basis. The subdivisions in
+\cite[Theorem~11.1.9]{gen:toric} are projective and use
+only the lattice, so the argument works over $k$. The
+extended maps are proper and dominant, hence surjective.
+The function fields have not changed. Taking $r=n$ proves
+the first converse in Theorem~\ref{cor:lrcomposition}.
+\end{proof}
+
+\subsection{The induced map on the generic fibre}
+
+The extra $n-r$ entries of the finite test have geometric
+meaning. We identify them on the reduced generic fibres
+and then remove the auxiliary truncation from the criterion.
+Put $l=n-r$, let $J_\infty$ be the perfect closure of $J$
+in an algebraic closure of $L$, and define
+\[
+         \beta=\lambda(LJ_\infty/KJ_\infty)
+             \quad\text{over the perfect field }J_\infty .
+\]
+This list has length $l$ and describes the map between
+the reduced generic fibres over the perfected base field.
+Extension to an algebraic closure and passage to compatible
+generic components give the same profile. Indeed the further
+extension of constants is separable. At each step of
+\eqref{cor:lrht} the degree is purely inseparable, so
+adjoining the same separable constants to both sides
+preserves the degree by linear disjointness. For a chosen
+pair of generic points the fields are the corresponding
+composita. The \emph{number} of components requires the
+full algebraic closure, as we explain below.
+
+\begin{theorem}[Four profiles and interlacing]\label{cor:lrfibre}
+For $m\ge n\ge r$ the following assertions hold.
+\begin{enumerate}
+\item For every $q>\max(b_1,c_1)$, using zero for empty lists,
+\[
+      \gamma^q=(q+\beta_1,\ldots,q+\beta_l,c_1,\ldots,c_r).
+\]
+Thus every sequence constructed in Theorem~\ref{cor:lrrect}
+determines its entire continuation. In particular
+\begin{equation}\label{cor:lrconservation}
+                     |a|+|b|=|c|+|\beta|.
+\end{equation}
+\item The four lists $a,b,c,\beta$ occur if and only if
+there is a partition $\eta$ of length at most $r$ satisfying
+\begin{equation}\label{cor:doubleLR}
+          \mathrm{LR}(\eta,\beta;a)>0,\qquad
+          \mathrm{LR}(\eta,b;c)>0 .
+\end{equation}
+\item When $\beta$ is free, the criterion for $a,b,c$ is
+the existence of $\eta$ as above with
+\[
+             a_j\ge\eta_j\ge a_{j+l}\quad(1\le j\le r),
+                    \qquad \mathrm{LR}(\eta,b;c)>0 .
+\]
+This involves no auxiliary truncation.
+\end{enumerate}
+Whenever the criterion holds one can realize the lists on
+smooth projective models with a field $J\subset M\subset K$
+such that $M/J$ is purely inseparable of type $b$, $K/M$
+is purely transcendental and $\lambda(L/M)=\eta$. Only the
+realizing tower is asserted to have this form.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{cor:lrrect} the last $r$ entries of
+$\gamma^q$ are $c$ and the first $l$ entries are at least $q$.
+At each subsequent step exactly $l$ boxes are added, at most
+one per column. Hence the first $l$ entries all increase by
+one. Write them as $q+\beta_j^*$ with $\beta^*$ independent
+of $q$. For every $s\ge0$ subtract the two indices in
+\eqref{cor:lrht} at $q+s$ and take $p^q$th roots. This gives
+\begin{align*}
+ ls-h_s(\beta^*)
+    &=\log_p[J K^{p^q}L^{p^{q+s}}:J L^{p^{q+s}}]\\
+    &=\log_p[K J^{1/p^q} L^{p^s}:J^{1/p^q} L^{p^s}].
+\end{align*}
+Passing to the directed union in $q$ gives the same degree.
+Indeed a finite list of monomials in generators of $K$ with
+exponents less than $p^s$ spans at every level, and any
+dependence over the union occurs at a finite stage.
+Now $J_\infty L^{p^s}=(J_\infty L)^{p^s}$. The last logarithm
+at the limit is $ls-h_s(\beta)$, proving (1), with
+\eqref{cor:lrconservation} obtained by counting boxes.
+
+To prove necessity in (2), replace the tower by the
+monomial realization of its finite sequence in
+Theorem~\ref{cor:lrrect}. By (1) this preserves all four
+profiles. Use the character lattice $\Lambda=\mathbb Z^n$
+of the first $n$ coordinates. Let $N$ be the full lattice
+for $K$, and $Q\subset N$ the rank-$r$ lattice for $J$.
+Take its two saturations
+\[
+      \Lambda'=(Q\otimes\mathbb Q)\cap\Lambda,\qquad
+                 P=\Lambda'\cap N.
+\]
+Then $\Lambda/N$ has type $a$, $P/Q$ has type $b$, and
+$\Lambda'/Q$ has type $c$. This follows by taking Smith
+bases for the full and saturated inclusions separately.
+All the finite quotients here are $p$-groups. In fact
+$\Lambda'/P$ injects into $\Lambda/N$, and $P/Q$ is a
+$p$-group. Adjoining $J_\infty$ thus gives every monomial
+of $\Lambda'$. In the complementary coordinates the image
+of $N$ in $\Lambda/\Lambda'$ is a full lattice, and the
+$l$ characters of a complementary basis are algebraically
+independent over $J_\infty$. The lattice calculation in
+these $l$ variables gives type $\beta$ for
+$\Lambda/(\Lambda'+N)$. Put
+$\eta=\operatorname{type}(\Lambda'/P)$. The exact sequences
+with middle groups $\Lambda/N$ and $\Lambda'/Q$ have,
+respectively, subgroup and quotient types $(\eta,\beta)$
+and $(b,\eta)$. The Green--Klein theorem gives
+\eqref{cor:doubleLR}.
+
+Conversely choose a group of type $a$ and a subgroup of
+type $\eta$ with quotient of type $\beta$. Map
+$\Lambda=\mathbb Z^r\oplus\mathbb Z^l$ onto the group by
+using $r$ generators of the subgroup, padded by zeros, and
+$l$ lifts of quotient generators. Write $N$ for the kernel,
+$\Lambda'$ for the first summand and $P=N\cap\Lambda'$.
+Then $\Lambda'/P$ has type $\eta$. The second LR condition
+gives a group of type $c$ with subgroup of type $b$ and
+quotient of type $\eta$. Present this group as a quotient
+of $\Lambda'$ and take the inverse image of that subgroup.
+This inverse image and $P$ have quotients of the same type
+$\eta$, hence a Smith basis change in $\Lambda'$ carries
+one onto the other. Its effect on the presentation kernel
+gives $Q\subset P$. Apply the monomial construction with
+$M=k(P)$ and $m-n$ additional independent variables as
+before. The field $K/M$ is purely transcendental since
+$N/P$ is free of rank $l$. The type of $L/M$ is that of
+$\Lambda'/P$, because $\Lambda'$ is saturated. This proves
+(2) and the realization assertion.
+
+For (3) a subgroup $E$ of type $\eta$ in a group $D$ of
+type $a$, with quotient generated by at most $l$ elements,
+satisfies
+\[
+                         a'_s-l\le \eta'_s\le a'_s .
+\]
+The upper bound follows by comparing the subgroups killed
+by $p$ in $p^{s-1}E$ and $p^{s-1}D$. The lower bound follows
+by adjoining at most $l$ generators to $p^{s-1}E$ to generate
+$p^{s-1}D$. These inequalities are the stated interlacing.
+Conversely pad $\eta$ with zeros and consider the partitions
+$\theta^i_j=\max(\eta_j,a_{j+i})$ for $0\le i\le l$, with
+$a_h=0$ for $h>n$. They decrease from $a$ to $\eta$ and
+satisfy
+$\theta^i_j\ge\theta^{i+1}_j\ge\theta^i_{j+1}$.
+In the usual row convention the difference is a horizontal
+strip, so the LR rule gives an inclusion with cyclic
+quotient, possibly trivial, at each step. Taking successive
+subgroups gives a quotient generated by at most $l$ elements.
+This proves (3).
+\end{proof}
+
+In geometric terms \eqref{cor:lrconservation} says that the
+product of the generic multiplicities of the two maps equals
+the generic multiplicity of the composite times that of the
+induced map on the reduced generic fibres. This accounts for
+the entire defect in multiplicativity, including when the
+second map is inseparable.
+
+\begin{proposition}[Counting geometric generic components]\label{ps:lrsep}
+The four profiles have a second, independent companion
+invariant. For $A/B$ write $\sigma(A/B)$ for the number of
+irreducible components of the geometric generic fibre. In a
+tower set
+\[
+ U=\sigma(L/K),\quad V=\sigma(K/J),\quad W=\sigma(L/J),
+ \quad Z_*=\sigma(L\overline J/K\overline J),
+\]
+using compatible composita in an algebraic closure of $L$.
+Then
+\begin{equation}\label{ps:lrsepeq}
+           V\mid W,\qquad UV=WZ_* .
+\end{equation}
+There are the following additional conventions in dimension
+zero. If $r=0$, then $V=W=1$. If $n=r$, then $Z_*=1$.
+Subject only to these conditions, any positive integers can
+be prescribed together with any admissible four profiles,
+even with any allowed finite sequence in
+Theorem~\ref{cor:lrrect} giving those profiles. One can take
+smooth projective varieties and surjective morphisms.
+\end{proposition}
+\begin{proof}
+For a finitely generated extension $A/B$, the components
+over $\overline B$ correspond to embeddings of the relative
+separable algebraic closure of $B$ in $A$. Indeed this finite
+separable subextension splits, each remaining factor stays
+a domain over a separable closure by linear disjointness,
+and purely inseparable extension preserves the underlying
+irreducible space. The Galois action on these components
+is transitive.
+
+Consider the minimal primes of $L\otimes_J\overline J$
+above those of $K\otimes_J\overline J$. The map is
+faithfully flat and the two rings are zero-dimensional
+since $\overline J/J$ is algebraic. Each of the $V$ primes
+downstairs therefore has exactly $W/V$ primes above it
+by transitivity. Fix one downstairs with residue field
+$K\overline J$. Extend this field to $\overline K$.
+Each of the $W/V$ primes contributes precisely $Z_*$
+primes after this extension, since the residue fields
+upstairs are the compatible composita $L\overline J$,
+conjugate over the chosen component. Equivalently one
+may decompose the Artinian algebra
+$L\otimes_K(K\overline J)$ into its local factors,
+discard nilpotents and tensor each residue field with
+$\overline K$. This counts $U$ primes in total and proves
+\eqref{ps:lrsepeq}. The conventions follow from $k$ being
+algebraically closed and from $K\overline J=\overline J$
+when $n=r$. The use of the algebraic closure in $Z_*$ is
+important. Passing only to the perfect closure would leave
+the separable components unsplit.
+
+To prove sufficiency put $w=W/V$, so $U=wZ_*$. Begin with
+the monomial realization in Theorem~\ref{cor:lrrect}, using
+the prescribed finite sequence when given. Write $J_0$ for
+the bottom field at this stage. Use the character basis of
+$\Lambda=\mathbb Z^n$ adapted to the saturated lattice
+$\Lambda'$ of rank $r$ in the proof of
+Theorem~\ref{cor:lrfibre}, and let $x_1,\ldots,x_n$ be its
+characters. Before adjoining the $m-n$ extra variables,
+$k(x_1,\ldots,x_n)/K$ and
+$k(x_1,\ldots,x_r)/J_0$ are finite purely inseparable.
+The field $K$ is purely transcendental over a finite
+purely inseparable extension of $J_0$.
+
+Replace $x_1$ by a separable rational function of a fresh
+variable of degree $w$ and $x_{r+1}$ by one of degree $Z_*$.
+This enlarges the source field. Omit the first replacement
+when $r=0$ and the second when $n=r$, as their degrees
+are then one. Independently, replace $J_0$ by a subfield
+$J$ of separable index $V$ by applying a separable rational
+function to one of its independent monomial generators
+when $r>0$. The first two changes multiply the separable
+degree above $K$ by $wZ_*$. Only the first multiplies the
+separable degree above $J_0$, by $w$, because the variables
+after the first $r$ are still algebraically independent
+over the enlarged field of the first $r$ variables. The
+last change multiplies the two counts over the bottom
+field by $V$. This gives exactly the required counts by
+\eqref{ps:lrsepeq}. The source extension preserves all
+orders by \eqref{cor:comporder}. Also
+$J K^{p^i}=J_0 K^{p^i}$ for every $i$ since the residual
+extension is both separable and purely inseparable. Thus
+the full sequence and all four profiles are unchanged.
+
+We justify smooth projective realization even when these
+separable degrees are divisible by $p$. Compactify the
+bottom torus by a product of projective lines, so the last
+change is a morphism. Choose the smooth projective toric
+source of the original tower to map also to the product of
+projective lines in the chosen character coordinates, using
+the same graph and fan refinements as before. Realize the
+first two changes by base change in the indicated factors.
+A separable map of projective lines of any degree $d$ can
+be chosen with all branch values in $\mathbb G_m$. Use
+$t^d$ if $p\nmid d$ and $t^d+t$ otherwise, followed by a
+change of coordinates moving the finite branch set.
+
+Over a point of the product let $I$ consist of the changed
+factors at which a branch value occurs. The toric source
+is smooth over $\mathbb G_m^I$ on the inverse image of
+that torus. Indeed projection to the indicated characters
+splits on tori since they are part of a basis. The action
+of this splitting identifies the inverse image with a
+product of $\mathbb G_m^I$ and its fibre over the identity,
+which is smooth since the product is smooth. Base change
+in these factors thus gives a smooth variety locally, and
+the other changes are \'{e}tale there. The total base
+change is projective and finite flat over the old source.
+Its generic algebra is the field just constructed by
+independence of the variables, hence the new source is
+integral. Composing with the old maps gives the claimed
+surjections.
+\end{proof}
+
+\begin{example}
+In dimension two the composition of profiles $a=b=(2,0)$
+has the three possible profiles
+\[
+                          (4,0),\quad(3,1),\quad(2,2).
+\]
+Now let $a=(2,1)$ and $b=(1)$, with $m=n=2$ and $r=1$.
+Interlacing gives $1\le\eta_1\le2$ and $c_1=1+\eta_1$.
+Both occur for $K=k(x^{p^2},y^p)$ inside $L=k(x,y)$ by
+taking the $p$-th power of one or the other generator for
+$J$. When $c_1=2$ the relative profile is $(2)$ and when
+$c_1=3$ it is $(1)$. The earlier estimate
+\eqref{cor:comporder} alone would also permit $c_1=4$.
+\end{example}
+
+\subsection{Two fixed ordinary pullbacks on projective space}
+
+The monomial construction permits modifications of the
+projective models. To keep all three models equal to
+projective space we return to additive polynomials, now
+with compatible bases for the map and its composite.
+
+Take $m=n=r\ge1$ and prescribe algebraic degrees
+$D_1=p^u s$, $D_2=p^v t$ with $s,t$ prime to $p$.
+First work with $s=t=1$. Denote the affine space of
+coefficient arrays in \eqref{cor:addpolys} for exponent $u$
+by $\mathcal A_u$, using only the additive polynomials.
+Let $\mathcal A_0$ be the single point for the identity map.
+A pair $P\in\mathcal A_u$, $Q\in\mathcal A_v$ gives
+$R=Q\circ P\in\mathcal A_{u+v}$. The order here is important.
+The first set of defining equations is read in the
+\emph{quotient} of a semilinear space. The second is read in a
+subspace.
+
+For the rest of the chapter the type of a semilinear operator
+means its list of nilpotent chain lengths. Its total space
+dimension will always be stated. Put $A=nu$, $B=nv$,
+$C=A+B$ and fix a $C$-dimensional vector space $V$.
+Let $\mathcal F$ be the variety of triples $(T,W,z)$ with
+\begin{itemize}
+\item $T$ a $p$-semilinear operator on $V$ and $W$ a
+$T$-stable subspace of dimension $B$,
+\item $z=(z_1,\ldots,z_n)\in V^n$ a frame of length $u+v$
+in the sense of \eqref{cor:frame}, whose images are a frame
+of length $u$ in $V/W$.
+\end{itemize}
+All parameter spaces in the dimension statements below have
+their reduced structure. These are ordinary constructible
+or locally closed parameter spaces over $k$.
+
+\begin{lemma}[Simultaneous frames]\label{cor:lrframe}
+There is an isomorphism
+\[
+            \mathcal F\simeq \mathrm{GL}(V)\times
+                          \mathcal A_u\times\mathcal A_v .
+\]
+The three profiles of $(P,Q,R)$ are the types on $V/W,W,V$
+respectively. The fields in \eqref{cor:fieldsequence} give
+precisely the types on $V/T^iW$.
+\end{lemma}
+\begin{proof}
+The relations on $V/W$ express each $T^u z_j$ modulo $W$
+as a combination of the $T^d z_l$, $d<u$. Subtract this
+combination to obtain $w_j\in W$. These are the evaluations
+of the polynomials $P_j$ on the tuple $z$, interpreting
+$p$-th powers by $T$. The vectors $T^d w_j$, $0\le d<v$,
+form a basis of $W$. They have leading terms $T^{u+d}z_j$
+with all other terms of lower iterate order. The relations
+at step $v$ on the $w_j$ now give $Q$. The relation on $V$
+is $Q(P(z))=0$, with the coefficients raised to the required
+powers by semilinearity. Thus the full frame gives a matrix
+of change of basis and the two arrays. Conversely take the
+companion operator for $Q\circ P$, its distinguished frame
+and the span of the indicated iterates of $P_j(z)$. The
+relations show stability, and the same triangular calculation
+gives both frame properties. Transport by the chosen basis
+matrix. These constructions are regular, using inversion only
+of the two frame determinants in local trivializations.
+For $u=0$ one has $W=V$ and $w_j=z_j$. For $v=0$ one has
+$W=0$ and the relations on the quotient are already the
+full relations. If both vanish all frames are empty lists
+of iterates, so both maps are the identity.
+
+By Lemma~\ref{cor:kerpol} the individual and composite types
+are as asserted. For the intermediate fields, take
+$L=k(x)$, $K=k(P(x))$, $J=k(R(x))$ and form
+\[
+              L\otimes_{J K^{p^i}L^{p^j}} L .
+\]
+In difference coordinates $\eta$ its equations over $L$
+are $R(\eta)=0$, $P(\eta)^{[p^i]}=0$ and
+$\eta^{[p^j]}=0$. As in that lemma, after imposing the first
+equations the other two sets kill $T^iW+T^jV$ in the
+presentation by $V$. The length is therefore
+$p^{\dim V/(T^iW+T^jV)}$. Varying $j$ yields exactly the
+type of the quotient by $T^iW$ via \eqref{cor:lrht}.
+\end{proof}
+
+\begin{proof}[Projective realization in Theorem~\ref{cor:lrcomposition}]
+Let $|a|\le A$, $|b|\le B$ and fix an allowed LR sequence
+with final type $c$. In particular $|c|=|a|+|b|\le C$
+and all three types have at most $n$ columns. Use the
+Green--Klein construction over $\mathbb F_p[\pi]$ at $\pi$.
+Take the matrix of multiplication by $\pi$ on the middle
+module and its invariant subspace over $\mathbb F_p$. Extend
+to $k$ and let this matrix act after coordinatewise Frobenius.
+The ranks of all powers and quotients in the given sequence
+are unchanged since the data are over $\mathbb F_p$. This
+gives a nilpotent semilinear operator. Add a bijective summand
+of dimension $C-|c|$ with a stable subspace of dimension
+$B-|b|$, using coordinate Frobenius. We have obtained $T,W$.
+
+The frame condition on $V$ is a nonempty open in $V^n$
+by the argument preceding \eqref{cor:companion}. The condition
+on $V/W$ is the inverse image of a nonempty open under a
+surjective linear map. They have nonempty intersection.
+Lemma~\ref{cor:lrframe} now realizes the desired profiles by
+endomorphisms of projective space.
+
+For the prime-to-$p$ factors use $P\circ[s]$ followed by
+$[t]\circ Q$, with $[d]$ the coordinate power map on the
+standard affine chart extended to projective space.
+Precomposition extends the source field by a finite
+separable extension, which preserves every profile by
+\eqref{cor:comporder}. Postcomposition replaces $J$ by
+a subfield $J'$ of finite separable index, and for every
+$i$ one has $J'K^{p^i}=JK^{p^i}$. The extension between
+these two fields is both separable and purely inseparable.
+This proves the assertion for the whole sequence and both
+prescribed degrees.
+\end{proof}
+
+In particular separability of one map leaves the profile of
+the other unchanged in equal dimensions. When both maps are
+inseparable, even the list of intermediate fields of the
+form $J K^{p^i}$ may have several possible sequences of
+profiles with the same three end profiles. We next measure
+this ambiguity in a family.

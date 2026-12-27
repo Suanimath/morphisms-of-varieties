@@ -1,0 +1,573 @@
+\section{The exact calculation for abelian covers}
+\label{gen:abelian-quotients}
+\roadmap{How many connected components can share a pullback when the target is a quasi-\'etale quotient of an abelian variety?}{For a fixed source, a finite list of monodromy representations gives
+covers on which every lift has a linear part and a translation.
+The polarization bounds the linear parts in a lattice, and the
+translation equations describe the components and their scheme
+structure. For self-maps we vary the degree and test uniform
+boundedness by differentiating the action on invariant cohomology.}
+
+A normal projective variety $B$ is called $\mathbb Q$-abelian
+if it admits a finite quasi-\'etale cover by an abelian variety.
+One source of such targets is the special maximal rationally
+connected (MRC) fibration of a normal projective variety with
+a polarized endomorphism \cite[Proposition~1.6]{gen:mz}. The
+calculation uses only the cover of $B$. In particular it applies
+when we have no endomorphism of $B$ to start with.
+
+Even a quotient with no invariant one-forms can have many
+endomorphisms. To see which of them agree on cohomology, we
+must compute the action on the invariant part of the entire
+exterior algebra. Taking exterior powers after passing to
+invariants in degree one would lose this information.
+
+Let $\dim B=n>0$. Choose a presentation
+\[
+   \pi:A\longrightarrow B=A/H,\qquad
+   h(x)=R_h x+\tau_h,\qquad R:H\hookrightarrow
+                          \operatorname{Aut}_{\rm gp}(A)
+\]
+with $\pi$ quasi-\'etale and $R$ faithful. Write $\Gamma=R(H)$
+for the linear deck group. To obtain this presentation, take
+the Galois closure of the given cover. The resulting map to $B$
+is quasi-\'etale, and the map to the original abelian variety
+is \'etale by purity \cite{cor:purity}. A connected
+finite \'etale cover of an abelian variety is an abelian variety
+after choosing an origin. Every deck transformation is affine,
+since a morphism between abelian varieties taking zero to zero
+is a homomorphism. Divide by the normal subgroup of deck
+translations. Its quotient is an abelian variety and the
+residual linear action is faithful. This construction is
+related to the Albanese closure in codimension one of Nakayama
+and Zhang \cite[Lemma~2.12]{gen:nz}. Write
+\[
+      A_L=\{x\in A:R_hx=x\ \text{for all }h\in L\},
+      \qquad a_L=|\pi_0(A_L)|\quad(L\leq H).
+\]
+These are the fixed groups of the \emph{linear} parts. The affine
+action of $L$ on $A$ need not have a fixed point.
+
+For a finite quotient $p:W\to W/L$, rational pullback identifies
+$H^*(W/L)$ with $H^*(W)^L$. Indeed finite fibres give vanishing
+of the higher direct images of the constant sheaf by proper base
+change. The invariant summand of its direct image is the constant
+sheaf, and averaging is exact. In particular
+\[
+                H^*(B)=
+             \left(\bigwedge\nolimits^\bullet
+                        H^1(A,\mathbb Q)\right)^H
+\]
+under $\pi^*$. It is pure in every degree. Consequently equality
+of actions from $B$ may be tested after any proper surjective
+change of source by Proposition~\ref{gen:pure} and strictness.
+
+\subsection{The finite lattice calculation}
+
+A map to $B$ need not lift on the source itself. We first
+list the covers on which it can lift, then impose equivariance
+on each cover. This separates the discrete choice of a homomorphism
+of abelian varieties from the continuous choice of an origin.
+
+Let $S$ be normal projective of dimension $n$. Fix an ample
+line bundle $L_B$ on $B$ and an ample integral numerical class
+$D$ on $S$. We seek maps $u:S\to B$ with $[u^*L_B]=D$.
+They are automatically finite surjections. One can optionally
+prescribe their whole rational cohomological action $\theta$.
+
+Take representatives of the finitely many conjugacy classes
+of homomorphisms
+\[
+               \rho:\pi_1(S_{\rm reg})\longrightarrow H.
+\]
+The fundamental group is finitely generated since a smooth
+complex quasi-projective variety has finite CW type. Write
+$L=\operatorname{im}\rho$. Let $p:W\to S$ be the normal cover
+associated to $\ker\rho$, with the deck group identified with $L$.
+This means taking the connected \'etale cover of $S_{\rm reg}$
+by Riemann existence \cite[Theorem~3.4]{gen:riemann} and
+normalizing $S$ in its field. Fix the convention for monodromy
+so the chosen deck action is on the left. With an origin for the
+Albanese map $a:W\to C=\operatorname{Alb}(W)$ write
+\[
+                  a(hw)=U_h a(w)+c_h\qquad(h\in L).
+\]
+A candidate lift is $w\mapsto Ta(w)+b$, where
+$T\in\operatorname{Hom}(C,A)$ and $b\in A$. To decide whether
+$T$ occurs, apply the following tests.
+\begin{enumerate}
+\item The intertwining equations $T U_h=R_hT$ hold for all $h\in L$.
+\item The simultaneous equations
+\[
+                    (1-R_h)b=\tau_h-Tc_h\qquad(h\in L)
+\]
+have a solution $b\in A$. Denote their solution set by $F_T$,
+a translate of $A_L$.
+\item For $\Theta=\pi^*L_B$ one has
+$[(Ta)^*\Theta]=p^*D$.
+\item If the action $\theta$ was prescribed, impose in addition
+\[
+                        (Ta)^*\pi^*=p^*\theta .
+\]
+\end{enumerate}
+Write $\mathcal T_\rho$ for the set of $T$ passing the selected
+tests. The last test is a finite system of equations on the
+lattice, since pullback on the torus is exterior algebra on
+degree one. Translation contributes no term to either of the
+last two tests.
+
+\begin{theorem}\label{gen:abq-lattice}
+The pullback fibre with these data is, as a scheme, the disjoint
+union over $[\rho]$ of
+\[
+                \left(\coprod_{T\in\mathcal T_\rho}F_T\right)
+                             \big/ C_H(L),
+\]
+where the centralizer acts by postcomposition on $Ta+b$.
+It permutes the $T$ freely. The number of connected components is
+\[
+                \sum_{[\rho]}
+                   \frac{a_L\,|\mathcal T_\rho|}{|C_H(L)|},
+\]
+and each component in a summand is isomorphic to $A_L^0$.
+All the sets $\mathcal T_\rho$ are finite. These statements hold
+for surjections from any proper normal source after fixing a
+realized numerical pullback of $L_B$ and replacing the source by
+its common Stein space.
+\end{theorem}
+\begin{proof}
+Given $u$, pull back the $H$-cover over the open set
+$S_{\rm reg}\cap u^{-1}(B_{\rm reg})$. The complement in
+$S_{\rm reg}$ has complex codimension at least two. Removing it
+does not change the fundamental group, by general position of
+loops and homotopies with respect to a stratification. A choice
+of a point in a fibre gives the monodromy $\rho$ up to conjugacy.
+On the corresponding open of $W$ we obtain an $L$-equivariant
+lift to $A$. The closure of its graph in $W\times_B A$ is finite
+and birational over $W$. Normality therefore extends the lift to
+a morphism $\ell:W\to A$, still equivariant by density. The Albanese property writes it uniquely
+as $\ell=Ta+b$. Equivariance is exactly the first two tests since
+$a(W)$ contains the origin and generates $C$. The remaining
+tests follow by pullback along $p$.
+
+Conversely, the equations give an equivariant lift. It is finite
+and surjective by the ample class test and equality of dimensions.
+It descends after composition with $\pi$ to a morphism $u$ from
+$W/L=S$. Finite surjectivity of $p$ detects numerical equivalence,
+and $p^*$ detects ordinary cohomology by the finite quotient
+formula. Thus $u$ has the required data. Over the open set above,
+equivariance identifies the cover from $W$ with a connected
+component of the pulled back $H$-torsor, by the free action in
+each fibre. This recovers the prescribed monodromy. Two lifts
+for the same $\rho$ differ by a unique element of $H$ on the
+connected open set, and equivariance places it in $C_H(L)$ by
+surjectivity of the lift. If such an element fixes $T$ then
+$R_hT=T$, which forces $R_h=1$ since $T$ is surjective.
+Faithfulness gives $h=1$.
+
+These identifications retain the scheme structure. For fixed
+$p$, the scheme of lifts of $up$ along $\pi$ is finite \'etale
+over the indicated fibre of maps $u$ by
+Proposition~\ref{gen:finite-post}. Equivariance is an open and
+closed condition there, being equality of sections of a finite
+\'etale morphism after base change. Conversely an equivariant
+family descends after composition with $\pi$, since the finite
+quotient $W/L$ commutes with base extension by averaging.
+The morphism scheme to $A$ is a disjoint union of copies of $A$
+indexed by $\operatorname{Hom}(C,A)$. Indeed translation accounts
+for every map with a given linear part, and evaluation at the
+origin on $W$ gives the inverse. The pointed scheme has zero
+tangent space because $T_A$ is trivial and all regular functions
+on $W$ are constant. Thus the equivariant scheme is given by the
+displayed group equations, smooth in characteristic zero.
+The centralizer acts simply transitively on each nonempty
+geometric lift fibre, proving the quotient description and count.
+
+It remains to explain why the lattice search terminates.
+Fix an ample Cartier divisor $M$ on $S$. The form
+\[
+     Q_\rho(T)=c_1((Ta)^*\Theta)\cdot(p^*M)^{n-1}
+\]
+on $\operatorname{Hom}(C,A)$ is a positive definite integral
+quadratic form. It is quadratic by the exterior algebra formula
+in degree two. A nonzero homomorphism induces a nonconstant
+map on $W$, so its value is positive. This proves positivity
+on rational vectors, hence positive definiteness over the reals
+since a negative value would persist on nearby rational vectors,
+while the kernel of a singular rational matrix contains a nonzero
+rational vector. The third test forces
+\[
+                    Q_\rho(T)=|L|\,(D\cdot M^{n-1}).
+\]
+Only finitely many lattice points occur. The final statement
+uses Theorem~\ref{gen:stein} and purity of the cohomology of $B$.
+\end{proof}
+
+For fixed $S,B,M,L_B$, let $r$ be the maximal rank among the
+lattices defined by the first test. If $r=0$, no map occurs.
+Otherwise the number of components is
+$O((1+D\cdot M^{n-1})^{(r-1)/2})$. Indeed for a lattice of
+rank $r'$ the first $r'-1$ coordinates have size bounded by
+a constant times the square root of the prescribed norm, and
+the last satisfies a quadratic equation with at most two
+solutions. The implicit constant here depends on the fixed
+varieties and polarizations.
+
+\subsection{Nonnormal sources}
+
+Normalization gives a finite list of abelian parameter spaces.
+To determine which maps descend, we compare completed local
+rings along every branch of the source. The key observation
+is that translation removes the parameter from the pointed
+maps once we identify their target germs by deck transformations.
+
+\begin{corollary}\label{gen:abq-nonnormal}
+For an arbitrary proper integral source, each nonempty numerical
+pullback fibre of surjections to $B$ has reduction a finite union
+of translates of abelian subvarieties in the parameter spaces of
+Theorem~\ref{gen:abq-lattice} for the normalized Stein space.
+The same holds after imposing the ordinary rational action.
+This includes non-seminormal sources.
+\end{corollary}
+\begin{proof}
+Let $S$ be the Stein space, now possibly nonnormal. Use the
+theorem on its normalization, with the induced ample class,
+and keep the notation $p:W\to S$ for the composite finite map.
+Proposition~\ref{gen:closed-descent} realizes the desired fibre
+as a closed locus. By purity the ordinary comparison can also
+be made on $W$. We give the explicit local test, parallel to
+Theorem~\ref{gen:nonnormal-hkp}, since $B$ need not be
+non-uniruled.
+
+Fix $T$ and $s\in S$ closed, with inverse images
+$w_1,\ldots,w_j$ on $W$. Put $x_i=Ta(w_i)$.
+For a descending parameter $b$ choose $h_i\in H$ with
+$h_i(x_i+b)=x_1+b$, including $h_1=1$. Write $J$ for the
+stabilizer of $x_1+b$ in $H$. Keep these equalities and require
+all elements of $J$ to fix $x_1+b$. They impose finitely many
+linear equations on $b\in F_T$.
+
+In translated coordinates the completed local ring of the
+target is $\widehat{\mathcal O}_{A,0}^{R(J)}$, by the local
+finite quotient formula. Its images in the completed rings at
+the $w_i$ are given simultaneously by the pointed maps
+\[
+                       R_{h_i}\big(Ta-x_i\big).
+\]
+The tuple of homomorphisms is independent of $b$. Descent at
+$s$ is the condition that the image of this ring lie in
+$\widehat{\mathcal O}_{S,s}$ inside
+$\prod_i\widehat{\mathcal O}_{W,w_i}$. This test holds at
+every solution of the chosen linear equations if it holds at
+the original point. Indeed the stabilizer may grow, in which
+case its ring of invariants only shrinks. Conversely every
+descending point is obtained by one of these finite choices.
+For each choice the solution is a translate of a closed subgroup
+of $A_L$, hence a finite union of translates of its identity
+component. We keep the choices that occur at some descending
+point. Their union is exactly the local descent locus.
+
+The tests are sufficient together by faithful flatness of
+completion applied to the quotient of the finite direct image
+algebra by $\mathcal O_S$. Intersecting over all closed $s$
+reduces to a finite intersection by Noetherianity. This proves
+the claim on reductions, as the centralizer only permutes the
+distinct $T$ summands. Higher order descent along the conductor
+is included in the completed-ring test.
+\end{proof}
+
+\subsection{All degrees of self-maps}
+
+For a self-map there is no need to repeat the monodromy search.
+After precomposing with $\pi$, any further connected cover of
+$A$ would act by translations, which the faithful linear deck
+action excludes. We also reduce the translation test to a
+single finite torsion group.
+
+Put $m=|H|$. Translating the origin of $A$
+we may and do assume $\tau_h\in A[m]$ for all $h$. Indeed for
+$s=\sum_{h\in H}\tau_h$ the cocycle identity gives
+$(1-R_g)s=m\tau_g$. Change origin to a point $z$ with $mz=s$.
+
+\begin{lemma}\label{gen:abq-self}
+Every surjective endomorphism of $B$ lifts along $\pi$ to
+$F(x)=Tx+b$ on $A$, with $T$ an isogeny. Its lifts are a free
+$H$-orbit under postcomposition. The admissible linear parts
+are precisely the isogenies $T$ for which some
+$\varphi\in\operatorname{Aut}(H)$ satisfies
+\[
+     TR_h=R_{\varphi(h)}T,\qquad
+     (1-R_{\varphi(h)})b=\tau_{\varphi(h)}-T\tau_h
+                          \quad(h\in H)
+\]
+with a common solution $b$. The automorphism $\varphi$ is
+unique, and the solutions are a translate of $A_H$. They are
+nonempty if and only if one solution lies in $A[m^2]$.
+\end{lemma}
+\begin{proof}
+Apply the lifting construction of
+Theorem~\ref{gen:abq-lattice} to the composite $A\to B\to B$.
+The resulting connected cover $W\to A$ is \'etale by purity.
+It is an isogeny after choice of origins, so its deck group
+acts by translations. The lift to $A$ is a translation of an
+isogeny. Equivariance now makes every $R_h$ of its monodromy
+group the identity, since the source action has trivial linear
+part. Faithfulness makes that group trivial. This proves lifting
+from $A$ itself. Two lifts differ by a unique deck element.
+Applying this to precomposition by $h$ yields the equations and
+a homomorphism $\varphi$, which is injective by invertibility
+of $T$ over $\mathbb Q$ and faithfulness of $R$. The converse
+is descent to the quotient.
+
+If a solution $b$ exists, then $mb\in A_H$. Multiplication
+by $m$ on $A_H$ is the restriction of $\sum_h R_h$, whose
+image lies in $A_H^0$ by connectedness. Thus $m^2b\in A_H^0$.
+Subtract an $m^2$-division point in $A_H^0$ without changing the
+equations. This yields the torsion test.
+\end{proof}
+
+Each admissible linear part up to the left action of $\Gamma$
+therefore contributes exactly $a_H$ connected components,
+each isomorphic to $A_H^0$. This follows also scheme-theoretically
+by the finite \'etale lift argument above for the fixed map
+$\pi$ from the source cover. There are no additional components
+from a proper subgroup of $H$, since $Fh=\varphi(h)F$ and
+$\varphi$ is surjective. The rational action of the endomorphism
+is the action of $T$ on the invariant exterior algebra.
+
+\subsection{A uniformity test and the optimal constant}
+
+To compare counts in different degrees, divide one admissible
+isogeny by another in the rational endomorphism algebra.
+Equality on cohomology then becomes a condition on a group of
+ratios independent of the prescribed action. Its Lie algebra
+will decide whether there is a bound, while finitely many
+congruences will give the best bound when it exists.
+
+Write $E=\operatorname{End}(A)\otimes_{\mathbb Z}\mathbb Q$,
+$V=H^1(A,\mathbb Q)$, and
+$\mathcal I=(\bigwedge^\bullet V)^H$. For an element $X\in E$,
+write $\partial_X$ for the degree-zero derivation of the exterior
+algebra acting by $X^*$ on $V$. Define
+\[
+ \begin{aligned}
+ \mathcal N
+   &=\{R\in E^\times:R\Gamma R^{-1}=\Gamma,\
+           (\bigwedge\nolimits^\bullet R^*)|_{\mathcal I}=1\},\\
+ \mathfrak n
+   &=\{X\in E:XR_h=R_hX\ (h\in H),\
+                  \partial_X|_{\mathcal I}=0\}.
+ \end{aligned}
+\]
+In particular $\Gamma\subseteq\mathcal N$.
+The space $\mathfrak n$ is obtained by linear equations over
+$\mathbb Q$.
+
+\begin{theorem}\label{gen:abq-uniform}
+For the surjective endomorphisms of $B$, let $c(B)$ denote the
+supremum of the numbers of connected components in a fibre of
+the entire rational pullback, over all actions and degrees.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $c(B)$ is finite.
+\item $\mathcal N$ is finite.
+\item $\mathfrak n=0$.
+\end{enumerate}
+In the finite case
+\[
+                       c(B)\leq a_H\,|\mathcal N|/|H|.
+\]
+There is equality whenever the affine action of $H$ has a common
+fixed point. In general the optimal constant is given by the
+finite calculation below. The corresponding supremum for numbers
+of actual maps is finite exactly when $\mathfrak n=0$ and
+$q(B)=0$, in which case it equals $c(B)$.
+\end{theorem}
+
+\begin{proof}
+If $T,T'$ are admissible linear parts, their actions agree on
+$\mathcal I$ if and only if $T'T^{-1}\in\mathcal N$. Indeed both
+normalize the linear deck group and preserve the invariant
+algebra, and both act invertibly there. For fixed $T$ the
+eligible linear parts therefore form a subset of $\mathcal N T$,
+on which $\Gamma$ acts freely on the left. The preceding component
+description proves the bound if $\mathcal N$ is finite.
+If all $\tau_h=0$, choose a positive common denominator $d$ for
+$\mathcal N$. All $dR$ with $R\in\mathcal N$ are admissible
+isogenies with $b=0$. Their actions agree with that of $[d]$,
+giving equality.
+
+The group $\mathcal N$ is the group of rational points of a
+linear algebraic group defined over $\mathbb Q$ in $E^\times$.
+Its Lie algebra is $\mathfrak n$, since infinitesimal
+normalization of a finite group is centralization and
+differentiation of exterior powers gives the displayed derivation.
+Thus $\mathfrak n=0$ implies finiteness.
+
+We prove the converse in a form also giving unboundedness of
+the component counts. The issue is arithmetic. An infinite real
+group alone would give no integral isogenies satisfying the
+translation equations. We construct a rational torus and then
+find rational points on it that are close to the identity at
+each prime dividing $m$.
+
+Suppose $0\ne X\in\mathfrak n$. Choose an
+$H$-invariant polarization on $A$ by summing translates of an
+ample divisor. Its class belongs to $\mathcal I^2$. On real
+homology the exponential $\exp(tX)$ preserves the alternating
+form of this polarization and commutes with the complex structure.
+It therefore preserves the associated positive definite real
+inner product. In particular $X$ is semisimple over $\mathbb C$.
+The path $\exp(tX)$ lies in the real points of the stated group
+and centralizes $\Gamma$, by the defining infinitesimal equations.
+
+For completeness, diagonalize $X$ over a finite Galois extension
+of $\mathbb Q$ and write its eigenvalues with multiplicities
+as $\lambda_1,\ldots,\lambda_{2n}$. The Zariski closure of the
+path in the diagonal torus is the subtorus defined by
+\[
+     \prod z_i^{e_i}=1
+             \quad\left(e_i\in\mathbb Z,\ \sum e_i\lambda_i=0\right).
+\]
+Indeed a Laurent polynomial vanishes on that path precisely
+when its coefficients sum to zero in each group of equal
+exponents, by independence of finitely many distinct exponential
+functions. The lattice of relations is saturated. The subtorus
+is independent of basis within each eigenspace and is preserved
+by Galois conjugation, which permutes the eigenspaces and their
+relations. It therefore descends to $\mathbb Q$. It has positive
+dimension since $X\ne0$. Denote it by $T_0$.
+
+There are infinitely many $R\in T_0(\mathbb Q)$ satisfying
+\[
+             R-1\in m\big(\operatorname{End}(A)\otimes\mathbb Z_p\big)
+                      \qquad\text{for every prime }p\mid m .
+\]
+Here is an explicit density argument. Over a finite Galois
+splitting field $K$ write $T_0$ as a product of copies of
+$\mathbb G_m$. Taking a point over $K$ to the product of all
+its conjugates defines a dominant rational parametrization over
+$\mathbb Q$ from an open subset of affine space, using coordinates
+of $K$ in a rational basis. Indeed after base change to an
+algebraic closure this map is the product map from the factors
+indexed by the embeddings of $K$. At the identity it is regular
+and takes value $1$. Rational coordinate vectors sufficiently
+close to that point at the finitely many primes in question
+satisfy the congruences. Such vectors are Zariski dense, as
+one sees by adding arbitrary integral vectors multiplied by a
+sufficiently divisible fixed integer. Dominance proves the claim.
+
+We can now clear denominators without losing descent.
+Choose an arbitrarily long finite list of these $R_i$ in
+different left $\Gamma$-orbits. Their denominators are prime
+to $m$, so there is a common multiple $d$ of the denominators
+with $d\equiv1\bmod m$. The isogenies $dR_i$ commute with $\Gamma$
+and act as the identity on $A[m]$. They therefore commute with
+the original affine deck group, by our choice of origin. All
+descend to endomorphisms with the same rational action as $[d]$
+and lie in distinct components by Lemma~\ref{gen:abq-self}.
+This proves unboundedness.
+
+Finally $\dim A_H^0=q(B)$ by the invariant formula on
+$H^1(\mathcal O_A)$ and the tangent space of the fixed group.
+A positive dimensional component already contains infinitely
+many maps, and a zero dimensional smooth component is one point.
+\end{proof}
+
+When the affine action has no common fixed point, some ratios
+can fail to preserve the translation equations. The next
+finite search discards precisely those failures.
+
+\begin{proposition}\label{gen:abq-optimal}
+Suppose $\mathcal N$ is finite. Fix $d>0$ with
+$d\mathcal N\subseteq\operatorname{End}(A)$. For each
+$\varphi\in\operatorname{Aut}(H)$ take the lattice
+\[
+       \Gamma_\varphi=\{T\in\operatorname{End}(A):
+                TR_h=R_{\varphi(h)}T\quad(h\in H)\}.
+\]
+Discard the lattice if the determinant on rational homology
+vanishes identically on its rational span. For each remaining
+residue class $t\in\Gamma_\varphi/(dm)\Gamma_\varphi$, and
+any representative $T$, let $b(t)$ count the $R\in\mathcal N$
+for which $RT$ is integral and the translation equations of
+Lemma~\ref{gen:abq-self} have a solution in $A[m^2]$, using the
+automorphism of $H$ obtained by composing $\varphi$ with
+conjugation by $R$ on $\Gamma$. Retain only classes for which
+$R=1$ passes. Then
+\[
+                   c(B)=\frac{a_H}{|H|}\max_{\varphi,t} b(t).
+\]
+\end{proposition}
+\begin{proof}
+Changing $T$ by $dm\,U$ changes each $RT$ by an integral
+endomorphism divisible by $m$. This preserves integrality and
+all translation tests, since $\tau_h\in A[m]$. Every retained
+class contains an isogeny, because it is Zariski dense in the
+rational span of the lattice and the determinant is a nonzero
+polynomial there. Choose such a representative. The passing
+elements are exactly the admissible linear parts in its
+pullback fibre after left multiplication, by the ratio
+criterion in Theorem~\ref{gen:abq-uniform}. Dividing by the
+free left action of $\Gamma$ and multiplying by the number of
+connected components of the translation group gives the
+formula. The identity ensures the list is nonempty.
+\end{proof}
+
+\subsection{Consequences for polarized endomorphisms}
+
+A single polarized endomorphism supplies a base on which to
+compare all self-maps. Polarization of the particular map
+being iterated gives a second conclusion. The eigenvalues on
+the Albanese exclude cancellations in the sum governing the
+displacement of its iterates.
+
+\begin{corollary}\label{gen:abq-polarized}
+Suppose a normal projective variety $Y$ with klt singularities
+admits a polarized endomorphism of degree greater than one.
+One can choose a regular equidimensional MRC fibration
+$Y\to B$, with $B$ a point or $\mathbb Q$-abelian, such that
+every surjective endomorphism descends to $B$. In the second
+case each fixed pure pullback fibre on $Y$ projects into one
+ordinary pullback fibre on $B$, calculated by
+Lemma~\ref{gen:abq-self}. In particular, if $q(B)=0$ and
+$\mathfrak n=0$, at most $c(B)$ distinct endomorphisms of
+the base occur, independently of degree.
+\end{corollary}
+\begin{proof}
+The existence, regularity and fibre properties of the special
+MRC fibration are \cite[Proposition~1.6]{gen:mz}. Apply
+Corollary~\ref{gen:mrc-base-polarization} to this fixed
+fibration and use the purity of $B$.
+\end{proof}
+
+\begin{proposition}\label{gen:abq-iteration}
+On any normal projective $Y$, suppose $f^*L\equiv dL$ for
+an ample class $L$ and a real number $d>1$. On the component
+of $f$, every positive iteration map $h\mapsto h^l$ is affine.
+The induced map between the abelian displacement parameters
+$D(Y)$ is an isogeny. In particular the roots in this component
+of any prescribed endomorphism form an affine scheme.
+\end{proposition}
+\begin{proof}
+Put $n=\dim Y>0$. On the holomorphic one-forms pulled back
+from $\operatorname{Alb}(Y)$ use the Hermitian form
+\[
+       (\alpha,\beta)\longmapsto
+              \int_Y i\,\alpha\wedge\overline\beta\,c_1(L)^{n-1},
+\]
+computed on a resolution. It is positive definite since the
+Albanese image generates its abelian variety and $L$ admits a
+positive representative on the smooth locus. Numerical
+equivalence of divisors gives the same real Chern class after
+pullback to a smooth projective model. The projection formula
+and $\deg f=d^n$ show that pullback multiplies this Hermitian
+form by $d$. Thus all eigenvalues on the Albanese tangent
+space have modulus $\sqrt d$, as do those on the invariant
+subspace for $A_Y$. In particular no
+eigenvalue is a root of unity. The sum of the first $l$ powers
+starting with the identity is thus an isogeny on $A_Y$ and,
+via $\ell'_Y:D(Y)\to A_Y$, the analogous sum is an isogeny on
+$D(Y)$. Apply
+Theorem~\ref{gen:general-iteration} and
+Corollary~\ref{gen:mrc-self}. The zero dimensional case is immediate.
+\end{proof}

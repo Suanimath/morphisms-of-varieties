@@ -1,0 +1,345 @@
+\section{The canonical double cover in irregularity one}
+\label{ia:mixed-elliptic}
+\roadmap{Does a rationally trivial automorphism on a mixed
+surface remain visible on integral cohomology after passage
+from its canonical double cover to the surface?}
+{Lift to the cover of irregularity two. The free part of
+first homology can kill some of the torsion on taking
+coinvariants. We compute exactly what it kills. A norm to
+a bielliptic surface then determines the correction term in
+the cyclic quotient formula.}
+
+Let $S$ be a surface isogenous to a product of mixed type
+with $q(S)=1$. We use the minimal presentation of
+Section~\ref{st:mixed-int}, now with $C/H=E$ elliptic. The
+canonical \'etale double cover and its involution are
+\[
+             X=(C\times C)/H,\qquad \tau:X\to X.
+\]
+Here $H$ acts by $(u,\varphi(u))$, and $\tau$ is induced
+by $(x,y)\mapsto(y,dx)$, where $d=t^2$ for a chosen
+$t\in G\setminus H$. Thus $q(X)=2$.
+
+\begin{theorem}[Mixed surfaces of irregularity one]\label{ia:mixed-q1}
+The rational kernel on $S$ is naturally isomorphic to the
+rational kernel on $X$. It has order at most two.
+The integral action on $H^2(S,\mathbb Z)$ detects every
+nonidentity element of the rational kernel.
+
+In the exceptional case write the abelian group $H$ additively.
+The map $C\to E$ has $2k$ branch points with the same
+inertia generator $\gamma$ of order two, and
+$\gamma\ne\varphi(\gamma)$. Put
+\[
+ \begin{gathered}
+ V=H/2H,\qquad W=\bigwedge\nolimits^2_{\mathbb F_2}V,\qquad
+ W_0=W/\big((1-\textstyle\bigwedge^2\varphi)W+
+                  \bar d\wedge\overline{H^\varphi}\big).
+ \end{gathered}
+\]
+Bars denote images in $V$. If $h$ generates the rational
+kernel on $S$, then
+\[
+ (h^*-1)H^2(S,\mathbb Z)
+          \simeq (\mathbb Z/2)^{2k-2}\oplus W_0,
+                    \qquad W_0\ne0 .
+\]
+The displayed isomorphism of groups need not be canonical.
+\end{theorem}
+
+\subsection{Lifting and the rational kernel}
+
+\begin{proof}[Proof of Theorem~\ref{ia:mixed-q1}, first step]
+The subgroup of the bidisc deck group preserving both
+factors is preserved under any normalizer. It defines $X$.
+Of the two lifts of any automorphism of $S$ to $X$, exactly
+one preserves both factors on the bidisc. This choice gives
+an injective homomorphism. The two summands in
+$H^1(X,\mathbb Q)=H^1(E,\mathbb Q)^{\oplus2}$ are preserved
+by this lift and exchanged by $\tau$. Their diagonal projects
+isomorphically onto either summand. Thus a rationally trivial
+automorphism lifts to one acting trivially in degree one.
+
+By \cite[Theorem~0.1]{srf:CL} the rational kernel on $S$
+has order at most three, since equality at four requires an
+unmixed surface. Suppose it has an element $h$ of order three.
+Its chosen lift $h'$ has order three. Above each fixed point
+both sheets are fixed, so $e(\operatorname{Fix}(h'))=2e(S)=e(X)$
+by the fixed set Euler formula downstairs. The Lefschetz
+formula upstairs and duality now give trace $b_2(X)$ in
+degree two. Hence $h'$ is rationally trivial, contradicting
+\cite[Theorem~1.1]{srf:CLZ}.
+
+If $h$ has order two, the two lifts $h',\tau h'$ are
+involutions. Writing $L$ for the Lefschetz number gives
+\[
+              L(h')+L(\tau h')=2L(h)=e(X).
+\]
+Indeed projection onto the $\tau$-invariants is averaging.
+At any fixed point of $\tau h'$ the two tangent directions
+from the product are exchanged, so its fixed set is a union
+of smooth curves. Each has genus at least two, by lifting
+its universal cover to the bidisc. Consequently
+$L(\tau h')\le0$, with equality only for the empty fixed
+set. But $L(h')\le e(X)$ since the action on degree one
+is trivial. Thus $h'$ is rationally trivial and $\tau h'$
+has no fixed points.
+
+Conversely a nonidentity element of the rational kernel on
+$X$ is unique, and hence commutes with $\tau$. It preserves
+the two factors, by the description in
+Section~\ref{ia:q2section}. Its descent is nontrivial and
+rationally trivial. This proves the first assertion and
+gives precisely the stated group and inertia data by
+\cite[Theorem~1.3]{srf:CLZ}. In the two identical coordinates
+on $C\times C$, $h'$ is induced by $(\gamma,\gamma)$.
+Its fixed set is finite and nonempty. Since $\tau h'$ acts
+freely, the same fixed set assertion holds for $h$.
+\end{proof}
+
+\subsection{The first homology lost in the quotient}
+
+Let $\Gamma$ be the orbifold group of $E$ with $2k$ cone
+points of order two, and $\rho:\Gamma\to H$ the monodromy.
+Set $B=S/\langle h\rangle$. We use the common coordinate
+system on both copies of $\Gamma$, so
+\[
+ K=\pi_1(X)=\{(A_1,A_2)\in\Gamma^2:
+                     \rho(A_2)=\varphi\rho(A_1)\}.
+\]
+Now $\varphi^2=1$ since $H$ is abelian.
+Let $J=H/\langle\gamma,\varphi\gamma\rangle$, let
+$\Lambda_E=\pi_1(E)$ and write $\alpha:\Lambda_E\to J$ for
+the map induced by $\rho$. It is onto.
+
+\begin{lemma}[Coinvariants of the double cover]\label{ia:mixed-loss}
+The homomorphism $H_1(S,\mathbb Z)\to H_1(B,\mathbb Z)$
+is onto with elementary abelian kernel of dimension
+$2k-2+\dim W_0$. Moreover $W_0\ne0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{ia:orbit} the map from $K^{\rm ab}$ to the
+fundamental group of $X/\langle h'\rangle$ is the quotient
+by torsion. Its image in $\Lambda_E^2$ is the lattice
+\[
+      \Lambda=\{(x,y):\alpha(y)=\varphi\alpha(x)\}.
+\]
+Indeed one can adjust each of the two handle lifts by a
+meridian, which permits exactly the two independent changes
+$\gamma,\varphi\gamma$ in the compatibility condition.
+The involution $\tau$ acts by interchange. Both $X\to S$
+and $X/\langle h'\rangle\to B$ are free double covers.
+Abelianizing either extension gives an injection of the
+coinvariants upstairs, with cokernel $C_2$, since
+$H_2(C_2,\mathbb Z)=0$. It follows by right exactness that
+the kernel in question is the image of $(K^{\rm ab})_{\mathrm t}$
+in $(K^{\rm ab})_{\langle\tau\rangle}$.
+
+By the calculation in Proposition~\ref{ia:h1} we have
+\[
+ 0\to W\to K^{\rm ab}\to
+ P=\{(a,b)\in(\Gamma^{\rm ab})^2:\rho(b)=\varphi\rho(a)\}
+ \to0 .
+\]
+Here $W$ comes from commutators in the first coordinate.
+Commutators in the second map into it by
+$\bigwedge^2\varphi$. Conjugation by a lift
+$(1,\widehat d)\sigma$ of $\tau$ exchanges the coordinates
+and conjugates the new second coordinate by $\widehat d$,
+where $\rho(\widehat d)=d$. Thus $\tau$ acts on $W$ by
+$\bigwedge^2\varphi$, and on $P$ by interchange.
+
+The image of $W$ in the coinvariants is exactly $W_0$.
+Indeed if a difference $\tau z-z$ belongs to $W$, the
+image of $z$ in $P$ is $(a,a)$, with $\rho(a)\in H^\varphi$.
+Choose a lift $(A,A)$. Its difference is the commutator
+$[\widehat d,A]$ in the second coordinate, giving
+$\bar d\wedge\overline{\rho(a)}$ in $W$. All elements
+of $H^\varphi$ occur. A change of lift adds an element of
+$(1-\bigwedge^2\varphi)W$.
+
+The torsion of $P$ consists of two copies of the even
+meridian vectors modulo the all-ones vector, of dimension
+$2k-2$ each. Their image in the coinvariants has dimension
+$2k-2$. In fact a difference that is torsion has equal
+handle coordinates before differencing. The difference
+then has opposite meridian coordinates, hence belongs to
+the diagonal of these two copies. All diagonal vectors occur
+already as differences of torsion elements. The torsion
+of $K^{\rm ab}$ surjects onto that of $P$ and has exponent
+two by Proposition~\ref{ia:h1}. This proves the dimension
+assertion.
+
+Finally $\dim V$ is two or three. The subspace
+$\overline{H^\varphi}$ is proper, since otherwise the fixed
+elements would generate the two-primary part, contradicting
+$\gamma\ne\varphi\gamma$. It contains $\bar d$. If $\dim V=2$
+the wedge term is zero and $\bigwedge^2\varphi=1$. If
+$\dim V=3$, the coinvariants of the involution on the
+three-dimensional $W$ have dimension at least two, and the
+wedge term removes at most one dimension.
+\end{proof}
+
+In particular Corollary~\ref{ia:orbit-criterion} already
+proves integral detection. We next determine the whole
+order of the difference group.
+
+\subsection{A norm to a bielliptic surface}
+
+Write $a,b$ for the involutions on $X$ induced by
+$(\gamma,1),(1,\gamma)$. They commute, $ab=h'$ and
+$\tau a\tau=b$. Thus they generate with $\tau$ a dihedral
+group of order eight. Set
+\[
+ A=X/\langle a,b\rangle,\qquad B_0=A/\langle\tau\rangle.
+\]
+The projections give a finite map $p:B\to B_0$ of degree two.
+
+\begin{lemma}[The interchange character]\label{ia:swap-character}
+The surface $A$ is an abelian surface. The action of $\tau$
+on $A$ is free and $B_0$ is bielliptic. The map $p$ induces
+an isomorphism of fundamental groups. The character of the
+double cover $A\to B_0$ lifts to $H^1(B_0,\mathbb Z)$.
+\end{lemma}
+\begin{proof}
+The curve $C/\langle\gamma\rangle$ is an unramified cover
+of $E$. Thus $A$ is obtained from a product of two elliptic
+curves by translations. Viewed over $E^2$, its fundamental
+group is $\Lambda$, since the deck quotient of the two
+unramified covers by $(u,\varphi u)$ imposes exactly the
+condition defining $\Lambda$. Choose a lift $D\in\Lambda_E$
+of the image of $d$ in $J$. On the universal cover of $A$
+we may write $\tau$ as $(x,y)\mapsto(y,x+D)$.
+
+We claim $\alpha(D)\notin(1+\varphi)J$. Otherwise, after
+subtracting a norm in $H$ from $d$, we would get a fixed
+element of $\langle\gamma,\varphi\gamma\rangle$. The only
+possibilities are $0$ and $\gamma+\varphi\gamma$, themselves
+norms. Thus $d$ would be a norm in $H$, which is impossible.
+In fact replacing $t$ by $ut$ would make its square one for
+a suitable $u$, and a factor exchange of order two on the
+product has a fixed curve.
+
+The sum of the two coordinates takes $\Lambda$ onto the
+sublattice $P=\alpha^{-1}((1+\varphi)J)$ of $\Lambda_E$.
+Consequently $\tau$ acts on the elliptic quotient by this
+sum as translation by $D\bmod P$, a nonzero point of order
+two. This proves freeness. The invariant one-forms have
+dimension one, whence the free quotient is bielliptic.
+The sum induces a map $B_0\to\mathbb C/(P+\mathbb ZD)$.
+Its pullback of the double cover with lattice $P$ is
+$A\to B_0$. The character thus lifts integrally, since every
+modulo-two character of a lattice does. Finally
+$X/\langle h'\rangle\to A$ induces the identity on the two
+copies of $\Lambda$ by their common embedding in $\Lambda_E^2$.
+Comparing the fundamental group extensions for the two free
+involutions proves the assertion for $p$.
+\end{proof}
+
+\begin{lemma}[Vanishing of the cup product]\label{ia:mixed-cup}
+Let $U=B\setminus\operatorname{Sing}(B)$ and let $c$ be the
+first Chern class of the sign line of the unramified part
+of $S\to B$. Then $c\smile H^1(U,\mathbb Z)=0$.
+\end{lemma}
+\begin{proof}
+Remove from $B_0$ the images of the singular points and from
+$U$ any further points over them, writing $V_0,U_0$ for the
+resulting open surfaces. This removal does not alter degree
+one or the torsion in degree three. More explicitly, the
+links of the singular points are rational homology spheres
+with finite first homology. Degree one comes from the compact
+space. By duality with Borel--Moore homology,
+$H^3(U_0,\mathbb Z)_{\mathrm t}$ is the torsion of
+$H_1(B,B\setminus U_0;\mathbb Z)$, hence that of
+$H_1(B,\mathbb Z)$. The corresponding assertion holds on
+$V_0$. Lemma~\ref{ia:swap-character} therefore shows that
+$p^*$ is an isomorphism in degree one and $p_*$ is an
+isomorphism on torsion in degree three for these open sets.
+
+The map $p:U_0\to V_0$ is finite flat between smooth surfaces.
+For the sign line $L$ the class $p_*c$ is
+$c_1(\operatorname{Nm}_p L)$, as follows by taking a rational
+section and pushing forward its divisor. The square
+trivialization of $L$ gives one on the norm line. To identify
+its double cover it suffices to work on the dense open set
+where the dihedral action is free, since finite \'etale
+covers of a normal variety are determined there.
+
+In the subgroup $\langle ab,\tau\rangle$ the character of
+$L$ has values $-1$ on $ab$ and $1$ on $\tau$. Its norm
+has value $1$ on $a$ since $a$ interchanges the sheets
+and $a^2=1$. Its value on $ab$ is $1$, the product of
+two equal signs. Its value on $\tau$ is $-1$, since the
+two factors are the values on $\tau$ and $a\tau a=ab\tau$.
+These are precisely the values of the character of $A\to B_0$.
+By Lemma~\ref{ia:swap-character} this character lifts
+integrally. Its Bockstein, the first Chern class of the
+associated line, is zero. Thus $p_*c=0$. By the projection
+formula $p_*(c\smile p^*x)=0$ for every $x\in H^1(V_0,\mathbb Z)$.
+These products are torsion, so the asserted vanishing follows.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ia:mixed-q1}]
+Apply Theorem~\ref{ia:prime} to $h$. The punctured space $U$
+is homotopy equivalent to the compact space with boundary
+used there. Lemmas~\ref{ia:mixed-loss} and~\ref{ia:mixed-cup}
+give the stated order of the difference group.
+
+It remains to check its exponent. By
+Lemma~\ref{ia:swap-character} the character of $X\to S$ also
+lifts integrally, by pullback from $B_0$. Thus every torsion
+element of $H_1(S,\mathbb Z)$ comes from $K$. If represented
+by $(A_1,A_2)$ its two handle coordinates have sum zero by
+the elliptic sum map in that lemma. Set $g=\rho(A_1)$.
+Then $g+\varphi g\in\langle\gamma\rangle$ by the handle
+condition. It is fixed by $\varphi$, so $g+\varphi g=0$.
+Conjugating by a pair of identical meridians over $\gamma$
+gives the action of $h$. Its difference on this element is
+the class in $W_0$ of
+\[
+       \bar\gamma\wedge\bar g+
+                  \overline{\varphi\gamma}\wedge\bar g=0
+                         \quad\text{in }W_0 ,
+\]
+since $\varphi\bar g=\bar g$. Hence $h$ fixes torsion in
+degree two by character duality. But it acts by $-1$ on
+the difference group, which is torsion by rational
+triviality. The exponent divides two, as claimed.
+\end{proof}
+
+\begin{example}[An exceptional mixed family]\label{ia:mixed-example}
+Take $H=C_2\gamma\oplus C_4 u$,
+$\varphi\gamma=\gamma+2u$, $\varphi u=u$ and $d=u$.
+For the cover of $E$ use handles $u,0$ and $2k$ meridians
+all mapping to $\gamma$. The product relation and generation
+hold. The diagonal action twisted by $\varphi$ is free, and
+the square of any element interchanging factors acts by an
+odd multiple of $u$ in the first coordinate, hence has no
+fixed point. This gives mixed surfaces for all $k\ge1$.
+For $k=1$ the group data occur in
+\cite[Proposition~4.1]{ia:cp}. Here $\dim W_0=1$, so the
+difference group in degree two has dimension $2k-1$ over
+$\mathbb F_2$. In degree one of homology the class of a lift
+of $\tau$ changes by $\bar\gamma\wedge\bar u\ne0$, even
+though the torsion subgroup is fixed.
+\end{example}
+
+\begin{corollary}[Consequences for surfaces isogenous to a product]
+\label{ia:product-summary}
+For a smooth projective complex surface isogenous to a product
+of curves of genus at least two the following hold.
+\begin{enumerate}
+\item In mixed type with $q>0$ the integral cohomology action is
+faithful.
+\item If $p_g=q=0$, the integral action is faithful in either type.
+\item For $q=1$, the integral kernel has order three exactly in
+the unmixed cases of Theorem~\ref{ia:three-class}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For mixed surfaces with $q=1$ use Theorem~\ref{ia:mixed-q1}, and for $q\ge2$
+use Theorem~\ref{ia:q2}. The second and third assertions
+follow from Corollary~\ref{ia:regular} and
+Theorems~\ref{st:mixed}, \ref{ia:mixed-q1} and
+\ref{ia:three-class}.
+\end{proof}

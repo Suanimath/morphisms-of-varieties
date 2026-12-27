@@ -1,0 +1,708 @@
+\section{From the total pullback to all fibres}
+\label{srf:relative}
+\roadmap{When is the pullback on the total space enough to recover the
+relative cohomology map after every base change?}{Factor two surjections with a common polarization through the same
+finite model. Relative hard Lefschetz shows that a nonzero
+difference has a nonzero perverse component. For rational homology
+manifolds we detect that component by its global cohomology or by a
+single test on the relative square of the target.}
+
+Here we keep the structure maps $p:Y\to B$, $v:X\to B$
+fixed. Write $n=\dim Y$, $m=\dim X$. All three varieties are
+complex and projective. A map $f:X\to Y$ over $B$ induces
+\[
+       u_f:\mathbf Rp_*\mathbb Q_Y\longrightarrow
+                                \mathbf Rv_*\mathbb Q_X
+                    \quad\text{in }D^b_c(B,\mathbb Q).
+\]
+Its hypercohomology is the ordinary pullback. Its stalk at any
+point computes the maps on the cohomology of the corresponding
+fibres, by proper base change. Equality of the derived arrows
+implies the same equality after every base change and after
+tensoring with any constructible complex from the new base.
+
+The rank estimate of Theorem~\ref{srf:transport} sees full-support
+perverse summands. Recovering $u_f$ requires us to address two more
+questions. Can we detect summands supported over smaller strata?
+Can two arrows agree on all perverse cohomology sheaves and still
+differ by an extension? We will separate these issues and see why
+the second disappears for surjections with a common polarization.
+
+\subsection{Relative graphs and a universal test}
+To test equality of two arrows we first express each by its graph
+in the fibre product. Duality pairs that graph with arbitrary
+cohomology classes on the fibre product. Pulling back to the
+relative diagonal then gives a test after a single base change,
+with no dominance hypothesis.
+
+Call an equidimensional variety of dimension $m$ a rational
+homology manifold when its normalized intersection complex is
+$\mathbb Q[m]$. Smooth varieties and varieties with finite
+quotient singularities are examples. We use rational Verdier
+duality $\mathbb D_B$ and omit derived symbols on tensor products
+of complexes of rational sheaves.
+
+\begin{proposition}[The relative graph]\label{srf:relativegraph}
+Assume $X$ is a rational homology manifold. For maps $f,g$ over
+$B$ the following are equivalent, with no dominance assumption.
+\begin{enumerate}
+\item $u_f=u_g$.
+\item The two graphs have equal classes in
+$H_{2m}(X\times_B Y,\mathbb Q)$.
+\item The maps $\operatorname{id}_X\times_B f$ and
+$\operatorname{id}_X\times_B g$ give equal pullbacks from
+$H^{2m}(X\times_B Y)$ to $H^{2m}(X\times_B X)$.
+\item The ordinary pullbacks of $f,g$ agree after every
+algebraic base change to $B$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $K=\mathbf Rp_*\mathbb Q_Y$ and $L=\mathbf Rv_*\mathbb Q_X$.
+Proper duality gives $\mathbb D_B L=L[2m]$. Verdier duality,
+the projection formula and proper base change give
+\[
+ \operatorname{Hom}(K,L)
+ \simeq H^0(B,K\otimes\mathbb D_B L)^\vee
+ \simeq H^{2m}(X\times_B Y,\mathbb Q)^\vee .
+\]
+Under this isomorphism the arrow $u_f$ corresponds to integration
+over its graph. Indeed the evaluation $L\otimes\mathbb D_B L\to
+\mathbb D_B\mathbb Q_B$ is restriction to the relative diagonal
+followed by the proper trace from $X$. Precomposition by $u_f$
+replaces the diagonal by the graph. This proves the equivalence
+of the first two assertions. The first implies the fourth by
+proper base change, and the fourth implies the third using
+$X\to B$. Restricting along the diagonal of $X$ proves that the
+third implies the second.
+\end{proof}
+
+The same duality calculation for arbitrary $X$ uses
+$\mathbf Rv_*\mathbb D_X\mathbb Q_X$ in place of $L[2m]$.
+An ordinary fundamental class is no longer sufficient in that
+calculation. The difference between relative and absolute graph
+classes is the pushforward from $X\times_B Y$ to $X\times Y$.
+
+\subsection{A consequence of relative hard Lefschetz}
+A comparison on perverse cohomology usually misses extension
+classes between different perverse degrees. The following argument
+bounds how far such an extension can lower the degree when it
+commutes with a Lefschetz operator. The bound is zero for an
+unshifted map.
+
+For a complex $K$ in the constructible derived category set
+$K_i={}^{p}\!H^i(K)$. Suppose that $K$ is a direct sum of its
+shifted perverse cohomology sheaves and that
+$e_K:K\to K[2]$ satisfies hard Lefschetz on them, meaning
+$e_K^i:K_{-i}\simeq K_i$ for every $i\ge0$. Use the same
+notation for another such pair $(L,e_L)$. Define the primitive
+perverse sheaves
+\[
+                 P_i(K)=\ker(e_K^{\,i+1}:K_{-i}\to K_{i+2}),
+                  \qquad i\ge0 .
+\]
+In the applications these hypotheses follow from the
+decomposition theorem and relative hard Lefschetz for intersection
+complexes \cite[Theorems~1.6.1 and 1.6.3]{srf:DT}.
+
+\begin{lemma}[The first nonzero block]\label{srf:lowering}
+Let $D:K\to L[c]$ commute with the two degree-two operators.
+Choose splittings inducing the identity on perverse cohomology.
+A block from $K_i[-i]$ to $L_j[c-j]$ has extension degree
+$r=i+c-j\ge0$ if nonzero. If $D\ne0$, the smallest extension
+degree of a nonzero block is at most $c$. In particular, for
+$c=0$ the map
+\[
+  \{D:K\to L\mid e_L D=D[2]e_K\}
+      \longrightarrow
+          \bigoplus_{i\ge0}\operatorname{Hom}(P_i(K),P_i(L))
+\]
+induced by perverse cohomology is injective.
+\end{lemma}
+
+\begin{proof}
+Blocks of negative extension degree vanish by the axioms of a
+$t$-structure. For the smallest degree $r$ of a nonzero block,
+the corresponding family
+\[
+                        K_i\longrightarrow L_{i+c-r}[r]
+\]
+commutes with the raising operators on the graded objects.
+Indeed extension degrees add under composition, and only the
+degree-zero blocks of the raising operators contribute at degree
+$r$. If $r>c$, put $h=r-c>0$. A primitive summand in degree
+$-i$, $i\ge0$, would map to $L_{-i-h}[r]$ and be killed by
+$e_L^{i+1}$. This power is split injective there, since it is
+an initial factor of the isomorphism $e_L^{i+h}$. Its shift is
+still split injective. Thus the family vanishes on all primitive
+parts. The graded Lefschetz decomposition expresses everything
+as their successive images under $e_K$, a contradiction.
+For $c=0$ the degree-zero family is determined by the maps on
+primitive parts, proving the last assertion.
+\end{proof}
+
+\subsection{Surjections and a condition on the target alone}
+To use the preceding lemma, the two pullbacks must commute with the
+same Lefschetz operators. A class pulled back by a surjection can
+fail to be ample on its source. Passing to the common finite part
+of the two maps supplies an ample class, at the cost of working
+with the intersection complex of that intermediate space.
+
+For a projective map $p:Y\to B$ use the following condition.
+Every simple perverse constituent of $\mathbf Rp_*\operatorname{IC}_Y$
+has nonzero hypercohomology in some degree. Here and below
+constituents refer to those of the perverse cohomology sheaves.
+Supports inside the exceptional strata of the family are included.
+
+\begin{theorem}[Recovery on all base changes]\label{srf:universal}
+Let $Y$ be a rational homology manifold. Suppose $f,g:X\to Y$
+are surjections over $B$, and first assume $X$ is smooth.
+\begin{enumerate}
+\item If the condition on $p$ above holds and $f^*=g^*$ on
+ordinary rational cohomology, then $u_f=u_g$.
+\item For arbitrary $B,p$, assume just that $f^*h=g^*h$ in
+$H^2(X,\mathbb Q)$ for a very ample class $h$ on $Y$.
+Then $u_f=u_g$ if and only if the pullbacks under
+$f\times_B\operatorname{id}_Y$ and
+$g\times_B\operatorname{id}_Y$ agree on the single group
+\[
+                         H^{2n}(Y\times_B Y,\mathbb Q).
+\]
+\end{enumerate}
+Both assertions remain true for $X$ a rational homology
+manifold. For an arbitrary integral projective source, the same
+hypotheses give equality of the two arrows after composition with
+\[
+        \mathbf Rv_*\mathbb Q_X\longrightarrow
+                      \mathbf Rv_*\operatorname{IC}_X[-m].
+\]
+They also give ordinary equality after resolving the source.
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction to equal dimension.}
+Take first $X$ smooth. Both assumptions provide a common
+pullback of an ample class on $Y$. Let $c:X\to S$ be the
+connected-fibre part of
+the Stein factorization of $f$. The map $g$ contracts the same
+curves, so is constant on every fibre of $c$. As in
+Theorem~\ref{cor:main}, one obtains
+\[
+                       f=a c,\qquad g=b c
+\]
+with $a,b:S\to Y$ finite. The projective variety $S$ is normal
+of dimension $n$. Write $w=pa=pb$. The classes $a^*h,b^*h$ agree
+already in $H^2(S,\mathbb Q)$. In fact pullback by $c$ is
+injective on the pure quotient by Proposition~\ref{gen:pure}.
+The difference of the two classes is the image of a pure
+weight-two class under a morphism of mixed Hodge structures, so
+cannot be nonzero in the lower weight subspace. Their common
+class is ample by finiteness.
+
+\emph{The comparison on the singular intermediate space.}
+There is a morphism
+\[
+               j_S:\mathbb Q_S[n]\longrightarrow\operatorname{IC}_S
+\]
+restricting to the identity on the smooth locus. It is unique
+with this normalization, since
+$\operatorname{Hom}(\mathbb Q_S[n],\operatorname{IC}_S)=IH^0(S)
+=\mathbb Q$. The decomposition theorem gives a split inclusion
+\[
+                  \iota:\operatorname{IC}_S\longrightarrow
+                                         \mathbf Rc_*\mathbb Q_X[n].
+\]
+Indeed on a dense open this is the degree-zero local system of
+the connected fibres, with the indicated shift. Choose it to
+be the unit there. Then $\iota j_S$ is the adjunction unit
+everywhere, since all such arrows are determined by their
+scalar in $H^0(X,\mathbb Q)$. No canonical splitting is needed.
+
+Set
+\[
+     K=\mathbf Rp_*\mathbb Q_Y[n],\qquad
+     L=\mathbf Rw_*\operatorname{IC}_S,\qquad
+     D:K\longrightarrow L .
+\]
+Here $D$ is the difference of the two pullbacks to
+$\mathbf Rw_*\mathbb Q_S[n]$ followed by $\mathbf Rw_*j_S$.
+Its composition with the split inclusion $\mathbf Rw_*\iota$
+is exactly $(u_f-u_g)[n]$. The arrow $D$ commutes with cup
+product by $h$ on $K$ and by the common ample class on $L$.
+This is naturality of the ordinary cohomology action on
+constructible complexes. It does not require a ring structure
+on intersection cohomology.
+
+\emph{Detection of the perverse maps.}
+The two complexes satisfy the hypotheses of
+Lemma~\ref{srf:lowering}, with semisimple perverse cohomology.
+In the first assertion the map $D$ induces zero on all
+hypercohomology groups, by the splitting just proved. For each
+$i$, the perverse image of $K_i\to L_i$ therefore has zero
+hypercohomology, by the diagonal-block argument of
+Theorem~\ref{srf:transport}. The condition on $p$ forces this
+image to vanish. Lemma~\ref{srf:lowering} with shift zero gives
+$D=0$.
+
+For the second assertion, proper base change and the projection
+formula identify the stated test with vanishing of the map
+induced by $D\otimes\operatorname{id}_K$ on $H^0(B,K\otimes K)$,
+again using the split inclusion. Suppose some perverse map
+$K_i\to L_i$ has a nonzero simple image summand $P$. Split this
+map on a copy of $P$ in the source and the target. As $K$ is
+Verdier self-dual, the second factor $K$ has
+$\mathbb D_B P[i]$ as a summand dual to $P[-i]$. Restricting to
+these summands and projecting onto the corresponding output
+would give an isomorphism on
+\[
+   H^0(B,P\otimes\mathbb D_B P)
+                      \simeq \operatorname{End}(P)^\vee\ne0 .
+\]
+This contradicts the test. Thus $D=0$ as before. Conversely
+$u_f=u_g$ implies the test by base change.
+
+\emph{Sources with singularities.}
+Precompose both maps with a resolution $r:\widetilde X\to X$.
+Each hypothesis persists, including the test on the fibre
+product. The smooth-source assertion gives equality after
+composition with $\mathbf Rv_*\mathbb Q_X\to
+\mathbf R(vr)_*\mathbb Q_{\widetilde X}$. Projecting the
+resolution direct image onto its intersection summand gives
+the asserted equality with coefficients in
+$\operatorname{IC}_X[-m]$, by the same normalization in degree
+zero as above. This is ordinary equality when $X$ is a rational
+homology manifold.
+\end{proof}
+
+\begin{remark}\label{srf:singboundary}
+For rational homology manifolds the conclusion concerns ordinary
+cohomology of \emph{every} fibre, including fibres that are
+singular, reducible or of larger than generic dimension. It
+also concerns pullback on the direct image complexes after any
+algebraic base change, so it survives nearby and vanishing cycle
+functors. For a general singular source, restriction of
+$\operatorname{IC}_X$ to $X_t$ need not be the intersection
+complex of $X_t$. The last assertion of the theorem makes no
+such identification. Nor does it identify a pulled-back
+intersection complex with the intersection complex on a
+ramified base change.
+\end{remark}
+
+
+\subsection{Which bases suffice?}
+We now look for geometric conditions ensuring that every simple
+constituent contributes to cohomology. This time a support
+contained in the exceptional locus matters just as much as one
+meeting the general fibre. When the base maps to an abelian
+variety, a finite cover can also make otherwise invisible
+constituents contribute.
+
+\begin{corollary}\label{srf:relativebases}
+The condition on $p$ in Theorem~\ref{srf:universal} holds in
+each of the following situations.
+\begin{enumerate}
+\item $B$ is a smooth projective curve of genus at least two.
+\item $B$ is smooth with ample cotangent bundle, or admits a
+finite map to a smooth projective variety with ample cotangent
+bundle.
+\item $B$ is smooth, $p$ is smooth and projective, and
+$e(B)\ne0$.
+\item There is a finite map from $B$ to an abelian variety for
+which the image of every support of a simple constituent of
+$\mathbf Rp_*\operatorname{IC}_Y$ has finite translation
+stabilizer.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+On a curve the Euler characteristic computation of
+Corollary~\ref{srf:curvebase} treats full support. A nonzero
+skyscraper sheaf has nonzero global sections. In the second
+case use the argument of Corollary~\ref{srf:amplebase}, noting
+that finite pushforward is perverse exact and detects nonzero
+objects by its stalks. In the third, all constituents are shifted
+local systems, with Euler characteristic up to sign equal to
+their rank times $e(B)$. In the last case use the conormal
+estimate of Corollary~\ref{srf:abelianbase} on each support.
+\end{proof}
+
+In the second and fourth assertions, generic finiteness on $B$
+alone would leave open what happens to smaller supports. The
+general-fibre result had no such restriction.
+
+\begin{theorem}[One finite base change]\label{srf:twistcover}
+Suppose $\beta:B\to A$ is a morphism to an abelian variety
+such that $\mathbf R\beta_* P\ne0$ for every simple constituent
+$P$ of $\mathbf Rp_*\operatorname{IC}_Y$. This holds, for example,
+if $\beta$ is finite, or is generically finite on each support.
+There is a positive integer $N$, depending only on $p$ and
+$\beta$, with the following property. Put
+\[
+             B_N=B\times_{A,[N]} A .
+\]
+For all surjections $f,g$ over $B$ between rational homology
+manifolds, the equality $u_f=u_g$ is equivalent to equality of
+their ordinary rational pullbacks after this one finite \'etale
+base change.
+\end{theorem}
+
+\begin{proof}
+We may test vanishing after complexification. Take each simple
+constituent $P$ with rational coefficients. The nonzero complex
+$\mathbf R\beta_*P$ has nonzero hypercohomology in some degree
+after twisting by a rank-one character on $A$, by
+\cite[Proposition~5.4]{srf:LMW}. The complex
+$\mathbf R\beta_*P$ occurs up to shift as a direct summand of
+$\mathbf R(\beta p)_*\operatorname{IC}_Y$.
+At a character where the indicated group is nonzero, take an
+irreducible component through that point of the jump locus of the
+\emph{whole} complex $\mathbf R(\beta p)_*\operatorname{IC}_Y$ in
+the corresponding degree, with threshold equal to the dimension at
+that point.
+
+The decomposition theorem expresses the whole complex as a direct
+sum of shifts of semisimple perverse sheaves of geometric origin.
+For each such sheaf, Schnell's theorem
+\cite[Theorem~7.3]{srf:Schnell} makes the jump loci finite unions
+of torsion translates of subtori. For a direct sum the threshold on
+the total dimension is a finite union of intersections of
+thresholds on the individual dimensions. The same description
+therefore holds for the whole complex.
+
+Along the chosen component the total dimension cannot drop below
+the threshold. Near our initial point the two dimensions
+contributed by $\mathbf R\beta_*P$ with its shift and by its
+complement cannot increase, by upper semicontinuity. Thus both are
+constant on a nonempty open of that component. Torsion characters
+are dense there, so we can choose $\xi_P$ of finite order with
+\[
+               H^*(B,P\otimes\beta^*\mathbb C_{\xi_P})\ne0 .
+\]
+The stated sufficient condition on supports follows by restricting
+to the dense open of finite fibres in each support.
+
+Take $N$ divisible by the finitely many orders so obtained.
+The direct image of the constant sheaf of $B_N$ is the sum
+over all characters pulled back from $A$ of order dividing
+$N$, with repetitions allowed. Equality on the base change
+therefore implies equality with each required coefficient
+system, including the trivial one. In the proof of
+Theorem~\ref{srf:universal}, any nonzero simple image summand
+of a perverse block would be detected on hypercohomology after
+its indicated twist, since the inclusion and projection split.
+This proves sufficiency. Necessity is proper base change.
+\end{proof}
+
+\begin{proposition}[Dimension of the information lost globally]
+\label{srf:rankloss}
+Let $X,Y$ be smooth, and fix any nonempty set of surjections
+over $B$ inducing the same pullback of a very ample class on $Y$.
+All these maps have the same connected Stein part $c:X\to S$,
+so $w:S\to B$ is fixed. Write
+\[
+     K=\mathbf Rp_*\mathbb Q_Y[n],\qquad
+     L=\mathbf Rw_*\operatorname{IC}_S .
+\]
+For a simple perverse sheaf $P$, let $m_{i,P}(K)$ denote its
+multiplicity in $P_i(K)$ and use the analogous notation for $L$.
+On the vector space spanned by the relative graph classes, the
+kernel of pushforward to $H_{2m}(X\times Y)$ has dimension at most
+\[
+    \sum_{\substack{i\ge0,\ P\ {\rm simple}\\ H^*(B,P)=0}}
+        m_{i,P}(K)\,m_{i,P}(L)\,\dim_{\mathbb Q}\operatorname{End}(P).
+\]
+Only constituents of $K$ need be included, up to isomorphism.
+\end{proposition}
+
+\begin{proof}
+Apply the split inclusion of Theorem~\ref{srf:universal} to
+linear combinations of the arrows instead of a difference.
+It identifies their span with a subspace of maps $K\to L$
+commuting with the common polarizations. By
+Proposition~\ref{srf:relativegraph} and the absolute graph
+pairing, the kernel in question consists of the linear
+combinations inducing zero on hypercohomology. By
+Lemma~\ref{srf:lowering} their primitive maps determine them
+injectively. Every component between isomorphic simple
+summands with nonzero hypercohomology must vanish, by projecting
+to those summands. Semisimplicity gives the dimension bound.
+\end{proof}
+
+\subsection{The role of the image dimension}
+The finite part of a map with proper image has smaller dimension
+than the target. Normalizing the two intersection complexes
+therefore introduces a shift. We bound the degree of the first
+possible extension by the codimension of the image and give an
+example where an extension survives.
+
+\begin{proposition}\label{srf:codimgap}
+Let $X,Y$ be smooth and let $f,g$ over $B$ have equal ordinary
+pullbacks. Their images have the same dimension $r$. Let $S$
+be their common connected Stein target and $w:S\to B$ its map.
+Suppose $p$ satisfies the condition of
+Theorem~\ref{srf:universal}. Set
+\[
+  K=\mathbf Rp_*\mathbb Q_Y[n],\qquad
+  L=\mathbf Rw_*\operatorname{IC}_S,\qquad c=n-r .
+\]
+If $u_f\ne u_g$, then some
+$\operatorname{Hom}_{D^b_c(B)}(K_i,L_{i+c-a}[a])$
+with $1\le a\le c$ is nonzero. In the splitting of the difference
+through $L[c]$, the first nonzero block has such a degree $a$.
+\end{proposition}
+
+\begin{proof}
+The common pulled-back polarization again contracts precisely the
+same curves. Factoring through the connected Stein part therefore
+gives two finite maps $S\to Y$ onto their respective images.
+Use the comparison of Theorem~\ref{srf:universal} with
+$\operatorname{IC}_S[-r]$ in place of
+$\operatorname{IC}_S[-n]$. The normalized difference now goes
+from $K$ to $L[c]$, and still commutes with the Lefschetz operators.
+Ordinary equality and the condition on constituents kill the
+degree-zero blocks. Lemma~\ref{srf:lowering} gives the assertion.
+\end{proof}
+
+\begin{example}[A nonzero first extension]\label{srf:gapexample}
+Take a smooth curve $B$ of genus at least two with a nonconstant
+map $z:B\to E$ to an elliptic curve, for instance a branched
+double cover. Let $\ell:C\to B$ be a connected \'etale double
+cover with involution $s$. Use the smooth elliptic bundle
+\[
+       Y=(C\times E)/\langle(s,-1)\rangle\ \longrightarrow B .
+\]
+The maps $f,g:C\to Y$ given by $[x,z(\ell(x))]$ and
+$[x,-z(\ell(x))]$ have the same absolute pullback. Indeed
+$g=fs$, $H^1(Y)$ comes from $B$, and $s$ acts trivially on
+$H^0(C)$ and $H^2(C)$. After base change by $C\to B$, one
+component of the source is the diagonal copy of $C$ and the
+target is $C\times E$. The two pullbacks from $H^1(E)$ on
+that component are nonzero and opposite. Thus the relative
+arrows differ, although the ordinary pullbacks agree even on
+each individual fibre over a point. Here $c=1$, so the
+extension degree in Proposition~\ref{srf:codimgap} is exactly
+one.
+\end{example}
+
+
+\section{A finite set of fibres and the infinitesimal problem}
+\label{srf:sampling}
+\roadmap{How many fibres suffice to determine a map over the base, including
+infinitesimal deformations of the map?}{Fix the numerical pullback of a very ample class and cut the base
+by divisors of controlled degrees. Compare the coordinate
+cross-products of two maps on successive inverse images to obtain
+injectivity for families. Over a smooth curve use derived base
+change to identify the extra tangent vectors that can occur on a
+special fibre.}
+
+Equality of relative arrows is a cohomological conclusion on every
+fibre. To go back to actual maps, we will need a finite collection
+of fibres on which the maps themselves can be recovered. The
+following restriction theorem specifies how to select them and
+works for arbitrary parameter schemes.
+
+\begin{theorem}[Finitely many restrictions]\label{srf:finitefibres}
+Let $v:X\to B$ be a surjection of integral projective varieties,
+$m=\dim X$, $b=\dim B>0$, and let $p:Y\to B$ be projective
+with $Y$ projective. Fix very ample divisor classes $A,H,J$ on
+$X,Y,B$, respectively. Fix a numerical Cartier class $L$ on
+$X$. Consider the functor of $B$-maps $f:X\to Y$ with
+$f^*H\equiv L$ on geometric members of the family. For
+$0\le j<b$ choose positive integers
+\[
+   k_{j+1}>
+       \frac{2L\,A^{m-j-1}(v^*J)^j}
+            {A^{m-j-1}(v^*J)^{j+1}} .
+\]
+Let $T$ be the transverse intersection of general members of
+$|k_1J|,\ldots,|k_bJ|$. It consists of
+$(\prod_i k_i)J^b$ points, which may be taken in any prescribed
+dense open of $B$. Then restriction gives a monomorphism of
+functors
+\[
+       \{f\in\mathrm{Mor}_B(X,Y)\mid f^*H\equiv L\}
+          \longrightarrow
+       \prod_{t\in T}\mathrm{Mor}(X_t,Y_t).
+\]
+In particular it is injective on tangent spaces, and on any
+proper subscheme of the source it is a closed immersion.
+\end{theorem}
+
+\begin{proof}
+The denominators are positive by cutting the base and then the
+source with ample classes. First suppose $X$ smooth. Let $X_j$
+be the inverse image of the intersection of the first $j$
+members, so $X_0=X$. For $j<b$ these are smooth integral
+varieties. Smoothness follows from Bertini on the base-point-free
+systems on $X$. For connectedness at each step before the last,
+the divisor being cut is nef with positive square against
+complementary ample powers, since the image has dimension at
+least two. In a decomposition into two disjoint nonzero
+divisors, each would have nonnegative square and one positive
+square for that pairing, contradicting the index theorem.
+The last inverse image $X_b$ is the disjoint union of the
+selected fibres.
+
+For a pair $f,g$ of families of maps agreeing on $X_{j+1}$,
+use homogeneous coordinates of the embedding by $H$. Their
+cross-products $f_i g_l-f_l g_i$ on $X_j$ vanish on the
+Cartier divisor $X_{j+1}$. They are therefore sections of the
+line bundle
+\[
+           f^*H+g^*H-X_{j+1}\quad\text{on }X_j
+\]
+in additive notation. On every geometric member this bundle
+has negative intersection with $A^{m-j-1}$ by the chosen
+inequality, after cancelling the factor $\prod_{i\le j}k_i$.
+It has no nonzero sections. The same vanishing holds over an
+arbitrary parameter scheme. Indeed one can work on affine
+opens there and apply cohomology and base change to the line
+bundle, which is flat over the parameter scheme. Equivalently,
+locally its derived direct image is represented by a bounded
+complex of finite free modules starting in degree zero.
+Vanishing on residue fibres makes the first differential
+locally split injective. This also proves vanishing on
+nilpotent thickenings. Thus the cross-products vanish on
+$X_j$ and the maps agree there. Descending induction proves
+the claim.
+
+For integral $X$ take a projective resolution $r:X'\to X$.
+Replace $A$ on the resolution by $r^*A+\epsilon A'$ for $A'$
+ample and $\epsilon>0$ rational sufficiently small. The strict
+inequalities persist by continuity and the projection formula,
+with $r^*L$ and $vr$ replacing $L$ and $v$. The smooth case
+uses only ampleness of this auxiliary class. Equality after
+precomposition with $r$ implies equality on $X$, including
+in families, since $r$ is schematically dominant and remains
+so after product with any parameter scheme over the ground
+field. Finally a proper monomorphism is a closed immersion.
+\end{proof}
+
+\begin{corollary}[Global and fibrewise realization spaces]
+\label{srf:samplerank}
+Assume the hypotheses of the first part of
+Theorem~\ref{srf:universal}, with $X,Y$ smooth, $\dim B>0$
+and a fixed surjection $f$ over $B$. Write $\mathcal R^B_f$ for the
+scheme of $B$-maps having the same ordinary pullback as $f$.
+With the choices of Theorem~\ref{srf:finitefibres} and
+$L=f^*H$, restriction gives a monomorphism
+\[
+                       \mathcal R^B_f\longrightarrow
+                   \prod_{t\in T}\mathcal R_{f_t}.
+\]
+Here the factors have their full scheme structures. In
+particular
+\[
+ \dim T_f\mathcal R^B_f
+                 \le\sum_{t\in T}\dim T_{f_t}\mathcal R_{f_t}.
+\]
+If each general fibre admits at most $N$ maps with the
+prescribed pullback, then $\mathcal R^B_f$ has at most $N$
+closed points. If these general-fibre realization spaces are
+also reduced, $\mathcal R^B_f$ is finite and reduced.
+\end{corollary}
+
+\begin{proof}
+All the maps are surjective by equality on powers of an ample
+class. Equality of Betti maps selects open and closed unions
+of components with the scheme structures of the map spaces,
+as in Corollary~\ref{gen:proper}. The graph polynomial is fixed,
+so the source is of finite type. Every restriction has the
+prescribed action by Theorem~\ref{srf:universal}, and the
+preceding monomorphism therefore factors through the indicated
+product. A monomorphism is injective on dual-number points.
+For the sharper assertion on closed points, any finite set of
+distinct maps is distinguished on one general fibre. Indeed
+each pair has a nonempty open locus of disagreement whose
+image contains a dense open by dominance and constructibility.
+Use a common point of these finitely many opens in the base.
+If the general-fibre realization spaces are reduced and finite,
+the tangent estimate now gives reducedness at each closed
+point of the finite-type global space.
+\end{proof}
+
+\subsection{Specialization of tangent and obstruction classes}
+
+Injectivity of restriction does not say which tangent vectors on a
+special fibre extend to global deformations. We now keep track of
+the two obstructions to extension. Over a smooth projective curve
+the base change sequence measures the local failure by torsion, and
+a first cohomology group measures the failure to glue.
+
+\begin{proposition}\label{srf:relativetangent}
+Suppose $v:X\to B$ is flat projective and $p:Y\to B$ is a
+flat projective local complete intersection morphism. For a
+$B$-map $f:X\to Y$ put
+\[
+ C_f=\mathbf Rv_*\mathbf R\mathcal H om_X
+              (\mathbf Lf^*L_{Y/B},\mathcal O_X),\qquad
+                       E^i=\mathcal H^i(C_f).
+\]
+Then $E^0$ is locally free and the tangent space to the
+scheme of $B$-maps is $H^0(B,E^0)$. For every $t\in B$,
+including singular fibres, there is an exact sequence
+\[
+  0\longrightarrow E^0\otimes k(t)
+    \longrightarrow T_{f_t}\mathrm{Mor}(X_t,Y_t)
+    \longrightarrow \operatorname{Tor}^{\mathcal O_{B,t}}_1
+                           (E^1_t,k(t))\longrightarrow0 .
+\]
+Here $E^1_t$ denotes the stalk. The obstruction group for
+lifting a map with fixed ends along a small extension is
+$\mathbb H^1(B,C_f)$ tensored with its kernel, and
+\[
+       0\to H^1(B,E^0)\to\mathbb H^1(B,C_f)
+                         \to H^0(B,E^1)\to0 .
+\]
+If $H^1(B,E^0)=0$ and $E^1$ is torsion-free, existence of
+lifts on the fibres over a dense set of points implies
+existence of a global lift. No compatibility of the chosen
+local lifts is required for this existence assertion.
+\end{proposition}
+
+\begin{proof}
+As in Section~\ref{gen:periods}, the relative cotangent complex
+controls derivations, with the target structure map to $B$ now
+fixed. Locally an embedding in a smooth $B$-scheme gives the
+two-term conormal presentation in degrees $-1,0$. Its pulled
+back dual has degrees $0,1$. For a square-zero lifting problem
+the failures of local lifts in the smooth ambient space to
+satisfy the equations are sections of the dual conormal term.
+Their differences are the images of the differences of the
+ambient lifts under the derivative of the equations. This gives
+the degree-one obstruction in the displayed derived Hom complex,
+functorial under restriction. Equivalently this is the
+cotangent-complex obstruction for a map into a fixed target
+\cite[Lemma~91.7.1]{srf:stacksrel}.
+
+Flatness of $p$ ensures that this local presentation restricts
+to the cotangent complex of $Y_t$. Flatness of $v$ gives
+derived base change for the perfect complex on $X$, for instance
+by using a finite affine cover over an affine open of the base
+and the flat \v Cech calculation \cite[Section~36.22]{srf:stacksrel}. Thus the derived fibre
+$C_f\otimes^{\mathbf L}k(t)$ is the deformation complex of
+$f_t$. The stalk complex is perfect over the smooth curve,
+by bounded coherent direct image and regularity. Taking
+cohomology after derived tensor product gives the stated
+exact sequence since the local rings have global dimension
+one. The same calculation in degree one gives an injection
+$E^1\otimes k(t)\hookrightarrow H^1(C_f\otimes^{\mathbf L}k(t))$.
+
+The degree-zero sheaf is the pushforward of the sheaf of
+relative derivations along $f$. A derivation killed by a
+nonzero base parameter vanishes by flatness of $v$. Thus this
+coherent sheaf is torsion-free and locally free on the smooth
+curve. The hypercohomology spectral sequence gives the global
+tangent formula and the second exact sequence. In the last
+assertion the obstruction maps to a section of $E^1$ vanishing
+on a dense set, by the fibre injection in degree one. The two
+hypotheses force first this section and then the obstruction
+itself to vanish.
+\end{proof}
+
+The term $H^1(B,E^0)$ is lost by pointwise restriction.
+Torsion in $E^1$ can both create extra special-fibre tangent
+directions and hide obstructions away from their support.
+The cohomological recovery theorem makes no assertion about
+vanishing of either contribution.
+

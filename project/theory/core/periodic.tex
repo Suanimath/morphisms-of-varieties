@@ -1,0 +1,461 @@
+\section{The Lefschetz numbers of all iterates}\label{per:trace}
+\roadmap{Why can an entire sequence of Lefschetz numbers vanish,
+and what information about fixed points survives?}
+{Factor the cohomology into the contribution of the connected
+automorphism group and that of the orbit space. The off-diagonal
+part of pullback drops out of the trace. We recover its geometric
+effect by measuring the displacement of an orbit over a fixed
+point of the quotient.}
+
+Let $X$ be a normal projective complex variety which is not
+uniruled, and $f:X\to X$ any surjective endomorphism. No
+polarization, finite order or isolated fixed points are assumed.
+By Theorem~\ref{gen:general-iteration} the group
+$A=\operatorname{Aut}^0(X)$ is an abelian variety, and $f$
+determines an isogeny $\lambda$ of $A$ by
+\[
+                 f(a x)=\lambda(a)f(x).
+\]
+For $f_a=a f$, the map obtained by postcomposition, put
+$S_m=1+\lambda+\cdots+\lambda^{m-1}$. Then
+$f_a^m=(S_m a) f^m$. The pullback of every iterate is independent
+of $a$. We will determine which information about its periodic
+points can still depend on $a$.
+
+\subsection{A product for cohomology}
+
+There is an integer $h>0$ and a morphism $p:X\to A$ with
+$p(a x)=p(x)+h a$. Indeed $A\to\operatorname{Alb}(X)$ has
+finite kernel by \cite[Theorem~2]{gen:brion}. Choose a
+complementary abelian subvariety to its image up to isogeny,
+and clear denominators in a rational left inverse. Compose
+with the Albanese map. Write $F=p^{-1}(0)$, allowing $F$ to be
+disconnected. The map
+\[
+                  A\times F\longrightarrow X,\qquad
+                       (a,z)\longmapsto a z
+\]
+is the base change of $[h]:A\to A$ along $p$. In particular
+it is finite \'etale, with $A[h]$ acting by
+$(a,z)\mapsto(a+t,(-t)z)$. It follows that $F$ is normal.
+The space of orbits is the normal projective finite quotient
+$B=F/A[h]$. Write $q:X\to B$ for the quotient map. The description
+on $A\times F$ gives its universal property for invariant maps.
+
+The endomorphism $f$ induces $\bar f:B\to B$. It is finite and
+surjective. Each $A$-orbit maps onto an $A$-orbit, and an
+infinite fibre downstairs would give an infinite fibre upstairs.
+The difference $p f-\lambda p$ is $A$-invariant, giving a
+morphism $c:B\to A$. Thus
+\[
+                   p f=\lambda p+cq,\qquad q f=\bar f q.
+\]
+This first equality allows the two factors of the cohomology to
+interact.
+
+For a proper complex variety $Z$ and an endomorphism $u$, put
+\[
+ D(u;s,t)=\sum_{i,p',q'}(-1)^i s^{p'}t^{q'}
+   \operatorname{Tr}\bigl(u^*\mid
+      \operatorname{Gr}_F^{p'}\operatorname{Gr}_{p'+q'}^W
+                         H^i(Z,\mathbb C)\bigr).
+\]
+Here $F$ in the subscript denotes the Hodge filtration.
+At $(1,1)$ this is the topological Lefschetz number $L(u)$.
+For smooth $Z$ the value at $(0,1)$ is the alternating trace
+on $H^i(Z,\mathcal O_Z)$.
+
+\begin{theorem}[Trace and translation]\label{per:factor}
+For each $m\ge1$ one has
+\[
+\begin{aligned}
+ D(f_a^m;s,t)
+     &=D(\lambda^m;s,t)D(\bar f^m;s,t),\\
+ D(\lambda^m;s,t)
+     &=\det(1-s(\lambda^m)^*\mid H^{1,0}(A))\\
+     &\qquad{}\cdot\det(1-t(\lambda^m)^*\mid H^{0,1}(A)),\\
+ L(f_a^m)&=|\det(1-d\lambda^m\mid\operatorname{Lie}A)|^2
+                                      L(\bar f^m).
+\end{aligned}
+\]
+In particular, if $1$ is an eigenvalue of $d\lambda^m$, the
+topological Lefschetz number is zero. For a smooth $X$ so is
+the holomorphic Lefschetz number. Even the multiplicity of
+the corresponding factors in the two-variable polynomial
+is bounded below by the algebraic multiplicity of this eigenvalue.
+\end{theorem}
+\begin{proof}
+Cup product gives an isomorphism of graded rational mixed
+Hodge structures
+\[
+     H^*(A)\otimes H^*(B)\xrightarrow{\ \sim\ }H^*(X),
+              \qquad \alpha\otimes\beta\longmapsto
+                           p^*\alpha\smile q^*\beta .
+\]
+Indeed on the cover $A\times F$, translations are trivial on
+$H^*(A)$, the invariants in $H^*(F)$ are the cohomology of the
+finite quotient, and $[h]^*$ is invertible over $\mathbb Q$.
+The assertion follows by K\"unneth and functoriality of the
+mixed Hodge structures \cite{gen:deligne}. Invariants for the
+possibly branched finite quotient can be checked on the direct
+image of the constant sheaf by taking stalks and averaging.
+
+Filter the tensor product by allowing at most $j$ factors from
+$H^1(A)$. On $p^*H^1(A)$ the term $c q$ contributes only to
+$q^*H^1(B)$, by the addition law on degree one. All of $H^*(A)$
+is the exterior algebra on $H^1(A)$, so the filtration is
+preserved and on its graded terms the action is the tensor
+product of the exterior powers of $\lambda^*$ and $\bar f^*$.
+This remains true for each iterate and for every translate.
+Additivity of trace on the filtered pieces and the exterior
+power determinant identity prove the formula.
+\end{proof}
+
+\subsection{An equation on the fixed scheme}
+
+The trace discards $c$. To decide the existence of fixed
+points, it is more useful to work directly on the fibres of
+$q$. Assume first that the action of $A$ is free. Then $q$ is
+an $A$-torsor, as can also be checked using $F\to B$, now
+a finite \'etale torsor. Put
+\[
+ B_m=\operatorname{Fix}(\bar f^m),\qquad
+ Q_m=A/(1-\lambda^m)A,\qquad K_m=\ker(1-\lambda^m).
+\]
+Fixed loci here are schemes, obtained by intersecting the
+graph with the diagonal. Over $B_m$, the point $f^m(x)$
+lies in the same torsor as $x$. There is a unique difference
+$r_m(x)\in A$ such that $f^m(x)=r_m(x)x$. It satisfies
+\[
+                r_m(t x)=r_m(x)+(\lambda^m-1)t .
+\]
+It follows by descent that its class defines a morphism
+$\delta_m:B_m\to Q_m$. Let $\psi_m:Q_1\to Q_m$ be induced by
+$S_m$. The projection $Q_m\to Q_1$ composed with $\psi_m$ is
+$[m]$, so $\psi_m$ has finite kernel.
+
+\begin{theorem}[The fixed scheme in a translation family]\label{per:fixed}
+For the free action just described,
+$\operatorname{Fix}(f_a^m)$ is a $K_m$-torsor over the
+scheme-theoretic fibre
+\[
+                         \delta_m^{-1}(-\psi_m([a])) .
+\]
+If $1-\lambda^m$ is an isogeny, it is finite \'etale of degree
+$\deg(1-\lambda^m)$ over the whole $B_m$, even if $B_m$ is
+nonreduced. Otherwise every nonempty geometric fibre contains
+a translate of the positive-dimensional abelian variety $K_m^0$.
+The parameter $[a]\in Q_1$ classifies the maps $f_a$ up to
+conjugation by $A$.
+\end{theorem}
+\begin{proof}
+Trivialize the torsor locally. In the coordinate $t$ relative
+to a section $x$ over $B_m$, the equation for a fixed point is
+\[
+                    (1-\lambda^m)t=r_m(x)+S_m a .
+\]
+The right side belongs to the image abelian subvariety exactly
+over the indicated fibre, as a condition on schemes. Over it
+the solutions form the base change of the faithfully flat map
+$A\to(1-\lambda^m)A$, hence a torsor. Changes of section respect
+the action of its kernel. Finally conjugation by $s$ replaces
+$a$ by $a+(1-\lambda)s$. Two such parameters give the same
+map only when they coincide, by surjectivity of $f$.
+\end{proof}
+
+\begin{example}\label{per:shear}
+Let $C$ have genus at least two and let $\beta:C\to E$ be
+a nonconstant map to an elliptic curve. For instance take a
+smooth branched double cover of $E$. On $E\times C$ set
+\[
+                        f(z,b)=(z+\beta(b),b).
+\]
+Here $A=E$, $\lambda=1$, $B=C$ and $\delta_m=[m]\beta$.
+Every translate of every iterate has fixed elliptic curves,
+though the Lefschetz numbers all vanish. For comparison put $\beta=0$ and vary
+the posttranslation on $E$. A torsion translation then makes
+every point periodic, whereas a nontorsion translation has no
+periodic point. These translations all have the same pullback.
+\end{example}
+
+Without freeness there is still an exact statement on closed
+points. Over $b\in B_m$ the reduced orbit is $A/H$, for
+$H$ the finite stabilizer of any one of its points. Since
+$f^m$ takes this orbit onto itself, $\lambda^m H\subset H$.
+In coordinates on $A/H$ the return map is an isogeny followed
+by a translation. The same equation applies with this abelian
+variety and the induced isogeny. In particular when
+$1-\lambda^m$ is an isogeny the number of fixed points over
+each such $b$ is still $\deg(1-\lambda^m)$, by cancellation
+of the degree of $A\to A/H$. This calculation does not identify
+the scheme in transverse directions at an exceptional orbit.
+
+\section{The first return to an abelian orbit}\label{per:return}
+\roadmap{When the trace vanishes, how long must one iterate
+before any fixed point appears?}
+{Reduce to an affine map of an abelian variety. The translation
+class gives a necessary divisibility condition. We track its
+order as the quotient by the linear part changes at prime powers.
+A lattice construction realizes every permitted delay.}
+
+Lefschetz numbers can detect periods when the fixed points are
+isolated. For holomorphic maps with specified homology see, for
+instance, \cite{per:lt}. In the case of interest here the trace
+can vanish for \emph{every} iterate. We ask for the least
+positive $m$ for which the fixed scheme of the $m$th iterate
+is nonempty. This is the shortest period of any point. The
+set of all exact periods is a different invariant.
+
+Let $A$ be an abelian variety over $\mathbb C$, $\lambda:A\to A$
+an isogeny and $u(x)=\lambda x+a$. Retain $Q_m,S_m,\psi_m$ from
+the preceding section and set $\alpha=[a]\in Q_1$. All the
+arguments apply to a periodic orbit of the quotient after
+replacing $A$ by the abelian variety parametrizing that orbit.
+
+\begin{proposition}\label{per:div}
+A periodic point exists if and only if $\alpha$ is torsion.
+If $e$ is its order, the integers $m$ with
+$\operatorname{Fix}(u^m)\ne\varnothing$ are precisely the
+multiples of a single integer $M$. One has
+\[
+                    e\mid M\mid eN ,
+\]
+where $N$ is the least common multiple of the orders of the
+roots of unity among the eigenvalues of $d\lambda$, with empty
+least common multiple one. In this case the periodic points
+are Zariski dense in $A$.
+\end{proposition}
+\begin{proof}
+The equation is $\psi_m(\alpha)=0$. Projecting to $Q_1$
+gives $m\alpha=0$, so torsion is necessary. For $d\mid m$
+the image of $1-\lambda^m$ is contained in that of
+$1-\lambda^d$ and the projection to $Q_d$ sends
+$\psi_m(\alpha)$ to $(m/d)\psi_d(\alpha)$. If two exponents
+work, apply these identities with $d$ their greatest common
+divisor. The two multipliers are coprime, so $d$ works.
+Multiples of any working exponent work by iteration.
+
+The images of $1-\lambda^{eN}$ and $1-\lambda^N$ are equal.
+On each generalized eigenspace both maps are invertible or
+both have the image of the same nilpotent part, since roots
+of $t^m-1$ are simple. Equality on Lie algebras gives equality
+of the image abelian subvarieties. Thus $\psi_{eN}(\alpha)$
+is identified with $e\psi_N(\alpha)=0$. This proves existence
+and the bound. If $z$ is fixed by $u^M$, translation to this
+origin conjugates $u^M$ to $\lambda^M$. All torsion of order
+prime to $\deg\lambda$ is periodic for this isogeny, which
+permutes each of the corresponding finite torsion groups.
+That torsion is dense, as one sees on the complex torus.
+\end{proof}
+
+\begin{example}\label{per:swap}
+Let $A=E^2$, $\lambda(z,w)=(w,z)$ and $a=(\tau,0)$ with
+$\tau$ of order two. Addition identifies $Q_1$ with $E$, so
+$e=2$. But $u^2$ translates by $(\tau,\tau)$ and $u^4=1$.
+The shortest period is four. In particular a decomposition of
+the two linear eigenspaces up to isogeny can lose the answer.
+\end{example}
+
+\subsection{The exact cost in dimension}
+
+For a positive integer $D$ define
+\[
+         c(D)=\sum_{p^j\parallel D}
+                      \left\lceil\frac{p^j-1}{2}\right\rceil ,
+                 \qquad c(1)=0,
+\]
+summing over the maximal prime powers of $D$ greater than one.
+The following description allows the isogeny and the abelian
+variety to vary. The quotient dimension and the order of the
+translation class are fixed.
+
+\begin{theorem}[Possible shortest periods]\label{per:sharp}
+Fix $g\ge t\ge1$ and $e\ge1$. On complex abelian varieties of
+dimension $g$, consider affine surjections with
+$\dim Q_1=t$ and translation class of order $e$.
+The possible shortest periods are exactly
+\[
+        \boxed{\quad M=eD,\qquad
+        p\mid D\ \Longrightarrow\ p\mid e,\qquad
+                         c(D)\le g-t.\quad}
+\]
+In the divisibility condition $p$ ranges over primes. Every
+value occurs for an automorphism of finite order. When $t=0$
+there is always a fixed point.
+\end{theorem}
+
+For example $g-t=1$ allows an extra factor two or three
+when the respective prime divides $e$, but cannot accommodate
+both. To see why distinct powers of one prime cost different
+amounts, we follow the quotient at consecutive powers of that
+prime.
+
+\begin{proof}[Necessity]
+Write $\alpha_p$ for the $p$-primary part of $\alpha$. It
+suffices to test these parts separately, since a homomorphism
+preserves primary components. If $m=p^j l$ with $(p,l)=1$,
+projection to $Q_{p^j}$ gives
+\[
+     \psi_m(\alpha_p)=0\quad\Longleftrightarrow\quad
+                         \psi_{p^j}(\alpha_p)=0 .
+\]
+The forward implication uses injectivity of $[l]$ on
+$p$-primary torsion and the reverse follows by factoring the
+geometric sum. Thus only primes dividing $e$ can occur in $M$.
+
+From $Q_{p^{j-1}}$ to $Q_{p^j}$ the transition on displacement
+classes is induced by
+\[
+              1+\lambda^{p^{j-1}}+\cdots+
+                                     \lambda^{(p-1)p^{j-1}} .
+\]
+The projection back composed with this map is multiplication
+by $p$. Thus the exponent of $p$ in the order either drops
+by one or stays unchanged until the class dies. If no primitive
+$p^j$th root is an eigenvalue, the image abelian subvarieties
+defining the two quotients coincide by the generalized
+eigenspace argument above. The transition is then multiplication
+by $p$, and the drop is compulsory.
+
+If $p^b\parallel D=M/e$, at least $b$ distinct levels with
+primitive prime power eigenvalues were needed. The integral
+action on $H_1(A,\mathbb Z)$ must contain the corresponding
+cyclotomic factors. The least possible sum of their degrees is
+$\sum_{j=1}^b\varphi(p^j)=p^b-1$. For $p=2$ the total cost is
+at least $2^b$, since the real eigenvalue $-1$, if present,
+has even multiplicity, and the other degrees are even.
+The factors for distinct primes are disjoint. The eigenvalue
+one accounts for at least $2t$ more dimensions over $\mathbb Q$.
+Comparing with $2g$ proves the bound.
+\end{proof}
+
+\begin{lemma}\label{per:lattice}
+For any prime power $q>1$ there is a complex abelian variety
+$B_q$ of dimension $\lceil(q-1)/2\rceil$ with a group
+automorphism $\sigma_q$ of order $q$, without eigenvalue one,
+and a fixed point $z_q$ of order $q$. In the quotient
+\[
+                      B_q/(1-\sigma_q^m)B_q
+\]
+the class of $z_q$ has order $\gcd(q,m)$ for every $m\ge1$.
+\end{lemma}
+\begin{proof}
+Put $N_q(T)=1+T+\cdots+T^{q-1}$ and let
+$L_q=\mathbb Z[T]/(N_q(T))$, with $\sigma$ multiplication
+by $T$. On $L_q\otimes\mathbb R$ the eigenvalues are the
+nonidentity $q$th roots, each once. For even $q$ add an extra
+rank-one lattice where $\sigma=-1$. This pairs the two real
+sign directions.
+
+We spell out why this integral representation occurs on an
+abelian variety. Average an integral positive inner product
+over the cyclic group. On the complement of the sign
+eigenspace take the invertible skew-adjoint operator
+$\sigma-\sigma^{-1}$. On the two-dimensional sign space,
+when present, take any nondegenerate rational alternating
+form and use the inner product to write it as an invertible
+skew-adjoint operator. This gives a rational skew-adjoint
+operator $R$ commuting with $\sigma$. The complex structure
+$J=R(-R^2)^{-1/2}$ commutes with $\sigma$, and the alternating
+form $\langle Rv,w\rangle$ is $J$-invariant with
+$\langle Rv,Jv\rangle>0$ for $v\ne0$. Clearing denominators
+gives a Riemann form, up to the choice of sign convention.
+Thus the real torus modulo our lattice is projective by
+\cite[Chapter~I, Theorem~2.8]{cor:av}. Its automorphism is
+algebraic.
+
+Use the class of $(1-T)^{-1}\cdot1$ in the real space of the
+first lattice modulo $L_q$, with zero extra coordinate.
+It is fixed and has order $q$, because
+$L_q/(1-T)L_q=\mathbb Z/q$. Set $d=\gcd(q,m)$. On the first
+lattice the quotient by the real image of $1-T^m$ with the
+projected lattice is given by reduction $L_q\to L_d$,
+taking $L_1=0$. Indeed this map is onto and its real kernel
+consists exactly of the eigenspaces with eigenvalue of order
+not dividing $d$. The chosen vector projects to the same
+construction for $d$, so its order becomes $d$. The extra
+sign coordinate contributes nothing to this calculation.
+The real quotient computes the underlying real torus of the
+abelian quotient since the image is complex linear.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{per:sharp}]
+Take the product $B$ of the $B_q$ over $q\parallel D$ with
+$q$ a maximal prime power, and use the product automorphism
+$\sigma$ and point $z$. For $D=1$ use a point and the trivial
+data. Choose an elliptic curve $E$ and $a\in E$ of order
+$eD$. Let $h=e a$. Form
+\[
+             A_0=(E\times B)/\langle(h,z)\rangle .
+\]
+The automorphism $(1,\sigma)$ descends to $\lambda$, since it
+fixes the generator. The quotient by $(1-\lambda)A_0$ is
+$E/\langle h\rangle$, and the class of $(a,0)$ there has
+order $e$. Apply $\lambda$ on $A_0$, then translate by
+the image of $(a,0)$ in $A_0$.
+
+For the $m$th iterate to have a fixed point, write $m=e l$.
+In the covering product the displacement must lie in the
+cyclic group generated by $(h,z)$. Its first coordinate is
+$l h$, so its second must be $l z$. This is possible exactly
+when $l z\in(1-\sigma^m)B$, or equivalently
+\[
+                       \gcd(q,e l)\mid l
+                         \quad\text{for every }q .
+\]
+If $q=p^b$, then $p\mid e$, so the condition is exactly
+$p^b\mid l$. The least $m$ is $eD$, as required. The map is
+of finite order because the linear part has finite order and
+the translation is torsion.
+
+The dimension used so far is $1+c(D)$. Add $t-1$ elliptic
+curves with the identity and $g-t-c(D)$ elliptic curves with
+inversion, all with zero translation. These factors have
+fixed points and give the requested dimensions.
+\end{proof}
+
+\subsection{Returning to a general variety}
+
+\begin{corollary}\label{per:dense}
+In the setting of Section~\ref{per:trace}, let $b\in B$ have
+exact period $r$ under $\bar f$. Choose an origin on its orbit
+$q^{-1}(b)_{\rm red}=A/H$ and take the translation class
+$\alpha_b$ of the return map $f^r$ modulo its linear part, as
+in Proposition~\ref{per:div}. This class is independent of the
+origin. The orbit contains periodic points if and only if
+$\alpha_b$ is torsion, in which case they are dense there.
+The shortest period over $b$ is $rM_b$, where $M_b$ satisfies
+Theorem~\ref{per:sharp} for the return map.
+Periodic points are dense in $X$ if and only if the periodic
+base points with torsion return class are dense in $B$.
+\end{corollary}
+\begin{proof}
+Every period over $b$ is a multiple of $r$. Changing the
+origin adds an element of the image of one minus the linear
+part. Apply Proposition~\ref{per:div} on $A/H$. For density,
+the inverse image of a dense set of base points is dense
+because a dominant map of varieties sends any nonempty open
+onto a set containing a nonempty open. Use density inside
+each of the selected fibres for the reverse implication.
+\end{proof}
+
+\begin{proposition}[Two marked returns]\label{per:two}
+Let $f$ and $a f$ belong to the same component of surjective
+endomorphisms. Suppose that at a point with trivial $A$-stabilizer
+both $m$th iterates fix the point, and at another such point
+both $l$th iterates fix the point. If $(m,l)=1$, the maps
+are equal. More generally, when both returns are prescribed
+for $f$, the ambiguity in $a$ is exactly $\ker S_{\gcd(m,l)}$.
+\end{proposition}
+\begin{proof}
+The two conditions are $S_m a=S_l a=0$. For $m>l$ use
+$S_m-\lambda^{m-l}S_l=S_{m-l}$ and apply the Euclidean
+algorithm. Conversely $S_d$ divides both sums when $d$ divides
+both indices. In the coprime case $S_1=1$.
+\end{proof}
+
+In using this test one must first fix the connected component.
+An equality on cohomology alone can leave several such
+components. Section~\ref{pt:jets} will use one marked value
+to address this remaining ambiguity without choosing a common
+periodic point.

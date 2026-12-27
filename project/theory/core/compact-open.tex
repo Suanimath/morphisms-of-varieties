@@ -1,0 +1,188 @@
+\section{A category of finite realizations}\label{cor:atomic}
+
+The same group describes changes of the source, even when no map
+descends to it. Fix a normal projective $Y$ and keep $G,H,\Omega$
+from Section~\ref{cor:field}. Choose an ample integral class $h$ on
+$Y$. Consider the following category $\mathcal F_Y$.
+\begin{itemize}
+\item An object is a normal projective $Z$ of dimension $\dim Y$
+with an action $\psi:P(Y)\to P(Z)$ realized on a finite cover
+$b:T\to Z$ by a \emph{finite} morphism $a:T\to Y$. Here $T$ is
+normal and both maps are surjective.
+\item An arrow $(Z,\psi)\to(Z',\psi')$ is a morphism $v:Z\to Z'$
+with $P(v)\psi'=\psi$.
+\end{itemize}
+The class $\psi(h)$ is ample and rational. To see this, take a
+Galois refinement over $Z$. The norm of the pulled back ample
+bundle has class on the cover equal to the group order times the
+pullback of $\psi(h)$. More explicitly, tensor the translates with
+the permutation linearization. Point stabilizers act trivially on
+the resulting one-dimensional fibres, so the bundle descends to
+the quotient. This descent also follows locally by averaging a
+section nonzero at every point of an orbit, after prescribing its
+compatible values on that orbit. Ampleness descends along finite
+surjections. Thus every arrow in $\mathcal F_Y$ is finite
+surjective, by applying an ample class.
+
+\begin{theorem}[Classification with all change-of-source maps]
+\label{cor:compactopen}
+There is an equivalence of categories
+\[
+       \mathcal F_Y\ \simeq\
+       \{\,\text{transitive discrete $G$-sets with compact
+                            open point stabilizers}\,\}.
+\]
+The object $(Y,1)$ corresponds to $G/H$. For a compact open
+$J\subseteq G$ the object corresponding to $G/J$ has function
+field $\Omega^J$, with its marking understood. If $Z_J$ denotes
+this object, then
+\[
+ \operatorname{Hom}_{\mathcal F_Y}(Z_J,Z_{J'})
+       \simeq \{\gamma J'\in G/J':J\subseteq\gamma J'\gamma^{-1}\}.
+\]
+The degree of the arrow is $[\gamma J'\gamma^{-1}:J]$.
+\end{theorem}
+
+\begin{proof}
+For an object choose an embedding of $\mathbb C(T)$ in $\Omega$
+respecting the map to $Y$. It marks $\mathbb C(Z)$ as a subfield
+$L$ of $\Omega$. In $\mathcal H(\Omega)$ this marking identifies
+$\psi$ with the specified inclusion of $P(Y)$. All other such
+markings differ from it by $G$. Indeed the change of fields
+extends to $\Omega$ and fixes every indicated cohomology class,
+as can be checked on any common smooth model. The stabilizer is
+$J=\operatorname{Aut}(\Omega/L)$. It is compact open and lies
+in $G$. Take the set of all markings respecting this inclusion.
+An arrow gives a map of sets by restricting each marking to the
+subfield coming from its target.
+
+A $G$-map between these sets is exactly an embedding
+$\mathbb C(Z')\hookrightarrow\mathbb C(Z)$ compatible with the
+marked actions, by the displayed coset formula and Galois theory.
+For clarity, the condition on $\gamma$ says
+$\gamma\mathbb C(Z')\subseteq\Omega^J$. The resulting rational
+map is regular. On a common smooth resolution its pullback of
+$\psi'(h)$ equals the pullback of $\psi(h)$, by compatibility
+in $\mathcal H(\Omega)$. The argument of Lemma~\ref{cor:regular}
+contracts every exceptional fibre over $Z$ and gives a finite
+map, now using the two indicated ample classes on possibly
+different varieties. Equality on all of $P(Y)$ then descends
+from the resolution. The degree formula follows from the field
+index. This proves full faithfulness.
+
+Conversely take any compact open $J$. Its intersection with $H$
+has finite index in both. The core
+\[
+                  V=\bigcap_{j\in J}j(J\cap H)j^{-1}
+\]
+is open, normal of finite index in $J$, and contained in $H$.
+Write $a:T\to Y$ for normalization in $\Omega^V$. The field action
+of $J/V$ is regular on $T$ by Theorem~\ref{cor:main} applied to $a$,
+and it fixes $P(a)P(Y)$ pointwise. On $Z=T/(J/V)$ the latter
+therefore defines an action $\psi$ by rational invariants and
+strictness. The quotient gives the required finite realization.
+Its field is $\Omega^J$ and $\operatorname{Aut}(\Omega/\Omega^J)=J$
+by finite Galois theory above $V$. This proves essential surjectivity.
+All constructions have used the same definition of composition,
+namely restriction of markings.
+\end{proof}
+
+\subsection{A Stein factorization before realization}
+
+\begin{theorem}\label{cor:virtualstein}
+Let $\phi:P(Y)\to P(X)$ be virtually realizable on a normal
+projective $X$ of arbitrary dimension. There is a unique
+factorization, up to unique isomorphism,
+\[
+       X\xrightarrow{c} Z,\qquad (Z,\psi)\in\mathcal F_Y,
+       \qquad c_*\mathcal O_X=\mathcal O_Z,\qquad
+       \phi=P(c)\psi .
+\]
+In the notation of Theorem~\ref{cor:descentaction} this object
+corresponds to $G/J$. The class $\phi(h)$ is represented by a
+semiample rational divisor, and the entire fibre of morphisms
+realizing $\phi$ is obtained by composing $c$ with the arrows
+$Z\to(Y,1)$ in $\mathcal F_Y$. More generally every morphism
+between two sources respecting their virtual actions induces a
+unique arrow between the indicated $Z$'s.
+\end{theorem}
+\begin{proof}
+Take a finite normal Galois cover $b:V\to X$ with group $B$
+realizing $\phi$ by $v:V\to Y$. Form the Stein factorization
+$V\xrightarrow{w}T\xrightarrow{a}Y$. For $s\in B$, the maps
+$v$ and $vs$ have equal actions on $P$. By
+Theorem~\ref{gen:stein} their Stein contractions coincide.
+Uniqueness gives a $B$-action on $T$ making $w$ equivariant.
+It fixes $P(a)P(Y)$ pointwise by injectivity of $P(w)$.
+Take $Z=T/B$ and the induced map $c:X=V/B\to T/B$.
+The identity on structure sheaves follows by taking invariants
+in $w_*\mathcal O_V=\mathcal O_T$. The descended action $\psi$
+has $P(c)\psi=\phi$ by pulling back along $b$.
+
+The field $\mathbb C(T)$ is the relative algebraic closure of
+the marked $K$ in $\mathbb C(V)$ by the Stein factorization.
+Consequently
+\[
+       \mathbb C(Z)=\mathbb C(T)^B
+                      =\Omega\cap\mathbb C(X)=\Omega^J .
+\]
+Ampleness of $\psi(h)$ gives the semiampleness assertion and
+characterizes the curves contracted by $c$ as exactly those of
+degree zero against $\phi(h)$. Theorem~\ref{gen:stein} now gives
+uniqueness, and injectivity of $P(c)$ determines $\psi$.
+For a map of sources respecting the actions, composition with the
+second contraction kills every curve contracted by the first.
+The induced map between contractions respects the actions by the
+same injectivity. Taking the second object to be $(Y,1)$ gives
+the assertion about all realizations.
+\end{proof}
+
+The theorem concerns the existence of a semiample representative
+of a class. Twisting that representative by an arbitrary numerically
+trivial bundle need not preserve semiampleness. It gives, in
+particular, an obstruction to the effectivity in
+Theorem~\ref{cor:virtualgraph} which is invisible to intersection
+numbers alone.
+
+\subsection{Which objects have the same cohomology?}
+
+Inside $\mathcal H(\Omega)$ use the smaller subring
+\[
+ \mathcal P_{\rm fin}=\bigcup_{K\subset L\subset\Omega,\ [L:K]<\infty}
+                      P(Y_L),
+\]
+where $Y_L$ is the normalization of $Y$ in $L$ and the markings
+give the inclusions. This ring remembers the chosen finite models.
+It need not contain exceptional classes on arbitrary blowups.
+
+\begin{proposition}\label{cor:fixedring}
+The subring $\mathcal P_{\rm fin}$ is $G$-stable and for every
+compact open $J\subset G$ one has, in the indicated marking,
+\[
+                P(Z_J)=\mathcal P_{\rm fin}^{\,J}.
+\]
+In particular the action at $Z_J$ is a ring isomorphism if and
+only if
+$\mathcal P_{\rm fin}^{\,J}=\mathcal P_{\rm fin}^{\,H}$.
+These marked objects up to compatible isomorphism are thus
+classified by the $G$-conjugacy classes of the compact open
+subgroups with this fixed ring.
+\end{proposition}
+\begin{proof}
+For $g\in G$ and $L$ as in the union, normalize $Y$ in $K\,gL$.
+By the correspondence attached to $g$ there is a second finite
+map to $Y$ inducing the embedding $g$ on $K$. It lifts to $Y_L$
+by integral closure, giving $gP(Y_L)$ inside the union. Applying
+this also to $g^{-1}$ proves stability.
+
+For the fixed ring choose $V$ as in the proof of
+Theorem~\ref{cor:compactopen}. Any class in the union can be
+pulled to a cover associated to an open subgroup $V'\subseteq V$
+normal in $J$, by intersecting its field stabilizer with $V$
+and taking the core in $J$. On the normalization in $\Omega^{V'}$
+the invariants of $J/V'$ are exactly $P(Z_J)$ by rational
+averaging. The quotient is the prescribed one by the finite
+equivariant map to the model with subgroup $V$. This proves the
+fixed-ring formula. Since every element of $G$ fixes $P(Y)$
+pointwise, the last condition is invariant under conjugacy.
+\end{proof}

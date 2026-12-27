@@ -1,0 +1,300 @@
+% The chapter and section titles are shared by the print and web editions.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[paperwidth=156mm,paperheight=234mm,inner=19mm,outer=18mm,top=21mm,bottom=18mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[unicode,hidelinks,pdftitle={Morphisms of Varieties — Contents}]{hyperref}
+\setlength{\parindent}{0pt}
+\raggedright\raggedbottom
+\pagestyle{myheadings}
+\markboth{Morphisms of Varieties}{Contents}
+\newcommand{\overview}[3]{\par\noindent\makebox[11mm][l]{\bfseries #1}\hyperlink{part.#1}{#2}\hfill#3\par\vspace{3mm}}
+\newcommand{\division}[3]{\clearpage\hypertarget{part.#1}{}\pdfbookmark[0]{#1. #2}{B#1}%
+{\large\bfseries Part #1\par}\medskip{\Large\bfseries #2\par}\medskip{\itshape #3\par}\bigskip\hrule\smallskip}
+\newcommand{\entryspace}{6mm}
+\newcommand{\topicspace}{1.5mm}
+\newcommand{\entry}[2]{\par\vspace{\entryspace}\pdfbookmark[1]{#1. #2}{C#1}%
+\noindent\hangindent=8mm\makebox[8mm][l]{\large\bfseries #1}{\large\bfseries #2}\par\vspace{2mm}}
+\newcommand{\topic}[2]{\par\noindent\hspace*{8mm}\hangindent=19mm\makebox[11mm][l]{\small #1}#2\par\vspace{\topicspace}}
+\newcommand{\subhead}[1]{\par\vspace{5mm}{\large\bfseries #1\par}\medskip}
+\newcommand{\related}[4]{\par\vfill\hrule\medskip
+\textbf{Related chapters}\hfill\hyperlink{top}{\textit{Return to contents}}\par\medskip
+\hyperlink{C#1.1}{\makebox[8mm][l]{#1}#2}\par\smallskip
+\hyperlink{C#3.1}{\makebox[8mm][l]{#3}#4}\par\medskip}
+\begin{document}
+\thispagestyle{empty}
+\hypertarget{top}{}\pdfbookmark[0]{Contents}{contents}
+{\small\scshape Graduate text\par}
+\vspace*{9mm}
+{\Huge\bfseries Morphisms of Varieties\par}
+\vspace{3mm}
+{\Large Reconstruction, Realization, and Deformation\par}
+\vspace{11mm}
+{\LARGE\bfseries Contents\par}\medskip
+\hrule\medskip
+{\textit{Part}\hfill\textit{Chapters}\par}\medskip
+\overview{I}{Foundations}{1–3}
+\overview{II}{General Theory of Morphisms}{4–7}
+\overview{III}{Finite Group Actions and Quotients}{8–10}
+\overview{IV}{Morphisms of Algebraic Surfaces}{11–13}
+\overview{V}{Higher-Dimensional Birational Geometry}{14–16}
+\overview{VI}{Deformation Theory and Moduli Spaces}{17–20}
+\overview{VII}{Hodge Theory and Torelli Problems}{21–23}
+\overview{VIII}{Derived and Categorical Methods}{24–26}
+\overview{IX}{Algebraic Dynamics and Infinite Groups}{27–29}
+\overview{X}{Cycles, Inseparability, and Jets}{30–32}
+\overview{XI}{Global and Local Torelli for Morphisms}{33–36}
+\medskip\hrule\bigskip
+\hyperlink{guide}{\textbf{Appendices and reading guide}}\par
+\medskip
+For a first course read Chapters 1–7, followed by the examples in Chapter 32. Chapters 6 and 21 lead directly to the recovery of curves in Chapter 33.\par
+\vfill
+{\small Working edition\hfill December 2026\par}
+\division{I}{Foundations}{When does a homomorphism of cohomology rings come from a map?}
+\entry{1}{The Pullback Problem}
+\topic{1.1}{Maps of the line}
+\topic{1.2}{Two ruled surfaces}
+\topic{1.3}{A first finiteness theorem}
+\topic{1.4}{Markings and changes of coordinates}
+\topic{1.5}{A Hodge class that ceases to be a graph}
+\entry{2}{Divisor Classes and Linear Systems}
+\topic{2.1}{Intersections and the dimension of an image}
+\topic{2.2}{The index inequality}
+\topic{2.3}{Nef classes and contracted curves}
+\topic{2.4}{Maps to projective space}
+\entry{3}{Graphs and the Diagonal}
+\topic{3.1}{The class of a graph}
+\topic{3.2}{Composition of correspondences}
+\topic{3.3}{The Lefschetz number}
+\topic{3.4}{Coincidences}
+\related{4}{The Scheme of Morphisms}{9}{Fixed Loci and Equivariant Riemann–Roch}
+\division{II}{General Theory of Morphisms}{How many maps can have the same pullback?}
+\entry{4}{The Scheme of Morphisms}
+\topic{4.1}{The open set of graphs}
+\topic{4.2}{Evaluation and composition}
+\topic{4.3}{Boundedness by one degree}
+\topic{4.4}{Tangent vectors and a double point}
+\entry{5}{Finite Maps}
+\topic{5.1}{Stein factorization and normalization}
+\topic{5.2}{Ramification}
+\topic{5.3}{Monodromy and lifts}
+\topic{5.4}{The joint image and the common quotient}
+\entry{6}{Recovering a Map}
+\topic{6.1}{The image class and the curve test}
+\topic{6.2}{The Albanese map and sums of curves}
+\topic{6.3}{Evaluation of canonical forms}
+\topic{6.4}{Uniqueness up to an automorphism}
+\entry{7}{Finiteness and Uniform Bounds}
+\topic{7.1}{Targets of general type}
+\topic{7.2}{Deformations on an étale cover}
+\topic{7.3}{A common quotient and a common cover}
+\topic{7.4}{Bounds independent of the source}
+\related{10}{Quotient Varieties and Galois Covers}{22}{Hodge Classes and Geometric Graphs}
+\division{III}{Finite Group Actions and Quotients}{Can prescribed local actions occur on one variety?}
+\entry{8}{Automorphisms and Their Representations}
+\topic{8.1}{The identity component and the cohomological kernel}
+\topic{8.2}{Integral lattices, torsion, and rational characters}
+\topic{8.3}{The order of an automorphism and the order of its action}
+\topic{8.4}{Invariant classes and descent to the quotient}
+\entry{9}{Fixed Loci and Equivariant Riemann–Roch}
+\topic{9.1}{Local linearization and normal representations}
+\topic{9.2}{The topological Lefschetz formula}
+\topic{9.3}{Holomorphic traces and fixed components}
+\topic{9.4}{Equivariant indices of pluricanonical bundles}
+\entry{10}{Quotient Varieties and Galois Covers}
+\topic{10.1}{Finite quotients and deck transformations}
+\topic{10.2}{Inertia groups and local quotient singularities}
+\topic{10.3}{Branch data and roots of line bundles}
+\topic{10.4}{Reconstructing covers and lifting group actions}
+\related{13}{Actions on Surface Cohomology}{18}{Moduli of Maps and Group Actions}
+\division{IV}{Morphisms of Algebraic Surfaces}{How can curves on a surface help us recover a morphism?}
+\entry{11}{Minimal Surfaces and Fibrations}
+\topic{11.1}{The role of the Enriques–Kodaira classification}
+\topic{11.2}{Ruled surfaces and elementary transformations}
+\topic{11.3}{Surfaces of Kodaira dimension zero}
+\topic{11.4}{Genus-one fibrations and their Jacobians}
+\entry{12}{Surfaces of General Type}
+\topic{12.1}{Geography and canonical models}
+\topic{12.2}{Canonical pencils and generically finite canonical maps}
+\topic{12.3}{Irregular surfaces and the Albanese morphism}
+\topic{12.4}{Regular surfaces and pluricanonical systems}
+\entry{13}{Actions on Surface Cohomology}
+\topic{13.1}{Numerically trivial automorphisms}
+\topic{13.2}{The canonical lattice when the geometric genus vanishes}
+\topic{13.3}{Involutions, cyclic actions, and quotient resolutions}
+\topic{13.4}{Comparing two cyclic actions of order four}
+\related{15}{Pairs and Equivariant Minimal Models}{21}{Periods and Torelli Theorems}
+\division{V}{Higher-Dimensional Birational Geometry}{Can we change a model without losing the map?}
+\entry{14}{Rational Maps and Resolutions}
+\topic{14.1}{Graph closures and elimination of indeterminacy}
+\topic{14.2}{Pullback through a resolution}
+\topic{14.3}{Exceptional classes and the failure of functoriality}
+\topic{14.4}{Birational conjugacy and common resolutions}
+\entry{15}{Pairs and Equivariant Minimal Models}
+\topic{15.1}{Log pairs, discrepancies, and singularities}
+\topic{15.2}{Extremal rays, contractions, flips, and flops}
+\topic{15.3}{Equivariance along a minimal model program}
+\topic{15.4}{Canonical rings and maps between canonical models}
+\entry{16}{Singular Varieties and Descent}
+\topic{16.1}{Descent from a resolution}
+\topic{16.2}{Finite maps and covers étale in codimension one}
+\topic{16.3}{Ordinary, mixed, and intersection cohomology}
+\topic{16.4}{Functoriality under additional hypotheses}
+\related{19}{Limits of Graphs and Covers}{27}{Endomorphisms and Self-Covers}
+\division{VI}{Deformation Theory and Moduli Spaces}{When does a deformation of the endpoints carry the map with it?}
+\entry{17}{Deformations of a Morphism}
+\topic{17.1}{The normal bundle of a graph}
+\topic{17.2}{Lifting over a square-zero extension}
+\topic{17.3}{Moving the source and the target}
+\topic{17.4}{Obstruction classes and equivariant deformations}
+\entry{18}{Moduli of Maps and Group Actions}
+\topic{18.1}{Relative Hom schemes and polarized families}
+\topic{18.2}{Isomorphisms of arrows and conjugacy of endomorphisms}
+\topic{18.3}{Stabilizers, inertia, and marked group actions}
+\topic{18.4}{Hurwitz spaces and the branch morphism}
+\topic{18.5}{First jets, restriction to curves, and uniform bounds}
+\entry{19}{Limits of Graphs and Covers}
+\topic{19.1}{Specialization of cycles}
+\topic{19.2}{When the limiting graph ceases to be a graph}
+\topic{19.3}{Stable maps from curves and admissible covers}
+\topic{19.4}{Properness and the choice of a compactification}
+\entry{20}{Families with Prescribed Cohomological Action}
+\topic{20.1}{Local systems and markings}
+\topic{20.2}{Monodromy orbits of pullbacks}
+\topic{20.3}{Forgetful maps and their geometric fibers}
+\topic{20.4}{The locus of realizable actions}
+\related{23}{Hodge Loci and Lifting Loci}{26}{Derived Mapping Stacks and Period Maps}
+\division{VII}{Hodge Theory and Torelli Problems}{What is missing from the Hodge class of a graph?}
+\entry{21}{Periods and Torelli Theorems}
+\topic{21.1}{Variations of Hodge structure and period maps}
+\topic{21.2}{Curves and polarized Jacobians}
+\topic{21.3}{The Kähler cone and strong Torelli for K3 surfaces}
+\topic{21.4}{Recovering an object and recovering a specified arrow}
+\entry{22}{Hodge Classes and Geometric Graphs}
+\topic{22.1}{The Künneth components of a correspondence}
+\topic{22.2}{Algebraicity, effectivity, and multiplicities}
+\topic{22.3}{The first projection of a candidate graph}
+\topic{22.4}{Period constraints on a prescribed pullback}
+\entry{23}{Hodge Loci and Lifting Loci}
+\topic{23.1}{Transporting a graph class in a family}
+\topic{23.2}{The infinitesimal period map}
+\topic{23.3}{Semiregularity and obstructions to lifting}
+\topic{23.4}{Comparing geometric and Hodge loci}
+\topic{23.5}{Maps to curves and contractions of curves}
+\related{17}{Deformations of a Morphism}{25}{Tensor Reconstruction of Morphisms}
+\division{VIII}{Derived and Categorical Methods}{Which functors on complexes are pullbacks?}
+\entry{24}{Derived Categories and Categorical Torelli}
+\topic{24.1}{Fourier–Mukai transforms and kernels}
+\topic{24.2}{Reconstruction from the derived category}
+\topic{24.3}{Admissible subcategories and categorical periods}
+\topic{24.4}{Recognizing the kernel of a graph}
+\entry{25}{Tensor Reconstruction of Morphisms}
+\topic{25.1}{Perfect complexes and derived pullback}
+\topic{25.2}{Exact symmetric monoidal functors}
+\topic{25.3}{Tannaka duality for algebraic spaces}
+\topic{25.4}{Forgetting tensor structure and passing to cohomology}
+\entry{26}{Derived Mapping Stacks and Period Maps}
+\topic{26.1}{Cotangent complexes and derived mapping spaces}
+\topic{26.2}{The tangent complex at a morphism}
+\topic{26.3}{Derived period domains and period maps}
+\topic{26.4}{Comparing obstructions for graphs and filtrations}
+\related{7}{Finiteness and Uniform Bounds}{23}{Hodge Loci and Lifting Loci}
+\division{IX}{Algebraic Dynamics and Infinite Groups}{What can a matrix tell us about the iterates of a map?}
+\entry{27}{Endomorphisms and Self-Covers}
+\topic{27.1}{Iterating the ramification formula}
+\topic{27.2}{Étale covers and affine maps}
+\topic{27.3}{The two natural fibrations}
+\topic{27.4}{Polarization and expansion}
+\topic{27.5}{A single marked point}
+\entry{28}{Degree Growth and Periodic Points}
+\topic{28.1}{Dynamical degrees}
+\topic{28.2}{Cancellation and algebraic stability}
+\topic{28.3}{Entropy and the volume of the orbit graph}
+\topic{28.4}{Lefschetz numbers of iterates}
+\topic{28.5}{The first period of an affine map}
+\entry{29}{Automorphisms and Birational Maps}
+\topic{29.1}{Lattices and nef eigenvectors}
+\topic{29.2}{The Picard–Manin space}
+\topic{29.3}{Invariant fibrations}
+\topic{29.4}{Conjugacy in a cohomological fiber}
+\related{5}{Finite Maps}{15}{Pairs and Equivariant Minimal Models}
+\renewcommand{\entryspace}{3mm}
+\renewcommand{\topicspace}{.2mm}
+\division{X}{Cycles, Inseparability, and Jets}{Which extra observations separate two maps?}
+\entry{30}{Cycles and Motives}
+\topic{30.1}{Three equivalence relations on cycles}
+\topic{30.2}{How to test a correspondence}
+\topic{30.3}{Projectors and Chow motives}
+\topic{30.4}{Translations of an elliptic curve}
+\topic{30.5}{Three groups of translations}
+\topic{30.6}{Killing torsion by a change of source}
+\topic{30.7}{Integral graph classes on a surface}
+\entry{31}{Inseparable Maps}
+\topic{31.1}{Degree and geometric multiplicity}
+\topic{31.2}{The trace in two cohomology theories}
+\topic{31.3}{The degree of a joint image}
+\topic{31.4}{Logarithmic differentials and Kummer classes}
+\topic{31.5}{Intermediate fields}
+\topic{31.6}{Finiteness and tangent lines on surfaces}
+\topic{31.7}{Counting points and computing lengths}
+\topic{31.8}{Congruences and slopes}
+\topic{31.9}{Specialization and lifting}
+\topic{31.10}{Descent to the ground field}
+\topic{31.11}{Jets and Frobenius}
+\entry{32}{How Many Observations Determine a Map?}
+\topic{32.1}{Prescribing an action}
+\topic{32.2}{Units on a dense open}
+\topic{32.3}{Intersections of translates}
+\topic{32.4}{A list of values}
+\topic{32.5}{Four unsolved problems}
+\topic{32.6}{One infinitesimal neighborhood}
+\topic{32.7}{Successive restrictions on a curve}
+\related{6}{Recovering a Map}{25}{Tensor Reconstruction of Morphisms}
+\division{XI}{Global and Local Torelli for Morphisms}{Can we recover a morphism if we do not know its target?}
+\entry{33}{Global Torelli for Maps to Curves}
+\topic{33.1}{The source Jacobian and a space of differentials}
+\topic{33.2}{Reconstructing the common curve}
+\topic{33.3}{A sharp threshold for uniqueness}
+\topic{33.4}{The Prym variety and its position in the Jacobian}
+\entry{34}{Recovering Higher-Dimensional Targets}
+\topic{34.1}{A volume form and an ample ray}
+\topic{34.2}{The Albanese image and its translations}
+\topic{34.3}{A volume bound from canonical forms}
+\topic{34.4}{A single marked curve and its periods}
+\topic{34.5}{Recovering the Stein factor from a functor}
+\entry{35}{Local Torelli for Morphisms}
+\topic{35.1}{Infinitesimal, local, and global injectivity}
+\topic{35.2}{The tangent space of a diagram}
+\topic{35.3}{A test using the prime divisors of the degree}
+\topic{35.4}{When a moving map has constant periods}
+\topic{35.5}{Which obstructions do periods detect?}
+\topic{35.6}{The Hodge locus of a contracted curve}
+\topic{35.7}{Local Torelli with a marked curve}
+\entry{36}{Torelli in Positive Characteristic}
+\topic{36.1}{Two rational theories in degree one}
+\topic{36.2}{Global recovery and Frobenius}
+\topic{36.3}{Wild ramification and common differentials}
+\topic{36.4}{Local recovery and the Serre–Tate theorem}
+\related{21}{Periods and Torelli Theorems}{23}{Hodge Loci and Lifting Loci}
+\clearpage\hypertarget{guide}{}\pdfbookmark[0]{Appendices and reading guide}{readguide}
+{\LARGE\bfseries Appendices and Reading Guide\par}\bigskip\hrule
+\subhead{Before Chapter 1}
+Preface and prerequisites\par\smallskip
+Guide to the chapters\par\smallskip
+Notation and conventions\par\smallskip
+\subhead{Appendices}
+A\quad Intersection forms, lattices, and discriminant groups\par\smallskip
+B\quad Sheaf cohomology, base change, and duality\par\smallskip
+C\quad Complexes, signs, and categorical conventions\par\smallskip
+\subhead{Solutions and indexes}
+Solutions to selected exercises\par\smallskip
+Bibliography\par\smallskip
+Index of notation\par\smallskip
+Subject index\par\smallskip
+\subhead{Suggestions for a course}
+\textit{Existence and uniqueness}\hfill Chapters 1–7 and 32\par\medskip
+\textit{Automorphisms of surfaces}\hfill Chapters 3, 5, 8–13 and Appendix A\par\medskip
+\textit{Deforming a graph}\hfill Chapters 4, 17–26 and Appendices B–C\par\medskip
+\textit{Iteration on birational models}\hfill Chapters 5, 14–16 and 27–29\par\medskip
+\textit{Maps and periods}\hfill Chapters 6, 17, 21–23, 31 and 33–36\par\medskip
+\vfill\hyperlink{top}{Return to contents}
+\end{document}

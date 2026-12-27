@@ -1,0 +1,126 @@
+\section{Two marked points and curve fibres}
+\label{pj:two-section}
+\roadmap{Which finiteness statements for two marked points
+survive Frobenius and wild inertia?}
+{Trivialize a genus-one generic component after a Frobenius
+twist and a bounded \'etale cover. In higher genus use the
+smoothness of the family to prevent inertia.}
+
+Let $k$ be algebraically closed of positive characteristic
+and positive transcendence degree over $\mathbb F_p$.
+
+\begin{theorem}\label{pj:genus-one}
+For each positive-dimensional integral $X$ one may choose
+two $k$-points in any prescribed dense open of its smooth
+locus with the following property. Let $Y$ be projective
+without rational curves, $p:Y\to V$ a morphism, and
+$h:X\dashrightarrow V$ any rational map. Suppose the fibre of
+$p$ over the generic value of $h$ has dimension at most one
+and every one-dimensional geometric component has normalization
+of genus at most one. Then only finitely many rational maps
+$f:X\dashrightarrow Y$ with $pf=h$ take two prescribed values
+at these points.
+\end{theorem}
+\begin{proof}
+Use a smooth projective alteration of a compactification of
+the given open. Choose the pair on this model by
+Corollary~\ref{pt:hilbert-source} for covers of degree at most
+$b(1)$, in the inverse image of the open with distinct images.
+All maps to $Y$ extend on the model by
+Lemma~\ref{pt:surface-extension}. Equality upstairs implies
+equality downstairs. Write $X'$ for the model and $K=k(X')$.
+
+After removing a finite locus we may treat each curve
+component of the reduced fibre over $K$ separately. A component
+with dense $K$-points is geometrically integral. Indeed the
+points remain dense over an algebraic closure, by expanding
+the coefficients of a vanishing function in a basis over $K$.
+Density of rational points implies geometric reducedness by
+the same argument applied to nilpotents. All geometric
+components are conjugate, so a rational point on a unique
+one forces geometric irreducibility. Components without
+dense rational points contribute only finitely many choices.
+
+For a geometrically integral component, over $K^{1/p^e}$
+for some $e$ its normalization is smooth and geometrically
+integral. To see this, normalize over the perfect closure and
+descend the smooth projective model, with its finite birational
+map, by finite presentation. The new field is the function
+field of the inverse Frobenius twist of $X'$. The chosen
+marks on this twist still work for all covers of degree at
+most $b(1)$, since twisting by a field automorphism is an
+equivalence, carrying covers, points and all maps to abelian
+varieties with it. Discard the finite locus where normalization
+is not an isomorphism. The smooth model has genus one since
+a rational curve is excluded even after extension of the
+algebraically closed base, by the scheme of maps. We may
+assume that a rational point remains and use it as origin.
+
+Lemma~\ref{pt:elliptic-good} makes the curve constant after
+a connected finite \'etale cover of degree at most $b(1)$.
+As in Theorem~\ref{pt:relative-mild}, extend the map on the
+product with that cover. On each elliptic fibre its degree
+against an ample class stays positive. At each lifted mark
+the prescribed value gives only finitely many points of the
+constant curve. Two values determine the map to that curve,
+so there are only finitely many lifts.
+\end{proof}
+
+\subsection{Smooth curve fibrations in positive characteristic}
+
+\begin{proposition}\label{pt:mild-smooth-positive}
+Assume $\operatorname{char}k>0$ and
+$\operatorname{trdeg}_{\mathbb F_p}k>0$. For every fixed $g\ge1$,
+the two-point finiteness assertion of
+Theorem~\ref{pt:relative-mild} holds for smooth projective morphisms
+with geometrically connected curve fibres of genus $g$ and
+projective total space without rational curves. The pair may
+depend on $g$ and the source. In particular mild boundedness
+ascends along such morphisms.
+\end{proposition}
+\begin{proof}
+Work on a smooth projective alteration of a compactification of
+a dense open of the source. A lift extends on this model by
+Lemma~\ref{pt:surface-extension}, and then the base map extends
+by composition. A pair chosen in the inverse image of the
+prescribed open suffices downstairs by dominance. We thus write
+$X$ for the resulting smooth projective source and $K=k(X)$.
+
+There is a bound $b(g)$ for the orders of automorphism groups of
+curves of genus $g$ over $k$, keeping the origin fixed for $g=1$.
+For example embed by $3K$ for $g\ge2$ and by three times the origin
+for $g=1$. The Hilbert polynomial and ambient dimension are fixed.
+The projective stabilizers in these complete embeddings form a
+finite type family with finite fibres, hence have bounded order.
+Indeed the Lie algebra consists of vector fields on the curve,
+vanishing at the origin in the pointed case, and is zero.
+A projective transformation fixing the curve pointwise is trivial
+since the curve spans its ambient space. Use
+Corollary~\ref{pt:hilbert-source} with this bound.
+
+The generic fibre over a fixed base map is a smooth projective
+curve $F/K$. If $g=1$ and there is a rational point, use it as
+origin and apply Lemma~\ref{pt:elliptic-good}. If $g\ge2$ and
+there are infinitely many rational points, Samuel's theorem
+\cite[Th\'eor\`eme~4]{pt:samuel} makes $F$ constant after a finite
+Galois extension with group acting faithfully on the constant
+curve $F_0$. Normalize $X$ in this extension to obtain $X'$.
+On $F_0\times X'_{\rm reg}$ the generic morphism to the total
+space extends as before. Each fibre map to the corresponding
+smooth fibre is an isomorphism. Indeed its degree against a
+fixed polarization is constant, and so is the degree of that
+polarization on the smooth fibres of the pulled-back family.
+Their ratio is one generically, hence everywhere. Consequently
+a deck transformation fixing a point of $X'_{\rm reg}$ acts
+trivially on $F_0$. Thus $X'\to X$ is finite \'etale by purity,
+of degree at most $b(g)$. The final argument of
+Theorem~\ref{pt:relative-mild} applies using the Jacobian of
+the constant curve. This proves finiteness. Adjoining the pair
+to any list for the base proves the last assertion.
+\end{proof}
+
+For singular fibres in positive characteristic the inertia group
+of a trivializing cover can act on a higher-genus curve with a
+quotient of positive genus. The argument above does not prove
+that this cover is unramified in that setting. The obstruction is effective already for genus
+two, as shown in Theorem~\ref{pj:failure}.

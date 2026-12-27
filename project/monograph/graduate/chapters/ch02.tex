@@ -1,0 +1,269 @@
+\lead{If $f$ maps $X$ to projective space, the inverse image of a hyperplane has a class $D$ on $X$. From $D$ one can read off the dimension of the image of $f$ and the curves in its fibers. To write down $f$ one has to make further choices.}
+
+\topic{1}
+\roadmap{How can the dimension of the image occur in a cohomology ring?}
+{Intersect with hyperplanes in the target until the next hyperplane misses the image.}
+
+Let $X$ be a smooth projective complex variety of dimension $n$.
+We orient $X(\CC)$ by its complex structure and write
+$\int_X:H^{2n}(X,\ZZ)\to\ZZ$ for evaluation on the fundamental
+class. Unless coefficients are specified, cohomology has
+coefficients in $\QQ$. We usually omit the cup product sign.
+
+An integral subvariety $W\subset X$ of codimension $c$ has a
+cycle class\ix{cycle class} $[W]\in H^{2c}(X,\ZZ)$. It is
+characterized over $\QQ$ by
+\[
+               \int_X[W]\alpha=\int_W\alpha|_W
+                          \qquad(\alpha\in H^{2n-2c}(X)).
+\]
+For the integral definition take the Poincaré dual of the
+fundamental homology class of $W$. This makes sense for a
+singular $W$ since the singular locus has real codimension at
+least two. In particular $[D]=c_1(\cO_X(D))$ for a divisor.
+The class of an algebraic cycle of codimension $c$ has Hodge
+type $(c,c)$.
+
+For a proper intersection of two subvarieties, multiplication
+of their classes gives the class of the intersection cycle,
+with its local multiplicities. In a transverse intersection
+at smooth points these multiplicities are one. In taking a
+self-intersection one must use the intersection product,
+even if the cycle has no other effective representative.
+For instance the self-intersection of a smooth curve on a
+surface is the degree of its normal bundle. These are
+compatibilities of the cycle class map \cite{gen:fulton}.
+
+\begin{example}[Hyperplanes]
+The filtration of $\PP^m$ by linear subspaces has successive
+differences $\mathbb A^i$ for $0\le i\le m$. Thus there is
+one cohomology generator in each even degree from zero to
+$2m$. If $h=c_1(\cO(1))$, the intersection of $j$ independent
+hyperplanes represents $h^j$ and $\int_{\PP^m}h^m=1$. Hence
+\[
+                  H^*(\PP^m)=\QQ[h]/(h^{m+1}).
+\]
+For a map whose image is a curve, two general hyperplanes
+have disjoint inverse images. Thus $(f^*h)^2=0$, irrespective
+of the dimension of the source.
+\end{example}
+
+We use the same notation for a top intersection and its degree
+when the ambient variety is clear.
+
+\begin{proposition}\label{txt:rank}
+Let $X,Y$ be projective varieties, $\dim X=n$, and
+$f:X\to Y$ a morphism. Take ample rational divisor classes
+$a$ on $X$ and $h$ on $Y$. For $D=f^*h$ one has
+\[
+                a^{n-j}D^j>0\quad\Longleftrightarrow\quad
+                     0\le j\le\dim f(X)
+                  \qquad(0\le j\le n).
+\]
+The assertion holds on singular varieties with Cartier
+intersection numbers.
+\end{proposition}
+\begin{proof}
+Passing to positive multiples, suppose that both classes are
+very ample. Write $r=\dim f(X)$. A general linear space of
+codimension $j>r$ misses $f(X)$. For $j\le r$, choose the
+hyperplanes successively so that each avoids containing the
+image of any component left at the preceding step. Their
+pullbacks intersect properly, and the intersection is nonempty
+since $j$ hyperplanes meet the projective variety $f(X)$.
+The resulting effective cycle has dimension $n-j$. Its degree
+in the embedding given by $a$ is strictly positive.
+\end{proof}
+
+Thus $r$ is the largest $j$ for which $D^j\ne0$ on a smooth
+$X$. The terminology \emph{rank of a morphism}\ix{rank of a morphism}
+sometimes refers to this dimension. In positive characteristic
+it can differ from the rank of the differential at the generic
+point.
+
+\topic{2}
+\roadmap{How does one compare two divisor classes when their degrees with respect to $a$ agree?}
+{Subtract their components along $a$. On what remains, the intersection form has a definite sign.}
+
+Return to a smooth projective $X$ and put $L\alpha=a\alpha$.
+Hard Lefschetz asserts that
+$L^{n-i}:H^i(X)\to H^{2n-i}(X)$ is an isomorphism for $i\le n$.
+Define the primitive part\ix{primitive cohomology} by
+\[
+               P^i_a=\ker(L^{n-i+1}:H^i\to H^{2n-i+2}).
+\]
+For $2\le i\le n$, the restriction of $L^{n-i+1}$ to
+$LH^{i-2}$ is an isomorphism onto $H^{2n-i+2}$, by hard
+Lefschetz in degree $i-2$. Consequently
+$H^i=P^i_a\oplus LH^{i-2}$. Iteration gives the Lefschetz
+decomposition in these degrees. This splitting depends on $a$.
+
+The Hodge--Riemann relations\ix{Hodge--Riemann relations}
+assert that for nonzero primitive $\alpha$ of type $(p,q)$
+and $i=p+q$,
+\[
+       (-1)^{i(i-1)/2}\sqrt{-1}^{\,p-q}
+          \int_X \alpha\overline{\alpha}\,a^{n-i}>0 .
+\]
+In degree two, a real class of type $(1,1)$ is primitive
+exactly when $Ba^{n-1}=0$. Its square against $a^{n-2}$ is
+then strictly negative unless $B=0$.
+
+\begin{corollary}[The index inequality]\label{txt:index}
+For a real divisor class $B$ and $n\ge2$ one has
+\[
+             (Ba^{n-1})^2\ge a^n(B^2a^{n-2}),
+\]
+with equality exactly when $B$ is proportional to $a$ in
+cohomology. The first Chern class induces an injection
+$N^1(X)_{\RR}\hookrightarrow H^2(X,\RR)$.
+\end{corollary}
+\begin{proof}
+Apply the sign just obtained to
+$B-(Ba^{n-1}/a^n)a$ and expand the square. If $B$ has degree
+zero on every curve then $Ba^{n-1}=B^2a^{n-2}=0$, because
+the remaining factors in either product give a real linear
+combination of curve classes. The equality criterion makes
+$B$ proportional to $a$, and the first vanishing makes the
+proportionality factor zero. The converse follows by
+integration over curves.
+\end{proof}
+
+Here $N^1(X)_{\RR}$ denotes real Cartier divisors modulo
+numerical equivalence,\ix{numerical equivalence} that is,
+equality of their degrees on all integral curves. In dimension
+one the injection follows directly from degree.
+
+\begin{remark}
+The homomorphism from $\operatorname{Pic}(X)$ to $N^1(X)_{\RR}$
+can have a large kernel. On an elliptic curve take $P\ne Q$.
+A trivialization of $\cO(P-Q)$ would give a degree-one function
+and hence a rational parametrization. Nevertheless this bundle
+has zero integral first Chern class. On other varieties a
+torsion Chern class can also disappear on passage to real
+coefficients.
+\end{remark}
+
+\topic{3}
+\roadmap{Which curves are contracted by $f$?}
+{The restriction of $f^*h$ to the normalization of each curve reduces the question to a calculation of degrees.}
+
+Recall that a divisor class is \emph{effective} if it has an
+effective representative. The closure of the cone generated
+by such classes in $N^1(X)_{\RR}$ is the pseudoeffective
+cone.\ix{pseudoeffective cone} A line bundle is ample if some
+positive power gives a projective embedding. The ample cone
+is open. Its closure is the cone of nef classes,\ix{nef divisor}
+those having nonnegative degree on every curve. We use here
+the numerical criterion for ampleness \cite{t:laz}.
+
+The two closed cones need not agree. On the blowup of the
+plane at a point the exceptional curve is effective and has
+degree $-1$ against itself. The pullback of a line is nef
+and has degree zero on that curve, so it is not ample.
+
+\begin{proposition}\label{txt:contract}
+For $f:X\to Y$ projective between projective varieties and
+$h$ ample on $Y$, $D=f^*h$ is nef. For an integral curve $C$
+on $X$ one has
+\[
+                  DC=0\quad\Longleftrightarrow\quad
+                                  \dim f(C)=0 .
+\]
+Moreover $D$ is ample exactly when $f$ is finite onto its image.
+\end{proposition}
+\begin{proof}
+If $C$ is contracted, the pullback on $C$ is trivial.
+Otherwise the projection formula gives
+$DC=[k(C):k(f(C))](h\cdot f(C))>0$. A positive-dimensional
+projective fiber contains a curve, so ampleness implies
+quasi-finiteness. Proper quasi-finite maps are finite.
+Conversely a finite pullback of an ample bundle is ample.
+Indeed on every integral subvariety the top intersection is
+the corresponding positive intersection on its image times
+the degree, and Nakai--Moishezon applies.
+\end{proof}
+
+\begin{example}[One class with two kinds of representatives]
+Let $B$ be an elliptic curve and $p,q$ the two projections of
+$B\times\PP^1$. Put $L=q^*\cO(1)$. For $M\in\operatorname{Pic}^0(B)$
+put $L_M=L\otimes p^*M$. All these bundles have the same
+integral first Chern class. But
+\[
+ H^0(B\times\PP^1,L_M^j)
+   =H^0(B,M^j)\otimes H^0(\PP^1,\cO(j)).
+\]
+A degree-zero line bundle on a smooth projective curve has a
+nonzero section only when it is trivial, since an effective
+divisor of degree zero is empty. Thus $L_M$ has no sections
+in any positive power when $M$ has infinite order. For $M$
+of finite order some power is generated by sections. The latter
+property is called semiampleness.\ix{semiample line bundle}
+\end{example}
+
+\topic{4}
+\roadmap{What data in addition to the class of a hyperplane give the map to projective space?}
+{Pull back the coordinate functions as sections of a single invertible sheaf.}
+
+If $f:X\to\PP^m$, put $L=f^*\cO(1)$ and $s_i=f^*X_i$.
+The sections $s_0,\ldots,s_m$ generate $L$. Conversely, given
+such a tuple, on the open where $s_i$ generates use the
+functions $s_j/s_i$ as affine coordinates. The formulas agree
+on overlaps, and they identify $L$ with the pullback of
+$\cO(1)$. Thus morphisms correspond to isomorphism classes
+of invertible sheaves with an ordered generating tuple.
+This argument works over an arbitrary base \cite{t:projective}.
+
+The span of the tuple is a base-point-free linear
+system.\ix{linear system} Forgetting the ordered coordinates
+forgets the identification of its projective space with the
+specified target. If $Y\subset\PP^m$ is cut out by homogeneous
+equations $F_\nu$ of degrees $e_\nu$, then $f$ factors through
+$Y$ precisely when each $F_\nu(s_0,\ldots,s_m)$ vanishes as
+a section of $L^{e_\nu}$. This assertion too is valid over
+nonreduced bases.
+
+\begin{example}[Maps of a line]
+On $\PP^1$ a bundle of degree $d$ is $\cO(d)$. For $d>0$
+and $m\ge1$ our tuples are binary forms without a common root,
+up to simultaneous scaling. They fill a nonempty open of a
+projective space of dimension $(m+1)(d+1)-1$.
+For $m=1$ the excluded hypersurface is the resultant.
+
+For the conic $X_0X_2=X_1^2$ the degree must be even, since
+the parametrization $[s:t]\mapsto[s^2:st:t^2]$ pulls a line
+back to a divisor of degree two. Composing with this
+parametrization gives all solutions when $d=2e$, from pairs
+of coprime forms of degree $e$. A smooth plane curve of
+degree at least three admits no nonconstant map from $\PP^1$,
+by the genus formula and Riemann--Hurwitz.
+\end{example}
+
+\begin{problems}
+\item\label{problem:2.1} For $u:X\to\PP^m$ of image dimension $r$,
+write $a^{n-r}(u^*h)^r$ in terms of the degree of the image
+and the degree of a general fiber. Specify the multiplicities.
+\item\worked{2.2} Show that a nef real class $D$ with
+$Da^{n-1}=0$ is numerically zero. What goes wrong without
+nefness? Give an example.
+\item\label{problem:2.3} In the product example classify all
+line bundles numerically equivalent to $L$ which are semiample.
+Which of them give $q$ without taking a power?
+\item\label{problem:2.4} Two maps to $\PP^m$ are given by
+generating tuples on $L$ and $M$. Identify the bundle of the
+minors $s_it_j-s_jt_i$. Prove that they cut out the coincidence
+scheme. For $m=1$ find the class of the coincidence divisor
+of two distinct maps.
+\end{problems}
+\hint{1}{Intersect the image with a general complementary plane
+inside the flat locus of the map to its image. Use the lengths
+of the local rings at the generic points of the fiber components.}
+\hint{3}{After tensoring by $L^{-1}$ the restriction to each
+fiber of $p$ is trivial. Push down along $p$ and use base change.}
+\hint{4}{Write the equations of the diagonal on pairs of affine
+charts. For $m=1$ there is a single determinant.}
+\reading{For the topological pairing see \cite{t:voisin} and
+for the algebraic intersection product see \cite{gen:fulton}.
+The numerical criteria in \cite{t:laz} are used again in
+Chapter~\ref{ch:4}, where a bound on $a^{n-1}D$ replaces a
+specified class $D$.}

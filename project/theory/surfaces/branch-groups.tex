@@ -1,0 +1,318 @@
+\section{Normal stabilizers and the exponent in families}
+\label{srf:branchgroups}
+\roadmap{Can we compute a growth exponent when the translation group is
+noncommutative?}{When the connected stabilizers are normal, pass to quotient
+homomorphisms and test dimension inequalities on connected normal
+subgroups. Over the complex numbers, transfer finite sets from the
+Lie algebra by the local exponential map. Grassmannians detect
+jumps of the exponent in families, while submodularity still
+supplies an upper bound without normality.}
+
+The two groups in the branch problem have different roles.
+Commutators in a finite monodromy group select the configurations
+to count. The geometry of their orbits then controls how many
+parameters pass those counts. We now allow the connected group
+of parameters to be arbitrary. When the relevant stabilizers
+are normal, a dimension test computes the exponent. Examples
+in Section~\ref{srf:branchrealization} will show that even on a
+smooth projective family one sometimes needs a correction to
+a pure power of the logarithm.
+
+\subsection{An entropy inequality using normal subgroups}
+We first need an entropy bound that survives passage to a subgroup
+and a quotient. A subgroup normal in an intermediate group need not
+be normal in the original group. We keep the original group acting
+throughout the induction and use only the subgroups stable under
+this action.
+
+Let $A$ be a connected algebraic group, and let
+$\pi_i:A\to A_i$, $1\le i\le h$, be homomorphisms with
+finite common kernel. We may replace $A_i$ by $\pi_i(A)$.
+Use reduced subgroups throughout. Over any algebraically
+closed field $k$, define
+\begin{equation}\label{srf:branchnormallp}
+\begin{split}
+ \rho_{\rm n}&=\min\sum_i s_i,\\
+ s_i&\ge0,\\
+ \dim K&\le\sum_i s_i\dim\pi_i K
+         \qquad(K\triangleleft A\text{ connected and closed}).
+\end{split}
+\end{equation}
+As before, only finitely many rank vectors occur. The joint
+map has finite kernel, so taking all $s_i=1$ is feasible.
+Write
+\[
+  P_{\pi}(R)=\max\{|S|:S\subset A(k)\text{ finite},\ 
+                    |\pi_i S|\le R\text{ for all }i\}.
+\]
+
+\begin{proposition}\label{srf:branchnormalupper}
+For every feasible vector and every finitely supported random
+variable $X$ in $A(k)$,
+\[
+                  H(X)\le\sum_i s_iH(\pi_i X)+O(1).
+\]
+In particular $P_{\pi}(R)=O(R^{\rho_{\rm n}})$.
+\end{proposition}
+\begin{proof}
+The point is to run the induction of
+Lemma~\ref{srf:branchprojection} inside one fixed group.
+For connected normal subgroups $M\subseteq N$ of $A$, use
+the maps
+\[
+           N/M\longrightarrow \pi_i N/\pi_i M
+\]
+and test the inequalities only on $K/M$ for connected
+$K\triangleleft A$ with $M\subseteq K\subseteq N$.
+An inverse image of a connected subgroup under the quotient
+by $M$ is connected. The identity component of every
+intersection of kernels is stable under conjugation by $A$,
+so the restricted tests still detect positive-dimensional
+common kernels.
+
+Induct on $\dim(N/M)$, considering only vertices of the
+feasible polyhedron. At a critical $K/M$ of dimension
+strictly between zero and $\dim(N/M)$, the same weights are
+feasible on $K/M$ and on $N/K$. For the second assertion
+subtract the critical equality from the inequality for the
+inverse image. Condition on the class in $N/K$. On each
+coset, right multiplication by a fixed representative's
+inverse identifies the conditional problem with the one
+on $K/M$, including all its projected entropies. The chain
+rule gives the assertion just as in
+\eqref{srf:branchshannon}. If there is no proper nonzero
+critical subgroup of the indicated kind, at most one weight
+can be positive at a vertex, since only the total dimension
+constraint can be tight besides the coordinate constraints.
+In positive dimension this leaves a single map with finite
+kernel and weight one. This proves the inequality. Each
+induction uses only finitely many chosen critical subgroups,
+so the additive constant is independent of the support of $X$.
+Apply the result to the uniform distribution.
+\end{proof}
+
+\subsection{Complex tangent spaces and finite sets}
+
+To prove a matching lower exponent, we first construct large finite
+sets with small linear projections. The entries of the projection
+matrices may be transcendental. We use polynomial boxes in a
+transcendence basis so that multiplying by any fixed entry enlarges
+the degree by only a bounded amount.
+
+For a finite family of complex linear maps $p_i:V\to V_i$ with zero
+common kernel, write $\rho_{\rm lin}$ for the minimum in
+\eqref{srf:branchnormallp} with $K$ ranging over all vector
+subspaces of $V$ and $\pi_i K$ replaced by $p_i K$.
+
+\begin{lemma}\label{srf:branchlinear}
+Suppose in some bases the matrices of the $p_i$ are defined
+over a finitely generated extension of $\mathbb Q$ of
+transcendence degree $a$. Every neighbourhood of zero contains
+finite sets $S$ with $|p_i S|\le R$ for every $i$ and
+\[
+       |S|\ \ge\ R^{\rho_{\rm lin}}
+             \exp\!\left(-O\big((\log R)^{a/(a+1)}\big)\right)
+\]
+for all sufficiently large $R$. The constant can be taken
+independent of the neighbourhood.
+\end{lemma}
+\begin{proof}
+The zero-dimensional case is immediate. Use linear
+programming duality to choose finitely many nonzero
+subspaces $V_j$ and positive weights $u_j$ with
+\[
+       \sum_j u_j\dim V_j=\rho_{\rm lin},\qquad
+       \sum_j u_j\dim p_i V_j\le1\quad(1\le i\le h).
+\]
+For any prescribed ranks the appropriate locally closed
+subset of a Grassmannian is defined over the field of the
+matrices. If nonempty it has a point over a finite extension
+of that field. We may therefore use bases of $V_j$ and of
+each $p_i V_j$ defined over one field $L$, finite of degree
+$b$ over $\mathbb Q(t_1,\ldots,t_a)$, the $t_l$ algebraically
+independent.
+
+Fix a basis of $L$ over the rational function field.
+Multiplication by each coefficient of each matrix
+$V_j\to p_i V_j$ is represented in this basis by a matrix
+of rational functions. All these matrices have a common
+nonzero polynomial denominator with integral coefficients.
+After clearing it the entries are integral polynomials of
+degree at most $c$ in each variable for a fixed $c$.
+For a positive integer $m$ and $N\ge1$, form a box of
+scalars using, in each of the $b$ basis positions, all
+polynomials of degree less than $m$ in each variable with
+integer coefficients in $[0,N)$. Its size for integral $N$
+is $N^{d_m}$ where $d_m=b m^a$. In the case $a=0$ take
+$d_m=b$ and use just integer coefficients.
+
+Let $S_j\subset V_j$ be the product of such boxes of side
+$N_j$ in the chosen coordinates. Then for a fixed $C\ge1$,
+\[
+        |S_j|=N_j^{d_m\dim V_j},\qquad
+        |p_i S_j|\le(CN_j)^{d_{m+c}\dim p_i V_j}.
+\]
+Indeed after multiplication by the fixed common denominator
+each output coefficient is a sum of boundedly many integer
+multiples of input coefficients. This bound is independent
+of $m$, since the multiplying polynomials are fixed.
+
+The choice of box size balances two losses. Raising the degree bound from $m$ to $m+c$ costs a proportion $O(1/m)$ of the available logarithm, and the fixed coefficient bound costs $O(d_m)$ in that logarithm. Take
+\[
+ m=\lceil(\log R)^{1/(a+1)}\rceil,\qquad
+ N_j=\lfloor R^{u_j/d_{m+c}}/C\rfloor .
+\]
+All $N_j$ tend to
+infinity. Choose scalars $\alpha_j\in\mathbb C$ linearly
+independent over the countable field $L$. The sum
+$S=\sum_j\alpha_j S_j$ has cardinality $\prod_j |S_j|$,
+while $|p_iS|\le\prod_j|p_i S_j|\le R$. Consequently
+\[
+     \log |S|\ge
+       \frac{d_m}{d_{m+c}}\rho_{\rm lin}\log R-O(d_m).
+\]
+Here $1-d_m/d_{m+c}=O(1/m)$ and is zero for $a=0$.
+This gives the stated estimate. A common nonzero scalar
+contraction puts the finite sum in any prescribed neighbourhood.
+\end{proof}
+
+\begin{theorem}\label{srf:branchnormal}
+Let $k=\mathbb C$, with data as in
+\eqref{srf:branchnormallp}. For $p_i=d\pi_i$ on the Lie
+algebra of $A$ we have
+\[
+    \rho_{\rm n}=\rho_{\rm lin}
+                =\lim_{R\to\infty}\frac{\log P_\pi(R)}{\log R}.
+\]
+More precisely, with $a$ as in Lemma~\ref{srf:branchlinear},
+\[
+ R^{\rho_{\rm n}}\exp\!\left(-O\big((\log R)^{a/(a+1)}\big)\right)
+         \ \le\ P_\pi(R)\ \le\ O(R^{\rho_{\rm n}}).
+\]
+If the differentials are simultaneously defined over a
+number field in suitable bases, then
+$P_\pi(R)\asymp R^{\rho_{\rm n}}$. The latter conclusion
+holds in particular when $A$ is reductive.
+\end{theorem}
+\begin{proof}
+The differential of the joint map has zero kernel in
+characteristic zero. Also $\dim\pi_i K=\dim p_i\operatorname{Lie}K$
+for every connected subgroup $K$, so
+$\rho_{\rm n}\le\rho_{\rm lin}$. Apply
+Lemma~\ref{srf:branchlinear} in an injectivity neighbourhood
+of the analytic exponential of $A$. The image of the finite
+set has the same cardinality, and every projection has at
+most the size of its tangent projection since
+$\pi_i\exp_A=\exp_{A_i}p_i$. In particular the addition
+of grids takes place entirely in a vector space before
+applying the exponential. Proposition~\ref{srf:branchnormalupper}
+gives the opposite inequality of exponents and the upper
+bound.
+
+For a connected reductive group in characteristic zero,
+the Lie algebra is the direct sum of its centre and simple
+ideals. Every kernel is the sum of some of these simple
+ideals and the Lie algebra of a subtorus in the centre.
+In a cocharacter basis of the central torus the latter
+subspaces are rational. Choose arbitrary bases of the
+simple ideals and quotient bases in the images. This gives
+the required simultaneous field of definition.
+\end{proof}
+
+\begin{corollary}\label{srf:branchnormalgrowth}
+Suppose the connected stabilizer
+$L_i=\operatorname{Stab}_{B^0}(D_i)^0$ is normal in $B^0$
+for every branch prime. Put $A=B^0/C$ and take the
+homomorphisms
+\[
+      \pi_J:A\to A/H_J,\qquad
+      H_J=\left(\bigcap_{i\in J} L_i\right)^0/C
+                          \quad(J\in\mathcal J).
+\]
+Then
+\[
+      \lim_{D\to\infty}\frac{\log C_Y(D)}{\log\log D}
+                              =\rho_{\rm n}.
+\]
+The two estimates of Theorem~\ref{srf:branchnormal} hold for
+$C_Y(D)$ with $R=1+\log D$, up to fixed multiplicative
+constants. In particular for $A$ reductive,
+$C_Y(D)\asymp(1+\log D)^{\rho_{\rm n}}$. If $C=1$, all
+these statements also hold for $M_Y(D)$.
+\end{corollary}
+\begin{proof}
+All the indicated quotients are algebraic groups. The argument
+with stabilizer components in Theorem~\ref{srf:branchpower}
+identifies $\Phi(R)$ with $P_\pi(R)$ up to constant factors
+and a fixed rescaling of $R$. Apply
+Theorem~\ref{srf:branchreduction}. When $C=1$, each fixed
+unordered divisor permits only boundedly many parameters
+and lifts, giving the same estimates for the actual number
+of maps.
+\end{proof}
+
+\begin{corollary}\label{srf:branchusc}
+In an algebraic family of complex diagrams of the preceding
+corollary, suppose the active sets are fixed and the induced
+maps on Lie algebras are morphisms of vector bundles. Then
+the displayed limit is a Zariski upper semicontinuous
+rational-valued function with finite image. If these hypotheses
+hold on a finite stratification, the function is constructible.
+\end{corollary}
+\begin{proof}
+Work on a locus of constant bundle dimensions. For each
+$d$ and tuple of integers $r_i$ in the possible range, the
+condition that some $d$-plane have projected ranks at most
+$r_i$ is closed. Indeed impose the determinantal conditions
+on the relative Grassmannian and use properness. When the
+condition holds one may include the constraint
+$d\le\sum_i s_i r_i$ in the linear program. Including all
+these constraints gives precisely the original feasible set,
+since the weights are nonnegative and the actual rank
+tuples are included. Adding constraints can only increase
+the minimum. Its superlevel sets are therefore finite unions
+of intersections of the indicated closed sets. Now use
+Theorem~\ref{srf:branchnormal}. The hypotheses concern
+marked diagrams, and do not assert constancy of monodromy
+or stabilizers in an arbitrary family of targets.
+\end{proof}
+
+\subsection{A bound without normality}
+A tuple of translates still determines a coset even when the
+stabilizer is nonnormal. In place of quotient homomorphisms we use
+the information carried by the various subtuples, measured by their
+joint entropies. Inclusions among stabilizers give extra
+constraints on these entropies.
+
+For $U\subseteq I=\{1,\ldots,k\}$ write
+$L_U=(\bigcap_{i\in U}\operatorname{Stab}_{B^0}(D_i))^0$,
+with $L_\varnothing=B^0$. Let $\eta$ be the maximum of $h(I)$
+over real set functions satisfying
+\[
+ \begin{gathered}
+ h(\varnothing)=0,\quad h\text{ increasing and submodular},
+ \qquad h(J)\le1\quad(J\in\mathcal J),\\
+ h(U\cup V)=h(U)\quad\text{whenever } L_U\subseteq L_V .
+ \end{gathered}
+\]
+It is the optimum of a bounded rational linear program.
+
+\begin{proposition}\label{srf:branchnonnormal}
+Without a normality hypothesis, $\Phi(R)=O(R^\eta)$ and
+$\eta\le t$. In particular
+$C_Y(D)=O((1+\log D)^\eta)$ over $\mathbb C$.
+\end{proposition}
+\begin{proof}
+On a maximizing set for $\Phi$ take a uniform random
+parameter $b$. Put $h_0(U)=H((b^{-1}D_i)_{i\in U})$.
+This is increasing and submodular by the chain rule, with
+$h_0(I)=\log_2\Phi(R)$ and $h_0(J)\le\log_2 R$ for active
+$J$. If $L_U\subseteq L_V$, the full stabilizer of a $U$-tuple is a union of finitely many cosets of $L_U$, and $L_U$ fixes every entry indexed by $V$. Conditional on a $U$-tuple, only boundedly many $V$-tuples are possible. In entropy terms,
+\[
+      0\le h_0(U\cup V)-h_0(U)\le O(1).
+\]
+Apply the fixed coefficients of an optimal dual solution to these inequalities and the exact entropy constraints. Their sum gives $h_0(I)\le\eta\log_2 R+O(1)$. A minimizing list for
+$t$ determines $I$ in these constraints. Its singleton bounds
+give $\eta\le t$ by subadditivity. Apply
+Theorem~\ref{srf:branchreduction}.
+\end{proof}

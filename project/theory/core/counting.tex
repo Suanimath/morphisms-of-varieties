@@ -1,0 +1,310 @@
+\section{Effective counting without the volume of the source}
+\label{cor:count}
+
+We turn to the case in which both endpoints may vary but the
+degree is fixed. In particular there is no fixed scheme of maps
+on which to count components. We first give an elementary
+bounded-degree argument. The rigidity used below follows from
+the theorem of Kobayashi--Ochiai \cite{cor:ko} for maps to
+varieties of general type. For the parameter spaces at hand
+we include a direct proof by pulling back pluricanonical forms.
+Compare the use of graphs in Chow varieties in \cite{cor:gp}.
+The bounds here are deliberately coarse.
+
+\subsection{Recovering coordinates from a graph}
+
+\begin{lemma}[One denominator]\label{cor:denom}
+Let $Z\subset\mathbb P^{k+1}$ be an integral hypersurface of
+dimension $k>0$, and $h:Z\dashrightarrow\mathbb P^{k+1}$ a
+rational map. If its graph closure has Segre degree at most $D$,
+then $h$ can be represented on $Z$ by $k+2$ homogeneous forms of
+degree $D$.
+\end{lemma}
+\begin{proof}
+Take coordinates on the two projective spaces with $x_0y_0\ne0$
+at the generic point of the graph. After a general linear change
+the affine source coordinates are $u_1,\ldots,u_k,v$, with
+$u=(u_1,\ldots,u_k)$ algebraically independent and
+$\mathbb C(Z)=\mathbb C(u)(v)$ of finite separable degree $z$.
+Write $h_j=y_j/y_0$ in this field for $1\le j\le k+1$.
+
+Use independent parameters $t_j$ and the element
+$w=v+\sum t_jh_j$. Its conjugates over $\mathbb C(u,t)$ are
+all distinct, since their constant terms in $t$ are the
+distinct conjugates of $v$. Its monic minimal polynomial in $W$
+is the product of $W-w$ over the $z$ embeddings. Its coefficients
+are polynomials in $t$ with coefficients in $\mathbb C(u)$.
+Clear denominators in $u$ and remove their common content in
+$\mathbb C[u]$ to obtain $F(u,t,W)$. Its leading coefficient in
+$W$ is a nonzero polynomial $c(u)$ independent of $t$. Thus no
+factor involving $t$ can remain in its content over
+$\mathbb C[u,t]$, and Gauss's lemma gives irreducibility.
+In particular
+\[
+ F(u,0,W)=c(u)\operatorname{minpol}_{\mathbb C(u)}(v)(W).
+\]
+
+Over $\mathbb C(t)$ the image with coordinates $(u,w)$ is cut
+out by $F$, up to a nonzero scalar in this field. This map of
+the graph is the linear projection in Segre coordinates given by
+\[
+ x_0y_0,\quad x_iy_0\ (1\le i\le k),\quad
+ x_{k+1}y_0+\sum_{j=1}^{k+1} t_j x_0y_j .
+\]
+The degree of the hypersurface image is at most the degree of
+the graph. Indeed on a resolution the moving hyperplane class
+is nef and differs from the pulled-back hyperplane by subtraction
+of an effective divisor. Comparing top powers and applying the
+projection formula gives the bound. Hence the total degree in
+$(u,W)$ of $F$ is at most $D$.
+
+Differentiate $F(u,t,v+\sum t_jh_j)=0$ at $t=0$. Separability
+gives $F_W(u,0,v)\ne0$, and the tuple
+\[
+       \big[F_W:-F_{t_1}:\cdots:-F_{t_{k+1}}\big](u,0,v)
+\]
+represents $h$. Its entries have degree at most $D$ in the
+affine source coordinates. Homogenize all of them to degree $D$.
+\end{proof}
+
+\begin{lemma}[Counting maps of bounded graph degree]\label{cor:bez}
+Let $Z,V\subset\mathbb P^{k+1}$ be integral hypersurfaces of
+dimension $k>0$. Assume $\deg V\le M$ and a smooth model of $V$
+is of general type. The number of dominant rational maps
+$Z\dashrightarrow V$ with graph of Segre degree at most $D$ is
+at most
+\[
+      M^{N(k,D)},\qquad
+      N(k,D)=(k+2)\binom{D+k+1}{k+1}-1 .
+\]
+\end{lemma}
+\begin{proof}
+All tuples from Lemma~\ref{cor:denom} are parametrized up to scalar
+by $\mathbb P^{N(k,D)}$. Substitute a tuple in an equation of $V$
+of degree $b$. Vanishing modulo the equation of $Z$ gives a closed
+locus cut out by homogeneous equations of degree $b$. Indeed one
+can project the space of degree $Db$ forms linearly to its quotient
+by the degree $Db$ part of the ideal of $Z$.
+
+Tuples nonzero at the generic point and inducing a dominant map
+form an open subset there. On a chart of target coordinates the
+second condition says some $k$ ratios have nonzero exterior
+differential over $\mathbb C(Z)$, by separability in characteristic
+zero. After clearing denominators this is an open condition on the
+parameters, by expanding the finitely many coefficients over
+$\mathbb C$. Equality to any one fixed rational map is closed on
+this open subset by the cross-products of coordinates.
+
+An irreducible component meeting the open subset contributes
+a single map. To see this, take a smooth projective model $T$
+of that component with its reduced structure. Let $A,B$ be
+smooth projective models of $Z,V$ respectively. The tuples
+give a rational map $\Psi:A\times T\dashrightarrow B$ with
+generically finite dominant general slice. It is defined in
+codimension one by properness. Pull back a section of $mK_B$
+as a tensor power of a $k$-form on this open and extend it
+across codimension two on the smooth product. Project it to
+the factor $\operatorname{pr}_A^*\mathcal O_A(mK_A)$.
+The result is pulled back from $A$ since
+$H^0(T,\mathcal O_T)=\mathbb C$. Its restriction to a
+general slice is the pluricanonical pullback along that
+slice. It is nonzero for a nonzero section by separability.
+For $m$ with $|mK_B|$ birational, the ratios of these
+sections determine the general slice as a rational map.
+It is therefore constant as a point of the set of rational
+maps. The cross-product equations extend equality over the
+entire dominant open of the component.
+
+For clarity, a closed subset of $\mathbb P^N$ defined by equations
+of degree $b\ge1$ has at most $b^N$ irreducible components.
+Start with weight $b^{\dim W}\deg W$ on an irreducible variety $W$.
+If some equation does not vanish identically, cut by it. The sum
+of the weights of the resulting components does not increase, by
+B\'ezout. Repeat until all equations vanish on each surviving
+component. Starting at $\mathbb P^N$ gives the stated estimate.
+\end{proof}
+
+\subsection{An explicit bound for moving sources}
+
+For integers $k,d,M\ge1$ define
+\begin{align*}
+ D(k,d,M)&=(2+\lambda(d))^k dM,\\
+ U(k,d,M)&=M^{N(k,D(k,d,M))}.
+\end{align*}
+Here $\lambda$ is the prime factor count with multiplicities used
+in Proposition~\ref{cor:short}. The estimate is intended to show which
+parameters suffice.
+
+\begin{theorem}\label{cor:u}
+Let $W,V$ be integral projective $k$-folds, with $k>0$ and $V$
+of general type on a smooth model. Let $L$ be a nef Cartier divisor
+on $V$ with $L^k\le M$ and a linear subsystem birational onto its
+image. In any collection of dominant morphisms $h_i:W\to V$ of
+degree $d$ with all $h_i^*L$ numerically equivalent there are at
+most $U(k,d,M)$ distinct maps. For varying degree at most $d$
+the same bound applies, since the common top intersection forces
+the degrees to agree, with $\lambda(d)$ in the formula replaced
+by $\lfloor\log_2 d\rfloor$ if $d$ is only an upper bound.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat any finite subcollection. By the index
+argument of Proposition~\ref{cor:short} choose
+$s\le1+\lambda(d)$ maps generating the compositum $E$ of all
+their image fields inside $\mathbb C(W)$. Call the birational
+subsystem $\psi:V\dashrightarrow V'$. Use the Segre embedding
+on products and let $Z'$ be the closure of the joint image of
+$\psi h_1,\ldots,\psi h_s$ for the selected maps. It has field
+$E$. Each $\psi h_i$ therefore descends rationally from $W$ to
+$Z'$, and the descended maps are still distinct.
+
+For any $j$ coordinates, resolve the corresponding maps together.
+On the resolution the moving hyperplane classes $P_a$ are nef
+and each differs from a representative of the same pulled-back
+nef numerical class $B$ by subtraction of an effective divisor.
+Here $B^k=d L^k$. Thus the degree of their joint image is at most
+\[
+              (P_1+\cdots+P_j)^k\le j^k dM.
+\]
+For the second inequality factor the difference of the $k$-th
+powers and intersect the effective difference with products of
+nef divisors. The same argument on $V$ gives $\deg V'\le M$.
+In particular every graph of a descended map is the joint image
+on adding one coordinate, of degree at most $D(k,d,M)$.
+
+Project $Z'$ and $V'$ birationally to integral hypersurfaces
+$Z,V_0$ in $\mathbb P^{k+1}$. If the embedding is in lower
+dimension take a linear inclusion. For a general such projection
+the centre misses the variety, and distinct general points are
+separated. Indeed, the condition of identifying a given pair
+has codimension $k+1$ in the space of projections defined at
+the pair. The locus of identified distinct pairs for a general
+projection has dimension at most $k-1$. Use characteristic zero.
+The two projections act by a linear projection in Segre
+coordinates on the graph, so none of its degrees increases.
+Apply Lemma~\ref{cor:bez} to the projected maps, which remain
+distinct by birationality. This proves the estimate.
+\end{proof}
+
+\subsection{Restricting to one common fibre}
+
+Fix $n\ge2$ and let $Y$ be smooth projective of dimension $n$
+with $K_Y$ big and nef. We bound all rational pullback fibres of
+surjections from normal projective varieties to $Y$ whose finite
+part has degree $d$. By Theorem~\ref{cor:main} we may work with
+finite maps $f_i:S\to Y$ from a common normal $n$-fold. Let
+$m_n$ be an integer for which $|m_nK_Y|$ is birational onto its
+image in the class under consideration. Such an integer depending
+only on $n$ exists by \cite{cor:hm}. Define
+\begin{align*}
+ U_{\le}(k,d,M)&=
+ M^{\,N(k,(2+\lfloor\log_2 d\rfloor)^k dM)},\\
+ T(n,d,C)&=C\max\left(\{1\}\cup
+   \{U_{\le}(k,d,m_n^k C):1\le k\le n\}\right)
+\end{align*}
+for positive integers $C$.
+
+\begin{proposition}[Common rational map]\label{cor:restrict}
+Assume $\psi:Y\dashrightarrow B$ is a dominant rational map,
+possibly to a point, such that $\psi f_i$ is the same for all
+$i$. Put $k=n-\dim B$. If the closures $V_j$ in $Y$ of the
+components of a general fibre satisfy
+\[
+                         \sum_j K_Y^k\cdot V_j\le C,
+\]
+the number of distinct $f_i$ is at most $T(n,d,C)$. For $k=0$
+the bound is $C$.
+\end{proposition}
+\begin{proof}
+Pass to a finite subcollection. For $k=0$ evaluate at a general
+point of $S$ where their values are all distinct. For $k>0$ take
+a resolution of the rational map. Its general fibre components
+are smooth, birational to the $V_j$, and of general type.
+Indeed the canonical divisor of the resolution is big, so its
+restriction to a general fibre component is big, by writing a
+multiple as an ample divisor plus an effective divisor and using
+genericity. Adjunction identifies this with the canonical class
+of the component. Each $V_j$ meets the birational open for
+$|m_nK_Y|$, so its restriction contains a birational subsystem.
+This gives $K_Y^k\cdot V_j\ge1$, an integer. There are at most
+$C$ components.
+
+Choose a general point $s\in S$ separating the finitely many
+$f_i$, in the common domain, and mapping to the unramified
+loci of the target covers. Let $W$ be the closure of the general
+fibre component of the common map through $s$. Each $f_i|_W$
+is finite onto some $V_j$ by dimension, and has degree at most
+$d$ by counting over a general point of $V_j$ outside the branch
+locus. The restrictions are distinct since their values at $s$
+are distinct. For those mapping to one $V_j$ the pullbacks of
+$m_nK_Y|_{V_j}$ are numerically equal on $W$, by restriction
+from $S$. Apply Theorem~\ref{cor:u} with $M=m_n^k C$ in each
+group. No equality of pullbacks on the intrinsic cohomology of
+a fibre component is required.
+\end{proof}
+
+\subsection{An exponential estimate for the common fibres}
+
+\begin{proposition}\label{cor:relativeexp}
+In Proposition~\ref{cor:restrict} there is also a bound
+$A(n,C)^d$, for a constant independent of $S$ and $Y$.
+More explicitly, take $a_n$ so that $|a_nK_Y|$ is free
+and birational onto its image, and put
+\[
+ \begin{split}
+ R&=\max(2,a_n^n C),\qquad l=\max(4,R+1),\\
+ T_{\rm exp}(n,d,C)&=
+ C R^{\,2(n+2)(l^{n-1}dR+2)-1}.
+ \end{split}
+\]
+Then $T_{\rm exp}(n,d,C)$ is an upper bound. One can take
+$a_n=2^{n+1}(n+1)!(n+2)m_n$ with the birationality
+index used above.
+\end{proposition}
+
+\begin{proof}
+The effective base point free theorem in
+\cite[Theorem~1.1 and Remark~1.2]{cor:fujinobp} applies
+to $L=K_Y$ and coefficient two, since $K_Y$ is nef and
+big on the smooth variety $Y$. It gives a free multiple
+of index $2^{n+1}(n+1)!(n+2)$. Multiplying also by $m_n$
+gives both properties, by the Veronese subsystems.
+
+Take a finite list as in Proposition~\ref{cor:restrict}.
+For positive fibre dimension $k$ use its $W$ and the
+group mapping onto a particular $V_j$. The free system
+restricts to give a morphism on $V_j$, birational to
+its image since $V_j$ meets the birational open. A
+further general linear projection gives a morphism
+birational onto an integral hypersurface
+$Z_j\subset\mathbb P^{k+1}$, as in the proof of
+Theorem~\ref{cor:u}. Its hyperplane bundle pulls back
+to $a_nK_Y|_{V_j}$ and
+\[
+         \deg Z_j=a_n^k K_Y^k\cdot V_j\le R .
+\]
+Precompose the restricted maps with the normalization
+of $W$ and postcompose with this projective morphism to
+$Z_j$. The resulting maps remain distinct, since they
+are dominant and the second change is birational. Their
+hyperplane pullbacks are numerically equal. The top
+intersection on their common normal Stein space is at
+most $dR$, even if the free system contracts curves.
+
+Every map in this numerical fibre dominates $Z_j$ by
+the top intersection on the Stein space. The hypersurface
+is of general type on a smooth model, so the fibre is
+zero dimensional by dominant-map finiteness, or by the
+pluricanonical argument in Lemma~\ref{cor:bez} applied
+to each family. Apply Theorem~\ref{cor:uniformexp} with
+$N=k+1$, $r=R$ and $b\le dR$. There are at most $C$
+groups. The case $k=0$ needs only the earlier bound $C$.
+This gives the asserted expression. Its prefactor and
+constant exponent can be absorbed into the base since
+$d\ge1$.
+\end{proof}
+
+The earlier estimate $T(n,d,C)$ only required a birational
+subsystem. The free multiple used for the exponential
+estimate can be large, so for numerical applications one
+can take the smaller of the two bounds.

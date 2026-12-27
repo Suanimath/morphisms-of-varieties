@@ -1,0 +1,727 @@
+\section{Descent of the affine equations}
+\label{gen:tracecover}
+\roadmap{When can auxiliary equations on a cover give a single exponential bound for maps from the original source?}{We descend the affine trace equations along a proper
+surjection, either by a scheme-theoretic equalizer or by
+adjugate matrices in the finite case. Products of curves and
+regular sheaves on finite projections then provide small
+auxiliary spaces of sections. We also give a separate
+construction for a finite birational map with a defect
+supported at finitely many points.}
+
+A cover can simplify the choice of an auxiliary sheaf. It
+introduces a new problem, since the maps on the cover that
+descend need not form a union of components. An estimate for
+the cover alone therefore gives no control of their compactly
+supported cohomology. We impose descent inside the affine
+presentation itself. The size of the resulting equations will
+show when the logarithm in the preceding bounds can be removed.
+
+Keep the ground field, target $Y\subset\mathbb P^N$,
+degree bound $r$ and prime $\ell$ of
+Theorem~\ref{gen:tracecriterion}. Let $\pi:T\to S$
+be a proper surjection of integral projective schemes.
+For $W=T\times_S T$ write $p_1,p_2$ for its projections
+and $a:W\to S$ for its structure morphism. Consider
+the condition
+\begin{equation}\label{gen:traceequal}
+ 0\longrightarrow\mathcal O_S\longrightarrow
+ \pi_*\mathcal O_T\xrightarrow{\ p_1^*-p_2^*\ }
+ a_*\mathcal O_W\qquad\text{is exact}.
+\end{equation}
+In the finite case this is strict closedness of the
+ring extension on affine opens
+\cite[Section~1]{gen:strictclosure}. No reduction of
+$W$ is made. For example, in a purely inseparable field
+extension, the elements $x\otimes1-1\otimes x$ may be
+nonzero nilpotents. Passing to the reduced fibre product
+would lose precisely the equations needed to recognize the
+base field.
+
+\begin{lemma}\label{gen:traceeqnormal}
+Condition~\eqref{gen:traceequal} holds if $S$ is normal,
+if $\pi$ is faithfully flat, or if
+$\pi_*\mathcal O_T=\mathcal O_S$. Under
+\eqref{gen:traceequal}, a map from $T$ to $Y$ descends
+precisely when its two pullbacks to $W$ agree. This
+assertion holds after every base change over the
+ground field.
+\end{lemma}
+\begin{proof}
+For a normal base, a regular function above an affine
+open satisfying the equalizer condition belongs generically
+to the function field of $S$. Indeed its two images in
+$K(T)\otimes_{K(S)}K(T)$ agree, and the equalizer
+for a field extension is the ground field, by extending
+$1$ to a basis. The function is integral over the given
+affine ring by properness and coherence of
+$\pi_*\mathcal O_T$. Normality finishes this case.
+The other assertions about functions follow from
+faithfully flat descent and the stated equality,
+respectively. The sequence is preserved by every
+base change over a field, by flat base change.
+
+For maps, necessity is immediate. Conversely, equality
+of the two pullbacks gives a single value on each
+geometric fibre. Inverse images of affine opens are
+therefore saturated. Proper surjectivity makes their
+images open and the equalizer for functions gives
+unique descent there. The local maps glue by uniqueness.
+\end{proof}
+
+\begin{theorem}\label{gen:tracedescent}
+Let $\mathcal F$ be a finite type open and closed part
+of $\operatorname{Hom}(S,Y)$. Suppose that on $T$
+there is a globally generated torsion-free coherent
+sheaf $E$ of rank $u>0$ satisfying
+\eqref{gen:tracestein}. Assume \eqref{gen:tracesurj}
+on $T$ for every $v\pi$ with $v$ a closed point of
+$\mathcal F$. Put
+\[
+                D=(\dim T+u)\big((N+1)^2-1\big)h^0(T,E).
+\]
+Either of the following hypotheses suffices.
+\begin{enumerate}
+\item For the projectivization component $p:P\to T$ of
+$E$, condition~\eqref{gen:traceequal} holds for
+$\pi p:P\to S$. This is automatic when $S$ is normal,
+or when $E$ is locally free and $\pi$ satisfies
+\eqref{gen:traceequal}. Set $R=r$.
+\item The map $\pi$ is finite, $E$ is locally free, and
+every scheme fibre over a closed point has length at
+most $m$. Set $R=\max(r,m)$.
+\end{enumerate}
+Then a vector bundle torsor over $\mathcal F$ is an open
+and closed part of a closed subscheme of $\mathbb A^D$
+defined by equations of degree at most $R$. In particular
+\[
+                  \mu(\mathcal F)\le R^D,\qquad
+                 b_c(\mathcal F)\le3(24R+12)^D .
+\]
+The assertion for $\mu$ only needs the open version of
+the hypotheses in Theorem~\ref{gen:tracecriterion}.
+\end{theorem}
+
+\begin{proof}
+\emph{What the equations must achieve.}
+Start with the affine scheme $Z$ of \eqref{gen:traceeq}
+on $T$. We will cut out a closed subscheme $Z'$ on which
+the universal map descends to $S$. The additional
+equations will hold for the entire family of products
+$X_{aji}=h_{aj}s_i$ with prescribed traces made from
+pullbacks of maps in $\mathcal F$, including families
+with nilpotents. This is sufficient. Indeed $Z'$ then
+maps to $\operatorname{Hom}(S,Y)$, and its part lying
+over $\mathcal F$ is the torsor constructed in
+Theorem~\ref{gen:tracecriterion}, by the same recovery
+of the multipliers. Only over $\mathcal F$ do we need
+the vanishings and the surjectivity.
+
+\emph{Descent by the equalizer.}
+In case (1), let $b_1,b_2:P\times_S P\to P$ be the
+two projections, and $U_{aji}$ the image of $X_{aji}$
+in $H^0(P,\mathcal O_P(1))$. Impose the quadratic
+equations
+\[
+       b_1^*U_{aji}\otimes b_2^*U_{bhl}
+                  =b_1^*U_{ajl}\otimes b_2^*U_{bhi}.
+\]
+Both pulled-back arrays generate by their traces, so
+these identities give equality of the maps on the whole
+scheme $P\times_S P$. Apply Lemma~\ref{gen:traceeqnormal}
+to $\pi p$. The equality of the map on $T$ with the
+pullback of the descended one can be checked on $P$ by
+\eqref{gen:tracestein}. The additional equations are
+necessary for every family of descended maps. When $E$
+is locally free, $P\times_S P\to W$ is an iterated
+projective bundle, so \eqref{gen:traceequal} for $\pi$
+implies the required equalizer for $\pi p$.
+
+\emph{Descent by an adjugate.}
+In case (2) the equalizer of the two pullbacks may be
+larger than the ring downstairs. We instead test membership
+in that ring directly. Multiplication by an adjugate will
+clear a denominator without assuming that the finite algebra
+is locally free.
+
+Work over an affine open
+$U=\operatorname{Spec} A\subset S$ with inverse image
+$\operatorname{Spec} B$. We can take $E$ trivial there
+and choose at most $m$ generators for the finite
+$A$-module $B$. In fact above a local ring the finite
+algebra is semilocal, and its locally free module of
+constant rank is free. Shrinking around any chosen
+closed point of $S$, use also generators of $B$ minimal
+at that point, by Nakayama's lemma. Their number $d$
+is the length of the fibre there.
+
+Take a constant linear combination of the scalar rows
+of the array in this frame of $E$, using all the
+components of the frame. Denote this one row by
+$(x_i)_{0\le i\le N}$. For a linear form $\lambda$
+on the target coordinates put $x_\lambda=\sum\lambda_i x_i$.
+Lift multiplication by $x_\lambda$ on $B$ to a
+$d\times d$ matrix $M$ on the chosen free presentation
+$A^d\twoheadrightarrow B$. We can choose $M$ linear
+in the parameter coordinates for fixed row combination
+and $\lambda$, and polynomial in these choices themselves.
+Indeed it suffices to lift the multiplication operators
+of a basis of the finite-dimensional space of possible
+entries. Since $M$ lifts an endomorphism of $B$, it preserves the
+kernel of $A^d\twoheadrightarrow B$. The adjugate is a
+polynomial in $M$ with coefficients in $A$, by the
+characteristic polynomial identity. It preserves the same
+kernel and hence induces an endomorphism $J$ of $B$. We have
+\[
+         J(x_\lambda z)=(\det M)z\qquad (z\in B).
+\]
+All identities apply after extension by the parameter
+ring. Impose the equations
+\begin{equation}\label{gen:traceadj}
+                      J(x_i)=0\quad\text{in }B/A
+                       \qquad(0\le i\le N).
+\end{equation}
+They have parameter degree at most $d$. Take all such
+tests with the choices above, including a choice minimal
+at each closed point. This gives equations in the
+original affine coordinates. Although $B/A$ can be
+infinite-dimensional over the ground field, each
+polynomial has finitely many coefficients. Expand their
+span over the ground field. Even allowing all opens and
+all choices, the scalar polynomials have finite-dimensional
+span since their degrees are bounded by $m$.
+
+\emph{Necessity on nonreduced parameter schemes.}
+Work on affine charts of the finite type torsor of products
+over $\mathcal F$. We must show that the expression in
+\eqref{gen:traceadj} vanishes in the quotient module, even
+if its support contains embedded points.
+For general $\lambda$, the coordinate section
+$s_\lambda$ of the map on $S$ is nonvanishing at
+every associated point of the pullback of the module
+$B/A$ to this parameter space over $U$. This uses
+only finitely many proper linear exclusions, since
+the $s_i$ generate. On its nonvanishing locus
+$x_i=x_\lambda(s_i/s_\lambda)$, with the ratio from
+the base. Thus $J(x_i)=(\det M)(s_i/s_\lambda)$
+there, so it vanishes modulo the base. A section of
+the quotient module vanishing on an open containing
+all its associated points is zero. Polynomial
+dependence on $\lambda$ now gives \eqref{gen:traceadj}
+for every $\lambda$. This proof on the torsor itself
+includes its nilpotent structure.
+
+\emph{Sufficiency near each pair of points.}
+Conversely, over any closed point of $S$ and any
+closed parameter point satisfying the equations, take
+a linear form avoiding the images of the finite fibre.
+Then take a linear combination of the scalar rows making
+$x_\lambda$ a unit on this fibre. Such a combination
+exists, since at each of its finitely many points
+some row has the required property by generation.
+With generators minimal there, the matrix modulo the
+maximal ideal represents multiplication by a unit on
+the finite fibre algebra. Hence $\det M$ is invertible
+in a neighbourhood of the pair. There the identities
+\eqref{gen:traceadj} give
+\[
+               x_i/x_\lambda=(\det M)^{-1}J(x_i)
+\]
+as functions from the base. These ratios define the
+descended map in the chart $\lambda\ne0$. The opens
+cover, since the schemes in question are of finite type
+over the algebraically closed field. The maps glue and
+land in $Y$ by schematic dominance, which persists
+after base change over the field. This proves the
+claim about $Z'$ also in case (2). The two numerical
+bounds follow as in Theorem~\ref{gen:tracecriterion}.
+\end{proof}
+
+\subsection{Covers by products of curves}
+
+To apply descent on a product of curves, we would like
+to choose the auxiliary bundle on each factor separately.
+The hypothesis on the polarization is numerical, whereas
+the cohomology calculation requires an actual exterior
+product. We bridge this difference by proving the following
+splitting statement, including for singular curves.
+
+\begin{lemma}\label{gen:traceexternal}
+On a product of integral projective curves, every
+numerically trivial line bundle is an exterior product
+of degree-zero line bundles.
+\end{lemma}
+\begin{proof}
+Consider two factors $C,D$, and twist the line bundle
+$B$ by an exterior product of degree zero so that
+$B|_{C\times\{y_0\}}$ is trivial for a chosen closed
+point $y_0$ of $D$. Suppose
+$Q=B|_{C\times\{y\}}$ is nontrivial for some $y$.
+Writing $g$ for the arithmetic genus of $C$, we have
+$h^0(Q)=0$ by degree, and
+$h^0(\omega_C\otimes Q^{-1})=g-1$. Thus $g\ge1$.
+Choose an effective divisor $F$ of $g-1$ smooth
+points successively imposing independent conditions
+on this last space. This is possible by torsion
+freeness. Duality then gives
+\[
+                h^0(Q(F))=0,\qquad h^0(\mathcal O_C(F))>0.
+\]
+
+We will detect this variation in the restrictions by a
+determinant of degree zero on $D$. Choose $n$ distinct smooth
+points $x_1,\ldots,x_n$
+of $C$ for $n$ large, and put
+$A=\mathcal O_C(F+\sum x_i)$. For the projections
+$u,v$ onto $C,D$, respectively,
+$V=v_*(u^*A\otimes B)$ is locally free of rank $n$
+with base change, since the restrictions have large
+degree. Its degree is zero. Indeed twisting $u^*A$
+by $B$ does not change the Euler characteristic
+on $C\times D$. To see this, pass to the finite
+normalization $\widetilde C\times\widetilde D$.
+On the smooth product the assertion follows by
+surface Riemann--Roch. The correction from the
+normalization is a coherent sheaf supported in
+dimension at most one, on which the Euler characteristic
+is likewise unchanged. For a sheaf on curves this
+follows by d\'evissage into generic ranks on the
+integral supports and sheaves of finite length,
+using degree zero on each support. Now
+$\chi(C\times D,u^*A)=n\chi(\mathcal O_D)$, giving
+$\deg V=0$.
+
+Evaluation at the $x_i$ gives a map from $V$ to
+a sum of $n$ line bundles of degree zero on $D$.
+Its kernel on the fibre at
+$y$ is $H^0(Q(F))$, whereas at $y_0$ it is
+$H^0(\mathcal O_C(F))$. Its determinant is therefore
+nonzero at $y$ and zero at $y_0$. This contradicts
+degree zero on the integral curve $D$. All the
+restrictions to $C$ are therefore trivial after
+the initial twist.
+
+On a product with more factors vary each of the
+other coordinates in turn, applying the two-factor
+assertion. The restrictions to the first factor
+are all isomorphic. After removing this fixed factor,
+the line bundle is a pullback from the remaining
+product, by cohomology and base change and evaluation
+on the trivial fibres. Induction proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{gen:traceproduct}
+Let $S$ have dimension $k$, and let $L$ be ample with
+$b=L^k$. Suppose there is a proper generically finite
+surjection of degree $a$
+\[
+        \pi:T=C_1\times\cdots\times C_k\longrightarrow S
+\]
+from a product of integral projective curves, with
+$\pi^*L$ numerically equivalent to an exterior product
+of degrees $d_i$. Assume \eqref{gen:traceequal},
+in particular allowing any normal $S$. Alternatively
+assume $\pi$ finite with closed fibre lengths at
+most $m$. Use $R=r$ or $R=\max(r,m)$, respectively.
+For the scheme $\mathcal F$ of maps $v:S\to Y$ with
+$v^*H\equiv L$, or any open and closed part of it,
+\[
+ \begin{gathered}
+         \mu(\mathcal F)\le R^D,\qquad
+         b_c(\mathcal F)\le3(24R+12)^D,\\
+         D=(k+1)\big((N+1)^2-1\big)
+                    \prod_{i=1}^k\big((k+2)d_i+2\big)
+            \le \frac{(k+1)((N+1)^2-1)(k+4)^k}{k!}\,ab .
+ \end{gathered}
+\]
+In particular the exponent is linear in $ab$, regardless
+of the genera and in every characteristic. In the
+second alternative a constant base in the exponential
+requires bounded $m$.
+\end{theorem}
+\begin{proof}
+The numerical locus is open and closed by constancy
+of degrees on curves and is of finite type by
+Theorem~\ref{cor:normall} when $L$ is globally generated.
+If the locus is nonempty, replace $L$ by one globally
+generated pullback in its numerical class. The $d_i$
+are nonnegative by nefness. The equality
+$k!\prod d_i=ab$ makes them positive. By
+Lemma~\ref{gen:traceexternal}, for every map in this
+locus $\pi^*v^*H$ is an exterior product of effective
+line bundles $M_i$ of degrees $d_i$.
+
+On $C_i$ of arithmetic genus $g_i$ choose a general
+$A_i$ of degree $g_i-1+(k+2)d_i+2$. As in
+Lemma~\ref{gen:traceaux}, $A_i$ is globally generated
+with $(k+2)d_i+2$ sections, and for every effective
+$M_i$ of degree $d_i$,
+\[
+             H^1(C_i,A_i\otimes M_i^{-j})=0
+                           \qquad (1\le j\le k+1).
+\]
+Indeed the Euler characteristic is at least $d_i+2$
+even at the last exponent, and the effective bundles
+vary in dimension at most $d_i$. For
+$E=\boxtimes_i A_i$, K\"unneth gives all higher
+cohomology vanishings for these same twists by
+$\pi^*v^*H$. Apply Corollary~\ref{gen:tracekoszul}
+and Theorem~\ref{gen:tracedescent}. The final
+inequality uses $d_i\ge1$ and the product formula.
+\end{proof}
+
+The symmetric power of a smooth curve illustrates why descent
+on the full fibre product is useful in small characteristic.
+Here
+the quotient map from the product has degree $k!$,
+also in characteristics dividing $k!$. The invariant
+function field is the quotient by the finite group of
+distinct permutations, and invariants in a normal
+domain are normal. The divisor of cycles containing
+a fixed point pulls back to the sum of the $k$
+coordinate divisors, hence is ample by finite descent.
+Its positive multiples meet the exterior product
+hypothesis. The same proof applies to any normal
+quotient for which the indicated polarization pulls
+back to a numerical exterior product. No averaging
+over a group is needed.
+
+\subsection{A sufficient regularity condition}
+
+There is a second source of suitable auxiliary sections.
+Use a finite projection and check Castelnuovo--Mumford
+regularity of a direct image on projective space. For the
+generic lengths it will suffice to impose finitely many
+conditions on a single Picard component.
+
+For a coherent sheaf $F$ on $\mathbb P^k$
+we use $0$-regularity in the sense of
+Castelnuovo--Mumford, namely $H^i(F(-i))=0$ for $i>0$.
+
+\begin{proposition}\label{gen:traceulrich}
+Let $\pi:T\to S$ be a finite surjection of degree $a$
+as in Theorem~\ref{gen:tracedescent}, and let
+$L$ be ample and globally generated on $S$, with
+$b=L^k$ and $k=\dim S$. Take a finite projection
+$\alpha:T\to\mathbb P^k$ using $P=\pi^*L$.
+Let $\mathcal U$ be a torsion-free coherent sheaf
+of rank $u$ on $T$, locally free if using case (2).
+Assume the projectivization and equalizer hypotheses
+of that theorem for $\mathcal U$. For a finite type
+open and closed locus $\mathcal F$ as there set
+\[
+   \Gamma=\{\mathcal O_T\}\cup
+    \{\pi^*(v^*H\otimes L^{-1}):v\in\mathcal F
+                                           \text{ closed}\}.
+\]
+Suppose
+\begin{equation}\label{gen:tracereg}
+ \alpha_*(\mathcal U\otimes Q^{-j})\text{ is }0\text{-regular}
+              \quad (Q\in\Gamma,\ 1\le j\le k+1).
+\end{equation}
+Then the bounds of Theorem~\ref{gen:tracedescent}
+hold with exponent
+\[
+         D=(k+u)\big((N+1)^2-1\big)(k+1)h^0(T,\mathcal U).
+\]
+In particular if $u$ is bounded and
+$h^0(T,\mathcal U)=O(ab)$, the exponent is $O(ab)$.
+
+For the bound on $\mu$ alone, if
+$\Gamma\subset\operatorname{Pic}^0(T)$, it suffices
+that $\alpha_*\mathcal U$ be $0$-regular.
+\end{proposition}
+\begin{proof}
+Use $E=\mathcal U\otimes P$. The projectivization
+over $T$ and its map to $S$ are unchanged.
+Regularity implies generation, vanishing of higher
+cohomology in nonnegative twists, and surjectivity
+of multiplication on sections by linear forms.
+Since $\alpha$ is finite, the case $Q=\mathcal O_T$
+gives generation of $E$ and
+$h^0(E)\le(k+1)h^0(\mathcal U)$. Put
+$M=\pi^*v^*H=P\otimes Q$. Then
+\[
+ E\otimes M^{-1}=\mathcal U\otimes Q^{-1},\qquad
+ E\otimes M^{-i-1}=\mathcal U\otimes Q^{-i-1}\otimes P^{-i}.
+\]
+The first has zero $H^1$ and the second has zero
+$H^i$ for $1\le i\le k$ by \eqref{gen:tracereg}
+and the projection formula. Apply
+Corollary~\ref{gen:tracekoszul} and
+Theorem~\ref{gen:tracedescent}.
+
+For the last assertion take one closed point of
+each component away from the others. The locus of
+$B$ in the reduced identity component of the Picard
+scheme for which $\alpha_*(\mathcal U\otimes B)$
+is $0$-regular is a nonempty open, by semicontinuity.
+This component is irreducible, being a connected
+reduced algebraic group over an algebraically closed
+field. Intersect finitely many translates of the open
+to impose the condition for $B$ and for
+$B\otimes Q^{-j}$ at all selected maps. The twist
+$\mathcal U\otimes B$ has the same number of sections
+as $\mathcal U$, since both are acyclic in positive
+degrees and Euler characteristic is constant in the
+family. Use the last assertion of
+Theorem~\ref{gen:tracedescent}.
+\end{proof}
+
+If $\alpha_*\mathcal U$ is a trivial vector bundle,
+its rank and number of sections are $uab$. This is
+the finite projection characterization of an Ulrich
+sheaf for a very ample polarization
+\cite[Proposition~2.1]{gen:ulrichproj}. It gives
+the stated length bound on the algebraic equivalence
+locus, or on the numerical locus if all the corresponding
+differences pull back into $\operatorname{Pic}^0(T)$.
+For the cohomology bound one needs the regularity
+condition for the whole family, automatic for example
+when $\Gamma=\{\mathcal O_T\}$. A bound independent
+of $T$ in this application requires control of the
+rank. No general existence or bounded rank assertion
+for Ulrich sheaves is used.
+
+\subsection{A finite normalization defect}
+
+Suppose a finite birational map is an isomorphism away from
+finitely many points. To keep the equations quadratic we
+can add variables for linear combinations of rows that
+descend near those points. The number of variables will be
+controlled by the length of the quotient of the two structure
+sheaves. This avoids a bound on the full inverse image of
+the conductor subscheme.
+
+\begin{proposition}\label{gen:tracedefect}
+Use the data of Theorem~\ref{gen:tracedescent}
+with $\pi:T\to S$ finite birational and $E$ locally
+free. Suppose
+\[
+       Q=\pi_*\mathcal O_T/\mathcal O_S
+\]
+has finite length $\Delta$ and support consisting of
+$c$ closed points. With $D$ as in that theorem put
+$D'=2D+(N+1)\Delta+c$. Then
+\[
+       \mu(\mathcal F)\le r^{D'},\qquad
+           b_c(\mathcal F)\le3(24r+12)^{D'}.
+\]
+For the bound on $\mu$ alone one can replace $2D$
+by $D$ in $D'$ and use the open version of the
+hypotheses. In particular for the sources of
+Theorem~\ref{gen:traceproduct} with $a=1$, one
+obtains a single exponential bound if $\Delta=O(b)$.
+\end{proposition}
+\begin{proof}
+Choose one affine open $\operatorname{Spec} A\subset S$
+containing the support of $Q$, above which $E$ is
+trivial on $\operatorname{Spec} B=\pi^{-1}(\operatorname{Spec} A)$.
+Indeed the support is finite and $S$ projective.
+Trivialize over the semilocal ring of all points above
+the support, then shrink the affine neighbourhood
+below using finiteness. Let $x_{hi}$ be the scalar
+rows of the original trace array in this frame.
+The index $h$ includes the vector components.
+For each support point $p$ choose a point $q_p$ above it.
+
+We will take coefficients $z_{jh}$ in a fixed
+finite-dimensional subspace of the space of matrices
+over $B$. For $0\le j,i\le N$ write
+\[
+                       y_{ji}=\sum_h z_{jh} x_{hi}.
+\]
+Impose, in addition to the original trace equations,
+\begin{equation}\label{gen:tracey}
+       [y_{ji}]=0\ \text{in } B/A,\qquad
+                \sum_i y_{ii}(q_p)=1\quad\text{for all }p .
+\end{equation}
+These equations have degree at most two. Every solution
+gives descent. Indeed the entries $y_{ji}$ are now
+functions from the base, also with parameters. The
+trace at $p$ makes some diagonal entry invertible
+locally above each parameter point over $p$. That
+row gives the descended map there. Off the support
+of $Q$ the finite map is an isomorphism. The local
+maps glue by schematic dominance as before.
+
+Let $G$ be the torsor over $\mathcal F$ constructed
+from the pulled-back maps on $T$ as in
+Theorem~\ref{gen:tracecriterion}. Its map to the
+original affine array space is a monomorphism, since
+the array recovers the map on $T$ and precomposition
+with $\pi$ is a monomorphism by schematic dominance
+after parameter base change. In particular $\dim G\le D$.
+
+On $S\times G$ write $M$ for the pullback of the
+hyperplane bundle by the universal family of descended
+maps. On the chosen affine open a scalar row satisfies
+$x_{hi}=w_h s_i$, where $s_i$ are the pulled-back
+coordinates and the $w_h$ generate $\pi^*M^{-1}$
+by the trace conditions and local freeness of $E$.
+Thus $y_{ji}=a_j s_i$ with $a_j=\sum_h z_{jh} w_h$.
+On $G$ the equations \eqref{gen:tracey} are precisely
+the following linear conditions on $z$.
+\begin{enumerate}
+\item The classes of the $a_j$ in $Q\otimes M^{-1}$
+vanish. Multiplication by the generating tuple of
+$s_i$ detects these classes over every base.
+\item The $c$ indicated trace values are all one.
+\end{enumerate}
+Their target is a vector bundle of rank
+$R=(N+1)\Delta+c$ on $G$. Indeed the direct image of
+$Q\otimes M^{-1}$ to $G$ is locally free of rank
+$\Delta$ with arbitrary base change, by finite support
+and flatness over $G$. This description verifies the
+linear equations over the full scheme $G$.
+
+Allowing all $z$ over $B$ surjects onto this vector
+bundle fibrewise. On a closed fibre we can prescribe
+the $a_j$ arbitrarily above the affine open, since
+the $w_h$ generate there. First lift any given
+classes in $Q\otimes M^{-1}$ by affineness. Then
+adjust by sections of $M^{-1}$ from the base to
+prescribe the trace values, using generation by
+the $s_i$ and interpolation at finitely many points.
+By quasi-compactness a fixed finite-dimensional space
+of $z$ already suffices.
+
+For $R>0$ take $R+D$ general vectors from this space and
+use their scalar coefficients as new variables.
+Failure to span an $R$-dimensional fibre has
+codimension $D+1$ in the space of choices, since
+the map onto that fibre is surjective. Thus the
+incidence of failure has image of smaller dimension,
+and one choice works on all of $G$. If $R=0$ no
+new variables are needed. The resulting solution
+space over $G$ is a vector bundle torsor. It is
+precisely the open and closed part of the new affine
+scheme lying over $\mathcal F$, by the descent proved
+above. Two successive affine bundles preserve the
+two invariants, giving the bounds in $D+R+D$
+coordinates. For generic lengths take only $R$
+general vectors spanning at one lift of a selected
+point on each component. Surjectivity then holds
+on neighbourhoods of these lifts, which suffice
+for the generic lengths.
+\end{proof}
+
+\subsection{A mixed degree window, including constant maps}
+
+So far the product calculation has fixed the whole numerical
+class of $v^*H$. We now fix only an upper bound on one mixed
+intersection. On a product this controls every factor degree
+of a split bundle. For regular sheaves a bounded list of
+twists will serve the same purpose.
+
+Let $L$ be ample and globally generated on $S$,
+put $b=L^k$ and take
+\[
+ \mathcal H_{\le\Lambda b}=
+   \coprod_{0\le e\le\Lambda b}
+       \{v:S\to Y\mid L^{k-1}v^*H=e\}\qquad(\Lambda\ge1).
+\]
+Empty degree loci are allowed. This is of finite type
+by Theorem~\ref{cor:normall}. Write $M_v=\pi^*v^*H$.
+
+\begin{corollary}\label{gen:tracemixed}
+Under the cover and polarization assumptions of
+Theorem~\ref{gen:traceproduct}, take the part of
+$\mathcal H_{\le\Lambda b}$ on which $M_v$ is numerically
+an exterior product. This is open and closed and has
+the same two bounds as in that theorem with exponent
+\[
+ D=(k+1)((N+1)^2-1)
+          \prod_{i=1}^k\big((k+2)\lfloor k\Lambda d_i\rfloor+2\big)
+               =O_{k,N,\Lambda}(ab).
+\]
+It is the whole scheme if the Jacobians of the smooth
+normalizations of distinct factors have no nonzero
+homomorphisms between them.
+\end{corollary}
+\begin{proof}
+Numerical class is constant on each connected component.
+By Lemma~\ref{gen:traceexternal} the indicated $M_v$
+actually split. If their factor degrees are $e_i$, then
+\[
+       e_i\ge0,\qquad
+       \sum_i\frac{e_i}{d_i}=\frac{ke}{b}\le k\Lambda
+\]
+by the projection formula, with no positivity requirement
+on $e$. Repeat the proof of Theorem~\ref{gen:traceproduct}
+using $\lfloor k\Lambda d_i\rfloor$ in place of $d_i$
+in the choice of each auxiliary line bundle. The same
+dimension estimate works for all smaller nonnegative
+degrees, simultaneously on the full scheme.
+
+For the last assertion pull back to the product of the
+smooth normalizations. On two factors the variation of
+a line bundle on the first factor as the second point
+moves is a map from the second curve to a translate
+of the first Jacobian. By the universal property of
+the Jacobian this map is constant. Varying one coordinate
+at a time and using evaluation as in
+Lemma~\ref{gen:traceexternal} gives an exterior product
+on the normalized product. Its numerical class is the
+pullback of an exterior product of the same degrees on
+the original curves. Numerical equivalence descends
+along the finite surjection by taking curves above
+curves, proving the assertion.
+\end{proof}
+
+A secant-line map shows why the exterior product condition
+in the corollary is necessary for this proof. For example
+let $C$ be a smooth plane curve of degree $d\ge3$, with
+$J=\mathcal O_C(1)$. The line bundle
+\[
+                 (J\boxtimes J)(-\Delta_C)
+                             \quad\text{on } C\times C
+\]
+is generated by the alternating products of the three
+coordinates after dividing out the diagonal. Off the
+diagonal two distinct points determine a line, and
+on the diagonal the differential of the embedding is
+injective. It therefore gives a map to the dual plane.
+Its two factor degrees are $d-1$ but its degree on
+the diagonal is $2d+2g(C)-2$, different from $2(d-1)$.
+For $L=J\boxtimes J$ its mixed degree is
+$2d(d-1)\le 2d^2=L^2$. Thus the full window with
+$\Lambda=1$ can contain a class outside the corollary.
+
+\begin{corollary}\label{gen:tracemixedregular}
+Use the finite projection data from
+Proposition~\ref{gen:traceulrich}. Suppose that every
+closed $v\in\mathcal H_{\le\Lambda b}$ admits an integer
+$0\le t_v\le l$, with $l\ge1$ fixed, such that
+\[
+                     M_v=P^{t_v}\otimes Q_v.
+\]
+Assume \eqref{gen:tracereg} for
+$\Gamma=\{\mathcal O_T\}\cup\{Q_v\}$. With
+$c=(k+1)l-k$ the two bounds of
+Proposition~\ref{gen:traceulrich} hold for the entire
+mixed window with exponent
+\[
+          (k+u)((N+1)^2-1)\binom{k+c}{k}h^0(T,\mathcal U).
+\]
+For $\mu$ alone it again suffices that $\Gamma$ be
+contained in $\operatorname{Pic}^0(T)$ and that
+$\alpha_*\mathcal U$ be $0$-regular.
+\end{corollary}
+\begin{proof}
+Use $E=\mathcal U\otimes P^c$. Regularity gives
+$h^0(E)\le\binom{k+c}{k}h^0(\mathcal U)$.
+The needed projection twists have exponents
+$c-t_v\ge0$ for the first vanishing and
+$c-(i+1)t_v\ge-i$ for the $i$th Koszul vanishing,
+$1\le i\le k$. Thus the proof of the proposition
+applies, including the finite list of translates
+needed for the generic lengths.
+\end{proof}
+
+For example if the N\'eron--Severi group of $S$ is
+generated by the class of $L$, take $l=\lfloor\Lambda\rfloor$.
+The $Q_v$ are then algebraically trivial. For the
+cohomology conclusion the additional twist condition
+is still needed. It is automatic from the untwisted
+regularity if the Picard group itself is generated
+by $L$.

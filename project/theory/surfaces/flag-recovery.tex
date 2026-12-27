@@ -1,0 +1,472 @@
+\section{A flag of inverse divisors in arbitrary dimension}
+\label{srf:flags}
+\roadmap{How much of a surjection to a smooth projective variety can be
+recovered from the inverse divisors of a few hypersurfaces?}{For a sufficiently ample smooth section, study the first nonzero
+term of the difference of two finite maps along its inverse image.
+Global generation and a curvature argument force equality once the
+restrictions agree. Iterating along a flag reduces the count to
+maps of curves with a fixed inverse divisor, where a filtration by
+vanishing orders controls the number of choices.}
+
+Let $Y$ be smooth connected projective over $\mathbb C$ of
+dimension $n\ge2$. We impose no condition on the Kodaira dimension
+of $Y$. The test data are equalities of Cartier divisors on the
+source, including all their multiplicities. The final estimate will
+depend on the number of points in a reduced support. Knowing just
+the reduced support at the outset would lose the local orders
+needed in the proof.
+
+\subsection{Extension from the reduced inverse image}
+We must distinguish knowing the inverse divisor from knowing the
+map on it. The first datum fixes multiplicities. If we are also
+given the map on the reduced support, we can compare its two
+putative extensions by measuring their order of contact relative to
+each multiplicity.
+
+\begin{lemma}[One hypersurface]\label{srf:flagextension}
+Let $R\subset Y$ be a smooth connected ample divisor.
+Suppose $K_R$ is ample and $\Omega_Y^1\otimes L$ is globally
+generated for some line bundle $L$ with
+$\mathcal O_Y(R)\otimes L^{-1}$ ample. Let $f,g:X\to Y$ be
+finite surjections from a normal integral projective variety.
+If
+\[
+          f^*R=g^*R=P,\qquad f|_{P_{\rm red}}=g|_{P_{\rm red}},
+\]
+then $f=g$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Write $P=\sum_j e_j D_j$ in prime divisors.
+Let $I$ be the ideal on $X$ pulled back from the diagonal of
+$Y\times Y$ by $(f,g)$. It is generically nonzero and has
+positive order $k_j$ at each $D_j$. We compare $k_j$ with $e_j$ because the difference of two local equations in the direction normal to $R$ has order at least $e_j$. Set
+\[
+              \lambda=\min_j k_j/e_j,\qquad
+              b=N\lambda\in\mathbb Z_{>0}
+\]
+for a positive integer $N$ clearing the denominator.
+Normality of $X$ and the codimension-one inequalities give
+$I^N\subseteq\mathcal O_X(-bP)$ on all of $X$. Indeed after
+division by a local equation of $bP$ every resulting function
+has no divisorial pole.
+
+Choose a component attaining the minimum, let $D$ be its
+normalization and write $h:D\to R$ for the common induced
+finite surjection. Restricting the inclusion after division
+by the local equation gives a nonzero morphism
+\begin{equation}\label{srf:flagleading}
+     h^*\big(\operatorname{Sym}^N\Omega_Y^1|_R\big)
+                    \longrightarrow h^*\mathcal O_R(-bR).
+\end{equation}
+In detail, the $N$th power of the diagonal ideal maps to
+$\mathcal O_X(-bP)$ on pullback, and the next power maps
+to $I\cdot\mathcal O_X(-bP)$, hence to zero on $D$.
+The quotient of these two powers on the diagonal is
+$\operatorname{Sym}^N\Omega_Y^1$ by smoothness. At the
+generic point of the chosen component an element of order
+$k_j$ raised to the $N$th power has order exactly $be_j$.
+This proves nonvanishing. No individual $D_j$ is assumed
+Cartier.
+
+If $\lambda\ge1$, tensor \eqref{srf:flagleading} by $h^*L^N$.
+The source becomes globally generated and the target is
+anti-ample on the positive-dimensional variety $D$, since
+$b\ge N$. This is impossible.
+
+If $\lambda<1$, the morphism in \eqref{srf:flagleading}
+factors through $h^*\operatorname{Sym}^N\Omega_R^1$.
+Indeed a local equation of $R$ has pullbacks of order $e_j$
+under both maps at the chosen component. Its difference
+therefore has order at least $e_j>k_j$. Any product of $N$
+differences containing this normal difference has order
+strictly greater than $Nk_j$. This kills the kernel of
+the symmetric power of the cotangent restriction map at the
+generic point, hence everywhere on $D$.
+
+We would have a nonzero section of
+$h^*(\operatorname{Sym}^N T_R\otimes\mathcal O_R(-bR))$.
+Taking the product of its $d=\deg h$ conjugates in the
+symmetric algebra gives a nonzero section of
+\[
+                    \operatorname{Sym}^{Nd}T_R
+                              \otimes\mathcal O_R(-bdR)
+\]
+on $R$. To check regularity, pull back to the normalization
+in a finite Galois closure. The conjugate sections there are
+regular, and their product descends since the invariant
+functions are exactly the regular functions on $R$. The
+product is nonzero at the generic point since the symmetric
+algebra of a vector space is a domain.
+
+By Aubin--Yau \cite{cor:ay,cor:calabi}, $R$ has a
+K\"ahler--Einstein metric of Ricci form equal to minus its
+K\"ahler form. The mean curvature endomorphism of $T_R$
+is then a negative scalar multiple of the identity, and
+the induced one on its positive symmetric powers remains
+negative. Tensoring with the negatively curved metric of
+$\mathcal O_R(-bdR)$ preserves strict negativity.
+The integrated Bochner identity for a holomorphic section
+equates its squared covariant derivative norm with the
+integral of its mean curvature pairing. Thus the section
+must vanish. This excludes the remaining case.
+\end{proof}
+
+\subsection{An exponential bound using just one divisor}
+Even without knowing the map on the support, we can count the
+possible restrictions. The common inverse divisor fixes the line
+bundle of the restricted map on each normalized component. This
+gives a projective space of tuples of sections in which we can
+count isolated solutions by degree.
+
+\begin{theorem}\label{srf:flagonebound}
+In Lemma~\ref{srf:flagextension} suppose also that
+$\mathcal O_R(R)$ is very ample. Put
+$a=h^0(R,\mathcal O_R(R))$, and choose $b\ge2$ such that the
+image by this complete system is cut out set-theoretically by
+homogeneous equations of degrees at most $b$.
+Fix a surjection $f:X\to Y$ from an integral projective
+variety of any dimension, and let $d$ be its finite Stein
+degree after normalizing $X$. Then
+\[
+        \#\{g:X\twoheadrightarrow Y\mid g^*R=f^*R\}
+                 \ \le\ b^{\,d\{a(R^n+n-1)-1\}} .
+\]
+The hypotheses hold for a general member of any sufficiently
+high power of a fixed very ample line bundle on $Y$.
+\end{theorem}
+\begin{proof}
+Normalize $X$ and pass to the connected Stein part of $f$.
+All maps factor through it since they contract the same curves
+by equality on the ample divisor. Equality of the pulled-back
+Cartier divisors descends to the Stein intermediate space.
+Indeed restrict to a multisection dominating that space and
+push the divisor difference down, obtaining a positive integer
+multiple of the original difference. We may thus suppose the
+source normal and all maps finite. They have common degree
+$d$ by the top intersection of the common divisor $P=f^*R$.
+
+Write $P=\sum_j e_j D_j$ and let $W_j$ normalize $D_j$.
+Every map restricts to a finite surjection $h_j:W_j\to R$
+with fixed pullback line bundle
+\[
+                 L_j=\mathcal O_X(P)|_{W_j}
+                        \simeq h_j^*\mathcal O_R(R).
+\]
+Thus the degree $d_j$ of $h_j$ is fixed by
+$L_j^{n-1}=d_j R^n$, and $\sum_j e_j d_j=d$ by the
+projection formula. The bundle $L_j$ is ample and generated.
+It satisfies
+\[
+                         h^0(W_j,L_j)\le d_jR^n+n-1 .
+\]
+Indeed the map of its complete system is finite onto a
+nondegenerate image of dimension $n-1$ and degree at most
+$d_j R^n$. A nondegenerate integral variety has degree at
+least its codimension plus one. For this last inequality
+cut by general hyperplanes down to points. The cuts are
+integral before the last step by Bertini, and at each cut
+only the multiple of the cutting linear form can vanish
+on the entire section, by the hyperplane exact sequence and
+constancy of global functions. Thus the final points span
+the final linear space.
+
+For fixed $j$ use the projective space of nonzero $a$-tuples
+of sections of $L_j$ up to simultaneous scaling. Its dimension
+is $a h^0(W_j,L_j)-1$. Substitution in the equations of $R$
+and expansion in bases of the corresponding spaces
+$H^0(W_j,L_j^{\otimes k})$ give homogeneous equations of
+degrees $k\le b$. The locus of tuples without a common zero
+is open by properness of $W_j$. Every solution there defines
+a finite surjection to $R$, since $L_j$ is ample and the
+dimensions agree. Conversely each $h_j$ gives one projective
+tuple, independently of the isomorphism of its pulled-back
+line bundle with $L_j$, since the only global units on $W_j$
+are scalars.
+
+The open set of solutions has finitely many points by
+Kobayashi--Ochiai \cite{cor:ko}, applied on a resolution of $W_j$
+since $K_R$ is ample. If a positive-dimensional component of the
+closed solution set met this open, the intersection would already
+contain infinitely many points. Thus every solution we count is an
+isolated point of the underlying space. The component estimate in
+the proof of Lemma~\ref{cor:bez} bounds their number by $b^{a
+h^0(W_j,L_j)-1}$. This counts geometric points once, even when the
+defining ideal has embedded components or the local ring at a
+solution has nilpotents.
+
+The sum of the exponents is bounded by
+\[
+ \sum_j\big(a(d_jR^n+n-1)-1\big)
+          \ \le\ d\big(a(R^n+n-1)-1\big),
+\]
+since $\sum_j d_j\le d$ and at most $d$ components occur. Lemma~\ref{srf:flagextension} ensures that each tuple of restrictions contributes at most one map. The last assertion follows by global generation of
+high twists and adjunction.
+\end{proof}
+
+\subsection{A divisor with unlabelled inverse points}
+
+The last hypersurface usually meets the curve in several points. We
+know their full inverse divisor but do not know which point
+downstairs is the image of any given point upstairs. To handle this
+lack of labels we filter differentials simultaneously at all marked
+points, dividing each shifted vanishing order by its multiplicity.
+
+\begin{lemma}\label{srf:flagcurve}
+Let $D,C$ be smooth connected projective curves, $g=g(C)\ge2$,
+and $\Delta$ any nonzero effective divisor on $C$. Fix an
+effective divisor $P$ on $D$ supported on $s>0$ points. The
+number of nonconstant maps $f:D\to C$ with $f^*\Delta=P$ is at most
+\[
+              B_g^{\,s},\qquad
+              B_g=\left(1+\sqrt{2/(1-1/g)}\right)^{2g}.
+\]
+\end{lemma}
+\begin{proof}
+Write $\Delta=\sum_{p\in M}m_p p$, $P=\sum_{q\in S}e_q q$.
+For a differential $\omega$ on $C$ filter $H^0(C,K_C)$
+by the conditions
+\[
+        (\operatorname{ord}_p\omega+1)/m_p\ge t
+                        \quad\text{at every }p\in M .
+\]
+Use positive rational $t$. The nonzero graded pieces $U_t$,
+defined by dividing this space by the one with strict
+inequalities, have dimensions adding up to $g$. In parameters
+$z_p$ they embed by the coefficients of $z_p^{tm_p-1}dz_p$
+in a coordinate space with one axis for each $p$ with
+$tm_p\in\mathbb Z$. The indices at which $U_t$ is nonzero
+are finite, since the possible vanishing orders of a nonzero
+differential are bounded.
+
+For a list $f_i$, write $p_{iq}=f_i(q)$ and let $a_{iq}$
+be the leading coefficient of $f_i^*z_{p_{iq}}$ in a fixed
+parameter at $q$. Its order is
+$d_{iq}=e_q/m_{p_{iq}}$. With $T_i=f_i^*$, the operator
+$T_i^\dagger T_j$ preserves the filtration. Indeed pullback
+makes the order plus one at $q$ at least $te_q$, and local
+trace back by $f_i$ retains only multiples of $d_{iq}$ in
+this shifted order, dividing them by $d_{iq}$. On the graded
+piece its matrix in the ambient coefficient spaces is the sum
+over $q$ of
+\[
+          d_{jq}\,
+          \frac{a_{jq}^{\,tm_{p_{jq}}}}{a_{iq}^{\,tm_{p_{iq}}}}
+                         E_{p_{iq},p_{jq}},
+\]
+omitting any term for which either exponent is nonintegral.
+Here $E_{v,w}$ takes the $w$-coordinate to the $v$-axis.
+This follows by changing the parameter at $q$ to make the
+$i$th pullback a pure power and tracing the leading term as
+in \eqref{srf:gapmatrix}. The coefficient $d_{jq}$ arises
+from differentiating the $j$th pullback.
+
+Choose a fixed projection of the ambient coefficient space
+onto $U_t$, inverse on its image. To take the trace on $U_t$,
+precompose the displayed matrices with the inclusion and
+postcompose with this projection. Each $q$ gives the trace
+of an outer product of a vector depending only on $i$ and a
+covector depending only on $j$, with missing axes giving zero.
+Its trace, as a matrix indexed by $i,j$, has rank at most
+$\dim U_t$. Summing over $q,t$ and taking real parts gives
+the same real Gram rank bound $2gs$ as in
+Theorem~\ref{srf:weightsupport}. All maps have degree
+$\deg P/\deg\Delta$. Distinct maps have nonnegative
+coincidence degree, so the normalized off-diagonal entries
+are at most $1/g$. The ball comparison in that theorem
+gives the result.
+\end{proof}
+
+
+\subsection{Counting along a flag}
+We now specialize successively to lower-dimensional sections. At
+each step the preceding extension lemma lets us recover the map one
+dimension higher from its restrictions. The final curve calculation
+then gives a bound in terms of the number of distinct points in the
+last inverse divisor.
+
+Choose a very ample divisor $H$ on $Y$ and take $m$ sufficiently
+large. Choose $n-1$ general divisors $R_i\in|mH|$. Put
+\[
+        Y_n=Y,\qquad Y_{n-i}=R_1\cap\cdots\cap R_i,\qquad
+        C=Y_1,\qquad g=g(C).
+\]
+All members of the flag are smooth connected, and all the
+proper members have ample canonical bundle, by Bertini and
+adjunction. In particular $g\ge2$. The same $m$ works at
+every step of Lemma~\ref{srf:flagextension}. Choose $l$ with
+$\Omega_Y^1(lH)$ generated and take $m>l$ with $K_Y+mH$
+ample. On every smooth member $Y_a$ of the flag the twisted
+cotangent bundle $\Omega_{Y_a}^1(lH)$ is a quotient of the
+restricted generated bundle.
+
+\begin{theorem}[A bound for $n$ inverse divisors]
+\label{srf:flagbound}
+Take one more general divisor $R_n\in|mH|$ and put
+$\Delta=R_n|_C$. Fix a surjection $f:X\to Y$ from an integral
+projective variety of any dimension. Consider all surjections
+$g':X\to Y$ with
+\[
+                    (g')^*R_i=f^*R_i\qquad (1\le i\le n)
+\]
+as divisors. On the normalization of $X$ let the finite
+Stein part of $f$ have degree $d$. The number of maps is
+at most
+\[
+                    B_g^{\,s},\qquad
+                       s\le d\deg\Delta=d\,m^nH^n .
+\]
+Here $s$ counts distinct points on the normalized curve
+components obtained successively over the flag, as specified
+in the proof. In particular the bound with $s$ involves
+no multiplicities or degrees of the maps.
+
+The same assertion with $\deg\Delta$ in the bound holds
+if the last divisor test is replaced by equality of the
+extended ideals of any nonzero effective divisor $\Delta$
+on $C$, considered as a closed subscheme of $Y$. For
+$\Delta=p$ one may instead use the product of the bounds
+of Theorem~\ref{srf:weightsupport} on the curve components.
+\end{theorem}
+
+\begin{proof}
+Normalize $X$, which preserves distinctness and the hypotheses.
+Write $f=f_n c$ with $c:X\to S_n$ the connected Stein part
+and $f_n:S_n\to Y_n$ finite. Equality on the first ample
+divisor gives this same $c$ for all competitors. Indeed they
+contract precisely the same curves. The inverse Cartier
+divisors of the $R_i$ agree on $S_n$. To see the descent,
+a difference pulls back to zero, so its order at every prime
+divisor is zero by testing on a component above its generic
+point. Equivalently use a projective multisection dominating
+$S_n$ and push down the Cartier divisors.
+
+For $a=n,\ldots,2$ proceed separately on each connected
+normal component of $S_a$. Take the inverse divisor of
+$Y_{a-1}$ there, take its reduced support, and normalize
+each prime component separately. Their disjoint union over
+all parent components is $S_{a-1}$. It carries a map
+$f_{a-1}:S_{a-1}\to Y_{a-1}$ which is finite surjective
+on each component by dimension. All these spaces are
+independent of the competitor. Indeed the remaining ambient
+Cartier divisor tests restrict to every component at each
+stage, since none of its maps has image contained in the
+next divisor. On each parent component, the maps to $Y_a$
+are determined by their restrictions to the resulting
+normalized components by Lemma~\ref{srf:flagextension}.
+Equality on the normalizations gives equality on the
+reduced inverse divisor by reducedness and separatedness.
+Consequently the tuple of maps on $S_1$ determines the
+original map.
+
+For each component $D$ of $S_1$ the maps $f_1|_D:D\to C$
+and its competitors have the same inverse divisor $P_D$
+of $\Delta$. This follows by restriction for the ambient
+Cartier test. In the ideal version use the induced map
+$D\to S_n$. There exists a smooth projective curve mapping
+into $X\times_{S_n}D$ and finitely onto $D$, obtained by
+normalizing a multisection. The extended ideals on that
+curve agree by hypothesis on $X$. On $D$ they are ideals
+of effective Cartier divisors, so equality after finite
+pullback implies equality already on $D$.
+
+Put
+\[
+                         s=\sum_{D\subset S_1}
+                               \#\operatorname{Supp}P_D ,
+\]
+summing over connected components. The choices on $D$
+are bounded by Lemma~\ref{srf:flagcurve}. Multiplication of
+these bounds gives $B_g^s$. For the estimate of $s$, the
+degree on each parent is the sum of the component degrees
+on its children with their divisorial multiplicities. This
+is the projection formula at the generic point of the
+smooth target divisor. Dropping the multiplicities gives
+$\sum_D\deg(f_1|_D)\le d$ and hence $s\le d\deg\Delta$.
+When $\Delta=p$ apply Theorem~\ref{srf:weightsupport}
+instead on each $D$.
+\end{proof}
+
+The use of successive normalizations specifies precisely
+which points are counted. Branches meeting in the same point
+on a singular inverse image can contribute several points to
+$s$. For nonsingular transverse inverse flags the usual count
+on the curve at the last stage suffices.
+
+\begin{corollary}[Separate point tests]\label{srf:flagpoints}
+Keep the first $n-1$ divisor tests. For a general point
+$p\in C$, if every component $D$ of $S_1$ has just one point
+over $p$, a single further test of the extended ideal of $p$
+determines the surjection uniquely.
+
+Without any condition on the number of inverse points, fix
+any $p\in C$. For all but finitely many $q\in C$ the two
+separate tests of the extended ideals of $p$ and $q$ determine
+every surjection uniquely, simultaneously for every source.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Corollary~\ref{srf:weightonepoint}.
+The group $\operatorname{Aut}(C)$ is finite and each nonidentity
+automorphism fixes only finitely many points. Thus a general
+$p$ has trivial stabilizer.
+
+For the second assertion it suffices to treat finite maps
+$h_1,h_2:D\to C$ of smooth connected projective curves with
+$h_1^*p=h_2^*p$ and $h_1^*q=h_2^*q$ as divisors. The same
+multisection argument as in Theorem~\ref{srf:flagbound} gives
+these two equalities separately on every $D$.
+By Raynaud's theorem \cite{srf:Raynaud}, only finitely many
+$q$ have $[p-q]$ torsion in $J=\operatorname{Pic}^0(C)$,
+since the Abel--Jacobi curve has genus at least two.
+
+Assume the class is nontorsion, and let $J_0$ be the
+identity component of the Zariski closure of the group
+it generates. The two pullbacks on $\operatorname{Pic}^0$
+agree on $J_0$ by the divisor equalities. Dually the
+composites with $C\to J^\vee\to J_0^\vee$ differ by a
+translation, which vanishes at any common point above $p$.
+The map from $C$ is nonconstant since $J_0$ has positive
+dimension and the Abel--Jacobi curve generates $J^\vee$.
+Thus the $h_i$ have equal composites with a finite map
+$C\to B$ to the normalization of this image, of positive genus.
+
+Suppose $h_1\ne h_2$. We show that there is then a quotient
+$\tau:C\to C_0$ of degree at least two to a positive-genus
+curve totally ramified at both $p,q$. Take the smooth Galois
+closure $W\to B$ with group $G$, and write $C=W/H$.
+On the finite set of maps $W\to C$ over $B$ consider
+equivalence given by equality of the two inverse divisors.
+At least two maps are equivalent. Indeed on a component of
+$W\times_B D$ dominating the base, the two maps from $D$
+become maps from $W$ followed by pullback, by normality
+of the Galois extension of function fields. Equality of
+divisors and distinctness are reflected under this finite
+base change. The equivalence is $G$-invariant and the action
+is transitive. The class of the quotient map $W\to W/H$
+therefore has stabilizer $J'$ properly containing $H$, and
+its members are exactly its translates by $J'$. Both inverse
+divisors on $W$ are $J'$-invariant. The map
+\[
+                     \tau:C=W/H\longrightarrow W/J'=C_0
+\]
+has singleton fibres at the two marked values, since fibres
+of $W\to W/J'$ are single orbits. This proves the assertion,
+as $C_0$ maps finitely onto $B$.
+
+Write $d_0=\deg\tau$. Riemann--Hurwitz gives
+$2g-2\ge2(d_0-1)$, so $d_0\le g$. The maps
+\[
+         \frac{1}{d_0}\tau^*\tau_*:H^1(C,\mathbb R)
+                                      \to H^1(C,\mathbb R)
+\]
+are orthogonal projections for the fixed Hodge metric.
+In a fixed integral basis their entries are bounded and
+their denominators divide $d_0$. Thus only finitely many
+image subspaces occur. Each contains in its complexification
+a nonzero holomorphic differential pulled back from $C_0$.
+For each subspace fix one such differential. It vanishes at
+$q$, since all the holomorphic forms in that subspace are
+pullbacks and $\tau$ is ramified at $q$. The zeros of these
+finitely many forms account for all remaining exceptional
+points $q$. This proves the second assertion.
+\end{proof}
+

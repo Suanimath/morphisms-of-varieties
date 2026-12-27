@@ -1,0 +1,253 @@
+\section{Abelian images and the middle degree in positive characteristic}
+\label{srf:abelianpositive}
+\roadmap{When does the middle degree of ordinary $\ell$-adic cohomology
+detect distinct surjections in positive characteristic?}{Assume the target maps generically finitely to an abelian image
+with finite translation stabilizer. Descend each relevant geometric
+constituent to a finitely generated field, then use positive Euler
+characteristic and hard Lefschetz to detect it in degree zero. On
+the geometric general fibre this recovers the pullback of functions
+on a finite set, even for inseparable maps.}
+
+Let $k$ be an algebraically closed field of characteristic
+$p>0$, let $\ell\ne p$ and put $E=\overline{\mathbb Q}_\ell$.
+We use ordinary \'etale cohomology with coefficients in $E$.
+The injectivity statements also hold with $\mathbb Q_\ell$
+coefficients, by extension of scalars. For an integral
+$n$-fold $Y$ we normalize $\operatorname{IC}_Y$ to be perverse
+and write
+\[
+             IH^m(Y)=H^{m-n}(Y,\operatorname{IC}_Y).
+\]
+
+\subsection{Nonvanishing for a full-support constituent}
+We first need a nonvanishing statement for a simple perverse
+summand supported on the entire abelian image. Weissauer gives the
+Euler characteristic once the summand is defined over a finitely
+generated field. The subtlety is that the direct image can descend
+without a preferred splitting into simple summands. We treat the
+multiplicity spaces explicitly.
+
+We use the \'etale decomposition theorem and hard Lefschetz
+for semisimple perverse sheaves of geometric origin
+\cite[Sections~5.3--5.4 and~6.1--6.2]{srf:BBD}. Here the
+ground field may be any algebraically closed field of
+characteristic different from $\ell$. The reduction to
+finite fields in the \'etale part of the argument applies
+also in fixed positive characteristic, using a base of
+finite type over $\mathbb F_p$.
+See also \cite[Remark~2.3]{srf:DCZ} for this use of the
+decomposition theorem.
+
+\begin{lemma}\label{srf:adicpositive}
+Let $p_0:Y\to A$ be a projective morphism to an abelian
+variety, with $Y$ integral. Put $W=p_0(Y)$ and assume its
+translation stabilizer is finite and the singular locus
+of $Y$ does not dominate $W$. If $\mathcal P$ is a
+simple perverse constituent with support $W$ of a perverse
+cohomology sheaf of $\mathbf R p_{0,*}\operatorname{IC}_Y$,
+then
+\[
+                             H^0(A,\mathcal P)\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+We first justify the field of definition required by the
+Main Theorem of \cite{srf:Weiss}. Take a smooth integral
+dense open $U\subset W$ above which $Y$ is nonsingular
+and the relevant ordinary direct images are lisse.
+The restriction of $\mathcal P$ is a shift of a simple
+local system $L$ occurring in some
+$R^j p_{0,*}E|_U$. This last local system is geometrically
+semisimple, by decomposition after shrinking $U$. It
+descends to a finitely generated subfield $\kappa\subset k$
+by defining the varieties and maps there and using proper
+base change. We take $U_\kappa$ geometrically connected.
+A simple geometric summand descends after a further finite
+extension, as the following argument shows.
+
+Write $\Pi$ for the geometric subgroup in
+$\Gamma=\pi_1(U_\kappa)$. The map from the fundamental group
+after extension to $k$ onto $\Pi$ is surjective, since
+connected finite \'etale covers over $\overline\kappa$
+stay connected. The action of $\Gamma$ permutes finitely
+many geometric isotypic subspaces. After finite extension
+the isotypic subspace for $L$ is stable. Its stabilizer
+is closed of finite index, hence open. Write this subspace
+as $D\otimes M$, with $D$ affording $L$ and $M$ the
+multiplicity space. All linear algebra may be done over a
+sufficiently large finite extension of $\mathbb Q_\ell$.
+Conjugation on the commutant
+$1\otimes\operatorname{End}(M)$ gives a continuous map
+\[
+                    \Gamma/\Pi\longrightarrow
+                              \operatorname{PGL}(M).
+\]
+It lifts to $\operatorname{SL}(M)$ after passage to an open
+subgroup. Indeed the central isogeny is a local analytic
+isomorphism in characteristic zero, and maps a sufficiently
+small open subgroup isomorphically onto an open subgroup.
+After the corresponding finite extension of $\kappa$ this lift
+removes the action on the multiplicity factor. More
+explicitly, dividing the action of each element on
+$D\otimes M$ by its lifted operator on $M$ gives an operator
+on $D$ tensored with the identity. These operators on $D$
+form a representation, since the two factors commute.
+It extends the original $\Pi$-representation on $D$.
+This proves the descent assertion for $L$ and hence for
+its intermediate extension $\mathcal P$, since intermediate
+extension commutes with extension of the ground field.
+This argument uses the actual direct image, and therefore
+makes no descent assertion about arbitrary simple local
+systems on a positive-characteristic variety.
+
+Weissauer's theorem now gives $\chi(A,\mathcal P)>0$. In the zero
+case a positive-dimensional abelian subvariety would stabilize
+$\mathcal P$ under translation and therefore preserve its support
+$W$. Positivity implies nonvanishing in some even degree. Hard
+Lefschetz identifies opposite degrees, so we may start with a
+nonzero class in degree $-2j$ for some $j\ge0$. The map to degree
+zero by the $j$th power of an ample class is injective, since
+applying the same power once more gives the Lefschetz isomorphism.
+This proves the lemma.
+\end{proof}
+
+\subsection{Recovering the geometric general fibre}
+We now transfer a linear relation between pullback operators to a
+general fibre. The relevant perverse degree is the sum of the base
+dimension and the fibre cohomology degree. In relative dimension
+zero this recovers indicator functions and hence separates
+different values of the maps.
+
+\begin{theorem}\label{srf:adictransport}
+Let $Y,X$ be smooth connected projective, and let
+$p_0:Y\to A$ have image $W$ of dimension $b$ with finite
+translation stabilizer. Suppose $f_i:X\to Y$ are finitely
+many morphisms with a common composite $v=p_0f_i$.
+For any $j\ge0$ and any $\lambda_i\in E$,
+\[
+ \sum_i\lambda_i f_i^*=0\ \text{on }H^{b+j}(Y)
+ \quad\Longrightarrow\quad
+ \sum_i\lambda_i f_{i,t}^*=0\ \text{on }H^j(Y_t)
+\]
+for geometric general $t\in W$, with $Y_t=p_0^{-1}(t)$
+and $X_t=v^{-1}(t)$. The fibres may be disconnected, singular or
+nonreduced. In particular the conclusion concerns ordinary \'etale
+cohomology, which is unchanged on removing nilpotents.
+
+If the $f_i$ are surjective, the same assertion holds for
+integral projective $Y$ provided its singular locus does
+not dominate $W$ and
+\begin{equation}\label{srf:adicvisible}
+                       H^{b+j}(Y)\longrightarrow IH^{b+j}(Y)
+                                   \quad\text{is surjective}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First assume $Y$ smooth. Take the corresponding linear
+combination of adjunction maps
+\[
+              \mathbf R p_{0,*}E_Y\longrightarrow
+                                   \mathbf R v_*E_X .
+\]
+As in Theorem~\ref{srf:transport} the decomposition theorem
+makes the matrix triangular with respect to perverse degree,
+and the diagonal maps are the maps on perverse cohomology.
+In degree $b+j$ their image on the dense smooth base open
+is the image of the fibre operator, as a lisse sheaf
+shifted by $b$. This uses constructibility and proper base
+change, with no generic smoothness of $p_0$ required.
+If this image is nonzero it supplies a simple constituent
+of support $W$ in the perverse image. By semisimplicity
+that image splits off on both sides.
+Lemma~\ref{srf:adicpositive} gives a nonzero map on its
+degree-zero hypercohomology, contradicting the assumed
+vanishing in total degree $b+j$.
+
+For the second assertion put $n=\dim Y$ and use
+$\operatorname{IC}_Y[-n]$ in place of $E_Y$. For each
+surjection $f_i$ the unit factors as
+\[
+          E_Y[n]\longrightarrow\operatorname{IC}_Y
+                     \longrightarrow\mathbf R f_{i,*}E_X[n].
+\]
+Indeed the constant functions inject on a dense smooth open
+into $R^0 f_{i,*}E_X$. Decompose $\mathbf R f_{i,*}E_X[n]$,
+extend this inclusion by intermediate extension in perverse
+degree zero, and use a splitting. The composite is the
+ordinary unit since
+\[
+    \operatorname{Hom}(E_Y[n],\mathbf R f_{i,*}E_X[n])
+                         =H^0(X,E)=E
+\]
+and it agrees with the unit at a general point. Here the
+first arrow is the canonical constant-to-intersection map.
+It can be obtained by extending the identity on the smooth
+locus through the successive ordinary truncations defining
+the intersection complex. On the smooth
+locus of $Y$ it is thus the usual pullback under the canonical
+identification with the shifted constant sheaf. This locus
+contains all fibres over a dense open in $W$. By
+\eqref{srf:adicvisible} the linear combination on intersection
+cohomology still vanishes in degree $b+j$. The same triangular
+argument proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{srf:adicmaximum}
+Suppose $Y$ is an integral projective $n$-fold with a morphism
+$a:Y\to A$ generically finite onto an image of finite
+translation stabilizer. Assume $H^n(Y)\to IH^n(Y)$ is
+surjective. This includes smooth targets and targets with
+only isolated singularities. Any finite list of distinct
+surjections to $Y$ from a common integral projective source
+with the same $P_\ell^1$-pullback gives linearly independent
+operators on $P_\ell^n$. In particular the optimal bound
+for surjections is one, both for $P_\ell$ and for ordinary
+$\ell$-adic cohomology.
+\end{corollary}
+\begin{proof}
+For isolated singularities the cone of
+$E_Y[n]\to\operatorname{IC}_Y$ is supported on finitely many
+points and has stalk cohomology in degrees strictly below
+zero by the intermediate extension condition, for $n>0$.
+This proves the required surjectivity. The zero-dimensional
+case is immediate.
+
+Use a smooth projective alteration of the source as in
+Lemma~\ref{cor:alter}. Distinct maps remain distinct, and
+a relation for $P_\ell^n$ gives an ordinary relation there
+on all of $H^n(Y)$. The composites to $A$ differ by
+translations, since their pairwise differences have zero
+pullback on $H^1(A)$. Indeed a nonconstant difference
+would restrict nontrivially to a smooth projective curve
+after normalization, giving a nonzero homomorphism from
+its Jacobian to $A$. Such a homomorphism is detected by
+the rational $\ell$-adic Tate module, since the union of
+the $\ell$-power torsion is Zariski dense.
+
+Divide $A$ by the finite reduced group of translations
+stabilizing $a(Y)$. The composites now coincide, and the
+new image still has finite translation stabilizer. Apply
+Theorem~\ref{srf:adictransport} with $b=n$ and $j=0$.
+For a geometric general $t$, $H^0(Y_t)$ is the space of $E$-valued
+functions on the finite set of geometric points of $Y_t$. A local
+ring of length greater than one still contributes just one copy of
+$E$. At a general source point the values of our distinct maps are
+pairwise different, since each pairwise equalizer is proper. Apply
+the relation to the indicator of each value and evaluate at that
+source point. This forces every coefficient to vanish.
+\end{proof}
+
+\begin{corollary}\label{srf:adicreps}
+If a finite group $G$ acts over $W$ on a smooth projective
+$Y$ as in Theorem~\ref{srf:adictransport}, every irreducible
+representation occurring on $H^j(Y_t)$ occurs on
+$H^{b+j}(Y)$. In particular for a generically finite cover
+with general geometric fibres carrying the regular action
+of $G$, all irreducible representations occur in the
+middle degree, including when $p$ divides $|G|$.
+\end{corollary}
+\begin{proof}
+Apply the theorem to the central idempotents of $E[G]$,
+using inverse pullbacks for a left action. The field $E$
+has characteristic zero.
+\end{proof}

@@ -1,0 +1,82 @@
+\subsection{Returning to actual maps}
+
+An isomorphism of unknown targets leaves an automorphism when
+the target is fixed. To decide whether this last ambiguity
+can occur, apply the two Lefschetz estimates to powers of
+one automorphism. There is also a consequence for arbitrary
+maps with finite Stein part of degree at most two.
+
+\begin{proposition}\label{st:fixedtarget}
+Let $Y$ be a smooth projective surface of general type with
+base point free canonical system. Put $k=K_Y^2$ and
+$\chi=\chi(\mathcal O_Y)$. A nonidentity automorphism acting
+trivially on $H^2(Y,\mathbb Q)$ has one of the following types:
+\[
+ \begin{array}{c|c|l}
+     k & \text{order} & \text{additional conclusion}\\ \hline
+     8\chi & 2 & \text{the kernel on degree two is elementary abelian}\\
+     9\chi & 3 & \text{the automorphism acts trivially in every degree.}
+ \end{array}
+\]
+Consequently, if $k<8\chi$, all surjections from a fixed $X$
+to $Y$ are distinguished by the operator on rational degree-two
+cohomology.
+
+For two possibly different targets as in Theorem~\ref{st:eight},
+if both finite Stein parts have degree at most two, the maps
+with equal image are isomorphic over $X$ also in the range
+$8\chi<k<9\chi$. For a fixed target in this range the operator
+again distinguishes the maps of these degrees.
+\end{proposition}
+\begin{proof}
+Let $\sigma$ be such an automorphism of order $l>1$, finite by
+general type. The fixed points are isolated with determinant one
+as in Lemma~\ref{st:galois}, since $\sigma$ fixes the canonical
+system pointwise on sections. There is a fixed point, because
+\[
+ \operatorname{Re} L_{\rm hol}(\sigma)
+    =1+p_g-\operatorname{Re}\operatorname{Tr}
+             (\sigma^*|H^1(\mathcal O_Y))\ge\chi>0.
+\]
+As in the averaging argument, the real part of $D(\sigma)$ is
+$\chi-e(Y)/4$. Here the traces on $H^1$ and $H^3$ in rational
+cohomology are equal by duality and finite order. For $l=2$
+every local contribution to $D$ vanishes, so $k=8\chi$.
+
+For $l>2$ average over all generators of $\langle\sigma\rangle$.
+They have the same fixed set. At a fixed point the tangent
+eigenvalue runs over the primitive $l$th roots by faithfulness
+of linearization. The Cauchy--Schwarz estimate of
+Corollary~\ref{st:odd} applies also for even $l>2$, since
+$\varphi(l)\ge2$. Hence the mean of
+$L_{\rm hol}-L_{\rm top}/3$ is nonnegative, strictly positive
+unless $l=3$. But for each generator the real part is at most
+\[
+            \chi-e(Y)/3=(k-9\chi)/3\le0,
+\]
+by the same trace calculation and the bound
+$\operatorname{Re}\operatorname{Tr}(\sigma^*|H^1(\mathcal O_Y))
+\le q$. Equality requires $l=3$, $k=9\chi$, and trivial action
+on $H^1$, and thus also on $H^3$. When $k=8\chi$ all nonidentity
+elements of the kernel have order two, proving the assertion
+about that group.
+
+For $k<8\chi$, Theorem~\ref{st:eight} identifies two maps
+with equal operators up to postcomposition by an automorphism.
+Injectivity of pullback forces this automorphism to act trivially
+in degree two, so it is the identity.
+
+Finally the degrees of $Z\to Y_i$ divide the respective Stein
+degrees by the inclusion of fields. On $Z$ the canonical system
+is free and the ratio $K^2/\chi$ is unchanged by \'etale
+pullback. For each projection take its deck involution, using
+the identity for degree one. In degree two its invariant space
+is the pullback from the target, and it acts by $-1$ on the
+orthogonal complement for the intersection pairing. The two
+operators thus coincide. In the range $8\chi<k<9\chi$ the
+automorphisms must coincide by the first part. If nonidentity
+they would preserve both projections, impossible since the joint
+map is generically injective. Both projections are therefore
+isomorphisms, and the fixed-target conclusion follows as above.
+\end{proof}
+

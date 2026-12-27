@@ -1,0 +1,286 @@
+\section{A bound using only the degree of a finite projection}
+\label{gen:traceprojection}
+\roadmap{Can a bound on the degree of a finite projection replace boundedness of the polarized source in the mixed degree estimate?}{We interpolate the norms of a one-parameter family of
+hyperplanes on the target to obtain a list generating on
+every fibre of the projection. Auxiliary equations certify
+generation while retaining just one full row of norm
+coordinates on the source. This keeps the degrees of the
+boundary equations independent of the mixed degree.}
+
+Fixing the degree of a finite projection need not bound the
+branch divisor, the genus of a curve section or the singularities
+of the source. In this setting the last section supplies no
+uniform vanishing threshold. For the mapping scheme we can
+work directly with norms, provided we control the cost of
+removing the boundary of each chart.
+
+Use $S,A,k,Y,H,N,r$ as in
+Theorem~\ref{gen:traceboundedwindow}, now with no
+boundedness assumption. Write
+\[
+        B=A^k,\qquad
+        \mathcal M_e=\{v:S\to Y\mid A^{k-1}v^*H=e\}.
+\]
+The field is algebraically closed of arbitrary characteristic.
+
+\begin{theorem}\label{gen:traceprojectionbound}
+For $e\ge1$, uniformly in the source, the field and the
+invertible coefficient prime, one has
+\[
+       b_c(\mathcal M_e),\ \mu(\mathcal M_e)
+             \le\exp\!\big(O_{k,N,r}(Be^k\log(B+2))\big).
+\]
+The same order bounds the disjoint union of all
+degrees from zero through $e$, or any open and closed
+part of it. In particular, for $B\le B_0$ both bounds
+of Theorem~\ref{gen:traceboundedwindow} hold with
+constants depending only on $k,N,r,B_0$ and, for
+the second bound, $\Lambda$.
+\end{theorem}
+
+For generic lengths this is already
+Theorem~\ref{cor:normall}. For cohomology we must
+remove the dependence on $e$ from the degrees of the
+boundary equations there. The method uses a larger
+list of norms but retains only one of the original
+rows on $S$. This distinction keeps the number of
+variables linear in $B$ for fixed $e$.
+
+\subsection{A list of hyperplanes working on every fibre}
+
+The first step is to choose hyperplanes in a way that does
+not depend on the map being represented. A finite fibre may
+have excess length at a nonflat point, so counting points
+on such a fibre is not the right estimate. Instead we bound
+the degree of a polynomial in the parameter of a hyperplane
+using the generic degree of the projection.
+
+Fix $\alpha:S\to P=\mathbb P^k$ finite with
+$\alpha^*\mathcal O_P(1)=A$ and fix $y_*\in P$.
+For $c$ in the ground field take the linear forms
+\[
+          \lambda(c)=\sum_{i=0}^N c^i X_i,\qquad
+                                  q=NB+1 .
+\]
+If $s=(s_i)$ is the coordinate tuple of a map $v$,
+write $Q(c)=\operatorname{Nm}(\lambda(c)(s))$,
+a section of its norm line bundle on $P$.
+As a polynomial in $c$ with values in a space of
+sections it has degree at most $NB$. This follows
+by determinants on the flat open and interpolation,
+as in Section~\ref{cor:normspace}. Equivalently take
+the interpolating polynomial from $q$ distinct values
+of $c$ and check the equality on that dense open.
+For a fixed $y\in P$ this polynomial is not the zero
+polynomial. A general $c$ avoids the image of the
+finite fibre because at each point one of the
+coordinates is nonzero. A section generating on the
+whole fibre has invertible norm there, and conversely
+by the divisibility in \eqref{cor:normrow}.
+In particular the norms for any $q$ distinct $c$
+have no common zero anywhere on $P$.
+
+Choose $q$ disjoint lists, each consisting of $q$
+distinct scalars. For each list take the open where
+all its norms are nonzero at $y_*$. These $q$ opens
+cover the mapping scheme. Indeed $Q(c)(y_*)$ has
+at most $q-1$ roots. Empty opens are harmless.
+Within one open number the forms as
+$\lambda_0,\ldots,\lambda_{q-1}$, and take the
+norm chart of Lemma~\ref{cor:normchart} with these
+$q$ forms in place of the $k+1$ there. Its proof uses
+only generation of the list and the test at $y_*$,
+and applies word for word with the comparison map
+now taking values in $\mathbb P^{q-1}$. Choose the
+normalization $R_0(y_*)=1$ in a fixed frame. Thus
+\[
+  Z_{\beta i}=B_\beta s_i,\qquad
+   B_\beta\lambda_\beta(s)=\alpha^*R_\beta,\qquad
+             R_\beta\in H^0(P,\mathcal O_P(e)).
+\]
+The $R_\beta$ are the normalized values of $Q(c)$
+on this list. Interpolation in the same frame recovers
+the values at all the other selected parameters. This
+will let us express the complement of an earlier chart by
+a low-degree equation on a later one.
+
+\subsection{Replacing the resultant and keeping one row}
+
+A resultant would test whether a list of degree-$e$ forms
+has a common zero, but its degree can grow with $e$. We
+replace that test by solving for coefficients which express
+fixed powers of the homogeneous coordinates in the ideal of
+the list. Adding these unknowns is affordable on $P$. On $S$
+we must also compress the rows, since keeping all $q$ of them
+would introduce a second factor of $B$.
+
+Set $l=(k+1)e$. For homogeneous coordinates
+$U_0,\ldots,U_k$ on $P$, introduce sections
+$T_{a\beta}\in H^0(P,\mathcal O_P(ke))$ satisfying
+\begin{equation}\label{gen:tracenormcert}
+                  \sum_\beta T_{a\beta}R_\beta=U_a^l
+                                    \qquad (0\le a\le k).
+\end{equation}
+These equations force the $R_\beta$ to generate.
+Conversely, for a generating list the choices form
+a vector bundle torsor over the chart. Indeed
+multiplication by the list surjects onto
+$H^0(P,\mathcal O_P(l))$ by the Koszul argument
+of Corollary~\ref{gen:tracekoszul}. For each
+$1\le i\le k$ the required vanishing is
+$H^i(P,\mathcal O_P(l-(i+1)e))=0$.
+Surjectivity on fibres suffices for this map of
+vector bundles. We will present the torsor by
+equations of bounded degree without a resultant.
+
+Keep the $R_\beta,T_{a\beta}$ and only the row
+$Z=Z_0$ on $S$. Introduce new rows
+$W_{aji}\in H^0(S,A^l)$ with $0\le a\le k$ and
+$0\le j,i\le N$. At a true point of the torsor these
+are the linear combinations
+\begin{equation}\label{gen:tracenormrows}
+      W_{aji}=\sum_\beta
+            \alpha^* T_{a\beta}\,\lambda_{\beta j} Z_{\beta i},
+        \qquad \lambda_\beta=\sum_j\lambda_{\beta j}X_j .
+\end{equation}
+These combinations keep the fixed traces
+$\sum_i W_{aii}=\alpha^*U_a^l$. To recover the missing rows
+we will use
+$\lambda_\beta(Z)Z_{\beta i}=\alpha^*R_\beta Z_i$,
+an identity on the full norm chart. Clearing all these
+denominators at once gives the last of the following equations.
+\begin{enumerate}
+\item Impose \eqref{gen:tracenormcert}, $R_0(y_*)=1$
+and $R_\beta(y_*)\ne0$ for every $\beta$, using one
+variable to invert their product.
+\item Require
+\begin{equation}\label{gen:tracenormcompare}
+     \lambda_0(Z)=\alpha^*R_0,\qquad
+     \operatorname{Nm}(\lambda_\beta(Z))=R_0^{B-1}R_\beta
+                                                    \quad(\text{all }\beta).
+\end{equation}
+\item Require the $W$ rows and $Z$ to have vanishing
+cross minors, meaning that any two rows are proportional
+as in Lemma~\ref{cor:auxtuples}. Require the $W$ rows
+to satisfy the equations of $Y$ and impose
+$\sum_i W_{aii}=\alpha^*U_a^l$.
+\item With $D_\gamma=\lambda_\gamma(Z)$, impose
+\begin{equation}\label{gen:tracenormclear}
+ \left(\prod_\gamma D_\gamma\right)W_{aji}
+    =\sum_\beta \alpha^*(T_{a\beta}R_\beta)
+         \lambda_{\beta j} Z_i \prod_{\gamma\ne\beta}D_\gamma.
+\end{equation}
+\end{enumerate}
+All equalities of sections mean equations in fixed
+bases. In particular the number of coordinates in
+the spaces containing the products in
+\eqref{gen:tracenormclear} does not enter the count
+of variables.
+
+\begin{lemma}\label{gen:tracenormiso}
+This affine scheme is isomorphic to the torsor defined
+by \eqref{gen:tracenormcert} on the chosen norm chart.
+\end{lemma}
+\begin{proof}
+Formula~\eqref{gen:tracenormrows} defines the forward
+map. The equations follow by the identities for the
+norm chart. For example apply the norm to
+$B_0\lambda_0(s)=\alpha^*R_0$ and cancel $R_0$ to
+obtain $\operatorname{Nm}(B_0)=R_0^{B-1}$.
+Multiplying \eqref{gen:tracenormrows} by the product
+of the $D_\gamma$ gives \eqref{gen:tracenormclear}.
+These verifications hold over local Artin test rings.
+They suffice for the scheme equations. On each affine
+chart a function vanishing modulo every power of every
+closed maximal ideal vanishes in each corresponding local
+ring by Krull intersection, hence vanishes identically.
+
+Conversely consider a geometric point or a deformation
+over a local Artin ring. The prescribed traces make
+the $W$ rows generate. They give a map to $Y$ with
+coordinate tuple $s$ in a line bundle $M$, initially
+of unknown mixed degree. The minors give $Z=B' s$
+with $B'$ a section of $A^e\otimes M^{-1}$.
+Let $Q_\beta$ be the norms of $\lambda_\beta(s)$
+for this map. Equation~\eqref{gen:tracenormcompare}
+gives
+\[
+              \operatorname{Nm}(B')Q_\beta
+                                = R_0^{B-1}R_\beta .
+\]
+Cross multiplication and cancellation of $R_0^{B-1}$
+give $Q_\beta R_\gamma=Q_\gamma R_\beta$. Cancellation
+is valid since $R_0$ does not vanish at $y_*$ on the
+special fibre. The $Q_\beta$ generate by the polynomial
+argument on the special fibre, and the $R_\beta$
+generate by \eqref{gen:tracenormcert}. To see the resulting identification of line bundles,
+work where $R_\gamma$ is a unit. Proportionality gives
+$Q_\beta=(Q_\gamma/R_\gamma)R_\beta$, and generation
+of the $Q_\beta$ forces this ratio to be a unit in the
+chosen frames. The identifications agree on overlaps.
+Thus $\operatorname{Nm}(M)\simeq\mathcal O_P(e)$ and
+the mixed degree is $e$.
+
+The recovered map lies in the chosen open by the
+conditions at $y_*$. Each $\lambda_\beta(s)$ is a
+nonzerodivisor, since it is nonzero on the integral
+special fibre. Thus the original norm chart recovers
+all its rows uniquely and $B'=B_0$. Likewise the
+$D_\gamma$ are nonzerodivisors by
+\eqref{gen:tracenormcompare}, since their norms are
+units at $y_*$ on the special fibre. Equation
+\eqref{gen:tracenormclear} now recovers exactly
+\eqref{gen:tracenormrows}. We have a bijection on geometric points and an
+isomorphism of deformation functors on local Artin rings
+at every closed point. The latter gives isomorphisms of
+completed local rings. The forward map is therefore
+\'etale at all closed points and hence everywhere. A
+surjective \'etale morphism injective on all geometric
+points is an isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gen:traceprojectionbound}]
+We now bound the cost of all overlaps without applying
+inclusion-exclusion to arbitrary subsets of charts.
+Order the opens in the cover. On the current chart the
+values of the norm at $y_*$ for every previous list are
+linear combinations of the $R_\beta(y_*)$ by interpolation
+in $c$, all in the current normalization. Missing one such
+open is the vanishing of a product of $q$ linear forms.
+The successive differences of the cover thus have affine
+bundle presentations after adding only equations of
+degree $q$ to the displayed system. For cohomology
+this argument only requires agreement on geometric points.
+
+By the projective degree bound, the total number of
+affine coordinates is at most
+\[
+ \begin{aligned}
+ &(N+1)(Be^k+k)+(k+1)(N+1)^2(Bl^k+k)\\
+ &\hspace{8mm}
+     +q\left(\binom{k+e}{k}+(k+1)\binom{k+ke}{k}\right)+1
+                                     =O_{k,N}(Be^k).
+ \end{aligned}
+\]
+All equations have degree at most $\max(r,B,q+2)$.
+Apply Wan and Zhang \cite[Corollary~1.1.4]{cor:wz}
+to the affine schemes. The affine bundle shift preserves
+$b_c$, and the long exact sequence for compact supports
+bounds the total by the sum over at most $q$ strata.
+This proves the claimed estimate. The length estimate
+is already given by Theorem~\ref{cor:normall}. Summing
+in degree costs only a factor of order $e+1$, with
+the degree-zero scheme equal to $Y$. For $B\le B_0$
+and $L=A^a$ take $e=\lfloor\Lambda a B\rfloor$ as
+before. This proves the theorem.
+\end{proof}
+
+For example, smooth hyperelliptic curves in characteristic
+zero all admit a projection of degree two and can have
+arbitrarily large genus. Their products with a fixed
+polarized variety give the same distinction in higher
+dimensions by using the exterior product polarization. In the general case where the finite
+projection degree itself grows, the earlier thickened
+curve bound remains important. The statement here
+controls growth in the mixed degree at any prescribed
+projection degree.

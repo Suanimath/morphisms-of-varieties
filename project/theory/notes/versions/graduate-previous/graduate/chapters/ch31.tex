@@ -1,0 +1,1126 @@
+\lead{The maps $t\mapsto t^p$ and $t\mapsto t^p-t$ have
+the same degree on the projective line in characteristic $p$.
+One has a single geometric point in its generic fiber. The
+other has $p$. We examine which cohomological observations
+can tell them apart, and how the answer changes in a family.}
+
+\topic{1}
+\roadmap{Which part of a degree counts geometric points, and how do we recover the remaining multiplicity?}
+{Follow a tower of subfields obtained by adjoining successive
+powers. The loss of differential rank at each step
+contributes to the length at a geometric generic point.}
+
+
+For a first reading follow the opening pair of maps through
+Sections~\ref{sec:31.1}, \ref{sec:31.2} and \ref{sec:31.4}.
+Section~\ref{sec:31.8} returns to the integral question of
+Chapter~\ref{ch:30}. The last two sections treat a lift to
+characteristic zero and descent from the algebraic closure.
+Let $k$ be perfect of characteristic $p>0$. The absolute
+Frobenius\ix{absolute Frobenius} of a scheme in characteristic
+$p$ fixes the topological space and raises local functions to
+the $p$th power. Its action on scalars is Frobenius on the
+ground field. The relative Frobenius\ix{relative Frobenius}
+is the $k$-morphism
+\[
+                   F_{X/k}:X\to X^{(p)}
+                  =X\times_{k,F_k} k .
+\]
+On affine rings it sends $a\otimes c$ to $a^p c$. If $X$
+descends to $\FF_p$, its chosen model identifies the twist
+with $X$. The resulting $k$-self-map raises coordinates in
+that model to the $p$th power and fixes scalars. For a
+smooth variety of dimension $n$ relative Frobenius is
+finite flat of degree $p^n$, as one sees on étale coordinate
+charts from the monomials with exponents less than $p$.
+
+Let $K\subset L$ be a finite extension of function fields
+over $k$. Its separable degree\ix{separable degree} is the
+number of embeddings into an algebraic closure of $K$.
+Its inseparable degree is the total degree divided by this
+number. It is a power $p^e$. Over a geometric generic point
+the fiber has the separable number of points, each of length
+$p^e$. Indeed the maximal separable subfield splits after
+base extension, and the remaining purely inseparable extension
+gives an Artin local algebra with the indicated dimension and
+residue field the algebraic closure.
+
+\begin{example}
+In the opening pair the extensions are defined by $T^p-x$
+and $T^p-T-x$ over $k(x)$. The first has a unique geometric
+root, of multiplicity $p$. The second has derivative $-1$
+and has distinct roots. Both maps extend to $\PP^1$ as
+degree $p$ maps. Thus neither degree nor pullback of the
+hyperplane class determines the two numbers separately.
+\end{example}
+
+There is a useful generalization to a dominant map of any
+relative dimension $h$. Let $L=k(X)$, $K=k(Y)$, $n=\dim Y$,
+and set $F_i=K L^{p^i}$, starting at $F_0=L$. Define
+\[
+                \rho_i=\log_p[F_i:L^{p^i}],\qquad
+                d_i=n-(\rho_{i+1}-\rho_i).
+\]
+The integers $\rho_i$ are finite since $[L:L^{p^i}]=p^{i(n+h)}$.
+We recall why a finitely generated field of transcendence
+degree $m$ over $k$ has degree $p^m$ over its subfield of
+$p$th powers. For a rational field this follows from the
+monomial basis. In a finite extension the numerator and
+denominator acquire the same finite factor, by Frobenius.
+
+\begin{proposition}\label{txt:defects}
+The integers $d_i$ are nonnegative, nonincreasing, and
+eventually zero. Every component of the geometric generic
+fiber has generic length $p^{\sum_i d_i}$.
+\end{proposition}
+\begin{proof}
+One has $F_{i+1}=K F_i^p$ and
+$[F_i:F_{i+1}]=p^{h+d_i}$. The number $n-d_i$ is the rank
+of the span of the differentials of elements of $K$ in
+$\Omega^1_{F_i/k}$. Indeed adjoining $p$-independent elements
+to $F_i^p$ contributes degree $p$ per element, and a maximal
+such list has independent differentials forming a basis.
+The rank is at most $n$. A list independent in $F_i$
+remains independent in the smaller field $F_{i+1}$
+by functoriality. For any relative transcendence basis $z$,
+\[
+       p^{ih+\sum_{s<i}d_s}=[L:F_i]\le
+                                   p^{ih}[L:K(z)] .
+\]
+This proves stabilization.
+
+The local algebra $L\otimes_K K^{1/p^i}$ has dimension
+$p^{in}$ over $L$. Its residue field $L K^{1/p^i}$ has
+degree $p^{\rho_i}$ over $L$ by applying Frobenius $i$
+times. Thus its length is $p^{in-\rho_i}$. Once $d_i=0$,
+$F_i$ is separably generated over $K$ by the differential
+criterion. The residue field is then separably generated
+over $K^{1/p^i}$. After extending to $\overline K$ each
+residue factor of a composition series becomes reduced
+and contributes one at every generic point. This proves
+the formula.
+\end{proof}
+
+\topic{2}
+\roadmap{Does the trace of a finite map count the geometric points in a fibre or the total degree?}
+{Apply the projection formula with the fundamental cycle.
+On singular spaces use a smooth alteration and keep exactly
+the classes that survive there.}
+
+
+We now take geometric cohomology, base changing to an
+algebraic closure. For a prime $\ell\ne p$, write
+$H^i_\ell(X)=H^i_{\mathrm{\acute et}}(X_{\bar k},\QQ_\ell)$.
+On smooth projective varieties these groups have Künneth
+decomposition, cycle classes, trace and Poincaré duality.
+A finite surjection $f$ of equidimensional smooth projective
+varieties satisfies
+\[
+                         f_*f^*=(\deg f)1
+\]
+by the projection formula, since the pushforward of the
+fundamental cycle counts the full field degree. This
+establishes the same cancellation rule as for a smooth
+complex projective source and target. A finite universal
+homeomorphism even induces an equivalence on small étale
+sites \cite{cor:etop}. This equivalence need not give the
+identity endomorphism on cohomology under a separate
+identification of the two varieties.
+
+The crystalline cohomology\ix{crystalline cohomology} of a
+smooth proper $X$ has coefficients in the Witt ring $W(k)$.
+After inverting $p$ we obtain a rational theory. For
+$\PP^n$ the projective bundle formula gives the powers of
+the hyperplane class as an integral basis. Thus on projective
+space the action of any endomorphism of algebraic degree $D$
+is $D^j$ in degree $2j$ in both theories. Integral crystalline
+cohomology also gives the same answer for the two maps
+in the opening example. On other varieties it can contain
+$p$-torsion, lost on passing to rational coefficients.
+
+\subsection*{Singular spaces and cancellation}
+
+Can we still cancel pullback by a surjection if the target
+is singular? Take the ground field algebraically closed. Let $R$ designate rational étale cohomology for
+$\ell\ne p$, or rational rigid cohomology\ix{rigid cohomology}
+over $W(k)[1/p]$. The latter agrees with rational crystalline
+cohomology for smooth projective varieties. We will use
+the same argument for each theory separately.
+
+A projective alteration\ix{alteration} of an integral
+projective variety $V$ is a proper dominant generically
+finite map $a:V'\to V$ with projective integral source.
+One can take $V'$ smooth by de Jong's theorem
+\cite{cor:dejong}. Define
+\[
+                P_R^i(V)=\operatorname{im}
+               \big(H_R^i(V)\longrightarrow H_R^i(V')\big)
+\]
+using such a smooth projective alteration.
+
+\begin{lemma}\label{txt:alter}
+The kernel of pullback to $V'$ consists of the classes
+killed on some projective surjection onto $V$. In
+particular $P_R$ is canonically defined as a quotient
+functor, and projective surjections act injectively on it.
+\end{lemma}
+\begin{proof}
+Given a projective surjection $W\to V$, take a component
+of $W\times_V V'$ dominating $V'$. Intersect with enough
+general hyperplanes to obtain an integral multisection,
+choosing a dominating component, and then take a smooth
+projective alteration $Z$ of it. The resulting $Z\to V'$
+is generically finite. Pullback is injective by trace,
+since both spaces are smooth projective and $R$ has
+characteristic zero coefficients. Hence a class killed
+on $W$ dies on $V'$. The reverse inclusion uses $V'$
+itself. A projective surjection pulls back to a projective
+surjection after any base change, and a dominating
+component suffices. This gives functoriality. Composing
+surjections gives the injectivity assertion.
+\end{proof}
+
+For a normal projective $Y$, count surjections from a
+common projective source with equal $P_R$-pullback and
+allow the source to vary. The finite quotient theorem
+still holds for this count. If the supremum is a finite
+integer $M$, the least quotient $q:Y\to Q$ testing equality
+has degrees
+\[
+                     \deg_{\rm sep}q=M,\qquad
+                     \deg q=M p^u\quad(u\ge0).
+\]
+This is the positive characteristic counterpart of
+Theorem~\ref{txt:uniformquot}. The proof in
+\supp{cor:perfectquot} and \supp{gen:rigalter} keeps the
+subfields themselves. For example the subfields
+$k(t)$ and $k(t^p)$ of an algebraic closure have precisely
+the same pointwise stabilizer. Counting field embeddings
+recovers the separable degree. Descent to the specified
+source asks for an actual field inclusion.
+
+If all nonconstant maps to a projective $Y$ are allowed,
+the supremum for the full action can already be computed
+using smooth projective curves as sources. In fact take
+any finite list, pass to a smooth alteration, then cut
+either to a general complete intersection curve or,
+in dimension one, take the altered curve itself. The
+curve can be chosen to meet the open on which all the maps are
+pairwise distinct. Positive intersection with each pulled-back
+ample bundle preserves nonconstancy. Only degrees one
+and two can now contribute. This also explains why the
+supremum is unchanged by using $P_R$ in place of $H_R$.
+A converse test of finiteness in terms of the image
+in an abelian variety is in \supp{cor:poscount}.
+
+\topic{3}
+\roadmap{When each added map can increase the degree, which part of the degree continues to grow?}
+{Kill all bounded inseparability by one power of Frobenius
+and count how many markings are needed to span the
+differentials. The remaining growth comes from a separable
+extension.}
+
+
+Return to surjections and assume $Y$ normal projective of
+dimension $n>0$. Keep one fixed $P_R$ throughout. Let
+$J_s$ be the maximal joint degree of Chapter~\ref{ch:7},
+or infinity if unbounded, and let $J_s^{\rm sep}$ count
+the separable degree over the first coordinate. Assume
+$J_2$ finite. The proof of Proposition~\ref{txt:jointgrowth}
+still proves eventual growth by an integer. To compute
+that integer we need to separate the two degrees.
+
+Mark $K=k(Y)$ in an algebraic closure. Let $D$ be the
+compositum of the images of the further markings allowed
+by the pullback condition, including $K$. Each such image
+together with $K$ has degree at most $J_2$ over $K$.
+Thus for a fixed power $P$ of $p$ we have
+$D^P\subset K^{\rm sep}$. For example one can take the
+largest power of $p$ at most $J_2$. Put $U=KD^P$.
+
+\begin{lemma}\label{txt:jointpure}
+The degree $\delta=[D:U]$ is finite. For each finite
+joint field $K\subseteq E\subseteq D$ its inseparable
+degree over $K$ is
+\[
+             [E:K]_{\rm insep}=
+             \frac{\dim_{D^P}(ED^P)}{\dim_{D^P}(KD^P)}.
+\]
+A list of at most $n$ markings, including the first one,
+realizes the largest possible inseparable degree $\delta$.
+\end{lemma}
+\begin{proof}
+Since $U/K$ is separable algebraic, a separating
+transcendence basis of $K/k$ gives $[U:U^P]=P^n$.
+Also $U^P\subseteq D^P\subseteq U$, so
+$[D^P:U^P]\le P^n$. Taking roots gives finiteness and
+$[D:D^P]=P^n$. An element of $D$ separable over $K$
+is generated by its $P$-th power over $K$ and hence
+belongs to $U$. The purely inseparable extension of the
+maximal separable subfield of $E/K$ is linearly disjoint
+from $U$ over that subfield. This proves the formula.
+
+If $P=1$ a single marking suffices. Otherwise the
+differentials of the translated fields span
+$\Omega^1_{D/k}$, of dimension $n$ by the $p$-basis
+calculation just made. Each contributes a space of the
+same dimension, since the markings are permuted by field
+automorphisms preserving $D$. This dimension is at least
+one. Starting with $K$, keep adding a marking that
+increases the span. At full rank $D/ED^P$ is finite
+purely inseparable with zero relative differentials, so
+is trivial. Thus we need at most $n$ markings.
+\end{proof}
+
+For the precise formula let $q_0:Y\to Q_0$ be the least
+finite $P_R$-isomorphism such that $J_\infty(Q_0)$ is
+finite. It exists by \supp{cor:twominquot}. Put
+$m=\deg_{\rm sep}q_0$ and
+$\beta=J_\infty^{\rm sep}(Q_0)$. Then
+\[
+       J_s^{\rm sep}(Y)=\beta m^{s-1},\qquad
+       J_s(Y)=\delta\beta m^{s-1}
+                \quad(s\ge n+\lfloor\log_2\beta\rfloor).
+\]
+The multiplier for the total degrees is the
+\emph{separable} degree of the quotient. Proving the
+leading constant requires simultaneous attainment of
+the two contributions. The rank in the lemma is an
+open lower bound in a parameter space of marked covers,
+by the relative Frobenius. One can impose it while
+choosing representatives that maximize the finite
+orbits. See \supp{cor:jointrankformula} for the argument
+and the sharper bound on $s$.
+
+\begin{example}
+Write $d=p^e$, $K=k(u,v^d)$ and $D=k(u,v)$. Suppose
+the allowed marked copies of $K$ are $K$ and
+$K'=k(u^d,v)$, interchanged by swapping $u,v$.
+Then $KK'=D$ and $K\cap K'=D^d$, as is seen using the
+monomials $u^iv^j$ for $0\le i,j<d$. For all $s\ge2$
+the joint degree is $d$, entirely inseparable. Three
+minimum degrees arise. Bounded joint degrees already
+hold on the target itself. Making all joint projections
+separable requires passing to the common subfield
+$D^d$, at cost $d$. Finally, making the two composites
+equal requires the invariant subfield of $D^d$ under
+the interchange, at cost $2d$. These data occur on
+normal projective rational surfaces
+(\supp{cor:jointrankgap}).
+\end{example}
+
+\subsection*{A common test and a comparison problem}
+
+Can one choose the same cover for the two theories?
+Consider the finite étale test at the end of
+Section~\ref{sec:20.2}. Take $a:Y\to A$
+with image $W$ having finite translation stabilizer in
+the abelian variety $A$. For a large $m$ prime to $p$
+there is a character of $A[m]$ which works simultaneously
+for all rational étale realizations and for rigid
+cohomology. Roots of unity are marked in each coefficient
+field after algebraic extension. On the character summand
+of the actual cover, a relation between pullbacks on
+$P_R^{\dim W+i}$ implies the relation on $P_R^i$ of the
+geometric generic fiber for every list over $W$ as in
+Section~\ref{sec:20.2}. In this statement the hypothesis and the
+conclusion use the \emph{same} $R$ (\supp{cor:simtwist}).
+
+The separate question whether two arbitrary morphisms
+have equal pullbacks independently of $R$ is difficult.
+Taking graphs on smooth projective endpoints already
+links it to cycle classes. Conversely, once arbitrary
+images and projective endpoints are permitted,
+\supp{gen:posequiv} reduces the universal comparison on
+$P_R$ to equality of the kernels of cycle class maps
+on rational cycles on every smooth projective variety,
+in both directions. This is a conjectural independence
+problem in general \cite{gen:vddb}. There is no need
+to identify $\QQ_\ell$ with the fraction field of the
+Witt vectors to state it.
+
+\topic{4}
+\roadmap{Can we tell the two opening maps apart using one class at the generic point?}
+{Try to extract successive roots of one coordinate. On
+a curve the first failed extraction measures the entire
+inseparable degree. For higher-dimensional targets replace
+the coordinate by a logarithmic symbol.}
+
+
+For a field $L$ in characteristic $p$ and $u\in L^\times$
+the flat Kummer class\ix{flat Kummer class} belongs to
+\[
+ H^1_{\rm fppf}(\operatorname{Spec}L,\mu_{p^a})
+                         =L^\times/(L^\times)^{p^a}.
+\]
+This uses a different site, since adjoining roots of units
+at this prime may require a purely inseparable extension
+\cite{srf:Kummer}. In $k(t)$ the class of $t^p$ vanishes
+at length one and survives at length two. The class of
+$t^p-t$ survives at length one, since its differential is
+nonzero. This separates the two maps using a single rational
+function with two marked boundary points.
+
+For a dominant map of curves one can read the entire
+inseparable degree this way. Take $u\in K$ with $du\ne0$.
+Let $b$ be the largest integer with $u\in L^{p^b}$.
+There is a tower
+\[
+                     k(u)\ \subset\ k(u^{1/p^b})\ \subset\ L .
+\]
+The last extension is separable since the indicated root
+has nonzero differential over the perfect constants. Also
+$K/k(u)$ is separable. Multiplicativity in finite towers
+gives $[L:K]_{\rm insep}=p^b$. The first nonzero length
+for $u$ on $L$ is consequently $b+1$.
+
+In higher dimension use a separating transcendence basis
+$u_1,\ldots,u_n$ of $K$ and the logarithmic symbol
+\[
+             d\log[u_1]\wedge\cdots\wedge d\log[u_n]
+                            \in W_a\Omega^n_{L,\log}.
+\]
+The brackets denote Teichmüller representatives of the
+pulled-back functions. Its first nonzero Witt length is
+$1+\sum_i d_i$, with the $d_i$ of
+Proposition~\ref{txt:defects}. The field theorem of
+Bloch--Gabber--Kato identifies this symbol with the Milnor
+symbol modulo $p^a$ \cite{pw:BK,pw:GL}. The divisibility
+argument for the asserted length and the recovery of the
+individual $d_i$ from lower degrees are in
+\supp{cor:wittshift} and \supp{cor:wittflag}. These are
+tests of marked rational functions. No replacement of
+proper cohomology by its value at the generic point is
+implicit in the comparison above.
+
+\begin{example}[A specialization inside one pullback fiber]
+On an affine chart of $\PP^2$ take
+$(x,y)\mapsto(x^p-t y,y^p)$. Homogenizing in degree $p$
+gives morphisms for all $t$. For $t\ne0$ the derivative
+has rank one, $y$ lies in $K L^p$, and $x^{p^2}$ lies in
+$K$. The nonzero defects are $1,1$. At $t=0$ the derivative
+has rank zero and $K=L^p$, giving the single defect $2$.
+Both maps have inseparable degree $p^2$. The reverse change
+is impossible by semicontinuity of matrix rank. For the
+complete order of possible changes on projective space
+see \supp{cor:allprofiles}.
+\end{example}
+
+\begin{example}[A double projection in characteristic two]
+Can a degree-two projection distinguish tame from wild
+ramification by pullback on proper cohomology?
+The affine equation $y^2=x^3-x$ defines a
+smooth elliptic curve after projective completion in odd
+characteristic. Projection to $x$ has degree two and four
+simple ramification points over $0,1,-1,\infty$. In
+characteristic two the displayed cubic is singular at
+$(1,0)$. To study a smooth source in that characteristic,
+take instead
+\[
+                          y^2+y=x^3.
+\]
+The derivative in $y$ is one, and the partial derivative in
+the homogenizing variable is nonzero at the sole point
+$[0:1:0]$ at infinity. Thus this is a smooth plane cubic.
+Projection to $x$ gives a separable double cover, étale
+over the affine line, with involution $y\mapsto y+1$.
+Its only ramification point lies over infinity.
+
+The degree of the different is $2g(E)-2+2\cdot2=4$ by
+Riemann--Hurwitz with the different. This time one wild
+point accounts for all four units. In both characteristics
+the pullback from $\PP^1$ on geometric rational $\ell$-adic
+cohomology, for $\ell\ne p$, sends one to one and a point
+class to twice a point class. Thus the formula for the pullback on proper cohomology
+does not record the distribution of the different. In a
+fixed characteristic, one can instead use the degree $p$
+maps of Section~\ref{sec:31.1} to see the failure of proper
+cohomology to detect even separability.
+\end{example}
+
+\topic{5}
+\roadmap{Can we determine the intermediate field of a purely inseparable composite?}
+{Draw a column for each independent direction of
+inseparability. Track the boxes added by one Frobenius
+step. Equality in all partial sums forces each intermediate
+column height and then the field itself.}
+
+
+Draw a left-justified diagram whose row lengths are
+$d_0,d_1,\ldots$. Its column heights, padded by zeros to
+length $n$ and written in decreasing order, give the
+inseparability profile\ix{inseparability profile}
+\[
+             \lambda_j=\#\{i:d_i\ge j\}\qquad(1\le j\le n).
+\]
+These are generalized Pickert exponents \cite{pw:Fliouet}.
+The examples on the plane have respective lists $(2,0)$
+and $(1,1)$. Write $h_t(\lambda)=\sum_j\min(t,\lambda_j)$.
+Counting boxes by rows gives
+\[
+         \log_p[L:K L^{p^t}]=t\operatorname{trdeg}_K L
+                                     + h_t(\lambda).
+\]
+This formula makes it possible to look for intermediate
+varieties from the data of a single composite map.
+
+Suppose $X\to Y\to Z$ gives a tower $L\supset K\supset J$
+of finite purely inseparable extensions. All three fields
+have transcendence degree $n$ over $k$. Denote the profiles
+of the first map, the second map, and the composite by
+$a,b,c$ respectively. For curves $c_1=a_1+b_1$. In higher
+dimension one needs inequalities. In dimension two, for
+example, a map of profile $(1,0)$ can be followed by
+another such map in the same coordinate or in the other
+coordinate. The outputs have profiles $(2,0)$ and $(1,1)$.
+
+\begin{theorem}\label{txt:profilefactor}
+For $1\le r\le n$ one has
+\[
+                 \sum_{j\le r}c_j\le\sum_{j\le r}(a_j+b_j)
+\]
+with equality at $r=n$. If equality holds for every $r$,
+the intermediate field is determined by the composite
+and the prescribed profiles. More precisely,
+\[
+           K=\{x\in L:x^{p^{b_j}}\in J L^{p^{c_j}}
+                                       \text{ for all }j\}.
+\]
+\end{theorem}
+\begin{proof}
+Put $K_i=J K^{p^i}$ and let $\gamma^i$ be the profile
+of $L/K_i$. These lists start at $a$ and end at $c$.
+We first check that each entry grows by at most one
+and none decreases. If $A\subset B$ are intermediate
+fields, then
+\[
+       [B L^{p^t}:B L^{p^{t+1}}]\le
+                       [A L^{p^t}:A L^{p^{t+1}}]
+\]
+by adjoining $B$ on both sides. These degrees compare
+the row lengths of the two diagrams, hence compare their
+column heights. Moreover passing from $B$ to $B^p$ adds
+one to every height, since for $t\ge1$
+\[
+               [L:B^p L^{p^t}]=p^n [L:B L^{p^{t-1}}].
+\]
+Apply this to $K_{i-1}^p\subset K_i\subset K_{i-1}$.
+
+At step $i$ the number of boxes added is
+$\log_p[K_{i-1}:K_i]=\#\{j:b_j\ge i\}$. No two of them
+lie in the same column. The most that can be put into the
+first $r$ columns over all steps is therefore
+$\sum_{j\le r}b_j$. This proves the inequalities.
+All boxes contribute to the total, giving equality for
+$r=n$.
+
+If equality holds for every $r$, each step has to use the
+leftmost available columns, so
+$\gamma^i_j=a_j+\min(i,b_j)$. At $i=b_j$, truncating
+$\gamma^i$ at height $c_j$ gives the same diagram as
+truncating $c$ at that height. Indeed the first $j$
+columns already reach that height and the later columns
+are finished. Thus $K^{p^{b_j}}\subseteq J L^{p^{c_j}}$
+by equality of the indices. Let $E$ be the field on the
+right of the claimed formula. We have $K\subseteq E$.
+
+Now redo the construction with $E$ in place of $K$.
+The diagram at step $b_j$ again agrees with $c$ through
+height $c_j$, by the defining inclusion for $E$. Column
+$j$ started at height at least $c_j-b_j=a_j$, since it
+grew at most once per step. It also started at height
+at most $a_j$ by $K\subseteq E$. Hence the profiles of
+$L/K$ and $L/E$ agree. Comparing their total degrees
+forces $K=E$ by pure inseparability.
+\end{proof}
+
+If $Y\to Z$ is finite and the varieties are normal, the
+field $K$ determines $Y$ as the normalization of $Z$ in
+$K$ and determines the first map using the given embedding.
+If a separable part is allowed, the possible fields in this
+equality case form an interval in a finite separable
+extension (\supp{cor:lrinterval}). The full criterion for
+possible triples uses the Littlewood--Richardson rule
+(\supp{cor:lrcomposition}). The situation when $\dim Y>
+\dim Z$ is treated by measuring the induced map on reduced
+generic fibers in \supp{cor:lrfibre}.
+
+\topic{6}
+\roadmap{For a general type target, what replaces the finiteness argument in characteristic zero?}
+{First test the separability of the finite Stein map.
+Then, on a surface, take exterior products of tangent
+directions. The canonical divisor forces all possible
+directions into a single line, even after passage to
+finite covers.}
+
+
+Suppose the dimension of a smooth projective target of
+general type is at least two. Fix the degree $D$ of the
+finite part of a surjection from a normal projective source.
+If $p\nmid D$ that finite part is separable. The finiteness
+theorem for separable dominant maps applies to the common
+Stein space determined by a pullback of an ample class.
+Thus for a fixed source and target each rational $\ell$-adic
+pullback fiber is finite. When $p\mid D$ there exist smooth
+projective examples with positive-dimensional families in
+a single fiber, even with ample canonical bundle on the
+target. Both claims, including the quantifiers on the
+endpoints, are proved in \supp{srf:posthreshold}.
+The examples use a purely inseparable cover by a variety
+on which a positive-dimensional connected group moves the
+map without changing its cohomology. This explains why
+separability of the finite part has geometric force.
+
+There is a finer boundary on surfaces. If \emph{both} fixed
+endpoints are smooth projective surfaces of general type,
+degree $p$ itself still gives finite fibers. For every larger
+multiple of $p$ there are pairs with ample canonical bundles
+giving positive-dimensional fibers. In degree $p$ a purely
+inseparable finite part is a quotient by a rank-one foliation.
+The two quotient maps in a factorization of Frobenius impose
+opposite restrictions on the determinants of the two
+foliations. The resulting alternatives force the competitors
+into an automorphism orbit. See \supp{srf:heightorbit}
+and \supp{srf:heightp}. These fixed-pair statements are
+compatible with unbounded finite counts when the surfaces
+vary, even in degree one (\supp{srf:posunbounded}).
+
+\subsection*{The tangent line of a surface}
+
+Even in a finite fiber the number of closed points can
+be much smaller than its length. We give a criterion
+which does not require knowing the covering map in
+advance. Take $k$ algebraically closed as above.
+
+\begin{proposition}\label{txt:tangentline}
+Let $Y$ be a smooth projective surface with Kodaira
+dimension one or two. There is at most one saturated
+line $L\subset T_Y$ having a nonzero section in some
+positive tensor power. If there is one, every surjection
+$f$ from a normal projective variety with finite Stein
+part $u:S\to Y$ satisfies
+\[
+          T_f\Mor(X,Y)=H^0(S,u^*L).
+\]
+If there is none, every such surjection is a reduced
+isolated point.
+\end{proposition}
+\begin{proof}
+An invertible sheaf $B$ has a section on a finite
+normal cover if and only if $B^a$ has a section on $Y$
+for some $a>0$. In one direction take the norm. The
+norm of a regular function on the normalization is
+integral over the base ring, so is regular by normality.
+In the other direction take a root of the section in
+a rational trivialization and normalize in its field
+of definition. The root in every local trivialization
+is integral and therefore regular.
+
+No positive power of $-K_Y$ has a section. In fact $K_Y$
+has positive intersection with an ample class since a
+positive multiple has a moving part. Two generically
+independent vectors on a common finite cover would give
+a nonzero section of the pulled back $-K_Y$ by taking
+their exterior product. The norm rules this out. The
+same argument works for each Frobenius pullback of $T_Y$.
+This proves uniqueness.
+
+Suppose that a nonzero vector occurs on some finite
+cover. In an algebraic closure of $K=k(Y)$, take the
+line it spans. The line is invariant under all field
+automorphisms over $K$ by the same exterior product
+argument applied to conjugates. The coordinate ratio
+therefore belongs to the perfect closure of $K$.
+Choose the least $a\ge0$ for which taking $p^a$th
+powers gives a rational line in $E_a=F_Y^{a*}T_Y$,
+with $F_Y$ the absolute Frobenius. Saturate to a line
+$L_a$. It is invertible because a saturated rank-one
+subsheaf of a vector bundle on a smooth surface is
+reflexive. The powered vector is a section of the
+pulled back line away from codimension two. Extend it
+by normality and take the norm to see that $L_a$ has
+a section in some power.
+
+If $a>0$, differentiating a generator in a pulled back
+frame and projecting modulo the line gives a map
+\[
+               L_a\longrightarrow
+                 (E_a/L_a)^{**}\otimes\Omega_Y^1 .
+\]
+The transition matrices of $E_a$ have zero derivative,
+and a change of generator adds a term in the line.
+The map extends across the isolated points where the
+quotient fails to be locally free. It is nonzero by
+minimality, since a function with zero differential
+belongs to $K^p$. Now use $\Omega_Y^1=T_Y\otimes\omega_Y$
+and take determinants to obtain a nonzero map
+\[
+                 L_a^2\otimes\omega_Y^{p^a-1}\to T_Y .
+\]
+Saturate its image to a line $L$. A power of $L$ has
+a section, so the saturation of its $a$th Frobenius
+pullback is $L_a$ by uniqueness. Such a line has zero
+derivative modulo itself. The contradiction gives $a=0$.
+
+All the vectors thus lie generically in $L=L_0$.
+Extending across codimension two as before and using
+the projection formula proves the equality. When all
+tangents vanish the local rings are fields by Nakayama's
+lemma.
+\end{proof}
+
+The least total degree of a cover with nonzero tangent
+is the least $a>0$ with $H^0(Y,L^a)\ne0$, by the norm
+and root argument. For separable covers take the least
+such $a$ prime to $p$. Indeed the minimal polynomial of
+a nonzero section in a rational frame is separable.
+The coefficient of $T^{b-j}$ in this monic polynomial
+of degree $b$ is a section of $L^j$. If all its nonzero
+coefficients with $j>0$ had $p\mid j$, the constant
+term would give $p\mid b$ and the derivative would
+vanish. For the converse take a root of order prime
+to $p$. This refinement can be used without a numerical
+restriction on $K_Y^2$, $p_g$ or the irregularity.
+
+\subsection*{A one-dimensional tangent space and a tower}
+
+Suppose now the line $L$ is a torsion line bundle and
+is a subbundle everywhere. Every pullback of $L$ with a
+nonzero section is trivial, since a positive power of
+that section is constant. Thus the tangent dimension of
+any surjection from a normal projective source is at
+most one. A complete local ring with residue field $k$
+and embedding dimension one is $k[[t]]$ or
+$k[[t]]/(t^j)$ with $j\ge2$. In the second case $j$ is
+the largest $N$ for which a deformation over $k[t]/(t^N)$
+can have nonzero first derivative.
+
+There is a geometric way to compute the largest such
+length as the source varies. Form the height-one quotient
+by $L$ and repeat whenever the new surface has a tangent
+line with a section of some positive power. The line
+defines a foliation by the uniqueness argument and
+$p$-closure in \supp{srf:arcsgeneraltower}. In local leaf
+coordinates the passage to the quotient replaces a
+variable by its $p$th power. If the procedure stops after
+$a$ steps, all the maps under consideration are isolated
+and the largest local length is $p^a$. For the reverse
+inequality one needs to lift the arcs, allowing finite
+covers of the source. The lifting and the requirement
+that the line be a subbundle everywhere are explained
+in \supp{srf:arcsexact}.
+
+For a surface of general type the procedure must stop.
+A $(-1)$-curve would have tangent restriction
+$\cO(2)\oplus\cO(-1)$ on $\PP^1$ by the normal sequence.
+It admits no trivial line subbundle, since a section
+of $\cO(2)$ has zeros. Thus the surface is minimal.
+For a quotient $\pi:Y\to Y_1$ the canonical bundle
+formula gives
+$\pi^*\omega_{Y_1}=\omega_Y\otimes L^{1-p}$.
+Consequently $K_{Y_1}^2=K_Y^2/p$. The surfaces reached
+are smooth with the same Kodaira dimension and the
+successive lines are again torsion subbundles, by the
+cited argument. Hence $a\le v_p(K_Y^2)$.
+
+\topic{7}
+\roadmap{How can a pullback fibre grow when its points are isolated?}
+{Count quadratic equations to bound the length from
+below. Separately solve Artin--Schreier equations to count
+distinct reduced maps. In a family the count can jump on
+a union of linear subspaces.}
+
+
+Recall the finite scheme $N_f$ of
+Proposition~\ref{txt:squarezero}. Its equations and proof
+make sense in the present characteristic as well. In
+characteristic two, if all tangent vectors are generically
+in one line, the products of their values give no mixed
+terms. The coordinate ring is exactly
+\[
+                 k[z_1,\ldots,z_h]/(z_1^2,\ldots,z_h^2).
+\]
+For other primes the number of independent quadratic
+equations can still be bounded. Fix a smooth projective
+target $Y$ of dimension $n$, and let $D$ be the
+finite Stein degree of a surjection with normal projective
+source. These quadrics are the coordinates of the square
+of the universal derivation in
+\[
+       \operatorname{Hom}_X(f^*\operatorname{Sym}^2
+                         \Omega_Y^1,\cO_X).
+\]
+This space has dimension at most $C_Y D$. To see this,
+embed the dual bundle on $Y$ in a fixed sum of copies
+of a very ample line bundle $B$. On the finite part the
+complete system of $u^*B$ has nondegenerate image of
+degree at most $DB^n$. A nondegenerate variety has degree
+at least its codimension plus one, so
+$h^0(S,u^*B)\le DB^n+n$.
+
+Write $h=\dim T_f\Mor(X,Y)$. Imposing a quadric on a
+graded algebra multiplies its Hilbert series evaluated
+at any $0<t<1$ by at least $1-t^2$, by the multiplication
+sequence. Therefore
+\[
+                   \operatorname{length}N_f
+                    \ \ge\ (1-t)^{-h}(1-t^2)^{C_YD}.
+\]
+If $h\ge cD$ choose $t>0$ sufficiently small, independently
+of $D$. The logarithm of the right side is bounded below
+by a positive constant times $D$. Thus the length grows
+at least exponentially along any such sequence. This can
+occur at isolated separable maps to a fixed smooth target
+of general type with ample canonical bundle, in every
+dimension at least two (\supp{cor:exponential}).
+In a surface example in characteristic two the entire
+identity component of the automorphism scheme is
+$\alpha_2^h$, where $\alpha_2$ is the kernel of Frobenius
+on the additive group and $h$ can be arbitrarily large
+(\supp{cor:raygroup}). The geometric point count of that
+component is one.
+
+An upper estimate for the whole local ring needs a
+further idea. Suppose that a power of the polarization
+has fixed pullback on all Artin deformations at an
+isolated map. Use this power for the embedding. All lifts
+then give tuples of sections of the same line bundle
+up to scalar. There are $O(D)$ coordinates and the
+equations of the target have fixed degree. The same
+B\'ezout argument as in Theorem~\ref{txt:slicemaps}
+bounds the length by $C^D$. For a version in which
+a translation on an abelian variety can vary, see
+\supp{cor:upperfull}. In particular for the fixed
+targets of \supp{cor:matchexp} the largest isolated
+length at degree $D$ lies between $c^D$ and $C^D$,
+where $1<c\le C$, for all sufficiently large $D$.
+
+Two useful generalizations keep track of the full
+scheme. If the finite Stein space is Frobenius split,
+the higher cohomology of every ample bundle vanishes.
+Indeed it injects into that of each successive
+Frobenius power, where Serre vanishing eventually
+applies. This supplies the auxiliary sections for an
+exponential upper bound on the sum of generic lengths
+(\supp{gen:exppsplit}). If instead the normal target
+maps generically finitely onto its image in an abelian
+variety, the same upper bound holds for every normal
+projective source, including inseparable maps
+(\supp{gen:exppbir}). Positive-dimensional components
+are allowed. A fixed ruled target even permits
+exponentially many distinct reduced isolated points
+at every large degree in every characteristic $p>0$
+(\supp{cor:ruledsharp}).
+
+There is also a different source of growth, with no
+infinitesimal directions at all. We describe the
+calculation behind \supp{cor:minwildthm}. On the
+targets constructed there, a choice of one map with
+finite Stein field $L$ reduces comparison with other
+maps to solving Artin--Schreier equations. Write
+$\wp(u)=u^p-u$. There is a rational function $x$ on
+the target such that the classes $c x$ in
+$k(Y)/\wp(k(Y))$ depend injectively on $c\in k$.
+A parameter $b\in k$ is allowed precisely when
+\[
+                   (b^{1/P}+b^P)x\in\wp(L),
+                  \qquad P=p^r .
+\]
+There are $p$ choices for each allowed $b$. Here $r$
+is fixed with $(p-1)P/p\ge2$. The geometric argument
+identifying all maps with these choices uses two
+successive sets of point blowups and a purely inseparable
+cover. We give the remaining field argument.
+
+The allowed coefficients $c$ with $cx\in\wp(L)$
+form a vector space over $\FF_p$. If $a$ independent
+coefficients are allowed, $L$ contains a Galois extension
+of degree $p^a$. Indeed choose roots of the $a$ equations.
+The Galois group of the field they generate acts by
+translations in $\FF_p^a$. A proper subgroup is annihilated
+by a nonzero linear functional. The same combination of the
+roots would belong to $k(Y)$, contrary to independence
+of the classes. Thus $a\le v_p([L:k(Y)]_{\rm sep})$.
+The additive map $b\mapsto b^{1/P}+b^P$ takes each value
+$P^2$ times. Raising to the $P$th power gives an equation
+of degree $P^2$ with derivative one.
+
+Consequently the maximum number of points at total degree
+$D$ is exactly
+\[
+                           pP^2 p^{v_p(D)} .
+\]
+For attainment choose $v_p(D)$ independent classes and
+then adjoin a root of a uniformizer of the remaining order
+prime to $p$. The normalization gives the required source.
+All points are reduced by \supp{cor:wildrigidity}.
+Changing the height of the purely inseparable cover of the
+target can delay this growth until the inseparable degree
+of the map reaches a prescribed power of $p$
+(\supp{srf:wildthreshold}).
+
+\subsection*{A family in which the kernel changes}
+
+Finally, consider the group of cohomologically trivial
+automorphisms in a family. For the smooth projective
+family with ample canonical bundle constructed in
+\supp{gen:wildkerneljumps}, the parameter is a polynomial
+\[
+              L(z)=z^{q^{m-1}}+\sum_{i=0}^{m-2}a_i z^{q^i},
+             \qquad a_0\ne0,\quad q=p^e,\quad e,m\ge2 .
+\]
+This $L$ is a polynomial, unrelated to the relative
+tangent line. There is a fixed $2m$-dimensional
+$\FF_q$-space $W\subset k$ and the group on a geometric
+fiber has order $p\,|\ker L\cap W|$.
+For $0\le j\le m-1$ the condition that the order be at least
+$p q^j$ amounts to vanishing on some $j$-dimensional subspace
+of $W$. For such a subspace with basis $b_1,\ldots,b_j$,
+the equations $L(b_i)=0$ have independent linear parts.
+A linear combination of the first $j$ powers
+$z,z^q,\ldots,z^{q^{j-1}}$ vanishing on the basis
+would vanish at $q^j$ points, more than its degree.
+Hence the jump set is a finite union of linear sections
+of codimension $j$ in this parameter space.
+
+In this example the Kodaira--Spencer map is injective.
+The whole family has a fixed smooth source mapping to
+each member, and pullback to that source kills the image
+of the Kodaira--Spencer map. The relative kernel is finite
+and nonflat (\supp{gen:wildkerneldeform}). On the locus
+of largest order there can even be nonisomorphic groups
+with identical optimal counts in every degree
+(\supp{gen:wildkernthm}). This distinction between a
+group and its cardinality persists after keeping all the
+joint degrees of Chapter~\ref{ch:7}.
+
+\topic{8}
+\roadmap{How much inseparability is forced by a congruence of integral graph classes?}
+{A dividing line bundle lifts the Abel map through
+multiplication on the Jacobian. Split the isogeny into its
+étale and connected parts. The latter leads to a test of
+Frobenius on a finite group scheme.}
+
+
+Let $C$ be a smooth connected projective curve of genus
+$g\ge1$ over an algebraically closed field $k$ of
+characteristic $p>0$. Fix $o\in C(k)$ and let
+$i:C\to J$ be the Abel map based at $o$. Put $f$ equal to
+the $p$-rank of $J$, so that $J[p](k)$ has $p^f$ points.
+In characteristic zero the least degree in Exercise~30.5
+at modulus $p^a$ is $p^{2ag}$. Here the kernel of
+multiplication by $p^a$ still has order $p^{2ag}$, but
+some of this order may be invisible on a smooth curve.
+Write
+\[
+   h_a=\min\{r\ge0:\ F^r\text{ kills }J[p^a]^0\}.
+\]
+Here $F^r:J\to J^{(p^r)}$ is iterated relative Frobenius
+and the superscript $0$ denotes the identity component as
+a group scheme.
+
+\begin{theorem}\label{txt:pheight}
+For finite covers $b:D\to C$ from a smooth connected curve
+with
+\[
+     [\Gamma_b]-[D\times\{o\}]
+                   \in p^a\operatorname{Pic}(D\times C),
+\]
+the least degree is $p^{af+h_a}$. A single cover with
+separable degree $p^{af}$ and inseparable degree $p^{h_a}$
+realizes it, and every such $b$ factors through that cover.
+\end{theorem}
+\begin{proof}
+We give the reduction to isogenies. The group scheme details
+are in \supp{ch:mindeg}. Restrict a dividing line bundle
+to the slices $\{z\}\times C$. This gives a lift of $ib$
+through $[p^a]$. Conversely the lift gives the division
+by means of the normalized Poincaré bundle, up to a line
+bundle from $D$ of degree $\deg b$. This last bundle is
+divisible once $p^a$ divides $\deg b$.
+
+Quotient $J$ first by the reduced kernel of $[p^a]$, then
+by its remaining connected kernel. To lift $i$ we have
+to undo these operations in reverse order. The connected
+part requires an inverse Frobenius twist of $C$. By the
+universal property of the Jacobian, lifting $iF^r$ through
+the second isogeny is equivalent to lifting the corresponding
+Frobenius of the Jacobian. This is possible precisely when
+the relative Frobenius on the intermediate abelian variety
+kills its connected kernel, which is isomorphic to
+$J[p^a]^0$. Thus the least $r$ is $h_a$.
+
+The remaining étale isogeny pulls back to a connected
+cover. Otherwise the map of Jacobians obtained at the
+preceding step, which is purely inseparable, would factor
+through a nontrivial étale isogeny. The resulting curve is
+the normalization of the reduced inverse image of $i(C)$
+under $[p^a]$. The universal property of normalization gives
+the factorization. Finally $h_a\ge a$ since $[p^r]$ factors
+through $F^r$ and the connected kernel has exponent $p^a$.
+This checks the remaining line bundle.
+\end{proof}
+
+Here are three ways to use this formula.
+\begin{enumerate}
+\item At level one take the nilpotent part of Frobenius
+on $H^1(C,\cO_C)$. Write $\nu$ for its nilpotency index,
+using zero for a zero space. Then $h_1=1+\nu$. For an
+ordinary curve $h_a=a$ at every level. In genus one the
+ordinary and supersingular answers both have degree
+$p^{2a}$. Their separable degrees are $p^a$ and $1$.
+\item The asymptotic rate is visible in a rational invariant.
+If $\lambda$ is the smallest positive Newton slope of the
+Jacobian then $h_a=a/\lambda+O(1)$. In fact the error is
+eventually periodic. On the contravariant Dieudonné module
+$M$ of the connected part, $h_a$ is the first $r$ with
+$F^r M\subseteq p^a M$. After inverting $p$ the iteration
+on a slope block has a fixed rate. The argument of
+\supp{ch:period} keeps enough Witt coordinates to detect
+when the integral lattice changes the answer.
+\item The period need not be bounded even at fixed $p$
+and fixed genus. In genus two take $A=E^2$ with $E$
+supersingular and $p^2$-power Frobenius $[-p]$. A line $H$
+in the Frobenius kernel gives a quotient $B=A/H$. If $H$
+has degree $d\ge2$ over $\FF_{p^2}$ in the parameter line,
+$B$ can be realized as a Jacobian. At level $a$,
+$F^{2a}$ kills $B[p^a]$ exactly when $H$ is fixed by the
+$p^{2a}$-power map. One more Frobenius always kills it.
+Thus $h_a-2a$ is zero at the multiples of $d$ and one
+elsewhere. See \supp{ch:genusperiod} for the polarization
+and the argument in characteristic two.
+\end{enumerate}
+
+For $d=3$ the first four exponents $h_a$ are $3,5,6,9$.
+For $d=4$ they are $3,5,7,8$. Both Jacobians have only
+the slope $1/2$. The integral test distinguishes them
+before we try to recover the curve from a polarization.
+
+\topic{9}
+\roadmap{If two morphisms agree on cohomology on the special fibre, must they do so on the generic fibre?}
+{Use smooth proper base change for morphisms already
+defined over the valuation ring. Then compare the degrees
+of self-maps on the two fibres to see why the extension
+hypothesis matters.}
+
+
+Let $\mathcal X,\mathcal Y$ be smooth proper schemes over
+a strictly henselian discrete valuation ring of mixed
+characteristic $(0,p)$. Fix a geometric generic point
+and a specialization to the geometric closed point.
+For $\ell\ne p$, smooth proper base change identifies
+the two geometric $\ell$-adic cohomology groups of each
+family \cite{t:etdescent}. Every morphism over the ring
+gives a commuting square of these identifications.
+Consequently equal actions of two actual extensions can
+be checked on either geometric fiber. This is a statement
+about maps already defined over the ring.
+
+For good reduction over the ring of integers of a finite
+extension $K_0$ of $\QQ_p$, a different comparison is
+available. The crystalline comparison theorem identifies
+the crystalline periods of
+$H^i_{\mathrm{\acute et}}(X_{\overline K_0},\QQ_p)$
+with rational crystalline cohomology of the special fiber
+over the fraction field of its Witt ring. After extension
+to $K_0$ one also has the filtration from generic de Rham
+cohomology. This theorem is functorial. Comparing integral
+lattices requires more structure, particularly in the
+presence of torsion \cite{t:BMS}. A morphism of filtered
+cohomology spaces still faces the graph realization problem.
+
+\begin{example}[A map that cannot lift]
+Choose $d\ge4$ prime to $p$. The Fermat curve
+$x^d+y^d+z^d=0$ over $\ZZ_p$ is smooth proper of genus
+$(d-1)(d-2)/2$. Its special fiber has a degree $p$
+self-map by coordinate Frobenius. If the map lifted, even
+after finite extension of the discrete valuation ring, it
+would have degree $p$ on the generic fiber by constancy of
+the degree of a pulled-back ample line bundle. A separable
+self-map of a smooth curve of genus at least two has degree
+one by Riemann--Hurwitz. In characteristic zero all
+nonconstant curve maps are separable. This contradiction
+rules out the lift.
+\end{example}
+
+\topic{10}
+\roadmap{When is a geometrically realized pullback induced by a map over the ground field?}
+{Calculate the Galois action on the set of maps with that
+pullback. Descent asks for a fixed point. A conic gives
+an explicit obstruction even when the cohomological data
+are invariant.}
+
+
+Return to a perfect field $k$ of characteristic $p$ and its
+absolute Galois group $G_k$. For maps over $\bar k$ the
+pullback assignment satisfies the equivariance relation
+\[
+         (\sigma f)^*=\rho_X(\sigma)\,f^*\,\rho_Y(\sigma)^{-1}.
+\]
+If an action is $G_k$-invariant its geometric realization
+set is a $G_k$-set. A map in it descends to $k$ precisely
+when it is fixed, by descent of morphisms \cite{t:etdescent}.
+Indeed a map between finite type varieties descends first
+to a finite extension. After a finite Galois enlargement
+the fixed-point assertion is the equalizer condition for
+faithfully flat descent.\ix{Galois descent}
+In particular a unique geometric realization descends.
+
+\begin{example}
+Suppose $p$ is odd and take the perfect closure $k$ of
+$\FF_p(t)$. For a nonsquare $a\in\FF_p^\times$ consider
+the conic $C$ given by $u^2-av^2=t w^2$. The $t$-adic
+valuation has group $\ZZ[1/p]$ and residue field $\FF_p$.
+If $u,v$ are not both zero, the valuation of $u^2-av^2$
+is $2\min(v_t(u),v_t(v))$ because equal valuations cannot
+give cancellation of the leading residues. When $w\ne0$
+the other side has valuation in $1+2\ZZ[1/p]$, disjoint
+from $2\ZZ[1/p]$. The case $w=0$ is impossible as well.
+Thus $C(k)$ is empty. Geometrically $C$ is a projective
+line, and all isomorphisms from $\PP^1$ to $C$ induce
+the same, Galois-invariant cohomological action. A map
+over $k$ would give a $k$-point on evaluation at zero.
+\end{example}
+
+
+
+\begin{problems}
+\item\worked{31.1} On $k(s,t)$ compute the defect sequences for the
+subfields $k(s^{p^2},t)$ and $k(s^p,t^p)$.
+\item\label{problem:31.2} Check that $1+\epsilon v$ is a $p$th power in
+$L[\epsilon]/(\epsilon^2)$ exactly when $v=0$. What
+happens for $\ell$th powers with $\ell\ne p$?
+\item\label{problem:31.3} For a finite map of smooth projective curves of
+total degree $D$, explain how a top trace and a single
+separating function determine the separable degree. Why
+does the valuation $v_p(D)$ alone fail?
+\item\label{problem:31.4} Over a finite field suppose an invariant action
+has exactly three geometric realizing maps. Which degrees
+of field extension can be necessary to obtain one map?
+\item\label{problem:31.5} Use the square of the universal derivation for the
+identity on $\PP^1$ to compute the length of $N_f$ in
+characteristic two. Compare with Chapter~\ref{ch:17}.
+\item\label{problem:31.6} For $p=2$, $P=4$ in the Artin--Schreier count,
+compute the maxima at degrees $1,6,8,9$. Explain why
+the Galois extensions needed for attainment are separable.
+\item\label{problem:31.7} Show that vanishing of the displayed polynomial $L$
+on an entire $m$-dimensional $\FF_q$-space is impossible.
+Construct a monic polynomial of its form vanishing on a
+prescribed $(m-1)$-dimensional subspace by induction.
+
+\item\label{problem:31.8} In Lemma~\ref{txt:jointpure} take $D=k(x_1,\ldots,x_n)$,
+$P=p$, and the $n$ fields $D^p(x_i)$. Compute the
+inseparable degree for any subset containing the first.
+How many fields are needed to reach the maximum in
+this field calculation?
+
+\end{problems}
+\hint{4}{Consider the cycle decomposition of arithmetic
+Frobenius on the three maps. A cycle of length two leaves
+a fixed point.}
+\reading{For generic logarithmic tests compare
+\cite{pw:MSS,pw:BK}. The positive-characteristic chapters
+of the Supplement include a comparison of realizations in
+\supp{gen:posequiv}, counting with arbitrary images in
+\supp{cor:poscount}, and a family of self-maps in
+\supp{srf:allself}.}

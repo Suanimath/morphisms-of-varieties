@@ -1,0 +1,1147 @@
+\section{Higher order deformations on finite covers of a surface}
+\label{srf:arcssection}
+\roadmap{How much of the completed local ring of a surjection can one read
+from a line in the tangent bundle of the target surface?}{Keep the target of positive Kodaira dimension fixed and first pass
+to the finite Stein part of the map. When the distinguished tangent
+line has Iitaka dimension zero, the deformation problem has at most
+one parameter. We measure its possible nilpotence by the length of
+a truncated arc with nonzero first derivative.}
+
+Throughout this chapter $Y$ is a smooth projective integral surface
+over an algebraically closed field $k$ of characteristic $p>0$, with
+$\kappa(Y)>0$. Consider all surjections to $Y$ from normal integral
+projective varieties. We study the completed local ring of the
+morphism scheme at each surjection. The same ring occurs in its
+pullback fibre, since the test is constant on connected components.
+By the proof of Lemma~\ref{cor:negformal} all Artin deformations
+descend uniquely through the fixed Stein contraction. We therefore
+write the map as a finite surjection $f:S\to Y$ with $S$ normal.
+Its degree and inseparable degree are unrestricted.
+
+By Theorem~\ref{cor:surftangent} we need only consider the case of a
+saturated line $L\subset T_Y$ effective up to a power. Put
+\[
+ Q=(T_Y/L)^{**}=\omega_Y^{-1}\otimes L^{-1},\qquad
+ 0\longrightarrow L\longrightarrow T_Y\longrightarrow
+                    \mathcal I_Z Q\longrightarrow0 ,
+\]
+where $Z$ is finite, possibly empty. If $\kappa(L)=0$, the tangent
+dimension is at most one. The completed ring is then $k$, $k[[t]]$,
+or $k[t]/(t^l)$ for some $l\ge2$. Write $R_N=k[t]/(t^N)$.
+In the last case $l$ is the largest $N$ admitting a deformation
+over $R_N$ with nonzero first derivative. In the middle case there
+are such deformations for all $N$. This follows by presenting the
+complete local ring as a quotient of a power series ring in one
+variable. Thus bounds for these truncated arcs control the entire
+local length at an isolated point. Bounds for all such arcs also
+exclude positive-dimensional branches.
+
+\subsection{What the tangent line alone does not imply}
+One might try to observe the line by a morphism to an abelian
+variety or by a configuration of negative curves. We first
+construct a fibration in which both sources of information are too
+small, even though the line has positive Iitaka dimension.
+
+\begin{example}\label{srf:arcsexample}
+In every positive characteristic there exists a smooth projective
+surface with $\kappa(Y)=\kappa(L)=1$ for which the ampleness
+condition \eqref{cor:relnegample} fails for every choice of the
+data. In fact $L$ is a subbundle, there are no negative curves,
+and every map to an abelian variety contracts a curve.
+\end{example}
+\begin{proof}
+Let $E$ be a supersingular elliptic curve and let $B=E/\alpha_p$,
+using the kernel of relative Frobenius. On affine opens of $B$
+the torsor has equations
+\[
+ v_i^p=h_i,\qquad v_i=v_j+c_{ij},\qquad h_i=h_j+c_{ij}^p .
+\]
+Indeed use the flat exact sequence for Frobenius on $\mathbf G_a$
+and the vanishing of the first cohomology of the structure sheaf on
+affines. The differentials $dh_i$ are nowhere zero by smoothness of
+$E$.
+
+Choose $d$ with $(p-1)d>2$. On $P=\mathbb P^1\times B$ use
+the two charts
+\[
+ u_i^p=x^{pd-1}-h_i,\qquad z=x^{-1},\qquad
+ t_i=z^d u_i,\qquad t_i^p=z-z^{pd}h_i .
+\]
+Glue by $u_i=u_j-c_{ij}$ and $t_i=t_j-z^dc_{ij}$. This gives a
+finite flat radicial cover $\pi:Y\to P$ of degree $p$. The surface
+$Y$ is smooth by $dh_i\ne0$ on the first chart and by differentiation
+in $z$ on the second. It is integral since it is smooth and
+universally homeomorphic to $P$. For
+$H=\operatorname{pr}_1^*\mathcal O_{\mathbb P^1}(d)$ the charts give
+\[
+ 0\longrightarrow\pi^*H^{-p}\longrightarrow\pi^*\Omega_P^1
+ \longrightarrow\Omega_Y^1\longrightarrow\pi^*H^{-1}
+ \longrightarrow0 .
+\]
+Indeed the differentials of the two right hand sides in the
+equations differ by the factor $z^{pd}$, and the relative
+differentials of $t_i,u_i$ differ by $z^d$. Consequently
+\[
+ \omega_Y=\pi^*\operatorname{pr}_1^*
+         \mathcal O_{\mathbb P^1}((p-1)d-2),\qquad
+ L=T_{Y/P}=\pi^*H .
+\]
+The last line is a subbundle, locally spanned by the derivation in
+$u_i$ or $t_i$. Both displayed bundles have Iitaka dimension one.
+
+On $P$ the numerical class of any integral curve is a nonnegative
+combination of the two fibre classes, by the projective bundle
+formula and intersection with the fibres. Each integral curve on
+$Y$ is a positive rational multiple of the pullback of its image
+as a divisor. Thus its square is nonnegative. Every geometric
+fibre over $B$ has rational normalization, as seen from
+$x=s^p$ and $u_i=s^{pd-1}-h_i(b)^{1/p}$. Every morphism to an
+abelian variety contracts it. This proves the claim about
+\eqref{cor:relnegample}.
+
+The example also has a description by a contracted product, for
+which see \cite[Definition~1.8 and Section~2]{srf:arcsfong}. Complete
+$y^p=x^{pd-1}$ using the chart $(z^d y)^p=z$. On the product of
+this curve with $E$ take the diagonal $\alpha_p$-action by addition
+in $y$ and in $v_i$. The invariant $u_i=y-v_i$ gives precisely
+the displayed equations by torsor descent. Translation on $E$
+commutes with the action and induces translations on $B$ through
+the quotient. Every surjection to $Y$ therefore moves in a
+positive-dimensional family. The example rules out automatic
+ampleness in Theorem~\ref{cor:upperfull} and leaves open the
+question of bounds at isolated points in this generality.
+\end{proof}
+
+\section{Descent transverse to the line}
+\roadmap{Can passage to a finite cover create a deformation transverse to
+the distinguished tangent line?}{On a big smooth open we show that the transverse line acquires no
+sections and that a torsor under it cannot become trivial on a
+finite cover. The inseparable case uses a differential of the first
+Frobenius power that descends. We then test the remaining tangent
+direction against functions and morphisms to abelian varieties.}
+
+A big open subset of a surface will mean one with finite
+complement. The next statement holds for every
+$\kappa(L)\ge0$.
+
+\begin{lemma}\label{srf:arcstransverse}
+For every big open $U\subseteq Y$ and every finite surjection
+$w:V\to U$ from a normal integral scheme one has
+\[
+ H^0(V,w^*Q)=0,\qquad
+ H^1(U,Q)\longrightarrow H^1(V,w^*Q)\quad\text{injective}.
+\]
+In particular, a torsor under $Q$ trivialized by such a cover
+has a unique section downstairs.
+\end{lemma}
+\begin{proof}
+Extend $w$ by normalization of $Y$ in $k(V)$. The missing sets
+on both sides have codimension at least two. A nonzero section
+of the pulled back line would extend and give by norm an effective
+positive power of $Q$, impossible since $K_Y$ has positive degree
+against an ample class and $L$ has nonnegative degree.
+We also have, for every $q=p^e>1$,
+\[
+                  H^0(U,\Omega_U^1\otimes Q^q)=0 .
+\]
+Indeed a section extends to $Y$ and by
+$\Omega_Y^1\simeq T_Y\otimes\omega_Y$ gives a homomorphism
+$\omega_Y^{q-1}\otimes L^q\to T_Y$. If nonzero its saturated
+image must be $L$ by Theorem~\ref{cor:surftangent}, since the
+domain is effective up to a power. The resulting section of
+$(\omega_Y\otimes L)^{1-q}$ is impossible by the same degree test.
+
+Suppose a $Q$-torsor acquires a section on $V$. All conjugates
+of the section agree on a common finite normal cover, since their
+differences are sections of the pulled back line. Thus in affine
+linear coordinates on a finite trivializing cover the generic
+coordinates $c_i$ of the section lie in the perfect closure
+of $K=k(Y)$. Take the least $q=p^e$ such that all $c_i^q$ lie
+in $K$. They are regular on the corresponding opens by integrality
+and normality. If $q>1$, apply the differential over $k$ after
+raising the transition equations $c_j=a_{ji}c_i+b_{ji}$ to the
+$q$-th power. The $d(c_i^q)$ glue to a section of
+$\Omega_U^1\otimes Q^q$. Some differential is nonzero by minimality
+of $q$, since the kernel of $d:K\to\Omega^1_{K/k}$ is $K^p$.
+This contradiction gives $q=1$, so the section descends.
+\end{proof}
+
+\begin{corollary}\label{srf:arcskernel}
+Using the natural injection $H^1(Y,L)\hookrightarrow H^1(Y,T_Y)$,
+one has
+\[
+ \begin{split}
+ &\ker\bigl[H^1(Y,T_Y)\longrightarrow H^1(S,f^*T_Y)\bigr]\\
+ &\hspace{18mm}=\ker\bigl[H^1(Y,L)\longrightarrow H^1(S,f^*L)\bigr].
+ \end{split}
+\]
+If $\kappa(L)=0$, $H^0(Y,L)\ne0$ and the right hand kernel
+vanishes, postcomposition gives an isomorphism
+\begin{equation}\label{srf:arcsaut}
+   \widehat{\operatorname{Aut}}(Y)_1
+       \ \xrightarrow{\ \sim\ }\
+   \widehat{\operatorname{Hom}}(S,Y)_f .
+\end{equation}
+In particular $H^1(Y,L)=0$ suffices simultaneously on all
+covers under these assumptions. For general type $Y$, this
+gives a fixed finite length independent of the cover.
+\end{corollary}
+\begin{proof}
+The map $f$ is faithfully flat by miracle flatness, since a
+normal surface is Cohen--Macaulay and $Y$ is smooth. The maps
+from $H^1$ of the line to $H^1$ of the tangent bundle on both
+surfaces are injective by the $H^0$ vanishing in
+Lemma~\ref{srf:arcstransverse}. Represent a class killed on $S$
+by a $T_Y$-valued cocycle. A trivialization upstairs consists
+of local sections of $f^*T_Y$ whose differences are the pulled
+back cocycle. Project them to $f^*Q$. They trivialize the
+projected torsor and are the pullbacks of a unique such
+trivialization on $Y$ by the lemma. Membership in
+$\mathcal I_Z Q$ descends by faithful flatness. Thus after
+refining the opens we may lift the projected trivialization
+to local sections of $T_Y$. Subtraction leaves an $L$-valued
+cocycle trivialized in $f^*L$, as claimed.
+
+For \eqref{srf:arcsaut} use induction over small extensions
+of local Artin rings with kernel $J$ annihilated by the maximal
+ideal. A deformation of the identity already constructed at
+the preceding step has local lifts by smoothness of $Y$.
+Their differences define the obstruction in $H^1(Y,T_Y)\otimes J$.
+An actual lift on $S$ kills this class on pullback, so the
+class vanishes by the kernel equality. The set of global lifts
+is then a torsor under $H^0(Y,T_Y)\otimes J$. Pullback on
+tangent spaces is an isomorphism, since the two spaces have
+dimension one and contain the same nonzero field, by
+Theorems~\ref{cor:linethreshold} and~\ref{cor:surftangent}.
+There is a unique lift giving the prescribed deformation on $S$.
+An endomorphism over an Artin ring reducing to the identity
+is invertible, as follows by the filtration by powers of the
+maximal ideal on the structure sheaf. Finally, the identity
+is isolated for general type by Theorem~\ref{srf:possep}
+applied to automorphisms in its connected component.
+\end{proof}
+
+\subsection{Descent from functions and abelian varieties}
+A function supported on negative curves can change only by a
+scalar, and a map to an abelian variety only by translation. These
+observations give two tests. A nonzero differential detects each
+infinitesimal displacement immediately, whereas a finite extension
+of the field of observations can detect it only after higher powers
+of the parameter.
+
+Let $K=k(Y)$. Choose finitely many maps $a:Y\to A$ to abelian
+varieties and finitely many functions $r\in K^\times$ whose
+divisors are supported on negative curves. Let $M\subseteq K$
+be the field generated over $k$ by these functions and the
+pullbacks of $k(a(Y))$ for all the chosen maps. We allow either
+list to be empty.
+
+\begin{theorem}\label{srf:arcsobserved}
+The following statements hold for this fixed choice of data.
+\begin{enumerate}
+\item If one of $da$ or $dr$ is nonzero on the generic line
+$L_K$, then \eqref{srf:arcsaut} holds for every $f$. This
+requires no cohomology vanishing for $L$.
+\item Suppose $\kappa(L)=0$ and $[K:M]<\infty$. There is a
+bound independent of the source and degree for the local
+length at every isolated surjection. In particular this applies
+if the Albanese morphism is generically finite onto its image,
+even if it is inseparable.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For any deformation $g:S_R\to Y$ over a local Artin $k$-algebra
+with residue field $k$, we have
+\begin{equation}\label{srf:arcsvalues}
+         ag=af+b_R,\qquad g^*r=\lambda_R f^*r
+\end{equation}
+with $b_R\in A(R)$ and $\lambda_R\in R^\times$, depending on
+the datum. Indeed the difference of the two maps to $A$ lands
+in an affine neighbourhood of the identity, and
+$H^0(S_R,\mathcal O)=R$. For $r$, use Lemma~\ref{cor:negformal}
+on each component of its divisor. Equality of the effective
+Cartier pullbacks makes the ratio a global unit.
+
+For (1) work again by induction across a small extension with
+kernel $J$. Choose local lifts on $Y$ of the preceding deformation
+of the identity. On the inverse images of the opens subtract
+their composites with $f$ from the given lift. The differences
+$c_i$ are local sections of $f^*T_Y\otimes J$, and their
+projections to $f^*Q\otimes J$ descend by
+Lemma~\ref{srf:arcstransverse} applied to the projected
+difference cocycle. At the generic point $da(c_i)$ or $dr(c_i)$
+also has coefficients in $K\otimes J$, since both the chosen
+local lifts and the values in \eqref{srf:arcsvalues} have
+coefficients downstairs. For a map to $A$ one may take a
+local frame of the tangent bundle at the generic image.
+The projection to $Q$ together with this differential is
+injective on $T_{Y,K}$. Hence the $c_i$ have coefficients in
+$K\otimes J$ and descend as regular sections by integrality
+and normality. Adding them to the local lifts gives a global
+lift. Gluing and uniqueness follow by faithful flatness.
+This proves (1).
+
+For (2) fix a power $q=p^e$, possibly $1$, such that $M K^q/M$
+is separable. Choose an algebraic closure of $K$ containing the
+marked field $k(S)$. For a deformation over $R_N$,
+\eqref{srf:arcsvalues} gives
+\[
+          g^*M\subseteq K\otimes_k R_N\subseteq k(S)\otimes_k R_N .
+\]
+For functions on $a(Y)$ one can first lift a regular germ at
+its generic point to an ambient germ on $A$ and apply translation
+there. Denominators with nonzero residue are units at the
+generic point. By the uniqueness of lifting a simple root over
+a nilpotent ideal, $g^*K^q$ also lies in $K\otimes_k R_N$.
+Comparing the coefficients of $q$-th powers now gives
+\[
+ [t^j]g^*x\in k(S)\cap K^{1/q}
+        \qquad(x\in K,\ 0\le j<\lceil N/q\rceil).
+\]
+These coefficients give a deformation of the fixed relative
+Frobenius map $F:Y^{(1/q)}\to Y$ over $R_{\lceil N/q\rceil}$.
+More precisely, on any affine open of $Y$ the coefficients for
+regular functions are regular on its inverse image in $S$.
+They are integral over the original ring, hence regular on
+the normalization in any intermediate field containing them.
+The coefficient maps glue since they agree generically, and
+the normalization in $K^{1/q}$ is $Y^{(1/q)}$.
+
+If $F$ is isolated with local length $l$, this proves $N\le ql$
+for every arc with nonzero first derivative. Indeed when $N>q$
+the descended arc still has nonzero first derivative. Otherwise
+the completed ring at $F$ is $k[[z]]$ by the tangent bound.
+Let $K'$ be the intermediate field of $K^{1/q}/K$ generated
+by all generic coefficients of the universal formal deformation
+of $F$. Since the extension is finite, coefficients through some
+order $B\ge1$ already generate $K'$. Suppose $N>qB$ and the
+original arc has nonzero first derivative. The descended arc,
+through order $B$, is obtained from the universal one by a
+substitution $z\mapsto a_1 t+\cdots+a_Bt^B$ with $a_1\ne0$.
+The substitution is invertible modulo $t^{B+1}$, so $K'$
+is contained in $k(S)$. The same integrality argument now
+descends every truncation of the universal deformation to
+the normalization in $K'$. Pulling back to $S$ gives arcs of
+arbitrary length with nonzero first derivative. Thus $f$ is
+not isolated. In this case $qB$ bounds all isolated lengths.
+Only finite truncations were used.
+\end{proof}
+
+\section{A tower of smooth quotients}
+\roadmap{How does a long deformation force successive height-one quotients
+of the target?}{Project the arc to the quotient by the distinguished line and use
+complementary Frobenius to detect its next nonzero term. Vanishing
+in the transverse direction rules out intervening terms. For a
+torsion subbundle on a general type surface the canonical square
+falls by a factor of $p$ at each step.}
+
+We next use the images of a single deformation in successive
+height-one quotients. Write $W^{(q)}$ for the twist by the
+$q$-power map on $k$ and $F_{W,q}:W\to W^{(q)}$ for relative
+Frobenius of exponent $e$ when $q=p^e$.
+
+\begin{lemma}\label{srf:arcslocal}
+Let $H\subset T_W$ be a $p$-closed line subbundle on a smooth
+surface. For the height-one quotient $u:W\to W_1$ and the
+complementary map $v:W_1\to W^{(p)}$ the surface $W_1$ is
+smooth, $u$ is finite flat of degree $p$, and
+\[
+ 0\longrightarrow T_W/H\xrightarrow{du}u^*T_{W_1}
+     \xrightarrow{u^*dv} F_{W,p}^*H^{(p)}
+       \longrightarrow0
+\]
+is exact. The last line identifies with $H^p$.
+\end{lemma}
+\begin{proof}
+The quotient is obtained by taking the kernel of the derivations
+inside the finite Frobenius algebra, as in
+\cite[Proposition~2.9]{srf:patwald}. At a closed point choose
+a local generator $D$ and a parameter $z$ with $D(z)$ a unit.
+Rescale so $D(z)=1$. Then $D^p=0$ by $p$-closure and evaluation
+on $z$. Complete $z$ to parameters $z,w$ and put
+\[
+               w_0=\sum_{j=0}^{p-1}\frac{(-z)^j}{j!}D^j(w).
+\]
+We have $D(w_0)=0$ and $w_0=w$ modulo $z$. In the completed
+local ring the derivation is $\partial/\partial z$ in the
+parameters $z,w_0$, so its invariant ring is $k[[z^p,w_0]]$.
+Completion commutes with the invariant kernel here by flat
+base change on the finite Frobenius algebra. In these coordinates
+$u$ takes the $p$-th power of the first coordinate and $v$
+takes the $p$-th power of the second. This proves the assertions.
+\end{proof}
+
+\begin{theorem}\label{srf:arcstorsion}
+Suppose $Y$ is of general type and $L$ is a torsion line
+bundle which is a subbundle of $T_Y$ everywhere. Then $Y$
+is minimal and every surjection as above is isolated, with
+\[
+           \operatorname{length}\mathcal O_{\operatorname{Hom}(S,Y),f}
+                             \le p^{v_p(K_Y^2)} .
+\]
+The order of $L$ may be divisible by $p$.
+\end{theorem}
+\begin{proof}
+On a $(-1)$-curve the restricted torsion line would be trivial.
+Its map to the normal bundle would vanish, giving a nowhere
+zero section of $\mathcal O_{\mathbb P^1}(2)$, a contradiction.
+Thus $K_Y$ is nef and big with positive integral square.
+
+Take an arc with nonzero first derivative over $R_N$, $N\ge2$.
+We start at $Y_0=Y$ with $L_0=L$. At stage $i$ we have a smooth
+projective surface $Y_i$ of general type, a torsion subbundle
+$L_i\subset T_{Y_i}$, and the composite of the arc with the
+preceding quotients. Its first nonconstant term occurs at order
+$q=p^i<N$. This term is a section of the pulled back tangent
+bundle, since taking the first nonzero coefficient of a ring
+homomorphism relative to its constant term gives a derivation.
+By Theorem~\ref{cor:surftangent} it lies in the pullback of $L_i$.
+In particular the initial step satisfies these requirements.
+
+Take the quotient $u_i:Y_i\to Y_{i+1}$ by $L_i$ with complement
+$v_i$. It is smooth on the target by Lemma~\ref{srf:arcslocal},
+and the height-one formula in Section~\ref{srf:heightone} gives
+\[
+       u_i^*\omega_{Y_{i+1}}=\omega_{Y_i}\otimes L_i^{1-p},
+       \qquad K_{Y_{i+1}}^2=K_{Y_i}^2/p .
+\]
+Hence $K_{Y_{i+1}}$ is nef and big. We can stop if $pq\ge N$.
+Otherwise the composite through $v_i u_i$ first varies at
+order $pq$, with nonzero coefficient the Frobenius power of
+the preceding one. A first variation through $u_i$ at any
+smaller order would be a section of the pullback of
+$T_{Y_i}/L_i$ by Lemma~\ref{srf:arcslocal}. This is impossible
+by Lemma~\ref{srf:arcstransverse} on $Y_i$.
+
+The nonzero term at $pq$ yields the line $L_{i+1}$ effective
+up to a power on $Y_{i+1}$ by Theorem~\ref{cor:surftangent}.
+Projection by $dv_i$ gives a nonzero homomorphism
+$u_i^*L_{i+1}\to L_i^p$. A line effective up to a power has
+nonnegative degree against an ample class. The target is
+torsion, so the homomorphism has no zero divisor and is an
+isomorphism. This makes $L_{i+1}$ torsion by norm. The
+inclusion of $u_i^*L_{i+1}$ in the pulled back tangent bundle
+splits by the same projection, so $L_{i+1}$ is a subbundle
+by faithful flatness. The induction continues.
+
+For every $p^i<N$ this constructs one more smooth quotient.
+Taking the largest such $p^i$ gives $p^{i+1}\mid K_Y^2$ and
+$N\le p^{i+1}$. The asserted bound follows from the
+one-dimensional tangent estimate, including the case of
+zero tangent space.
+\end{proof}
+
+\subsection{A necessary quotient tower for every line of Iitaka dimension zero}
+
+To continue the argument through singular quotients we replace
+positivity of the canonical class by a weaker condition that
+propagates along the tower. At each step we exclude sections of all
+positive multiples of the anticanonical class. For a normal surface
+$W$, work on its smooth locus or any smaller big smooth
+open. Line bundles there represent Weil divisor classes on
+$W$. Powers, sections and Iitaka dimensions of these classes
+are understood via reflexive extension. All pullbacks of
+these classes by finite surjections are taken on the big
+open and then extended in the same manner.
+
+\begin{lemma}\label{srf:arcsnormal}
+Let $W$ be a normal integral projective surface such that
+\[
+        H^0(W,\mathcal O_W(-mK_W))=0
+                      \quad\text{for all }m\ge1 .
+\]
+On a big smooth open $V$ there is at most one saturated line
+$H\subset T_V$ effective up to a power. If a finite normal
+integral cover $b:B\to W$ has a nonzero section of $b^*T_V$
+on $b^{-1}(V)$, then $H$ exists, is $p$-closed, and all
+such sections on all such covers lie in the pullback of $H$.
+The line $(T_V/H)^{**}$ acquires no nonzero section on any
+such cover.
+\end{lemma}
+\begin{proof}
+The norm of a section of a pulled back line on a big open
+is regular in codimension one, hence gives a section of the
+corresponding reflexive power. Two generically independent
+sections of the pulled back tangent bundles would wedge on a
+common finite normal cover to give a forbidden anticanonical
+power. The same wedge argument, taking powers of the resulting
+line bundle map, proves uniqueness of $H$.
+
+As in Theorem~\ref{cor:surftangent}, the generic directions
+of all the nonzero sections form one line over an algebraic
+closure of $k(W)$. Conjugation preserves this line, so in a
+rational frame its coordinate ratio is purely inseparable over
+$k(W)$. Let $q=p^e$ be the least power bringing that ratio
+into $k(W)$. Write $E_q$ for the pullback of $T_V$ by the
+$e$-fold absolute Frobenius. In $E_q$ saturate the resulting
+line to $M$. It is effective up to a power. Indeed raising
+the given section on the cover to the $q$-th power in local
+frames gives a section of the pullback of $M$ away from a
+finite set. Extend by normality and take its norm.
+
+Suppose $q>1$. In the frames of $E_q$ induced from $T_V$,
+differentiate a local generator of $M$ and project modulo
+$M$. This operation is independent of the frame, whose change
+matrix has $q$-th power entries. Derivatives of a change of
+generator disappear under projection. The resulting map
+\[
+                  M\longrightarrow(E_q/M)^{**}\otimes\Omega_V^1
+\]
+is nonzero. Otherwise the rational ratio defining $M$ would
+have zero differential, so would be a $p$-th power in $k(W)$,
+contrary to minimality of $q$. Using the rank-two identity for
+$\Omega_V^1$ gives a nonzero map
+\[
+               M^2\otimes\omega_V^{q-1}\longrightarrow T_V .
+\]
+Pull this map back by the $e$-fold absolute Frobenius and
+wedge it with $M\hookrightarrow E_q$. If the wedge is nonzero
+it gives a section of
+\[
+                       \omega_V^{-q^2}\otimes M^{-2q-1}.
+\]
+Raising to a suitable power and multiplying by a section of a
+power of $M$ contradicts the hypothesis on $-K_W$. If the
+wedge is zero the image of the pulled back map coincides
+generically with $M$. In the very same frame its two generic
+coordinates are $q$-th powers of the coordinates of the map
+to $T_V$, up to a common scalar. Their ratio has differential
+zero. Saturation does not change a rational ratio, so this
+contradicts the nonzero projected differential just obtained.
+
+Thus $q=1$ and the required line descends. Containment of
+sections extends from the subbundle locus across the finite
+complement by normality. The $p$-power map modulo the line
+would, if nonzero, give a section of
+$\omega_V^{-1}\otimes H^{-1-p}$, which is excluded as above.
+Finally $(T_V/H)^{**}=\omega_V^{-1}\otimes H^{-1}$ has the
+asserted vanishing by norm.
+\end{proof}
+
+\begin{theorem}\label{srf:arcsgeneraltower}
+Assume $\kappa(Y)>0$ and $\kappa(L)=0$. If any of the
+surjections to $Y$ has an arc over $R_N$, $N\ge2$, with
+nonzero first derivative, let $a$ be the least integer
+with $p^a\ge N$. There is a tower of normal projective
+surfaces
+\[
+           Y=Y_0\xrightarrow{u_0}Y_1\xrightarrow{u_1}\cdots
+                         \xrightarrow{u_{a-1}}Y_a .
+\]
+For $i<a$, $u_i$ is the height-one quotient by the unique
+saturated tangent line $L_i$ effective up to a power on a
+big smooth open of $Y_i$. In particular these quotients are
+determined by $Y$ for as many steps as they are forced.
+Put $\pi_i=u_{i-1}\cdots u_0$, $\pi_0=1$, and extend
+$P_i=\pi_i^*L_i$ to $Y$. Then $P_0=L$,
+$\kappa(L_i)=\kappa(P_i)=0$ for every $i<a$, and
+\[
+ \begin{split}
+ &P_{i+1}\hookrightarrow P_i^p
+                                      \quad (i+1<a),\\
+ &\pi_i^*K_{Y_i}\sim K_Y-(p-1)\sum_{j<i}c_1(P_j)
+                                      \quad(0\le i\le a).
+ \end{split}
+\]
+Every $Y_i$ has no effective positive multiple of $-K_{Y_i}$.
+Consequently if the necessary tower cannot be continued at
+stage $i$, all the surjections are isolated with local length
+at most $p^i$.
+\end{theorem}
+\begin{proof}
+All the height-one quotients are taken using the saturated
+reflexive extensions of the lines on the normal surfaces.
+Equivalently take invariants on the smooth big opens and
+normalize the Frobenius twists in the resulting intermediate
+function fields. The covers are finite radicial of degree
+$p$, and the complementary maps $v_i:Y_{i+1}\to Y_i^{(p)}$
+satisfy $v_i u_i=F_{Y_i,p}$. The quotient and canonical
+formulas may be checked on big opens by
+Lemma~\ref{srf:arcslocal} and Section~\ref{srf:heightone}.
+All identities of divisor classes extend in codimension one.
+
+Start with the given arc $g$ and $L_0=L$. Assume a stage $i$
+has been reached and the previous inclusions and canonical
+formula hold. For $i>0$ the line
+\[
+                A_i=\bigotimes_{j<i}P_j^{p-1}
+\]
+injects into $L^{p^i-1}$ by the preceding inclusions. If
+$-mK_{Y_i}$ has a nonzero section, pulling back gives a
+nonzero map $\omega_Y^m\to A_i^m$. This is impossible since
+some positive power of $\omega_Y^m$ has two independent
+sections and no power of $L$ does. For $i=0$ the same
+vanishing follows directly from $\kappa(Y)>0$.
+
+For $p^i<N$ we show inductively that $\pi_i g$ first varies
+at order $p^i$. At $i=0$ this is our hypothesis. The leading
+term gives a section on the inverse image of a big smooth
+open in $Y_i$, so Lemma~\ref{srf:arcsnormal} gives $L_i$.
+For $i>0$ the projection under $dv_{i-1}$ of this leading
+term is the $p$-th power of the preceding one, by the
+Frobenius identity. Thus
+\begin{equation}\label{srf:arcsprojection}
+                 L_i\longrightarrow v_{i-1}^* L_{i-1}^{(p)}
+\end{equation}
+is nonzero on a big smooth open, by the local quotient
+sequence. Pulling back gives $P_i\hookrightarrow P_{i-1}^p$.
+Now $P_i$ is effective up to a power and injects into $L^{p^i}$.
+This proves the two claims on Iitaka dimension at step $i$.
+
+Take the quotient by $L_i$. The canonical formula adds the
+term $-(p-1)c_1(P_i)$ after pullback to $Y$, as asserted.
+If $p^{i+1}<N$, the composite $v_i\pi_{i+1}g$ first varies at
+order $p^{i+1}$. An earlier term of $\pi_{i+1}g$ would lie
+in the kernel of $dv_i$, hence would give a nonzero section
+of the pullback of $(T_{Y_i}/L_i)^{**}$ on the big open by
+Lemma~\ref{srf:arcslocal}. This is excluded by
+Lemma~\ref{srf:arcsnormal}. Testing the first nonzero term
+on a dense open suffices because restriction of functions
+from the integral source remains injective after tensoring
+with $R_N$. This completes the induction, including the
+anticanonical vanishing after the final quotient. The
+assertion on lengths follows from the initial tangent bound.
+\end{proof}
+
+\begin{corollary}\label{srf:arcsorder}
+If $L$ has order $m$ in the Picard group, including the case
+$p\mid m$, the lines in Theorem~\ref{srf:arcsgeneraltower}
+extend to invertible sheaves on the entire normal surfaces.
+For $0\le i<a$ one has
+\[
+                P_i\simeq L^{p^i},\qquad
+                \operatorname{ord}(L_i)=m/\gcd(m,p^i).
+\]
+\end{corollary}
+\begin{proof}
+Suppose $L_i$ is invertible torsion of order $m_i$ and
+$i+1<a$. In \eqref{srf:arcsprojection} at the next step,
+the target $v_i^*L_i^{(p)}$ is torsion. The source is
+effective up to a power. The map has no zeros in codimension
+one, since a nonzero effective Weil divisor has positive
+degree against an ample class. It follows that $L_{i+1}$
+extends as $v_i^*L_i^{(p)}$. In particular its order divides
+$m_i$ and is a multiple of $m_i/\gcd(m_i,p)$, since
+$u_i^*L_{i+1}=L_i^p$.
+
+If $p\mid m_i$, let $B=L_i^{m_i/p}$ and trivialize $B^p$.
+For a rational section $e$ of $B$ write $h=e^p$ in this
+trivialization. The differential $dh/h$ is regular on the
+smooth locus. Changing the section locally to a regular
+frame multiplies $h$ by a $p$-th power, preserving this
+differential. Its restriction to $L_i$ vanishes, since
+$L_i^{-1}$ is a nontrivial torsion bundle with no section
+on a big open. Thus $h=u_i^*h'$ for a rational function on
+$Y_{i+1}$. Consequently $v_i^*h^{(p)}=(h')^p$. Taking
+divisors and dividing by $p$ gives
+$v_i^*(\operatorname{div}e)^{(p)}=\operatorname{div}h'$,
+so $v_i^*B^{(p)}$ is trivial. This forces
+$m_{i+1}=m_i/p$ and proves the formula by induction.
+\end{proof}
+
+\section{The exact threshold for a torsion subbundle}
+\roadmap{For a torsion subbundle, can every finite segment of the quotient
+tower be realized by an arc on some finite cover?}{Work backwards from the last surface, lifting the arc locally and
+comparing the lifts by a class in coherent cohomology. A new smooth
+finite cover kills the obstruction at each stage. The construction
+realizes the largest possible length when the tower stops, with the
+source allowed to vary.}
+
+Two conditions on the covers matter for the converse. They must
+preserve the arc already constructed and keep the new source
+smooth. We begin with a degree-one cohomology argument that lets us
+impose both conditions.
+
+\begin{lemma}\label{srf:arcskill}
+If $S$ is smooth, integral and projective over $k$, each class
+in $H^1(S,\mathcal O_S)$ becomes zero on a smooth integral
+projective finite cover. One can use a relative Frobenius
+followed, on its source, by a connected finite \'etale cover.
+\end{lemma}
+\begin{proof}
+The general finite-cover annihilation result
+\cite[Proposition~3.2]{srf:arcsbhatt} applies because
+$H^0(S,\mathcal O_S)=k$ and $H^1(S,\mathcal O_S)$ is
+finite-dimensional and stable under Frobenius. We give the
+argument in degree one to control smoothness of the cover.
+For a nonzero class $\xi$, linear dependence of its iterated
+absolute Frobenius images gives
+\[
+             \sum_{j=b}^r c_j F^j\xi=0,\qquad c_b c_r\ne0 .
+\]
+On $S^{(1/p^b)}$ the relative Frobenius pullback of $\xi$
+is therefore killed by a separable additive polynomial $P$
+with nonzero linear coefficient. Indeed under the identification
+of underlying schemes it is $F^b\xi$, and the polynomial has
+terms $c_j T^{p^{j-b}}$ with the corresponding change of scalars.
+The exact sequence of \'etale sheaves
+\[
+        0\longrightarrow\ker P\longrightarrow\mathbf G_a
+          \xrightarrow{P}\mathbf G_a\longrightarrow0
+\]
+shows that this class comes from a torsor under the finite
+\'etale group $\ker P$, using the agreement of \'etale and
+Zariski cohomology for the structure sheaf. Pullback to the
+torsor trivializes it. A connected component is still finite
+\'etale surjective and is smooth and integral.
+\end{proof}
+
+\begin{lemma}[Lifting across one quotient]\label{srf:arcsreverse}
+In Lemma~\ref{srf:arcslocal} suppose $W$ is integral
+projective and $H$ is torsion. Let $h$ be a deformation over
+$R_M$ of a finite surjection $h_0:T\to W_1$ from a smooth
+integral projective surface. When $M>1$, assume its first
+derivative has nonzero image under $dv$. The case $M=1$
+requires only $h_0$.
+
+There exist a smooth integral projective surface $S$, finite
+surjections $\rho:S\to T$, $f:S\to W$ with $uf=h_0\rho$,
+and a deformation $g$ of $f$ over $R_{pM}$ with nonzero first
+derivative. Up to an invertible change of parameter of $h$,
+they satisfy
+\[
+                     u g(t)=h(t^p)\rho .
+\]
+\end{lemma}
+\begin{proof}
+Begin with $S=T^{(1/p)}$ and $\rho$ relative Frobenius.
+The map $f=v^{(1/p)}h_0^{(1/p)}$ has $uf=h_0\rho$ by the
+complementary Frobenius identity. It is finite surjective.
+After a further smooth finite cover we may trivialize $f^*H$.
+Use relative Frobenius to remove the $p$-part of its order,
+then take a connected component of the \'etale torsor of roots
+of a trivialization of the remaining power. At every subsequent
+change of source pull back $f,\rho$ and all the arcs already
+constructed. Finiteness and surjectivity persist.
+
+Choose a generator $s$ of $f^*H$. It gives a first-order
+deformation $g_2$ of $f$ with derivative $s$ and
+$u g_2=h(t^p)\rho$ modulo $t^2$, since $du$ kills $H$.
+Suppose $2\le n<pM$ and $g_n$ is constructed modulo $t^n$
+with the required equality. On an open cover take local lifts
+$\widetilde g$ modulo $t^{n+1}$, possible by smoothness of $W$.
+The difference of $h(t^p)\rho$ and $u\widetilde g$ at order
+$n$ belongs locally to $(uf)^*T_{W_1}$. Its projection by
+$dv$ is independent of the local lift, since $vu=F_{W,p}$.
+It is a global section of the line $f^*H^p$, which is trivial.
+Indeed it is the coefficient of the difference of
+$v h(t^p)\rho$ and $F_{W,p}\widetilde g$ at order $n$.
+
+If $p\nmid n$ this coefficient vanishes because both expressions
+involve only powers of $t^p$. Suppose $n=pj$ with $1\le j<M$.
+At $j=1$ the leading term of $v h(t^p)\rho$ and the Frobenius
+power of $s$ are nonzero sections of the same trivial line.
+Rescaling the parameter of $h$ by a nonzero constant makes
+them agree. For $j>1$, change the current parameter of $h$
+by $z\mapsto z+c z^j$. This preserves all earlier coefficients
+of $h(t^p)\rho$ and changes the projection in question by
+$c$ times the nonzero projected first derivative. Since
+$H^0(S,\mathcal O_S)=k$, we can make the projection zero.
+All these substitutions are automorphisms of $k[z]/(z^M)$.
+
+Now the difference at order $n$ lifts locally under $du$ by
+Lemma~\ref{srf:arcslocal}. Correct the local lifts by these
+order $n$ tangent vectors. Their composites with $u$ then
+coincide with the prescribed arc modulo $t^{n+1}$. Differences
+of the corrected lifts on overlaps form a cocycle with values
+in $\ker(f^*du)=f^*H\simeq\mathcal O_S$. By
+Lemma~\ref{srf:arcskill} a further finite cover with smooth
+integral source kills its class. Subtracting a coboundary
+with values in $f^*H$ glues the lifts while preserving the
+prescribed composite. The first derivative stays nonzero.
+After finitely many such steps we obtain $g=g_{pM}$.
+\end{proof}
+
+\begin{theorem}[Exact length over varying covers]\label{srf:arcsexact}
+Assume $\kappa(Y)>0$ and that the initial line $L$ is torsion
+and a subbundle everywhere. Start with $Y_0=Y$ and take
+successive quotients by the unique tangent line effective up
+to a power, stopping at the first surface with no such line.
+Write $a$ for the number of quotient maps, possibly infinite.
+Every surface reached is smooth of positive Kodaira dimension,
+and every line used is a torsion subbundle.
+\begin{enumerate}
+\item If $a$ is finite, every surjection to $Y$ from a normal
+integral projective source is isolated. The largest local
+length is exactly $p^a$, attained by a finite flat surjection
+from a smooth integral projective surface. In particular this
+case always holds for general type $Y$, with $a\le v_p(K_Y^2)$.
+\item If $a$ is infinite, for each $b\ge1$ there is such a
+smooth finite cover with a deformation over $R_{p^b}$ having
+nonzero first derivative. This assertion permits a different
+cover for each $b$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $H$ is the current torsion subbundle, the smooth quotient
+$u:W\to W_1$ satisfies
+$u^*\omega_{W_1}\simeq\omega_W\otimes H^{1-p}$.
+The Kodaira dimension is unchanged, since torsion twists
+preserve Iitaka dimension and pullback under $u$ does also.
+For the latter assertion use the complementary map and the
+fact that Frobenius pullback of the twisted bundle is a power
+of the original bundle. If the next line $H_1$ exists, the
+projection $u^*H_1\to H^p$ cannot be zero. Otherwise $u^*H_1$
+would map nontrivially to $T_W/H$, contrary to the negative
+degree of that line against an ample divisor. The projection
+is thus an isomorphism, and $H_1$ is a torsion subbundle
+as in Theorem~\ref{srf:arcstorsion}. In particular its
+projection under $dv$ is nowhere zero. This proves the
+assertions about the successive surfaces. In general type
+the starting surface is already minimal. Indeed on a
+$(-1)$-curve the torsion subbundle would be trivial, and
+projection to the normal line of degree $-1$ would vanish.
+This would give a nowhere vanishing section of the tangent
+line of degree two on the curve. Thus $K_Y^2>0$. Since $H$
+is numerically trivial and $\deg u=p$, the displayed
+canonical formula gives $pK_{W_1}^2=K_W^2$ at every step.
+Integrality gives the stated limit on $a$.
+
+When the tower stops at $Y_a$, Theorem~\ref{srf:arcsgeneraltower}
+excludes every first-order nontrivial arc of length greater
+than $p^a$. Conversely take any finite initial segment of
+length $b$ and start with the identity of $Y_b$ over $R_1$.
+Apply Lemma~\ref{srf:arcsreverse} backwards along the segment.
+At each step after the first, the arc already obtained has
+nonzero derivative in the pulled back tangent line by
+Theorem~\ref{cor:surftangent}, and its projection to the
+preceding twisted surface is nonzero by the isomorphism just
+proved. Hence each application multiplies the available
+length by $p$. The resulting finite map to $Y$ is flat by
+smoothness of both surfaces and miracle flatness. Taking
+$b=a$ in the finite case gives equality by the tangent
+dimension bound. The same construction works for every
+finite $b$ in the infinite case.
+\end{proof}
+
+\begin{remark}
+The everywhere subbundle hypothesis ensures a locally exact
+sequence of vector bundles on the entire source in the lifting
+argument. Over a punctured surface the obstruction to gluing
+could lie in the first cohomology of the open surface, where
+the finite-dimensionality used in Lemma~\ref{srf:arcskill}
+need not hold. The converse above does not assert that the
+necessary singular towers of Theorem~\ref{srf:arcsgeneraltower}
+suffice for lifting.
+\end{remark}
+
+\section{Isolated zeros and singular quotients}
+\roadmap{What bounds on arc length survive if the tangent field has isolated
+zeros?}{We descend the field on big opens and check compatibility on the
+entire group scheme at each step. In multiplicative type, a grading
+splits the invariant ring even at a zero. For a surface of general
+type this controls the singularities and turns a lower bound for
+log canonical volumes into an upper bound for the length.}
+
+For a trivial line with isolated zeros of its generator,
+a direct construction of the tower also identifies the type
+of the action at every stage. We give the descent argument
+in full, since the multiplicative case will use the actions
+at singular points as well.
+
+\begin{proposition}\label{srf:arcstower}
+Assume $L\simeq\mathcal O_Y$ and let $D$ be its generator,
+viewed as a vector field on $Y$. After scaling we have
+$D^p=\epsilon D$, where $\epsilon=0$ or $1$. Let $U$ be
+the complement of the zeros of $D$. Suppose $f$ admits an
+arc over $R_N$ with nonzero first derivative, with $N\ge2$.
+Let $a$ be the least integer with $p^a\ge N$. There is a tower
+\[
+ Y=Y_0\xrightarrow{u_0}Y_1\xrightarrow{u_1}\cdots
+      \xrightarrow{u_{a-1}}Y_a
+\]
+of finite radicial maps of degree $p$ between normal projective
+surfaces. Write $\pi_i:Y\to Y_i$ for the composite, $U_i=\pi_i(U)$
+and $q=p^i$. Then the following hold.
+\begin{enumerate}
+\item The open $U_i$ is smooth with finite complement. For
+$i<a$, the map $u_i$ is the quotient by a global vector field
+$D_i$ with $D_i^p=\epsilon D_i$ and no zeros on $U_i$.
+Over $U_{i+1}$ it is an $\alpha_p$-torsor if $\epsilon=0$
+and a $\mu_p$-torsor if $\epsilon=1$.
+\item There is a map $\nu_i:Y_i\to Y^{(q)}$ with
+$\nu_i\pi_i=F_{Y,q}$. For $i<a$ the fields $D_i$ and $D^{(q)}$
+are $\nu_i$-related. For $1\le i\le a$ there is an exact sequence
+on $U$
+\begin{equation}\label{srf:arcssequence}
+ 0\longrightarrow Q|_U\xrightarrow{d\pi_i}\pi_i^*T_{U_i}
+ \xrightarrow{\pi_i^*d\nu_i}
+ F_{U,q}^*(\mathcal O_{U^{(q)}}D^{(q)})\longrightarrow0 .
+\end{equation}
+\item Each $Y_i$ is $\mathbb Q$-factorial and
+$\pi_i^*K_{Y_i}\sim K_Y$. In particular
+$K_{Y_i}^2=K_Y^2/p^i$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By $p$-closure, $D^p$ is a multiple of $D$ on $U$, and the
+multiplier extends to a constant on $Y$. Rescale as indicated.
+By Theorems~\ref{cor:linethreshold} and~\ref{cor:surftangent}
+the first derivative of the arc $g$ is a nonzero constant
+multiple of the pullback of $D$. Normalize the parameter to
+make the multiple one. Start with $D_0=D$ and $\pi_0,\nu_0$
+the identities.
+
+We describe the quotient step first. Given $D_i$ with the
+asserted properties, take its kernel in the finite Frobenius
+algebra on $Y_i^{(p)}$. This defines $Y_{i+1}$ finite over
+$Y_i^{(p)}$, hence projective, and produces $u_i$ and its
+complement $v_i:Y_{i+1}\to Y_i^{(p)}$. The quotient is normal.
+An element of the fraction field of the invariant ring integral
+over it belongs to the original normal ring and is killed by
+the derivation. The maps are radicial by the Frobenius identities.
+On $U_i$ the field is nowhere zero, so Lemma~\ref{srf:arcslocal}
+gives smoothness of $U_{i+1}$ and degree $p$.
+
+Here are the torsor assertions on this open. In the
+multiplicative case the decomposition into eigenspaces for
+$D_i$ is a $\mathbb Z/p$-grading, since $T^p-T$ has distinct
+roots. It defines the $\mu_p$-action. At a point where $D_i$
+does not vanish, some element of nonzero weight is a unit
+locally. Indeed decompose a function whose derivative is a
+unit there. Taking a power gives a unit $w$ of weight one.
+Each piece of the grading is the corresponding power of $w$
+times the invariant ring. In the additive case the truncated
+exponential defines the $\alpha_p$-action. At a closed point
+choose $z$ vanishing there with $D_i(z)$ a unit, and set
+\[
+ w=\frac{D_i^{p-2}(z^{p-1})}{D_i^{p-1}(z^{p-1})}.
+\]
+The denominator is a unit at the point, with residue
+$(p-1)!D_i(z)^{p-1}$, and $D_i(w)=1$. The ring is free on
+$1,w,\ldots,w^{p-1}$ over the invariants. Indeed successively
+apply $D_i^j$ for $j=p-1,\ldots,0$ and subtract the leading
+multiple of $w^j$, dividing by $j!$. The coefficients are
+invariant at each step, and uniqueness follows by the same
+argument. These computations can be made over opens downstairs
+by inverting invariant powers. Thus locally the cover is
+given by adjoining $w$ with prescribed $w^p$, a unit in the
+multiplicative case, with the stated torsor action.
+
+Set $\pi_{i+1}=u_i\pi_i$ and
+$\nu_{i+1}=\nu_i^{(p)}v_i$. The Frobenius identity follows
+by composition. For $i=0$ the new sequence
+\eqref{srf:arcssequence} is Lemma~\ref{srf:arcslocal}.
+For $i\ge1$ the image of $d\pi_i$ is complementary to the
+line spanned by $D_i$ after pullback to $U$, since $d\nu_i$
+sends $D_i$ to $D^{(q)}$. The kernel of $du_i$ is that line.
+The image of $dv_i$ is the corresponding twisted line
+spanned by $D_i^{(p)}$, which $d\nu_i^{(p)}$ takes
+isomorphically to the line spanned by $D^{(pq)}$.
+This proves the sequence for $i+1$.
+
+It remains to produce the required vector fields once their
+surfaces have been constructed. Suppose $1\le i<a$, so that
+$q=p^i<N$. The composite $\nu_i\pi_i g=F_{Y,q}g$ first varies
+at order $q$, with leading term given by $D^{(q)}$. A nonzero
+earlier first variation of $\pi_i g$ would on $f^{-1}(U)$
+give a section of $f^*Q$ by \eqref{srf:arcssequence}.
+This is impossible by Lemma~\ref{srf:arcstransverse}, and
+the first variation can be tested on this open since the
+source is integral. More explicitly, coefficient maps agreeing
+with the constant map on the dense open agree everywhere by
+injectivity on functions, also after tensoring with $R_N$.
+The order $q$ term therefore lifts the pullback of $D^{(q)}$
+in \eqref{srf:arcssequence} after pullback to $f^{-1}(U)$.
+
+The sheaf of such lifts on $U$ is a torsor under $Q|_U$.
+Lemma~\ref{srf:arcstransverse} gives a unique lift already
+on $U$. We explain why it descends further to $U_i$. Both
+the vector bundle $\pi_i^*T_{U_i}$ and the specified projection
+condition are pulled back from $U_i$. On the fibre product
+$U\times_{U_1}U$ the two pullbacks of the lift differ by a
+section of the pullback of $Q$. With the first projection
+this product is $U\times G$, where $G=\alpha_p$ or $\mu_p$.
+The section space is $H^0(U,Q)\otimes_k k[G]=0$. In particular the
+difference vanishes also in the nilpotent directions of the fibre
+product. Equality on geometric points alone would impose no
+condition here, since both $\alpha_p$ and $\mu_p$ have just one
+geometric point in characteristic $p$. Faithfully flat descent
+gives a lift on $U_1$. At each subsequent stage the kernel bundle
+on $U_j$ pulls back to $Q$ on $U$, so its global sections
+vanish by faithful flatness. The same argument on
+$U_j\times_{U_{j+1}}U_j$ gives the next descent. The resulting
+vector field $D_i$ on $U_i$ maps to $D^{(q)}$, hence has
+no zeros there.
+
+Normality extends this derivation across the finite complement
+by applying it to regular functions and extending the results.
+The derivation $D_i^p-\epsilon D_i$ kills functions from
+$Y^{(q)}$ since the two fields are related by $\nu_i$.
+Its pullback to $U$ lies in $H^0(U,Q)=0$, proving the
+required relation everywhere. This completes the induction,
+including the last quotient for which no further field is
+needed.
+
+For a Weil divisor $B$ on $Y_i$, the pullback of $B|_{U_i}$
+extends as a Cartier divisor $C$ on the smooth surface $Y$.
+The identity $\pi_i^{(q)}\nu_i=F_{Y_i,q}$ follows by precomposition
+with the dominant map $\pi_i$. Thus $qB=\nu_i^*C^{(q)}$ on
+$U_i$ and hence as Weil divisors. This proves
+$\mathbb Q$-factoriality. The canonical formula on the smooth
+opens has no correction term, since each field generates its
+line without zeros there. It gives $\pi_i^*K_{Y_i}\sim K_Y$
+by extension in codimension one. The intersection formula
+follows.
+\end{proof}
+
+\begin{theorem}[Multiplicative type]\label{srf:arcsmultiplicative}
+Let $Y$ be of general type and $L$ torsion of order $m$ prime
+to $p$. Trivialize $L$ on its cyclic \'etale cover of degree $m$.
+Suppose a generator of the resulting tangent line is of
+multiplicative type, meaning that after rescaling its $p$-th
+power as a derivation equals itself. Isolated zeros are allowed.
+Then $m\mid(p-1)$, and every surjection considered here is isolated and
+\[
+   \operatorname{length}\mathcal O_{\operatorname{Hom}(S,Y),f}
+              \ \le\ \frac{\operatorname{vol}(K_Y)}{\delta},
+\]
+where $\delta>0$ is an absolute lower bound for the positive
+canonical squares of normal projective log canonical surfaces
+with ample canonical class over algebraically closed fields.
+\end{theorem}
+\begin{proof}
+Existence of $\delta$ follows from
+\cite[Theorem~2]{srf:arcshk} with zero boundary.
+Take $\delta\le1$. The cyclic cover is the torsor of roots of
+a fixed trivialization of $L^m$. Its generic root has degree
+$m$ by Theorem~\ref{cor:linethreshold}, since a torsion line
+with a section is trivial. Thus the cover is connected.
+The deck group $\Gamma=\mu_m(k)$ acts on the tautological
+field by a faithful character. Since $D^p=D$, every scalar
+$c$ occurring satisfies $c^p=c$. Thus $m\mid(p-1)$.
+
+First pass to the smooth minimal model of $Y$. Away from the
+finite set of images of the exceptional curves, the line and
+its inclusion are already defined on this model. The line
+extends uniquely by taking the reflexive extension on a smooth
+surface, and its map to the tangent bundle extends by normality.
+It still has no divisorial zeros, so its image is saturated.
+The order remains $m$. Indeed $L^m$ is trivial and any smaller
+order on the model would make a lower power of $L$ a torsion
+bundle supported on exceptional curves. Their intersection
+form is negative definite, excluding this possibility.
+The same trivialization of the $m$-th power extends and gives
+the same cyclic cover on the common open. The $p$-power relation
+therefore persists. Composition of an arc with the contraction
+preserves a nonzero first derivative, as is seen at the generic
+point. We may again pass to the finite Stein part. The volume
+is unchanged and is now $K_Y^2$. For minimal models and
+nefness see \cite[Section~4]{srf:positive-min}.
+
+Write $Y'\to Y$ for the cyclic cover on this minimal surface.
+If the tangent space at $f$ is nonzero, then $f^*L$ has a
+section, necessarily nowhere vanishing. Rescaling it gives a
+lift of $f$ to $Y'$. Formal \'etaleness lifts every deformation
+uniquely with this lift fixed on the closed fibre. Here $K_{Y'}$
+is nef and big, with $K_{Y'}^2=mK_Y^2$.
+
+Apply Proposition~\ref{srf:arcstower} on $Y'$ to an arc of
+length $N\ge2$ with nonzero first derivative. Denote the
+resulting surfaces by $Y_i'$. The action of $\Gamma$ descends
+to the whole tower. Inductively, preserving the line spanned
+by $D_i$ preserves its invariant algebra and hence gives the
+action on the next quotient. The complementary maps $\nu_i$
+are equivariant for the twisted actions by their Frobenius
+identities. Thus a deck transformation takes $D_i$ to the
+scalar multiple dictated by its action on $D^{(p^i)}$.
+Indeed the difference projects to zero, so vanishes after
+pullback to the initial big open by
+\eqref{srf:arcssequence} and
+Lemma~\ref{srf:arcstransverse}. This proves the induction.
+Each $Y'\to Y_i'$ is an equivariant universal homeomorphism,
+so $\Gamma$ still acts freely on geometric points. As the group
+is constant, the quotients $Y_i=Y_i'/\Gamma$ exist with finite
+\'etale quotient maps of degree $m$ by \cite{srf:arcsfree}.
+They are projective by descent of the tensor product of the
+translates of an ample bundle, with its permutation linearization.
+
+The $Y_i'$ have log canonical singularities, including at
+points outside the smooth opens used in the tower. Indeed at
+every step the zero-weight projection in the
+$\mathbb Z/p$-grading splits the invariant ring as a module
+summand of the original ring. The decomposition applies also
+at the zeros of the field. Localization at a point downstairs
+gives the local ring upstairs because the map is finite
+radicial. Composing the splittings, each local ring $R$ of
+$Y_i'$ is an $R$-module summand of a regular local ring $B$
+on $Y'$.
+
+All these rings are $F$-finite since $k$ is perfect. The
+Frobenius of $B$ is flat by Kunz's theorem
+\cite{srf:arcskunz}. Thus $F_*B$ is finite free over $B$
+and $1$ belongs to a basis, since its class modulo the
+maximal ideal times $F_*B$ is nonzero. A splitting of
+Frobenius on $B$ gives a splitting on $R$ by composition
+\[
+              F_*R\longrightarrow F_*B\longrightarrow
+                            B\longrightarrow R .
+\]
+In particular $R$ is $F$-pure. Since $K_{Y_i'}$ is
+$\mathbb Q$-Cartier, \cite[Theorem~3.3]{srf:arcshw} implies
+log canonicity. This implication requires no prime-to-$p$
+condition on the index.
+
+The surfaces $Y_i$ are normal and $\mathbb Q$-factorial by
+\'etale descent. They are log canonical since every discrepancy
+can be checked after the surjective \'etale base change to $Y_i'$.
+Their canonical divisors are nef and big by finite pullback,
+with
+\[
+              K_{Y_i}^2=K_{Y_i'}^2/m=K_Y^2/p^i .
+\]
+Surface abundance gives semiampleness
+\cite[Theorem~1.2]{srf:arcstanaka}.
+Take the Stein factorization of the map given by a sufficiently
+divisible free multiple of $K_{Y_i}$. Its connected part
+$h:Y_i\to Z_i$ is birational by bigness and
+$h_*\mathcal O_{Y_i}=\mathcal O_{Z_i}$, with $Z_i$ normal.
+We have $K_{Y_i}\sim_{\mathbb Q}h^*H$ for an ample rational
+Cartier divisor $H$. Write the difference as a rational
+multiple of a principal divisor, push down to $Z_i$, and use
+the same rational function upstairs. With compatible canonical
+divisors this gives
+$K_{Z_i}\sim_{\mathbb Q}H$ and $K_{Y_i}=h^*K_{Z_i}$.
+Hence $Z_i$ is log canonical, with ample canonical class
+and unchanged canonical square.
+
+At the last stage this yields
+\[
+       \delta\le K_{Z_a}^2=K_{Y_a}^2=K_Y^2/p^a,
+             \qquad N\le p^a .
+\]
+This gives the bound on arcs. Since $\kappa(L)=0$, it also
+proves isolation and the local length estimate. Points with
+zero tangent have length one and satisfy the same inequality.
+\end{proof}
+
+\begin{corollary}\label{srf:arcsdivisibility}
+If $L$ is torsion of order prime to $p$, the length at every
+isolated surjection with nonzero tangent is divisible by $p$.
+In particular the hypotheses of
+Theorem~\ref{srf:arcsmultiplicative} imply
+$p\delta\le\operatorname{vol}(K_Y)$.
+\end{corollary}
+\begin{proof}
+Lift the map to the cyclic \'etale cover as in the proof of
+Theorem~\ref{srf:arcsmultiplicative}. Postcomposing with the
+infinitesimal automorphism given by the tautological vector
+field induces a derivation on the local ring of the morphism
+scheme. Its value at the point is nonzero by dominance.
+The local ring is $k[t]/(t^l)$, so the derivation sends $t$
+to a unit. Differentiating $t^l=0$ gives $p\mid l$. In the
+multiplicative case take the cyclic cover itself as the map.
+It has nonzero tangent and is isolated by the theorem.
+\end{proof}
+
+\begin{remark}\label{srf:arcslimits}
+The tower in Proposition~\ref{srf:arcstower} applies to an
+additive field as well. The zero-weight splitting in the last
+proof uses multiplicative type. For an additive field with
+isolated zeros the tower alone does not control the singularities
+of the quotients. If one knows independently that all the
+quotients of a minimal general type surface in such a tower
+are log canonical, the same volume argument applies. No claim
+of a general bound in the remaining cases of $\kappa(L)=0$
+is needed for these results.
+\end{remark}

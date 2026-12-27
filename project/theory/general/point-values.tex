@@ -1,0 +1,363 @@
+\section{Point tests from the Picard variety in arbitrary characteristic}
+\label{pt:algebraic-values}
+\roadmap{Can the number of test points be controlled by the dimension
+of a complete family, even when the images move and the evaluations
+are inseparable?}
+{At the threshold of the dimension estimate compare the two
+pullbacks of a polarization. Two independent coincidences constrain
+their difference in the Picard variety. Three let us separate the
+source and parameter factors. Intersecting in the two parameter
+directions then gives opposite strict inequalities.}
+
+Throughout this section $k$ is algebraically closed, of arbitrary
+characteristic. Varieties are integral. A statement for a very general
+tuple means that the bad tuples lie in a countable union of proper
+closed subsets. We also give a criterion ensuring the existence of
+a tuple over a given field. The conclusions concern distinct maps on
+geometric points. No separability of any of the maps is assumed.
+
+\subsection{Complete families on a projective source}
+
+Let $X$ be smooth projective of dimension $m>0$ and $Y$ projective.
+Consider finitely or countably many families
+\[
+                     F:S\times X\longrightarrow Y
+\]
+with $S$ projective. Suppose that for each $x$ the evaluation
+$F_x:S\to Y$ is finite onto its image. This condition is automatic
+for a projective subvariety of the scheme of morphisms. Indeed, a
+complete integral curve in an evaluation fibre would give a constant
+family by rigidity. More explicitly, near the fixed source point the
+product of that curve with a neighbourhood maps to an affine open,
+by properness. Regular functions then come from the neighbourhood,
+and separatedness gives constancy everywhere. This argument works
+over algebraically closed extensions as well.
+
+\begin{theorem}[Values in complete families]\label{pt:picard-values}
+Suppose $\dim S\le d$ for every family. If $d\ge2$, then $d+1$ very
+general values distinguish all the maps in the collection. If $d=0$,
+one suffices. For $d=1$, two suffice provided that for each
+one-dimensional family the image of evaluation at a geometric generic
+point of $X$ has normalization of positive genus. Without this last
+hypothesis three suffice. For a finite list of families the tuple can
+be taken in a single nonempty open subset.
+\end{theorem}
+
+The hypothesis for $d=1$ holds if $Y$ contains no rational curve.
+It cannot simply be dropped. For example, over $\mathbb C$ take the
+quotient $u:E\to\mathbb P^1$ of an elliptic curve by inversion.
+The two families $u(x+s)$ and $u(2x+t)$ give maps of different degrees.
+At prescribed $x_1,x_2$ solve $s-t=x_1$ and $s+t=-3x_2$ in $E$.
+The two maps coincide at those points.
+
+\begin{proof}[Incidence estimate for Theorem~\ref{pt:picard-values}]
+Fix two families $F,G$ with parameters $S,T$. For $r$ inputs
+$x_i$ impose $F(s,x_i)=G(t,x_i)$ for every $i$, restricting to pairs
+giving distinct maps. This restriction is open. For any first index
+the triple $(s,t,x_i)$ varies in dimension at most
+$\min(\dim S,\dim T)+m$, by finite evaluation. Each remaining point
+contributes at most $m-1$ dimensions. This proves the $d+2$ bound.
+The zero-dimensional case follows by excluding the equalizer for
+each distinct pair.
+
+Now take $r=d+1$, with $d>0$. Suppose some irreducible incidence
+piece has closure $I$ dominating $X^r$. Let $P\subset S\times T$
+be its image and $I_i\subset P\times X$ the image retaining just
+the $i$th input. Use reduced structures. All these images are closed.
+For every $i$ we have, using the generic pair of distinct maps for the
+fibre estimate even if the closure contains equal pairs,
+\[
+     rm\le\dim I\le\dim I_i+(r-1)(m-1)\le d+m+(r-1)(m-1)=rm .
+\]
+Consequently both parameters have dimension $d$ and $I_i$ is
+finite surjective over both $S\times X$ and $T\times X$. Indeed
+each projection is proper with finite fibres, and both images have
+full dimension. Moreover $\dim P=d+1$. To see this, first retain any
+index other than $i$. Equality forces $x_i$ to contribute $m-1$
+dimensions even over that retained triple. Over $P$ itself it
+therefore contributes precisely $m-1$. Subtract from $\dim I_i$.
+\end{proof}
+
+\subsection{Two independent values and a line bundle}
+
+We use a fact about constant abelian varieties. If $A$ is an abelian
+variety over $k$ and $K/k$ is an algebraically closed extension, the
+reduced support of every closed subgroup scheme of $A_K$ is defined
+over $k$. Indeed its reduced identity component is an abelian
+subvariety. For a prime $\ell$ invertible in $k$, its $\ell$-power
+torsion is dense and consists of $k$-points of $A$. Density follows
+by taking the closure of this torsion and comparing $\ell^a$-torsion
+orders on its finitely many components as $a$ grows. The closure of a
+set of $k$-points commutes with this field extension, as is seen by
+expanding coefficients in a $k$-basis. The remaining components are
+indexed by finitely many torsion points in the quotient, which also
+belong to $k$. The assertion concerns the support, since infinitesimal
+subgroup schemes can vary.
+
+\begin{lemma}\label{pt:picard-pair}
+Use the incidence $I$ and image $P$ just obtained, with $r\ge3$.
+If a line bundle $\mathcal L$ on $P\times X$ is trivial on
+every $I_i$, then
+\[
+              \mathcal L\simeq p_P^*M\otimes p_X^*N
+\]
+for line bundles $M$ on $P$ and $N$ on $X$.
+\end{lemma}
+\begin{proof}
+For a fixed $p_0\in P(k)$ let
+\[
+ \beta:P\longrightarrow\operatorname{Pic}^0(X)_{\rm red},
+ \qquad p\longmapsto
+ [\mathcal L|_{\{p\}\times X}\otimes
+ (\mathcal L|_{\{p_0\}\times X})^{-1}].
+\]
+We show that $\beta$ is constant. Fix two indices $i\ne j$ and
+work over $K=\overline{k(X^2)}$ with corresponding geometric generic
+pair $x_i,x_j$. Take a smooth projective alteration $Z$ of the
+reduction of any component of the geometric generic fibre of
+$I\to X^2$ for these indices, using \cite[Theorem~4.1]{cor:dejong}.
+Pull back $\mathcal L$ to $Z\times X_K$ via the map $Z\to P_K$.
+Write $L_x$ for its restriction to $Z\times\{x\}$.
+
+Fix $x_0\in X(k)$ and let $a:X\to A=\operatorname{Alb}(X)$ be
+based at $x_0$. The map $x\mapsto[L_x\otimes L_{x_0}^{-1}]$
+induces a homomorphism
+\[
+            A_K\longrightarrow\operatorname{Pic}^0(Z)_{\rm red}.
+\]
+Here the Albanese of a smooth projective variety commutes with
+algebraically closed extension, by duality with the reduced Picard
+variety, compare \cite{ps:alb}. Both $L_{x_i}$ and $L_{x_j}$ are trivial by the two
+incidence conditions. The kernel therefore contains
+$a(x_i)-a(x_j)$. Its support is defined over $k$ by the observation
+above, so it contains the whole difference image of $X\times X$.
+This image generates $A$. Thus the homomorphism is zero.
+
+All the $L_x$ are isomorphic. By the see-saw principle
+\cite[Chapter~I, Corollary~5.17]{cor:av}, the line bundle on
+$Z\times X_K$ is an external product. It follows that $\beta$
+is constant on each geometric generic fibre component under
+consideration. Consequently the image of $I$ in
+$X^2\times\beta(P)$ has dimension $2m$, and the coordinates
+of its $\beta$-value are algebraic over $k(x_i,x_j)$ at the
+generic point.
+
+This holds for every pair. A quantity algebraic over both
+$k(x_1,x_2)$ and $k(x_1,x_3)$ is algebraic over $k(x_1)$,
+by independence of the three inputs. Indeed if the quantity
+were transcendental over $k(x_1)$, adjoining it would reduce
+the transcendence degree of each of $x_2,x_3$ by one, whereas
+their joint transcendence degree would drop by only one.
+Using $k(x_2,x_3)$ as well gives algebraicity over $k$.
+Hence $\beta$ is constant. Another application of see-saw gives
+the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:picard-values} for $d\ge2$]
+Choose ample line bundles $H$ on $Y$ and $B$ on $X$.
+On $P\times X$ form
+\[
+               \mathcal L=F^*H\otimes(G^*H)^{-1},
+\]
+where the parameter projections are implicit. It is trivial on
+every $I_i$, so Lemma~\ref{pt:picard-pair} applies. In the
+resulting decomposition $M$ has the class of
+$F_{x_0}^*H\otimes(G_{x_0}^*H)^{-1}$ pulled back to $P$.
+
+Fix a general $t$ and take an integral component $V$ of
+$I_i$ over $t$ whose projection $u:V\to S$ is nonconstant.
+Such a component exists since $I_i\to P$ is surjective and
+$\dim P=\dim T+1$. The projection $v:V\to X$ is finite
+surjective. Indeed we may take $t$ to be a geometric generic
+point of $T$. The generic fibre over $T$ is integral of
+dimension $m$ before extending the field, and all components
+still have dimension $m$ after extension. Finiteness over $X$
+therefore gives surjectivity on each component. Restrict
+$\mathcal L$ to $V$ and intersect with $(v^*B)^{m-1}$. We obtain
+\[
+     0=(u^*F_{x_0}^*H\cdot(v^*B)^{m-1})
+             +\deg(v)(N\cdot B^{m-1}).
+\]
+The first term is strictly positive, since $F_{x_0}$ is finite
+onto its image, $u$ is nonconstant and $v^*B$ is ample. For
+example, pull back a hyperplane meeting the image properly and
+nontrivially. Thus $N\cdot B^{m-1}<0$. Fixing $s$ instead and
+exchanging the two families gives the opposite strict inequality.
+This rules out the incidence.
+\end{proof}
+
+\subsection{Two inputs for a one-dimensional family}
+
+When $d=1$ the third independent input is unavailable. Instead
+we use the fact that both parameter curves map to the same
+curve at the geometric generic input.
+
+\begin{proof}[Completion of Theorem~\ref{pt:picard-values} for $d=1$]
+Normalize the parameter curves, lifting the incidence to a component
+dominating it. The dimension statement gives $P=S\times T$ for the
+normalized curves. Work first over $K=\overline{k(X)}$, with
+geometric generic input $x$. Both evaluation images coincide,
+since the fibre of $I_i$ at $x$ projects onto each parameter curve.
+Write $C$ for the normalization of the reduced common image. Let
+$a:S_K\to C$ and $b:T_K\to C$ be the two finite maps.
+Every component of the reduced geometric generic fibre of
+$I_i\to X$ dominates both curves, by finiteness and dimension.
+Thus $a(s)=b(t)$ there, first over the regular locus of the
+common image and then everywhere.
+
+Consider the homomorphism
+\[
+      J(S)_K\times J(T)_K\longrightarrow J(C),\qquad
+                              (z,w)\longmapsto a_*z-b_*w .
+\]
+It is nonzero on each factor, since pushforward composed with
+pullback is multiplication by the degree and $g(C)>0$.
+This includes inseparable maps, as the pullback of a point
+counts all local lengths. The reduced kernel is defined over $k$.
+Let $Q$ be the quotient of $J(S)\times J(T)$ by that reduced
+subgroup. With fixed base points let $q:S\times T\to Q$ be
+induced by the two Abel maps. It is nonconstant since differences
+of Abel images generate each Jacobian. On the fibres at $x$ of
+both $I_1$ and $I_2$, the map $q$ takes a single common value.
+Indeed differences of any two such pairs lie in the kernel on
+geometric points.
+
+In particular the $q$-value at the generic point of $I$ is
+algebraic over each of $k(x_1)$ and $k(x_2)$. Here the quotient
+$q$ was constructed once at the geometric generic input over
+$k(X)$ and is defined over $k$, so it can be used for the two
+independent embeddings of $k(X)$ alike. Independence forces
+constancy over $k$, contradicting dominance over $S\times T$.
+Taking closures of the bad images for each pair of families
+gives the asserted exceptional sets in all cases.
+\end{proof}
+
+\subsection{Arbitrary images and the field of the tuple}
+
+We spell out why no resolution in high dimension is needed to
+apply the theorem to all rational maps. The only resolution by
+successive point blowups takes place on a regular surface.
+
+\begin{lemma}\label{pt:surface-extension}
+Let $Y$ be projective and contain no rational curve. Every rational
+map to $Y$ from a smooth variety is regular, in arbitrary
+characteristic.
+\end{lemma}
+\begin{proof}
+Embed $Y$ in projective space. At a putative closed point of
+indeterminacy choose homogeneous coordinates in the regular local
+ring with common factors removed. The ring is factorial. Their
+ideal is proper and has height at least two, since a unit coordinate
+would give an extension. Cut out a smooth surface germ through
+the point on which the ideal has isolated zero. Indeed general
+linear combinations of regular parameters cut the base locus
+successively in the expected dimensions away from the point and
+can be chosen with independent linear terms. On the surface the
+coordinates still have no common prime factor and all vanish at
+the point. They cannot represent a regular map there, since a
+regular presentation with a unit coordinate would differ by a
+common factor.
+
+On the other hand a rational map from this regular surface to $Y$
+is resolved by successive blowups of closed points
+\cite{ps:surface}. Each exceptional fibre is a connected union of rational
+curves, hence maps to a point. The reduced graph is proper,
+quasi-finite and birational over the regular surface and so is
+isomorphic to it. This contradicts the choice of the coordinates.
+\end{proof}
+
+\begin{corollary}[A criterion in every characteristic]
+\label{pt:allchar-values}
+Let $X,Y$ be varieties over an algebraically closed field $k$,
+with $\dim X=m>0$ and $Y$ projective of dimension $n>0$.
+Suppose $Y$ contains no rational curve. Then $n+1$ very general
+values distinguish all rational maps $X\dashrightarrow Y$,
+including constants and maps with arbitrary proper image.
+All maps are defined on $X_{\rm reg}$.
+
+More precisely, let $k_0\subset k$ be an algebraically closed
+field of definition of $X,Y$. Any tuple in $X^{n+1}(k)$ generic
+over $k_0$ works, even after further algebraically closed
+extension of $k$. Such tuples exist if
+$\operatorname{trdeg}_{k_0}k\ge m(n+1)$.
+If $Y$ contains a rational curve, no finite tuple in a fixed
+suitable dense open distinguishes all rational maps.
+\end{corollary}
+\begin{proof}
+Work first over $k_0$. The absence of rational curves is stable
+under algebraically closed extension, by the schemes of maps of
+positive degree from the projective line. By
+Lemma~\ref{pt:surface-extension} we may work on the smooth locus.
+Take a smooth projective alteration of a projective model of $X$
+using \cite[Theorem~4.1]{cor:dejong}. Pullback to the alteration
+is injective on rational maps by dominance, and each pulled-back
+map extends to a morphism. We may use a dense open of $X$ over
+which the alteration is finite surjective. A lift of a generic
+tuple is still generic, and proper closed exceptional subsets
+on the product of the alterations have nondense image there.
+Thus it suffices to assume $X$ smooth projective.
+
+The graph construction gives countably many quasi-projective
+pieces of the scheme of morphisms, with universal evaluations.
+For each integral reduced piece take a projective compactification
+and a smooth projective alteration $S$ of it. The joint evaluation
+extends across $S\times X$ by Lemma~\ref{pt:surface-extension}.
+Its classifying map has projective image in the separated scheme
+of morphisms. Indeed this image is proper and lies in the
+quasi-projective locus of one Hilbert polynomial. Endow it with
+its reduced structure and use it as parameter. Evaluation is
+finite by rigidity as above, so its dimension is at most $n$.
+The families so obtained still cover all geometric points
+after field extension. Theorem~\ref{pt:picard-values} applies
+with $d=n$. Each excluded closed subset is defined over $k_0$,
+which proves the assertion for generic tuples.
+
+Conversely let $u:\mathbb P^1\to Y$ be nonconstant. Take a
+nonconstant rational function $h$ on $X$. For any nonempty
+tuple in its open of regularity, the composite
+$u(\prod_i(h-h(x_i)))$ coincides with the constant $u(0)$ at
+every input and is nonconstant.
+\end{proof}
+
+\begin{corollary}[Mild boundedness over fields of infinite
+transcendence degree]\label{pt:mild-infinite}
+If the algebraic closure of a field has infinite transcendence
+degree over its prime field, a geometrically integral projective
+variety of dimension $n$ over that field is mildly bounded if and
+only if it contains no geometric rational curve. For the positive
+assertion $n+1$ points suffice, and the pointed sets of maps have
+cardinality at most one.
+\end{corollary}
+\begin{proof}
+Recall that mild boundedness asks, for each smooth connected
+quasi-projective curve over the algebraic closure, for finitely
+many marked points at which each prescription of values leaves
+only finitely many maps \cite[Definition~1.8]{pt:mild}.
+Choose a finitely generated field of definition for the target
+and the curve and use its algebraic closure inside the ground
+algebraic closure as $k_0$. Apply Corollary~\ref{pt:allchar-values},
+with a point target immediate. In the converse direction compose
+a rational curve with powers of a nonconstant polynomial vanishing
+at the marked points on the affine line. These give infinitely
+many maps, as is seen from their degrees after compactification.
+\end{proof}
+
+In characteristic zero this gives the infinite-transcendence-degree
+case of \cite[Conjecture~1.11]{pt:mild}. For this consequence alone,
+the elementary $n+2$ estimate already works once the complete
+families have been constructed. Compare the fixed-degree input
+in \cite[Proposition~5.2]{pt:mild}. The Picard argument saves
+one point and applies to complete families even when unrelated
+rational curves occur in the target. The sharp examples
+of Proposition~\ref{sj:pinch} are over the complex numbers.
+The semiabelian statement of \cite[Proposition~5.8]{pt:mild}
+allows the group to vary with the marks fixed. The proof does not
+choose a generic tuple in an algebraic closure of a number field.
+In positive characteristic that issue matters even for elliptic
+curves over $\overline{\mathbb F}_p$. Every finite set there is
+torsion and infinitely many multiplication maps take it to zero.
+The difference between geometric points and infinitesimal
+observations is just as important. On a fixed elliptic curve in
+characteristic $p$, any prescribed jet order at a single point
+is defeated by translating that point to zero and applying a
+sufficiently high power of $[p]$.

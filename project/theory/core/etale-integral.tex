@@ -1,0 +1,550 @@
+\section{Removing automorphisms by an unramified cover}\label{ec:asymsection}
+\roadmap{Can one remove all automorphisms of a curve at fixed cost in degree while keeping the map unramified?}
+{Count full symmetric monodromies of a fixed degree. A symmetry descending to the base gives an orbifold representation with fewer choices. For a symmetry that does not descend, two short loops determine its lift up to a polynomial number of possibilities.}
+
+A connected cover with no deck transformations may still have many
+automorphisms as an abstract curve. The distinction matters whenever
+we count maps up to a change of coordinates on the source.
+Lemma~\ref{ch:asym} removed these symmetries by allowing ramification.
+We need to keep the resulting maps \'etale.
+
+\begin{theorem}\label{ec:asym}
+Fix an integer $r\ge3$. For every smooth projective complex curve
+$B$ of sufficiently large genus $b$ there is a connected finite
+\'etale cover of degree $r$ with trivial automorphism group of the
+source. More precisely, among isomorphism classes over $B$ of
+connected degree-$r$ \'etale covers, the proportion with full
+symmetric monodromy and trivial source automorphism group tends
+to one exponentially in $b$, uniformly in $B$.
+\end{theorem}
+
+\subsection{Two loops at a point of maximal injectivity radius}
+
+The estimate must be uniform even when $B$ has a very short
+closed geodesic. We work at a point where the injectivity radius
+is largest and keep track of that radius under conjugation.
+
+\begin{lemma}\label{ec:loops}
+Write $B=\Gamma_B\backslash\mathbb H$. Let $R$ be its maximum
+injectivity radius and let $o\in\mathbb H$ lie above a point
+attaining it. There are noncommuting $\gamma,\delta\in\Gamma_B$
+moving $o$ a distance $2R$. There is an absolute $\rho>0$ with
+\[
+                   \rho\le R\le\operatorname{arcosh}(2b-1).
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows from the area $2\pi(\cosh R-1)$ of an
+embedded open disc and the total area $4\pi(b-1)$.
+The shortest displacements at $o$ are attained by finitely many
+nonidentity elements. If they all commuted they would have a
+common axis. Moving a little farther from the axis increases
+every one of these displacements. For a translation of length
+$t$ the displacement $d$ at distance $a$ from its axis satisfies
+$\sinh(d/2)=\cosh(a)\sinh(t/2)$. The other displacements stay
+larger than $2R$ by proper discontinuity, using a slightly larger
+ball to leave only finitely many to check. This contradicts
+maximality.
+
+For the uniform lower bound put $o=\sqrt{-1}$ and take
+positive-trace lifts $U,V\in\mathrm{SL}_2(\mathbb R)$ of
+$\gamma,\delta$. Their Frobenius norms satisfy
+\[
+ \|U-I\|_F^2=2\cosh(2R)+2-2\operatorname{tr}U
+                     \le4\sinh^2 R
+\]
+and similarly for $V$. This follows from the upper half-plane
+distance formula and hyperbolicity. If $2\sinh R<1/10$, use
+the operator norm, bounded by the Frobenius norm. For matrices
+within $1/10$ of the identity one has
+\[
+ \|[U,V]-I\|\le
+ \frac{2\|U-I\|\|V-I\|}{(1-\|U-I\|)(1-\|V-I\|)}.
+\]
+Indeed subtract $VU$ from $UV$ before multiplying by the
+inverses. Iterating $V\mapsto[U,V]$ would give elements tending
+to the identity. None can commute projectively with $U$. If
+$[U,V]$ did, $VU^{-1}V^{-1}$ would have the same axis as $U$,
+so $V$ would preserve that axis. An orientation-preserving
+isometry interchanging its endpoints is of order two, impossible
+here. Preserving both endpoints would give commutation. Induction
+now contradicts discreteness and proves the lower bound.
+\end{proof}
+
+\subsection{The count of covers}
+
+We count conjugacy classes of index-$r$ subgroups of $\Gamma_B$.
+There are two different reasons for having an extra symmetry.
+The second uses the maximality of a point stabilizer in the
+symmetric group.
+
+\begin{proof}[Proof of Theorem~\ref{ec:asym}]
+Put $G=\mathfrak S_r$ and $s=r!$. Riemann existence identifies
+the covers with transitive permutation representations of the
+surface group up to conjugation. The number of homomorphisms
+to $G$ is $\gg_r s^{2b}$. For $b=2j$ split the product of the
+$b$ commutators in the surface relation into two halves.
+If $n(x)$ counts choices with half-product $x$, then
+$n(x)=n(x^{-1})$ by reversing the order and swapping each pair.
+Thus the count is $\sum_x n(x)^2\ge s^{2b}/s$. For odd $b$
+set the last pair to the identity. Nonsurjections number at most
+$O_r((s-1)^{2b})$ by the finite list of proper subgroups.
+Dividing by at most $s$ for conjugacy, there remain
+$\gg_r s^{2b}$ full symmetric covers. Their deck groups are
+trivial because the centralizer of $G$ in $\mathfrak S_r$ is
+trivial. Let $H\subset\Gamma_B$ be a point stabilizer for such a
+representation.
+
+\emph{Automorphisms descending to the base.}
+If any nontrivial automorphism descends, it descends to a
+nonidentity element of $\operatorname{Aut}(B)$. Taking a power,
+we can prescribe a base automorphism $\sigma$ of prime order $d$.
+There are at most $84(b-1)$ choices by the Hurwitz bound.
+The lifts of $\langle\sigma\rangle$ to $\mathbb H$ form a group
+$\Omega$ containing $\Gamma_B$ as a normal subgroup of index $d$.
+Conjugation by each such lift preserves the representation of
+$\Gamma_B$ up to a permutation of the sheets, since $\sigma$
+lifts to the cover. This gives an extension of the representation
+to $\Omega$. Indeed each intertwining permutation is unique by
+triviality of the centralizer, so the permutations multiply
+correctly and restrict to the given representation on $\Gamma_B$.
+
+If the quotient has genus $h$ and $k$ cone points, all cone
+orders are $d$. The group $\Omega$ has $2h$ handle generators
+and $k$ cone generators of order $d$, by the presentation of the
+punctured quotient and filling in the local branched discs.
+There are at most
+\[
+                          s^{2h}(s-1)^k
+\]
+representations. Some element of $G$ has order not dividing
+$d$, since $G$ has elements of orders two and three.
+Riemann--Hurwitz gives
+$2b-2=d(2h-2)+(d-1)k$, so $2h\le b+1$ and
+$2h+k\le2b+2$. The displayed bound is at most
+$s^{b+1}(s-1)^{b+1}$. Even summed over $\sigma$ this is
+exponentially smaller than $s^{2b}$.
+
+\emph{Automorphisms not descending to the base.}
+A lift $g$ of such an automorphism normalizes $H$ but does not
+normalize $\Gamma_B$. Equal covolumes exclude strict containment
+between $\Gamma_B$ and $g^{-1}\Gamma_Bg$. Since $H$ is maximal
+in $\Gamma_B$ by full symmetric monodromy, we have
+\[
+                 H=\Gamma_B\cap g^{-1}\Gamma_Bg.
+\]
+In particular the left coset $\Gamma_Bg$ determines $H$.
+Every $s$-th power in $\Gamma_B$ lies in $H$, and
+$gHg^{-1}=H$. It follows that
+$g\gamma^s g^{-1},g\delta^s g^{-1}\in\Gamma_B$, using
+Lemma~\ref{ec:loops}. Moreover the point below $go$ has
+injectivity radius at least $R/s$. For $1\ne\eta\in\Gamma_B$
+we have $g^{-1}\eta^s g\in H$, so
+\[
+                 2R\le d(go,\eta^s go)\le s\,d(go,\eta go).
+\]
+
+Fix $\epsilon=\rho/(4s)$. A maximal $\epsilon$-separated set in
+the part of $B$ with injectivity radius at least $\rho/s$
+has $O_r(b)$ points, by packing disjoint discs of radius
+$\epsilon/2$. Choose a lift of each point. Multiplying $g$
+on the left by an element of $\Gamma_B$ allows us to assume
+$go$ is within $\epsilon$ of one of these lifts $z$. Both
+conjugated powers then move $z$ by at most $2sR+2\epsilon$.
+Its $\Gamma_B$-orbit is $2\rho/s$-separated. The hyperbolic
+disc area formula bounds the number of possible images by
+$O_r(\exp(2sR))=O_r(b^{2s})$, and each image determines its
+group element since the action is free. The two conjugated
+powers determine $g$ uniquely. An element centralizing both
+original powers fixes the endpoints of two distinct axes and
+hence is the identity. Thus there are at most $O_r(b^{4s+1})$
+possible subgroups $H$ from this case.
+
+Combining the bounds and dividing by the number of full
+symmetric covers proves the assertion, with constants depending
+only on $r$.
+\end{proof}
+
+Degree two cannot be used in the theorem, since every connected
+double cover has a nontrivial involution. We shall use degree
+three separately on each factor of a product.
+
+\section{An integral graph class with many unramified realizations}
+\label{ec:integral}
+\roadmap{How much of the arithmetic count survives equality in the integral Chow group of the product?}
+{On a quotient of two Fermat curves, split off four terms of the diagonal with integral coefficients. The remainder is torsion in codimension two. The Bloch map reduces its pullback to a calculation with the homology of the two curves. One congruence condition at five works simultaneously for every choice of the other levels.}
+
+For a fixed target $Z$ of dimension $n$, let $I_Z(D)$ count the
+largest number of maps $f:X\to Z$ subject to the following rules.
+The source $X$ is connected, smooth and projective, with
+$\operatorname{Aut}(X)=1$. All maps are finite \'etale of degree
+at most $D$, have the same class
+$[\Gamma_f]\in\mathrm{CH}^n(X\times Z)$ with \emph{integral}
+coefficients, and represent different classes under birational
+changes of coordinates at both ends. We allow the source to
+vary in taking the maximum. Put the count equal to zero if no
+source qualifies. Recall that $M_Z(D)$ is the corresponding
+maximum for an ordinary rational pullback with no symmetry
+conditions.
+
+Use the surface $Y$ and the curve $C$ of
+Section~\ref{cor:triangle}. Let $t\ge1$ and $e\ge0$ be integers.
+Set $Z=Y^t\times C^e$. In \eqref{ec:phi} use $2t$ copies of the
+finite places of $F=\mathbb Q(\sqrt5)$, with the usual finite
+exclusions. Denote the resulting function by $\Phi_{2t}$.
+
+\begin{theorem}\label{ec:sharp}
+For this fixed target of dimension $2t+e$,
+\[
+                 I_Z(D)\asymp_Z M_Z(D)\asymp_Z\Phi_{2t}(D).
+\]
+The source and target have ample canonical bundle. In particular
+the limit of Corollary~\ref{ec:secondary} holds for $I_Z(D)$.
+\end{theorem}
+
+The case $t=1$, $e=0$ contains the issue about integral
+coefficients. The other cases will follow by exterior products
+and the upper bound with precisely the listed blocks. We begin
+with two reductions on the Fermat curve.
+
+\subsection{A square root of the canonical bundle}
+
+The curve $C$ is the smooth Fermat quintic
+$x_0^5+x_1^5+x_2^5=0$, with $A=(\mathbb Z/5)^2$ acting by
+independent fifth roots of unity in the first two coordinates.
+Indeed the fifth powers give an $A$-cover of a line branched
+over three points. Its orbifold monodromy is the abelianization
+of $\Delta_0$ since the two generators map to a basis. This
+identifies the uniformizing kernel with $\Pi$. Compare
+\cite[Section~2]{ec:fermat}.
+
+Let $L_C=\mathcal O_C(1)$. It has an $A$-linearization and
+$L_C^{\otimes2}\simeq K_C$ by adjunction. It is the unique
+$A$-invariant theta characteristic as a line bundle. The
+difference of two such square roots would be an invariant
+point of $\operatorname{Pic}(C)[2]$. The sum of its translates
+is zero since the norm to $C/A=\mathbb P^1$ has degree zero
+and is trivial. On an invariant point of order dividing two
+the same sum is multiplication by $25$, hence the identity.
+
+Write $\pi=\sqrt5$ in the order $R$ of
+Lemma~\ref{cor:trianglegroup}. A projective element of
+$\Delta_0$ has a unique norm-one lift with constant term $1$
+in the square-zero quotient there. Such lifts multiply. Call
+these the normalized lifts.
+
+\begin{lemma}\label{ec:theta}
+Suppose $B=H\backslash\mathbb H$ for a finite-index subgroup
+$H\subset\Pi$. Let $g$ in the rational quaternion algebra have
+positive determinant at the split real place. Assume that
+conjugation by $g$ sends the normalized lifts of $H$ into the
+normalized lifts of $\Pi$. For the map $b_g:B\to C$ induced by
+$g$ one has
+\[
+                      b_g^*L_C\simeq b_1^*L_C .
+\]
+\end{lemma}
+\begin{proof}
+For a normalized lift with second row $(c,d)$ put
+$j(\gamma,z)=cz+d$. The cocycle law
+$j(\gamma\delta,z)=j(\gamma,\delta z)j(\delta,z)$ defines
+a line bundle on $C$ by the action
+$(z,w)\mapsto(\gamma z,j(\gamma,z)w)$ for $\gamma\in\Pi$.
+Its square is the cotangent bundle since the derivative of
+$\gamma$ is $j(\gamma,z)^{-2}$. The normalized lifts of the
+larger group $\Delta_0$ act on it, so uniqueness identifies it
+with $L_C$. Rescale the real matrix of $g$ to determinant one.
+Multiplication by $j(g,z)$ identifies the two pulled-back
+bundles by the same cocycle law and the assumed compatibility
+of lifts. The holomorphic isomorphism is algebraic on the
+projective curve.
+\end{proof}
+
+\subsection{Homology at the prime over five}
+
+The torsion calculation involves a small quotient of the first
+homology of $C$. Let
+\[
+ M=H_1(C,\mathbb F_5),\qquad
+ I=\ker\bigl(\mathbb F_5[A]\longrightarrow\mathbb F_5\bigr)
+\]
+where the map is augmentation. Let $\Pi(2)$ consist of elements
+of $\Pi$ whose normalized lifts are $1$ modulo $\pi^2R$.
+The action of $A$ on homology is induced by conjugation in
+$\Delta_0$.
+
+\begin{lemma}\label{ec:congruence}
+The image of $\Pi(2)$ in $M$ is contained in $I^2M$. Moreover
+$H_1(C,\mathbb Z)_A$ is killed by five, and $H_1(Y,\mathbb Z)$
+is killed by five.
+\end{lemma}
+\begin{proof}
+The commutator subgroup $\Pi$ is normally generated by $[x,y]$,
+since imposing that one relation makes $\Delta_0$ abelian. Thus
+$M$ is cyclic as an $\mathbb F_5[A]$-module, and
+$\dim M/I^2M\le3$. The integral coinvariants are
+$\Pi/[\Delta_0,\Pi]$. In the class-at-most-two quotient
+$\Delta_0/[\Delta_0,\Pi]$ the one central commutator has order
+dividing five by $[x^5,y]=1$. This quotient has exponent
+dividing five, by $x^5=y^5=1$ and $5\mid\binom52$.
+For $\Gamma=\pi_1(Y)$ the projections to both copies of
+$\Delta_0$ are onto, and $\Gamma$ contains $\Pi\times\Pi$.
+It follows that
+\[
+  [\Gamma,\Pi\times\Pi]=[\Delta_0,\Pi]\times[\Delta_0,\Pi].
+\]
+Indeed commutators supported in either single factor are
+obtained by lifting the other argument to $\Gamma$.
+The quotient by this subgroup embeds in the product of the two
+nilpotent quotients above. Its abelianization gives the claim
+for $Y$.
+
+We now identify $M/I^2M$. Work locally at $\pi$.
+Use $X,Y'$ for the two rotation lifts in the quaternion order,
+with common trace $\tau=-(1+\pi)/2$. Put
+\[
+ U=X-\tau/2,\quad V=Y'-\tau/2,\quad W=(UV-VU)/2,
+ \qquad a=\tau^2/4-1,\quad b=\tau/2-\tau^2/4 .
+\]
+Then $1,U,V,W$ is a local basis, $U^2=V^2=a$,
+$UV=b+W$, $VU=b-W$, and
+\[
+ W^2=b^2-a^2,\qquad WU=bU-aV,\qquad WV=aU-bV .
+\]
+Both $a,b$ are divisible by $\pi$ and
+$(a^2-b^2)/\pi^2$ is a unit. Indeed
+$a+b=(\tau-2)/2$, $a-b=(\tau-2)(\tau+1)/2$,
+and $\tau-2=-\pi(1+\pi)/2$.
+
+By the description of $\rho$ the normalized lift of an element
+of $\Pi$ is of the form
+\[
+          s+\pi c U+\pi d V+zW,\qquad s\equiv1\pmod\pi .
+\]
+The norm equation gives $s\equiv1\pmod{\pi^2}$ since the square
+of the trace-zero part is a scalar divisible by $\pi^2$.
+Sending this element to $(\bar c,\bar d,\bar z)\in\mathbb F_5^3$
+is additive. In the product of two trace-zero parts the
+$U,V$ coefficients are divisible by $\pi^2$ and the $W$
+coefficient vanishes modulo $\pi$, by the displayed relations.
+
+Modulo $\pi$ the algebra on $U,V$ is exterior, so the commutator
+of $1+U$ and $1+V$ is $1+2W$. In particular the last coordinate
+is attained nontrivially. Conjugation by $X$ and $Y'$ preserves
+that coordinate and adds to the first two coordinates, respectively,
+\[
+          -\bar z\,\overline{\,2(b,-a)/\pi\,},
+          \qquad -\bar z\,\overline{\,2(a,-b)/\pi\,}.
+\]
+For example $XWX^{-1}=((\tau/2)^2+a)W-\tau WU$.
+Conjugating $V$ by $X$ changes its $U,V$ coefficients by
+multiples of $\pi$, which disappear in the coordinates of
+$\pi dV$. The other formula follows by interchanging the
+generators, which negates $W$. The two translation vectors
+are independent by the unit calculation. Hence the additive
+map is onto, with $I^2$ acting by zero on its target. It factors
+through $M/I^2M$, of dimension at most three, and so realizes this
+quotient exactly. The three coordinates vanish on $\Pi(2)$.
+\end{proof}
+
+\begin{lemma}\label{ec:mixed}
+Let $V_0$ be an $\mathbb F_5$-vector space with trivial $A$-action.
+Any bilinear map $\beta:M\times M\to V_0$ satisfying
+\[
+              \beta(a u,(\theta a)v)=\beta(u,v)
+                         \quad(a\in A)
+\]
+vanishes on $I^2M\times I^2M$.
+\end{lemma}
+\begin{proof}
+Pass to the coinvariants of $M\otimes M$ for the simultaneous
+action of $(a,\theta a)$. This is a module over $\mathbb F_5[A]$
+by the first factor. On it the action of $b$ in the second factor
+is the action of $(\theta^{-1}b)^{-1}$ in the first, writing the
+group multiplicatively here. An inertia generator $a$ in either
+curve satisfies
+\[
+           (a-1)^4=1+a+a^2+a^3+a^4=0\quad\text{on }M .
+\]
+Indeed the quotient by its cyclic group is a line, by the Fermat
+equation or Riemann--Hurwitz, and the sum of the translates acts
+on the Jacobian through the norm to that line. This gives the
+identity for the sum on integral homology and then modulo five.
+
+The three inertia lines and the inverse images by $\theta$ of
+the three lines are disjoint and together exhaust the six lines.
+Consequently the fourth powers above annihilate the coinvariants
+in every direction. To see the consequence for $I$, use
+\[
+            \mathbb F_5[A]=\mathbb F_5[u,v]/(u^5,v^5),
+              \qquad I=(u,v),
+\]
+with $u,v$ the differences of the two generators from $1$.
+The fourth powers have initial forms including
+$(u+\lambda v)^4$ for all $\lambda\in\mathbb F_5$.
+They span $I^4/I^5$ by the Vandermonde determinant, since all
+five binomial coefficients are nonzero modulo five.
+Thus $I^4$ times the coinvariants equals $I^5$ times the same
+module. Nilpotence gives zero. Moving the two factors of $I$
+in the second argument to the first now proves the assertion.
+\end{proof}
+
+\subsection{Pulling back the torsion remainder}
+
+A rational decomposition of the diagonal alone leaves an ambiguity
+in the integral graph. The next argument keeps the torsion on a
+single fixed variety. In particular the number of covers being
+compared will have no effect on the level at five.
+
+Write $p:C\times C\to Y$ for the quotient and let $F_1,F_2$
+be the first Chern classes on $Y$ of the two descended copies of
+$L_C$. They descend using the linearization above. Write
+$o=F_1 F_2$ in the integral Chow group. Its degree is one, since
+pulling back to the two curves gives degree $5^2=25=\deg p$.
+Also $F_i^2$ has degree zero. Define the integral correspondence
+\[
+ P=1\times o+F_1\times F_2+F_2\times F_1+o\times1
+                       \quad\text{on }Y\times Y .
+\]
+These four terms give mutually orthogonal idempotents by the
+intersection degrees. The two rulings span $H^2(Y,\mathbb Q)$
+and $H^1,H^3$ vanish, so $[\Delta_Y]-P$ has zero cohomology
+class. It is a rationally defined idempotent in the sense of
+correspondences with rational coefficients. The Chow motive of
+$Y$ is finite-dimensional, being a summand of that of a product
+of curves via transfer divided by $25$. By Kimura nilpotence
+\cite[Proposition~7.5]{ch:kimura}, as in
+Theorem~\ref{ch:kim}, the idempotent vanishes rationally. Thus
+\[
+ \xi=[\Gamma_p]-(p\times1_Y)^*P
+                    \ \in\ \mathrm{CH}^2(C\times C\times Y)
+\]
+is torsion. It is invariant under $(a,\theta a)$ on the two
+curves. No integral nilpotence assertion is needed.
+
+\begin{proposition}\label{ec:torsion}
+Let $b_i:B_i\to C$ for $i=1,2$ be finite \'etale covers with
+fundamental groups mapping into $\Pi(2)$. As the two maps vary
+on their fixed sources, the integral graph class of
+$p(b_1\times b_2)$ is determined by their degrees and the
+two line bundles $b_i^*L_C$.
+\end{proposition}
+\begin{proof}
+The external terms in $P$ pull back to expressions in the
+stated line bundles. For the remaining class use the injective
+torsion cycle map in codimension two on a smooth complex
+projective variety $V$,
+\[
+ \lambda_V:\mathrm{CH}^2(V)_{\rm tors}
+                \longrightarrow H^3(V,\mathbb Q/\mathbb Z(2)).
+\]
+We use the Bloch map on torsion, prime by prime, with the
+injectivity theorem of Merkurjev and Suslin, followed by comparison
+with singular cohomology. Flat pullback commutes with this map
+\cite[Proposition~A.21 and the proof of Proposition~A.27]{ec:acv}.
+It is essential here to retain the entire torsion map. Passing
+only to the Tate module would lose finite subgroups.
+
+Suppress the constant Tate twist. Since $\mathbb Q/\mathbb Z$
+is injective and the integral homology of the curves is free,
+the universal coefficient and K\"unneth theorems identify
+$\lambda(\xi)$ with compatible functionals on the summands
+\[
+ H_i(C,\mathbb Z)\otimes H_j(C,\mathbb Z)\otimes H_k(Y,\mathbb Z),
+                         \qquad i+j+k=3 .
+\]
+Compatibility here means that pullback acts by precomposition
+with the induced homology maps. There are no omitted Tor terms,
+even if $H_k(Y,\mathbb Z)$ has torsion.
+
+If neither curve index is one, the induced maps are determined
+by the degrees. If exactly one is one, the other curve contributes
+a trivial $A$-module. Invariance then forces the functional to
+factor through the integral coinvariants on the first homology
+of the relevant curve. These are killed by five and identify
+with $M/IM$ by right exactness of coinvariants and reduction.
+The induced map to this quotient is zero by
+Lemma~\ref{ec:congruence}.
+
+If both curve indices are one, then $k=1$. By
+Lemma~\ref{ec:congruence} the coefficient group
+$\operatorname{Hom}(H_1(Y,\mathbb Z),\mathbb Q/\mathbb Z)$
+is killed by five. We get a pairing on $M\times M$ of the kind
+in Lemma~\ref{ec:mixed}. Both images lie in $I^2M$, and the
+pairing restricts to zero there. Hence all pullbacks of
+$\lambda(\xi)$ agree. Applying injectivity on $B_1\times B_2
+\times Y$ proves equality of the pulled-back torsion classes.
+The maps used for this last pullback are finite \'etale, and the
+pullback of the graph is the graph of the composite.
+\end{proof}
+
+\subsection{Attaining the bound on an asymmetric source}
+
+We now have one fixed subgroup at five and a choice of arbitrarily
+many places elsewhere. We reserve a fixed factor in the degree
+for removing symmetries at the very end.
+
+\begin{proof}[Proof of Theorem~\ref{ec:sharp}]
+Integral equality of the graphs implies equality of rational
+pullbacks by the correspondence formula. The harmonic forms
+on $Y$ are spanned by constants, the two invariant area forms
+and their product, by the Betti numbers and the product metric.
+On $C$ there are nonzero harmonic one-forms and none of them is
+invariant under the full real group, since the rotation group at
+a point has no fixed covector. By the product formula for harmonic
+forms, precisely the $2t$ blocks belonging to $Y^t$ enter the
+count for $M_Z$. Theorem~\ref{ec:main} gives the upper bound.
+
+Choose a maximal order $\mathcal M$ containing $R$ and a fixed
+nonzero ideal $\mathfrak a$ with
+$\mathfrak a\mathcal M\subset\pi^2 R$. Such an ideal exists by
+finite additive index. Apply Lemma~\ref{ec:vertices} to each of
+the $2t$ blocks, allowing empty sets of variable places.
+The resulting source for each block is a curve
+$B_i=H_i\backslash\mathbb H$ covering $C$. Indeed the fixed
+congruence places $H_i$ inside $\Pi(2)$. The lemma gives maps
+$b_{i,g}:B_i\to C$ for all the prescribed vertices. Their
+normalized lifts conjugate into the lifts defining $\Pi(2)$ by
+the last assertion of the lemma. Their degrees are fixed on each
+source curve by Riemann--Hurwitz, and their pullbacks of $L_C$
+agree by Lemma~\ref{ec:theta}.
+
+Group the blocks in pairs and compose with $p$ on each pair.
+Proposition~\ref{ec:torsion} identifies all the integral graphs
+for that pair. Taking external products and the identity on the
+last $e$ curves preserves this equality, after the canonical
+reordering of factors. Distinct vertex tuples give distinct maps.
+In fact, lifts of equal maps to $Y$ differ by a deck element in
+$\Gamma\subset\Delta_0^2$, which fixes the standard vertices
+at all selected places in both blocks.
+
+Finally take an extra connected unramified cover of each source
+curve, including the last $e$ curves, of bounded degree so that
+their genera are pairwise distinct and large enough for
+Theorem~\ref{ec:asym}. To see the uniformity, a curve of genus
+$b$ has connected cyclic covers of every degree $j$, of genus
+$1+j(b-1)$, by abelianization. Use $2t+e$ consecutive choices
+of $j$ starting above the fixed genus threshold and avoid earlier
+genera successively. Now apply Theorem~\ref{ec:asym} with $r=3$
+to every factor. The genera remain distinct. The product has
+trivial automorphism group, by the factor argument in the proof
+of Theorem~\ref{ch:unbounded}. Precomposing by these same covers
+preserves graph equality by flat pullback and preserves
+distinctness by surjectivity.
+
+Every map constructed has degree at most
+$C_0\prod_v c(q_v)q_v^{3(r_v-1)}$, with the fixed factor $C_0$
+including the quotients and all final covers. Choose the radii
+as at the end of the proof of Theorem~\ref{ec:main}. We obtain
+$\gg_Z\Phi_{2t}(D)$ maps for every sufficiently large $D$.
+Both endpoints have ample canonical bundle, hence every
+birational self-map is regular by the canonical ring. The source
+has trivial automorphism group, and choosing one representative
+per target orbit costs at most $|\operatorname{Aut}(Z)|$.
+\end{proof}
+
+This result concerns the class of a graph up to rational
+equivalence. The graph as a closed subscheme still determines the
+map. In particular, even on smooth canonically polarized varieties,
+equality of integral classes cannot replace isomorphism of graph
+kernels in a reconstruction statement.

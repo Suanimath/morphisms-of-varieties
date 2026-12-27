@@ -1,0 +1,236 @@
+\section{Recovering a finite intermediate model}
+\label{cor:lrmodels}
+\roadmap{When the profile of a composite is the entrywise sum, can the two prescribed profiles recover all finite intermediate fields of that fixed composite?}
+{Equality forces the intermediate field into a single purely inseparable enlargement of the relative separable constants. A row reduction identifies the smallest field of descent. The remaining choices form a finite interval of separable intermediate fields, which also counts the lifts to a fixed normal model.}
+
+Here we fix an arbitrary dominant rational map
+$X\dashrightarrow Z$ with fields $L\supset J$. We seek
+\emph{all} intermediate fields $K$ finite over $J$ with
+specified profiles for the two arrows. Thus $m\ge n=r\ge1$
+in Section~\ref{cor:lrfields}. We assume neither additivity
+nor smoothness, and choose no polarization. All lists are in
+decreasing order and have $n$ entries. Write
+$c=\lambda(L/J)$. Recall that for any factorization with profiles
+$a=\lambda(L/K)$ and $b=\lambda(K/J)$ one has
+\begin{equation}\label{cor:lrfirstsums}
+          \sum_{i\le j}c_i\le\sum_{i\le j}(a_i+b_i)
+                         \qquad (1\le j\le n),
+\end{equation}
+with equality at $j=n$. Indeed one step of the LR sequence
+adds at most $\min(j,b'_s)$ boxes to the first $j$ columns.
+The following result concerns simultaneous equality for every
+$j$, or equivalently $c=a+b$ entry by entry.
+
+\subsection{Two fields read from the composite}
+
+The first field will be the largest possible intermediate
+field. Its construction uses only Frobenius powers and the
+composite. The second is the smallest possible field and
+requires descent of a vector subspace.
+
+Let $D$ and $S$ denote respectively the relative algebraic
+and relative separable algebraic closures of $J$ in $L$.
+Both are finite over $J$ since $L/J$ is finitely generated.
+Indeed adjoining a transcendence basis to $J$ preserves
+the degrees of its finite algebraic subextensions inside
+$L$, bounding them by a single finite degree. The extension
+$D/S$ is purely inseparable. Given the lists define
+\begin{equation}\label{cor:lrE}
+ E=\{x\in D:\ x^{p^{b_j}}\in J L^{p^{c_j}}
+                                     \text{ for every }j\}.
+\end{equation}
+It is a field containing $S$. For this last assertion note
+that every element of $S$ is separable over $J$ and purely
+inseparable over $J L^{p^t}$ inside $L$, hence belongs to
+$J L^{p^t}$ for every $t$.
+
+To construct the second field, the following linear
+calculation works for any $S\subset E\subset D$.
+Choose $d\ge0$ with $E^{p^d}\subset S$ and set
+$J_d=J^{1/p^d}$ inside an algebraic closure of $L$.
+Multiplication identifies $S\otimes_J J_d$ with
+$S^{1/p^d}$ by separability and equality of the two degrees
+over $J_d$. Thus a $J$-basis of $J_d$ is also an $S$-basis
+of $S^{1/p^d}$. In those coordinates take the unique
+reduced row echelon matrix whose nonzero rows span the
+$S$-space $E$. Define
+\[
+       M_0=J(\text{all entries of this matrix})\subset S,\qquad
+       K_0=E\cap M_0^{1/p^d}.
+\]
+For any intermediate $J\subset M\subset S$ the condition
+\begin{equation}\label{cor:lrbase}
+                         E=S(E\cap M^{1/p^d})
+\end{equation}
+is equivalent to $M_0\subset M$. Indeed $M^{1/p^d}=M J_d$,
+and the right side of \eqref{cor:lrbase} is the linear span
+over $S$ of the displayed intersection, since that span is
+a finite-dimensional domain over $S$. A spanning set with
+entries in $M$ gives the same echelon matrix by row reduction
+over $M$. Conversely the rows themselves suffice. Moreover
+\[
+              E\cap M^{1/p^d}=E\cap M^{\rm perf},
+\]
+since for $x$ in the right side, $x^{p^d}$ lies in $S$
+and is purely inseparable over $M$, hence belongs to $M$.
+Thus $M_0$ is the least field of descent in
+\eqref{cor:lrbase}, independent of the basis and the
+sufficiently large integer $d$. In particular $E=SK_0$,
+$K_0/M_0$ is purely inseparable and $E/K_0$ is finite
+separable.
+
+\begin{theorem}[An interval of intermediate fields]
+\label{cor:lrinterval}
+Suppose $c=a+b$. Form $E,K_0,M_0$ as above. There is an
+intermediate field $K$ finite over $J$ with the two prescribed
+profiles if and only if
+\begin{equation}\label{cor:lrexistence}
+                   \lambda(L/E)=a,\qquad \lambda(E/J)=b .
+\end{equation}
+When this holds the set of all such fields is exactly
+\[
+                \{K:K_0\subseteq K\subseteq E\}.
+\]
+This is the intermediate-field lattice of a finite separable
+extension. It is identified with the interval $M_0\subseteq
+M\subseteq S$ by $K=K_0M$ and $M=K\cap S$. In particular it
+is finite, and if $S=J$ the intermediate field is unique.
+\end{theorem}
+\begin{proof}
+\emph{The upper endpoint.}
+Assume first that $K$ exists. For an intermediate field
+$B$ finite over $J$ write
+$\gamma^i(B)=\lambda(L/J B^{p^i})$. Since equality holds
+throughout \eqref{cor:lrfirstsums}, every step for $K$
+adds its boxes in the first possible columns, giving
+\[
+                   \gamma^i_j(K)=a_j+\min(i,b_j).
+\]
+For any $j$ and $i=b_j$, every entry before the $j$th one
+is at least $c_j$ and every entry from the $j$th onward
+equals the corresponding entry of $c$. Truncating at $c_j$
+therefore gives
+$h_{c_j}(\gamma^{b_j}(K))=h_{c_j}(c)$. Applying
+\eqref{cor:lrht} gives
+\[
+                    K^{p^{b_j}}\subset J L^{p^{c_j}} .
+\]
+Thus $K\subset E$.
+
+To check that this larger field still works, use its defining
+containments to obtain the same equality of truncated sums
+at $c_j$. Each entry of $\gamma^{b_j}(E)$
+is at most its counterpart in $c$ by field inclusion and
+the monotonicity in Lemma~\ref{cor:lrstep}. Hence equality
+holds term by term after truncation. In particular
+$\gamma^{b_j}_j(E)=c_j$. Since a column grows at most once
+at each step,
+\[
+                \lambda_j(L/E)\ge c_j-b_j=a_j .
+\]
+The opposite inequality follows from $K\subset E$. Apply
+additivity of total orders to $K\subset E\subset L$.
+Since the two upper profiles are equal, $|\lambda(E/K)|=0$,
+so $E/K$ is separable. Also $\lambda(E/J)=b$ since a finite
+separable extension of the top field preserves the profile.
+For clarity, if $B\subset U\subset U'$ with $U'/U$ finite
+separable, then $B(U')^{p^t}/BU^{p^t}$ is separable and
+linearly disjoint
+from the purely inseparable $U/BU^{p^t}$. The compositum is
+$U'$. This proves directly that the indices defining the
+profile are unchanged.
+
+In fact $E$ is the relative separable algebraic closure of
+$K$ in $L$. If $x\in L$ is algebraic and separable over $K$,
+then $x\in D$ and $x^{p^{b_j}}$ is separable over
+$K^{p^{b_j}}$, hence separable over $J L^{p^{c_j}}$.
+It is purely inseparable over that last field, so it belongs
+to it. This proves the assertion for every $j$.
+
+\emph{The lower endpoint.}
+Thus a solution implies \eqref{cor:lrexistence}, and if
+these equalities hold $E$ itself is a solution. Its subfields
+$K$ containing $J$ solve the problem exactly when $E/K$ is
+separable. Indeed for such a subfield the upper profile is
+unchanged because $K L^{p^t}=E L^{p^t}$, and the lower one by
+the preceding separable extension calculation. For any such
+$K$, setting $M=K\cap S$ makes $K/M$ purely inseparable.
+Also $E=SK$, as $E/SK$ is at once purely inseparable and
+separable. Hence $K=E\cap M^{\rm perf}$ and
+\eqref{cor:lrbase} gives $M_0\subseteq M$. In echelon
+coordinates a vector of $E$ with entries in $M$ is a
+linear combination of the rows with coefficients in $M$:
+its pivot coordinates give exactly those coefficients.
+Hence $K=K_0 M$. Conversely each $M$ containing $M_0$ gives
+$K_0 M$ with $E/K_0 M$ separable and $(K_0 M)\cap S=M$
+by pure inseparability over $M$. Thus all intermediate
+fields of $E/K_0$ occur. Finiteness follows by taking a
+finite Galois closure of this separable extension.
+\end{proof}
+
+\subsection{Morphisms, quotients and the number of lifts}
+
+An embedded intermediate field determines a finite normal
+model, whereas a map to a model fixed in advance also
+remembers the embedding of that model's function field.
+We distinguish these two counts.
+
+Let $h:X\to Z$ be a dominant morphism of normal varieties,
+with fields $L/J$. Each $K$ in the theorem gives the
+normalization $Y_K$ of $Z$ in $K$. It is finite over $Z$,
+and $h$ lifts uniquely to it with the indicated embedding
+of fields by normality of $X$. Conversely a factorization
+through a normal finite $Y\to Z$, with dominant first map,
+gives exactly such an embedded field. Thus the interval
+classifies diagrams up to isomorphism of the middle term
+commuting with both arrows. If $h$ is proper and surjective,
+each lift is proper by the graph factorization over $Z$
+and is surjective by dominance. If $h$ is finite, the
+lift is also quasi-finite, hence finite. No choice of
+compactification enters the count.
+
+\begin{corollary}[A fixed intermediate target]\label{cor:lrlifts}
+Let $h=qf$ be one such factorization with normal endpoints
+and normal middle term, $q:Y\to Z$ finite, and
+$\lambda(h)=\lambda(f)+\lambda(q)$ entry by entry. Regard
+$K=k(Y)\subset L$ via $f$, and put $M=K\cap S$.
+The lifts $g:X\to Y$ with $qg=h$ and $\lambda(g)=\lambda(f)$
+are in natural bijection with
+\[
+                         \operatorname{Emb}_{M_0}(M,S).
+\]
+Under this bijection $\operatorname{Aut}_Z(Y)$ identifies
+contravariantly with $\operatorname{Aut}_{M_0}(M)$. Its
+orbits on lifts are classified by the image fields of these
+embeddings. In particular, if $M/M_0$ is normal, all such
+lifts are in one free orbit.
+\end{corollary}
+\begin{proof}
+A lift is a $J$-embedding of $K$ into $L$ by the same
+normalization property. By Theorem~\ref{cor:lrinterval} its
+image must be $K_0 M'$ for an intermediate $M_0\subset M'
+\subset S$. The embedding restricts to $\sigma:M\to S$
+with image $M'$. In the chosen coordinates of $J_d$ it acts
+on $K\subset M^{1/p^d}$ by applying $\sigma$ to coefficients,
+since purely inseparable roots are unique. The row echelon
+matrices of $K$ over $M$ and $K_0 M'$ over $M'$ are both
+the matrix of $E$ over $S$. By uniqueness $\sigma$ fixes
+all its entries, hence fixes $M_0$. Conversely every such
+embedding extends uniquely to $K_0 M$ fixing $K_0$, by
+linear disjointness. Its image is an allowed field, giving
+the required lift. Apply the same calculation to automorphisms.
+The free action and the description of orbits follow by
+composing embeddings.
+\end{proof}
+
+If equality of a chosen pullback on surjections to $Y$ is
+tested by composition with a finite $q$, this corollary
+describes the whole part of an equal-pullback fibre with
+the specified profile in the equality case. It distinguishes
+three quantities. There are embedded image fields, actual maps
+with one image field, and a possible identification of these
+maps by the automorphism group over $Z$. For example, when
+the canonical quotient of Theorem~\ref{cor:perfectquot} is
+available, one can use this calculation with its specified
+inseparable part retained. Nothing here assumes that the
+ordinary pullback itself determines the profile.

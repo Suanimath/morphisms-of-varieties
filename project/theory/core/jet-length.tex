@@ -1,0 +1,330 @@
+\section{The local ring left by prescribed jets}\label{sj:length}
+\roadmap{How large can the fibre be if only one map survives on
+geometric points?}
+{Fixing one value freezes the abelian projection infinitesimally.
+The cover equation gives the entire local ring. For a double cover
+its graded dual consists of symmetric sections vanishing on the
+diagonals. On a curve we can sum these dimensions and compute
+the two boundary corrections.}
+
+We retain the cyclic cover and source of Theorem~\ref{sj:mono}.
+Let $u:X\to D$ and let $f$ be its lift with $w=0$. Fix a
+nonempty finite subscheme $Z\subset X$ and prescribe $f|_Z$.
+Write
+\[
+ V=H^0(X,u^*L\otimes\mathcal I_Z),\quad h=\dim V,\qquad
+ \mu_e:\operatorname{Sym}^e V\longrightarrow H^0(X,u^*L^e)
+\]
+for multiplication. All rings and schemes here are over $\mathbb C$.
+
+\begin{theorem}[A local fibre, including nilpotents]\label{sj:ring}
+The local ring at $f$ of the fibre of restriction to $Z$ is
+the graded Artinian ring
+\[
+              R_e(V)=
+          \operatorname{Sym}(V^\vee)/(\operatorname{im}\mu_e^\vee).
+\]
+It is the ring of the entire fibre if one also fixes the
+pullback on $H^1(Y,\mathbb Q)$, viewed as a union of components.
+The same holds if the jets already distinguish maps on closed
+points. Its length satisfies
+\[
+        \binom{h+e-1}{e-1}\ \le\ \operatorname{length}R_e(V)
+                        \ \le\ e^h .
+\]
+\end{theorem}
+\begin{proof}
+Over a local Artinian algebra with residue field $\mathbb C$
+any deformation of $u$ into $A$ fixing one value is constant as a
+deformation. Indeed over a small extension two lifts differ by
+a section of the trivial tangent bundle tensored with the kernel
+of the extension. It is constant on $X$ and vanishes at the
+specified point. Induct on the length. Thus the composition of
+any deformation of $f$ in the fibre with $p$ is the fixed $u$.
+
+A lift over this fixed map is precisely a section of $u^*L$
+vanishing on $Z$ with $e$th power zero. Formation of the vector
+space of sections commutes with base change from the field.
+The coefficients of that power give the displayed ideal.
+The only solution over $\mathbb C$ is zero since $X$ is reduced.
+This identifies the completed local ring with a finite local
+algebra, hence also the local ring itself. If the degree-one
+pullback is fixed, all projections to $A$ agree up to translation
+by Lemma~\ref{cor:semi}. The one prescribed value kills the
+translation. There is a unique lift on closed points, so this
+local ring accounts for the entire indicated fibre. Pullback on
+singular cohomology is locally constant in algebraic families.
+
+The ideal has no generators of degree below $e$. For the upper
+bound its degree-$e$ equations have no common projective zero.
+For $h>0$ take $h$ general linear combinations, cutting down the
+dimension successively. This homogeneous system of parameters
+is a regular sequence in a polynomial ring, with quotient of
+length $e^h$. The given ring is its quotient. The case $h=0$
+is immediate.
+\end{proof}
+
+\subsection{The dual of a quadratic relation on a curve}
+
+Take $e=2$ and $X=C$ a smooth connected projective curve of
+genus $g$. Write $M=u^*L(-Z)$ and $N=\deg M$. The inclusion
+of $H^0(C,M^2)$ in $H^0(C,u^*L^2)$ does not affect the ideal
+in Theorem~\ref{sj:ring}. For a line bundle $M$ on any such
+curve use $R(M)$ for the same algebra with $V=H^0(C,M)$ and
+ordinary multiplication into $H^0(C,M^2)$.
+
+Let $C_d=C^{(d)}$ be the symmetric power, $\Delta_d$ the reduced
+divisor of nonreduced effective divisors and $M^{(d)}$ the
+descent of $M^{\boxtimes d}$ with symmetric linearization.
+We use $C_0$ a point and $\Delta_d=0$ for $d<2$.
+
+\begin{lemma}\label{sj:dual}
+There are natural identifications
+\[
+            R(M)_d^\vee=
+             H^0\bigl(C_d,M^{(d)}(-\Delta_d)\bigr).
+\]
+For $d\ge1$ the bundle in this formula is also
+$K_{C_d}^{\,2}\otimes(M\otimes K_C^{-2})^{(d)}$.
+\end{lemma}
+\begin{proof}
+In degree $d\ge2$ a symmetric tensor annihilates the ideal
+precisely when multiplication in the first two slots gives
+zero, with the other $d-2$ slots free. Indeed this is dual to
+multiplying each quadratic generator by all forms of degree
+$d-2$. By the K\"unneth formula it says that a symmetric
+section on $C^d$ vanishes wherever the first two coordinates
+coincide. Symmetry gives all pairs. At the general point of
+a pair diagonal the local equation is a difference of
+coordinates, negated by transposition. A symmetric section
+vanishing there vanishes to order at least two. Equivalently
+the descended section vanishes along $\Delta_d$. Divisor
+conditions suffice since $C_d$ is smooth. The quotient map
+pulls $\Delta_d$ back to twice the sum of the pair diagonals.
+The ramification formula, squared to remove the sign in the
+permutation action on top forms, gives the second description.
+Degrees zero and one follow directly.
+\end{proof}
+
+These section spaces also occur in the dimension calculation
+for Laughlin states with exponent two. In the notation of
+\cite[Equations (6)--(8)]{sj:kz} the number of particles is
+$d$ and the excess degree is $N-2(d+g-1)$. See also
+\cite[Theorems 1 and 2]{sj:kzproof} for the projective bundle
+range and \cite[Section~2]{sj:dk} for prescribed extra zeros.
+We give the calculation in the degrees needed for the local
+ring, including symmetric powers below that range. The link
+to the local ring uses the entire space of symmetric tensors
+in Lemma~\ref{sj:dual}, without choosing a basis of states.
+
+\subsection{Summing the graded dimensions}
+
+Define $a,b$ by
+\[
+ a=\frac{1+\sqrt{1+4t}}2,\qquad b=\frac{1-\sqrt{1+4t}}2.
+\]
+Take the square root with constant term one. Set
+\[
+ m=N-2g+2,\qquad r=m-g+1,\qquad
+ P_{g,N}(t)=(a-b)^{g-1}
+                 \bigl(a^r+(-1)^{g-1}b^r\bigr).
+\]
+In the following ranges this is a polynomial. For $g=0$ it
+means $(a^{N+3}-b^{N+3})/(a-b)$.
+
+\begin{theorem}[Hilbert series and both boundary terms]\label{sj:hilbert}
+The Hilbert series $H_M(t)$ of $R(M)$, with coefficient
+$\dim R(M)_d$ in degree $d$, satisfies
+\[
+ H_M(t)=
+ \begin{cases}
+ P_{g,N}(t)&N\ge\max(0,4g-2),\\
+ P_{g,N}(t)+t^g&g\ge1,\ N=4g-3,\\
+ P_{g,N}(t)-t^{g-1}+\epsilon_M t^g&g\ge1,\ N=4g-4,
+ \end{cases}
+\]
+where $\epsilon_M=1$ for $M\simeq K_C^2$ and is zero otherwise.
+In particular the length in the first range is
+\[
+      5^{(g-1)/2}\!
+      \left(\varphi^{\,N-3g+3}
+      +(-1)^{g-1}(-\varphi^{-1})^{N-3g+3}\right),
+                 \qquad \varphi=(1+\sqrt5)/2 .
+\]
+Both corrections are necessary. The second detects an actual
+line bundle even when its numerical class is fixed.
+\end{theorem}
+
+\begin{proof}
+Fix $o\in C$, write $x$ for the divisor of cycles containing
+$o$ and $\theta$ for the pullback of the principal polarization
+along the Abel map $\alpha_d:C_d\to\operatorname{Pic}^d(C)$.
+Identify these Picard varieties with the Jacobian using $o$.
+The class $x$ is ample by pulling back to $C^d$. The class
+$\theta$ is nef. We first compute, for any integer $p$ and any
+line bundle $U$ of class $2\theta$ on the Jacobian,
+\begin{equation}\label{sj:chi}
+ \chi(C_d,\mathcal O(px)\otimes\alpha_d^*U)
+         =[z^d](1+z)^{d-g+p}(1+2z)^g.
+\end{equation}
+Coefficient extraction uses the expansion at zero, even for
+negative exponents.
+
+\emph{The projective bundle calculation.}
+For $d\ge\max(1,2g-1)$ the Abel map is the projective bundle
+of lines in the bundle $E$ of sections of degree-$d$ line
+bundles. Normalize the universal bundle to be trivial at $o$.
+Then $\mathcal O(x)=\mathcal O(1)$ and
+\[
+          \operatorname{ch}(E)=d+1-g-\theta .
+\]
+Indeed apply Grothendieck--Riemann--Roch along the curve to
+the normalized Poincar\'e bundle twisted by $do$. Its mixed
+first Chern class has square integrating to $-2\theta$,
+as is seen by pairing a symplectic basis of $H^1(C)$ with
+the dual basis on the Jacobian. Higher powers have curve
+degree too large. Compare \cite[Sections 2 and 4]{sj:kzproof}.
+For $p\ge0$ the direct image of $\mathcal O(px)$ is
+$\operatorname{Sym}^p E^\vee$, with higher direct images zero.
+The splitting principle gives
+\[
+ \sum_{p\ge0}\operatorname{ch}(\operatorname{Sym}^p E^\vee)s^p
+   =(1-s)^{-(d+1-g)}
+             \exp\!\left(\frac{s\theta}{1-s}\right).
+\]
+In fact the logarithm is the sum over the Chern roots
+$\lambda$ of $E^\vee$ of $\sum_{j\ge1}e^{j\lambda}s^j/j$.
+Multiply by $\exp(2\theta)$ and integrate on the Jacobian,
+whose Todd class is one and where $\int\theta^g/g!=1$.
+This gives the generating function
+\[
+       (1-s)^{-(d+1-g)}
+                   \left(2+\frac{s}{1-s}\right)^g .
+\]
+Expanding the last power, the coefficient of $s^p$ is
+$\sum_{j=0}^g\binom gj 2^j\binom{d-g+p}{d-j}$, with the
+usual zero for a negative lower index. This proves
+\eqref{sj:chi} for $p\ge0$, then for all integers by polynomiality.
+
+For smaller $d$ restrict from $C_{d+1}$ to its divisor $x$.
+Adding $o$ respects the Abel maps, and the restriction of the
+fixed-point bundle is again the fixed-point bundle, up to a
+constant line, by the symmetric descent description. The
+difference of the answers in degree $d+1$ at $p$ and $p-1$
+is exactly the right side of \eqref{sj:chi} in degree $d$.
+This proves the formula by downward induction.
+
+\emph{Which Euler characteristics count sections?}
+The projective bundle formula for the canonical bundle gives
+$K_{C_d}=\mathcal O((g-1-d)x)\otimes\alpha_d^*U_1$ for some
+$U_1$ of theta class. Adjunction to the fixed-point divisor
+extends this to every $d\ge1$. A line bundle of degree zero
+on $C$ descends on $C_d$ to the pullback of a degree-zero
+line bundle on the Jacobian, by autoduality and the theorem
+of the square. Thus Lemma~\ref{sj:dual} gives a bundle of the
+form in \eqref{sj:chi} with $p=m-2d$. After removing $K_{C_d}$
+its class is
+\[
+                        \theta+(m-d+1-g)x.
+\]
+For $m\ge2g$ this is ample when $1\le d\le\lfloor m/2\rfloor$.
+Kodaira vanishing applies. For $d>\lfloor m/2\rfloor$ we have
+$d>g$ and $p<0$. The general Abel fibre is a positive-dimensional
+projective space and $\mathcal O(x)$ restricts to its hyperplane
+bundle. Hence there are no sections.
+
+When $g\ge1$ and $m=2g-1$ or $2g-2$, the same calculation
+works through $d=g-1$. At equality $m=2g-2$, $d=g-1>0$ use
+Kawamata--Viehweg vanishing, since the Abel map is generically
+finite onto its image and the pullback of the polarization is
+big and nef. Generic finiteness for $d\le g$ follows by choosing
+general points successively imposing independent conditions on
+canonical differentials and applying Riemann--Roch. Degree zero
+contributes one directly, and degrees $d>g$ give zero as before.
+
+It remains to examine $d=g$. The Abel map is now birational.
+For $m=2g-1$ we have $p=-1$. The direct image of
+$\mathcal O(-x)$ is the ideal of the translate of the theta
+divisor given by $\alpha_g(x)$, since $\alpha_{g*}\mathcal O$
+is the structure sheaf and $x$ is reduced. Subtracting that
+divisor from $U$ leaves a principal polarization with one
+section. For $m=2g-2$ use instead the second description in
+Lemma~\ref{sj:dual}. The bundle is $K_{C_g}^2$ twisted by the
+pullback of the degree-zero class corresponding to $MK_C^{-2}$.
+The direct image of $K_{C_g}^2$ is trivial by birationality
+between smooth varieties with trivial canonical bundle on the
+base. Indeed a rational pluricanonical form regular upstairs
+extends across codimension two downstairs, and regular forms
+pull back. This gives exactly $\epsilon_M$.
+
+\emph{The finite sum.}
+For $p=m-2d$ the coefficient in \eqref{sj:chi} becomes
+$[z^d](1+z)^{m-g-d}(1+2z)^g$. Denote it by $c_d$ for all $d$,
+even beyond the vanishing range where it need not count
+sections. In formal series
+\[
+             \sum_{d\ge0}c_dt^d=(1+Z)^{m-g+1}(1+2Z)^{g-1},
+             \qquad Z(1+Z)=t,\quad Z(0)=0 .
+\]
+Indeed in the residue computing the $d$th coefficient on the
+right make the substitution $t=z(1+z)$, with
+$dt=(1+2z)\,dz$. Since $1+Z=a$ and $1+2Z=a-b$, the second
+term in $P_{g,N}$ completes this series to a symmetric
+polynomial in $a,b$ of degree at most $\lfloor m/2\rfloor$
+in $t$ using $a+b=1$ and $ab=-t$. For $g=0$ first divide
+the difference of powers by $a-b$. The added term starts in
+degree $r$ since $b=-t+O(t^2)$. If $m\ge2g-1$ this is above
+$\lfloor m/2\rfloor$. When $m=2g-2$ the added term contributes
+one in degree $g-1$, which must be subtracted. Restoring the
+degree-$g$ computations at the two boundary values proves the
+formulas. Substitution of $t=1$ gives the length.
+\end{proof}
+
+\subsection{A fixed smooth threefold with growing local lengths}
+
+\begin{corollary}\label{sj:lucas}
+There are a fixed elliptic curve $E$ and a fixed smooth projective
+threefold $Y$, finite over an abelian threefold with $K_Y$ ample,
+with the following property. For some $\ell>0$ and maps
+$f_j:E\to Y$, the local fibre at $f_j$ after prescribing the
+restriction to \emph{any} nonempty subscheme of length $b$ has
+length
+\[
+          \varphi^{\,\ell j^2-b}+(-\varphi^{-1})^{\,\ell j^2-b}
+          \qquad\text{if }\ell j^2-b\ge2.
+\]
+It has tangent dimension $\ell j^2-b$. This is the length of
+the whole pointed fibre of the cohomological pullback. For a
+sufficiently high fixed jet the geometric point is unique even
+without specifying the pullback. Thus the dimension limit in
+Theorem~\ref{sj:surfmono} is sharp.
+\end{corollary}
+\begin{proof}
+Let $A=E\times B$ with $B$ an abelian surface and put
+$C=E\times\{0\}$. For a sufficiently high power $L$ of an
+ample bundle choose a smooth divisor $D\in |L^2|$ containing
+$C$. Indeed $\mathcal I_C L^2$ is generated by global sections,
+and along $C$ their images generate the twisted conormal bundle
+of rank two. The incidence of zero first normal derivative has
+codimension two at each point of this curve. Bertini applies
+off $C$. The double cover branched over $D$ is smooth with
+$K_Y=p^*L$ ample.
+
+Let $f_j$ be the lift of multiplication by $j$ into $C$,
+with $w=0$. Set $\ell=\deg L|_C$. In Theorem~\ref{sj:ring}
+the residual bundle $M$ has degree $\ell j^2-b$. Apply
+Theorem~\ref{sj:hilbert} with $g=1$ and Riemann--Roch for the
+tangent dimension. The unpointed degree-one action determines
+the projection up to translation, and one value fixes that
+translation. The last assertion follows from
+Theorem~\ref{sj:main}. The displayed numbers are Lucas numbers,
+with initial terms $2,1$ at indices zero and one in the usual
+recurrence. The formula for the local ring uses indices at
+least two.
+\end{proof}
+
+For degree one on an elliptic curve the ring has length two.
+In degree zero its length is two for the trivial bundle and
+one otherwise. In negative degree it has length one.
+In particular the exact answer can depend on the position of
+the imposed divisor when its length equals $\ell j^2$.

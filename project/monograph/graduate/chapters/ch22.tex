@@ -1,0 +1,343 @@
+\lead{A graph is an effective cycle with one component and
+multiplicity one. Given a homomorphism of cohomology rings,
+suppose we find just such a cycle representing its action.
+Must the first projection be an isomorphism? We shall
+compute an intersection number that measures the failure
+of this projection to be finite.}
+
+\topic{1}
+\roadmap{How can one recognize the Hodge condition on the
+class attached to a linear map?}
+{Pair against products of classes and identify the dual
+Hodge types on the second factor.}
+
+Let $X,Y$ be smooth connected projective complex varieties
+of dimensions $n,m$, with projections $p,q$ from their
+product. Use rational cohomology. A graded linear map
+$u:H^*(Y)\to H^*(X)$ determines the class
+$C_u\in H^{2m}(X\times Y)$ by
+\[
+             \int_{X\times Y} C_u(a\boxtimes b)
+                             =\int_X a\,u(b)
+\]
+for $\deg a+\deg b=2n$. The order of the factors fixes
+the signs in odd degrees. By Proposition~\ref{txt:kernel}
+the summand $H^d(X)\otimes H^{2m-d}(Y)$ records $u^d$.
+
+\begin{proposition}\label{txt:hodgegraph}
+The summand corresponding to $u^d$ has type $(m,m)$ if
+and only if $u^d$ preserves Hodge types. In particular
+$C_u$ is a rational Hodge class\ix{Hodge class} precisely
+when every $u^d$ is a morphism of Hodge structures.
+\end{proposition}
+\begin{proof}
+The pairing identifies the dual of $H^{p,q}(Y)$ with
+$H^{m-p,m-q}(Y)$. Thus a block from $H^{p,q}(Y)$ to
+$H^{a,b}(X)$ gives a tensor of type $(m+a-p,m+b-q)$.
+The blocks are independent in the direct sum decomposition
+of the Künneth summand. Only the blocks with $a=p,b=q$
+can occur in type $(m,m)$.
+\end{proof}
+
+On curves, for instance, the Hodge equations in degree
+one are the linear requirement that holomorphic one-forms
+map to holomorphic one-forms, together with its conjugate.
+The product equations compare the alternating pairing
+with the prescribed degree two action and are quadratic.
+The sign change of Chapter~\ref{ch:21} satisfies both
+sets of equations.
+
+\topic{2}
+\roadmap{How far does an algebraic representative take us
+toward a graph?}
+{First inspect the signs and denominators of the coefficients.
+Then count the components meeting a general fiber of $p$.}
+
+An algebraic cycle of dimension $n$ is a finite formal sum
+of integral closed subvarieties of that dimension. An
+\emph{effective cycle}\ix{effective cycle} has nonnegative
+coefficients. We shall specify whether the coefficients
+are integral or rational. An integral subvariety taken as
+a cycle is a single irreducible reduced term of multiplicity
+one.
+
+\begin{example}
+For a nonhyperelliptic curve $C$ of genus at least three
+fix $o\in C$. The cycle
+\[
+            2[C\times\{o\}]+2[\{o\}\times C]-[\Delta_C]
+\]
+realizes the sign change above. The two products act as
+the projections onto degrees zero and two, respectively,
+and the diagonal acts as the identity. This algebraic
+representative therefore acts by $1,-1,1$, although no
+map does.
+\end{example}
+
+For divisors Lefschetz's theorem on integral $(1,1)$-classes
+gives a line bundle. Its having a nonzero section is a
+further question. In higher codimension the rational Hodge
+conjecture would supply rational algebraic cycles, allowing
+either sign in their coefficients.
+
+Suppose $u(1)=1$ and $C_u$ is represented by
+$\sum a_j[W_j]$ with $a_j$ positive integers. Testing
+against $p^*$ of a point gives
+\[
+                  \sum_{p(W_j)=X}a_j\deg(p|_{W_j})=1 .
+\]
+Thus one component dominates $X$, with multiplicity and
+degree both one. The calculation ignores all vertical
+components, such as the product of curves in the K3
+reflection. With rational coefficients even uniqueness
+of the dominating component can fail. Half the sum of
+the graphs of two distinct translations of an elliptic
+curve gives the identity on cohomology.
+
+\topic{3}
+\roadmap{Can the component of degree one have a base locus
+if it represents the entire class?}
+{Pull a hyperplane section back and push it down to $X$.
+The difference after pulling back again is effective and
+exceptional. The product equations will make its degree zero.}
+
+Let $W\subset X\times Y$ be integral and birational over
+$X$, with $n>0$. Write $p,q$ also for the maps on the
+normalization $W'$. Choose very ample divisors $A,H$ on
+$X,Y$ and a general member $H'$ of $|H|$. Put
+\[
+                 D=p_*q^*H',\qquad E=p^*D-q^*H' .
+\]
+Smoothness of $X$ makes $D$ Cartier.
+
+\begin{lemma}\label{txt:defect}
+The divisor $E$ is effective and $p$-exceptional. The
+number
+\[
+                    \int_{W'}E(p^*A+q^*H)^{n-1}
+\]
+vanishes precisely when $W$ is the graph of a morphism.
+\end{lemma}
+\begin{proof}
+The proper birational morphism $p$ is an isomorphism over
+the generic points of divisors on normal $X$. At every
+nonexceptional prime the two coefficients therefore agree.
+A general $H'$ avoids containing the images under $q$ of
+all exceptional primes, of which there are finitely many.
+At these primes the only contribution is from the effective
+divisor $p^*D$.
+
+The product polarization is ample on $W'$ since the
+normalization is finite. Its degree on a nonzero effective
+divisor is positive. Thus vanishing gives $p^*D=q^*H'$.
+A curve contracted by $p$ would then have degree zero for
+both summands of the polarization, which is impossible.
+Every positive-dimensional projective fiber contains a
+curve, so $p$ is finite. It is birational over normal $X$,
+hence an isomorphism. The morphism $qp^{-1}$ has graph
+$W$. Conversely on a graph $E=0$.
+\end{proof}
+
+\begin{example}
+Project $\PP^2$ from a point to $\PP^1$. On the graph
+closure, the blowup of the point, write $L$ for the
+pullback of a line and $F$ for the exceptional curve.
+The point class of $\PP^1$ pulls back to $L-F$ and pushes
+down to a line on the plane. Its square on the target is
+zero, whereas the square of the pushed-down class is one.
+The number in Lemma~\ref{txt:defect} is
+$F\cdot(2L-F)=1$. The different directions at the center
+map to different points on the line.
+\end{example}
+
+\begin{theorem}[Integral representative criterion]\label{txt:integral}
+For a unital graded rational algebra homomorphism $u$, an
+integral $n$-dimensional subvariety $W\subset X\times Y$
+represents $C_u$ if and only if it is the graph of a
+morphism inducing $u$.
+\end{theorem}
+\begin{proof}
+A graph gives the required class by Proposition~\ref{txt:kernel}.
+Conversely the point test gives degree one over $X$, which
+settles $n=0$. For $n>0$ use the lemma and denote the
+classes of $A,H$ by $a,h$. For every $v\in H^{2n-2}(X)$,
+\[
+         \int_X v[D]=\int_{W'}p^*v\,q^*h=\int_X v\,u(h).
+\]
+Thus $[D]=u(h)$ by Poincaré duality. Expand the intersection
+number in the lemma. Each term involving $q^*h^j$ can be
+integrated downstairs by replacing that power by $u(h^j)$.
+Since $u(h^j)=u(h)^j$, the resulting sum is
+\[
+               \int_X ([D]-u(h))(a+u(h))^{n-1}=0 .
+\]
+The lemma gives the graph and the defining pairing
+identifies its pullback with $u$.
+\end{proof}
+
+Thus the test on the first projection of a graph
+\ix{first projection of a graph} used in Chapter~\ref{ch:19}
+only needed multiplicativity on powers of one polarization,
+once we had a single integral representative.
+
+\topic{4}
+\roadmap{When does effectivity itself rule out vertical
+components?}
+{Integrate a squared norm to force equality of holomorphic
+forms on each component. A relative tangent vector then tests
+whether both projections can have the required ranks.}
+
+Let $Z=\sum t_i[W_i]$ with $t_i>0$ and $[Z]=cC_u$ for
+$c>0$, where $u$ is a unital graded rational algebra map
+preserving Hodge type. Given a holomorphic $j$-form
+$\theta$ on $Y$, view $u(\theta)$ as a holomorphic form
+on $X$. Put
+\[
+                   \eta=p^*u(\theta)-q^*\theta .
+\]
+
+\begin{lemma}\label{txt:components}
+The form $\eta$ vanishes on a smooth projective resolution
+of each $W_i$.
+\end{lemma}
+\begin{proof}
+The assertion is immediate if $j>n$. Otherwise let $\omega$
+represent a product Kähler polarization. The substitution
+$a\boxtimes b\mapsto a\,u(b)$ is multiplicative and
+commutes with complex conjugation. It annihilates the
+class of $\eta$, so the defining pairing gives
+\[
+             i^{\,j^2}\int_Z\eta\wedge\bar\eta
+                                      \wedge\omega^{n-j}=0 .
+\]
+On a resolution of each component the integrand is
+nonnegative. Where the pulled-back metric is positive,
+it is a positive constant times the squared norm of the
+form times the volume form. This holds on a dense open.
+All $t_i$ are positive, so each form vanishes on this
+open and hence everywhere.
+\end{proof}
+
+\begin{corollary}\label{txt:effectiveabel}
+Suppose $Y$ admits a finite map $a:Y\to B$ to an abelian
+variety. Let $u$ be a unital graded rational algebra map.
+Every effective cycle with integral coefficients representing
+$C_u$ is a graph. For an effective integral-coefficient
+representative of $d C_u$, $d>0$ integral, all components
+are finite over $X$ and their degrees with multiplicities
+sum to $d$.
+\end{corollary}
+\begin{proof}
+Algebraicity implies the Hodge condition by
+Proposition~\ref{txt:hodgegraph}. If the first projection
+of one component contracted a curve, take a curve on the
+resolution dominating it, by cutting down a component of
+the inverse image. On its normalization all one-forms of
+$B$ pull back to zero under $aq$ by Lemma~\ref{txt:components}
+applied to their pullbacks on $Y$. Invariant one-forms
+span the cotangent space at every point of $B$, so $aq$
+is constant on the curve. Finiteness of $a$ makes $q$
+constant there too. But the two projections cannot both
+contract a curve in $X\times Y$. Thus each first projection
+is finite and dominant by dimension. The point test gives
+the sum $d$. When $d=1$, Theorem~\ref{txt:integral} applies.
+\end{proof}
+
+\subsection*{A top form instead of one-forms}
+
+On a K3 surface no holomorphic one-forms are available.
+A volume form can still detect components that dominate
+the target.
+
+\begin{proposition}\label{txt:effectivevolume}
+Let $n\ge m\ge1$ and $H^0(Y,K_Y)\ne0$. Suppose $u$ is
+a unital graded rational algebra map, nonzero on
+$H^{2m}(Y)$, with $D=u(h)$ nef for a very ample class
+$h$ on $Y$. Then every effective cycle with integral
+coefficients representing $C_u$ is a graph.
+\end{proposition}
+\begin{proof}
+Let $Z$ be such a cycle and $W$ its unique component
+dominating $X$. Again $u$ preserves Hodge type. Some
+component dominates $Y$, since otherwise $q^*h^m$ would
+vanish on each resolution and the pairing would give
+$u(h^m)=0$.
+
+Suppose $V$ dominates $Y$ and fails to dominate $X$.
+At a general smooth point $v$ of $V$ the differential
+$dq$ is surjective by generic smoothness and $dp$ has
+nonzero kernel. For $0\ne\xi\in\ker dp$ we have
+$dq(\xi)\ne0$, since $V$ is embedded in the product near
+$v$. Choose a nonzero top form $\theta$ on $Y$ and take
+$v$ where $\theta$ does not vanish at $q(v)$. Complete
+$dq(\xi)$ to a basis and lift the remaining vectors to
+$T_vV$. On this tuple $q^*\theta$ is nonzero while
+$p^*u(\theta)$ vanishes. This contradicts
+Lemma~\ref{txt:components} on the open where the resolution
+is an isomorphism.
+
+Hence only $W$ contributes to the last mixed degree. For a
+very ample class $a$ on $X$,
+\[
+           \int_W p^*a^{n-m}q^*h^m=\int_X a^{n-m}D^m>0 .
+\]
+Positivity follows by cutting the image in $Y$ and using
+ampleness of $p^*a$ on the fibers of $q$. Apply the slice
+argument of Chapter~\ref{ch:19} with $r=m$. On a resolution
+of $W$ the class $p^*D-q^*h$ is effective by the construction
+in Lemma~\ref{txt:defect}, adding the effective contributions
+to $D$ from the other components. On a general $m$-fold
+slice from $X$ the two nef classes have equal positive top
+degrees. The same argument gives numerical equality on
+this slice, hence equality of all mixed degrees of $W$
+and $Z$. Any extra component would contribute positively
+to the product degree. Therefore $Z=[W]$, and
+Theorem~\ref{txt:integral} finishes the proof.
+\end{proof}
+
+The tangent vector argument works more generally if the
+common kernel of contractions with global holomorphic
+forms of positive degrees is zero at a general point of
+$Y$. The reflection of Chapter~\ref{ch:21} shows the role
+of nefness. A two-form cannot see the product of two
+curves on that surface.
+
+For $d>1$ in Corollary~\ref{txt:effectiveabel} the cycle
+may give a correspondence on a finite cover without
+giving a map on $X$ itself. The next exercises distinguish
+these two conclusions.
+
+\begin{problems}
+\item\worked{22.1} Write the graph class of a map to
+$\PP^m$ in powers of the hyperplane class on the second
+factor. Give all product equations on the coefficients.
+\item\label{problem:22.2} For the standard quadratic
+transformation of the plane with three distinct base
+points compute the number in Lemma~\ref{txt:defect}
+using line classes.
+\item\label{problem:22.3} Show that the class acting by
+$1,-1,1$ on the nonhyperelliptic curve above has no
+effective representative with integral coefficients.
+\item\label{problem:22.4} Prove the integral representative
+criterion with a singular projective target, specifying
+the action by its functional on complementary products
+instead of using duality on $Y$.
+\item\worked{22.5} On an elliptic curve $E$ let $u$ act
+by $d^{-i}$ on $H^i(E,\QQ)$ for an integer $d>1$.
+Show that $d^2 C_u$ has an integral representative finite
+over the first factor. Prove that $u$ has no realizing
+map on $E$ but is realized after pullback by $[d]$.
+\end{problems}
+\hint{2}{The divisor $E$ on the blowup is the sum of the
+three exceptional curves. The second line class has degree
+one on each and the first has degree zero.}
+\hint{3}{Use the Abel embedding, Corollary~\ref{txt:effectiveabel},
+and the canonical embedding test for the sign.}
+\hint{4}{Test $1$ for the degree over $X$. Only $X$ needs
+Poincaré duality to identify the divisor class. Use powers
+of a very ample class of $Y$ for the remaining integrals.}
+\reading{For classes and pushforward of cycles see
+\cite{gen:fulton}. The singular source criterion, weaker
+conditions on forms and realization on finite covers are
+treated in \supp{gen:integral}, \supp{cor:realize} and
+\supp{cor:virtualgraph}.}

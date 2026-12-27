@@ -1,0 +1,275 @@
+\section{A pluricanonical curve on every minimal surface of general type}
+\label{st:pluricanonical}
+\roadmap{Can the marking be chosen intrinsically even when the
+canonical class contracts curves?}
+{Use a prescribed pluricanonical system on a smooth minimal
+surface of general type. An estimate on the intersection of two
+projective surfaces replaces a bound on their defining equations.
+A rational correction on the contracted curves then lets the
+pencil argument pass through the canonical model.}
+
+Here is a version in which there is no auxiliary polarization
+to remember. The choice of a smooth member still matters.
+For a smooth minimal surface $S$ of general type put
+\[
+      k=K_S^2,\qquad
+      a=\begin{cases}
+           5& k=1,\\
+           4& k=2,\\
+           3& k\ge3,
+         \end{cases}
+          \qquad r_0(k)=a(ak+2).
+\]
+In particular every positive value of $k$ is allowed. There
+will be no restriction on $p_g$ or $q$.
+
+\begin{theorem}[A single pluricanonical marking]\label{st:canonical}
+Let $C_i\in |rK_{S_i}|$ be smooth connected curves on smooth
+minimal surfaces of general type, with the same integer $r$.
+If $r\ge r_0(K_{S_1}^2)$, every isomorphism $C_1\to C_2$ extends
+to a unique isomorphism $S_1\to S_2$.
+
+In particular, if each surface is marked by any smooth member
+of $|r_0(k)K_S|$, the principally polarized Jacobian of that
+curve alone determines the isomorphism class of the pair. Even
+$k$ and the chosen multiple can be read from the dimension of
+the Jacobian within this class of marked pairs.
+\end{theorem}
+
+For example, when $k=7$ one can use $|69K_S|$ and when $k=8$
+one can use $|78K_S|$. For either value the conclusion includes
+surfaces with $p_g=q=0$. Their own period maps cannot see the
+variation of the surfaces. The new period map includes a
+moving curve, and the isomorphism of pairs in the theorem
+respects that curve. We do not claim minimality of these
+multiples.
+
+\subsection{Bounding the degree of a common curve}
+
+The image of $|aK_S|$ has degree $d=a^2k$ in a projective
+space whose dimension is comparable with $d$. Two distinct
+surfaces of degree at most $d$ in this space cannot share a
+curve of degree much larger than $d$. We prove the estimate
+by cutting first to two curves, then to two sets of points.
+The two sets separately are in linear general position. Their
+union need not have this property.
+
+\begin{lemma}\label{st:commoncurve}
+Let $W,W'\subset\mathbb P^{R+2}$ be distinct nondegenerate
+integral surfaces, possibly singular, of degrees at most $d$,
+where $4R>d$. Every integral curve in $W\cap W'$ has degree
+strictly less than $8d$. For $d=25$ and $R\ge8$ the degree
+is strictly less than $7d$.
+\end{lemma}
+\begin{proof}
+Cut by a general hyperplane. We obtain two distinct nondegenerate
+integral curves $A,B$ by Bertini. Nondegeneracy follows also
+from the hyperplane sequence, since the only functions on each
+integral projective surface are constant. If a common curve
+has degree $c$, then the finite intersection $A\cap B$ has
+length at least $c$. Thus
+\[
+                p_a(A\cup B)=p_a(A)+p_a(B)
+                         +\operatorname{length}(A\cap B)-1\ge c-1 .
+\]
+A second general hyperplane cuts out disjoint sets $P,Q$ of
+respective sizes $u,v\le d$ in $\mathbb P^R$. Each spans the
+hyperplane by the same restriction argument. In characteristic
+zero the sectional monodromy of an integral nondegenerate
+curve is the full symmetric group
+\cite[Proposition~1.1]{st:kadets}. Thus each set is in linear
+general position. Indeed the incidence space of ordered
+$(R+1)$-tuples of distinct intersection points is irreducible.
+Some tuple spans, so all tuples span for a general hyperplane,
+by finiteness over the transverse locus.
+
+Write $h_P(j)$ for the rank of evaluation of homogeneous forms
+of degree $j$ at the points of $P$. Then
+\[
+                      h_P(j)\ge\min(u,jR+1)\qquad (j\ge0).
+\]
+For each point in a subset of size at most $jR+1$, group
+the other points of the subset in batches of at most $R$.
+A product of hyperplanes through the batches separates the
+chosen point from the others, by linear general position. The
+same holds for $Q$.
+
+We claim that a form of degree five vanishes on $P$ and misses
+all of $Q$. Fix $x\in Q$. While more than $R$ points of $P$
+remain, they span $\mathbb P^R$. Among $R+1$ independent points
+choose $R$ whose hyperplane misses $x$, and remove these $R$.
+There are at most three such steps since $u<4R$. The remaining
+at most $R$ points are independent and can be covered by at
+most two hyperplanes avoiding $x$. Indeed if their span contains
+$x$, the expression for $x$ in these coordinates has at least
+two nonzero entries. Split those two points between two groups.
+Neither group spans $x$. Taking the product, and adding factors
+if necessary, proves the claim for one $x$. A general form in
+this linear system then works for the finite set $Q$.
+
+Consequently for $\Gamma=P\cup Q$ we have
+\[
+             h_\Gamma(j)\ge h_P(j)+h_Q(j-5),
+             \qquad h_Q(l)=0\quad(l<0).
+\]
+The second contribution is obtained by multiplying by the
+form just constructed. In the homogeneous coordinate ring of
+$A\cup B$ a general linear form is a nonzero divisor. Its
+quotient maps onto the coordinate ring of $\Gamma$. Summing
+the first differences of the Hilbert function and using the
+Hilbert polynomial $(u+v)j+1-p_a(A\cup B)$ gives
+\[
+\begin{split}
+ c-1\le p_a(A\cup B)
+    &\le \sum_{j\ge1}\big(u+v-h_\Gamma(j)\big)\\
+    &\le 5d+2\sum_{j\ge1}\max(0,d-1-jR).
+\end{split}
+\]
+For $4R>d$ the sum is bounded above by
+$\sum_{j=1}^3 d(1-j/4)=3d/2$, with a saving of at least
+one in the first term alone since $u\ge R+1$ and $d\ge u$.
+This gives $c<8d$. For $d=25$, $R\ge8$ the last displayed
+bound is at most $125+2(16+8)=173$, so $c\le174<7d$.
+\end{proof}
+
+\subsection{Correcting a divisor on the exceptional curves}
+
+Let $K=K_S$. Recall the geometry of $|aK|$ needed below.
+The curves with $KB=0$ have negative definite intersection
+matrix and are smooth rational curves of square $-2$. This
+follows from the canonical contraction \cite{cor:bomb} and
+adjunction. The map given by $|aK|$ is a morphism birational
+onto its image and embeds the complement of these curves.
+For the separation assertion one can apply Reider's theorem
+to $(a-1)K$ \cite[Theorem~2.1]{st:laz}. Its square is at
+least ten. The only obstruction with positive intersection
+would have $a=3$, $KB=1$, $B^2=0$, impossible since
+$B^2+KB$ is even. The base point freeness also follows from
+the pluricanonical theorem
+\cite[Corollary~2.8]{st:laz}. The same properties hold for
+all higher multiples. General members of $|rK|$ for $r\ge r_0(k)$
+are therefore smooth and connected by Bertini and vanishing.
+Any smooth connected member avoids all contracted curves,
+since its intersection with each is zero.
+
+Riemann--Roch and Kawamata--Viehweg vanishing give the degree
+and the ambient dimension of the image of $|aK|$ as
+\[
+   d=a^2 k,\qquad
+   R+2=h^0(S,aK)-1=\chi(\mathcal O_S)-1+\tfrac12 a(a-1)k .
+\]
+Here $\chi(\mathcal O_S)\ge1$ by Miyaoka--Yau.
+Thus $4R-d\ge a(a-2)k-8>0$. For $k=1$ we have $d=25$
+and $R\ge8$.
+
+\begin{proof}[Proof of Theorem~\ref{st:canonical}]
+First suppose the two curves are identified and $r$ is fixed.
+Adjunction gives
+\[
+                      g(C)=1+\tfrac12 r(r+1)k ,
+\]
+so the two surfaces have the same $k$. Write them as $S,S'$
+and their canonical classes as $K,K'$. On the common curve
+take $A=(aK')|_{C'}$, of degree $rak$. The complete system
+of $A$ is induced by $|aK'|$, by vanishing for $(r-a)K'$ and
+duality. Hence it embeds the curve with nonplanar image. So
+does the adjoint subspace on $S$, since it comes from
+$|(r+1)K|$ and contains the restrictions of the sections of
+$aK$ multiplied by a section of $(r+1-a)K$ nonzero on $C$.
+
+\emph{The numerical estimate.}
+Use the pencil of Theorem~\ref{st:extend} on $A-B$, for
+a general pair of points $B$. The calculation now gives a
+rank-two bundle with $c_1=rK$, $c_2=rak-2$. It is unstable
+because $r>4a$. The positive-cone inequality in Bogomolov
+instability also pairs positively with the big nef class $K$.
+For its quotient $N\otimes\mathcal I_\Xi$ and $t=NK$ we get
+\[
+   rak-2\le rt,\qquad t<rk/2,\qquad
+           rt-t^2/k\le rt-N^2=rak-2-\operatorname{length}(\Xi).
+\]
+Thus $t\ge ak$. If $t\ge ak+1$, monotonicity gives
+$r+2\le a^2k+2a+1/k$, contrary to $r\ge r_0(k)$.
+Hence $t=ak$. Lemma~\ref{st:secant} removes the residual pair
+of points exactly as before. We obtain a nef line bundle $N$
+with $N|_C=A$, $NK=ak$ and $N^2\ge2$. Nefness again follows
+because the two sections generate away from $C\cup\Xi$ and
+$NK<CK$.
+
+\emph{The exceptional correction.}
+The divisor $rK-N$ may have negative intersection with curves
+contracted by $K$. Choose a rational divisor $E$ supported on
+these curves such that $P=N+E$ has zero intersection with
+each of them. The negative definite matrix gives existence
+and uniqueness. Also $E\ge0$. Indeed, writing $E=E_+-E_-$
+with no common components, one has
+\[
+                0=PE_-=NE_-+E_+E_--E_-^2,
+\]
+impossible if $E_-\ne0$. Thus $P$ is nef and
+$P^2=N^2-E^2\ge2$. Put $Z=P-aK$. Then $KZ=0$ and
+$-Z^2=d-P^2\le d-2$. For an integral curve $B$ with
+$s=KB\ge1$, adjunction gives $B^2\ge-s-2$. Cauchy--Schwarz
+on the negative definite space perpendicular to $K$ yields
+\[
+ \begin{split}
+   PB&\le as+\sqrt{(d-2)(s^2/k+s+2)}\\
+     &\le as\big(1+\sqrt{1+3k}\big)<rs .
+ \end{split}
+\]
+The last inequality follows from $r/a\ge ak+2$ and $a\ge3$.
+Therefore $rK-P$ is nef. It is big since its square is
+$r^2k-2rak+P^2>0$.
+
+The support of the contracted configuration has simple normal
+crossings, as follows from its negative definite matrix of
+$(-2)$-curves. Indeed tangency would give intersection at
+least two, and a triple point would give a triangle. Either
+would contradict negative definiteness. We may therefore apply
+Kawamata--Viehweg vanishing \cite[Theorem~6.2]{st:laz} to
+$rK-P$. Its round-up is $rK-N-\lfloor E\rfloor$. Duality
+and the restriction sequence give
+\[
+         H^0(S,N+\lfloor E\rfloor)\simeq H^0(C,A).
+\]
+Here the correction misses $C$, and the kernel vanishes by
+intersecting with $K$.
+
+\emph{The image.}
+Remove any fixed components of this last system. They are
+contracted by $K$, because the system is generated along $C$.
+Let $L$ be the moving class. Then $LK=ak$ and $L^2\le d$ by
+the index theorem. The resulting rational map into the ambient
+space of $S'$ restricts to the prescribed embedding of the
+curve. Its image cannot be a curve. Otherwise a general
+hyperplane would give $rak$ different fibres meeting $C$
+in the regular locus of the map, each with positive integral
+$K$-degree. This contradicts $LK=ak$.
+
+The image is therefore a nondegenerate surface of degree at
+most $L^2\le d$, by resolving the base points and applying
+the degree formula. It shares the curve of degree $rak$ with
+the image of $S'$. This degree is at least $(ak+2)d$, which
+is at least $8d$ except when $k=1$, where it is at least $7d$.
+Lemma~\ref{st:commoncurve} forces the two images to coincide.
+Since the image of $S'$ has degree $d$, the map from $S$ has
+degree one. The resulting birational map of smooth minimal
+surfaces of general type is an isomorphism. On the curve it
+is the prescribed isomorphism, since $|aK'|$ embeds $C'$.
+Two extensions agree by comparing their homogeneous coordinates
+in $|aK'|$. The minors vanish on $C$ and $(2a-r)K$ has no
+section, so they agree on the birational image and hence on $S$.
+
+Finally take $r=r_0(k)$ on each surface, without specifying $k$.
+The genus formula gives $631,1641,1684$ at $k=1,2,3$ and
+increases strictly thereafter. It therefore recovers $k$.
+Classical Torelli gives the curve and the first part gives
+the pair.
+\end{proof}
+
+The argument used minimality only at the points where the
+canonical contraction and uniqueness of the smooth model enter.
+In particular the correction by $E$ proves a global extension
+statement. It gives no infinitesimal assertion at a contracted
+curve. We return to very ample classes for the local result.
+
